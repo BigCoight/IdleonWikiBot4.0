@@ -54,6 +54,11 @@ class Card(Model):
         #: nothing; under `Bosses` and `Blunder Hills` it reads as the card
         #: album does.
         kind = "category"
+        #: The monster the card is of. The card's own name **is** that monster's
+        #: name with " Card" after it -- `fm_rat` is `Verminous` is
+        #: `Verminous Card` -- so the heading has already said it, in a word a
+        #: reader knows rather than the id.
+        hide = ("monster",)
 
     def render(self) -> str:
         return self.display_name or self.id

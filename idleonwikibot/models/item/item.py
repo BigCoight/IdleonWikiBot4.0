@@ -58,12 +58,17 @@ class Item(Model):
 
     class Meta:
         match_on = "internal_name"
-        #: Where the Picture Book lists it -- a position in a menu, and the one
-        #: field of this row that no patch note is about. Inserting a single
-        #: item renumbers every item after it: 1,514 of 1.19 -> 1.20a's changed
-        #: rows were that and nothing else. `SlabItemSortRepo`, which is that
-        #: number and two names, has no page for the same reason.
-        hide = ("slab_order",)
+        #: `slab_order` is where the Picture Book lists it -- a position in a
+        #: menu, and the one field of this row that no patch note is about.
+        #: Inserting a single item renumbers every item after it: 1,514 of
+        #: 1.19 -> 1.20a's changed rows were that and nothing else.
+        #: `SlabItemSortRepo`, which is that number and two names, has no page
+        #: for the same reason.
+        #:
+        #: `sources` is where the item comes from, which is a table about the
+        #: *sources* rather than about the item: one item's line moves whenever
+        #: any monster, shop or handler that gives it moves.
+        hide = ("slab_order", "sources")
         #: The set is the item's, not a thing of its own: `ItemSetRepo` is keyed
         #: by the item and every row of it says one item's set. So its two
         #: fields are written on the item rather than under a heading.

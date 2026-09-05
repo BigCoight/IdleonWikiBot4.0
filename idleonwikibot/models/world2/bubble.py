@@ -43,6 +43,12 @@ class Bubble(Model):
 
     class Meta:
         match_on = "name"
+        #: Which cauldron brews it. A page listing every bubble under one
+        #: heading saying `Bubble` has grouped nothing; under `Power Cauldron`
+        #: and `Quicc Cauldron` it reads as the alchemy screen does -- and the
+        #: field stops being written on every row, because the heading has said
+        #: it.
+        kind = "cauldron"
 
     def render(self) -> str:
         return str(self.name)

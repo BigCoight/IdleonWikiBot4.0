@@ -148,6 +148,11 @@ class FieldLine:
     #: comes out severed mid-key. Its fields are what a reader came for, so
     #: they travel with the line and a renderer draws what it has room for.
     inside: tuple[FieldLine, ...] = ()
+    #: True where this line's label is the **name of a thing** rather than a
+    #: field's own label -- a talent inside a tab, a grant inside a bonus. Such
+    #: a line keeps its own line whatever is under it: it is a heading a reader
+    #: navigates by, and a renderer that can draw the thing draws it there.
+    named: bool = False
     #: What each side's sentence is *about*, where the value said itself in one
     #: sentence. Carried whole and apart from the sentence, so a renderer that
     #: can draw a subject -- a wiki page, with the template for its kind -- puts
@@ -867,11 +872,14 @@ def _one_sided_list(
     """
     here = within or _Within()
     named = [(_element_named(one, here), one) for one in elements]
-    found = (
-        _one_value(name or str(index + 1), one, gone, limit, here.headed(one))
-        for index, (name, one) in enumerate(named)
-    )
-    return tuple(one for one in found if one is not None)
+    found = []
+    for index, (name, one) in enumerate(named):
+        line = _one_value(
+            name or str(index + 1), one, gone, limit, here.headed(one)
+        )
+        if line is not None:
+            found.append(replace(line, named=bool(name)))
+    return tuple(found)
 
 
 def _held(label: str, inside: list[FieldLine]) -> list[FieldLine]:
@@ -969,10 +977,11 @@ def _elements(
         # one. An element nothing names keeps its index, which is then the whole
         # of what is known about where it sat.
         one = new if new is not None else old
-        where = _element_named(one, holds) or str(index + 1)
-        found.extend(
-            _value_lines(where, old, new, depth + 1, limit, holds.headed(one))
+        name = _element_named(one, holds)
+        lines = _value_lines(
+            name or str(index + 1), old, new, depth + 1, limit, holds.headed(one)
         )
+        found.extend(replace(line, named=bool(name)) for line in lines)
     return found
 
 
@@ -1108,7 +1117,11 @@ def _collapsed(lines: Sequence[FieldLine]) -> tuple[FieldLine, ...]:
     found = []
     for line in lines:
         inside = _collapsed(line.inside)
-        if len(inside) == 1:
+        # **A named element is not collapsed away.** `Detonation` is a talent
+        # and `Drops` is a wrapper, and only the wrapper is in the reader's way:
+        # a name is what they navigate by, and it is where a renderer that can
+        # draw the thing puts the picture.
+        if len(inside) == 1 and not line.named:
             only = inside[0]
             found.append(replace(only, label=_joined(line.label, only.label)))
             continue

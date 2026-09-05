@@ -239,8 +239,13 @@ def _side(value: str) -> str:
     out `--`, which reads as `==` and appears on every line of every new row.
     Given nothing to strike through it writes nothing, which is what a side
     that does not exist should look like.
+
+    **A space, not an empty string.** `{{patchnote|Bonus||+0.1 sec|3}}` runs two
+    pipes together and reads as a missing parameter rather than an empty one --
+    and the same goes for a side the game itself left blank, which is not the
+    absent side but looks identical once written.
     """
-    return " " if value == ABSENT else value
+    return " " if value == ABSENT or not value else value
 
 
 #: The wiki's own template for drawing a row's heading, by the namespace its

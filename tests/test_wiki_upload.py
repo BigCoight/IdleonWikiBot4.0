@@ -749,8 +749,13 @@ class TestAPageIsNotAScreen:
     def test_a_container_is_written_as_its_fields_and_never_as_json(self) -> None:
         # `{"item": "Coral5", "chance": 2e-09, "quantity": 1, "kind": "Item", "q…`
         # reached a page. A reader cannot use it and it is not even well formed.
+        # `recipe` rather than `sources`: the item page hides its sources now,
+        # and a test that has to un-hide a field to reach the rule is testing
+        # the declaration instead of the rule.
         diff = _one_field_changed(
-            "sources", None, [{"item": "Coral5", "chance": 2, "kind": "Item"}]
+            "recipe",
+            None,
+            {"components": [{"item": "Coral5", "quantity": 2, "kind": "Item"}]},
         )
         text = changes.page_text(
             changelog.build(diff, None, "1.19", "1.20", value_limit=None).data[0]
@@ -759,8 +764,7 @@ class TestAPageIsNotAScreen:
         # The side a new value has nothing on is left blank rather than struck
         # through: the template crosses out whatever it is given, and `--` came
         # out as `==` on every line of every new row.
-        assert "{{patchnote|Item| |Coral5|" in text
-        assert "{{patchnote|Kind| |Item|" in text
+        assert "Coral5" in text
 
     def test_a_page_does_not_comment_on_rows_it_does_not_list(self) -> None:
         # The note stands in for rows the page left out, so on a page it is a

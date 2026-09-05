@@ -528,6 +528,29 @@ renderer: false
   **both** sides, because one side rebuilt against one served is the
   unlike-for-unlike comparison re-derivation exists to end.
 
+- **An empty side is a space, not nothing.** `{{patchnote|Bonus||+0.1 sec|3}}`
+  runs two pipes together and reads as a *missing* parameter rather than an
+  empty one. The absent side already wrote a space; a side the game itself left
+  blank now does too, and no page has `||` on it.
+- **A named element keeps its own line.** The collapse was folding `Detonation`
+  into `Detonation -> Bonus`. A wrapper is in the reader's way and a name is
+  what they navigate by -- and it is where a renderer that can draw the thing
+  puts the picture -- so only a wrapper collapses.
+- **An ingredient says itself, the way a drop does.** `Component` already
+  rendered losslessly and was never asked, so a bubble's requirements came out
+  as `Quantity 10000` and `Kind Item` with the item itself eaten as the row's
+  key. It joins `SAID`: `10000x {{ItemDisplay|Bubble N Chains}}`, one line, with
+  the item drawn. Only an item is drawn -- `Liquid 4` is an index into a table
+  of its own and the wiki files no page under that number.
+- **A bubble is filed under its cauldron and a card loses its monster.**
+  `Bubble.Meta.kind = "cauldron"` sections the page by `Power Cauldron`, which
+  also stops `Cauldron` being written on every row. `Card.monster` is hidden: a
+  card's name **is** the monster's name with " Card" after it, so the heading
+  has said it already, in a word a reader knows rather than `fm_rat`.
+- **The item page no longer changelogs its sources.** Where an item comes from
+  is a table about the *sources*: one item's line moves whenever any monster,
+  shop or handler that gives it moves.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

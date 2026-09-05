@@ -157,11 +157,15 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
     # (`TalentDetail` repeats the talent's own id and name). "It changed a lot"
     # is still not a reason -- 1,528 rows moving one field collapse into a
     # sentence instead.
-    assert style_for("CardRepo").hidden == frozenset()
+    #
+    # A style is built over a model *and its subclasses*, so `SpecificItemRepo`
+    # appears on both lists: `CardItem.cardData` is hidden and the root model
+    # `BaseItem` never declared it.
     declaring = {name for name, style in styles().items() if style.hidden}
     assert declaring == {
         "ActiveTalentRepo",
         "AssetRepo",
+        "CardRepo",
         "CompanionRepo",
         "EnemyRepo",
         "GameAttributeRepo",
@@ -190,6 +194,7 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
         "MapRepo",
         "MapSceneRepo",
         "SourceRepo",
+        "SpecificItemRepo",
         "TalentRepo",
         "UsesRepo",
     }
@@ -333,10 +338,9 @@ def test_a_new_row_says_what_it_is() -> None:
     assert row.heading == "Verminous  (Z27)"
     # In the model's own declaration order, the same as a changed row -- and
     # without the field the heading is already showing.
-    assert [(one.label, one.after) for one in row.fields] == [
-        ("Monster", "fm_rat"),
-        ("Order", "29"),
-    ]
+    # `monster` is not among them: a card's own name is that monster's name
+    # with " Card" after it, so the heading has already said it.
+    assert [(one.label, one.after) for one in row.fields] == [("Order", "29")]
 
 
 def test_a_new_rows_empty_slots_are_left_out() -> None:
@@ -348,23 +352,23 @@ def test_a_new_rows_empty_slots_are_left_out() -> None:
         cards({
             "Z27": {
                 "displayName": "Verminous",
-                "monster": "fm_rat",
-                "effect": "",
+                "effect": "+{ Base HP",
+                "x1": 0,
                 "x2": None,
             }
         }),
     )
     (row,) = changelog.data_pages(diff)[0].rows
-    assert [one.label for one in row.fields] == ["Monster"]
+    assert [one.label for one in row.fields] == ["Effect"]
 
 
 def test_a_removed_row_says_what_it_was() -> None:
     diff = diff_keyed(
-        cards({"Z27": {"displayName": "Verminous", "monster": "fm_rat"}}), cards({})
+        cards({"Z27": {"displayName": "Verminous", "effect": "+{ Base HP"}}), cards({})
     )
     (row,) = changelog.data_pages(diff)[0].rows
     assert row.kind == "removed"
-    assert [(one.before, one.after) for one in row.fields] == [("fm_rat", "--")]
+    assert [(one.before, one.after) for one in row.fields] == [("+{ Base HP", "--")]
 
 
 def test_a_new_row_does_not_repeat_the_name_in_its_own_heading() -> None:
@@ -652,12 +656,12 @@ def _rendered(page: changelog.Page) -> str:
 def test_the_app_renders_a_new_row_and_a_note() -> None:
     # A note is a sentence about the field, not a value: pushed through the two
     # value columns it printed `7 more elements changed:  -> `.
-    before = {"A0": {"displayName": "Green Mushroom Card", "monster": "mushG"}}
+    before = {"A0": {"displayName": "Green Mushroom Card", "effect": "+{ Base HP"}}
     after = {
         **before,
-        "Z27": {"displayName": "Verminous", "monster": "fm_rat"},
+        "Z27": {"displayName": "Verminous", "effect": "+{% Masterclass Drops"},
     }
-    after["A0"] = {**before["A0"], "monster": "mushR"}
+    after["A0"] = {**before["A0"], "effect": "+{ More Base HP"}
     page = changelog.data_pages(diff_keyed(cards(before), cards(after)))[0]
     html = _rendered(page)
     # New and changed are different news, so they are two columns: a row the
@@ -665,7 +669,7 @@ def test_the_app_renders_a_new_row_and_a_note() -> None:
     changed, _, new = html.partition("<h2>New")
     assert "Green Mushroom Card" in changed and "Verminous" not in changed
     assert "Verminous" in new
-    assert "fm_rat" in new
+    assert "Masterclass" in new
 
 
 def test_the_app_gives_a_note_the_whole_row() -> None:

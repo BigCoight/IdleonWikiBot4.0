@@ -32,7 +32,9 @@ from typing import Any, Protocol
 from pydantic import ValidationError
 
 from idleonwikibot.core.wiki.values import number
+from idleonwikibot.models.common.component import Component
 from idleonwikibot.models.enemy.drop import Drop
+from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
 
 #: What the game calls money in a drop table, and what a reader calls it.
@@ -188,11 +190,43 @@ def drop_said(drop: Drop, names: Names) -> Subject:
     )
 
 
+def component_said(part: Component, names: Names) -> Subject:
+    """One ingredient as a sentence, the way a drop is one.
+
+    A recipe's ingredient and a monster's drop are the same fact from two
+    sides, so they read the same way: `10000x Copper Ore`, with the item drawn.
+
+    **Only an item is drawn.** The other kinds are an index into a table of
+    their own -- `Liquid 3`, `Spice 2`, `Meal 14` -- and the wiki has no page
+    filed under that number, so the sentence says what the game says and asks
+    for no picture.
+
+    A negative quantity is the game's way of saying "this, and the amount is
+    somewhere else", so no count is written for one.
+    """
+    if part.kind is ComponentKind.Item:
+        shown = names.item_name(part.item)
+        return Subject(
+            said=shown if part.quantity < 0 else f"{number(part.quantity)}x {shown}",
+            shown=shown,
+            kind=SubjectKind.Item,
+        )
+    reference = part.kind.value if not part.item else f"{part.kind.value} {part.item}"
+    return Subject(
+        said=reference
+        if part.quantity < 0
+        else f"{number(part.quantity)}x {reference}"
+    )
+
+
 #: Which models say themselves in one sentence, and how. A model is here only
 #: where the sentence carries **everything the fields carry** -- `Source.render`
 #: is a one-line summary that drops the chance and the quantity, and a changelog
 #: using it would hide two fields with no declaration and no count.
-SAID: dict[type[Any], Callable[[Any, Names], Subject]] = {Drop: drop_said}
+SAID: dict[type[Any], Callable[[Any, Names], Subject]] = {
+    Drop: drop_said,
+    Component: component_said,
+}
 
 
 def said_of(model: type[Any] | None, value: Any, names: Names) -> Subject | None:
