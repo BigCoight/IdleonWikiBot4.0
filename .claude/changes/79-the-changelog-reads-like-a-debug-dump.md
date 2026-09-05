@@ -502,6 +502,22 @@ renderer: false
   fault the TypeScript union had one layer down, and it gives a helmet's stats
   their labels as well.
 
+- **Two faults the first real upload found**, both of which had to be fixed
+  mid-run:
+
+  * **A byte order mark is not part of the first key.** Every Windows editor
+    writes one, and so does `Set-Content -Encoding utf8`; read as plain UTF-8 it
+    survives as an invisible character glued to `username`, and a credentials
+    file correct in every visible way is refused as unparseable. Read as
+    `utf-8-sig`.
+  * **A dropped connection is the wiki refusing.** The client raised `OSError`
+    straight past the `except WikiError` that exists to keep a half-finished
+    upload's record, so an edit that timed out left six pages on the wiki, no
+    manifest, and nothing saying which six. A network failure is now a
+    `WikiError`, and a **write gets 120 seconds against a read's 30** -- a read
+    asks for one page and a write hands one over, and `Changelog/1.20/Companion`
+    is 78,511 characters, which is exactly where it stopped.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

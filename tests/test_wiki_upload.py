@@ -7,6 +7,7 @@ read, so both are pinned here rather than left to the command's shape.
 
 from __future__ import annotations
 
+import codecs
 import json
 from pathlib import Path
 from typing import Any
@@ -545,6 +546,19 @@ class TestACredentialInAFile:
             tmp_path, '[wiki]\nusername = "Bot@upload"\npassword = "s"\n'
         )
         assert upload.read_credentials(table) == ("Bot@upload", "s")
+
+    def test_a_byte_order_mark_is_not_part_of_the_first_key(
+        self, tmp_path: Path
+    ) -> None:
+        # Every Windows editor writes one, and so does
+        # `Set-Content -Encoding utf8`. Read as plain UTF-8 the mark survives as
+        # an invisible character on the front of `username`, and a file correct
+        # in every visible way is refused as unparseable.
+        path = tmp_path / upload.CREDENTIALS
+        body = '\n'.join(['username = "Bot@upload"', 'password = "s"', ''])
+        path.write_bytes(codecs.BOM_UTF8 + body.encode("utf-8"))
+        path.chmod(0o600)
+        assert upload.read_credentials(path) == ("Bot@upload", "s")
 
     def test_a_file_inside_a_git_tree_is_refused(self, tmp_path: Path) -> None:
         # One `git add -A` from being public, and a published password cannot be

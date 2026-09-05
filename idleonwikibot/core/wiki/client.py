@@ -27,9 +27,16 @@ from dataclasses import dataclass, field
 from http.cookiejar import CookieJar
 from typing import Any
 
-#: How long any one call may take. A wiki that is not answering is a reason to
-#: stop, not to wait.
+#: How long a read may take. A wiki that is not answering is a reason to stop,
+#: not to wait.
 TIMEOUT = 30
+
+#: How long a write may take. Longer, because a write is not the same request:
+#: a read asks for one page and a write hands one over, and the largest
+#: changelog page this project produces is 78,511 characters. Uploading
+#: `Changelog/1.20` timed out on exactly that page at 30 seconds, having
+#: written the six before it.
+WRITE_TIMEOUT = 120
 
 #: Sent on every call. A wiki asks bots to say who they are and where to
 #: complain, and an unidentified bot is one that gets blocked.
@@ -90,8 +97,18 @@ class Wiki:
             request = urllib.request.Request(
                 f"{self.api}?{query}", headers={"User-Agent": AGENT}
             )
-        with self._opener.open(request, timeout=TIMEOUT) as answer:
-            body: dict[str, Any] = json.loads(answer.read().decode("utf-8"))
+        try:
+            with self._opener.open(
+                request, timeout=WRITE_TIMEOUT if post else TIMEOUT
+            ) as answer:
+                body: dict[str, Any] = json.loads(answer.read().decode("utf-8"))
+        except OSError as error:
+            # A timeout, a refused connection, a dropped socket. Raised as the
+            # wiki refusing, because that is what a caller can act on: a run
+            # half way through an upload has to report what it wrote and keep
+            # its record, and an `OSError` climbing past the handler leaves
+            # neither -- which is how six pages went up with nothing saying so.
+            raise WikiError(f"{self.api}: {error}") from error
         if "error" in body:
             raise WikiError(str(body["error"].get("info", body["error"])))
         return body

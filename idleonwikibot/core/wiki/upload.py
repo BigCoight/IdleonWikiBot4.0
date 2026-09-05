@@ -308,7 +308,11 @@ def read_credentials(path: Path) -> tuple[str | None, str | None]:
         raise CredentialsProblem(f"no credentials file at {path}")
     check_safe(path)
     try:
-        found = tomllib.loads(path.read_text(encoding="utf-8"))
+        # `utf-8-sig`, because every Windows editor and `Set-Content -Encoding
+        # utf8` write a byte order mark. Read as plain UTF-8 the mark survives
+        # as an invisible character glued to the first key, and a file that is
+        # correct in every visible way fails to parse.
+        found = tomllib.loads(path.read_text(encoding="utf-8-sig"))
     except tomllib.TOMLDecodeError as error:
         raise CredentialsProblem(
             f"{path} is not readable as TOML (at line {getattr(error, 'lineno', '?')})"
