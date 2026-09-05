@@ -896,3 +896,22 @@ def test_a_collapse_note_is_not_written_on_a_page() -> None:
     drawn = changes.page_text(page)
     assert "1528" not in drawn
     assert "changed only in Order" not in drawn
+
+
+def test_a_repository_whose_every_change_is_hidden_gets_no_page() -> None:
+    # `NpcRepo` between 1.20 and 1.20d is two NPCs whose derived placement
+    # moved -- ours rather than the game's, and hidden for that reason. What
+    # was left was a heading over two empty columns, published.
+    diff = diff_keyed(
+        {"Npc/NpcRepo": {"Bort": {"name": "Bort", "derivedMaps": []}}},
+        {"Npc/NpcRepo": {"Bort": {"name": "Bort", "derivedMaps": [{"name": "x"}]}}},
+    )
+    assert changelog.data_pages(diff) == []
+
+
+def test_a_repository_that_arrived_whole_keeps_its_page() -> None:
+    # That it exists at all is the news, and a heading carries that on its own
+    # even where every field it holds is one the model hides.
+    diff = diff_keyed({}, cards({"A0": {"displayName": "Green Mushroom Card"}}))
+    (page,) = changelog.data_pages(diff)
+    assert page.state == "added"

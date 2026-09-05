@@ -1379,6 +1379,22 @@ def data_pages(
         state = "changed"
         if repo.only_in:
             state = "added" if repo.only_in == diff.new_version else "removed"
+        # Asked the way a renderer asks it: a row that arrived or vanished is
+        # written whatever it holds, because that it exists at all is the news,
+        # and a row that only *changed* is written when it has something left to
+        # say. Anything else is a heading that refuses to say what happened.
+        writes = [row for row in rows if row.kind != "changed" or row.fields]
+        if not writes and not notes and not repo.only_in:
+            # **A page with nothing on it is not a page.** Every row this
+            # repository changed was changed only in fields it hides, so there
+            # is nothing to list and no note standing in for anything:
+            # `NpcRepo` between 1.20 and 1.20d is two NPCs whose *derived*
+            # placement moved, and that is ours rather than the game's. The
+            # page came out as two empty columns under a heading.
+            #
+            # A repository that arrived or vanished whole is kept even so, on
+            # the same reasoning as the row.
+            continue
         found.append(
             Page(
                 kind="data",

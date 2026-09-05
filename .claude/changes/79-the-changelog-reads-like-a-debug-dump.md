@@ -682,6 +682,16 @@ renderer: false
   first is a progress bar lying by omission* -- is kept in full: nothing here is
   quiet.
 
+- **A page with nothing on it is not a page.** A repository whose every changed
+  row moved only in fields it hides was still given a heading and two empty
+  columns. `NpcRepo` between 1.20 and 1.20d is the case that showed it: two
+  NPCs whose derived placement moved, hidden because it is ours rather than the
+  game's, leaving nothing at all. Asked the way a renderer asks it -- a row that
+  arrived or vanished is written whatever it holds, a row that only changed is
+  written when it has something left to say -- and a repository that arrived or
+  vanished whole keeps its page on that same reasoning. 1.20 -> 1.20d went from
+  7 pages to 6.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.
