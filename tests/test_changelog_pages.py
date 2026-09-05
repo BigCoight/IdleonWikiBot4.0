@@ -409,7 +409,7 @@ def test_a_list_says_which_element_changed() -> None:
     before = [str(n) for n in range(40)]
     row = _listed(before, [*before[:12], "changed", *before[13:]])
     assert [(one.label, one.before, one.after) for one in row.fields] == [
-        ("Elements [12]", "12", "changed")
+        ("Elements 13", "12", "changed")
     ]
 
 
@@ -419,7 +419,7 @@ def test_a_list_that_grew_in_the_middle_does_not_report_the_rest_as_changed() ->
     before = [str(n) for n in range(20)]
     row = _listed(before, [*before[:3], "new", *before[3:]])
     assert [(one.label, one.before, one.after) for one in row.fields] == [
-        ("Elements [3]", "--", "new")
+        ("Elements 4", "--", "new")
     ]
 
 
@@ -430,11 +430,15 @@ def test_every_changed_element_is_printed_however_many_there_are() -> None:
     # `chances` is the five-star number and the one worth reading.
     before = [str(n) for n in range(40)]
     row = _listed(before, before + [f"extra{n}" for n in range(11)])
-    assert [one.label for one in row.fields] == [
-        f"Elements [{n}]" for n in range(40, 51)
+    # The list is one heading and the elements sit under it, the way a row that
+    # arrived already wrote them.
+    (elements,) = row.fields
+    assert elements.label == "Elements"
+    assert [one.label for one in elements.inside] == [
+        str(n) for n in range(41, 52)
     ]
-    assert [one.after for one in row.fields] == [f"extra{n}" for n in range(11)]
-    assert not any(one.note for one in row.fields)
+    assert [one.after for one in elements.inside] == [f"extra{n}" for n in range(11)]
+    assert not any(one.note for one in elements.inside)
 
 
 def test_a_nested_object_names_the_field_that_moved() -> None:
@@ -462,7 +466,7 @@ def test_an_element_one_side_only_has_shows_its_own_fields() -> None:
             "questLink": None}
     row = _listed([], [drop])  # type: ignore[list-item]
     (one,) = row.fields
-    assert one.label == "Elements [0]"
+    assert one.label == "Elements 1"
     assert [(x.label, x.before, x.after) for x in one.inside] == [
         ("Item", "--", "Coral5"),
         # Positionally, never `2e-09`: a reader comparing this page against the
@@ -500,25 +504,27 @@ def test_a_value_is_not_opened_past_the_depth_limit() -> None:
     (one,) = row.fields
     # cardData -> A -> [0] -> B is the fourth segment, and its value is
     # printed as it stands rather than opened a fifth time.
-    assert one.label == "Card data → A [0] → B"
+    assert one.label == "Card data → A 1 → B"
     assert one.before == '{"c": "was"}'
     assert one.after == '{"c": "now"}'
 
 
-def test_fields_group_under_the_first_segment_of_their_path() -> None:
+def test_a_field_inside_a_value_sits_under_the_value() -> None:
     # One monster changed in `Details`, `Drops` and `Map data`, and its field
-    # lines all began with one of those three words. The word goes up once.
+    # lines all began with one of those three words. The word goes up once --
+    # as a line the others sit under, which is what a row that arrived has
+    # always done and what a row that changed used to say as a path.
     diff = diff_keyed(
         cards({"A0": {"cardData": {"x1": 1, "displayName": "was"}, "effect": "a"}}),
         cards({"A0": {"cardData": {"x1": 2, "displayName": "now"}, "effect": "b"}}),
     )
     (row,) = changelog.data_pages(diff)[0].rows
-    assert [(where, [one.label for one in lines]) for where, lines in row.groups] == [
-        # A field of the row itself, not of one of its values: no heading. It
-        # keeps the place the model's declaration order gives it.
-        ("", ["Effect"]),
-        ("Card data", ["Display name", "X1"]),
-    ]
+    effect, card = row.fields
+    # A field of the row itself, not of one of its values. It keeps the place
+    # the model's declaration order gives it.
+    assert (effect.label, effect.inside) == ("Effect", ())
+    assert card.label == "Card data"
+    assert [one.label for one in card.inside] == ["Display name", "X1"]
 
 
 def test_pages_group_under_the_category_the_repository_declares() -> None:
@@ -542,7 +548,7 @@ def test_the_terminal_rendering_does_not_print_what_is_inside_an_element() -> No
     row = _listed([], [drop])  # type: ignore[list-item]
     page = changelog.Page(kind="data", slug="X", title="X", rows=[row], changed=1)
     text = changelog_render.render_page(page)
-    assert "Elements [0]" in text
+    assert "Elements 1" in text
     assert "Coral5" in text  # inside the cut value, not as its own line
     assert not any(
         line.strip().startswith("Item:") for line in text.splitlines()
@@ -856,9 +862,11 @@ def test_saying_the_keys_are_items_does_not_resolve_any_name() -> None:
     assert SpecificItemRepo.key_namespace() is NameSource.ITEM
 
 
-def test_a_collapse_line_is_never_drawn_as_an_item() -> None:
-    # It is a sentence about a thousand rows, not the name of one, and putting
-    # it through an item's template asks the wiki for a picture of a sentence.
+def test_a_collapse_note_is_not_written_on_a_page() -> None:
+    # A page that will not show a thing does not comment on it. The note is a
+    # sentence about rows this page does not list -- the same rule the hidden
+    # count already goes by -- and it reaches the terminal, the markdown and
+    # the app, where those rows are shown.
     page = changelog.Page(
         kind="data",
         slug="SourceRepo",
@@ -868,5 +876,5 @@ def test_a_collapse_line_is_never_drawn_as_an_item() -> None:
         notes=(changelog.PageNote(text="**1528 rows changed only in Order.**", rows=1528),),
     )
     drawn = changes.page_text(page)
-    assert "ItemDisplay" not in drawn
-    assert "1528 rows changed only in Order." in drawn
+    assert "1528" not in drawn
+    assert "changed only in Order" not in drawn

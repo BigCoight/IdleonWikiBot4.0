@@ -383,6 +383,12 @@ def page_text(page: Page) -> str:
     A row that **arrived or vanished** keeps its heading whatever else it has.
     That it exists at all is the news, and the count of what was left out
     reaches the app and the terminal, which is where somebody would go asking.
+
+    **A collapse note is not written here either**, on the same rule as
+    `RowLine.hidden`: `19 rows changed only in Members. It rose by 3.` is a
+    remark about rows this page does not list, and a page that will not show a
+    thing does not comment on it. The note reaches the terminal, the markdown
+    and the app, where the rows it stands in for are shown.
     """
     changed = [one for one in page.rows if one.kind == "changed" and one.fields]
     removed = [one for one in page.rows if one.kind == "removed"]
@@ -392,9 +398,6 @@ def page_text(page: Page) -> str:
     left = _sections(page.title, changed, names)
     left += _table(f"{page.title} -- removed", removed, names)
     right = _sections(page.title, added, names)
-
-    for note in page.notes:
-        left += _bold(note.text, ROW)
 
     return OPEN + "==Changes==\n" + left + BETWEEN + "==New==\n" + right + CLOSE
 

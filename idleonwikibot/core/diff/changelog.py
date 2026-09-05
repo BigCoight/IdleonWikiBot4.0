@@ -105,6 +105,11 @@ PATH = " → "
 #: What a value that is not there on one side is shown as.
 ABSENT = "--"
 
+#: What the game writes in a text column it has nothing to put in. It is the
+#: game's space, so a column holding one and nothing else holds no answer --
+#: `Special type | _` was written on every enemy that has no special type.
+NOTHING = "_"
+
 #: The field every model gives the game's own id for a thing. **Never written on
 #: a page.** It is an address rather than a fact: where it is the row's key the
 #: heading already carries it, and where it is not, the same object carries the
@@ -586,7 +591,13 @@ def _worth_printing(value: Any) -> bool:
     **Only on a one-sided row.** A field that really moved to zero is a
     comparison -- ``50 -> 0`` is the whole news of a nerf -- and it goes down
     another path, where both sides are written whatever they are.
+
+    :data:`NOTHING` says nothing for the same reason a zero does: it is the
+    game's own empty, and `Special type` wrote it on every enemy that has
+    none.
     """
+    if isinstance(value, str) and value.strip() == NOTHING:
+        return False
     return bool(value)
 
 
@@ -624,9 +635,9 @@ def _value_lines(
         return [said]
     if depth < VALUE_DEPTH:
         if isinstance(before, dict) and isinstance(after, dict):
-            return _inside(label, before, after, depth, limit, here)
+            return _held(label, _inside(before, after, depth, limit, here))
         if isinstance(before, list) and isinstance(after, list):
-            return _elements(label, before, after, depth, limit, here)
+            return _held(label, _elements(before, after, depth, limit, here))
     was, now = _windowed(before, after, limit)
     return [
         FieldLine(
@@ -857,21 +868,38 @@ def _one_sided_list(
     here = within or _Within()
     named = [(_element_named(one, here), one) for one in elements]
     found = (
-        _one_value(name or f"[{index}]", one, gone, limit, here.headed(one))
+        _one_value(name or str(index + 1), one, gone, limit, here.headed(one))
         for index, (name, one) in enumerate(named)
     )
     return tuple(one for one in found if one is not None)
 
 
+def _held(label: str, inside: list[FieldLine]) -> list[FieldLine]:
+    """One field that holds things, as the line the things sit under.
+
+    **A container is a heading, not a path.** A row that arrived writes its
+    nested fields *under* the field that holds them and a row that changed used
+    to write them as `Castle Convene -> Active -> Cooldown`, so the same data
+    read two ways depending on which side of the patch it was on. This is the
+    changed side taking the arrived side's shape.
+
+    A container has no value of its own to write. Its two sides are whatever is
+    inside it, which is what the lines beneath say; every renderer already
+    refuses to print a container's own JSON when there are lines under it.
+    """
+    if not inside:
+        return []
+    return [FieldLine(label=label, before=ABSENT, after=ABSENT, inside=tuple(inside))]
+
+
 def _inside(
-    label: str,
     before: dict[str, Any],
     after: dict[str, Any],
     depth: int = 0,
     limit: int | None = VALUE_LIMIT,
     within: _Within | None = None,
 ) -> list[FieldLine]:
-    """A nested object, as the paths of the fields that moved inside it.
+    """A nested object, as the fields that moved inside it.
 
     A field the object's own model hides is skipped and counted here rather
     than further down: the recursion below would otherwise open it and report
@@ -891,27 +919,26 @@ def _inside(
             # moved from one name to another is a rename, which is news, and
             # the heading carries only the second half of it.
             continue
-        # A lifted field adds no segment: what is under it belongs to whatever
-        # this label already names.
-        where = label if here.lifts(key) else _under(label, words(key))
-        found.extend(_value_lines(where, was, now, depth + 1, limit, here.held(key)))
+        lines = _value_lines(words(key), was, now, depth + 1, limit, here.held(key))
+        if here.lifts(key):
+            # The block is the row, so what is inside it belongs to this level.
+            # A lifted field holding one value has nothing to raise and keeps
+            # its own line, which is the only place its label survives.
+            for line in lines:
+                found.extend(line.inside or (line,))
+            continue
+        found.extend(lines)
     return found
 
 
-def _under(label: str, name: str) -> str:
-    """One field's label inside another's, where there is another."""
-    return f"{label}{PATH}{name}" if label else name
-
-
 def _elements(
-    label: str,
     before: list[Any],
     after: list[Any],
     depth: int = 0,
     limit: int | None = VALUE_LIMIT,
     within: _Within | None = None,
 ) -> list[FieldLine]:
-    """A list, as the indices that moved.
+    """A list, as the elements that moved.
 
     Matched with :class:`SequenceMatcher` rather than position for position.
     "The game inserts rows mid-array" is this project's oldest comparison
@@ -942,8 +969,7 @@ def _elements(
         # one. An element nothing names keeps its index, which is then the whole
         # of what is known about where it sat.
         one = new if new is not None else old
-        name = _element_named(one, holds)
-        where = f"{label}{PATH}{name}" if name else f"{label} [{index}]"
+        where = _element_named(one, holds) or str(index + 1)
         found.extend(
             _value_lines(where, old, new, depth + 1, limit, holds.headed(one))
         )
@@ -1050,12 +1076,14 @@ def _joined(parent: str, child: str) -> str:
     """Two labels of a collapsed wrapper, as one.
 
     A label that repeats its parent is written once -- that is the whole of
-    `Drops` -> `Drops`. An index keeps the spacing a list already uses, so a
-    collapsed element reads `Grants [0]` and not `Grants -> [0]`.
+    `Drops` -> `Drops`. A position keeps the spacing a list already uses, so a
+    collapsed element reads `Grants 1` and not `Grants -> 1` -- and it keeps it
+    however many collapses have already run into that child, which is what
+    `A 1 -> B` is against `A -> 1 -> B`.
     """
     if child == parent:
         return parent
-    if child.startswith("["):
+    if child.partition(PATH)[0].isdigit():
         return f"{parent} {child}"
     return f"{parent}{PATH}{child}"
 

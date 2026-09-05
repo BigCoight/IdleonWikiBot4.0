@@ -459,6 +459,28 @@ renderer: false
   them. It counts a changed row where the page either lists it or has a collapse
   note standing in for it, which is what the note's own count was already for.
   `Item` reads **28**; the patch's changed total falls from 3,400 to **1,894**.
+- **The game's own empty is not a value.** A text column the game has nothing
+  to put in holds `_`, its space, and `Special type | _` was written on every
+  enemy that has no special type. It counts as nothing on a one-sided row for
+  the same reason a zero does.
+- **A position is a number, not an index.** `Elements [40]` reads as code;
+  `Elements 41` reads as a patch note. Counted from one, which is the rule the
+  numbered scalar lists already go by -- `[0]` is an array index and a reader
+  counting a list starts at the first.
+- **A page does not comment on what it will not show.** A collapse note --
+  `19 rows changed only in Members. It rose by 3.` -- stands in for rows the
+  page does not list, so on a page it is a remark about something a reader
+  cannot see. Same rule as `RowLine.hidden`, and like it the note still reaches
+  the terminal, the markdown and the app, where those rows are shown.
+- **A container is a heading, not a path.** A row that *arrived* wrote its
+  nested fields under the field holding them and a row that *changed* wrote
+  them as `Castle Convene -> Active -> Cooldown`, so the same data read two
+  ways depending on which side of the patch it fell. The changed side takes
+  the arrived side's shape: `Castle Convene`, then `Active`, then the stats.
+  `_inside` and `_elements` build the children and the field that holds them
+  becomes the line they sit under, which also gives the collapse and the lift
+  one shape to work on instead of two.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

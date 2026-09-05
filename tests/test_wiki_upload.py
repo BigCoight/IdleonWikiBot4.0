@@ -748,10 +748,10 @@ class TestAPageIsNotAScreen:
         assert "{{patchnote|Item| |Coral5|" in text
         assert "{{patchnote|Kind| |Item|" in text
 
-    def test_a_page_note_carries_no_markdown(self) -> None:
-        # `**1533 rows changed only in `Order`.**` renders as four asterisks and
-        # two backticks on a wiki. The sentence is the content; the emphasis is
-        # this project's terminal talking.
+    def test_a_page_does_not_comment_on_rows_it_does_not_list(self) -> None:
+        # The note stands in for rows the page left out, so on a page it is a
+        # remark about something a reader cannot see. It reaches the terminal,
+        # the markdown and the app, where those rows are shown.
         page = Page(
             kind="data",
             slug="SlabItemSortRepo",
@@ -760,9 +760,8 @@ class TestAPageIsNotAScreen:
             notes=(changelog.PageNote(text="**303 rows** changed only in `Order`.", rows=303),),
         )
         text = changes.page_text(page)
-        assert "**" not in text
-        assert "`" not in text
-        assert "303 rows changed only in Order." in text
+        assert "303" not in text
+        assert "changed only in" not in text
 
 
 def _moved(title: str, key: str, group: str = "") -> RowLine:

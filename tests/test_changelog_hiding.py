@@ -303,7 +303,7 @@ def test_a_list_of_objects_inside_a_field_opens_into_its_elements() -> None:
     )
     (drops,) = lines
     (first,) = drops.inside
-    assert first.label == "[0]"
+    assert first.label == "1"
     # And the number inside it is written positionally, like every other.
     assert [(one.label, one.after) for one in first.inside] == [
         ("Item", "COIN"),
@@ -459,15 +459,16 @@ def test_a_lifted_block_is_written_on_the_row() -> None:
     assert [one.label for one in lines] == ["Speed", "Defence", "Other"]
 
 
-def test_a_lifted_block_that_moved_loses_the_segment_too() -> None:
-    # A row that changed writes a nested field as a path, so the lift has to be
-    # asked as the label is made rather than afterwards.
+def test_a_lifted_block_that_moved_is_written_on_the_row_too() -> None:
+    # A changed row and an arrived one have to read the same way, so the lift
+    # is asked as the label is made rather than as a pass over the finished
+    # lines. Without it the block is a heading of its own on one side and not
+    # on the other.
     style = style_of_model(_Rowed, "Rowed")
-    lines = changelog._value_lines(
-        "",
-        {"speed": 3, "defence": 1},
-        {"speed": 4, "defence": 1},
-        within=changelog._Within(style.within("details")),
+    lines = changelog._inside(
+        {"details": {"speed": 3, "defence": 1}, "other": "same"},
+        {"details": {"speed": 4, "defence": 1}, "other": "same"},
+        within=changelog._Within(style),
     )
     assert [one.label for one in lines] == ["Speed"]
 
@@ -509,10 +510,10 @@ def test_a_wrapper_whose_child_is_named_keeps_both_names() -> None:
             label="Grants",
             before=changelog.ABSENT,
             after=changelog.ABSENT,
-            inside=(changelog.FieldLine(label="[0]", before="", after="one"),),
+            inside=(changelog.FieldLine(label="1", before="", after="one"),),
         ),)
     )
-    assert line.label == "Grants [0]"
+    assert line.label == "Grants 1"
     assert line.after == "one"
 
 
