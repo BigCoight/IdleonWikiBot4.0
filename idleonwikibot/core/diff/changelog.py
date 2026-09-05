@@ -73,11 +73,11 @@ from idleonwikibot.core.diff.subjects import (
 )
 from idleonwikibot.core.diff.whole import MarkedRow, flatten
 
-# Reached across for deliberately. `values.number` is a leaf that writes a
-# number positionally, and its second stated reason is this one: a reader
-# comparing a page against the last should see a number that changed rather
-# than a notation that did. One rule written twice is two rules.
-from idleonwikibot.core.wiki.values import number
+# Reached across for deliberately. `values` is where this project decides how
+# a number is written, and one rule written twice is two rules. `reading` is the
+# changelog's half of it: positional while that is still the shorter truth, and
+# a power of ten past the point where a double stops holding every digit.
+from idleonwikibot.core.wiki.values import reading
 
 #: How much of one value is shown before it is cut. A description field runs to
 #: a paragraph, and a changelog that wraps is a changelog nobody finishes.
@@ -465,11 +465,15 @@ def _text(value: Any) -> str:
         return ABSENT
     if _scalars(value):
         return _numbered(value)
-    if isinstance(value, float):
-        # `1e-07` is the drop chance of a thing that falls once in ten million,
-        # and a reader shown that is being shown the notation Python happened to
-        # print. Written out positionally, as the wiki's own drop tables are.
-        return number(value)
+    if isinstance(value, bool):
+        # Before the number check: a bool is an int in Python, and `True`
+        # through a number writer is `1`.
+        return str(value)
+    if isinstance(value, (int, float)):
+        # `1e-07` is Python's notation rather than a reading, and
+        # `1999999999999999891150461974085632` is the double's rather than the
+        # game's -- it wrote `2e33`. Both ends go through one writer.
+        return reading(value)
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     return " ".join(text.split())
 

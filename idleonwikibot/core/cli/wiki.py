@@ -266,17 +266,21 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         return fail(error)
 
     mode = AT_THE_TIME
-    if args.rebuild or (
-        old.entry.format_version != new.entry.format_version and not args.at_the_time
-    ):
+    if not args.at_the_time:
         # A changelog page is published, so an unlike-for-unlike comparison is
         # worse here than in the terminal: a reader has no way to tell our own
         # models moving from the game moving, and the page does not say. On
         # 1.19b -> 1.20 that was 9,243 of 29,895 field lines and 29 whole pages.
+        #
+        # **Always, rather than only when the format numbers differ.** They are
+        # assigned at merge, so two captures inside one release compared equal
+        # and the pages were built from whatever each recorded at the time --
+        # which is how three readings of 1.20 -> 1.20d disagreed with each other
+        # in one afternoon. The re-derivation cache is keyed on the deriving
+        # source, so this costs nothing on a run where nothing moved.
         print(
-            f"  {old.label} was written at format {old.entry.format_version} and "
-            f"{new.label} at {new.entry.format_version}; re-deriving both so the "
-            f"pages are about the game"
+            f"  re-deriving {old.label} and {new.label} with today's code, so "
+            f"the pages are about the game"
         )
         try:
             old, new = rederive_pair(

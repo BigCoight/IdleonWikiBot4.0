@@ -31,7 +31,7 @@ from typing import Any, Protocol
 
 from pydantic import ValidationError
 
-from idleonwikibot.core.wiki.values import number
+from idleonwikibot.core.wiki.values import number, reading
 from idleonwikibot.models.common.component import Component
 from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.enemy.drop import Drop
@@ -139,7 +139,7 @@ def _talent_index(quantity: int) -> int:
 
 def _quantity(drop: Drop) -> str:
     """``1100000x `` where a drop gives many, and nothing where it gives one."""
-    return f"{number(drop.quantity)}x " if float(drop.quantity) != 1 else ""
+    return f"{reading(drop.quantity)}x " if float(drop.quantity) != 1 else ""
 
 
 def _chance(drop: Drop) -> str:
@@ -152,7 +152,7 @@ def _chance(drop: Drop) -> str:
     a decimal point to say so.
     """
     odds = float(drop.chance)
-    return "" if odds in (0.0, 1.0) else f" ({number(drop.chance)})"
+    return "" if odds in (0.0, 1.0) else f" ({reading(drop.chance)})"
 
 
 def drop_said(drop: Drop, names: Names) -> Subject:
@@ -171,6 +171,10 @@ def drop_said(drop: Drop, names: Names) -> Subject:
         return Subject(
             said=f"{said}{chance}",
             shown=said,
+            # **Positional, unlike the sentence above it.** This is not read,
+            # it is handed to `Coindisplay`, which works out the denominations
+            # the amount comes to -- and a power of ten is not a number that
+            # template can do arithmetic on.
             argument=number(drop.quantity),
             kind=SubjectKind.Coins,
         )
@@ -210,7 +214,7 @@ def component_said(part: Component, names: Names) -> Subject:
     if part.kind is ComponentKind.Item:
         shown = names.item_name(part.item)
         return Subject(
-            said=shown if part.quantity < 0 else f"{number(part.quantity)}x {shown}",
+            said=shown if part.quantity < 0 else f"{reading(part.quantity)}x {shown}",
             shown=shown,
             kind=SubjectKind.Item,
         )
@@ -218,7 +222,7 @@ def component_said(part: Component, names: Names) -> Subject:
     return Subject(
         said=reference
         if part.quantity < 0
-        else f"{number(part.quantity)}x {reference}"
+        else f"{reading(part.quantity)}x {reference}"
     )
 
 
@@ -244,7 +248,7 @@ def scaling_said(curve: Scaling, names: Names) -> Subject:
     x1, x2 = float(curve.x1 or 0), float(curve.x2 or 0)
     if is_known(curve.func):
         return Subject(said=f"{describe(curve.func, x1, x2)} ({curve.func})")
-    return Subject(said=f"{curve.func}({number(x1)}, {number(x2)})")
+    return Subject(said=f"{curve.func}({reading(x1)}, {reading(x2)})")
 
 
 #: Which models say themselves in one sentence, and how. A model is here only

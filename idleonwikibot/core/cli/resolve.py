@@ -22,9 +22,10 @@ kept it.
 
 That is why :func:`bundle_for` and :func:`sections_for` are separate functions
 rather than one. `bundle_for` can always deliver, from the archive, for all 49
-captures. `sections_for` cannot, and it says exactly which command rebuilds what
-is missing rather than silently spending minutes re-extracting behind a progress
-bar that claims to be doing something else.
+captures. `sections_for` cannot, and where it can rebuild what is missing or
+outdated it does -- announced first, in the bordered block below, never behind a
+progress bar claiming to be doing something else. Where it cannot, it names the
+command that would.
 
 ## Bare means the newest capture, and the command says which
 
@@ -45,10 +46,14 @@ a line nobody reads is strictly worse than leaving the refusal alone.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from idleonwikibot.core.derivation import extracting
+from idleonwikibot.core.extract.pak import Pak
+from idleonwikibot.core.extract.runner import MANIFEST, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, load_bundle
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
 
@@ -58,11 +63,12 @@ RULE = 74
 
 
 class NotExtracted(Exception):
-    """The build is captured, but its sections were never extracted or were deleted.
+    """The sections are not there and nothing archived can rebuild them.
 
-    Carries the command that rebuilds them. Raised rather than worked around:
-    re-extracting silently would turn a one-second failure into a several-minute
-    success at a moment nobody asked for it.
+    Carries the command that would produce them. Narrower than it was: a build
+    whose bundle *is* archived is now re-extracted rather than refused, so what
+    reaches here is the case where the answer is "that build is gone" rather
+    than "run one command".
     """
 
 
@@ -244,6 +250,46 @@ def bundle_for(
     )
 
 
+def _outdated(directory: Path) -> str | None:
+    """How a directory of sections is behind today's code, or None if it is not.
+
+    Read from the manifest the extraction writes beside its output. A directory
+    with no manifest, or one recording nothing, is treated as **unknown rather
+    than current** -- assuming otherwise is what costs a reader a wrong number,
+    where assuming this way costs one extraction.
+    """
+    manifest = directory / MANIFEST
+    if not manifest.is_file():
+        return "records nothing about what extracted it"
+    try:
+        found = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "has a manifest that cannot be read"
+    was, now = found.get("derived_by"), extracting()
+    if was == now:
+        return None
+    return f"was extracted by {was or '(unrecorded)'} and this code is {now}"
+
+
+def _extract_again(archive: Archive, found: ArchivedVersion, directory: Path) -> None:
+    """Rebuild one directory of sections from the capture's archived bundle.
+
+    The pak is passed where the archive has one: without it the numbered assets
+    lose their names, and a rebuild that quietly drops them would be a second,
+    subtler version of the staleness this exists to end.
+    """
+    entry = found.entry
+    source = BundleSource(
+        data=archive.read_bundle(entry.sha256),
+        origin=f"the archived bundle for {found.label}",
+        sha256=entry.sha256,
+        build_id=entry.steam_build,
+    )
+    pak_path = archive.pak_path(entry.sha256)
+    pak = Pak(data=pak_path.read_bytes(), origin=str(pak_path)) if pak_path.is_file() else None
+    extract_bundle(source, directory.name, directory.parent, pak=pak)
+
+
 def sections_for(
     archive: Archive, label: str | None, sections_root: Path
 ) -> tuple[Path, Resolution]:
@@ -252,20 +298,47 @@ def sections_for(
     The archive resolves the *name* -- so a typo is caught and a bare command
     gets the newest capture -- but the *input* is still
     ``generated/sections/<label>/``, because raw sections are the one thing a
-    capture does not hold. **Re-extracting silently is not the alternative**:
-    `export` already takes minutes over 150 repositories, and a run that quietly
-    does a different job first is a progress bar lying by omission.
+    capture does not hold.
+
+    **A build is always read at the shape today's code gives it.** A directory
+    extracted by different extracting code is rebuilt here before it is handed
+    over, because the alternative is what actually happened: a branch that had
+    changed a model published a patch note about the game from artefacts made
+    before the change, three times in one afternoon, each time with a line
+    saying it had read the cache.
+
+    That reverses this function's older rule -- *a run that quietly does a
+    different job first is a progress bar lying by omission* -- and keeps the
+    half of it that was right. Nothing here is quiet: the rebuild is announced
+    in the same block a fallback is announced in, before it starts, saying what
+    made the directory and what is being run instead.
 
     Raises:
-        NotExtracted: If the directory is not there. The message names the
-            command that produces it, and says whether the archive can supply
-            the bundle to produce it *from* -- which is the difference between
-            "run one command" and "that build is gone".
+        NotExtracted: If the directory is not there and **nothing archived can
+            rebuild it**, which is the difference between "this takes a minute"
+            and "that build is gone".
         MissingArtefact: If no label was given and the archive is empty.
     """
     found, resolution = resolve(archive, label)
     directory = sections_root / resolution.label
     if directory.is_dir():
+        if (stale := _outdated(directory)) is None:
+            return directory, resolution
+        if found is None or not archive.has_bundle(found.entry.sha256):
+            # Nothing to rebuild from, so the old shape is all there is. Said
+            # out loud rather than raised: refusing would leave a reader with
+            # nothing where they could have had something, clearly labelled.
+            warn(
+                f"{directory} {stale}, and no archived bundle can rebuild it, "
+                f"so it is being read as it stands."
+            )
+            return directory, resolution
+        warn(
+            f"{directory} {stale}.\n"
+            f"Re-extracting it from the archived bundle first, so this run "
+            f"reads the build at the shape today's code gives it."
+        )
+        _extract_again(archive, found, directory)
         return directory, resolution
 
     if found is not None and archive.has_bundle(found.entry.sha256):

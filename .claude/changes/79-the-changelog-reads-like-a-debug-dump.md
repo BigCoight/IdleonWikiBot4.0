@@ -636,6 +636,54 @@ renderer: false
   again, under a heading that was already the name. Hidden on `BaseItem`,
   because the model that owns a field is the one that declares.
 
+- **A very large or very small number is written as a power of ten.** The
+  game's own source says `2e33` for the Ancientfish's health; parsed to a double
+  and printed as an integer that is `1999999999999999891150461974085632`, which
+  is 34 digits of precision the game never gave. Past `2**53` a double cannot
+  hold every digit, so `values.reading` writes `2x10^33` there -- **125 of the
+  export's 169,796 numbers**, all monster health, sell prices and the costs of
+  upgrades, meals and bribes. And below a millionth, where a positional number
+  is leading zeros a reader counts: **991 numbers, every one a drop chance**,
+  down to `1e-9`.
+
+  **`values.number` is unchanged and still writes an entity page.** Its stated
+  reason holds there and not here: the wiki's templates do arithmetic on a drop
+  chance, and there is a previous version of that page to compare against. A
+  changelog line is neither -- it *is* the comparison, with both sides on the
+  line. `{{Coindisplay}}`'s argument stays positional for the same reason, while
+  the sentence beside it reads.
+
+- **An NPC's placement stops being a patch note.** `derived_maps` is worked out
+  here from the game's data and `NpcPlace.evidence` records what the working
+  rested on, so `Bort` gaining `Blunder Hills` with `Evidence: actor` reported
+  this project's inference as the game's news. Still exported, and its
+  disagreement with `head.location` is still the finding it was written to be.
+
+- **A build is always read at the shape today's code gives it.** The two version
+  counters are assigned at merge, so on a branch they never move and every
+  artefact is served from before the branch's own changes -- silently, with a
+  line saying the cache was read. That is what put 25 stale pages of
+  `Changelog/1.20` on the wiki, and it went on to make three readings of
+  1.20 -> 1.20d disagree with each other in one afternoon.
+
+  `core/derivation.py` fingerprints the deriving source, in two scopes: what
+  decides a directory of sections (`core/extract` and `overrides`) and what
+  decides a whole re-derivation (those plus the models, the repositories and the
+  two writers). A model changing must not cost a re-extraction of 51 captures.
+  It reads 819 files in 171 ms.
+
+  Three things follow. A re-derivation records it and is rebuilt when it has
+  moved. `sections_for` **re-extracts rather than refusing**, announced in the
+  block a fallback is announced in, before it starts; `NotExtracted` now means
+  only that nothing archived can rebuild them. And `wiki-changes` re-derives
+  **every** run rather than only when the format numbers differ, which is how
+  two captures inside one release were being compared as each recorded itself.
+
+  This reverses two decisions recorded in those modules' own docstrings, and
+  both docstrings now say so and why. The half of the old rule that was right --
+  *a run that quietly does a different job first is a progress bar lying by
+  omission* -- is kept in full: nothing here is quiet.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

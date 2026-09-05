@@ -159,6 +159,10 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
     # is still not a reason -- 1,528 rows moving one field collapse into a
     # sentence instead.
     #
+    # `NpcRepo` is the second kind: `derived_maps` is worked out here from the
+    # game's data and carries the evidence it was worked out from, so a note
+    # saying an NPC gained a map reports our inference as the game's news.
+    #
     # A style is built over a model *and its subclasses*, so `SpecificItemRepo`
     # appears on both lists: `CardItem.cardData` is hidden and the root model
     # `BaseItem` never declared it.
@@ -174,6 +178,7 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
         "ItemRepo",
         "ItemSetRepo",
         "MonsterRepo",
+        "NpcRepo",
         "SpecificItemRepo",
         "SushiRepo",
         "TalentDetailRepo",
@@ -476,7 +481,7 @@ def test_an_element_one_side_only_has_shows_its_own_fields() -> None:
         ("Item", "--", "Coral5"),
         # Positionally, never `2e-09`: a reader comparing this page against the
         # last should see a number that changed rather than a notation that did.
-        ("Chance", "--", "0.000000002"),
+        ("Chance", "--", "2x10^-9"),
         ("Quantity", "--", "1"),
         ("Kind", "--", "Item"),
     ]
@@ -491,7 +496,7 @@ def test_a_removed_element_shows_what_it_was() -> None:
     (one,) = row.fields
     assert [(x.label, x.before, x.after) for x in one.inside] == [
         ("Item", "Coral5", "--"),
-        ("Chance", "0.000000002", "--"),
+        ("Chance", "2x10^-9", "--"),
     ]
 
 

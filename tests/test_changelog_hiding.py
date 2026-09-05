@@ -304,10 +304,11 @@ def test_a_list_of_objects_inside_a_field_opens_into_its_elements() -> None:
     (drops,) = lines
     (first,) = drops.inside
     assert first.label == "1"
-    # And the number inside it is written positionally, like every other.
+    # And the number inside it is a power of ten, because a millionth is where
+    # counting leading zeros stops being something a reader does at a glance.
     assert [(one.label, one.after) for one in first.inside] == [
         ("Item", "COIN"),
-        ("Chance", "0.0000001"),
+        ("Chance", "1x10^-7"),
     ]
 
 
@@ -642,13 +643,13 @@ def test_a_card_is_named_by_the_card_and_not_by_the_item_table() -> None:
     said = drop_said(
         Drop(item="CardsZ27", chance=1e-07, quantity=1, kind=DropKind.Card), _Cards()
     )
-    assert said.said == "Verminous Card (0.0000001)"
+    assert said.said == "Verminous Card (1x10^-7)"
     assert said.shown == "Verminous Card"
 
 
 @pytest.mark.parametrize(
     ("chance", "written"),
-    [(0, ""), (1, ""), (0.5, " (0.5)"), (1e-07, " (0.0000001)"), (2, " (2)")],
+    [(0, ""), (1, ""), (0.5, " (0.5)"), (1e-07, " (1x10^-7)"), (2, " (2)")],
 )
 def test_odds_that_say_nothing_are_not_written(chance: float, written: str) -> None:
     # Zero and one are not odds. A coin's chance is 0 because coins are not
@@ -741,3 +742,47 @@ def test_a_curve_nobody_has_read_is_written_as_the_game_writes_it() -> None:
 
     said = scaling_said(Scaling(func="addDECAY", x1=1, x2=0), UNRESOLVED).said
     assert said == "addDECAY(1, 0)"
+
+
+def test_a_number_past_a_doubles_reach_is_a_power_of_ten() -> None:
+    # The game's own source says `2e33` for the Ancientfish's health. Parsed to
+    # a double and printed as an integer that is 34 digits, every one past the
+    # 16th an artefact of the parse rather than anything the game wrote.
+    from idleonwikibot.core.wiki.values import reading
+
+    assert reading(2e33) == "2x10^33"
+    assert reading(1999999999999999891150461974085632) == "2x10^33"
+    assert reading(2.5e19) == "2.5x10^19"
+
+
+def test_a_chance_too_small_to_count_zeros_is_a_power_of_ten() -> None:
+    # 991 numbers in the export are smaller than a millionth and every one of
+    # them is a drop chance, down to `1e-9`. At a millionth and above the zeros
+    # can still be taken in at a glance, so that is where the line sits.
+    from idleonwikibot.core.wiki.values import reading
+
+    assert reading(2e-9) == "2x10^-9"
+    assert reading(0.000001) == "0.000001"
+    assert reading(0.001) == "0.001"
+
+
+def test_a_template_argument_stays_positional() -> None:
+    # `Coindisplay` works out which denominations an amount comes to, so what
+    # it is handed has to be a number it can do arithmetic on -- unlike the
+    # sentence beside it, which is only ever read.
+    from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models.enemy.drop import Drop
+    from idleonwikibot.models.enums.drop_kind import DropKind
+
+    coin = Drop(item="COIN", chance=0, quantity=1100000, kind=DropKind.Coin)
+    assert drop_said(coin, UNRESOLVED).argument == "1100000"
+
+
+def test_an_npcs_placement_is_ours_and_is_not_a_patch_note() -> None:
+    # `derived_maps` is worked out here from the game's data and `evidence`
+    # records what the working rested on. A note saying an NPC gained a map
+    # with `Evidence: actor` reports this project's inference as the game's
+    # news. Still exported; just not published as a change.
+    from idleonwikibot.models.npc.npc import Npc
+
+    assert "derived_maps" in Npc.meta("hide", ())
