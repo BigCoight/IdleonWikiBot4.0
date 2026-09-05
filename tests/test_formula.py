@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import pytest
 
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.formula import (
     DEFAULT_SAMPLE_LEVELS,
-    Bonus,
     UnknownFormula,
     describe,
     evaluate,
@@ -119,19 +119,35 @@ class TestDescriptions:
         assert describe("bigBase", 10.0, 0.25) == "10 base, plus 0.25 per level"
 
 
-class TestBonus:
-    def test_renders_into_the_effect_slot(self) -> None:
+class TestScaling:
+    """What `formula.Bonus` used to answer, asked of the model that holds it.
+
+    `Bonus` said in its own docstring that it "attaches to any model carrying
+    func/x1/x2", which is what `Scaling` is -- except that a `Model` can be a
+    field, be diffed, be presented and be exported, and a frozen dataclass held
+    by nothing can do none of those. Nothing but this file ever imported it.
+    """
+
+    def test_fills_the_effect_slot(self) -> None:
         # The game marks the substitution point with "{".
-        bonus = Bonus("decay", 60, 100)
-        assert bonus.render("+{% Total Accuracy", 100) == "+30% Total Accuracy"
+        curve = Scaling(func="decay", x1=60, x2=100)
+        assert curve.filled("+{% Total Accuracy", 100) == "+30% Total Accuracy"
 
     def test_only_the_first_slot_is_filled(self) -> None:
-        bonus = Bonus("add", 1, 0)
-        assert bonus.render("+{ and { again", 5) == "+5 and { again"
+        curve = Scaling(func="add", x1=1, x2=0)
+        assert curve.filled("+{ and { again", 5) == "+5 and { again"
 
     def test_description_delegates(self) -> None:
-        assert Bonus("decay", 60, 100).description.startswith("approaches 60")
+        curve = Scaling(func="decay", x1=60, x2=100)
+        assert curve.description.startswith("approaches 60")
 
     def test_sample_uses_string_keys_for_json(self) -> None:
-        sampled = Bonus("add", 1, 0).sample(DEFAULT_SAMPLE_LEVELS)
+        sampled = Scaling(func="add", x1=1, x2=0).sample(DEFAULT_SAMPLE_LEVELS)
         assert sampled == {"1": 1, "10": 10, "25": 25, "50": 50, "100": 100}
+
+    def test_an_empty_curve_answers_rather_than_raising_on_its_arguments(self) -> None:
+        # The field is optional on every model that holds it, so a row the game
+        # left blank arrives as a curve with no coefficients rather than as no
+        # curve at all. `add(0, 0)` is 0 at every level, which is what the game
+        # does with it.
+        assert Scaling(func="add").at(10) == 0

@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.models.base import Model, column, held
+from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models.types import DisplayText
 
 
 class ArcadeBonus(Model):
     """One ArcadeBonus row."""
 
     effect: DisplayText = column(0)
-    x1: Numeric = column(1)
-    x2: Numeric = column(2)
-    func: DisplayText = column(3)
+    #: How the bonus grows with the level of the arcade upgrade: the game's own
+    #: function and the two arguments it takes. Columns 1, 2 and 3, gathered
+    #: rather than spread, because what a coefficient means depends on which
+    #: function is beside it.
+    scaling: Scaling | None = held(x1=1, x2=2, func=3)
     type: DisplayText = column(4)
     lvl_up_text: DisplayText = column(5)
 

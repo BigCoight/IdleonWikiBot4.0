@@ -6,6 +6,7 @@ from typing import Self
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.common.component import Component, component_for
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.item.definition import ItemDefinition
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.bonus_item import BonusItem
@@ -26,9 +27,11 @@ class StampData(Model):
     """
 
     effect: str
-    function: str
-    x1: Numeric
-    x2: Numeric
+    #: How the bonus grows with the stamp's level: the game's own function and
+    #: the two arguments it takes. `{{stampdata}}` publishes them as `ftype=`,
+    #: `x1=` and `x2=` -- together, and naming neither coefficient -- which is
+    #: the same answer `{{Bubble}}` gives for a bubble's.
+    scaling: Scaling | None = None
     upgrade_interval: Numeric
     material: Component
     start_value: Numeric
@@ -40,7 +43,7 @@ class StampData(Model):
     i12: Numeric
 
     def render(self) -> str:
-        return f"{self.effect} ({self.function})"
+        return f"{self.effect} ({self.scaling.func if self.scaling else ''})"
 
 
 class StampItem(BonusItem):
@@ -110,9 +113,11 @@ class StampItem(BonusItem):
         return StampData.model_validate(
             {
                 "effect": values[0],
-                "function": values[1],
-                "x1": values[2],
-                "x2": values[3],
+                "scaling": {
+                    "func": values[1],
+                    "x1": values[2],
+                    "x2": values[3],
+                },
                 "upgrade_interval": values[4],
                 # The material is named without a quantity: how many are needed
                 # is the curve's job, not the row's.

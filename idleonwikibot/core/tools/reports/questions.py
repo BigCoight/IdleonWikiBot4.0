@@ -832,6 +832,7 @@ def render_public(
     blocks: list[StripedBlock] | None = None,
     kinds: list[ActorPicture] | None = None,
     unreached: list[UnreachedRow] | None = None,
+    curves: list[UnreadCurve] | None = None,
 ) -> str:
     """The document sent to the game's developer.
 
@@ -856,6 +857,7 @@ def render_public(
         *_striped_block_question(blocks or []),
         *_actor_picture_question(kinds or []),
         *_unreached_row_question(unreached or []),
+        *_unread_curve_question(curves or []),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -864,6 +866,133 @@ def render_public(
             f"The public question list uses this project's own vocabulary: {bad}"
         )
     return text
+
+
+@dataclass(frozen=True, slots=True)
+class UnreadCurve:
+    """A growth function named in a table that nothing here can evaluate.
+
+    The game grows most bonuses along a named function and two arguments, and
+    `_customBlock_ArbitraryCode5Inputs` has thirteen branches for them. A name
+    outside those thirteen is either a branch somewhere else in the code or a
+    word doing a different job entirely, and the two want different answers.
+    """
+
+    table: str
+    column: int
+    #: The function names nothing evaluates, and how many rows carry each.
+    names: dict[str, int]
+    #: Rows of the same table whose function *is* one of the thirteen.
+    read: int
+
+    @property
+    def unread(self) -> int:
+        return sum(self.names.values())
+
+
+def _curve_columns() -> dict[str, int]:
+    """Which shipped table holds a growth function, and in which column.
+
+    **Derived from the models, never listed here.** Each model already declares
+    the column its function comes from -- as one of `held_columns`, or as a
+    plain column where the three are still separate -- and each repository
+    declares the tables it reads. Writing the pairs out by hand is how a
+    question ends up asked about the wrong column, which is what a first
+    attempt at this did: it asked about column 3 of `ButtonTasks`, which holds
+    a rate, and the function is in column 2.
+
+    A repository reading several tables is addressed by the first, which is the
+    one its rows come from in every case here.
+    """
+    from idleonwikibot.repos.registry import all_repositories
+
+    found: dict[str, int] = {}
+    for repository in all_repositories():
+        model = repository.model_class()
+        held = getattr(model, "held_columns", {}) or {}
+        columns = getattr(model, "columns", {}) or {}
+        where = held.get("scaling", {}).get("func")
+        if where is None:
+            named = [
+                name
+                for name in ("func", "scaling", "function", "family_scaling")
+                if name in columns
+            ]
+            where = columns[named[0]] if named else None
+        if where is not None and repository.sections:
+            found[repository.sections[0]] = int(where)
+    return found
+
+
+def unread_curves(version: str, root: Path = SECTIONS) -> list[UnreadCurve]:
+    """Every table naming a growth function nothing can evaluate.
+
+    Read from the shipped sections, so the question is addressed the way every
+    other question here is: a table the game ships and a column of it.
+
+    **A column holding numbers is not asked about**, however its field was
+    named here: see the note below on `CardSets`.
+    """
+    from idleonwikibot.models import formula
+
+    found: list[UnreadCurve] = []
+    for table, column in sorted(_curve_columns().items()):
+        path = root / version / f"{table}.json"
+        if not path.is_file():
+            continue
+        try:
+            rows = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        names: Counter[str] = Counter()
+        read = 0
+        for row in rows if isinstance(rows, list) else []:
+            if not isinstance(row, list) or len(row) <= column:
+                continue
+            said = str(row[column])
+            if formula.is_known(said):
+                read += 1
+            elif not _is_number(said):
+                # **A number is not a function name.** `CardSets` has a column
+                # this project called `scaling` that holds 2, 5, 6 and 10 --
+                # a count of something, in a field whose name promised a curve.
+                # Asking about it would be asking the game's own developer to
+                # explain a word this project chose.
+                names[said] += 1
+        if names:
+            found.append(
+                UnreadCurve(table=table, column=column, names=dict(names), read=read)
+            )
+    return found
+
+
+def _unread_curve_question(curves: list[UnreadCurve]) -> list[str]:
+    """What the growth functions nothing recognises are."""
+    if not curves:
+        return []
+    total = sum(one.unread for one in curves)
+    lines = [
+        "",
+        "## 10. What are these growth functions?",
+        "",
+        f"**{total}** rows name a growth function that is not one of the "
+        f"thirteen `_customBlock_ArbitraryCode5Inputs` has a branch for. Each "
+        f"is either a branch somewhere else, or a word in that column that is "
+        f"not a growth function at all. Positions count from 0.",
+        "",
+    ]
+    for one in curves:
+        said = ", ".join(
+            f"`{name}` on {count}" for name, count in sorted(one.names.items())
+        )
+        tail = (
+            f"; {one.read} row(s) of the same column name one of the thirteen"
+            if one.read
+            else "; no row of this column names one of the thirteen"
+        )
+        lines.append(f"- {one.table} column {one.column} -- {said}{tail}")
+    lines.append("")
+    return lines
 
 
 def _public_preamble(version: str) -> list[str]:
@@ -1300,6 +1429,7 @@ def main() -> None:
     blocks = striped_blocks(args.version)
     kinds = actor_pictures(args.version)
     unreached = unreached_rows(args.version)
+    curves = unread_curves(args.version)
 
     public = render_public(
         containers,
@@ -1312,6 +1442,7 @@ def main() -> None:
         blocks,
         kinds,
         unreached,
+        curves,
     )
     internal = render_internal(containers, ragged, columns, args.version)
 

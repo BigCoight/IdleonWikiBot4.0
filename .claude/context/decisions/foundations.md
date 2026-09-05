@@ -1480,3 +1480,56 @@ The same rule reaches `RowStyle.name_of`, which already refused a name that was
 the key spelled back. A placeholder is the same fault twice over -- it identifies
 278 things at once, and it looks like a name while doing it, where the id at
 least identifies one.
+
+## A curve and its two arguments are one field, wherever the game writes them
+
+Task 79 did this for `Bubble`; task 83 did the other six. **326 rows across six
+repositories** whose function `formula.is_known` reads: `SpecificItemRepo` 128,
+`ArcadeBonusRepo` 72, `PostOfficeUpgradesRepo` 72, `ChapterRepo` 20,
+`GuildBonusRepo` 18, `DungeonPassiveRepo` 16. Every count is the same before and
+after, and 7 of 177 exported files moved -- the six, plus `ItemRepo`, which
+carries the stamp's block.
+
+The reason is not tidiness: `x2` is a rate under `add` and an interval under
+`intervalAdd`, so a coefficient named apart from its function carries a meaning
+the game does not give it. **The wiki says the same twice**: `{{Bubble}}` takes
+`|x1= |x2= |func=` and `{{stampdata}}` takes `|ftype= |x1= |x2=`, both keeping
+the three together and naming neither coefficient.
+
+**Three columns are gathered by a declaration, not by the repository.**
+`held(x1=1, x2=2, func=3)` sits beside `column()` and says which positions a
+nested model's own fields come from; `from_row` assembles it, and
+`expected_width` counts those columns as required like any other. The
+alternative was six repositories each building the model by hand after the fact,
+which is the same edit written six times and forgotten once.
+
+**`ChapterBonus`'s `x3`-`x6` are not the curve** and stay as they are, and
+**Group C is not converted**: 3,196 rows across 52 repositories carry `x1`, `x2`
+and upward with nothing naming a function, and calling one a curve is the
+invented meaning the whole exercise refuses.
+
+## `Scaling` is the curve, and `formula.Bonus` is gone
+
+`Bonus` was a frozen dataclass whose own docstring claimed it *"attaches to any
+model carrying func/x1/x2"* -- which is what `Scaling` is, except that a `Model`
+can be a field, be diffed, be presented and be exported, and a dataclass held by
+nothing can do none of those. **Nothing but its own tests ever imported it.**
+
+`Scaling` took all four of its methods: `at`, `description`, `sample`, and the
+effect substitution as `filled`, renamed because `render` already means *this
+model, said in one line* and the two answer different questions. `formula`'s
+`_number` became `number` for the one caller now outside it.
+
+## `Meta.leaf` is not declared on `Scaling`, because the key does nothing
+
+Task 83 was asked to settle whether a changed curve should print as one line
+rather than three. It already does, and not because of this key: `SAID` in
+`core/diff/subjects.py` gives `Scaling` a sentence, so the line reads
+`approaches 60, half of it at level 100 (decay)`.
+
+Measured rather than reasoned: the rendered line is **byte-identical** with
+`leaf = True` declared and without it, because `Model.is_leaf()` is called by
+nothing but its own two tests. Declaring it would have recorded an intent that
+the next reader would take for a mechanism. **27 declarations across 26 models
+are in the same position** -- written up with no number in
+`.claude/tasks/meta-leaf-is-declared-and-read-nowhere.md`.

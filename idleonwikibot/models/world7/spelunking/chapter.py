@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.base import Model, held
 from idleonwikibot.models.base import column as at
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -11,10 +12,15 @@ class ChapterBonus(Model):
     """One bonus line inside a chapter."""
 
     name: DisplayText = at(0)
-    x1: Numeric = at(1)
-    x2: Numeric = at(2)
-    #: `add` or `decay` -- how the bonus scales. The game's own word.
-    scaling: DisplayText = at(3)
+    #: How the bonus grows with its level: the game's own function and the two
+    #: arguments it takes. Gathered rather than spread across three fields,
+    #: because what a coefficient means depends on the function beside it --
+    #: `x2` is a rate under `add` and an interval under `intervalAdd`.
+    #:
+    #: **`x3` to `x6` below are not part of it.** Only columns 1, 2 and 3 are
+    #: the curve; the other four are something else the game writes on the same
+    #: row, and they stay as they are until something says what they are.
+    scaling: Scaling | None = held(x1=1, x2=2, func=3)
     x3: Numeric = at(4)
     x4: Numeric = at(5)
     x5: Numeric = at(6)

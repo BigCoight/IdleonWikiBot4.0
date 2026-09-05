@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.base import Model, held
 from idleonwikibot.models.base import column as at
-from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models.types import DisplayText
 
 
 class DungeonPassive(Model):
@@ -15,10 +16,11 @@ class DungeonPassive(Model):
     """
 
     effect: DisplayText = at(0)
-    x1: Numeric = at(1)
-    x2: Numeric = at(2)
-    #: `decay`, `add` and friends -- the game's own word for how the bonus scales.
-    scaling: DisplayText = at(3)
+    #: How the bonus grows with its level: the game's own function and the two
+    #: arguments it takes. Gathered rather than spread across three fields,
+    #: because what a coefficient means depends on the function beside it --
+    #: `x2` is a rate under `add` and an interval under `intervalAdd`.
+    scaling: Scaling | None = held(x1=1, x2=2, func=3)
     #: The stat the bonus applies to, or the game's blank `_`.
     stat: DisplayText = at(4)
     level_up_text: DisplayText = at(5)

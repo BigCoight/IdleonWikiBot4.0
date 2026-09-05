@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText, Numeric
+from idleonwikibot.models.base import Model, column, held
+from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models.types import Count, DisplayText
 
 
 class GuildBonus(Model):
@@ -13,9 +14,11 @@ class GuildBonus(Model):
     x_pos: Count = column(1)
     y_pos: Count = column(2)
     bonus: DisplayText = column(3)
-    x1: Numeric = column(4)
-    x2: Numeric = column(5)
-    func: DisplayText = column(6)
+    #: How the bonus grows with its level: the game's own function and the two
+    #: arguments it takes. Gathered rather than spread across three fields,
+    #: because what a coefficient means depends on the function beside it --
+    #: `x2` is a rate under `add` and an interval under `intervalAdd`.
+    scaling: Scaling | None = held(x1=4, x2=5, func=6)
     max_level: Count = column(7)
     req_index: Count = column(8)
     req_level: Count = column(9)
