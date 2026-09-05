@@ -42,6 +42,80 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.62.0 — 2026-09-06
+
+**Format version 14 → 15.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- `release` hands its commit message to git on stdin instead of putting it on the
+  command line. Windows refuses to start a process whose command line runs past
+  32,767 characters -- measured at 32,743 for a single `-m` argument -- and a
+  release entry passes that on its own: 4.61.0's is 42,774 characters, and 83,468
+  bytes as a commit message. A release that long wrote all three of its files and
+  then failed to record any of them.
+- A release that cannot commit now leaves nothing applied. Every file it touches
+  is read before the first one is written, and any failure between there and the
+  commit puts all three back byte for byte, clears the index, and says so -- so
+  the same command can simply be run again. Before, it left the version bumped,
+  `RELEASES.md` rewritten and the fragments deleted, all staged and uncommitted,
+  and said none of it.
+- The rollback stops at a commit that has already been made: HEAD is compared
+  against what it was, and a release that got as far as recording itself is
+  reported rather than undone.
+- **A curve and its two arguments are one field, in the six repositories that
+  had them apart.** `SpecificItemRepo` 128 rows, `ArcadeBonusRepo` 72,
+  `PostOfficeUpgradesRepo` 72, `ChapterRepo` 20, `GuildBonusRepo` 18,
+  `DungeonPassiveRepo` 16 -- **326 rows**, every one a function
+  `formula.is_known` reads, and every count identical before and after.
+  `BubbleRepo`'s 232 were task 79's.
+- **`held()` gathers several columns into one nested field.** `column(n)` binds
+  one field to one position; `held(x1=1, x2=2, func=3)` binds a held model to
+  the positions its own fields come from, `from_row` assembles it, and
+  `expected_width` counts those columns as required like any other. The
+  positions need not be adjacent or in the held model's order -- `GuildBonus`
+  writes its function at 6 and its arguments at 4 and 5. The alternative was the
+  same edit written by hand in six repositories.
+- **`formula.Bonus` is gone and `Scaling` has its four methods.** `Bonus`'s own
+  docstring claimed it *"attaches to any model carrying func/x1/x2"*, which is
+  what `Scaling` is -- except that only a `Model` can be a field, be diffed, be
+  presented and be exported. **Nothing but its own tests ever imported it.**
+  `at`, `description` and `sample` moved across unchanged; the effect
+  substitution arrived as `filled`, because `render` already means *this model,
+  said in one line*. Its four tests moved with it and gained a fifth, for the
+  empty curve every one of these fields can hold.
+- **`Meta.leaf` is not declared on `Scaling`, and the reason is measured.** A
+  changed curve already prints as one line -- `approaches 60, half of it at
+  level 100 (decay)` -- and that comes from `SAID`, not from this key. The
+  rendered line is **byte-identical** with `leaf = True` and without it, because
+  `Model.is_leaf()` is called by nothing but its own two tests. Declaring it
+  would have recorded an intent that reads as a mechanism.
+- **The growth functions nothing can evaluate are now a question, swept rather
+  than listed.** `ButtonTasks` column 2 says `exponent` on 34 rows, `linear` on
+  17 and `step` on 6, and no row of it names one of the thirteen branches;
+  `ClassFamilyBonuses` column 3 says `txt` on 11 against 31 that do. Both reach
+  `reports/questions-for-the-developer.md` as question 10.
+  **Derived from the models, never written out here.** Each model already
+  declares which column its function comes from and each repository the tables
+  it reads, so a vocabulary a later build introduces is asked about the first
+  time it is exported. A first attempt listed the pairs by hand and asked about
+  column 3 of `ButtonTasks`, which holds a rate. **And a number is not a
+  function name**: `CardSets` has a column this project called `scaling` holding
+  2, 5, 6 and 10, and asking about it would be asking the game's developer to
+  explain a word this project chose.
+**`format: true`, measured rather than assumed.** 1.20d exported either side
+into separate trees and compared file by file: **170 of 177 byte-identical**,
+and the seven that differ are the six converted repositories and `ItemRepo`,
+which carries `specific.stampData`. Nothing else in the export moved.
+**Group C is untouched, and that restraint is half the task.** 3,196 rows across
+52 repositories carry `x1`, `x2` and upward -- up to `x12` on `Colosseum` and
+`Titan` -- with nothing naming a function. They look exactly like the six and
+are not: calling one a curve is the invented meaning this task exists to
+prevent. The file-by-file comparison above is the check that none was touched.
+**Two residues, unnumbered, in `.claude/tasks/`.** `Meta.leaf` is declared 27
+times across 26 models and read by nothing. And six `StampData` fields carry
+names this project gave rather than the game or the wiki -- the wiki writes them
+as `i4`, `i6`-`i9` and `i11` -- in a file whose own comment says nobody has
+worked out what four of them mean.
+
 ## 4.61.0 — 2026-09-06
 
 **Format version 13 → 14.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
