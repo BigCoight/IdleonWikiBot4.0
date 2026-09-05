@@ -147,6 +147,26 @@ excluded = [
   # position, and the bonus it words is published wherever it is granted.
   "EtcBonusRepo",
 
+  # Every field is an address rather than a fact. `The Royal Castle` arriving
+  # says `Id 43`, `Portal requirements 1) 0`, `Max on screen 15` and a
+  # transition `To map 2` -- the map's index, the numbers the game checks before
+  # it opens a portal, and where a door goes by *number*. That a map exists is
+  # news; none of what this holds is what a reader would do with it, and the
+  # map's own page is where that lives.
+  "MapRepo",
+
+  # The same two fields again, keyed by the map's index instead of its name:
+  # `MapRepo` carries `portalRequirements` and `maxOnScreen` already, and its
+  # one change here reads `43 | Max on screen | 0 -> 15`.
+  "MapPortalsRepo",
+
+  # Positions in `CompanionDB`, and nothing else. A pool's members are the
+  # indices of the companions in it, so inserting one companion rewrites every
+  # pool after it -- the change here is a pool gaining `141`, `170`, `171`,
+  # `172`. Which banner a companion is pulled from is on the companion now, in
+  # a word, and its odds with it.
+  "CompanionPoolRepo",
+
   # The game's own bag of positional lists, named one at a time by hand in
   # `overrides/names/randolist.toml`. What it publishes on a changelog is
   # dominated by `patch_notes`, which is the developer's announcement for the

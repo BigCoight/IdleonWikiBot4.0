@@ -572,6 +572,16 @@ renderer: false
   entirely, which is what that report is for; two tests that used it as their
   example of a grouped section moved to `SpelunkRocks`.
 
+- **Three more stop publishing, all of them addresses rather than facts.**
+  `MapRepo`, whose every field is one: `The Royal Castle` arriving says `Id 43`,
+  `Portal requirements 1) 0` and a transition `To map 2` -- the map's index, the
+  numbers the game checks before opening a portal, and where a door goes by
+  *number*. `MapPortalsRepo`, which is two of those fields again keyed by the
+  index instead of the name. And `CompanionPoolRepo`, whose members are
+  positions in `CompanionDB`, so inserting one companion rewrites every pool
+  after it -- and which banner a companion is pulled from is on the companion
+  now, in a word, with its odds beside it.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.
