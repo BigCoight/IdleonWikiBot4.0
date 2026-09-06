@@ -1,7 +1,7 @@
-# A comparison's output directory holds pages it did not write
+# Task 92 — A comparison's output directory holds pages it did not write
 
-**No number. Found and fixed on `stale-changelog-pages`, 2026-09-06**; the
-architect numbers it and writes the release fragment. `bump: patch`,
+**Found and fixed on `stale-changelog-pages`, 2026-09-06. Numbered 92 by the
+architect at merge**, which is also where the release fragment was written. `bump: patch`,
 `format: false`, `renderer: false` — no model or exported shape moved.
 
 ## What was seen
