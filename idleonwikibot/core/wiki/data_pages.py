@@ -49,6 +49,8 @@ from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
+from idleonwikibot.repos.world7.spelunking.elixir_repo import ElixirRepo
+from idleonwikibot.repos.world7.spelunking.haul_repo import HaulRepo
 from idleonwikibot.repos.world7.spelunking.tunnel_repo import TunnelRepo
 from idleonwikibot.repos.world7.spelunking.upgrade_repo import UpgradeRepo
 
@@ -924,6 +926,43 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     return rows
 
 
+def spelunking_elixir_rows(source: Source) -> list[dict[str, Any]]:
+    """The twelve elixirs, in the order the game lists them.
+
+    The game names none of them -- its name list is twelve copies of ``Name0``
+    -- so the position is the identity. The description keeps the game's ``{``
+    where the quantity goes and its ``@`` where a line breaks; filling either in
+    is presentation.
+    """
+    return [
+        {
+            "position": int(one.position),
+            "description": str(one.description),
+            "quantity": _whole(one.quantity),
+        }
+        for _key, one in source.repo(ElixirRepo).items()
+    ]
+
+
+def spelunking_haul_rows(source: Source) -> list[dict[str, Any]]:
+    """The twelve things a spelunking object can drop.
+
+    ``colour`` is the game's own three numbers, comma-separated, as it writes
+    them. Turning them into a hex code here would decide for a page what it
+    wants; the three numbers are what the bundle holds.
+    """
+    return [
+        {
+            "position": int(one.position),
+            "name": str(one.name),
+            "nameKey": _name_key(str(one.name)),
+            "colour": str(one.colour),
+            "x1": _whole(one.x1),
+        }
+        for _key, one in source.repo(HaulRepo).items()
+    ]
+
+
 def spelunking_data(source: Source, version: str) -> DataPage:
     """The spelunking rocks and the tunnels that turn them up.
 
@@ -934,6 +973,8 @@ def spelunking_data(source: Source, version: str) -> DataPage:
     rows = spelunking_rows(source)
     tunnels = spelunking_tunnel_rows(source)
     upgrades = spelunking_upgrade_rows(source)
+    elixirs = spelunking_elixir_rows(source)
+    hauls = spelunking_haul_rows(source)
     payload = {
         "_generated": {
             "by": "IdleonWikiBot",
@@ -943,10 +984,14 @@ def spelunking_data(source: Source, version: str) -> DataPage:
             "bosses": sum(one["isBoss"] for one in rows),
             "tunnels": len(tunnels),
             "upgrades": len(upgrades),
+            "elixirs": len(elixirs),
+            "hauls": len(hauls),
         },
         "rocks": rows,
         "tunnels": tunnels,
         "upgrades": upgrades,
+        "elixirs": elixirs,
+        "hauls": hauls,
     }
     return DataPage(
         title="Module:Spelunking/data.json",

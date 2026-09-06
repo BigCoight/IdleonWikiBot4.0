@@ -1,0 +1,41 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''SpelunkingHauls''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template is presentation and is safe to edit.'''
+}}
+
+The twelve things a spelunking object can drop, of which a player picks five to
+track during a delve.
+
+=== Usage ===
+<pre>{{SpelunkingHaulTable}}</pre>
+
+=== The Colour column ===
+The three numbers the game draws each drop's text in, shown as a swatch and as
+the numbers themselves. They are the game's own, kept comma-separated as it
+writes them.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>caption</code> || Defaults to <code>Spelunking Drops</code>.
+|-
+| <code>limit</code> || Rows to fetch. Defaults to 50; the game has 12.
+|}
+</noinclude><includeonly>{| class="wikitable sortable"
+|+{{{caption|Spelunking Drops}}}
+!#
+!Drop
+!Colour
+{{#cargo_query:tables=SpelunkingHauls
+|fields=Position,Name,NameKey,Colour
+|order by=Position
+|limit={{{limit|50}}}
+|format=template
+|template=SpelunkingHaulTable/Row
+|named args=yes
+}}
+|}</includeonly>

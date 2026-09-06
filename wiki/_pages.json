@@ -208,6 +208,26 @@
     "title": "Template:SpelunkingBossTable/Row"
   },
   {
+    "file": "Template_SpelunkingElixirStore.wiki",
+    "title": "Template:SpelunkingElixirStore"
+  },
+  {
+    "file": "Template_SpelunkingElixirTable.wiki",
+    "title": "Template:SpelunkingElixirTable"
+  },
+  {
+    "file": "Template_SpelunkingHaulStore.wiki",
+    "title": "Template:SpelunkingHaulStore"
+  },
+  {
+    "file": "Template_SpelunkingHaulTable.wiki",
+    "title": "Template:SpelunkingHaulTable"
+  },
+  {
+    "file": "Template_SpelunkingHaulTable_Row.wiki",
+    "title": "Template:SpelunkingHaulTable/Row"
+  },
+  {
     "file": "Template_SpelunkingNote.wiki",
     "title": "Template:SpelunkingNote"
   },

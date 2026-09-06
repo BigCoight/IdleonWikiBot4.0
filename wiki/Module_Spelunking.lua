@@ -40,6 +40,26 @@ function p.store(frame)
             '}}',
         })
     end
+    for _, one in ipairs(data.elixirs) do
+        out[#out + 1] = table.concat({
+            '{{SpelunkingElixirStore',
+            '|position=', value(one.position),
+            '|description=', value(one.description),
+            '|quantity=', value(one.quantity),
+            '}}',
+        })
+    end
+    for _, one in ipairs(data.hauls) do
+        out[#out + 1] = table.concat({
+            '{{SpelunkingHaulStore',
+            '|position=', value(one.position),
+            '|name=', value(one.name),
+            '|nameKey=', value(one.nameKey),
+            '|colour=', value(one.colour),
+            '|x1=', value(one.x1),
+            '}}',
+        })
+    end
     for _, one in ipairs(data.upgrades) do
         out[#out + 1] = table.concat({
             '{{SpelunkingShopStore',
@@ -101,6 +121,39 @@ function p.tunnels()
     local found = 0
     for _ in ipairs(data.tunnels) do found = found + 1 end
     return found
+end
+
+-- The elixirs as a grid, four to a row.
+--
+-- Drawn here rather than by a Cargo query because a query fills a table's ROWS:
+-- it emits one result after another and cannot wrap them every fourth. The data
+-- still comes from Cargo, so a page querying the elixirs and this grid cannot
+-- disagree.
+local ACROSS = 4
+
+function p.elixirs(frame)
+    local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingElixirs',
+        'Position,Description,Quantity', { orderBy = 'Position', limit = '50' })
+    if not ok or not rows or #rows == 0 then return '' end
+
+    local out = {
+        '{| class=wikitable',
+        '|+ ' .. (frame.args.caption or 'Spelunking Elixirs'),
+    }
+    for index, row in ipairs(rows) do
+        if (index - 1) % ACROSS == 0 then out[#out + 1] = '|-' end
+        local said = row.Description or ''
+        said = said:gsub('{', tostring(row.Quantity or ''))
+        -- `@` last: the game writes a space either side of it, and the two left
+        -- behind collapse into one when the page is drawn.
+        said = said:gsub('%$', 'x'):gsub('#', 'x'):gsub('%^', 'x'):gsub('@', '')
+        out[#out + 1] = table.concat({
+            '|style="text-align: center"|[[File:Spelunking Elixir ',
+            tostring(row.Position), '.png|link=]]<br>', said,
+        })
+    end
+    out[#out + 1] = '|}'
+    return frame:preprocess(table.concat(out, '\n'))
 end
 
 return p

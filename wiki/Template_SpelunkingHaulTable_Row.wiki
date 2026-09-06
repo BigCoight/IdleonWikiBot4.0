@@ -1,0 +1,18 @@
+<noinclude>
+One row of [[Template:SpelunkingHaulTable]], called by its Cargo query.
+Presentation only; safe to edit.
+
+=== The Colour cell ===
+A swatch drawn with the game's own three numbers, and the numbers beside it.
+<code>rgb(255,206,70)</code> takes them exactly as the game writes them, so
+nothing has to be converted and nothing can be converted wrongly.
+
+=== It emits HTML rows ===
+<code>{{!}}-</code> does not work here: Cargo joins <code>format=template</code>
+results with nothing between them, and a row separator only counts at the start
+of a line.
+</noinclude><includeonly><tr>
+<td>{{{Position|}}}</td>
+<td>'''{{{Name|}}}'''</td>
+<td><span style="display:inline-block;width:1em;height:1em;border:1px solid #888;background:rgb({{{Colour|0,0,0}}})"></span> {{{Colour|}}}</td>
+</tr></includeonly>
