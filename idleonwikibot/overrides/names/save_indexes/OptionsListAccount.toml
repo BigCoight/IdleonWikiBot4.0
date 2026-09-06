@@ -27,11 +27,11 @@ evidence = "`dungeons.xp = optionList[71]`, data/domain/dungeons.tsx:270. The ne
 container = "OptionsListAccount"
 index = 72
 name = "Dungeon credits"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_WhenUPressPlayButton`, `_customBlock_ItemUsed` and 2 more; the slot is stepped from its own contents, so it is a running count"
-evidence = "`dungeons.credits = optionList[72]`, data/domain/dungeons.tsx:279."
+evidence = "`dungeons.credits = optionList[72]`, data/domain/dungeons.tsx:279. · read by the deciphered rule `ItemUsed.DungCredits1`, which agrees with the name on `credits` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_ItemUsed`, `_customBlock_WhenUPressPlayButton`, `_customEvent_ItemPickupInTheFirstPlace` and 1 more"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -117,11 +117,11 @@ evidence = "`setDaysSinceLastKill(optionList[98])` under `mini4a`, data/domain/a
 container = "OptionsListAccount"
 index = 134
 name = "Days since Hydrogen atom upgrade"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_STAMPS2`, `_event_Every1sec`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`(collider.atoms[0] as HydrogenAtom).daysSinceUpgrade = optLacc[134]`, data/domain/world-3/construction/atomCollider.tsx:195."
+evidence = "`(collider.atoms[0] as HydrogenAtom).daysSinceUpgrade = optLacc[134]`, data/domain/world-3/construction/atomCollider.tsx:195. · read by the deciphered rule `AtomCollider.AtomBonuses`, which agrees with the name on `atom` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Every1sec`, `_event_STAMPS2`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -137,11 +137,11 @@ evidence = "`const divineKnightOrbKills = optLacc[138]`, data/domain/world-3/con
 container = "OptionsListAccount"
 index = 154
 name = "Gilded stamps owned"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_STAMPS2`, `_event_Every1sec`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`const gildedStampCount = parseInt(optLacc[154])`, data/domain/world-1/stamps.tsx:314."
+evidence = "`const gildedStampCount = parseInt(optLacc[154])`, data/domain/world-1/stamps.tsx:314. · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Every1sec`, `_event_STAMPS2`, which agrees with the name on `stamps`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -188,11 +188,11 @@ evidence = "`(equinox.upgrades[7] as MetalDetector).nuggetsDugSinceBestNugget = 
 container = "OptionsListAccount"
 index = 193
 name = "Bosses killed for Food Lust"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_5`, `_customBlock_RandomEvent`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`(equinox.upgrades[9] as FoodLust).bossesKilled = optionList[193]`, data/domain/world-3/equinox.tsx:272."
+evidence = "`(equinox.upgrades[9] as FoodLust).bossesKilled = optionList[193]`, data/domain/world-3/equinox.tsx:272. · read by the deciphered rule `CookingR.CookingMenuMealCosts`, `RandomEvent.BossKilledNice`, which agrees with the name on `killed` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_RandomEvent`, `_event_5`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -474,21 +474,21 @@ evidence = "`setDaysSinceLastKill(optionList[226])` under `mini6a`, data/domain/
 container = "OptionsListAccount"
 index = 228
 name = "Killroy artifact-find podiums"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`artifactFindChanceBonus = 1 + o[228]/(300 + o[228])`, data/domain/world-2/killroy.tsx:30. The slot is the count the diminishing-returns curve is fed, not the bonus itself."
+evidence = "`artifactFindChanceBonus = 1 + o[228]/(300 + o[228])`, data/domain/world-2/killroy.tsx:30. The slot is the count the diminishing-returns curve is fed, not the bonus itself. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 229
 name = "Killroy farming-evolution podiums"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`farmingNextEvoChanceBonus = 1 + 9 * (o[229]/(300 + o[229]))`, data/domain/world-2/killroy.tsx:31."
+evidence = "`farmingNextEvoChanceBonus = 1 + 9 * (o[229]/(300 + o[229]))`, data/domain/world-2/killroy.tsx:31. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -542,11 +542,11 @@ evidence = "`orion.totalProducedFeather = optionList[263]`, data/domain/world-1/
 container = "OptionsListAccount"
 index = 264
 name = "Orion shiny feathers owned"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_Summoning2`, `_customEvent_OwlStuffz`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`orion.ownedShinyFeather = optionList[264]`, data/domain/world-1/orion.tsx:71."
+evidence = "`orion.ownedShinyFeather = optionList[264]`, data/domain/world-1/orion.tsx:71. · read by the deciphered rule `Summoning2.OwlFeatherRate`, `Summoning2.OwlFeatherShinyGen`, which agrees with the name on `shiny` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_Summoning2`, `_customEvent_OwlStuffz`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -660,71 +660,71 @@ evidence = "`arcade.cosmicBalls = optionList[324]`, data/domain/world-2/arcade.t
 container = "OptionsListAccount"
 index = 330
 name = "Grimoire femur bones"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`grimoire.resources[BoneType.Femur] = optionList[330]`, data/domain/grimoire.tsx:847. One of a run of four, 330-333, one per bone type."
+evidence = "`grimoire.resources[BoneType.Femur] = optionList[330]`, data/domain/grimoire.tsx:847. One of a run of four, 330-333, one per bone type. · read by the deciphered rule `Minehead.Button_uHave`, `Summoning.Grimoire_DMG`, which agrees with the name on `grimoire` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 331
 name = "Grimoire ribcage bones"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`grimoire.resources[BoneType.Ribcage] = optionList[331]`, data/domain/grimoire.tsx:848."
+evidence = "`grimoire.resources[BoneType.Ribcage] = optionList[331]`, data/domain/grimoire.tsx:848. · read by the deciphered rule `Summoning.Grimoire_DEF`, which agrees with the name on `grimoire` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 332
 name = "Grimoire cranium bones"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`grimoire.resources[BoneType.Cranium] = optionList[332]`, data/domain/grimoire.tsx:849."
+evidence = "`grimoire.resources[BoneType.Cranium] = optionList[332]`, data/domain/grimoire.tsx:849. · read by the deciphered rule `Summoning.Grimoire_ACC`, which agrees with the name on `grimoire` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 333
 name = "Grimoire bovinae bones"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`grimoire.resources[BoneType.Bovinae] = optionList[333]`, data/domain/grimoire.tsx:850."
+evidence = "`grimoire.resources[BoneType.Bovinae] = optionList[333]`, data/domain/grimoire.tsx:850. · read by the deciphered rule `Summoning.GrimoireBonesDropDEC`, which agrees with the name on `bones`, `grimoire` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 334
 name = "Grimoire KO target count"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Results`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`grimoire.targetCounts[334] = optionList[334] // KO target count`, data/domain/grimoire.tsx:852."
+evidence = "`grimoire.targetCounts[334] = optionList[334] // KO target count`, data/domain/grimoire.tsx:852. · read by the deciphered rule `Summoning.Grimoire_DMG`, which agrees with the name on `grimoire` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Results`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 335
 name = "Grimoire elimination target count"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_OnPlayStart3`, `_event_1secallMobDead`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`grimoire.targetCounts[335] = optionList[335] // Elimination target count`, data/domain/grimoire.tsx:853."
+evidence = "`grimoire.targetCounts[335] = optionList[335] // Elimination target count`, data/domain/grimoire.tsx:853. · read by the deciphered rule `Summoning.Grimoire_DMG`, which agrees with the name on `grimoire` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart3`, `_event_1secallMobDead`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 336
 name = "Grimoire annihilation target count"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_1secallMobDead`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`grimoire.targetCounts[336] = optionList[336] // Annihilation target count`, data/domain/grimoire.tsx:854."
+evidence = "`grimoire.targetCounts[336] = optionList[336] // Annihilation target count`, data/domain/grimoire.tsx:854. · read by the deciphered rule `Summoning.Grimoire_DMG`, which agrees with the name on `grimoire` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_1secallMobDead`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -748,21 +748,21 @@ evidence = "Tome line 90, data/domain/world-4/tome.tsx:967."
 container = "OptionsListAccount"
 index = 357
 name = "Compass stardust"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`compass.availableDust[DustType.Stardust] = optionList[357]`, data/domain/compass.tsx:614. One of a run of five, 357-361, one per dust type."
+evidence = "`compass.availableDust[DustType.Stardust] = optionList[357]`, data/domain/compass.tsx:614. One of a run of five, 357-361, one per dust type. · read by the deciphered rule `Windwalker.Compass_ACC`, which agrees with the name on `compass` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 358
 name = "Compass moondust"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`compass.availableDust[DustType.Moondust] = optionList[358]`, data/domain/compass.tsx:615."
+evidence = "`compass.availableDust[DustType.Moondust] = optionList[358]`, data/domain/compass.tsx:615. · read by the deciphered rule `Minehead.Button_uHave`, `Windwalker.Compass_DEF`, which agrees with the name on `compass` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -778,11 +778,11 @@ evidence = "`compass.availableDust[DustType.Solardust] = optionList[359]`, data/
 container = "OptionsListAccount"
 index = 360
 name = "Compass cooldust"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`compass.availableDust[DustType.Cooldust] = optionList[360]`, data/domain/compass.tsx:617."
+evidence = "`compass.availableDust[DustType.Cooldust] = optionList[360]`, data/domain/compass.tsx:617. · read by the deciphered rule `Windwalker.Compass_DMG`, which agrees with the name on `compass` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -808,11 +808,11 @@ evidence = "`compass.totalDustsCollected = optionList[362]`, data/domain/compass
 container = "OptionsListAccount"
 index = 369
 name = "Emperor kills"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customEvent_EmperorDed`, `_event_3`; the slot is stepped from its own contents, so it is a running count"
-evidence = "Two independent routes agree. The game writes this slot in `_customEvent_EmperorDed` and nowhere else that names it; idleon-efficiency reads it as `emperor.emperorKills` (data/domain/world-6/emperor.tsx:57) and as Tome line 95, commented \"Current w6 boss kills (reset when you reset the bonuses)\" (data/domain/world-4/tome.tsx:987)."
+evidence = "Two independent routes agree. The game writes this slot in `_customEvent_EmperorDed` and nowhere else that names it; idleon-efficiency reads it as `emperor.emperorKills` (data/domain/world-6/emperor.tsx:57) and as Tome line 95, commented \"Current w6 boss kills (reset when you reset the bonuses)\" (data/domain/world-4/tome.tsx:987). · read by the deciphered rule `Minehead.Button_uHave`, `Thingies.Boss6HP`, `Thingies.EmperorBon`, which agrees with the name on `emperor` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customEvent_EmperorDed`, `_event_3`, which agrees with the name on `emperor`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -917,11 +917,11 @@ evidence = "`tesseract.resources[TesseractType.Gold] = optionList[393]`, data/do
 container = "OptionsListAccount"
 index = 395
 name = "Prisma bubbles found"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customEvent_DungeonPickup`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`tesseract.prismaBubblesFound = optionList[395]`, data/domain/tesseract.tsx:681."
+evidence = "`tesseract.prismaBubblesFound = optionList[395]`, data/domain/tesseract.tsx:681. · read by the deciphered rule `ArcaneType.PrismaBubDropChance`, which agrees with the name on `prisma` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customEvent_DungeonPickup`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -937,11 +937,11 @@ evidence = "`hoops.pointsOwned = optionList[418]`, data/domain/world-1/hoops.tsx
 container = "OptionsListAccount"
 index = 423
 name = "Hoops cooldown, seconds"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customBlock_AFKcode`, `_event_Hoops` and 1 more; the slot is stepped from its own contents, so it is a running count"
-evidence = "`hoops.timeUntilCanPlay = optionList[423] // timer until can play again (in seconds)`, data/domain/world-1/hoops.tsx:60."
+evidence = "`hoops.timeUntilCanPlay = optionList[423] // timer until can play again (in seconds)`, data/domain/world-1/hoops.tsx:60. · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_AFKcode`, `_event_Every1sec`, `_event_Hoops`, which agrees with the name on `hoops`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -965,11 +965,11 @@ evidence = "`const costReductionFromDarts = optionList[437]`, data/domain/upgrad
 container = "OptionsListAccount"
 index = 441
 name = "Darts cooldown, seconds"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Darts`, `_event_Every1sec`; written only in named functions"
-evidence = "`darts.timeUntilCanPlay = optionList[441] // timer until can play again (in seconds)`, data/domain/world-1/darts.tsx:62."
+evidence = "`darts.timeUntilCanPlay = optionList[441] // timer until can play again (in seconds)`, data/domain/world-1/darts.tsx:62. · the game writes this slot; every write puts in a literal or scratch state, which names nothing · written in `_event_Darts`, `_event_Every1sec`, which agrees with the name on `darts`"
 
 [[entry]]
 container = "OptionsListAccount"
@@ -1035,61 +1035,61 @@ evidence = "`clamWork.promoLevel = optionList[464]`, data/domain/world-7/clamwor
 container = "OptionsListAccount"
 index = 467
 name = "Killroy podiums, tier 2"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`podiumsOwnedLv2 = 10 * (o[467]/(200 + o[467]))`, data/domain/world-2/killroy.tsx:33. One of a run of five, 467-471, each a podium count fed to its own curve."
+evidence = "`podiumsOwnedLv2 = 10 * (o[467]/(200 + o[467]))`, data/domain/world-2/killroy.tsx:33. One of a run of five, 467-471, each a podium count fed to its own curve. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 468
 name = "Killroy master-class podiums"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`masterClassBonusDrop = 1 + 1.3 * (o[468]/(200 + o[468]))`, data/domain/world-2/killroy.tsx:34."
+evidence = "`masterClassBonusDrop = 1 + 1.3 * (o[468]/(200 + o[468]))`, data/domain/world-2/killroy.tsx:34. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 469
 name = "Killroy spelunking-exp podiums"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`spelunkingExpMulti = 1 + .8 * (o[469]/(150 + o[469]))`, data/domain/world-2/killroy.tsx:35."
+evidence = "`spelunkingExpMulti = 1 + .8 * (o[469]/(150 + o[469]))`, data/domain/world-2/killroy.tsx:35. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 470
 name = "Killroy coral-reef podiums"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`dailyCoralReefGains = 25 * (o[470]/(250 + o[470]))`, data/domain/world-2/killroy.tsx:36."
+evidence = "`dailyCoralReefGains = 25 * (o[470]/(250 + o[470]))`, data/domain/world-2/killroy.tsx:36. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 471
 name = "Killroy next-update podiums"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Click2`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`nextUpdateBonus = 1 + 2 * (o[471]/(200 + o[471]))`, data/domain/world-2/killroy.tsx:37."
+evidence = "`nextUpdateBonus = 1 + 2 * (o[471]/(200 + o[471]))`, data/domain/world-2/killroy.tsx:37. · read by the deciphered rule `RandomEvent.KillroyBonuses`, which agrees with the name on `killroy` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_Click2`"
 
 [[entry]]
 container = "OptionsListAccount"
 index = 472
 name = "Meritocracy vote available"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_2`; written only in named functions"
-evidence = "`meritocraty.canVote = (optionList[472] || 0) == 1`, data/domain/world-7/meritocraty.tsx:56."
+evidence = "`meritocraty.canVote = (optionList[472] || 0) == 1`, data/domain/world-7/meritocraty.tsx:56. · read by the deciphered rule `Summoning2.MeritocCanVote`, which agrees with the name on `vote` · the game writes this slot; every write puts in a literal or scratch state, which names nothing · written in `_event_2`"
 
 [[entry]]
 container = "OptionsListAccount"

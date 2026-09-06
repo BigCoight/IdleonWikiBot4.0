@@ -40,6 +40,7 @@ from idleonwikibot.core.logic.layout import wrap as lay_out
 from idleonwikibot.core.logic.markdown import WRAP
 from idleonwikibot.core.logic.residue import residue
 from idleonwikibot.core.logic.rules import RuleRecord
+from idleonwikibot.core.naming.verdicts import BAND_MEANING
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
@@ -1273,13 +1274,11 @@ class ReviewContext:
 
 
 #: Bands as a reader needs them, because 0.4 on its own says "less than 0.7"
-#: and not "two routes reached this and read it differently".
-BANDS = {
-    0.9: "two independent routes agree",
-    0.7: "one strong route",
-    0.4: "two routes, and they disagree",
-    0.2: "one weak route -- a system, not a name",
-}
+#: and not "two routes reached this and read it differently". Taken from
+#: `verdicts` rather than written again here: this page and `reports/naming.md`
+#: describe the same four numbers, and a band worded two ways is one nobody can
+#: quote back.
+BANDS = BAND_MEANING
 
 #: One built table per capture. Building it parses the whole bundle and walks
 #: the corpus, which is most of a minute; a page that did that per click would

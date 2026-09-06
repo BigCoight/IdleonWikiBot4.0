@@ -30,17 +30,17 @@ evidence = "`sailing.loot = sailingData[1]`, data/domain/world-5/sailing/sailing
 container = "Sailing"
 path = [2, 0]
 name = "Highest captain slot unlocked"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`sailing.captainsUnlocked = Math.round(sailingData[2][0] + 1)`, data/domain/world-5/sailing/sailing.tsx:358. The slot is one less than the count -- the `+ 1` is in the reader, not in the save."
+evidence = "`sailing.captainsUnlocked = Math.round(sailingData[2][0] + 1)`, data/domain/world-5/sailing/sailing.tsx:358. The slot is one less than the count -- the `+ 1` is in the reader, not in the save. · read by the deciphered rule `Sailing.CaptainSlotsUnlocked`, which agrees with the name on `captain`, `unlocked` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_release`"
 
 [[entry]]
 container = "Sailing"
 path = [2, 1]
 name = "Highest boat slot unlocked"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`sailing.boatsUnlocked = Math.round(sailingData[2][1] + 1)`, data/domain/world-5/sailing/sailing.tsx:359. One less than the count, as above."
+evidence = "`sailing.boatsUnlocked = Math.round(sailingData[2][1] + 1)`, data/domain/world-5/sailing/sailing.tsx:359. One less than the count, as above. · read by the deciphered rule `Sailing.BoatSlotsUnlocked`, which agrees with the name on `boat`, `unlocked` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_release`"
 
 [[entry]]
 container = "Sailing"

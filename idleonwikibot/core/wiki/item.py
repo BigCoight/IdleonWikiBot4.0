@@ -285,9 +285,11 @@ def stamp_data(specific: BaseItem, source: Source) -> str:
     """The stamp's own upgrade curve, which its page carries below everything.
 
     Written for the wiki's calculator rather than for a reader, which is why it
-    is one long call with the game's own field names on it: `i6` through `i12`
-    are the game's columns and nobody has worked out what four of them mean, so
-    they keep the names the columns have rather than being given invented ones.
+    is one long call with the game's own column numbers on it: `i4` and `i6`
+    through `i12` are what the wiki's own template takes, and they stay that way
+    whatever `StampData` calls its fields. **The parameter names are the wiki's
+    interface, not a report of what this project knows** -- renaming one here
+    breaks every stamp page's calculator and tells the reader nothing.
     """
     if not isinstance(specific, StampItem):
         return ""
@@ -303,13 +305,13 @@ def stamp_data(specific: BaseItem, source: Source) -> str:
         f"x2={number(curve.x2 or 0)}",
         f"i4={number(data.upgrade_interval)}",
         f"material={source.item_name(data.material.item)}",
-        f"i6={number(data.start_value)}",
-        f"i7={number(data.material_cost_exponent)}",
-        f"i8={number(data.starting_cost)}",
-        f"i9={number(data.coin_cost_exponent)}",
-        f"i10={number(data.i10)}",
+        f"i6={number(data.material_cost_base)}",
+        f"i7={number(data.material_cost_growth)}",
+        f"i8={number(data.coin_cost_base)}",
+        f"i9={number(data.coin_cost_growth)}",
+        f"i10={number(data.overlevel_skill)}",
         f"i11={data.upgrade_text}",
-        f"i12={number(data.i12)}",
+        f"i12={number(data.material_text_offset)}",
     ) + "\n"
 
 

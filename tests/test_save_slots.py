@@ -29,7 +29,6 @@ from idleonwikibot.repos.overrides import (
     SOURCES,
     SaveIndex,
     _slot_path,
-    confirmed_save_indexes,
     save_indexes,
 )
 from idleonwikibot.repos.version import Version
@@ -266,12 +265,20 @@ def _harvested() -> SaveIndex:
 # ----------------------------------------------------------------------
 
 
-def test_nothing_is_confirmed_yet_so_no_formula_changes() -> None:
-    # The whole file is proposals until somebody reviews it. This test is what
-    # stops a later worker promoting entries in bulk without saying so: it fails
-    # the moment a name is confirmed, and updating it is the deliberate act.
+def test_every_confirmed_name_says_what_it_rests_on() -> None:
+    # This replaces "nothing is confirmed yet", which was a tripwire against a
+    # bulk promotion and was tripped deliberately. What guards the same thing now
+    # is not that the count is zero: it is that a confirmed name has to carry the
+    # route it came from and the evidence that route saw, so a promotion with
+    # nothing behind it fails here rather than reaching a rendered rule.
     assert save_indexes(), "the transcribed atlas should not be empty"
-    assert confirmed_save_indexes() == {}
+    confirmed = [
+        entry for entry in save_indexes().values() if entry.is_confirmed
+    ]
+    assert confirmed, "the atlas has names somebody has agreed to"
+    for entry in confirmed:
+        assert entry.source in SOURCES, entry.name
+        assert entry.evidence.strip(), entry.name
 
 
 def test_every_recorded_entry_names_where_it_came_from() -> None:
@@ -534,7 +541,62 @@ class TestCorroboration:
                 assert not entry.unmatched
                 assert not entry.write_evidence
 
-    def test_nothing_was_promoted_on_the_way_through(self) -> None:
+    def test_a_corroborated_entry_was_not_promoted_by_being_corroborated(
+        self,
+    ) -> None:
         # Recording evidence is not agreeing with it. Confirmation stays the
-        # maintainer's call, and a bulk promotion has to change this on purpose.
-        assert confirmed_save_indexes() == {}
+        # maintainer's call, so an entry the write route corroborated is still
+        # only a proposal until somebody says otherwise -- `corroborated_by` on
+        # a `proposed` entry is the ordinary case and must stay so.
+        entries = save_indexes().values()
+        corroborated = [entry for entry in entries if entry.corroborated_by]
+        assert corroborated
+        assert any(entry.verdict == "proposed" for entry in corroborated)
+
+
+class TestTheTableAnAlignmentTakesNamesFrom:
+    def test_a_table_of_rows_names_its_rows(self) -> None:
+        from idleonwikibot.core.naming.subjects import aligned
+
+        rows = [["Woodular Shrine", "1"], ["Crystal Shrine", "2"]]
+        assert aligned.named_rows(rows) == {0: "Woodular Shrine", 1: "Crystal Shrine"}
+
+    def test_a_table_whose_rows_are_groups_names_nothing(self) -> None:
+        # `StampDescriptions` is three rows of 27, 44 and 57 -- one per stamp
+        # book -- so column 0 of a row is that book's FIRST STAMP and not the
+        # book's name. Reading it called `save.StampLevelMAX[0]` "+{ Base
+        # Damage", which is a real string from the right table at the right
+        # index and is not what the slot holds. Uniform width is what tells a
+        # table of rows from a table of bags.
+        from idleonwikibot.core.naming.subjects import aligned
+
+        books = [["+{ Base Damage", "+{ Base HP"], ["+{ Quest Exp"], ["a", "b", "c"]]
+        assert aligned.named_rows(books) == {}
+
+    def test_an_internal_id_is_resolved_to_the_word_the_game_ships(self) -> None:
+        # `AnvilProductionInfo` opens with `CraftMat1`, and an atlas printing
+        # that has named the slot with a token nobody reads.
+        from idleonwikibot.core.naming.subjects import aligned
+        from idleonwikibot.repos.names import NameSource
+
+        class _Names:
+            def get(self, source: object, key: str) -> str | None:
+                return "Thread" if source is NameSource.ITEM and key == "x" else None
+
+        name, said = aligned.spoken("x", _Names())  # type: ignore[arg-type]
+        assert name == "Thread"
+        assert "`x`" in said and "Thread" in said
+
+    def test_an_id_that_means_two_things_keeps_its_id(self) -> None:
+        # `Copper` is the ore node as a monster and Copper Ore as an item, and
+        # nothing about an alignment says which namespace the column is in.
+        # Guessing is silent and right half the time.
+        from idleonwikibot.core.naming.subjects import aligned
+
+        class _Both:
+            def get(self, source: object, key: str) -> str | None:
+                return "Copper Ore"
+
+        name, said = aligned.spoken("Copper", _Both())  # type: ignore[arg-type]
+        assert name == "Copper"
+        assert said == ""

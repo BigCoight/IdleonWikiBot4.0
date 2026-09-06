@@ -1733,3 +1733,89 @@ The manifest is data and a test holds it in step with the folder, both ways: a
 file nobody has given a title to is a page that would silently never be
 published, and an entry naming a file that is gone is a page that cannot be
 written.
+## `Meta.leaf` is gone, and a model says itself in one sentence only through `SAID`
+
+*Unnumbered: another worker was live on `task-88-real-comparison` when this was
+written. The architect numbers it at merge.*
+
+The key meant *never decompose me; render as one value in diffs and JSON*, and
+the import commit says what it was for -- a recipe change reading `5x Copper Ore`
+on one line rather than an `{item, quantity}` tree. **It cannot be wired up as
+declared, and that is measured rather than argued: 15 of the 27 models declaring
+it have a `render()` that drops at least one field**, `Source.render` six of
+them. Routing a diff through `render` would hide those with no declaration and no
+count, which is the thing `SAID`'s own docstring refuses.
+
+So the key, `Model.is_leaf()` and all 27 declarations are removed, and `META_KEYS`
+no longer accepts `leaf` -- a model declaring it now raises, which is what stops
+the next reader recording an intent and taking it for a mechanism. The behaviour
+worth having already exists: `SAID` in `core/diff/subjects.py` holds a
+hand-written sentence per model, and a model is in it only where that sentence
+carries **everything the fields carry**.
+
+## Where a name comes from is written on the field, and what has none is counted
+
+**A field bound to a column by position has no name from the game at all** -- the
+game gave it a number -- so every such name was chosen here, and until now
+nothing distinguished one somebody measured from one somebody thought of.
+`StampData` carried `material_cost_exponent` on a column the game uses as the
+*base* of a power, in the same file whose docstring said nobody had worked four
+of these out, and the two read identically.
+
+The evidence is a `#:` comment on the field naming what reads the column: the
+game's own function, the wiki template publishing it, or a property that holds
+across every row. `core/tools/reports/named_columns.py` counts them --
+**458 names on positional columns, 64 with evidence** on 1.20d -- and refuses
+nothing. A census that failed the build would be answered by writing a sentence
+rather than by taking a measurement, which is the failure it exists to catch.
+
+## The confidence bands say what happened, and 0.9 was not two names agreeing
+
+The report and the review page both described 0.9 as *"two independent routes
+agree"*. Measured on 1.20d, **762 of the 763 rows at 0.9 had exactly one route
+that produced a name**; the second route reached the row and said nothing.
+`judge` treats that as corroboration deliberately -- a route that got there
+another way and contradicts nothing is worth something -- but it is not
+agreement, and a reviewer told it was will confirm faster than the evidence
+warrants.
+
+The band now says what it is, and the wording lives in `verdicts.BAND_MEANING`
+because the report and the page had a copy each and had already drifted apart. A
+save's length says which of the two it is: **exactly as long as the table** is a
+real check, and **merely long enough** is a refutation test that never fires --
+`TowerInfo` holds 93 against a 27-row table -- so the evidence now distinguishes
+them in words.
+
+## A table of groups has no name column
+
+`named_rows` refuses a table whose rows differ in width. `StampDescriptions` is
+three rows of 27, 44 and 57 -- one per stamp book -- and reading column 0 off it
+called `save.StampLevelMAX[0]` *"+{ Base Damage"*: the first stamp of book A, on
+a slot holding the whole book. **A real string, from the right table, at the
+right index, and not what the slot holds.** Uniform row width is what separates a
+table of rows from a table of bags, and it separated every right name in the set
+from the only wrong ones.
+
+The three were also turned down rather than deleted, because a rejection keeps
+the name and nothing proposes it again -- and a slot somebody has ruled on stays
+in the verdict table whether or not a route still reaches it. Without that, a
+decision disappears the moment the route that raised it is fixed, and the split
+reported no rejections on the run after the first three were made.
+
+## A shipped column that holds an internal id is resolved to the word the game ships
+
+`AnvilProductionInfo` opens with `CraftMat1`, so an atlas naming the slot after
+it prints a token nobody reads. The id is resolved through `repos.names`, which
+keeps the item and monster namespaces apart, **and refused where the id is in
+both**: 52 ids mean one thing as an item and another as a monster, nothing about
+an alignment says which namespace a column is in, and a fallback between them is
+how the wrong answer gets in.
+
+## A column that never varies is a different question from one that varies
+
+Question 3 asked *what do these columns hold?* of every unnamed column alike.
+**33 of the 175 hold the same value in every row** -- `ArcaneUpg` column 7 is `0`
+in all 63 -- and the developer answers that in a word: reserved, or left over.
+The value is now printed beside the position. It is not a sample and does not
+belong in the internal copy with them, and it needs at least three rows before it
+means anything: in a table of one row every column is constant.

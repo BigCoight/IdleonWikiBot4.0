@@ -14,367 +14,367 @@
 container = "BribeStatus"
 index = 0
 name = "Insider Trading"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 1
 name = "Tracking Chips"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 2
 name = "Mandatory Fire Sale"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 3
 name = "Sleeping on the Job"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 4
 name = "Artificial Demand"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 5
 name = "The Art of the Deal"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 6
 name = "Overstock Regulations"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 7
 name = "Double Exp Scheme"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 8
 name = "Tagged Indicators"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 9
 name = "Fossil Fuel Legislation"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 10
 name = "Five Aces in the Deck"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 11
 name = "Fake Teleport Tickets"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 12
 name = "The Art of the Steal"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 13
 name = "Counterfeit Telepassports"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 14
 name = "Weighted Marbles"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 15
 name = "Changing the Code"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 16
 name = "Taxidermied Cog Pouches"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 17
 name = "Guild VIP Fraud"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 18
 name = "Library Double Agent"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 19
 name = "The Art of the Fail"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 20
 name = "Photoshopped Dmg Range"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 21
 name = "Glitched Acc Formula"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 22
 name = "Firewalled Defence"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 23
 name = "Bottomless Bags"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 24
 name = "AFKeylogging"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 25
 name = "Guild GP Hack"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 26
 name = "The Art of the Bail"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 27
 name = "Random Garbage"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 28
 name = "Godlier Creation"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 29
 name = "Fishermaster"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 30
 name = "Muscles on Muscles"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 31
 name = "Bottle Service"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 32
 name = "Star Scraper"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 33
 name = "The Art of the Grail"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 34
 name = "Artifact Pilfering"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 35
 name = "Forge Cap Smuggling"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 36
 name = "Gold from Lead"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 37
 name = "Nugget Fabrication"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 38
 name = "Divine PTS Miscounting"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 39
 name = "Loot Table Tampering"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"
 
 [[entry]]
 container = "BribeStatus"
 index = 40
 name = "The Art of the Flail"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds 41 entries in `BribeStatus`, which is long enough for all 41 rows of the table"
+evidence = "the game reads `save.BribeStatus` and `CustomLists.BribeDescriptions` at the same index in one expression, 1 times, at `Math.round(c.asNumber(e))` · a real save holds exactly 41 entries in `BribeStatus`, one for every row of the table"

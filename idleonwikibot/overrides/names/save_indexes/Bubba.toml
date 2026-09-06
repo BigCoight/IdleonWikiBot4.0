@@ -22,25 +22,25 @@ evidence = "`bubba.ownedFlesh = bubbaData[0][0]`, data/domain/world-3/bubba.tsx:
 container = "Bubba"
 path = [0, 1]
 name = "Bubba happiness"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`bubba.happiness = bubbaData[0][1]`, data/domain/world-3/bubba.tsx:129."
+evidence = "`bubba.happiness = bubbaData[0][1]`, data/domain/world-3/bubba.tsx:129. · read by the deciphered rule `Bubbastuff.HappinessBonus`, `Bubbastuff.HappinessLoss`, `Bubbastuff.HappinessRank`, which agrees with the name on `happiness` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_AFKcode`, `_customEvent_Bubbathings`, `_customEvent_OpenEventBox2` and 1 more"
 
 [[entry]]
 container = "Bubba"
 path = [0, 2]
 name = "Equipped gift 1"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`bubba.equipedGift1 = bubbaData[0][2]`, data/domain/world-3/bubba.tsx:130."
+evidence = "`bubba.equipedGift1 = bubbaData[0][2]`, data/domain/world-3/bubba.tsx:130. · read by the deciphered rule `Bubbastuff.DoWeNeedToSelectGift`, `Bubbastuff.GiftPassiveBonus`, which agrees with the name on `gift` · the game writes this slot; every write puts in a literal or scratch state, which names nothing · written in `_customEvent_Bubbathings`, `_event_12`"
 
 [[entry]]
 container = "Bubba"
 path = [0, 3]
 name = "Equipped gift 2"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`bubba.equipedGift2 = bubbaData[0][3]`, data/domain/world-3/bubba.tsx:131."
+evidence = "`bubba.equipedGift2 = bubbaData[0][3]`, data/domain/world-3/bubba.tsx:131. · read by the deciphered rule `Bubbastuff.DoWeNeedToSelectGift`, `Bubbastuff.GiftPassiveBonus`, which agrees with the name on `gift` · the game writes this slot; every write puts in a literal or scratch state, which names nothing · written in `_customEvent_Bubbathings`, `_event_12`"
 
 [[entry]]
 container = "Bubba"
@@ -54,41 +54,41 @@ evidence = "`bubba.totalProducedFlesh = bubbaData[0][4]`, data/domain/world-3/bu
 container = "Bubba"
 path = [0, 9]
 name = "Spare coins 1"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`bubba.spareCoins[0] = bubbaData[0][9]`, data/domain/world-3/bubba.tsx:134."
+evidence = "`bubba.spareCoins[0] = bubbaData[0][9]`, data/domain/world-3/bubba.tsx:134. · read by the deciphered rule `Bubbastuff.SpareCoins_FoundOne`, `Bubbastuff.SpareCoins_Multi`, which agrees with the name on `coins`, `spare` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings`"
 
 [[entry]]
 container = "Bubba"
 path = [0, 10]
 name = "Spare coins 2"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`bubba.spareCoins[1] = bubbaData[0][10]`, data/domain/world-3/bubba.tsx:135."
+evidence = "`bubba.spareCoins[1] = bubbaData[0][10]`, data/domain/world-3/bubba.tsx:135. · read by the deciphered rule `Bubbastuff.SpareCoins_FoundOne`, `Bubbastuff.SpareCoins_Multi`, which agrees with the name on `coins`, `spare` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings`"
 
 [[entry]]
 container = "Bubba"
 path = [0, 11]
 name = "Spare coins 3"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`bubba.spareCoins[2] = bubbaData[0][11]`, data/domain/world-3/bubba.tsx:136."
+evidence = "`bubba.spareCoins[2] = bubbaData[0][11]`, data/domain/world-3/bubba.tsx:136. · read by the deciphered rule `Bubbastuff.SpareCoins_FoundOne`, `Bubbastuff.SpareCoins_Multi`, which agrees with the name on `coins`, `spare` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings`"
 
 [[entry]]
 container = "Bubba"
 path = [0, 12]
 name = "Spare coins 4"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`bubba.spareCoins[3] = bubbaData[0][12]`, data/domain/world-3/bubba.tsx:137."
+evidence = "`bubba.spareCoins[3] = bubbaData[0][12]`, data/domain/world-3/bubba.tsx:137. · read by the deciphered rule `Bubbastuff.SpareCoins_FoundOne`, `Bubbastuff.SpareCoins_Multi`, which agrees with the name on `coins`, `spare` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings`"
 
 [[entry]]
 container = "Bubba"
 path = [0, 15]
 name = "Emulsified charisma"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
-evidence = "`bubba.emulsifiedCharisma = bubbaData[0][15]`, data/domain/world-3/bubba.tsx:139."
+evidence = "`bubba.emulsifiedCharisma = bubbaData[0][15]`, data/domain/world-3/bubba.tsx:139. · read by the deciphered rule `Bubbastuff.CharismaBonus`, which agrees with the name on `charisma` · the game writes this slot; every write puts in a literal or scratch state, which names nothing · written in `_customEvent_Bubbathings`, `_event_12`"
 
 [[entry]]
 container = "Bubba"

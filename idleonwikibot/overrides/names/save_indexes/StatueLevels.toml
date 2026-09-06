@@ -14,286 +14,286 @@
 container = "StatueLevels"
 index = 0
 name = "POWER"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 1
 name = "SPEED"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · the game writes this slot (written through a local holding the container); every write puts in a literal or scratch state, which names nothing · written in `_event_RiftETC` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 2
 name = "MINING"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 3
 name = "FEASTY"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 4
 name = "HEALTH"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 5
 name = "KACHOW"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 6
 name = "LUMBERBOB"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 7
 name = "THICC SKIN"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 8
 name = "OCEANMAN"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 9
 name = "OL RELIABLE"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 10
-name = "EXP"
-verdict = "proposed"
+name = "Exp"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · the table's column is the internal id `EXP`, which the game ships as `Exp` in its item names · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 11
 name = "ANVIL"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 12
 name = "CAULDRON"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 13
 name = "BEHOLDER"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 14
 name = "BULLSEYE"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 15
 name = "BOX"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 16
 name = "TWOSOUL"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 17
 name = "EHEXPEE"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 18
 name = "SEESAW"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 19
 name = "PECUNIA"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 20
 name = "MUTTON"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 21
 name = "EGG"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 22
 name = "BATTLEAXE"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 23
 name = "SPIRAL"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 24
 name = "BOAT"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 25
 name = "COMPOST"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 26
 name = "STEALTH"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 27
 name = "ESSENCE"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 28
 name = "VILLAGER"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 29
 name = "DRAGON"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 30
 name = "SPELUNKY"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"
 
 [[entry]]
 container = "StatueLevels"
 index = 31
 name = "CORAL"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds 32 entries in `StatueLevels`, which is long enough for all 32 rows of the table"
+evidence = "the game reads `save.StatueLevels` and `CustomLists.StatueInfo` at the same index in one expression, 2 times, at `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` · a real save holds exactly 32 entries in `StatueLevels`, one for every row of the table"

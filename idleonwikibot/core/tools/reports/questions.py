@@ -66,6 +66,7 @@ from idleonwikibot.core.save.evidence import describe, newest_save
 from idleonwikibot.core.tools.reports.shipped_names import row_id
 from idleonwikibot.core.tools.reports.unnamed_columns import (
     SectionColumns,
+    UnnamedColumn,
     nested_placeholders,
     unnamed_columns,
 )
@@ -1166,6 +1167,21 @@ def _unnamed_column_question(columns: list[SectionColumns]) -> list[str]:
             f"different question for each.)",
             "",
         ]
+    fixed = sum(
+        1
+        for section in columns
+        for column in section.columns
+        if column.constant is not None
+    )
+    if fixed:
+        lines += [
+            f"**{fixed} of them hold the same value in every row**, and that is "
+            f"said in brackets below. A position that never varies is a "
+            f"different question from one that varies unreadably -- it is either "
+            f"reserved for something or left over from something -- and either "
+            f"answer is a word rather than an explanation.",
+            "",
+        ]
     for section in columns:
         lines.append(f"- {section.table.rstrip(chr(44))} -- {_positions(section)}")
     lines.append("")
@@ -1173,12 +1189,25 @@ def _unnamed_column_question(columns: list[SectionColumns]) -> list[str]:
 
 
 def _positions(section: SectionColumns) -> str:
-    """The positions of one table that need naming, as one phrase."""
+    """The positions of one table that need naming, as one phrase.
+
+    A position holding one value throughout says so beside its number rather
+    than in a list of its own, so the developer still reads one of their own
+    tables at a time.
+    """
     labels = {column.label for column in section.columns}
     word = labels.pop() if len(labels) == 1 else "column"
-    numbers = ", ".join(str(column.column) for column in section.columns)
+    numbers = ", ".join(_position(column, section.rows) for column in section.columns)
     plural = "s" if len(section.columns) != 1 else ""
     return f"{word}{plural} {numbers}"
+
+
+def _position(column: UnnamedColumn, rows: int | None) -> str:
+    """One position, with what it holds where it holds one thing throughout."""
+    if column.constant is None:
+        return str(column.column)
+    everywhere = f"in all {rows} rows" if rows is not None else "in every row"
+    return f"{column.column} (`{column.constant}` {everywhere})"
 
 
 def _section_block(section: SectionColumns) -> list[str]:

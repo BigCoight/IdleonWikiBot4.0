@@ -36,7 +36,6 @@ class BonusGrant(Model):
     confidence: float = 0.0
 
     class Meta:
-        leaf = True
         match_on = "key"
         #: Keyed by the row's key within its own repository, which is what makes
         #: a grant addressable, and named by what a player calls the row. A

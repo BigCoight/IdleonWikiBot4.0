@@ -14,79 +14,79 @@
 container = "ShrineInfo"
 index = 0
 name = "Woodular Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"
 
 [[entry]]
 container = "ShrineInfo"
 index = 1
 name = "Isaccian Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"
 
 [[entry]]
 container = "ShrineInfo"
 index = 2
 name = "Crystal Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"
 
 [[entry]]
 container = "ShrineInfo"
 index = 3
 name = "Pantheon Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"
 
 [[entry]]
 container = "ShrineInfo"
 index = 4
 name = "Clover Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"
 
 [[entry]]
 container = "ShrineInfo"
 index = 5
 name = "Summereading Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"
 
 [[entry]]
 container = "ShrineInfo"
 index = 6
 name = "Crescent Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"
 
 [[entry]]
 container = "ShrineInfo"
 index = 7
 name = "Undead Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"
 
 [[entry]]
 container = "ShrineInfo"
 index = 8
 name = "Primordial Shrine"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds 9 entries in `ShrineInfo`, which is long enough for all 9 rows of the table"
+evidence = "the game reads `save.ShrineInfo` and `CustomLists.ShrineInfo` at the same index in one expression, 5 times, at `t`, `c.asNumber(this._GenINFO[30])` · a real save holds exactly 9 entries in `ShrineInfo`, one for every row of the table"

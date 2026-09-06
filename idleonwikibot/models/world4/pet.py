@@ -20,7 +20,6 @@ class ShinyBonus(Model):
     per_level: Numeric
 
     class Meta:
-        leaf = True
         match_on = "index"
 
     def render(self) -> str:

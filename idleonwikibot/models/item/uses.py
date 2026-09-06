@@ -28,7 +28,6 @@ class Use(Model):
     quantity: Numeric | None = None
 
     class Meta:
-        leaf = True
         match_on = "key"
         #: Which repository and row this use was read out of. Provenance, kept so a
         #: wrong use is traced to what wrote it; `kind` and `quantity` say what a

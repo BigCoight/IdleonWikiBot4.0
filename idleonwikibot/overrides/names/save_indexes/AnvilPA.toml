@@ -13,125 +13,125 @@
 [[entry]]
 container = "AnvilPA"
 index = 0
-name = "CraftMat1"
-verdict = "proposed"
+name = "Thread"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat1`, which the game ships as `Thread` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 1
-name = "CraftMat5"
-verdict = "proposed"
+name = "Trusty Nails"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat5`, which the game ships as `Trusty Nails` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 2
-name = "CraftMat6"
-verdict = "proposed"
+name = "Boring Brick"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat6`, which the game ships as `Boring Brick` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 3
-name = "CraftMat7"
-verdict = "proposed"
+name = "Chain Link"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat7`, which the game ships as `Chain Link` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 4
-name = "CraftMat9"
-verdict = "proposed"
+name = "Leather Hide"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat9`, which the game ships as `Leather Hide` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 5
-name = "CraftMat8"
-verdict = "proposed"
+name = "Pinion Spur"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat8`, which the game ships as `Pinion Spur` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 6
-name = "CraftMat10"
-verdict = "proposed"
+name = "Lugi Bracket"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat10`, which the game ships as `Lugi Bracket` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 7
-name = "CraftMat11"
-verdict = "proposed"
+name = "Purple Screw"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat11`, which the game ships as `Purple Screw` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 8
-name = "CraftMat12"
-verdict = "proposed"
+name = "Thingymabob"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat12`, which the game ships as `Thingymabob` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 9
-name = "CraftMat13"
-verdict = "proposed"
+name = "Tangled Cords"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat13`, which the game ships as `Tangled Cords` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 10
-name = "CraftMat14"
-verdict = "proposed"
+name = "PVC Pipe"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat14`, which the game ships as `PVC Pipe` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 11
-name = "CraftMat15"
-verdict = "proposed"
+name = "Filler"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat15`, which the game ships as `Filler` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 12
-name = "CraftMat16"
-verdict = "proposed"
+name = "Filler"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat16`, which the game ships as `Filler` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"
 
 [[entry]]
 container = "AnvilPA"
 index = 13
-name = "CraftMat17"
-verdict = "proposed"
+name = "Filler"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · a real save holds 14 entries in `AnvilPA`, which is long enough for all 14 rows of the table"
+evidence = "the game reads `save.AnvilPA` and `CustomLists.AnvilProductionInfo` at the same index in one expression, 29 times, at `c.asNumber(a.engine.getGameAttribute(\"AnvilPAselect\")[s])`, `s+c.asNumber(this._GenINFO[2])`, `i` · the table's column is the internal id `CraftMat17`, which the game ships as `Filler` in its item names · a real save holds exactly 14 entries in `AnvilPA`, one for every row of the table"

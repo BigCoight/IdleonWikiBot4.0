@@ -801,8 +801,18 @@ class TestTheReviewView:
 
         row = Row("save slot", "k", "n", Verdict.PROPOSED, 0.4, "x", contested=True)
         shown = views._review_row(row)
-        assert shown.band == "two routes, and they disagree"
+        assert shown.band == "two routes, and they read it differently"
         assert shown.contested
+
+    def test_the_strongest_band_does_not_claim_two_names_agreed(self) -> None:
+        # It almost never happened: on 1.20d one row of 763 at 0.9 had two
+        # routes that both produced a name. What the band means is that a second
+        # route reached the row and contradicted nothing, and a reviewer told
+        # "two independent routes agree" is being told something else.
+        from idleonwikibot.core.naming.verdicts import Row, Verdict
+
+        row = Row("save slot", "k", "n", Verdict.PROPOSED, 0.9, "x")
+        assert "agree" not in views._review_row(row).band
 
 
 def test_the_rule_browser_carries_each_rules_function(tmp_path: Path) -> None:

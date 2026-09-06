@@ -14,7 +14,6 @@ class VendorStock(Model):
     display_name: ShippedName = None
 
     class Meta:
-        leaf = True
         match_on = "item"
 
     def render(self) -> str:

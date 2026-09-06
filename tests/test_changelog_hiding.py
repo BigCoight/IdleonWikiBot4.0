@@ -401,7 +401,6 @@ class _Hidden(Model):
     other: str = ""
 
     class Meta:
-        leaf = True
         match_on = "secret"
         hide = ("secret", "other")
 

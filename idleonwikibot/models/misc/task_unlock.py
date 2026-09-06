@@ -16,7 +16,6 @@ class TaskUnlock(Model):
 
     class Meta:
         width = 3
-        leaf = True
         match_on = "item"
 
     def render(self) -> str:

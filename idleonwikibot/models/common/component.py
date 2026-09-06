@@ -52,7 +52,6 @@ class Component(Model):
     kind: ComponentKind = ComponentKind.Item
 
     class Meta:
-        leaf = True
         match_on = "item"
 
     def render(self) -> str:

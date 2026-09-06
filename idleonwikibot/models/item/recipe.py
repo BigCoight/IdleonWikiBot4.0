@@ -21,7 +21,6 @@ class DetailedComponent(Model):
     quantity: Count
 
     class Meta:
-        leaf = True
         match_on = "item"
 
     def render(self) -> str:

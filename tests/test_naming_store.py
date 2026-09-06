@@ -85,6 +85,34 @@ def test_a_rejection_keeps_the_name_that_was_rejected(store_tree: Path) -> None:
     assert written["name"] == "Villager levels"
 
 
+def test_a_decision_records_the_evidence_it_was_taken_on(store_tree: Path) -> None:
+    # A confirmed name beside an older run's evidence cannot be checked against
+    # its own name. `save.AnvilPA[0]` was confirmed as `Thread` while the entry
+    # still said only `CraftMat1`, and nothing in the file connected the two.
+    store.decide(
+        "save slot",
+        "save.Holes[1]",
+        "confirmed",
+        "Villager levels",
+        evidence="the game reads both at one index, 9 times",
+    )
+    written = entries(store_tree / "Holes.toml")[0]
+    assert written["evidence"] == "the game reads both at one index, 9 times"
+
+
+def test_a_decision_with_nothing_to_add_leaves_the_evidence_alone(
+    store_tree: Path,
+) -> None:
+    # A caller that has no evidence must not blank what is there: the entry's
+    # line may be somebody's own words, and an empty one is what a reviewer
+    # cannot act on either way.
+    store.decide("save slot", "save.Holes[1]", "confirmed", "Villager levels")
+    written = entries(store_tree / "Holes.toml")[0]
+    assert written["evidence"] == (
+        "`villager.level = holeData[1][villager.index]`, hole.tsx:778."
+    )
+
+
 def test_a_deep_slot_is_found_by_its_path(store_tree: Path) -> None:
     # `index = 11` and `path = [11]` mean the same thing, so a writer matching
     # on the wrong spelling would append a second entry for a slot that already

@@ -64,7 +64,6 @@ class Source(Model):
     runtime: bool = False
 
     class Meta:
-        leaf = True
         match_on = "reference"
         #: Provenance, and a changelog reader is not who it was written for.
         #: ``origin`` names the repository a source was read out of so a wrong

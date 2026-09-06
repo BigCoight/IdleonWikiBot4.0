@@ -25,7 +25,6 @@ class BossAttack(Model):
     name: str | None = None
 
     class Meta:
-        leaf = True
         match_on = "index"
 
     def render(self) -> str:

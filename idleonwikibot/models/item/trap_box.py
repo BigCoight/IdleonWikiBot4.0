@@ -26,9 +26,6 @@ class TrapBoxTime(Model):
     exp_x: Count
     shiny_x: Count
 
-    class Meta:
-        leaf = True
-
     def render(self) -> str:
         multiplier = f"{self.exp_x}x exp" if self.exp_x else f"{self.shiny_x}x shiny"
         return f"{self.time}s: {self.qty_x}x qty, {multiplier}"

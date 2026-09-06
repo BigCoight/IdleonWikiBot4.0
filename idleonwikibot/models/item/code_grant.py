@@ -34,7 +34,6 @@ class CodeGrant(Model):
     runtime: bool = False
 
     class Meta:
-        leaf = True
         match_on = "reference"
         #: The Stencyl handler this grant is compiled into, and the block that does
         #: the giving. A symbol is not a name: a reader told

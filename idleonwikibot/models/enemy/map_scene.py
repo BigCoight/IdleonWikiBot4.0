@@ -19,7 +19,6 @@ class MapTransition(Model):
     scene: DisplayText
 
     class Meta:
-        leaf = True
         match_on = "to_map"
         #: The engine's own name for the scene a portal leads to -- `MininggA`. The
         #: map it leads to is on the same row, said the way a player says it.

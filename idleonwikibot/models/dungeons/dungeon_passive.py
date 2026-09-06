@@ -27,7 +27,6 @@ class DungeonPassive(Model):
 
     class Meta:
         width = 6
-        leaf = True
         match_on = "effect"
 
     def render(self) -> str:

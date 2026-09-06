@@ -22,11 +22,12 @@ entries and the address says so. ``BigFishBonusRepo`` is the one that needs it:
 its rows are the comma-separated pieces of ``Spelunky[18]``, and calling those
 "columns of ``Spelunky``" would name a column that section has not got.
 
-Models no repository declares as its own are counted but not addressed. Six
-unnamed values sit on two of them, and neither is a column of a section's rows:
-``StampData`` unpacks a comma-packed description line, and ``PostOfficeUpgrade``
-is one slot of a group that repeats three times along its row. Both are real
-questions and neither can be addressed by the one mechanism here, so they are
+Models no repository declares as its own are counted but not addressed, because
+none of their values is a column of a section's rows: ``PostOfficeExtra`` is one
+slot of a group that repeats three times along its row, ``ChapterBonus`` carries
+four values beside a curve, and ``Scaling`` holds the two arguments a curve is
+called with, which are deliberately unnamed rather than unidentified. Real
+questions, and the one mechanism here cannot address any of them, so they are
 reported as a count rather than phrased dishonestly.
 """
 
@@ -54,6 +55,15 @@ SAMPLE_ROWS = 6
 #: How long one sampled value may run before it is cut. The game's longer
 #: strings are whole sentences.
 VALUE_LIMIT = 32
+
+#: How many rows a table needs before "the same value in every row" is a fact
+#: about the column rather than about the table. In one row every column is
+#: constant and saying so tells a reader nothing; two is barely better. Three is
+#: the smallest table this fires on -- `GamingUpgrades` -- and at three the
+#: statement is still worth making, because a column that is `1` in all three
+#: rows of a table that has only ever had three is exactly the kind of leftover
+#: this question is for.
+ENOUGH_ROWS = 3
 
 
 class UnaddressableColumn(ValueError):
@@ -112,6 +122,13 @@ class UnnamedColumn:
     sites: list[FieldSite] = field(default_factory=list)
     #: That column's value in the first few rows, as the game wrote them.
     sample: list[str] = field(default_factory=list)
+    #: The one value this column holds, where it holds the same one in every
+    #: row. **A column that never varies is a different question from a column
+    #: that varies unreadably**, and asking both as "what does this hold?" wastes
+    #: the answer: told that `ArcaneUpg` column 7 is `0` in all 63 rows, the
+    #: person who wrote the table can say "reserved" or "dead" in a word. None
+    #: where the column varies, or where the section could not be read.
+    constant: str | None = None
 
     @property
     def label(self) -> str:
@@ -178,7 +195,7 @@ def nested_placeholders() -> dict[str, list[str]]:
     declared = {
         one
         for repo in all_repositories()
-        for one in _row_models(repo.model_class())
+        for one in row_models(repo.model_class())
     }
     found: dict[str, list[str]] = {}
     for model in _every_model():
@@ -200,7 +217,7 @@ def field_sites() -> list[FieldSite]:
     """
     sites: list[FieldSite] = []
     for repo in all_repositories():
-        for model in _row_models(repo.model_class()):
+        for model in row_models(repo.model_class()):
             names = _model_placeholders(model)
             for name in names:
                 if name not in model.columns:
@@ -210,7 +227,7 @@ def field_sites() -> list[FieldSite]:
                         repo=repo.__name__,
                         model=model.__name__,
                         name=name,
-                        section=_section_of(repo),
+                        section=section_of(repo),
                         column=model.columns[name],
                         row_path=repo.row_path,
                     )
@@ -218,7 +235,7 @@ def field_sites() -> list[FieldSite]:
     return sites
 
 
-def _row_models(declared: type[Model]) -> list[type[Model]]:
+def row_models(declared: type[Model]) -> list[type[Model]]:
     """The model a repository declares, and every subtype of it.
 
     A repository that builds one row class per kind -- `NinjaItemRepo`'s six,
@@ -236,7 +253,7 @@ def _row_models(declared: type[Model]) -> list[type[Model]]:
     return found
 
 
-def _section_of(repo: type[Repository[Any]]) -> str:
+def section_of(repo: type[Repository[Any]]) -> str:
     """The section a repository's unnamed columns belong to.
 
     Most repositories with placeholder fields read exactly one section, and then
@@ -344,6 +361,9 @@ def unnamed_columns(version: str, sections_root: Path) -> list[SectionColumns]:
                 for row in rows[:SAMPLE_ROWS]
                 if one.column < len(row)
             ]
+            held = {str(row[one.column]) for row in rows if one.column < len(row)}
+            fixed = len(held) == 1 and len(rows) >= ENOUGH_ROWS
+            one.constant = _shorten(held.pop()) if fixed else None
         found.append(
             SectionColumns(
                 section=section,

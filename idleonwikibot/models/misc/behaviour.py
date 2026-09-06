@@ -61,7 +61,6 @@ class BehaviourBlock(Model):
     type: str = ""
 
     class Meta:
-        leaf = True
         match_on = "id"
 
     def render(self) -> str:

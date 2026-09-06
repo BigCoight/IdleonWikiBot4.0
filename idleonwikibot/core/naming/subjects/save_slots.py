@@ -36,7 +36,8 @@ and the row is ``unreachable`` with ``constants`` in its ``tried`` list.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
+from dataclasses import replace
 
 from tree_sitter import Tree
 
@@ -59,8 +60,10 @@ from idleonwikibot.core.naming.verdicts import (
     Strength,
     Verdict,
     judge,
+    words,
 )
 from idleonwikibot.core.save.evidence import Corpus
+from idleonwikibot.repos.names import ShippedNames
 from idleonwikibot.repos.overrides import PROPOSED, SaveIndex, save_indexes
 from idleonwikibot.repos.version import Version
 
@@ -172,6 +175,25 @@ def _transcription_route(entry: SaveIndex) -> Route:
     )
 
 
+def rules_reading(rules: Mapping[str, str]) -> dict[Slot, set[str]]:
+    """Which deciphered rules read each slot, by name.
+
+    Kept apart from :func:`corpus_reads`, which counts the same reads: one
+    answers how much a name would change and the other what the game calls the
+    place it is read in, and a single walk returning both would make the second
+    look like a by-product of the first.
+    """
+    found: dict[Slot, set[str]] = {}
+    for name, formula in rules.items():
+        for match in _SAVE_READ.finditer(formula):
+            steps = [int(step) for step in _INDEX.findall(match.group(2))]
+            for depth in range(len(steps)):
+                found.setdefault(
+                    (match.group(1), tuple(steps[: depth + 1])), set()
+                ).add(name)
+    return found
+
+
 def corpus_reads(formulas: Iterable[str]) -> dict[Slot, int]:
     """How many deciphered rules read each slot, counting every depth.
 
@@ -193,12 +215,16 @@ def corpus_reads(formulas: Iterable[str]) -> dict[Slot, int]:
 
 
 def _routes(
-    entry: SaveIndex | None, container: str, slot_writes: list[SlotWrite]
+    entry: SaveIndex | None,
+    container: str,
+    slot_writes: list[SlotWrite],
+    rules: set[str],
 ) -> tuple[list[Route], list[str]]:
     """The evidence for one slot, and which routes found nothing.
 
-    Three routes: somebody's transcription, the constant a write assigns, and
-    the function the write sits in. A slot nothing writes has none of them.
+    Four routes: somebody's transcription, the constant a write assigns, the
+    function the write sits in, and the deciphered rules that read it. A slot
+    nothing writes has none of the middle two.
     """
     routes: list[Route] = []
     tried: list[str] = []
@@ -206,6 +232,10 @@ def _routes(
         routes.append(_transcription_route(entry))
     else:
         tried.append("idleon-efficiency")
+
+    named_by_rule = _rule_route(rules, entry)
+    if named_by_rule is not None:
+        routes.append(named_by_rule)
 
     if not slot_writes:
         tried.append("write")
@@ -217,10 +247,71 @@ def _routes(
         tried.append("constants")
     enclosing = _function_route(slot_writes)
     if enclosing:
-        routes.append(enclosing)
+        routes.append(_agreement(enclosing, entry))
     else:
         tried.append("function")
     return routes, tried
+
+
+def _agreement(enclosing: Route, entry: SaveIndex | None) -> Route:
+    """Say where the function a slot is written in agrees with its name.
+
+    The enclosing function names the *system* and not the thing, which is why it
+    never proposes and never scores. What it can do is agree: a slot transcribed
+    from somebody's cloud save as `Emperor kills` and written by
+    `_customEvent_EmperorDed` has been reached twice -- by a route that read a
+    real save and by the game's own code -- and the two said the same word.
+
+    **It is recorded and it does not move the score.** A function name sharing no
+    word is not a disagreement -- most of them say nothing about what the slot
+    holds -- so treating the two as a contested pair would demote the majority
+    for the silence the route is expected to keep.
+    """
+    return _said_too(enclosing, entry, words(enclosing.evidence))
+
+
+def _said_too(route: Route, entry: SaveIndex | None, where: set[str]) -> Route:
+    """One route, with the words it shares with a transcribed name written on it."""
+    if entry is None or not entry.name:
+        return route
+    shared = words(entry.name) & where
+    if not shared:
+        return route
+    said = ", ".join(f"`{word}`" for word in sorted(shared))
+    return replace(
+        route, evidence=f"{route.evidence}, which agrees with the name on {said}"
+    )
+
+
+def _rule_route(rules: set[str], entry: SaveIndex | None) -> Route | None:
+    """That the deciphered rules reading this slot are named for the same thing.
+
+    A rule's name is the game's own -- ``Sailing``, ``WorshipStuff`` -- so a slot
+    read there and transcribed as `Highest boat slot unlocked` has the same two
+    routes agreeing that the function route gives, one step further out. It is
+    only worth carrying **where the two share a word**: every slot the corpus
+    touches is read by some rule, and a route that fires on all of them says
+    nothing about any of them.
+    """
+    if entry is None or not entry.name or not rules:
+        return None
+    where: set[str] = set()
+    for rule in rules:
+        where |= words(rule)
+    if not words(entry.name) & where:
+        return None
+    listed = ", ".join(f"`{rule}`" for rule in sorted(rules)[:3])
+    return _said_too(
+        Route(
+            origin="rule",
+            strength=Strength.WEAK,
+            name=None,
+            evidence=f"read by the deciphered rule {listed}",
+            names_alone=False,
+        ),
+        entry,
+        where,
+    )
 
 
 def _spoken_row(key: str, entry: SaveIndex, routes: tuple[Route, ...], impact: int) -> Row:
@@ -277,6 +368,7 @@ def _aligned_names(
     if known is None:
         return {}
     found: dict[Slot, list[Route]] = {}
+    shipped = ShippedNames.for_version(known)
     for alignment in find_alignments(tree):
         try:
             rows = known.section(alignment.table)
@@ -293,7 +385,8 @@ def _aligned_names(
                 # value refutes on its own. The table names a row the player's
                 # container does not reach, so this slot is not that row.
                 continue
-            routes = [aligned.route_for(alignment, name)]
+            spoken, said = aligned.spoken(name, shipped)
+            routes = [aligned.route_for(alignment, spoken, said)]
             if corroborated is not None:
                 routes.append(corroborated)
             found.setdefault((alignment.container, (index,)), []).extend(routes)
@@ -302,7 +395,7 @@ def _aligned_names(
 
 def collect(
     source: bytes,
-    formulas: Iterable[str],
+    rules: Mapping[str, str],
     known: Version | None = None,
     corpus: Corpus | None = None,
 ) -> list[Row]:
@@ -310,7 +403,9 @@ def collect(
 
     Args:
         source: The game bundle, as bytes.
-        formulas: The deciphered rules' text, for the impact count.
+        rules: The deciphered corpus, rule name to formula. The text is the
+            impact count; the names are the game's own word for where a slot is
+            read, which is what a transcribed name is checked against.
         known: The build, for reading the shipped tables the paired-index route
             names slots out of. Without it that route does not run: it has the
             alignments and no rows to read names from.
@@ -328,7 +423,8 @@ def collect(
     writes = writes_by_slot(spelled + indirect.writes)
     reads = find_slot_reads(tree)
     recorded = save_indexes()
-    impact = corpus_reads(formulas)
+    impact = corpus_reads(rules.values())
+    read_by = rules_reading(rules)
 
     # The universe is the slots a *reader* meets: the ones the bundle spells.
     # A slot only a loop reaches is met as a run -- the rendered rule says
@@ -339,11 +435,22 @@ def collect(
     # read and written only inside a loop used to have no route at all.
     paired = _aligned_names(tree, known, corpus)
 
+    # A slot somebody has already ruled on stays in the universe whether or not
+    # a route still reaches it. Without this a decision disappears the day the
+    # route that raised it is changed: three `StampLevelMAX` names were turned
+    # down and a fixed route then dropped the rows, so the split reported no
+    # rejections on the run after somebody made the first three.
+    spoken = {
+        slot for slot, entry in recorded.items() if entry.verdict != PROPOSED
+    }
+
     rows: list[Row] = []
-    for slot in sorted(set(writes_by_slot(spelled)) | set(reads) | set(paired)):
+    for slot in sorted(set(writes_by_slot(spelled)) | set(reads) | set(paired) | spoken):
         container, path = slot
         entry = recorded.get(slot)
-        routes, tried = _routes(entry, container, writes.get(slot, []))
+        routes, tried = _routes(
+            entry, container, writes.get(slot, []), read_by.get(slot, set())
+        )
         routes += paired.get(slot, [])
         key = f"save.{slot_text(container, path)}"
         reads_of_it = impact.get(slot, 0)
