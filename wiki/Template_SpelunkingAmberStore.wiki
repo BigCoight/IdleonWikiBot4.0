@@ -1,0 +1,47 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match [[Module:Spelunking/data.json]], which IdleonWikiBot writes from the game's own files.
+}}
+
+Declares and fills the '''SpelunkingAmber''' Cargo table — the amber ladder.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/SpelunkingAmberStore]].
+
+=== Where the ladder comes from ===
+'''Not from a table.''' The game works amber out in code: own a particular shop
+upgrade and your amber is worth 1e36 of the base, own the one below and 1e21,
+then 1e9, then 1e3, then 1. The bot carries that branch and reads the '''colour
+off the upgrade that unlocks each rung''', because the game names them itself —
+''Blue Amber Exclusivity Agreement'', ''The Pink Amber Purposefully-Misleading-Part
+of the Contract''.
+
+'''There are five rungs.''' The hand-written list had four; Pink is unlocked by
+an upgrade in shop column 22, which is one of the five columns that list also
+never had.
+
+=== Tier 0 has no colour ===
+No upgrade unlocks the base amber and the game never names it. This wiki calls
+it '''Orange''', which is the wiki's word — supply it from
+[[Data:Spelunking Notes]] rather than expecting the bot to.
+
+=== Denominator is a string ===
+It reaches 1e36. A number that large cannot survive as a float — it comes back
+as <code>1000000000000000042420637374017961984</code>, which would print as the
+game's own figure and is not one.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SpelunkingAmber
+ |Tier=Integer
+ |Denominator=String
+ |Colour=String
+ |UnlockedBy=String
+}}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingAmber
+ |Tier={{{tier|}}}
+ |Denominator={{{denominator|}}}
+ |Colour={{{colour|}}}
+ |UnlockedBy={{{unlockedBy|}}}
+}}</includeonly>

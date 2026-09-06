@@ -1,0 +1,100 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''SpelunkingRocks''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:SpelunkingTable/Row]].
+}}
+
+Draws one tunnel's objects, in the layout the hand-written tables used.
+
+=== Usage ===
+<pre>{{SpelunkingTable|tunnel=Pebble Cove|caption=Pebblecove objects}}</pre>
+
+<code>tunnel</code> is the '''game's''' name, because that is what the data is
+keyed on. <code>caption</code> is the '''article's''', because that is what a
+reader sees.
+
+=== It matches the hand-written tables ===
+The headings are plain text, as the article's are. '''No tooltip on POW
+Requirement''': the article has none there, and a header that grows an icon is
+not the same layout. What the column means, and where the shares' arithmetic
+comes from, is on [[Template:SpelunkingPOW]] — which is where an editor looks
+and where a reader does not have to.
+
+Same class — <code>wikitable mw-collapsible mw-collapsed</code>, so it opens
+with an [Expand] — same seven columns in the same order, same headings. It is
+deliberately '''not''' sortable, because the tables it replaces are not; adding
+<code>sortable</code> to the class here is a one-word change if that is wanted,
+and it would apply to all ten at once.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>tunnel</code> || The tunnel's name, as the game spells it — <code>Pebble Cove</code>, <code>Rustbelt 03</code>. Required.
+|-
+| <code>caption</code> || Defaults to the tunnel's name followed by <code>objects</code>. '''Pass the wiki's own spelling''' — the article writes <code>Pebblecove</code> where the game writes <code>Pebble Cove</code>, and the caption is the article's words rather than the game's.
+|-
+| <code>limit</code> || Rows to fetch. Defaults to 100; the largest tunnel has 16.
+|-
+| <code>bosses</code> || <code>yes</code> puts the tunnel's lore boss back in. Left out by default — see below.
+|}
+
+=== What updates itself now ===
+* '''A new object''' appears without anybody adding a row, and '''a new tunnel''' needs one call rather than a table.
+* '''Health, amber multiplier and minimum depth''' are read per object.
+* '''The POW requirement''' is the game's own arithmetic — <code>100 x the tunnel's factor x the object's base</code> — so a rebalance moves it here without anybody recomputing a column by hand.
+* '''A new object''' in an existing tunnel appears without anybody noticing it should.
+
+=== The lore boss is left out ===
+The game keeps a tunnel's boss in the same list as its rocks, and it is always
+the '''last''' one — its minimum depth is the tunnel's boss depth, which picks
+out exactly one rock in each of the ten. So a query for a tunnel's objects
+returns it too unless it is asked not to.
+
+It is left out here because [[Template:SpelunkingBossTable]] draws the bosses on
+their own, and because the hand-written tables left it out as well: each boss
+appears '''once''' on the article, in the boss table. Pass <code>bosses=yes</code>
+to put it back.
+
+The space before the <code>AND</code> sits in the query's own text rather than
+inside the <code>{{tl|#ifeq}}</code>: a parser function strips whitespace off
+what it returns, and <code>&amp;#32;</code> comes back escaped and prints
+itself, so neither works from in there.
+
+=== Why this joins two tables ===
+A rock carries its tunnel's '''number''', not its name — the name belongs to the
+tunnel. Naming one in the call is friendlier than numbering it, so the query
+joins <code>SpelunkingRocks.Tunnel</code> to <code>SpelunkingTunnels.Position</code>
+and matches on the tunnel's name there. None of the ten tunnel names carries an
+apostrophe, which is the thing that cannot be put into a Cargo query.
+
+=== The POW percentages ===
+The hand-written tables showed the requirement at 100%, 75%, 50%, 25%, 10% and
+5%. Those figures are all exactly <code>POW x p^(5/3)</code>, but '''the game's
+own formula has no percentage in it''' — it multiplies by <code>PowMulti</code>
+raised to the depth past the object's first, and nothing else. Where the 5/3
+came from is not recorded anywhere this could check, so the column shows the
+requirement itself. Somebody who knows what the percentages mean can add them
+back here, in the row template, without the bot changing.
+</noinclude><includeonly>{| class="wikitable mw-collapsible mw-collapsed"
+|+{{{caption|{{{tunnel|}}} objects}}}
+!Image
+!Name
+!POW Requirement
+!POW Requirement Multi
+!Health
+!Amber Amount Multiplier
+!Minimum Depth To Spawn
+{{#cargo_query:tables=SpelunkingRocks,SpelunkingTunnels
+|join on=SpelunkingRocks.Tunnel=SpelunkingTunnels.Position
+|fields=SpelunkingRocks.Name=Name,SpelunkingRocks.NameKey=NameKey,SpelunkingRocks.Tunnel=Tunnel,Ordering,PowRequirement,PowMulti,InfinitePowScaling,Health,AmberMultiplier,MinimumDepth
+|where=SpelunkingTunnels.Name='{{{tunnel|}}}' {{#ifeq:{{{bosses|no}}}|yes||AND SpelunkingRocks.IsBoss=0}}
+|order by=Ordering
+|limit={{{limit|100}}}
+|format=template
+|template=SpelunkingTable/Row
+|named args=yes
+}}
+|}</includeonly>

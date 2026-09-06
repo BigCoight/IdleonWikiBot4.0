@@ -254,3 +254,58 @@ under the `json` content model stops the run.
 
 Uploading is not the default: it needs `--upload` with `--api`. Reading needs no
 account.
+
+## What the bot maintains every patch
+
+**Nine pages, and nothing else.** These are the only pages any run writes, and
+every one of them is replaced whole from the game's own files. Everything else
+on the wiki — the modules, the store templates, the display templates, the notes
+pages, the articles — is written once and then belongs to whoever maintains the
+wiki.
+
+One command puts the lot up:
+
+```bash
+python -m idleonwikibot wiki-data --upload
+```
+
+`--only <subject>` narrows it to one, which is what to reach for when a build is
+extracted at an older format than the code reads: put up the page that has been
+checked rather than rewriting eight nobody has looked at.
+
+| Data page | Cargo tables it fills |
+|---|---|
+| `Module:Companion/data.json` | `Companions` |
+| `Module:Gemshop/data.json` | `GemShop` |
+| `Module:NPC/data.json` | `NPCData` |
+| `Module:NPCDialogue/data.json` | `NPCDialogue` |
+| `Module:Quest/data.json` | `QuestData` |
+| `Module:Spelunking/data.json` | `SpelunkingRocks`, `SpelunkingTunnels`, `SpelunkingShop`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingAmber`, `SpelunkingChapters` |
+| `Module:Talent/data.json` | `Talents` |
+| `Module:TalentTab/data.json` | `TalentTabs` |
+| `Module:Tome/data.json` | `Tome` |
+
+**A data page can fill more than one table.** Spelunking fills seven, because a
+rock, a tunnel, a shop upgrade, an elixir, a drop, an amber tier and a chapter
+bonus are seven different things and each gets a table of its own. The page is one because they are one subject
+and the page is the bot's own business.
+
+### Tables the bot never fills
+
+These are editors' and no run touches them. They are listed so that a table
+going empty is traced to the right place:
+
+`AutolinkTerms`, `CompanionNotes`, `GemShopNotes`, `NPCNotes`, `QuestNotes`,
+`SpelunkingNotes`, `TalentNotes`, `TomeNotes`.
+
+### Create data is not part of a patch
+
+`Special:RecreateCargoData/<Store>` builds a table from its declaration. It is
+needed when a **declaration** changes — a new field, a new table — and never
+because the data changed. A patch changes the data.
+
+### This table is checked
+
+`tests/test_wiki_data_pages.py` walks the modules in `wiki/`, follows each store
+template call to the table it declares, and fails if what is above disagrees.
+A subject added without a line here does not pass.

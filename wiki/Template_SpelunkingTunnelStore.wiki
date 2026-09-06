@@ -1,0 +1,53 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Spelunking/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''SpelunkingTunnels''' table.
+}}
+
+Declares and fills the '''SpelunkingTunnels''' Cargo table. [[Data:Spelunking]]
+calls it once per tunnel, reading the bot's data module.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+After creating or changing the declaration below, run '''Create data''' for the
+table — a declaration alone does not build it. Use
+[[Special:RecreateCargoData/SpelunkingTunnelStore]] directly, as that wiki's
+[[Special:CargoTables]] errors.
+
+=== One table for tunnels, one for rocks ===
+A rock is one thing and a tunnel is another, so each has its own table and every
+field belongs to exactly one of them. A rock carries its tunnel's
+<code>Tunnel</code> number and nothing else about it; a page wanting both joins
+on <code>SpelunkingRocks.Tunnel = SpelunkingTunnels.Position</code>.
+
+=== Ten tunnels, not fifteen ===
+The game's list holds fifteen and has named ten. The other five are written
+<code>Name11</code> to <code>Name15</code> — a position with nothing in it — and
+they are '''not published''': a placeholder on a page reads as a place. The ten
+that remain are exactly the ten that have rocks.
+
+=== BossDepth ===
+The depth the game tells a player, which is '''one more''' than the column holds.
+The game adds it itself when it says so out loud, and compares the raw value
+against its own depth counter — so the stored number is an index, and it is the
+boss's own rock that carries the depth a reader sees.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SpelunkingTunnels
+ |Name=String
+ |NameKey=String
+ |Position=Integer
+ |BossDepth=Integer
+ |LoreBonus=Wikitext
+ |Rocks=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingTunnels
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |Position={{{position|}}}
+ |BossDepth={{{bossDepth|}}}
+ |LoreBonus={{{lore|}}}
+ |Rocks={{{rocks|}}}
+}}</includeonly>

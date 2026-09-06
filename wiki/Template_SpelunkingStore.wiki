@@ -1,0 +1,72 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Spelunking/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''SpelunkingRocks''' table.
+}}
+
+Declares and fills the '''SpelunkingRocks''' Cargo table. [[Data:Spelunking]]
+calls it once per rock, reading the bot's data module.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+After creating or changing the declaration below, run '''Create data''' for the
+table — a declaration alone does not build it. Use
+[[Special:RecreateCargoData/SpelunkingStore]] directly, as that wiki's
+[[Special:CargoTables]] errors.
+
+=== A tunnel's own facts are not here ===
+A tunnel's name, its boss depth and what finishing it unlocks belong to
+[[Template:SpelunkingTunnelStore|SpelunkingTunnels]]. A rock carries the
+tunnel's '''number''' and nothing else about it, and a page wanting both joins
+the two on <code>Tunnel = Position</code>. A copy here would put one fact in two
+places, and a tunnel's bonus would be findable only through whichever rock
+happened to be carrying it.
+
+=== A lore boss is a rock ===
+The game keeps the bosses in <code>SpelunkRocks</code> beside the pebbles, in
+the same eight columns. What marks one is its depth: a tunnel's boss is the rock
+whose minimum depth equals the tunnel's boss depth, and that picks out exactly
+one rock in each of the ten tunnels. The bot works that out and publishes
+<code>IsBoss</code>, so [[Template:SpelunkingBossTable]] can draw them without
+knowing the rule.
+
+=== PowRequirement ===
+The game's own arithmetic, not a reading of the old table:
+
+ 100 x the tunnel's factor x the rock's base
+
+Where <code>InfinitePowScaling</code> is 1 the game multiplies that by
+<code>PowMulti</code> raised to how far past <code>MinimumDepth</code> the player
+is. '''That part is not published as a number''' because it is not a fact about
+the rock — it depends on how deep you are. The three fields it needs are here so
+a template can work it out.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SpelunkingRocks
+ |Name=String
+ |NameKey=String
+ |Tunnel=Integer
+ |Ordering=Integer
+ |PowRequirement=Float
+ |PowMulti=Float
+ |InfinitePowScaling=Integer
+ |Health=Float
+ |AmberMultiplier=Float
+ |MinimumDepth=Integer
+ |IsBoss=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingRocks
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |Tunnel={{{tunnel|}}}
+ |Ordering={{{order|}}}
+ |PowRequirement={{{pow|}}}
+ |PowMulti={{{powMulti|}}}
+ |InfinitePowScaling={{{infinite|}}}
+ |Health={{{health|}}}
+ |AmberMultiplier={{{amber|}}}
+ |MinimumDepth={{{depth|}}}
+ |IsBoss={{{boss|}}}
+}}</includeonly>

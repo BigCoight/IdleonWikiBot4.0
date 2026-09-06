@@ -1,0 +1,35 @@
+<noinclude>
+Puts the wiki's links into text the bot publishes.
+
+The bot publishes the game's own words, and the game has never heard of this
+wiki: it writes "unlocked in Sailing!" with no link in it. This puts the link in
+at render time, so the '''sentence stays the game's and the links stay the
+wiki's'''.
+
+=== Usage ===
+<pre>{{Autolink|Unlocks the Exotic Market tab & Medal seed type in Farming!}}</pre>
+
+Gives the same sentence with <code>Farming</code> linked.
+
+=== Which words link ===
+The term list is in [[Module:Autolink]], and '''it is safe to edit''' — the bot
+never writes it. A term added there links everywhere any template pipes bot text
+through this one, across every subject, not just this page.
+
+The module explains the matching rules and lists the candidates it deliberately
+does '''not''' link, with a reason for each. <code>Exotic</code> is one: it only
+ever appears inside "Exotic Market", which is not an article, and linking half a
+name is worse than linking none of it.
+
+=== What it will not do ===
+* '''It will not link inside an existing link.''' Anything already written as <code><nowiki>[[...]]</nowiki></code> is stepped over whole.
+* '''It will not link the same term twice in one call.''' Four links to Gaming in one cell is what the style guide tells people not to do by hand.
+* '''It will not match inside a word.''' <code>Sigil</code> does not fire inside <code>Sigils</code>.
+
+=== Why the bot does not do this itself ===
+It could: the bot can see that <code>Sailing</code> is an article. What it cannot
+see is whether the sentence '''means''' that article — <code>Greg</code> is a
+lore boss and plausibly a page about something else. Baking a guess into
+published data would also make it stale the day a page is renamed. So the bot
+proposes the terms and a person keeps or drops them.
+</noinclude><includeonly>{{#invoke:Autolink|text|{{{1|}}}}}</includeonly>

@@ -1,0 +1,35 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match [[Module:Spelunking/data.json]], which IdleonWikiBot writes from the game's own files.
+}}
+
+Declares and fills the '''SpelunkingElixirs''' Cargo table — the twelve elixirs.
+[[Data:Spelunking]] calls it once each.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/SpelunkingElixirStore]].
+
+=== There is no Name ===
+'''The game has not named these.''' Its name list for them is twelve copies of
+<code>Name0</code>, which is a slot with nothing in it, so there is no name to
+publish and none is invented. An elixir is identified by its
+<code>Position</code>, which is also how this wiki numbers their pictures.
+
+=== Description ===
+The game's own sentence with its marks left in: <code>{</code> is where
+<code>Quantity</code> goes and <code>@</code> is a line break.
+[[Template:SpelunkingElixirTable]] fills them in.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SpelunkingElixirs
+ |Position=Integer
+ |Description=Wikitext
+ |Quantity=Float
+}}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingElixirs
+ |Position={{{position|}}}
+ |Description={{{description|}}}
+ |Quantity={{{quantity|}}}
+}}</includeonly>

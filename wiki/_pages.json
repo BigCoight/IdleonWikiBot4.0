@@ -1,5 +1,9 @@
 [
   {
+    "file": "Data_Autolink.wiki",
+    "title": "Data:Autolink"
+  },
+  {
     "file": "Data_Companion_notes.wiki",
     "title": "Data:Companion notes"
   },
@@ -32,6 +36,14 @@
     "title": "Data:Quests"
   },
   {
+    "file": "Data_Spelunking.wiki",
+    "title": "Data:Spelunking"
+  },
+  {
+    "file": "Data_Spelunking_Notes.wiki",
+    "title": "Data:Spelunking Notes"
+  },
+  {
     "file": "Data_Talent_notes.wiki",
     "title": "Data:Talent notes"
   },
@@ -50,6 +62,10 @@
   {
     "file": "Data_Tome_notes.wiki",
     "title": "Data:Tome notes"
+  },
+  {
+    "file": "Module_Autolink.lua",
+    "title": "Module:Autolink"
   },
   {
     "file": "Module_Companion.lua",
@@ -72,6 +88,10 @@
     "title": "Module:Quest"
   },
   {
+    "file": "Module_Spelunking.lua",
+    "title": "Module:Spelunking"
+  },
+  {
     "file": "Module_Talent.lua",
     "title": "Module:Talent"
   },
@@ -82,6 +102,14 @@
   {
     "file": "Module_Tome.lua",
     "title": "Module:Tome"
+  },
+  {
+    "file": "Template_Autolink.wiki",
+    "title": "Template:Autolink"
+  },
+  {
+    "file": "Template_AutolinkTerm.wiki",
+    "title": "Template:AutolinkTerm"
   },
   {
     "file": "Template_CompanionNote.wiki",
@@ -170,6 +198,86 @@
   {
     "file": "Template_QuestStore.wiki",
     "title": "Template:QuestStore"
+  },
+  {
+    "file": "Template_SpelunkingAmberStore.wiki",
+    "title": "Template:SpelunkingAmberStore"
+  },
+  {
+    "file": "Template_SpelunkingAmberTable.wiki",
+    "title": "Template:SpelunkingAmberTable"
+  },
+  {
+    "file": "Template_SpelunkingBossTable.wiki",
+    "title": "Template:SpelunkingBossTable"
+  },
+  {
+    "file": "Template_SpelunkingBossTable_Row.wiki",
+    "title": "Template:SpelunkingBossTable/Row"
+  },
+  {
+    "file": "Template_SpelunkingChapterStore.wiki",
+    "title": "Template:SpelunkingChapterStore"
+  },
+  {
+    "file": "Template_SpelunkingChapterTable.wiki",
+    "title": "Template:SpelunkingChapterTable"
+  },
+  {
+    "file": "Template_SpelunkingElixirStore.wiki",
+    "title": "Template:SpelunkingElixirStore"
+  },
+  {
+    "file": "Template_SpelunkingElixirTable.wiki",
+    "title": "Template:SpelunkingElixirTable"
+  },
+  {
+    "file": "Template_SpelunkingHaulStore.wiki",
+    "title": "Template:SpelunkingHaulStore"
+  },
+  {
+    "file": "Template_SpelunkingHaulTable.wiki",
+    "title": "Template:SpelunkingHaulTable"
+  },
+  {
+    "file": "Template_SpelunkingHaulTable_Row.wiki",
+    "title": "Template:SpelunkingHaulTable/Row"
+  },
+  {
+    "file": "Template_SpelunkingNote.wiki",
+    "title": "Template:SpelunkingNote"
+  },
+  {
+    "file": "Template_SpelunkingPOW.wiki",
+    "title": "Template:SpelunkingPOW"
+  },
+  {
+    "file": "Template_SpelunkingShopStore.wiki",
+    "title": "Template:SpelunkingShopStore"
+  },
+  {
+    "file": "Template_SpelunkingShopTable.wiki",
+    "title": "Template:SpelunkingShopTable"
+  },
+  {
+    "file": "Template_SpelunkingShopTable_Row.wiki",
+    "title": "Template:SpelunkingShopTable/Row"
+  },
+  {
+    "file": "Template_SpelunkingStore.wiki",
+    "title": "Template:SpelunkingStore"
+  },
+  {
+    "file": "Template_SpelunkingTable.wiki",
+    "title": "Template:SpelunkingTable"
+  },
+  {
+    "file": "Template_SpelunkingTable_Row.wiki",
+    "title": "Template:SpelunkingTable/Row"
+  },
+  {
+    "file": "Template_SpelunkingTunnelStore.wiki",
+    "title": "Template:SpelunkingTunnelStore"
   },
   {
     "file": "Template_TalentFromStore.wiki",

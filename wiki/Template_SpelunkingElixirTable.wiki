@@ -1,0 +1,33 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The cells come from the '''SpelunkingElixirs''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template is presentation and is safe to edit.'''
+}}
+
+Draws the twelve elixirs as a grid, four to a row, in the layout the
+hand-written table used.
+
+=== Usage ===
+<pre>{{SpelunkingElixirTable}}</pre>
+
+=== Why a module draws this one ===
+A Cargo query fills a table's '''rows''' — it emits one result after another and
+cannot wrap them every fourth — so a grid cannot be built from
+<code>format=template</code> the way the other tables here are.
+[[Module:Spelunking]] draws it instead, reading the '''same Cargo table''', so a
+page querying the elixirs and this grid cannot disagree.
+
+=== The pictures ===
+<code>Spelunking Elixir &lt;position&gt;.png</code>, in the game's own order.
+The hand-written table had the tenth and eleventh the other way round; this
+follows the game.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>caption</code> || Defaults to <code>Spelunking Elixirs</code>.
+|}
+</noinclude><includeonly>{{#invoke:Spelunking|elixirs|caption={{{caption|Spelunking Elixirs}}}}}</includeonly>

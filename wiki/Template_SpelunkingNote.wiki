@@ -1,0 +1,61 @@
+<noinclude>
+An editor's note on one spelunking rock, and the wording the page should show
+for it instead of the game's.
+
+'''This is the editable half of the arrangement.''' The bot publishes what the
+game says about a rock — its POW requirement, health, amber multiplier, depth —
+and never touches this. Anything the game does not say belongs here: a link, a
+tidier name, a caveat, and the linked wording of a lore boss's bonus.
+
+=== Usage ===
+Called from [[Data:Spelunking Notes]], one line per rock.
+
+<pre>{{SpelunkingNote|Scoundrel Pommsie|display=World's End island & the Omnipotent
+Artifact tier, unlocked in [[Sailing]]!}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> or <code>name</code> || The rock's name, as the game spells it. Required — it is what the join matches on.
+|-
+| <code>display</code> || Shown instead of the game's text. On an ordinary rock this replaces the '''name'''; on a lore boss it replaces the '''bonus''', which is where the wiki's links live.
+|-
+| <code>note</code> || A remark, for a table that shows one.
+|-
+| <code>hide</code> || Anything non-empty drops the row from the tables.
+|}
+
+=== Why the wiki's links are not in the bonus ===
+The game writes ''"Unlocks the Exotic Market in Farming"'' with no link in it.
+The bot publishes that sentence as the game wrote it, and the linked version is
+an editor's, which is what this row carries. A bot that guessed the links would
+publish a red one every time the game named something the wiki spells
+differently.
+
+=== NameKey ===
+The join is on the name with apostrophes removed, because '''an apostrophe
+cannot be carried into a Cargo query''' — it ends the string literal and the
+query fails, and two of them are italic markup besides. Both the plain
+apostrophe and <code>&amp;#39;</code> are stripped, so a name typed either way
+matches.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SpelunkingNotes
+ |RockName=String
+ |NameKey=String
+ |Display=Wikitext
+ |Note=Wikitext
+ |Hide=String
+}}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingNotes
+ |RockName={{{1|{{{name|}}}}}}
+ |NameKey={{#replace:{{#replace:{{{1|{{{name|}}}}}}|&#39;|}}|'|}}
+ |Display={{{display|}}}
+ |Note={{{note|}}}
+ |Hide={{{hide|}}}
+}}
+|-
+| <code>{{{1|{{{name|}}}}}}</code>
+| {{{display|}}}
+| {{{note|}}}
+| {{{hide|}}}</includeonly>

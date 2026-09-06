@@ -1,0 +1,56 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''SpelunkingRocks''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:SpelunkingBossTable/Row]].
+}}
+
+Draws the spelunking lore bosses, one to a row.
+
+=== Usage ===
+<pre>{{SpelunkingBossTable}}</pre>
+
+=== One boss per row, rather than one per column ===
+The hand-written table ran the other way: the bosses across the top and their
+Image, POW Req, Health, Depth and Bonus down the side. That reads well at nine
+bosses and it cannot be generated — Cargo emits one row at a time, so a query
+can fill a table's rows and not its columns.
+
+Turned upright it generates, and it also stops the table growing sideways: the
+game has '''ten''' lore bosses and the transposed one showed nine, because a
+tenth column is a change to every row.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>caption</code> || Defaults to <code>Spelunking Lore Bosses</code>.
+|-
+| <code>limit</code> || Rows to fetch. Defaults to 50; the game has 10.
+|}
+
+=== What updates itself now ===
+* '''A new boss''' appears with its tunnel, without a column being inserted anywhere.
+* '''Health, depth and the POW requirement''' are read per boss.
+* '''The bonus''' comes from the '''tunnel''', joined on its number — it is a fact about the tunnel rather than about the rock that guards it. Published from the game's own text. The wiki's links live in [[Data:Spelunking Notes]] rather than in the sentence.
+</noinclude><includeonly>{|class="wikitable sortable"
+|+{{{caption|Spelunking Lore Bosses}}}
+!Image
+!Boss
+!Tunnel
+!{{Tooltip|At full power, 100 x the tunnel's factor x the boss's base. The shares below it are the wiki's own arithmetic, not the game's.|POW Req}}
+!Health
+!Depth
+!Bonus
+{{#cargo_query:tables=SpelunkingRocks,SpelunkingTunnels
+|join on=SpelunkingRocks.Tunnel=SpelunkingTunnels.Position
+|fields=SpelunkingRocks.Name=Name,SpelunkingRocks.NameKey=NameKey,SpelunkingRocks.Tunnel=Tunnel,SpelunkingTunnels.Name=TunnelName,PowRequirement,Health,MinimumDepth,LoreBonus
+|where=SpelunkingRocks.IsBoss=1
+|order by=SpelunkingRocks.Tunnel
+|limit={{{limit|50}}}
+|format=template
+|template=SpelunkingBossTable/Row
+|named args=yes
+}}
+|}</includeonly>

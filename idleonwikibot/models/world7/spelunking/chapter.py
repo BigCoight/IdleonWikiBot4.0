@@ -17,12 +17,16 @@ class ChapterBonus(Model):
     #: because what a coefficient means depends on the function beside it --
     #: `x2` is a rate under `add` and an interval under `intervalAdd`.
     #:
-    #: **`x3` to `x6` below are not part of it.** Only columns 1, 2 and 3 are
-    #: the curve; the other four are something else the game writes on the same
-    #: row, and they stay as they are until something says what they are.
+    #: **The columns beside it are not part of it.** Only columns 1, 2 and 3
+    #: are the curve; the rest are something else the game writes on the same
+    #: row. One of them is now named -- the wiki's table says what it is -- and
+    #: the others stay as they are until something says what they are.
     scaling: Scaling | None = held(x1=1, x2=2, func=3)
     x3: Numeric = at(4)
-    x4: Numeric = at(5)
+    #: How many pages of the chapter this bonus needs. The wiki's own table
+    #: prints it as *Required pages*, and agrees with this column on all
+    #: twenty bonuses it lists.
+    required_pages: Numeric = at(5)
     x5: Numeric = at(6)
     x6: Numeric = at(7)
 

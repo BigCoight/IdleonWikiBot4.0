@@ -176,12 +176,12 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         type=Path,
         # The resolved default is deliberately not written in: the help text
         # is what `commands --write` puts in the committed docs, and this one
-        # is a path under whoever's home directory ran it.
+        # is a path under whoever's checkout ran it.
         help=f"A TOML file holding `username` and `password`. Defaults to "
-        f"${upload.CREDENTIALS_VAR}, then to `{upload.CREDENTIALS}` under the "
-        f"user's own config directory. Refused if it sits inside a git working "
-        f"tree. A bot password from the wiki's Special:BotPasswords belongs "
-        f"here, not a real one.",
+        f"${upload.CREDENTIALS_VAR}, then to `{upload.CREDENTIALS}` in the "
+        f"directory holding the checkout. Refused if it sits inside a git "
+        f"working tree. A bot password from the wiki's Special:BotPasswords "
+        f"belongs here, not a real one.",
     )
     send.add_argument(
         "--adopt",

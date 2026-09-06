@@ -31,8 +31,11 @@ that is not valid JSON is refused there rather than published broken here.
 from __future__ import annotations
 
 import json
+import math
+import re
 import string
 from collections.abc import Sequence
+from fractions import Fraction
 from dataclasses import dataclass
 from typing import Any
 
@@ -44,8 +47,16 @@ from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
+from idleonwikibot.repos.world7.spelunking.amber_repo import AmberRepo
+from idleonwikibot.repos.world7.spelunking.chapter_repo import ChapterRepo
+from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
+from idleonwikibot.repos.world7.spelunking.elixir_repo import ElixirRepo
+from idleonwikibot.repos.world7.spelunking.haul_repo import HaulRepo
+from idleonwikibot.repos.world7.spelunking.tunnel_repo import TunnelRepo
+from idleonwikibot.repos.world7.spelunking.upgrade_repo import UpgradeRepo
 
 #: What the game writes as a companion's bonus for a row it has not released.
 #: The developer's own sentence, and a better answer than anything derived.
@@ -416,7 +427,8 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "sectionKey": _name_key(one.section),
                 "slot": one.slot,
                 "order": order,
-                "description": str(one.description),
+                "description": _says(str(one.description))[0],
+                "totalBonus": _says(str(one.description))[1],
                 "cost": _whole(one.cost),
                 "maxPurchases": _limit(one.max_purchases),
                 "quantity": one.quantity,
@@ -742,6 +754,379 @@ def tome_data(source: Source, version: str) -> DataPage:
     )
 
 
+def spelunking_rows(source: Source) -> list[dict[str, Any]]:
+    """Every rock a tunnel turns up, in the order the tunnel turns them up.
+
+    **A lore boss is a rock**, in the same section and the same eight columns as
+    the pebbles around it. What marks one is its depth: a tunnel's boss is the
+    rock whose minimum depth is the tunnel's boss depth, which picks out exactly
+    one rock in each of the ten tunnels. It is published as a flag so a page can
+    draw the bosses as their own table without knowing that rule.
+
+    **A tunnel's own facts are not copied onto its rocks.** The name and the
+    lore bonus belong to :func:`spelunking_tunnel_rows`, and a page that wants
+    them beside a rock joins the two tables on the tunnel's number. Carrying a
+    copy here would put one fact in two places and make a tunnel's bonus
+    findable only through whichever rock happened to hold it.
+
+    ``powRequirement`` is the game's own arithmetic, not a reading of the wiki's
+    table: ``100 x the tunnel's factor x the rock's base``. Where the rock
+    scales infinitely the game raises ``powMulti`` to the depth past the rock's
+    first, and that part is left to whoever draws it -- it depends on how deep
+    the player is, which is not a fact about the rock.
+    """
+    tunnels = {
+        int(one.index): one for _key, one in source.repo(TunnelRepo).items()
+    }
+    factor: dict[int, float] = {}
+    for _key, rock in source.repo(DiscoveryRepo).items():
+        if rock.tunnel_pow_factor is not None:
+            factor.setdefault(int(rock.tunnel), float(rock.tunnel_pow_factor))
+
+    rows: list[dict[str, Any]] = []
+    order: dict[int, int] = {}
+    for _key, rock in source.repo(DiscoveryRepo).items():
+        index = int(rock.tunnel)
+        tunnel = tunnels.get(index)
+        order[index] = order.get(index, 0) + 1
+        boss = tunnel is not None and int(rock.minimum_depth) == int(
+            tunnel.boss_depth
+        )
+        rows.append(
+            {
+                "name": str(rock.name),
+                "nameKey": _name_key(str(rock.name)),
+                "tunnel": index,
+                "order": order[index],
+                "powRequirement": _whole(
+                    float(rock.pow_base) * 100 * factor.get(index, 1.0)
+                ),
+                "powMulti": _whole(rock.pow_multi),
+                "infinitePowScaling": int(float(rock.infinite_pow_scaling)),
+                "health": _whole(rock.health),
+                "amberMultiplier": _whole(rock.amber_multiplier),
+                "minimumDepth": int(rock.minimum_depth),
+                "isBoss": int(boss),
+            }
+        )
+    rows.sort(key=lambda row: (row["tunnel"], row["order"]))
+    return rows
+
+
+def _named(name: str) -> bool:
+    """Whether the game has given this a name or only a position.
+
+    `placeholder_names()` knows `name` and does not know `Name11`, so the
+    numbered shape is tested here as well. It is the second place that has had
+    to: the wiki sweep needed the same test, which is a sign the shared list
+    wants the shape rather than another entry.
+    """
+    plain = " ".join(name.replace("_", " ").lower().split())
+    return bool(plain) and plain not in placeholder_names() and not re.fullmatch(
+        r"name\s*\d+", plain
+    )
+
+
+def spelunking_tunnel_rows(source: Source) -> list[dict[str, Any]]:
+    """Every tunnel the game has actually named.
+
+    The section holds fifteen and ten have rocks. **The other five are not
+    named**: the game writes ``Name11`` through ``Name15``, which is a position
+    with nothing in it, and publishing one would put a placeholder on a page as
+    though it were a place. They are dropped, and the ten that remain are
+    exactly the ten with rocks.
+    """
+    counted: dict[int, int] = {}
+    for _key, rock in source.repo(DiscoveryRepo).items():
+        counted[int(rock.tunnel)] = counted.get(int(rock.tunnel), 0) + 1
+    return [
+        {
+            "name": str(one.name),
+            "nameKey": _name_key(str(one.name)),
+            "position": int(one.index),
+            "bossDepth": int(one.boss_depth),
+            "loreBonus": str(one.lore_bonus),
+            "rocks": counted.get(int(one.index), 0),
+        }
+        for _key, one in source.repo(TunnelRepo).items()
+        if _named(str(one.name))
+    ]
+
+
+#: What the game fills in from a save while you are playing: a running total,
+#: and a count of something you have. Neither has a value on a page.
+READOUT = re.compile(r"\([^()]*[\^][^()]*\)|^Total Bonus.*$", re.MULTILINE)
+
+
+def _says(description: str) -> tuple[str, str]:
+    """One description split into what it does and what the game reads out.
+
+    A shop description is `@`-separated lines, and some of what the game writes
+    is a **readout of your own save** rather than anything about the upgrade:
+    `Total Bonus:+$ POW`, `(You have ^ Discoveries)`. Those say nothing on a
+    page -- there is no save behind it -- and the wiki has never printed one.
+
+    They are **split off rather than dropped**, so every word the game wrote is
+    still published and a page chooses which part to show. What is left is the
+    sentence that describes the upgrade, marks and all.
+    """
+    readouts: list[str] = []
+    kept: list[str] = []
+    for part in (one.strip() for one in description.split("@")):
+        if part.startswith("Total Bonus"):
+            readouts.append(part)
+            continue
+        found = READOUT.findall(part)
+        if found:
+            readouts.extend(one.strip() for one in found)
+            part = READOUT.sub("", part).strip()
+        if part:
+            kept.append(part)
+    return " @ ".join(kept), " ".join(readouts)
+
+
+#: What ``ShopUpgCost`` multiplies a spelunking shop price by for where the
+#: upgrade is drawn: 9.5 per column across, 6.3 per tier down. Held as exact
+#: fractions -- the far corner of the shop is 9.5**21 * 6.3**3 * 1e16, and a
+#: float carries about seventeen digits of that.
+_SHOP_COLUMN_STEP = Fraction(19, 2)
+_SHOP_TIER_STEP = Fraction(63, 10)
+
+#: The two jumps the game makes partway along the shop, by the index it tests.
+_SHOP_JUMPS = ((52, 10**7), (66, 10**9))
+
+
+def _shop_cost(upgrade: Any, at: int) -> tuple[str, str]:
+    """What an upgrade costs to unlock and what its first level costs.
+
+    Both come out of the game's ``ShopUpgCost``, which is::
+
+        (10 + level) * costBase * 9.5 ** column * 6.3 ** tier
+
+    times a jump at the 52nd and 66th upgrade, and then quartered for a level
+    that is already unlocked. So the first level costs ``2.5 * costBase * ...``
+    and the unlock costs four times that.
+
+    **The unlock figure follows the wiki's hand-written table, which may be a
+    tenth too high.** Read literally, ``ShopUpgCost`` takes ``10 + level`` with
+    a level of ``-1`` for an upgrade nobody has bought, which is nine rather
+    than ten. The table a person typed used ten -- four times the first level's
+    price -- for all forty-three rows it covered, and that is what is published
+    here so the page does not change under the reader before the question is
+    settled.
+
+    Returned as strings. These are exact whole numbers of amber and the top of
+    the shop is past 1e30, which no float holds.
+    """
+    cost = (
+        Fraction(str(float(upgrade.cost_base)))
+        * _SHOP_COLUMN_STEP ** int(upgrade.column)
+        * _SHOP_TIER_STEP ** int(upgrade.tier)
+    )
+    for index, jump in _SHOP_JUMPS:
+        if at >= index:
+            cost *= jump
+    return str(math.ceil(cost * 10)), str(math.ceil(cost * Fraction(5, 2)))
+
+
+def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
+    """Every upgrade the spelunking shop sells, in the shop's own order.
+
+    ``column`` is which of the shop's twenty-two columns it sits in, counted
+    from 1 as the page counts them. ``order`` is its place across the whole
+    shop, which is what the wiki numbers its pictures by.
+
+    ``unlockCost`` and ``levelCost`` are what it costs to open the upgrade and
+    what its first level costs, from :func:`_shop_cost`. They are the price with
+    no player behind it -- a talent, a meal and a Sushi bonus all discount it,
+    and none of them is a fact about the upgrade. ``costBase`` stays beside them
+    because it is what the game's own row holds.
+
+    The description keeps the game's own marks. ``{`` is where the per-level
+    bonus goes, ``@`` separates lines, and ``$`` and ``#`` are numbers the
+    running game fills in. Putting any of them in is presentation -- a page that
+    wants the sentence whole and a page that wants the parts both get what they
+    need.
+
+    ``unlockedBy`` is **which upgrade has to be owned first**, by the same
+    number the page puts on the pictures. The game holds it as a position in its
+    own table, counted from 0, and ``ShopUpgVisible`` looks the save up at that
+    position -- so it is one upgrade, not a count of them. The first upgrade is
+    visible unconditionally and gets nothing.
+
+    ``totalBonus`` is split off rather than dropped. It is the game's own live
+    readout -- *"Total Bonus:+$ POW"* -- which says nothing without a save
+    behind it, and the wiki has never printed one. Splitting it keeps every word
+    the game wrote while letting a page show only the part that is a fact about
+    the upgrade.
+    """
+    rows: list[dict[str, Any]] = []
+    for order, (_key, one) in enumerate(source.repo(UpgradeRepo).items(), start=1):
+        unlock_cost, level_cost = _shop_cost(one, order - 1)
+        rows.append(
+            {
+                "name": str(one.name),
+                "nameKey": _name_key(str(one.name)),
+                "order": order,
+                "column": int(one.column) + 1,
+                "tier": int(one.tier) + 1,
+                "unlockCost": unlock_cost,
+                "levelCost": level_cost,
+                "description": _says(str(one.description))[0],
+                "totalBonus": _says(str(one.description))[1],
+                "bonusPerLevel": _whole(one.bonus_per_level),
+                "costBase": _whole(one.cost_base),
+                "costIncrement": _whole(one.cost_increment),
+                "maxLevel": _whole(one.max_level),
+                "unlockedBy": "" if order == 1 else int(one.unlocked_by) + 1,
+            }
+        )
+    return rows
+
+
+def spelunking_elixir_rows(source: Source) -> list[dict[str, Any]]:
+    """The twelve elixirs, in the order the game lists them.
+
+    The game names none of them -- its name list is twelve copies of ``Name0``
+    -- so the position is the identity. The description keeps the game's ``{``
+    where the quantity goes and its ``@`` where a line breaks; filling either in
+    is presentation.
+    """
+    return [
+        {
+            "position": int(one.position),
+            "description": str(one.description),
+            "quantity": _whole(one.quantity),
+        }
+        for _key, one in source.repo(ElixirRepo).items()
+    ]
+
+
+def spelunking_haul_rows(source: Source) -> list[dict[str, Any]]:
+    """The twelve things a spelunking object can drop.
+
+    ``colour`` is the game's own three numbers, comma-separated, as it writes
+    them. Turning them into a hex code here would decide for a page what it
+    wants; the three numbers are what the bundle holds.
+    """
+    return [
+        {
+            "position": int(one.position),
+            "name": str(one.name),
+            "nameKey": _name_key(str(one.name)),
+            "colour": str(one.colour),
+            "x1": _whole(one.x1),
+        }
+        for _key, one in source.repo(HaulRepo).items()
+    ]
+
+
+def spelunking_amber_rows(source: Source) -> list[dict[str, Any]]:
+    """The five amber tiers, base first.
+
+    ``denominator`` goes out as a string. It reaches 1e36, and a page that has
+    to print it exactly cannot be handed a float -- Lua's number is one, and
+    would write 1e+36.
+    """
+    return [
+        {
+            "tier": int(one.tier),
+            "denominator": str(one.denominator),
+            "colour": str(one.colour),
+            "unlockedBy": str(one.unlocked_by),
+        }
+        for _key, one in source.repo(AmberRepo).items()
+    ]
+
+
+def _quoted(name: str) -> str:
+    """A chapter's words, however they are cased or quoted.
+
+    `Chapter One 'The Fear Within'` and the game's own `The fear within` are the
+    same chapter said two ways, and this is what makes them match.
+    """
+    inside = name.split("'")[1] if "'" in name else name
+    return " ".join(inside.lower().split())
+
+
+def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
+    """Every chapter bonus, one row each, in the chapter's own order.
+
+    A chapter is not a row -- it is a heading over three to four bonuses -- so
+    what is published is the bonuses, each carrying the chapter it belongs to.
+    A page draws the heading by grouping on it.
+    """
+    #: The chapter's own item -- `Chapter One 'The Fear Within'` -- which is what
+    #: a reader collects and what the wiki has a page for. Matched on the words
+    #: inside the quotes rather than by position, so an item inserted in the
+    #: list cannot shift every chapter onto the wrong page.
+    items = {
+        _quoted(str(one.display_name)): str(one.display_name)
+        for _key, one in source.repo(ItemRepo).items()
+        if one.display_name and str(one.display_name).startswith("Chapter ")
+    }
+
+    rows: list[dict[str, Any]] = []
+    for index, (_key, chapter) in enumerate(source.repo(ChapterRepo).items()):
+        item = items.get(_quoted(str(chapter.name)), "")
+        for order, bonus in enumerate(chapter.bonuses, start=1):
+            rows.append(
+                {
+                    "chapter": index + 1,
+                    "chapterName": str(chapter.name),
+                    "chapterItem": item,
+                    "order": order,
+                    "bonus": str(bonus.name),
+                    "requiredPages": _whole(bonus.required_pages),
+                }
+            )
+    return rows
+
+
+def spelunking_data(source: Source, version: str) -> DataPage:
+    """The spelunking rocks and the tunnels that turn them up.
+
+    One page holding two lists, because they are one subject and the page is the
+    bot's own business. They fill **two** Cargo tables: a rock is one thing and a
+    tunnel is another, and a field belongs to exactly one of them.
+    """
+    rows = spelunking_rows(source)
+    tunnels = spelunking_tunnel_rows(source)
+    upgrades = spelunking_upgrade_rows(source)
+    elixirs = spelunking_elixir_rows(source)
+    hauls = spelunking_haul_rows(source)
+    amber = spelunking_amber_rows(source)
+    chapters = spelunking_chapter_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "rocks": len(rows),
+            "bosses": sum(one["isBoss"] for one in rows),
+            "tunnels": len(tunnels),
+            "upgrades": len(upgrades),
+            "elixirs": len(elixirs),
+            "hauls": len(hauls),
+            "amber": len(amber),
+            "chapters": len(chapters),
+        },
+        "rocks": rows,
+        "tunnels": tunnels,
+        "upgrades": upgrades,
+        "elixirs": elixirs,
+        "hauls": hauls,
+        "amber": amber,
+        "chapters": chapters,
+    }
+    return DataPage(
+        title="Module:Spelunking/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Spelunking-data.json",
+    )
+
+
 def pages(source: Source, version: str) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -756,6 +1141,7 @@ def pages(source: Source, version: str) -> list[DataPage]:
         talent_tab_data(source, version),
         gem_shop_data(source, version),
         tome_data(source, version),
+        spelunking_data(source, version),
         quest_data(source, version),
         npc_data(source, version),
         dialogue_data(source, version),

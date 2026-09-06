@@ -295,10 +295,31 @@ def test_one_column_read_twice_is_one_question(tmp_path: Path) -> None:
 def test_a_column_reached_through_a_row_path_is_not_called_a_column() -> None:
     # BigFishBonusRepo's rows are the comma-separated pieces of `Spelunky[18]`,
     # so `Spelunky` column 2 names a column that section has not got.
+    #
+    # Found by index once, which broke the day a second repository read the same
+    # section: the shape being tested is the address, so the address is what it
+    # is looked up by.
     columns = unnamed_columns("nonexistent", Path("no-such-tree"))
     spelunky = next(one for one in columns if one.section == "Spelunky")
-    assert spelunky.columns[0].address.startswith("`Spelunky[18]`, comma-separated,")
-    assert "value" in spelunky.columns[0].address
+    delimited = next(
+        one for one in spelunky.columns if "comma-separated" in one.address
+    )
+    assert delimited.address.startswith("`Spelunky[18]`, comma-separated,")
+    assert "value" in delimited.address
+
+
+def test_a_row_taking_one_value_from_a_list_has_no_column_to_number() -> None:
+    # HaulRepo reads three entries of `Spelunky` side by side -- the names, the
+    # numbers and the colours -- so no entry holds a row. "column 0" of a list
+    # of twelve numbers is a number that means nothing to whoever is asked, so
+    # the address stops at the entry.
+    columns = unnamed_columns("nonexistent", Path("no-such-tree"))
+    spelunky = next(one for one in columns if one.section == "Spelunky")
+    listed = next(
+        one for one in spelunky.columns if "one value per row" in one.address
+    )
+    assert listed.address == "`Spelunky[3]`, one value per row"
+    assert "column" not in listed.address
 
 
 def test_a_grouping_level_is_unwrapped_before_a_column_is_sampled(

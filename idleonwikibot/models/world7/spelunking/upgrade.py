@@ -8,7 +8,23 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
 class SpelunkingUpgrade(Model):
-    """One row of the game's SpelunkUpg data."""
+    """One row of the game's SpelunkUpg data.
+
+    ``column`` and ``tier`` are where the shop draws the upgrade, and together
+    they are what it costs. ``ShopUpgCost`` multiplies :attr:`cost_base` by
+    ``9.5 ** column`` and ``6.3 ** tier``, so a shop laid out differently is a
+    shop priced differently.
+
+    ``unlocked_by`` is a **position in this same table**, not a count.
+    ``ShopUpgVisible`` reads ``save.Spelunk[5][SpelunkUpg[t][6]]``, so it is the
+    upgrade that has to be owned before this one is on offer. The first upgrade
+    is visible unconditionally and its field says nothing.
+
+    **The tier is read, not counted.** It is not the order the rows are stored
+    in: column 4 holds upgrades 12, 13 and 14 and draws them 12, 14, 13. Reading
+    it reproduces every unlock price the wiki's hand-written table printed, all
+    forty-three, exactly; counting the rows misses two of them.
+    """
 
     name: DisplayText = at(0)
     cost_base: Numeric = at(1)
@@ -16,9 +32,9 @@ class SpelunkingUpgrade(Model):
     max_level: Count = at(3)
     bonus_per_level: Count = at(4)
     x1: Count = at(5)
-    required_upgrades: Count = at(6)
+    unlocked_by: Count = at(6)
     column: Count = at(7)
-    x2: Count = at(8)
+    tier: Count = at(8)
     x3: Count = at(9)
     dash1: DisplayText = at(10)
     dash2: DisplayText = at(11)
@@ -28,9 +44,9 @@ class SpelunkingUpgrade(Model):
     class Meta:
         width = 14
         match_on = "name"
-        #: Which column of the upgrade grid this sits in. Where it is drawn, not
-        #: what it does.
-        hide = ("column",)
+        #: Where in the upgrade grid this sits. Both are drawn positions
+        #: rather than bonuses, and both set the price.
+        hide = ("column", "tier")
 
     def render(self) -> str:
         return str(self.name)

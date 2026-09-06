@@ -1,0 +1,40 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match [[Module:Spelunking/data.json]], which IdleonWikiBot writes from the game's own files.
+}}
+
+Declares and fills the '''SpelunkingHauls''' Cargo table — the twelve things a
+spelunking object can drop, of which a player picks five to track.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/SpelunkingHaulStore]].
+
+=== Colour ===
+The game's own three numbers, comma-separated, as it writes them —
+<code>255,206,70</code>. Kept that way rather than turned into a hex code:
+nothing in the bot knows what a page wants to do with them.
+
+=== X1 ===
+'''Deliberately not named.''' It is 1 on seven of the twelve and 2, 3, 4 or 10
+on the rest, which is the shape of a weight or a tier — and nothing states
+which. No rule reads it under a name and this wiki has never published it, so a
+label here would be read as a fact. It is asked about in the bot's
+questions-for-the-developer report.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SpelunkingHauls
+ |Position=Integer
+ |Name=String
+ |NameKey=String
+ |Colour=String
+ |X1=Float
+}}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingHauls
+ |Position={{{position|}}}
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |Colour={{{colour|}}}
+ |X1={{{x1|}}}
+}}</includeonly>

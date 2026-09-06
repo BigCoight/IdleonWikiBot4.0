@@ -1,0 +1,40 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match [[Module:Spelunking/data.json]], which IdleonWikiBot writes from the game's own files.
+}}
+
+Declares and fills the '''SpelunkingChapters''' Cargo table — the lore journal's
+chapter bonuses.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/SpelunkingChapterStore]].
+
+=== One row per bonus, not per chapter ===
+A chapter is a heading over three or four bonuses, and a Cargo row is one thing.
+So each '''bonus''' is a row carrying the chapter it belongs to, and a page
+draws the heading by grouping on <code>ChapterName</code>.
+
+=== RequiredPages ===
+How many pages of that chapter the bonus needs. It is the game's own column, and
+it agrees with the hand-written table on '''all twenty''' bonuses that table
+lists.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SpelunkingChapters
+ |Chapter=Integer
+ |ChapterName=String
+ |ChapterItem=String
+ |Ordering=Integer
+ |Bonus=Wikitext
+ |RequiredPages=Float
+}}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingChapters
+ |Chapter={{{chapter|}}}
+ |ChapterName={{{chapterName|}}}
+ |ChapterItem={{{chapterItem|}}}
+ |Ordering={{{order|}}}
+ |Bonus={{{bonus|}}}
+ |RequiredPages={{{requiredPages|}}}
+}}</includeonly>

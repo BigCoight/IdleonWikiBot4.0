@@ -1,0 +1,29 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The list comes from the '''SpelunkingAmber''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template is presentation and is safe to edit.'''
+}}
+
+The amber ladder, a bullet per tier saying what one is worth in every tier below.
+
+=== Usage ===
+<pre>{{SpelunkingAmberTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>base</code> || What to call the bottom tier. Defaults to <code>Orange</code> — '''the game does not name it''', and Orange is this wiki's word.
+|}
+
+=== Why a module draws this one ===
+Each tier is written in terms of every tier under it, which is a cross-product
+rather than a list of rows, and a Cargo query returns rows. It reads the same
+Cargo table, so this and any page querying amber cannot disagree.
+
+The conversions are worked out by '''counting zeros''' rather than dividing: the
+top tier is 1e36 and a float cannot hold that, so a division would print a
+number that is close and wrong.
+</noinclude><includeonly>{{#invoke:Spelunking|amber|base={{{base|Orange}}}}}</includeonly>

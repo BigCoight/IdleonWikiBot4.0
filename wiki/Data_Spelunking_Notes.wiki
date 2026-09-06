@@ -1,0 +1,14 @@
+Notes and wording for the spelunking rocks, kept by editors.
+
+'''The bot never writes this page.''' It publishes what the game says about a
+rock — POW requirement, health, amber multiplier, depth — and everything the
+game does not say lives here: links, tidier wording, caveats, and the linked
+version of a lore boss's bonus sentence.
+
+One <code>{{tl|SpelunkingNote}}</code> per line. The first argument is the
+rock's name as the game spells it; that is what the tables join on.
+
+{| class="wikitable sortable"
+! Rock !! Display !! Note !! Hide
+{{SpelunkingNote|Scoundrel Pommsie}}
+|}

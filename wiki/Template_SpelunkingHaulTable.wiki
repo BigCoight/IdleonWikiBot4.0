@@ -1,0 +1,46 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''SpelunkingHauls''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template is presentation and is safe to edit.'''
+}}
+
+The twelve things a spelunking object can drop, of which a player picks five to
+track during a delve.
+
+=== Usage ===
+<pre>{{SpelunkingHaulTable}}</pre>
+
+=== The Particle Colour column ===
+'''What it is:''' the colour the game tints this drop's pickup particles. When a
+drop is collected the game clones a plain white sprite four or five times,
+recolours each with these three numbers, and flies them to the drop's slot in
+the tracker.
+
+'''What it is not:''' a rarity, a tier, or anything a player can act on. It is
+how the game paints a particle, and the column is named for that so nobody reads
+meaning into it.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>caption</code> || Defaults to <code>Spelunking Drops</code>.
+|-
+| <code>limit</code> || Rows to fetch. Defaults to 50; the game has 12.
+|}
+</noinclude><includeonly>{| class="wikitable sortable"
+|+{{{caption|Spelunking Drops}}}
+!#
+!Drop
+!Particle Colour
+{{#cargo_query:tables=SpelunkingHauls
+|fields=Position,Name,NameKey,Colour
+|order by=Position
+|limit={{{limit|50}}}
+|format=template
+|template=SpelunkingHaulTable/Row
+|named args=yes
+}}
+|}</includeonly>

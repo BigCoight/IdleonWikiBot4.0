@@ -617,9 +617,15 @@ class TestACredentialInAFile:
         assert upload.credentials(path=path) == ("File", "file")
 
     def test_the_default_lives_outside_the_project(self) -> None:
+        # Beside the checkout, not in it: `check_safe` refuses a credentials
+        # file anywhere under a `.git`, and the default has to be somewhere that
+        # refusal does not fire. Worktrees are siblings of the checkout, so this
+        # is one file for all of them.
+        checkout = Path(upload.__file__).parents[3]
         home = upload.credentials_home()
         assert home.name == upload.CREDENTIALS
-        assert Path(upload.__file__).parents[3] not in home.parents
+        assert checkout not in home.parents
+        assert home.parent == checkout.parent
 
 
 class TestWhatIsNotForTheWiki:

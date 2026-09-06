@@ -42,6 +42,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from idleonwikibot.core.wiki.export import OMITTED
+from idleonwikibot.paths import REPO_ROOT
 
 #: The environment variable holding the wiki account's name, when it is not
 #: given on the command line. Named for the project, as `recover`'s is.
@@ -58,7 +59,7 @@ PASSWORD_VAR = "IDLEON_WIKI_PASSWORD"
 CREDENTIALS_VAR = "IDLEON_WIKI_CREDENTIALS"
 
 #: What a credentials file is called wherever it lives.
-CREDENTIALS = "credentials.toml"
+CREDENTIALS = "wiki-credentials.toml"
 
 #: The line that says a page is written by this project. First line of every
 #: page the bot writes, and the thing a refusal is decided on. It is an HTML
@@ -276,16 +277,18 @@ def credentials_home() -> Path:
     It returns the file, not the directory holding it, so it is used as it
     stands and never joined with :data:`CREDENTIALS` again.
 
-    Under the user's own data directory, never under the project. A secret
-    inside a working tree is a secret one ``git add -A`` from being published,
-    and a published password cannot be unpublished -- the wiki keeps history and
-    so does every clone.
+    **Beside the checkout, never inside it.** A secret inside a working tree is
+    a secret one ``git add -A`` from being published, and a published password
+    cannot be unpublished -- the wiki keeps history and so does every clone. The
+    directory the checkout sits in is outside every working tree, which
+    :func:`check_safe` checks rather than assumes.
+
+    **One file for a clone and all its worktrees.** They are siblings, so they
+    share a parent and so share this: a credential fixed once is fixed for the
+    worktree a piece of work is being done in as well as for the checkout it
+    came from.
     """
-    if os.name == "nt":
-        base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData/Local")
-        return Path(base) / "IdleonWikiBot" / CREDENTIALS
-    base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
-    return Path(base) / "idleonwikibot" / CREDENTIALS
+    return REPO_ROOT.parent / CREDENTIALS
 
 
 def check_safe(path: Path) -> None:
