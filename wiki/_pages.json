@@ -92,6 +92,10 @@
     "title": "Module:NPCDialogue"
   },
   {
+    "file": "Module_NumberFormater_sandbox.lua",
+    "title": "Module:NumberFormater/sandbox"
+  },
+  {
     "file": "Module_Quest.lua",
     "title": "Module:Quest"
   },
