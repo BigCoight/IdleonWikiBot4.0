@@ -1,0 +1,56 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Spelunking/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''SpelunkingShop''' table.
+}}
+
+Declares and fills the '''SpelunkingShop''' Cargo table — the 68 upgrades the
+spelunking shop sells. [[Data:Spelunking]] calls it once per upgrade.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/SpelunkingShopStore]].
+
+=== There is no Cost field, on purpose ===
+The game works a cost out from '''five things''': the base below, the column,
+the tier, the upgrade's current level, and several of the player's own bonuses —
+talents, a Sushi bonus, and a multiplier that jumps at the 52nd and 66th
+upgrade. There is no single cost a page could state, so none is published.
+
+What is here is what the game '''holds''': <code>CostBase</code> and
+<code>CostIncrement</code>, which are the two numbers on the upgrade's own row.
+
+=== Description ===
+The game's own sentence, marks and all. <code>{</code> is where the per-level
+bonus goes and <code>@</code> is a line break;
+[[Template:SpelunkingShopTable/Row]] puts them in, because doing it here would
+mean a page that wants the sentence whole could not have it.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=SpelunkingShop
+ |Name=String
+ |NameKey=String
+ |Ordering=Integer
+ |ShopColumn=Integer
+ |Description=Wikitext
+ |BonusPerLevel=Float
+ |CostBase=Float
+ |CostIncrement=Float
+ |MaxLevel=Integer
+ |RequiredUpgrades=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingShop
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |Ordering={{{order|}}}
+ |ShopColumn={{{column|}}}
+ |Description={{{description|}}}
+ |BonusPerLevel={{{bonusPerLevel|}}}
+ |CostBase={{{costBase|}}}
+ |CostIncrement={{{costIncrement|}}}
+ |MaxLevel={{{maxLevel|}}}
+ |RequiredUpgrades={{{requiredUpgrades|}}}
+}}</includeonly>

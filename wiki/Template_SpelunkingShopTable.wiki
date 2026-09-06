@@ -1,0 +1,51 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''SpelunkingShop''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
+}}
+
+Draws the spelunking shop, in the layout the hand-written table used.
+
+=== Usage ===
+<pre>{{SpelunkingShopTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>caption</code> || Defaults to <code>Spelunking Shop Upgrades</code>.
+|-
+| <code>limit</code> || Rows to fetch. Defaults to 200; the shop has 68.
+|}
+
+=== What updates itself now ===
+* '''A new upgrade appears''', and so does a new column. The hand-written table stopped at column 16 while the game had 21 — five whole columns, fifteen upgrades, that nobody had added.
+* '''The description''' is the game's own sentence with its per-level bonus filled in, so a rebalance moves the number without anybody retyping the words.
+* '''Max level and the unlock requirement''' are read per upgrade.
+
+=== The column number is not a rowspan here ===
+The hand-written table grouped rows under a spanning cell per column. A Cargo
+query emits one row at a time and cannot span a variable number of them, so the
+column is shown '''on each row''' and the table is sortable by it instead. It is
+the one place this does not match the old layout, and it is a limit of the query
+rather than a choice.
+</noinclude><includeonly>{| class="wikitable mw-collapsible sortable"
+|+{{{caption|Spelunking Shop Upgrades}}}
+!Column
+!Image
+!Name
+!Description
+!style='min-width:20%'|[[File:Spelunking Amber 1.png|link=]] Cost
+!Max Lv
+!Upgrades To Unlock
+{{#cargo_query:tables=SpelunkingShop
+|fields=Name,NameKey,Ordering,ShopColumn,Description,BonusPerLevel,CostBase,CostIncrement,MaxLevel,RequiredUpgrades
+|order by=Ordering
+|limit={{{limit|200}}}
+|format=template
+|template=SpelunkingShopTable/Row
+|named args=yes
+}}
+|}</includeonly>

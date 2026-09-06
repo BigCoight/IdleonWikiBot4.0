@@ -11,6 +11,7 @@
 -- p.count   how many rocks the data holds.
 -- p.bosses  how many of them are a tunnel's lore boss.
 -- p.tunnels how many tunnels the game has named.
+-- p.upgrades how many upgrades the shop sells.
 
 local data = mw.loadJsonData('Module:Spelunking/data.json')
 local p = {}
@@ -36,6 +37,22 @@ function p.store(frame)
             '|amber=', value(one.amberMultiplier),
             '|depth=', value(one.minimumDepth),
             '|boss=', value(one.isBoss),
+            '}}',
+        })
+    end
+    for _, one in ipairs(data.upgrades) do
+        out[#out + 1] = table.concat({
+            '{{SpelunkingShopStore',
+            '|name=', value(one.name),
+            '|nameKey=', value(one.nameKey),
+            '|order=', value(one.order),
+            '|column=', value(one.column),
+            '|description=', value(one.description),
+            '|bonusPerLevel=', value(one.bonusPerLevel),
+            '|costBase=', value(one.costBase),
+            '|costIncrement=', value(one.costIncrement),
+            '|maxLevel=', value(one.maxLevel),
+            '|requiredUpgrades=', value(one.requiredUpgrades),
             '}}',
         })
     end
@@ -70,6 +87,12 @@ function p.bosses()
     for _, one in ipairs(data.rocks) do
         if one.isBoss == 1 then found = found + 1 end
     end
+    return found
+end
+
+function p.upgrades()
+    local found = 0
+    for _ in ipairs(data.upgrades) do found = found + 1 end
     return found
 end
 

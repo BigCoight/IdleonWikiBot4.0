@@ -50,6 +50,7 @@ from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
 from idleonwikibot.repos.world7.spelunking.tunnel_repo import TunnelRepo
+from idleonwikibot.repos.world7.spelunking.upgrade_repo import UpgradeRepo
 
 #: What the game writes as a companion's bonus for a row it has not released.
 #: The developer's own sentence, and a better answer than anything derived.
@@ -845,6 +846,43 @@ def spelunking_tunnel_rows(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
+    """Every upgrade the spelunking shop sells, in the shop's own order.
+
+    ``column`` is which of the shop's twenty-two columns it sits in, counted
+    from 1 as the page counts them. ``order`` is its place across the whole
+    shop, which is what the wiki numbers its pictures by.
+
+    **The cost is not published as a number.** The game works it out from the
+    base here, the column, the tier, the upgrade's current level, and several
+    of the player's own bonuses -- so there is no single cost a page could
+    state. What is published is what the game holds: the base, the increment
+    per level, and the two exponents the tier applies.
+
+    The description keeps the game's own marks. ``{`` is where the per-level
+    bonus goes and ``@`` is a line break, and putting either in is presentation
+    -- a page that wants the sentence whole and a page that wants the parts
+    both get what they need.
+    """
+    rows: list[dict[str, Any]] = []
+    for order, (_key, one) in enumerate(source.repo(UpgradeRepo).items(), start=1):
+        rows.append(
+            {
+                "name": str(one.name),
+                "nameKey": _name_key(str(one.name)),
+                "order": order,
+                "column": int(one.column) + 1,
+                "description": str(one.description),
+                "bonusPerLevel": _whole(one.bonus_per_level),
+                "costBase": _whole(one.cost_base),
+                "costIncrement": _whole(one.cost_increment),
+                "maxLevel": _whole(one.max_level),
+                "requiredUpgrades": _whole(one.required_upgrades),
+            }
+        )
+    return rows
+
+
 def spelunking_data(source: Source, version: str) -> DataPage:
     """The spelunking rocks and the tunnels that turn them up.
 
@@ -854,6 +892,7 @@ def spelunking_data(source: Source, version: str) -> DataPage:
     """
     rows = spelunking_rows(source)
     tunnels = spelunking_tunnel_rows(source)
+    upgrades = spelunking_upgrade_rows(source)
     payload = {
         "_generated": {
             "by": "IdleonWikiBot",
@@ -862,9 +901,11 @@ def spelunking_data(source: Source, version: str) -> DataPage:
             "rocks": len(rows),
             "bosses": sum(one["isBoss"] for one in rows),
             "tunnels": len(tunnels),
+            "upgrades": len(upgrades),
         },
         "rocks": rows,
         "tunnels": tunnels,
+        "upgrades": upgrades,
     }
     return DataPage(
         title="Module:Spelunking/data.json",

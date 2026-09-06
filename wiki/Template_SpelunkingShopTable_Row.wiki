@@ -1,0 +1,34 @@
+<noinclude>
+One row of [[Template:SpelunkingShopTable]], called by its Cargo query.
+Presentation only; safe to edit.
+
+=== The Description column ===
+The game's sentence with its marks filled in: <code>{</code> becomes the
+per-level bonus in the shop's own wording — <code>'''(12/Lvl)'''</code> — and
+<code>@</code> becomes a line break. Then it goes through
+[[Template:Autolink]], so a mention of Gaming or Sailing links without the bot
+having to know this wiki exists.
+
+=== The Cost column ===
+'''Base''' and '''Increment''', which are the two numbers the game keeps on the
+upgrade's row. '''There is no total''': the game multiplies those by the column,
+the tier, the current level and several of the player's own bonuses, so a single
+cost is not a fact about the upgrade.
+
+=== Max Lv ===
+An em dash where the game's maximum is 99999, which is its way of writing no
+limit rather than a limit of ninety-nine thousand.
+
+=== It emits HTML rows ===
+<code>{{!}}-</code> does not work here: Cargo joins <code>format=template</code>
+results with nothing between them, and a row separator only counts at the start
+of a line.
+</noinclude><includeonly><tr>
+<td>{{{ShopColumn|}}}</td>
+<td>[[File:SpelunkingShop{{{Ordering|}}}.png|link=]]</td>
+<td>'''{{{Name|}}}'''</td>
+<td>{{Autolink|{{#replace:{{#replace:{{{Description|}}}|{|'''({{{BonusPerLevel|}}}/Lvl)'''}}|@|<br>}}}}</td>
+<td>'''Base: '''{{Numdisplay|{{{CostBase|}}}}}<br>'''Increment: ''' {{{CostIncrement|}}}x</td>
+<td>{{#ifexpr:{{{MaxLevel|0}}} >= 99999|&mdash;|{{Numdisplay|{{{MaxLevel|}}}}}}}</td>
+<td>{{{RequiredUpgrades|}}}</td>
+</tr></includeonly>
