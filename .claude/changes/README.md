@@ -42,7 +42,13 @@ declared `format: false`, and the next changelog reported **247 changed rules
 against a true 20** -- our own reformatting, read and carried forward as the
 game's. The archive stores rendered text, so nothing else can see it.
 
-A changelog spanning a `renderer` bump re-derives both sides by itself rather
-than reporting the distortion; a `format` bump still only warns, because an old
-export remains a real record of what we exported while an old *rendering* is a
-record of nothing anybody can reproduce.
+**A comparison across either bump re-derives both sides rather than reporting the
+distortion.** The two counters are read the same way now: a capture written at a
+format or a renderer this code no longer writes is rebuilt from its archived
+bundle by whichever command asked for the comparison, and the report says which
+of the two questions it answered. So a fragment declaring either `true` is a
+fragment that makes the next patch's changelog rebuild both of its sides, which
+is minutes rather than seconds -- and once, per capture.
+
+Declaring one that did not move is therefore not free, and neither is missing
+one. Measure both.

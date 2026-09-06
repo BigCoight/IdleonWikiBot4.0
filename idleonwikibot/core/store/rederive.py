@@ -16,30 +16,32 @@ Two things this deliberately does not do:
 
 * **It never writes into ``archive/``.** The one directory with no second copy
   holds nothing that can be regenerated.
-* **It never happens silently.** It used to never happen unasked either, on the
-  reasoning that a report which quietly changes what it means is how the defect
-  above went unnoticed for a whole patch cycle. The half of that which was right
-  is the *quietly*: `wiki-changes` now re-derives every run, and says so, every
-  run. The half that was wrong made an unasked-for comparison the default one,
-  and two captures inside a single release -- 1.20 and 1.20d, both at format
-  12 -- were compared as each recorded itself, by code months apart.
+* **It never happens unasked, and it never happens silently.** The trigger is
+  always a command that asked for a comparison -- there is no sweep, no eager
+  rebuild of the archive and no background job -- and every run says which of
+  the two questions its answer belongs to. A report that quietly changes what it
+  means is how the defect above went unnoticed for a whole patch cycle. Printing
+  the remedy instead of applying it is the other way to lose the same reader.
 
-Re-deriving is not cheap -- it is the whole pipeline over 23.5 MB of JavaScript --
-so the result is cached under its bundle hash. **The hash is not the whole key.**
-The bundle decides what went into the pipeline and the code decides what came
-out, so an entry is served only while the format and renderer versions recorded
-beside it are the ones this code writes. An entry recording neither is not this
-code's until something says it is: serving it puts an older renderer's text back
-into the one comparison that exists to keep it out, and says ``already
-re-derived`` while doing it.
+**Whether a capture needs re-deriving is asked of today's code, on both
+counters, by :func:`behind`.** Not of the other side of the pair: two captures
+written at format 12 compare equal to each other and are both old, so comparing
+the sides answers a question nobody asked, and 1.20 against 1.20d was read three
+ways in one afternoon because of it. An unstamped capture is behind, because
+nobody knows what made it.
+
+Re-deriving is not cheap -- it is the whole pipeline over 23.5 MB of JavaScript,
+**144.2 s and ~124 MB per capture**, against **0.003 s** to serve one that has
+already been built. So it is done once per capture per change of this code, and
+:mod:`core.store.rederived_cache` is what a previous run left on disk and
+whether this code can use it. This module is the half that decides to run the
+pipeline; that one never does, which is what lets a web request ask it.
 """
 
 from __future__ import annotations
 
-import json
-from collections.abc import Callable
+from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import date
 from pathlib import Path
 
 from idleonwikibot.core.export.run import export_all
@@ -49,29 +51,86 @@ from idleonwikibot.core.extract.source import BundleSource
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
-from idleonwikibot.core.store.blobs import CACHE_ROOT
 from idleonwikibot.core.store.capture import collect
-from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
+from idleonwikibot.core.store.rederived_cache import (
+    REDERIVED,
+    Progress,
+    complete,
+    quiet,
+    remove_entry,
+    stale,
+    stamp,
+    stamped_as,
+)
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.repos.version import Version
 
-#: Where re-derived artefacts live. Outside ``archive/`` on purpose.
-REDERIVED = CACHE_ROOT / "rederived"
-
-#: Written beside a cached re-derivation, recording the entry the run stamped.
-#: Named so that no artefact can ever take the name.
-STAMP = "rederived-by.json"
-
-#: Called with one line of progress. Re-deriving takes minutes.
-Progress = Callable[[str], None]
-
-
-def _quiet(_: str) -> None:
-    return None
+#: How long one re-derivation takes, in seconds. **Measured 2026-09-06** on
+#: 1.20c at format 15: 144.2 s in total -- extracting 108.1, exporting 11.9,
+#: deciphering 24.1 -- writing 124 MB. Serving the same build from the cache
+#: afterwards is 0.003 s.
+#:
+#: It is here so a caller can say how long it will be before it starts, which
+#: nothing else in this module can answer: the three stages are so unequal that
+#: counting them fills a bar at a rate that has nothing to do with the wait.
+#: An estimate, and named as one wherever it is shown.
+SECONDS_PER_BUILD = 145
 
 
 class CannotRederive(Exception):
     """A capture has no archived bundle, so nothing can be rebuilt from it."""
+
+
+def behind(entry: VersionEntry) -> str | None:
+    """Why this capture's artefacts are not what today's code writes, or ``None``.
+
+    **Asked of today's counters, on both of them, and never of the other side of
+    a pair.** Two captures written at format 12 compare equal to each other and
+    are both old, so a check against the other side calls that pair current and
+    re-derives nothing -- which is how 1.20 against 1.20d was read three ways in
+    one afternoon. A pair already at the current format and renderer is not
+    re-derived at all, which is what the counters are for.
+
+    An unstamped capture is behind. Nobody knows what made it, and assuming it
+    matches is the guess this exists to refuse.
+
+    Returns:
+        A sentence naming the capture, what wrote it and what this code writes,
+        or ``None`` when both counters already agree.
+    """
+    moved = [
+        (name, was, now)
+        for name, was, now in (
+            ("format", entry.format_version, format_version()),
+            ("renderer", entry.renderer_version, renderer_version()),
+        )
+        if was != now
+    ]
+    if not moved:
+        return None
+    was_said = " and ".join(
+        f"{name} {'unrecorded' if was == UNSTAMPED else was}" for name, was, _ in moved
+    )
+    now_said = " and ".join(f"{name} {now}" for name, _, now in moved)
+    return f"{entry.label} was written at {was_said}, and this code writes {now_said}"
+
+
+def needs_rederiving(versions: Iterable[ArchivedVersion]) -> str | None:
+    """Why this comparison has to be re-derived, or ``None`` when it does not.
+
+    One message about the pair rather than one per side, because the answer a
+    reader needs is whether what they are about to read is about the game. Both
+    sides are rebuilt whenever either is behind: one side rebuilt and one served
+    as it was recorded is the unlike-for-unlike comparison this exists to end.
+    """
+    reasons = [why for one in versions if (why := behind(one.entry)) is not None]
+    if not reasons:
+        return None
+    return (
+        f"{'; '.join(reasons)} -- so both sides are re-derived from their "
+        f"archived bundles, to compare the game rather than our own models"
+    )
 
 
 @dataclass(frozen=True)
@@ -112,7 +171,7 @@ def rederive(
     archive: Archive,
     entry: VersionEntry,
     root: Path = REDERIVED,
-    progress: Progress = _quiet,
+    progress: Progress = quiet,
     rebuild: bool = False,
 ) -> Rederived:
     """Rebuild one capture's four artefacts from its archived inputs.
@@ -143,97 +202,34 @@ def rederive(
         )
 
     work = root / entry.short_hash
-    rebuilt = VersionEntry(
-        sha256=entry.sha256,
-        captured=entry.captured,
-        directory=str(work),
-        label=entry.label,
-        steam_build=entry.steam_build,
-        format_version=format_version(),
-        renderer_version=renderer_version(),
-        sections=entry.sections,
-        repositories=entry.repositories,
-        assets=entry.assets,
-        rules=entry.rules,
-        blobs=entry.blobs,
-        provenance={
-            one.value: f"re-derived {date.today().isoformat()} from the archived "
-            f"bundle, format version {format_version()}"
-            for one in Artefact
-        },
-    )
-    if rebuild:
-        progress(f"{entry.label}: rebuilding, as the run asked")
-    elif all((work / one.filename).is_file() for one in Artefact):
-        if (stale := _stale(work, rebuilt)) is None:
+    rebuilt = stamped_as(entry, work)
+    if not rebuild and complete(work):
+        superseded = stale(work)
+        if superseded is None:
             progress(
                 f"{entry.label}: already re-derived by format "
                 f"{rebuilt.format_version}, renderer {rebuilt.renderer_version}, "
                 f"reading the cache"
             )
             return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=False)
-        progress(f"{entry.label}: {stale} -- rebuilding")
+        reason = superseded
+    elif rebuild:
+        reason = "rebuilding, as the run asked"
+    elif work.is_dir():
+        reason = "the cached re-derivation is missing artefacts"
+    else:
+        reason = "nothing is cached for this build"
+
+    if work.is_dir():
+        gone = remove_entry(work)
+        progress(f"{entry.label}: {reason} -- {gone.render()}, rebuilding")
+    else:
+        progress(f"{entry.label}: {reason}, rebuilding")
 
     _run_pipeline(archive, entry, work, progress)
-    _stamp(work, rebuilt)
+    stamp(work, rebuilt)
     return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=True)
 
-
-def _stale(work: Path, wanted: VersionEntry) -> str | None:
-    """Why the cached re-derivation cannot be served, or ``None`` when it can.
-
-    The four files are what *some* run of this pipeline produced, and which run
-    is the whole question. A renderer bump changes how every rule is written, so
-    serving the older text reports our own rewriting as the game's -- the
-    distortion re-derivation exists to remove, reintroduced inside it.
-
-    **An entry that records nothing is stale**, and that is the tempting wrong
-    answer: assuming an entry already on disk was made by this code costs a
-    reader a wrong number, where assuming it was not costs one rebuild.
-
-    Args:
-        work: The cache directory holding the four artefacts.
-        wanted: The entry this run would stamp, carrying the two counters that
-            have to match.
-
-    Returns:
-        A sentence naming what made it and what this is, or ``None`` when both
-        counters agree.
-    """
-    stamp = work / STAMP
-    if not stamp.is_file():
-        return (
-            "the cached re-derivation does not record what made it, so nothing "
-            "here can say it was this code"
-        )
-    found = json.loads(stamp.read_text(encoding="utf-8"))
-    was = VersionEntry.from_json(found)
-    moved = [
-        (name, before, now)
-        for name, before, now in (
-            ("format", was.format_version, wanted.format_version),
-            ("renderer", was.renderer_version, wanted.renderer_version),
-        )
-        if before != now
-    ]
-    if not moved:
-        return None
-    made = " and ".join(f"{name} {before}" for name, before, _ in moved)
-    current = " and ".join(f"{name} {now}" for name, _, now in moved)
-    return f"the cached re-derivation was made by {made}, and this is {current}"
-
-
-def _stamp(work: Path, entry: VersionEntry) -> None:
-    """Record beside the artefacts which code produced them.
-
-    Written after the pipeline rather than before, so a run that dies part way
-    through leaves the half-built directory unstamped and the next run rebuilds
-    it rather than serving it.
-    """
-    (work / STAMP).write_text(
-        json.dumps(entry.to_json(), indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
 
 
 def _run_pipeline(
@@ -294,7 +290,7 @@ def rederive_pair(
     archive: Archive,
     versions: tuple[ArchivedVersion, ArchivedVersion],
     root: Path = REDERIVED,
-    progress: Progress = _quiet,
+    progress: Progress = quiet,
     rebuild: bool = False,
 ) -> tuple[ArchivedVersion, ArchivedVersion]:
     """Rebuild both sides of a comparison, or neither.

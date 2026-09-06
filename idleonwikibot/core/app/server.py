@@ -56,6 +56,7 @@ _env = Environment(
 NAV_SECTION = {
     "changelog.html": "/changelog",
     "changelog_page.html": "/changelog",
+    "rederiving.html": "/changelog",
     "rules.html": "/rules",
     "data.html": "/data",
     "review.html": "/review",
@@ -184,8 +185,25 @@ class Handler(BaseHTTPRequestHandler):
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _changelog(self, archive: Archive, old: str | None, new: str | None) -> None:
-        context = views.changelog_context(archive, old, new)
+        try:
+            context = views.changelog_context(archive, old, new)
+        except views.NeedsRederiving as pending:
+            self._rederiving(pending)
+            return
         body = _html("changelog.html", context=context)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _rederiving(self, pending: views.NeedsRederiving) -> None:
+        """The page that builds the comparison you asked for, and shows the wait.
+
+        It does not run the pipeline itself. It renders, and its own script
+        posts the real `changelog` command to `/run` -- the one route into the
+        pipeline, which holds the single-run lock and records what it ran -- then
+        loads the comparison once that exits. So a page view cannot start a
+        rebuild that an `update` is unaware of, and what the app runs stays what
+        you would have typed.
+        """
+        body = _html("rederiving.html", pending=pending.pending)
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _changelog_page(
@@ -199,7 +217,11 @@ class Handler(BaseHTTPRequestHandler):
         catches -- a page exists when something changed, so asking for one that
         does not is asking about something this patch did not touch.
         """
-        context = views.changelog_page_context(archive, old, new, kind, slug)
+        try:
+            context = views.changelog_page_context(archive, old, new, kind, slug)
+        except views.NeedsRederiving as pending:
+            self._rederiving(pending)
+            return
         body = _html(
             "changelog_page.html",
             context=context,

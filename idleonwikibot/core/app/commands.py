@@ -191,6 +191,9 @@ CLASSIFIED: dict[str, Classification] = {
         Tier.WRITES_ARCHIVE, Group.MAINTAIN, ("version",)
     ),
     "archive relabel": Classification(Tier.WRITES_ARCHIVE, Group.MAINTAIN, ("old",)),
+    # Over `generated/cache/`, not over the archive: it removes re-derivations
+    # the next run would rebuild, and reads no archived byte.
+    "archive rederived": Classification(Tier.WRITES_GENERATED, Group.MAINTAIN),
     # Both write the archive. An unclassified command is served as the most
     # dangerous tier, which is the fail-safe working; classifying them says
     # somebody has read them, and the tier does not loosen.

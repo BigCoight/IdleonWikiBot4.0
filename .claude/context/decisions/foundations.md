@@ -1582,3 +1582,86 @@ nothing but its own two tests. Declaring it would have recorded an intent that
 the next reader would take for a mechanism. **27 declarations across 26 models
 are in the same position** -- written up with no number in
 `.claude/tasks/meta-leaf-is-declared-and-read-nowhere.md`.
+
+## A command asked for a comparison, so the comparison is re-derived
+
+**Measured 2026-09-06 on `main` at format 15, renderer 3.** One re-derivation of
+one capture is **144.2 s** -- extraction 108.1, export 11.9, deciphering 24.1 --
+and writes ~124 MB. A pair is **~288 s and ~248 MB**. The same pair served from
+the cache is **0.003 s**, against the **2.2-3.6 s** `build_changelog` already
+spends reading four archived artefacts. So re-derivation is expensive exactly
+once per capture per code change, and free every time after.
+
+**A run that needs a re-derived pair re-derives it, says so, and carries on.**
+Capturing 1.21 wrote a changelog whose own header said the two captures were
+written by different shapes of exported data, said what that would misreport,
+and printed the command that fixes it instead of running it. The document knew
+what was wrong with it, knew the remedy, and published the remedy.
+
+**Nothing re-derives that was not asked for.** The trigger is always a command:
+`changelog`, `wiki-changes`, `update`, or opening a comparison in the app. There
+is no sweep, no eager rebuild of the archive and no background job, and
+`tests/test_rederive_is_asked_for.py` holds that by naming every call site.
+
+## Staleness is asked of today's code, on both counters, in one place
+
+Three surfaces asked three different questions. `wiki-changes` compared each
+capture's **format** against the current one; `changelog` compared the two
+captures' **renderer versions against each other**; `update` and the app asked
+nothing at all. A pair could therefore be re-derived by one command and not by
+another, on the same afternoon.
+
+**A capture is behind when either counter differs from what this code writes**,
+and `store.rederive.behind` is the only place that is decided. Asked of today's
+code rather than of the other side, for the reason the cache is keyed the same
+way: two captures written at format 12 compare equal to each other and are both
+old, so comparing the sides answers a question nobody asked. An unstamped
+capture is behind, because nobody knows what made it.
+
+## The app builds the comparison you opened, and shows the bar while it does
+
+*(The maintainer's call, 2026-09-06, over the alternative of serving the
+at-the-time comparison with an offer to build.)* Opening a pair that needs
+re-deriving and has no cache entry builds it there and then, showing the reason
+for the delay and a live progress bar. Every view of that pair afterwards is
+instant, because the cache answers in 0.003 s.
+
+**The page drives the app's own command runner rather than the pipeline.** A
+re-derivation inside the request handler would be a second route into the
+pipeline that does not hold `runner.claim()`, so opening a page could interleave
+with an `update` writing into `archive/` -- the one directory with no second
+copy. The building page POSTs `changelog <old> <new> --no-markdown` to the
+existing `/run`, which streams progress, holds the lock, and records the run;
+when it exits the page loads the comparison it asked for. What the app runs is
+what you would have typed, which is the property the runner exists to keep.
+
+`--no-markdown` because filling the cache is what the page needs and writing 25
+pages into the export is not something a page view should do.
+
+## `--at-the-time` is the flag, and the mode it names is still reachable
+
+`changelog --rederive` inverts: re-derivation is what the command does, and
+`--at-the-time` is how somebody deliberately asks for the artefacts as each
+capture recorded them. It is the name `wiki-changes` already uses and the mode
+`store/report.py` already names, so one thing has one name. `--rebuild` comes
+across from `wiki-changes` for the same reason it exists there: the counters are
+assigned at merge, so a branch that has changed a model but not yet bumped the
+format is otherwise served a cache built before that change.
+
+`--rederive` is removed rather than kept as a no-op. A flag that no longer
+switches anything reads as though it does.
+
+## A superseded cache entry is removed by the rule that identifies it
+
+`_stale` already says why a cached re-derivation cannot be served. That sentence
+is now also the authority to remove it: the run that is about to rebuild a
+capture removes the entry it is replacing first, **file by file, never the
+directory at a stroke**, and reports what it removed. The cache therefore holds
+at most one entry per capture.
+
+That alone does not shrink what is already there, because no run will ever ask
+for those entries again -- **755.1 MB of the 1,008.8 MB on disk on 2026-09-06 was
+seven entries no run could serve**, at formats 6, 12 and 13 against a current 15.
+`archive rederived` lists the cache with the counters that made each entry, and
+`--prune` removes every superseded one without re-deriving anything. Removal is
+not re-derivation, so it needs no bundle and costs no minutes.

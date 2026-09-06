@@ -26,6 +26,18 @@
   <button type="submit">Compare</button>
 </form>
 
+{# Which of the two questions this page answers, on the page. A reader who
+   cannot tell an at-the-time comparison from a re-derived one reads our own
+   model changes as the game's, and the provenance rows below say what each
+   capture is without saying what was compared. #}
+<p class="{{ 'dim' if context.changelog.rederived else 'warn' }}">
+  Compared using {{ context.changelog.mode }}.
+</p>
+
+{% if context.changelog.format_warning() %}
+<p class="warn">{{ context.changelog.format_warning() }}</p>
+{% endif %}
+
 <p class="dim mono">
 {% for row in context.changelog.provenance() %}{{ row }}<br>{% endfor %}
 </p>

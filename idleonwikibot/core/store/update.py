@@ -36,7 +36,18 @@ from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.naming import Name, derive
 from idleonwikibot.core.store.new import write_new
-from idleonwikibot.core.store.report import Changelog, build_changelog, write_markdown
+from idleonwikibot.core.store.rederive import (
+    CannotRederive,
+    needs_rederiving,
+    rederive_pair,
+)
+from idleonwikibot.core.store.report import (
+    AT_THE_TIME,
+    REDERIVED,
+    Changelog,
+    build_changelog,
+    write_markdown,
+)
 from idleonwikibot.core.store.stated_version import stated_version_of
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.source import Source
@@ -88,6 +99,7 @@ def run_update(
     game_dir: Path | None = None,
     pak_path: Path | None = None,
     force: bool = False,
+    at_the_time: bool = False,
     progress: Progress = _quiet,
 ) -> UpdateResult:
     """Extract, export, decipher, archive, and compare against the last capture.
@@ -104,6 +116,12 @@ def run_update(
         game_dir: The install directory, skipping Steam discovery.
         pak_path: An explicit ``default.pak``.
         force: Rebuild and re-capture a bundle already in the archive.
+        at_the_time: Compare the previous capture's artefacts as it recorded
+            them, rather than re-deriving it with today's code. The new capture
+            is always today's code, so a predecessor at an older format or
+            renderer otherwise has our own model and rendering changes counted
+            as the game's -- which is the ordinary case on patch day, because a
+            release nearly always moved one of the two.
         progress: Called with each step as it starts.
 
     Raises:
@@ -156,7 +174,9 @@ def run_update(
         inputs=GameInputs(bundle=source.data, pak=pak),
     )
 
-    _compare(archive, label, sections_root, exported_root, result, progress)
+    _compare(
+        archive, label, sections_root, exported_root, result, at_the_time, progress
+    )
 
     # After the comparison, so the committed folder carries this build's own
     # changelog beside its data and one `git diff` is the whole patch.
@@ -197,15 +217,22 @@ def _compare(
     sections_root: Path,
     exported_root: Path,
     result: UpdateResult,
+    at_the_time: bool,
     progress: Progress,
 ) -> None:
-    """Compare the new capture against the build before it.
+    """Compare the new capture against the build before it, re-deriving if it must.
 
     Build order, which is neither capture order nor label order -- see
     :meth:`store.archive.Archive.in_build_order`. Capture order stood in for it
     until 48 builds were recovered from Steam in one afternoon and re-captured
     newest first; it then named ``1.00`` as the last build, so the next patch
     would have been reported against the oldest capture in the archive.
+
+    **The predecessor is re-derived where it needs to be, not warned about.**
+    This is the one comparison nobody asks for a second time: it is written on
+    patch day, published as that build's changelog and its wiki pages, and read
+    as what the patch brought. A release that moved the format or the renderer
+    otherwise puts our own changes into it under the game's name.
     """
     entries = archive.in_build_order()
     position = next(i for i, entry in enumerate(entries) if entry.label == label)
@@ -218,7 +245,24 @@ def _compare(
 
     progress("comparing")
     previous = archive.by_label(entries[position - 1].label)
-    result.changelog = build_changelog(previous, archive.by_label(label))
+    current = archive.by_label(label)
+    mode = AT_THE_TIME
+    why = None if at_the_time else needs_rederiving((previous, current))
+    if why is not None:
+        progress(why)
+        try:
+            previous, current = rederive_pair(
+                archive, (previous, current), progress=progress
+            )
+            mode = REDERIVED
+        except CannotRederive as error:
+            # Not fatal, for the reason `changelog` gives: three of the four
+            # comparisons cannot be distorted by a rendering, and refusing the
+            # patch its whole report to protect the fourth costs more than it
+            # saves. The report says which of the two questions it answered.
+            progress(str(error))
+
+    result.changelog = build_changelog(previous, current, mode=mode)
     result.page = write_markdown(result.changelog, exported_root)
     write_new(result.changelog, exported_root)
 

@@ -32,7 +32,7 @@ from idleonwikibot.core.diff.sections import SectionDiff, diff_manifests
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.store.archive import ArchivedVersion, MissingArtefact
-from idleonwikibot.core.store.entry import UNSTAMPED, Artefact
+from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.rederive import read_or_rederive
 
 #: What produced the artefacts a report compared. Printed in every header,
@@ -42,56 +42,6 @@ from idleonwikibot.core.store.rederive import read_or_rederive
 #: changes as the game's.
 AT_THE_TIME = "at-the-time artefacts, as each capture recorded them"
 REDERIVED = "re-derived from the archived bundles with today's code"
-
-def renderer_moved(
-    old: ArchivedVersion, new: ArchivedVersion
-) -> str | None:
-    """Why this pair has to be re-derived, or ``None`` when it does not.
-
-    The archive stores the deciphered logic as **text**, so a change to how a
-    rule is written makes every stored rule read as changed. There is no
-    at-the-time answer worth printing across such a pair: the older side's text
-    was produced by code that no longer exists, and counting differences against
-    it measures our own reformatting rather than the game.
-
-    This is deliberately narrower than the shape check. An old *export* is still
-    a real record of what we exported, so a shape change is reported and left to
-    the reader; an old *rendering* is a record of nothing anybody can still
-    reproduce, which is why this one acts.
-
-    Returns:
-        A sentence naming both counters, or None when the two agree. An
-        unstamped capture -- one written before the counter existed -- never
-        agrees, because nobody knows what rendered it and assuming it matches is
-        the guess this exists to refuse.
-    """
-    was, now = old.entry.renderer_version, new.entry.renderer_version
-    if was == now and was != UNSTAMPED:
-        return None
-    if UNSTAMPED in (was, now):
-        why = (
-            f"{_unstamped(old, new)} what rendered it, so nothing here can say "
-            f"the two were written by the same code"
-        )
-    else:
-        why = f"these captures were rendered by different code ({was} against {now})"
-    return (
-        f"{why}, and the archive stores the rendered text -- so both sides are "
-        f"being rebuilt from their archived bundles to compare the game rather "
-        f"than our own rewriting"
-    )
-
-
-def _unstamped(old: ArchivedVersion, new: ArchivedVersion) -> str:
-    """Which side of the pair predates the renderer counter, named."""
-    missing = [
-        version.label
-        for version in (old, new)
-        if version.entry.renderer_version == UNSTAMPED
-    ]
-    if len(missing) == 2:
-        return "neither capture records"
-    return f"{missing[0]} does not record"
 
 
 #: Per-comparison list limits, matching the individual commands' defaults. They
@@ -149,23 +99,48 @@ class Changelog:
         return f"{self.old.label} -> {self.new.label}"
 
     def format_warning(self) -> str | None:
-        """Whether the two captures were written by code of different shapes.
+        """What this at-the-time comparison will report as the game's, and is not.
 
-        This is the format version's entire payoff. Two fields added to the card
+        This is the two counters' entire payoff. Two fields added to the card
         model after a capture was archived make the next report say ``CardRepo:
-        +1 ~272`` when the game changed one card. A format version says the shape
-        moved; nothing else here can.
+        +1 ~272`` when the game changed one card; a renderer bump makes every
+        stored rule read as changed, 247 against a true 20.
+
+        **It says what is wrong and does not point at a command.** A report that
+        names its own defect, prints the remedy, and then carries the distorted
+        numbers below it is a report whose numbers get read -- which is what put
+        1.21's changelog on disk saying exactly that. A comparison is at-the-time
+        only because a run asked for it that way, so the reader here has already
+        chosen and needs the consequence rather than the instruction.
         """
-        old, new = self.old.entry.format_version, self.new.entry.format_version
-        if old == new or self.rederived:
+        if self.rederived:
             return None
+        moved = [
+            (what, was, now)
+            for what, was, now in (
+                (
+                    "shapes of exported data -- format version",
+                    self.old.entry.format_version,
+                    self.new.entry.format_version,
+                ),
+                (
+                    "renderings of the logic -- renderer version",
+                    self.old.entry.renderer_version,
+                    self.new.entry.renderer_version,
+                ),
+            )
+            if was != now
+        ]
+        if not moved:
+            return None
+        said = " and by different ".join(
+            f"{what} {was} against {now}" for what, was, now in moved
+        )
         return (
-            f"These two captures were written by different shapes of exported "
-            f"data -- format version {old} against {new}. Fields our own models "
-            f"gained or lost between them will be reported below as though the "
-            f"game changed them. Re-derive both sides to compare the game alone:"
-            f"\n    python -m idleonwikibot changelog {self.old.label} {self.new.label} "
-            f"--rederive"
+            f"These two captures were written by different {said}. What our own "
+            f"models and renderer gained or lost between them is reported below "
+            f"as though the game changed it. This is what changed between these "
+            f"builds as we saw them, not what changed in the game."
         )
 
     def provenance(self) -> list[str]:

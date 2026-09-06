@@ -43,8 +43,11 @@ from idleonwikibot.core.cli.resolve import (
 )
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.core.store.rederive import CannotRederive, rederive_pair
-from idleonwikibot.core.store.release import format_version
+from idleonwikibot.core.store.rederive import (
+    CannotRederive,
+    needs_rederiving,
+    rederive_pair,
+)
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_changelog
 from idleonwikibot.core.wiki import changes, settle, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
@@ -267,27 +270,14 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         return fail(error)
 
     mode = AT_THE_TIME
-    behind = [
-        one.label
-        for one in (old, new)
-        if one.entry.format_version != format_version()
-    ]
-    if behind and not args.at_the_time:
+    why = needs_rederiving((old, new))
+    if not args.at_the_time and (why is not None or args.rebuild):
         # A changelog page is published, so an unlike-for-unlike comparison is
         # worse here than in the terminal: a reader has no way to tell our own
         # models moving from the game moving, and the page does not say. On
         # 1.19b -> 1.20 that was 9,243 of 29,895 field lines and 29 whole pages.
-        #
-        # **Asked of the current format rather than of the other side.** Two
-        # captures written at format 12 compare equal to each other and are both
-        # old, so the pages were built from what each recorded at the time --
-        # which is how three readings of 1.20 -> 1.20d disagreed with each other
-        # in one afternoon. A pair at the current format is not re-derived at
-        # all, which is what the counter is for.
-        print(
-            f"  {' and '.join(behind)} not at format {format_version()}; "
-            f"re-deriving both so the pages are about the game"
-        )
+        if why is not None:
+            print(f"  {why}")
         try:
             old, new = rederive_pair(
                 archive,
