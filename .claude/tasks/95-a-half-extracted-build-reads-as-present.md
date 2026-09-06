@@ -1,4 +1,4 @@
-# A half-extracted build reads as present
+# Task 95 — A half-extracted build reads as present
 
 **Found 2026-09-06**, while verifying task 91, and not caused by it.
 

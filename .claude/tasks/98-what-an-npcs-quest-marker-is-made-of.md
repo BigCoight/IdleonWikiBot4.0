@@ -1,7 +1,6 @@
-# Residue — `MainQuests`' outer two lists do something, and have no name
+# Task 98 — `MainQuests`' outer two lists do something, and have no name
 
-**No number. Found while doing the quest join, 2026-09-06**; the architect
-numbers it.
+**Found while doing the quest join, 2026-09-06. Numbered 98 by the architect at merge.**
 
 `MainQuests` gives each NPC three lists. Task work on 2026-09-06 read the 1.21
 bundle and established what all three are **for**, which is not the same as

@@ -1,4 +1,4 @@
-# Two runs can build one cache entry at once
+# Task 97 — Two runs can build one cache entry at once
 
 **Seen 2026-09-06** while verifying task 88, and not caused by it.
 

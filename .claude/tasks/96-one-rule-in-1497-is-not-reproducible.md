@@ -1,4 +1,4 @@
-# One rule in 1,497 is not reproducible
+# Task 96 — One rule in 1,497 is not reproducible
 
 **Measured 2026-09-06 on task 88's branch**, re-deriving 1.20d
 (`84cff975ded2`) three times with identical code over the identical archived
