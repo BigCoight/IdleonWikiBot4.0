@@ -144,14 +144,26 @@ def run_wiki_pages(args: argparse.Namespace) -> int:
         )
 
     models = {one.title: one.content_model for one in wanted}
+    sent: list[str] = []
     try:
         wiki.log_in(username, password)
         for plan in writing:
             wiki.edit(
                 plan.title, plan.text, SUMMARY, content_model=models[plan.title]
             )
+            sent.append(plan.title)
             print(f"  {plan.action} {plan.title}")
     except WikiError as error:
+        # **What was written, and what was not.** The plan is printed before
+        # anything is sent, so a run that stops on its first page shows the
+        # same list as one that wrote every page -- which is how five templates
+        # were read as published when the module before them had been refused.
+        left = [one.title for one in writing if one.title not in sent]
+        print()
+        print(f"stopped after {len(sent)} of {len(writing)}.")
+        if left:
+            print("not attempted: " + ", ".join(left))
+            print("Fix what the wiki refused and run this again; what did go is skipped.")
         return fail(error)
     return 0
 
