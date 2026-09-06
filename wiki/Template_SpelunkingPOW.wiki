@@ -1,0 +1,40 @@
+<noinclude>
+The POW requirement at a share of full power, formatted the way the
+hand-written tables formatted it.
+
+=== Usage ===
+<pre>{{SpelunkingPOW|1000|0.75}}</pre>
+
+Gives <code>619</code>. Called once per share by
+[[Template:SpelunkingTable/Row]] and [[Template:SpelunkingBossTable/Row]].
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The requirement at full power, from the <code>PowRequirement</code> field.
+|-
+| <code>2</code> || The share, as a fraction — <code>0.75</code> for 75%.
+|}
+
+=== Where the 5/3 comes from ===
+'''Not from the game.''' The game's own POW formula has no share in it at all:
+it is <code>100 x the tunnel's factor x the rock's base</code>, multiplied by
+<code>PowMulti</code> raised to the depth past the rock's first, and nothing
+else. Nothing in the bundle mentions this exponent.
+
+What it is, is '''the arithmetic the hand-written tables already used''', worked
+out from their own figures: every share on every rock on that page is exactly
+<code>POW x share^(5/3)</code>. Scoundrel Pommsie at 100 gives 62, 31, 10, 2 and
+0.68, which is what the page printed.
+
+So it is kept here, in a template a person can edit, rather than published by
+the bot as though the game had said it. '''If somebody establishes what the
+shares mean''', this is the one place the formula lives.
+
+=== Why the two formats ===
+<code>{{tl|Numdisplay}}</code> renders 0.68 as <code>0</code>, so anything under
+1 is printed plainly with two decimals instead. That is what the old tables did
+too, and it is why the 5% column reads <code>0.68</code> rather than a rounded
+nothing.
+</noinclude><includeonly>{{#ifexpr:{{{1|0}}} * {{{2|1}}}^(5/3) < 1|{{#expr:{{{1|0}}} * {{{2|1}}}^(5/3) round 2}}|{{Numdisplay|{{#expr:{{{1|0}}} * {{{2|1}}}^(5/3) round 0}}}}}}</includeonly>

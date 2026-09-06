@@ -47,7 +47,7 @@ back here, in the row template, without the bot changing.
 |+{{{caption|{{{tunnel|}}} objects}}}
 !Image
 !Name
-!{{Tooltip|100 x the tunnel's factor x the object's base. Where the object scales infinitely this is multiplied by the POW multi, raised to how far past its minimum depth you are.|POW Requirement}}
+!{{Tooltip|At full power, 100 x the tunnel's factor x the object's base. The shares below it are the wiki's own arithmetic, not the game's. Where the object scales infinitely the game also multiplies by the POW multi, raised to how far past its minimum depth you are.|POW Requirement}}
 !POW Multi
 !Health
 !Amber Amount Multiplier

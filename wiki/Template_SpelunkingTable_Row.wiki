@@ -26,6 +26,11 @@ game never raises anything to a power, so a multiplier of 1 would read as a fact
 when it is an unused field; those rows show an em dash, as the hand-written
 tables did.
 
+=== The POW shares ===
+Six lines, as the hand-written tables had. [[Template:SpelunkingPOW]] works each
+one out and says where the arithmetic comes from -- it is the old page's own,
+reproduced, and '''not something the game states'''.
+
 === It emits HTML rows, not wiki table syntax ===
 '''<code>{{!}}-</code> does not work here.''' Cargo joins
 <code>format=template</code> results without putting each on its own line, and a
@@ -40,7 +45,7 @@ and <code><nowiki><td></nowiki></code> do not care where they sit.
 </noinclude><includeonly><tr>
 <td>[[File:SpelunkingTunnel{{#expr:{{{Tunnel|0}}}+1}}Object{{{Ordering|}}}.png]]</td>
 <td>{{#if:{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|'''{{{Name|}}}'''}}</td>
-<td>{{Numdisplay|{{{PowRequirement|}}}}}</td>
+<td>'''100%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|1}}<br>'''75%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.75}}<br>'''50%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.5}}<br>'''25%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.25}}<br>'''10%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.1}}<br>'''5%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.05}}</td>
 <td>{{#ifeq:{{{InfinitePowScaling|0}}}|1|{{{PowMulti|}}}x|&mdash;}}</td>
 <td>{{{Health|}}}</td>
 <td>{{{AmberMultiplier|}}}</td>

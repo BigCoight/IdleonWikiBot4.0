@@ -18,6 +18,11 @@ The game's own sentence. '''The wiki's links are not in it''' — the game write
 [[Template:SpelunkingNote|SpelunkingNotes]] row supplies the linked wording as
 <code>display</code> where there is one.
 
+=== The POW shares ===
+Six lines, as the hand-written tables had. [[Template:SpelunkingPOW]] works each
+one out and says where the arithmetic comes from -- it is the old page's own,
+reproduced, and '''not something the game states'''.
+
 === Guards ===
 * <code>more results text=</code> — otherwise Cargo appends a '''More...''' link.
 * <code>AND &lt;Field&gt; LIKE '_%'</code> — an empty field is not the same as no row.
@@ -27,7 +32,7 @@ The game's own sentence. '''The wiki's links are not in it''' — the game write
 <td>[[File:Spelunking Lore Boss {{#expr:{{{Tunnel|0}}}+1}}.png|link=]]</td>
 <td>'''{{{Name|}}}'''</td>
 <td>{{{TunnelName|}}}</td>
-<td>{{Numdisplay|{{{PowRequirement|}}}}}</td>
+<td>'''100%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|1}}<br>'''75%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.75}}<br>'''50%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.5}}<br>'''25%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.25}}<br>'''10%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.1}}<br>'''5%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.05}}</td>
 <td>{{{Health|}}}</td>
 <td>{{{MinimumDepth|}}}</td>
 <td>{{#if:{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{{LoreBonus|}}}}}</td>

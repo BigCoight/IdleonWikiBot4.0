@@ -39,7 +39,7 @@ tenth column is a change to every row.
 !Image
 !Boss
 !Tunnel
-!{{Tooltip|100 x the tunnel's factor x the boss's base.|POW Req}}
+!{{Tooltip|At full power, 100 x the tunnel's factor x the boss's base. The shares below it are the wiki's own arithmetic, not the game's.|POW Req}}
 !Health
 !Depth
 !Bonus
