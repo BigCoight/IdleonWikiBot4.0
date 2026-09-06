@@ -19,6 +19,8 @@ nine bonuses on offer at once, so nine ids is three rows.
 | <code>ids</code> || '''Required.''' The bonuses to show, by the number on their picture — <code>28</code> is [[:File:Gold Ball Shop 28.png]]. Separated by anything; commas read well.
 |-
 | <code>caption</code> || A caption over the grid. Omitted if not given.
+|-
+| <code>collapsed</code> || Any value makes the grid collapsed to begin with, as the older rotations are. Omit to leave it open.
 |}
 
 === The order is the order you write ===
@@ -42,4 +44,4 @@ to 40% off, which is also a save.
 === What updates itself now ===
 * '''A new bonus appears''' and it is in the table the same patch, with its curve, its maximum and its cost.
 * '''A rebalance''' moves the maximum without anybody retyping it. The [[Arcade]] article and [[Arcade/Gold Ball Shop Rotations]] between them list 105 maximums by hand, and every one of them agrees with the game today — which is what a hand-kept list looks like right up until it does not.
-</noinclude><includeonly>{{#invoke:Arcade|shop|ids={{{ids|}}}|caption={{{caption|}}}}}</includeonly>
+</noinclude><includeonly>{{#invoke:Arcade|shop|ids={{{ids|}}}|caption={{{caption|}}}|collapsed={{{collapsed|}}}}}</includeonly>

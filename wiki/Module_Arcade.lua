@@ -90,7 +90,14 @@ function p.shop(frame)
     local byId = {}
     for _, row in ipairs(rows) do byId[tonumber(row.Ordering)] = row end
 
-    local out = { '{| class="wikitable"' }
+    -- The rotations page shows the newest open and the rest collapsed, so the
+    -- class is a parameter rather than a fixed string.
+    local classes = 'wikitable'
+    if frame.args.collapsed and frame.args.collapsed ~= '' then
+        classes = classes .. ' mw-collapsible mw-collapsed'
+    end
+
+    local out = { '{| class="' .. classes .. '"' }
     if frame.args.caption and frame.args.caption ~= '' then
         out[#out + 1] = '|+ ' .. frame.args.caption
     end
