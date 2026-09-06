@@ -20,8 +20,15 @@ nine bonuses on offer at once, so nine ids is three rows.
 |-
 | <code>caption</code> || A caption over the grid. Omitted if not given.
 |-
-| <code>collapsed</code> || Any value makes the grid collapsed to begin with, as the older rotations are. Omit to leave it open.
+| <code>collapsed</code> || Any value makes the grid collapsed to begin with, as the older rotations are. Omit to leave it open. A collapsed grid gets the caption <code>Bonuses</code> if you do not give one — see below.
 |}
+
+=== A collapsed grid always has a caption ===
+The caption is where the '''[Expand]''' link goes, and that is what makes the
+whole grid fold away. Without one the link goes in the first row instead and
+that row stays showing — the top three cards, which is not a collapsed table.
+So <code>collapsed</code> supplies <code>Bonuses</code> when nothing else is
+given.
 
 === The order is the order you write ===
 The ids are drawn in the order given, not in table order, so a rotation keeps

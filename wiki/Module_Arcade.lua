@@ -92,14 +92,23 @@ function p.shop(frame)
 
     -- The rotations page shows the newest open and the rest collapsed, so the
     -- class is a parameter rather than a fixed string.
+    local collapsed = frame.args.collapsed and frame.args.collapsed ~= ''
     local classes = 'wikitable'
-    if frame.args.collapsed and frame.args.collapsed ~= '' then
-        classes = classes .. ' mw-collapsible mw-collapsed'
+    if collapsed then classes = classes .. ' mw-collapsible mw-collapsed' end
+
+    -- A collapsed table needs a caption, or only part of it collapses.
+    -- `jquery.makeCollapsible` puts the toggle in the caption when there is
+    -- one and folds every row away; with no caption it puts the toggle in the
+    -- first row and leaves that row showing, which here is the first three
+    -- cards. So one is supplied rather than left to the caller.
+    local caption = frame.args.caption
+    if (caption == nil or caption == '') and collapsed then
+        caption = 'Bonuses'
     end
 
     local out = { '{| class="' .. classes .. '"' }
-    if frame.args.caption and frame.args.caption ~= '' then
-        out[#out + 1] = '|+ ' .. frame.args.caption
+    if caption and caption ~= '' then
+        out[#out + 1] = '|+ ' .. caption
     end
     local missing = {}
     for at, id in ipairs(ids) do
