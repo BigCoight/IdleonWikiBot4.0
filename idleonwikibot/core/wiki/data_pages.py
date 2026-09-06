@@ -35,8 +35,8 @@ import math
 import re
 import string
 from collections.abc import Sequence
-from fractions import Fraction
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Any
 
 from idleonwikibot.core.wiki import npc as npc_module
