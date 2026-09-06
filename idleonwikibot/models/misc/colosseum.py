@@ -36,13 +36,15 @@ class Colosseum(Model):
     of each is the same colosseum -- and neither carries a name, so the name
     comes from `overrides/tables/colosseums.toml`.
 
-    **Twelve of the fifteen statistics are unnamed, and the fork's names for
-    them are not evidence.** No rule in the deciphered logic reads
-    `ColosseumInfo` at all, so `colMap`, `infoX`, `bronzeNode` and the rest are
-    somebody's reading of the numbers rather than the game's own word --
-    `bronzeX` is 665 on Dewdrop, which is also that colosseum's first wave's
-    `base_score`. They stay `xN` and are asked about as columns of
-    `ColosseumInfo`.
+**Every one of the fifteen statistics is named by the developer's own
+    notes**, which is the first thing that has said anything about them: no rule
+    in the deciphered logic reads `ColosseumInfo` at all, and the fork's
+    `colMap`, `infoX` and `bronzeNode` were somebody's reading of the numbers
+    rather than the game's own word.
+
+    **`c1`, `c2` and `c3` are the developer's labels for the three tiers** and
+    are kept as they wrote them. Reading them as bronze, silver and gold would
+    join two namings on nothing but their order.
 
     The three that are named are named by what they hold: three ascending coin
     rewards against a colosseum that awards bronze, silver and gold. That is a
@@ -52,23 +54,35 @@ class Colosseum(Model):
     """
 
     name: str
-    x1: Numeric = at(0)
-    x2: Numeric = at(1)
-    x3: Numeric = at(2)
-    x4: Numeric = at(3)
-    x5: Numeric = at(4)
-    x6: Numeric = at(5)
+    #: The developer's notes: `entry map`.
+    entry_map: Numeric = at(0)
+    #: The developer's notes: `Node for Entry Map`.
+    entry_node: Numeric = at(1)
+    #: The developer's notes: `colosseum map`.
+    arena_map: Numeric = at(2)
+    #: The developer's notes: `key cost`.
+    key_cost: Numeric = at(3)
+    #: The developer's notes: `X-coord of info`.
+    info_x: Numeric = at(4)
+    #: The developer's notes: `Y-coord of info`.
+    info_y: Numeric = at(5)
     #: The three coin rewards, ascending. Named from their contents, not from a
     #: rule -- see the class docstring.
     bronze_score: Numeric = at(6)
     silver_score: Numeric = at(7)
     gold_score: Numeric = at(8)
-    x7: Numeric = at(9)
-    x8: Numeric = at(10)
-    x9: Numeric = at(11)
-    x10: Numeric = at(12)
-    x11: Numeric = at(13)
-    x12: Numeric = at(14)
+    #: The developer's notes: `Node for c1`.
+    c1_node: Numeric = at(9)
+    #: The developer's notes: `Node for c2`.
+    c2_node: Numeric = at(10)
+    #: The developer's notes: `Node for c3`.
+    c3_node: Numeric = at(11)
+    #: The developer's notes: `X for c1`.
+    c1_x: Numeric = at(12)
+    #: The developer's notes: `X for c2`.
+    c2_x: Numeric = at(13)
+    #: The developer's notes: `X for c3`.
+    c3_x: Numeric = at(14)
 
     #: One list per wave, in the order they are sent.
     waves: list[list[ColosseumEnemy]] = []

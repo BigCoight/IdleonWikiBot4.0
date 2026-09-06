@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.misc.tiered_upgrade import (
+    TesseractUpgrade,
+    TieredUpgrade,
+)
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
 
 
@@ -14,3 +18,4 @@ class TesseractUpgradeRepo(TieredUpgradeRepo):
 
     sections = ("ArcaneUpg",)
     category = "Misc"
+    row_model: type[TieredUpgrade] = TesseractUpgrade

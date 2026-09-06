@@ -74,6 +74,13 @@ evidence = "rule"
 
 [[entry]]
 section = "Spelunky"
+index = 26
+name = "LegendTalentOrder"
+evidence = "developer"
+note = "The developer's own notes: `/26 - Legend talent ordering/`. 50 entries, a permutation of 0 to 49, and `LegendTalents` ships exactly 50 rows."
+
+[[entry]]
+section = "Spelunky"
 index = 28
 name = "ClamBonuses"
 evidence = "rule"

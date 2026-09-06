@@ -18,7 +18,8 @@ class GamingPalette(Model):
     level_up_base: Count = column(6)
     level_up_exponent: Numeric = column(7)
     unlock_chance_base: Count = column(8)
-    x9: Count = column(9)
+    #: The developer's notes: `filler`. `9` on all 37 rows.
+    filler: Count = column(9)
     bonus: DisplayText = column(10)
 
     class Meta:

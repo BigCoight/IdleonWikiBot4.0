@@ -7,14 +7,20 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
 class ZenithMarket(Model):
-    """One row of the game's ZenithMarket data."""
+    """One Zenith Market upgrade.
+
+    The four columns between the name and the description were read off the
+    game's own logic and the developer's notes agree with all four: `Base Cost`,
+    `cost scale 1.N^lv`, `Max LV`, `Bonus per LV`.
+    """
 
     name: DisplayText = column(0)
     unlock_cost: Numeric = column(1)
     cost_exponent: Numeric = column(2)
     max_level: Count = column(3)
     bonus_per_level: Numeric = column(4)
-    x1: Count = column(5)
+    #: The developer's notes: `filler`. `1` on all 11 rows.
+    filler: Count = column(5)
     description: DisplayText = column(6)
 
     class Meta:

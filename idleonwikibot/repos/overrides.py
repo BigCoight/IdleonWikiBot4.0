@@ -303,7 +303,11 @@ class SectionIndex:
     #: `rule` -- a named rule inside a dispatching function reads it, which is
     #: the game's own word for the slot. `function` -- only the enclosing
     #: function does, which says which system it belongs to. `content` -- the
-    #: entry names itself, and a `note` says how.
+    #: entry names itself, and a `note` says how. `developer` -- the game's
+    #: author said so in `docs/developer-notes.md`, which outranks the other
+    #: three and is the only one that can correct them: `Research[32]` was
+    #: `UpgCost` from the rule that reads it, and is the order of the sushi
+    #: upgrades.
     evidence: str
     #: `confirmed` by default: an entry being written down at all was a person's
     #: act until the review view existed. A `rejected` one keeps the name that

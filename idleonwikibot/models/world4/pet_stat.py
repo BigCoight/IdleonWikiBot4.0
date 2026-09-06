@@ -10,9 +10,10 @@ from idleonwikibot.models.types import Count, MaybeNumeric, Numeric, ShippedName
 class PetStat(Model):
     """A pet, and the world whose group holds it.
 
-    Five of the six columns are unnamed and nothing in the bundle names them.
-    They keep neutral names here and are asked about in
-    `reports/questions-for-the-developer.md`.
+Four of the five unnamed columns are answered by the developer's own
+    notes, three of them as filler. The notes also say the gene type is
+    *filled in via RandoLIST #55*, which is a 71-entry list of small numbers --
+    **which of the two columns it fills is not stated and is not guessed here.**
 
     `world` is filled in by the repository: `PetStats` groups its rows by world
     and the group's position is the only thing that says which.
@@ -23,10 +24,14 @@ class PetStat(Model):
     #: All four are numeric on real rows and the game's blank `_` on its padding
     #: ones, so they are `MaybeNumeric`: `None` says "no value" where coercing to
     #: 0 would invent one.
-    x1: MaybeNumeric = at(1)
-    x2: MaybeNumeric = at(2)
-    x3: MaybeNumeric = at(3)
-    x4: MaybeNumeric = at(4)
+    #: The developer's notes: `Base Gene type`.
+    base_gene_type: MaybeNumeric = at(1)
+    #: The developer's notes: `Filler`. `2` on all 102 rows.
+    filler_1: MaybeNumeric = at(2)
+    #: The developer's notes: `Filler`. `10` on the 72 full rows and `a` on the 30 short ones.
+    filler_2: MaybeNumeric = at(3)
+    #: The developer's notes: `Filler`. `3` on all 72 full rows.
+    filler_3: MaybeNumeric = at(4)
     unlock_order: Numeric = at(5)
 
     #: Which world's group the row sits in.

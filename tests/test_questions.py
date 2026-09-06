@@ -280,11 +280,14 @@ def test_every_placeholder_field_says_which_column_it_reads() -> None:
 
 def test_one_column_read_twice_is_one_question(tmp_path: Path) -> None:
     # `Owlz` is read by Feather and by OwlUpgrade, and their placeholder fields
-    # sit on the same columns. Asked per field that is the same question three
-    # times over; the developer should see it once.
+    # sit on the same columns. Asked per field that is the same question twice
+    # over; the developer should see it once.
+    #
+    # Column 6 rather than column 1: the developer's notes name six things
+    # against a row seven wide, so 1 has an answer now and 6 is what is left.
     columns = unnamed_columns("nonexistent", tmp_path)
     owlz = next(one for one in columns if one.section == "Owlz")
-    shared = next(one for one in owlz.columns if one.column == 1)
+    shared = next(one for one in owlz.columns if one.column == 6)
     assert len(shared.sites) > 1
     assert len({site.section for site in shared.sites}) == 1
 
@@ -301,19 +304,20 @@ def test_a_column_reached_through_a_row_path_is_not_called_a_column() -> None:
 def test_a_grouping_level_is_unwrapped_before_a_column_is_sampled(
     project: Path,
 ) -> None:
-    # `SpelunkRocks` is a list of tunnels, each a list of rocks. Sampling the
-    # outer level would show a whole tunnel where a value belongs.
+    # `TaskDescriptions` is a list of task groups, each a list of tasks.
+    # Sampling the outer level would show a whole group where a value belongs.
     #
-    # `CardStuff` was this test's subject until the wiki's own `InfoCard`
-    # settled what a card's two numbers are, which took the section out of the
-    # report entirely -- which is what the report is for. The same has since
-    # happened to five of this section's eight columns, on the headings
-    # `Spelunking` prints, so the first column still unnamed is position 4.
-    write_section(project, "SpelunkRocks", [[["0", "1", "2", "3", "4", "5", "6"]]])
+    # **This test has changed subject three times and that is the point.**
+    # `CardStuff` was the first, until the wiki's own `InfoCard` settled what a
+    # card's two numbers are; `SpelunkRocks` was the second, until the wiki's
+    # own headings named five of its columns and the developer's notes named the
+    # sixth. A section leaving this report is what the report is for, so a test
+    # anchored to one will keep needing a new one.
+    write_section(project, "TaskDescriptions", [[["0", "1", "2", "3"]]])
     columns = unnamed_columns("1.19", project / "sections")
-    rocks = next(one for one in columns if one.section == "SpelunkRocks")
-    assert rocks.width == 7
-    assert rocks.columns[0].sample == ["4"]
+    tasks = next(one for one in columns if one.section == "TaskDescriptions")
+    assert tasks.width == 4
+    assert tasks.columns[0].sample == ["2"]
 
 
 def test_a_section_that_cannot_be_read_says_so_rather_than_sampling_nothing(
@@ -358,18 +362,12 @@ def test_a_column_holding_one_value_throughout_says_so_in_the_public_question(
     # answers "reserved" or "left over" in a word. Asked what it holds, they have
     # to go and look. The two are different questions and only one of them is
     # answerable quickly.
-    # The constant sits at position 4, which is the one column of this
-    # section the wiki does not name.
+    # `TaskDescriptions` columns 2 and 3 are the ones still unnamed, so the
+    # constant is written at position 2.
     write_section(
         project,
-        "SpelunkRocks",
-        [
-            [
-                ["a", "1", "2", "3", "0"],
-                ["b", "2", "3", "4", "0"],
-                ["c", "3", "4", "5", "0"],
-            ]
-        ],
+        "TaskDescriptions",
+        [[["a", "1", "0", "x"], ["b", "2", "0", "y"], ["c", "3", "0", "z"]]],
     )
     columns = unnamed_columns("1.19", project / "sections")
     public = questions._unnamed_column_question(columns)
@@ -380,7 +378,7 @@ def test_a_column_holding_one_value_throughout_says_so_in_the_public_question(
 def test_one_row_is_not_enough_to_call_a_column_constant(project: Path) -> None:
     # In a table of one row every column holds the same value in every row, and
     # saying so is a statement about the table rather than about the column.
-    write_section(project, "SpelunkRocks", [[["a", "1", "0"]]])
+    write_section(project, "TaskDescriptions", [[["a", "1", "0", "x"]]])
     columns = unnamed_columns("1.19", project / "sections")
     assert all(
         column.constant is None for section in columns for column in section.columns
@@ -471,7 +469,7 @@ def test_the_public_column_bullet_is_an_address_and_the_samples_are_internal(
     # sample: it changes the question rather than illustrating it. This fixture
     # writes a single row, where nothing is constant in any useful sense, so no
     # such value reaches the public document here.
-    write_section(project, "SpelunkRocks", [[["0", "1", "2", "3", "4", "5", "6"]]])
+    write_section(project, "TaskDescriptions", [[["0", "1", "2", "3"]]])
     columns = unnamed_columns("1.19", project / "sections")
     sampled = [
         value

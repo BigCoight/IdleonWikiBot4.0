@@ -58,3 +58,29 @@ def test_every_stamp_column_now_says_what_reads_it() -> None:
     assert stamp
     unbacked = [one.field for one in stamp if not one.backed]
     assert unbacked == [], unbacked
+
+
+def test_a_name_with_an_author_behind_it_is_told_from_one_we_worked_out() -> None:
+    # Both are evidence and they are not the same evidence. Before the game's
+    # author sent their notes there was only one kind, so the census counted
+    # one; a reader who cannot tell them apart cannot weigh either.
+    census = named_columns.gather()
+    authored = [one for one in census if one.authored]
+    assert authored
+    assert all(named_columns.AUTHORED in one.evidence for one in authored)
+    ours = [one for one in census if one.backed and not one.authored]
+    assert ours, "the game's own code and the wiki still name columns too"
+
+
+def test_each_upgrade_table_answers_its_own_column_three() -> None:
+    # `ArcaneUpg` column 3 is a cost type and `UpgradeVault` column 3 is filler,
+    # on the author's own word, and `GrimoireUpg` is not covered at all. A
+    # census that reported one answer for the three would be wrong twice.
+    by_model = {
+        (one.model, one.field): one
+        for one in named_columns.gather()
+        if one.column == 3
+    }
+    assert by_model[("TesseractUpgrade", "cost_type")].authored
+    assert by_model[("VaultUpgrade", "filler_1")].authored
+    assert ("GrimoireUpgrade", "x1") not in by_model

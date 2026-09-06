@@ -21,7 +21,12 @@ class WeeklyShop(Model):
     internal_name: str = at(2)
     #: `filler` on every interface row, real text on the item rows.
     description: DisplayText = at(3)
-    x1: Count = at(4)
+    #: The developer's notes ask it as a question -- `Do we get a literal item
+    #: in our inventory that is exactly the same as #3 word` -- and the rows
+    #: answer it: the four set to 1 are the Pink Headband, the Crow Perch and
+    #: the two pocketwatches, each a single item id at `internal_name`, while
+    #: talent books and 100 gold food are 0.
+    grants_named_item: Count = at(4)
 
     section: WeeklyShopSection = WeeklyShopSection.UI
 

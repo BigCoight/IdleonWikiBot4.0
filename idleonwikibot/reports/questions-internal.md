@@ -11,7 +11,7 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 ## Save containers still open
 
 - `PixelHelperActor`: 441 sites, 18 slots
-- `OptionsListAccount`: 320 sites, 163 slots
+- `OptionsListAccount`: 360 sites, 187 slots
 - `Holes`: 239 sites, 25 slots
 - `Lv0`: 138 sites, 20 slots
 - `DummyList`: 96 sites, 2 slots
@@ -29,9 +29,9 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `EquipmentOrder`: 30 sites, 3 slots
 - `Sushi`: 29 sites, 7 slots
 - `Ninja`: 28 sites, 6 slots
+- `Rift`: 27 sites, 3 slots
 - `NONdummies`: 27 sites, 16 slots
 - `Breeding`: 23 sites, 4 slots
-- `Rift`: 21 sites, 2 slots
 - `Summon`: 20 sites, 4 slots
 - `Compass`: 17 sites, 5 slots
 - `CauldronInfo`: 16 sites, 6 slots
@@ -49,6 +49,8 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `UpgVault`: 9 sites, 1 slots
 - `CauldronJobs`: 8 sites, 2 slots
 - `Meals`: 7 sites, 2 slots
+- `StatueLevels`: 7 sites, 7 slots
+- `AchieveReg`: 6 sites, 6 slots
 - `ExpReq0`: 6 sites, 1 slots
 - `KillsLeft2Advance`: 5 sites, 3 slots
 - `EquipmentMap`: 4 sites, 1 slots
@@ -128,7 +130,7 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Unnamed columns still open
 
-**196** placeholder fields across **49** repositories, on **175** distinct columns of **47** sections. Asked per column, because a column two models both read is one question and not two.
+**108** placeholder fields across **35** repositories, on **103** distinct columns of **33** sections. Asked per column, because a column two models both read is one question and not two.
 
 The sampled values live here rather than in the public document. The person that one is written for wrote the tables, so naming a table and pointing at a position is the whole question; the person reading this one is trying to work out what the column is, and needs to see it.
 
@@ -137,24 +139,6 @@ The sampled values live here rather than in the public document. The person that
 - `AccountWideQuests` column 1 -- AccountWideQuest.x1 (AccountWideQuestRepo)
 - `AccountWideQuests` column 2 -- AccountWideQuest.x2 (AccountWideQuestRepo)
 
-### `ArcaneUpg`
-
-- `ArcaneUpg` column 3 -- TieredUpgrade.x1 (TesseractUpgradeRepo), VaultUpgrade.x1 (TesseractUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `ArcaneUpg` column 7 -- TieredUpgrade.x2 (TesseractUpgradeRepo), VaultUpgrade.x2 (TesseractUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `ArcaneUpg` column 8 -- TieredUpgrade.x3 (TesseractUpgradeRepo), VaultUpgrade.x3 (TesseractUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `ArmoryUpg`
-
-- `ArmoryUpg` column 3 -- TieredUpgrade.x1 (ArmoryUpgradeRepo), VaultUpgrade.x1 (ArmoryUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `ArmoryUpg` column 7 -- TieredUpgrade.x2 (ArmoryUpgradeRepo), VaultUpgrade.x2 (ArmoryUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `ArmoryUpg` column 8 -- TieredUpgrade.x3 (ArmoryUpgradeRepo), VaultUpgrade.x3 (ArmoryUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
 ### `BubbaUpg`
 
 - `BubbaUpg` column 1 -- BubbaUpgrade.x0 (BubbaUpgradeRepo)
@@ -162,11 +146,6 @@ The sampled values live here rather than in the public document. The person that
 - `BubbaUpg` column 5 -- BubbaUpgrade.x2 (BubbaUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 - `BubbaUpg` column 6 -- BubbaUpgrade.x3 (BubbaUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `ButtonTasks`
-
-- `ButtonTasks` column 4 -- ButtonTask.x1 (ButtonTaskRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `ClassFamilyBonuses`
@@ -181,33 +160,6 @@ The sampled values live here rather than in the public document. The person that
   - `_`, `_`, `_`, `_`, `_`, `_`
 - `ClassFamilyBonuses` column 6 -- GameClass.x5 (GameClassRepo)
   - `txt`, `txt`, `txt`, `txt`, `txt`, `txt`
-
-### `ColosseumInfo`
-
-- `ColosseumInfo` column 0 -- Colosseum.x1 (ColosseumRepo)
-  - `2`, `52`, `103`, `152`, `202`, `252`
-- `ColosseumInfo` column 1 -- Colosseum.x2 (ColosseumRepo)
-  - `14`, `11`, `9`, `13`, `10`, `9`
-- `ColosseumInfo` column 2 -- Colosseum.x3 (ColosseumRepo)
-  - `36`, `68`, `115`, `164`, `215`, `265`
-- `ColosseumInfo` column 3 -- Colosseum.x4 (ColosseumRepo)
-  - `1`, `2`, `3`, `6`, `10`, `30`
-- `ColosseumInfo` column 4 -- Colosseum.x5 (ColosseumRepo)
-  - `1071`, `632`, `584`, `662`, `103`, `139`
-- `ColosseumInfo` column 5 -- Colosseum.x6 (ColosseumRepo)
-  - `53`, `86`, `355`, `380`, `10`, `536`
-- `ColosseumInfo` column 9 -- Colosseum.x7 (ColosseumRepo)
-  - `0`, `0`, `0`, `0`, `1`, `0`
-- `ColosseumInfo` column 10 -- Colosseum.x8 (ColosseumRepo)
-  - `1`, `0`, `0`, `0`, `1`, `1`
-- `ColosseumInfo` column 11 -- Colosseum.x9 (ColosseumRepo)
-  - `2`, `3`, `1`, `0`, `2`, `2`
-- `ColosseumInfo` column 12 -- Colosseum.x10 (ColosseumRepo)
-  - `665`, `475`, `50`, `300`, `900`, `590`
-- `ColosseumInfo` column 13 -- Colosseum.x11 (ColosseumRepo)
-  - `475`, `256`, `375`, `700`, `1020`, `470`
-- `ColosseumInfo` column 14 -- Colosseum.x12 (ColosseumRepo)
-  - `168`, `190`, `708`, `950`, `400`, `400`
 
 ### `CompanionDB`
 
@@ -231,44 +183,12 @@ The sampled values live here rather than in the public document. The person that
 - `CompassUpg` column 10 -- CompassUpgrade.x5 (CompassUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
-### `CoralReef`
-
-- `CoralReef` column 1 -- CoralReefUpgrade.x0 (CoralReefUpgradeRepo)
-  - `15`, `1`, `10`, `12`, `10`, `1`
-- `CoralReef` column 2 -- CoralReefUpgrade.x1 (CoralReefUpgradeRepo)
-  - `10`, `10`, `15`, `10`, `40`, `10`
-- `CoralReef` column 3 -- CoralReefUpgrade.x2 (CoralReefUpgradeRepo)
-  - `1.25`, `1.5`, `1.75`, `1.65`, `1.6`, `1.5`
-- `CoralReef` column 4 -- CoralReefUpgrade.x3 (CoralReefUpgradeRepo)
-  - `243`, `300`, `236`, `263`, `290`, `300`
-- `CoralReef` column 5 -- CoralReefUpgrade.x4 (CoralReefUpgradeRepo)
-  - `0`, `332`, `328`, `611`, `0`, `615`
-- `CoralReef` column 6 -- CoralReefUpgrade.x5 (CoralReefUpgradeRepo)
-  - `274`, `63`, `248`, `270`, `13`, `52`
-- `CoralReef` column 7 -- CoralReefUpgrade.x6 (CoralReefUpgradeRepo)
-  - `22`, `400`, `350`, `647`, `24`, `400`
-- `CoralReef` column 8 -- CoralReefUpgrade.x7 (CoralReefUpgradeRepo)
-  - `324`, `300`, `309`, `325`, `95`, `300`
-- `CoralReef` column 9 -- CoralReefUpgrade.x8 (CoralReefUpgradeRepo)
-  - `19`, `20`, `25`, `24`, `28`, `20`
-- `CoralReef` column 10 -- CoralReefUpgrade.x9 (CoralReefUpgradeRepo)
-  - `31`, `0`, `0`, `0`, `13`, `0`
-- `CoralReef` column 11 -- CoralReefUpgrade.x10 (CoralReefUpgradeRepo)
-  - `171`, `400`, `479`, `789`, `164`, `400`
-- `CoralReef` column 12 -- CoralReefUpgrade.x11 (CoralReefUpgradeRepo)
-  - `389`, `400`, `381`, `384`, `189`, `400`
-
 ### `DreamUpg`
 
 - `DreamUpg` column 2 -- DreamUpgrade.x1 (DreamUpgradeRepo)
   - `5`, `4`, `3`, `4`, `8`, `5`
 - `DreamUpg` column 3 -- DreamUpgrade.x2 (DreamUpgradeRepo)
   - `0`, `0`, `0`, `9`, `10`, `1`
-
-### `GamingPalette`
-
-- `GamingPalette` column 9 -- GamingPalette.x9 (GamingPaletteRepo)
-  - `9`, `9`, `9`, `9`, `9`, `9`
 
 ### `GamingUpg`
 
@@ -290,11 +210,11 @@ The sampled values live here rather than in the public document. The person that
 
 ### `GrimoireUpg`
 
-- `GrimoireUpg` column 3 -- TieredUpgrade.x1 (GrimoireUpgradeRepo), VaultUpgrade.x1 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 3 -- GrimoireUpgrade.x1 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `GrimoireUpg` column 7 -- TieredUpgrade.x2 (GrimoireUpgradeRepo), VaultUpgrade.x2 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 7 -- GrimoireUpgrade.x2 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `GrimoireUpg` column 8 -- TieredUpgrade.x3 (GrimoireUpgradeRepo), VaultUpgrade.x3 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 8 -- GrimoireUpgrade.x3 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `HoleFountUPG`
@@ -337,8 +257,6 @@ The sampled values live here rather than in the public document. The person that
 
 ### `MainQuests`
 
-- `MainQuests` column 0 -- MainQuestLine.x1 (MainQuestRepo)
-- `MainQuests` column 1 -- MainQuestLine.x2 (MainQuestRepo)
 - `MainQuests` column 2 -- MainQuestLine.x3 (MainQuestRepo)
 
 ### `MarketExoticInfo`
@@ -359,42 +277,8 @@ The sampled values live here rather than in the public document. The person that
 - `NjEQ` column 4 -- NinjaHandItem.x1 (NinjaItemRepo)
 - `NjEQ` column 5 -- NinjaSymbol.x3 (NinjaItemRepo)
 
-### `Occurrences`
-
-- `Occurrences` column 1 -- Occurrence.x1 (OccurrenceRepo)
-  - `1`, `3`, `5`, `6`, `8`, `10`
-- `Occurrences` column 2 -- Occurrence.x2 (OccurrenceRepo)
-  - `14`, `300`, `51`, `24`, `301`, `27`
-- `Occurrences` column 3 -- Occurrence.x3 (OccurrenceRepo)
-  - `553`, `1462`, `658`, `1173`, `993`, `551`
-- `Occurrences` column 4 -- Occurrence.x4 (OccurrenceRepo)
-  - `484`, `795`, `342`, `355`, `708`, `337`
-- `Occurrences` column 5 -- Occurrence.x5 (OccurrenceRepo)
-  - `1`, `2`, `3`, `4`, `5`, `6`
-- `Occurrences` column 6 -- Occurrence.x6 (OccurrenceRepo)
-  - `1`, `30`, `50`, `60`, `70`, `75`
-
-### `OrbletMarket`
-
-- `OrbletMarket` column 1 -- OrbletMarketUpgrade.x1 (OrbletMarketRepo)
-  - `2`, `3`, `5`, `10`, `25`, `20`
-- `OrbletMarket` column 2 -- OrbletMarketUpgrade.x2 (OrbletMarketRepo)
-  - `50`, `1.08`, `1.120`, `1.250`, `1.250`, `1.125`
-- `OrbletMarket` column 3 -- OrbletMarketUpgrade.x3 (OrbletMarketRepo)
-  - `5`, `200`, `100`, `50`, `50`, `100`
-- `OrbletMarket` column 4 -- OrbletMarketUpgrade.x4 (OrbletMarketRepo)
-  - `1`, `5`, `1`, `1`, `4`, `1`
-- `OrbletMarket` column 5 -- OrbletMarketUpgrade.x5 (OrbletMarketRepo)
-  - `1`, `1`, `1`, `4`, `1`, `1`
-
 ### `Owlz`
 
-- `Owlz` column 1 -- Feather.x1 (FeatherRepo), OwlUpgrade.x0 (OrionUpgradeRepo), OwlUpgrade.x0 (PoppyUpgradeRepo)
-  - `5`, `350`, `500`, `3000`, `1000000.0`, `2000000.0`
-- `Owlz` column 2 -- Feather.x2 (FeatherRepo), OwlUpgrade.x1 (OrionUpgradeRepo), OwlUpgrade.x1 (PoppyUpgradeRepo)
-  - `1.1`, `25`, `1.11`, `1.16`, `14`, `1.12`
-- `Owlz` column 3 -- Feather.x3 (FeatherRepo)
-  - `100`, `1000`, `2500`, `30000`, `750000`, `10000000.0`
 - `Owlz` column 6 -- Feather.x4 (FeatherRepo), OwlUpgrade.x2 (OrionUpgradeRepo), OwlUpgrade.x2 (PoppyUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
@@ -402,24 +286,6 @@ The sampled values live here rather than in the public document. The person that
 
 - `PetGenes` column 2 -- PetGene.x2 (PetGeneRepo)
   - `5`, `10`, `12`, `13`, `17`, `15`
-
-### `PetStats`
-
-- `PetStats` column 1 -- PetStat.x1 (PetStatRepo)
-  - `0`, `_`, `1`, `2`, `3`, `4`
-- `PetStats` column 2 -- PetStat.x2 (PetStatRepo)
-  - `2`, `2`, `2`, `2`, `2`, `2`
-- `PetStats` column 3 -- PetStat.x3 (PetStatRepo)
-  - `10`, `10`, `10`, `10`, `10`, `10`
-- `PetStats` column 4 -- PetStat.x4 (PetStatRepo)
-  - `3`, `3`, `3`, `3`, `3`, `3`
-
-### `PrayerInfo`
-
-- `PrayerInfo` column 3 -- Prayer.x1 (PrayerRepo)
-  - `30`, `30`, `25`, `20`, `5`, `10`
-- `PrayerInfo` column 4 -- Prayer.x2 (PrayerRepo)
-  - `250`, `20`, `10`, `15`, `12`, `10`
 
 ### `ResGridSquares`
 
@@ -457,19 +323,6 @@ The sampled values live here rather than in the public document. The person that
   - `10000000`, `20000000`, `30000000`, `50000000`, `60000000`, `100000000`
 - `SigilDesc` column 12 -- Sigil.x6 (SigilRepo)
   - `200`, `200`, `200`, `200`, `10000`, `60`
-
-### `SpelunkRocks`
-
-- `SpelunkRocks` column 2 -- SpelunkingDiscovery.x1 (DiscoveryRepo)
-  - `1`, `1`, `2`, `2`, `3`, `4`
-- `SpelunkRocks` column 4 -- SpelunkingDiscovery.x2 (DiscoveryRepo)
-  - `0`, `0`, `0`, `0`, `0`, `1`
-- `SpelunkRocks` column 5 -- SpelunkingDiscovery.x3 (DiscoveryRepo)
-  - `1`, `1`, `1`, `1`, `1`, `1.2`
-- `SpelunkRocks` column 6 -- SpelunkingDiscovery.x4 (DiscoveryRepo)
-  - `0`, `2`, `6`, `11`, `16`, `20`
-- `SpelunkRocks` column 7 -- SpelunkingDiscovery.x5 (DiscoveryRepo)
-  - `1`, `f`, `f`, `f`, `f`, `f`
 
 ### `SpelunkUpg`
 
@@ -544,14 +397,6 @@ The sampled values live here rather than in the public document. The person that
 
 ### `Titans`
 
-- `Titans` column 1 -- Titan.x1 (TitanRepo)
-  - `100`, `100`, `100`, `100`, `100`, `100`
-- `Titans` column 2 -- Titan.x2 (TitanRepo)
-  - `1`, `14`, `24`, `28`, `30`, `15`
-- `Titans` column 3 -- Titan.x3 (TitanRepo)
-  - `3`, `3`, `1`, `2`, `3`, `7`
-- `Titans` column 4 -- Titan.x4 (TitanRepo)
-  - `600`, `520`, `600`, `420`, `480`, `520`
 - `Titans` column 5 -- Titan.x5 (TitanRepo)
   - `1`, `1`, `1`, `1`, `1`, `1`
 - `Titans` column 6 -- Titan.x6 (TitanRepo)
@@ -560,14 +405,6 @@ The sampled values live here rather than in the public document. The person that
   - `1`, `1`, `1`, `1`, `1`, `1`
 - `Titans` column 8 -- Titan.x8 (TitanRepo)
   - `1`, `1`, `1`, `1`, `1`, `1`
-- `Titans` column 9 -- Titan.x9 (TitanRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `Titans` column 10 -- Titan.x10 (TitanRepo)
-  - `10`, `15`, `20`, `25`, `10`, `500`
-- `Titans` column 11 -- Titan.x11 (TitanRepo)
-  - `9`, `13`, `25`, `31`, `82`, `10`
-- `Titans` column 12 -- Titan.x12 (TitanRepo)
-  - `17`, `0`, `11`, `1`, `54`, `7`
 
 ### `TrappingInfo`
 
@@ -575,20 +412,6 @@ The sampled values live here rather than in the public document. The person that
   - `1`, `2`, `6`, `8`, `8`, `1`
 - `TrappingInfo` column 3 -- Critter.x2 (CritterRepo)
   - `8`, `8`, `7`, `10`, `9`, `8`
-
-### `UpgradeVault`
-
-- `UpgradeVault` column 3 -- TieredUpgrade.x1 (UpgradeVaultRepo), VaultUpgrade.x1 (UpgradeVaultRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `UpgradeVault` column 7 -- TieredUpgrade.x2 (UpgradeVaultRepo), VaultUpgrade.x2 (UpgradeVaultRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-- `UpgradeVault` column 8 -- TieredUpgrade.x3 (UpgradeVaultRepo), VaultUpgrade.x3 (UpgradeVaultRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `WeeklySHOP`
-
-- `WeeklySHOP` column 4 -- WeeklyShop.x1 (WeeklyShopRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `WorshipBASEinfos`
 
@@ -608,11 +431,6 @@ The sampled values live here rather than in the public document. The person that
   - `60`, `250`, `1000`, `3000`, `8000`, `20000`
 - `WorshipBASEinfos` column 8 -- WorshipTotem.x8 (WorshipRepo)
   - `1`, `10`, `30`, `40`, `50`, `60`
-
-### `ZenithMarket`
-
-- `ZenithMarket` column 5 -- ZenithMarket.x1 (ZenithMarketRepo)
-  - `1`, `1`, `1`, `1`, `1`, `1`
 
 ### Not asked about
 

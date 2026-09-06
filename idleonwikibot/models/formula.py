@@ -10,6 +10,12 @@ pure function of (formula, x1, x2, level) with thirteen named branches. It is sm
 and has been stable for years, so it is ported here rather than called through a
 JavaScript engine.
 
+**Three more names are here that it has no branch for.** `ButtonTasks` grows its
+targets by ``exponent``, ``linear`` and ``step``, which the game computes
+elsewhere and the developer's own notes write out as formulas. They count total
+button clicks where the other thirteen count levels, and that is the only thing
+the caller has to know: ``at(n)`` means *after n clicks* for those three.
+
 The raw coefficients on their own leave the wiki rendering them as-is. This
 module adds the two things a reader wants: the actual value at a level, and a
 human-readable description of the curve.
@@ -59,6 +65,23 @@ def _decay_lower(x1: float, x2: float, level: float) -> float:
     return (x1 * (level + 1)) / (level + 1 + x2) - (x1 * level) / (level + x2)
 
 
+#: The three `ButtonTasks` writes, which are **not** branches of
+#: ``ArbitraryCode5Inputs``: the game grows a button task's target somewhere
+#: else and this table is the only one in the build that names them. The
+#: developer's own notes write them out::
+#:
+#:     exponent = B * N^#      # = total button clicks
+#:     linear   = B + N * #
+#:     step     = B + floor (#/N)
+#:
+#: **Two of the three are curves this module already had under another name.**
+#: `linear` is arithmetically `bigBase` and `step` is `intervalAdd`; they are
+#: registered separately because the table writes those words and a lookup that
+#: silently answered to a different one would hide a real difference the day the
+#: game introduces one.
+CLICK_CURVES = frozenset({"exponent", "linear", "step"})
+
+
 # name -> (value at level, description template)
 _BRANCHES: dict[str, Callable[[float, float, float], float]] = {
     "add": _add,
@@ -78,6 +101,9 @@ _BRANCHES: dict[str, Callable[[float, float, float], float]] = {
     "reduce": lambda x1, x2, level: x1 - x2 * level,
     "reduceLower": lambda x1, x2, level: x1 - x2 * (level + 1),
     "PtsSpentOnGuildBonus": lambda x1, x2, level: _add(x1, x2, level) - x2 * level,
+    "exponent": lambda x1, x2, level: x1 * pow(x2, level),
+    "linear": lambda x1, x2, level: x1 + x2 * level,
+    "step": lambda x1, x2, level: x1 + math.floor(level / x2) if x2 else x1,
 }
 
 
@@ -150,6 +176,16 @@ def describe(func: str, x1: float, x2: float) -> str:
         return f"{a}, reduced by {b} per level"
     if func == "reduceLower":
         return f"{a}, reduced by {b} per level beyond the first"
+    # The three `ButtonTasks` writes count total button clicks rather than
+    # levels, and say so: they are the only table in the build that uses these
+    # names, so the wording is theirs rather than a compromise between two
+    # subjects.
+    if func == "exponent":
+        return f"{a}, multiplied by {b} for every click"
+    if func == "linear":
+        return f"{a}, plus {b} per click"
+    if func == "step":
+        return f"{a}, plus 1 every {b} clicks"
     return f"{a} per level, less {b} per level spent"
 
 

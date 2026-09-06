@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
 from idleonwikibot.repos.misc.upgrades.base import TieredUpgradeRepo
 
 
@@ -18,3 +19,4 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
 
     sections = ("ArmoryUpg",)
     category = "Worlds/7"
+    row_model: type[TieredUpgrade] = ArmoryUpgrade

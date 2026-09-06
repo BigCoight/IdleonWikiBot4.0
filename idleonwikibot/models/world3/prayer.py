@@ -25,8 +25,10 @@ class Prayer(Model):
     id: Count = column(5)
     bonus: DisplayText = column(1)
     curse: DisplayText = column(2)
-    x1: Numeric = column(3)
-    x2: Numeric = column(4)
+    #: The developer's notes: `Base QTY, +1/10th per lv`.
+    base_quantity: Numeric = column(3)
+    #: The developer's notes: `QTY per lv for Curse`.
+    curse_quantity_per_level: Numeric = column(4)
     #: The soul the prayer is bought with, as an item name. Derived from the
     #: zone at column 8, not read from a column of its own.
     soul: str

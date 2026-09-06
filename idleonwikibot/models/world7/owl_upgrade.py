@@ -30,8 +30,10 @@ class OwlUpgrade(Model):
     """
 
     name: DisplayText = column(0)
-    x0: Numeric = column(1)
-    x1: Numeric = column(2)
+    #: The developer's notes: `COST`.
+    cost: Numeric = column(1)
+    #: The developer's notes: `COST EXPONENT`.
+    cost_exponent: Numeric = column(2)
     unlock: MaybeNumeric = column(3)
     bonus: DisplayText = column(4)
     description: DisplayText = column(5)

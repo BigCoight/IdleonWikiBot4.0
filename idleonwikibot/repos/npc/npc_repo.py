@@ -275,7 +275,7 @@ class NpcRepo(Repository[Npc]):
             story = {
                 (str(row.npc).replace("_", " "), int(step))
                 for _key, row in self.main_quests.items()
-                for step in row.x2
+                for step in row.main_story
             }
         return wide, story
 

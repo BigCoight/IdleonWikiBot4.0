@@ -7,12 +7,20 @@ from idleonwikibot.models.types import DisplayText, Numeric
 
 
 class Feather(Model):
-    """One row of the game's Owlz data."""
+    """One row of `Owlz`, the feather-generation upgrades.
+
+    **Column 6 is not covered by the developer's notes.** Their comment names
+    six things against a row seven wide, so the last one keeps a position.
+    """
 
     name: DisplayText = column(0)
-    x1: Numeric = column(1)
-    x2: Numeric = column(2)
-    x3: DisplayText = column(3)
+    #: The developer's notes: `COST`.
+    cost: Numeric = column(1)
+    #: The developer's notes: `COST EXPONENT`.
+    cost_exponent: Numeric = column(2)
+    #: The developer's notes: `FEATHER PRODUCTION REQ`. The word `Nah` on 8
+    #: of the 29 rows, which is their own way of writing *no requirement*.
+    feather_requirement: DisplayText = column(3)
     bonus1: DisplayText = column(4)
     bonus2: DisplayText = column(5)
     x4: Numeric | None = column(6, default=None)

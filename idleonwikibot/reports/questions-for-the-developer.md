@@ -11,10 +11,10 @@ Section and index names are the game's own. All measurements are from build
 
 ## 1. What does each numbered save slot hold?
 
-**57** attributes are read at a literal slot number somewhere in the game's own formulas, **54** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **2187** call sites in total.
+**59** attributes are read at a literal slot number somewhere in the game's own formulas, **56** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **2246** call sites in total.
 
 - `PixelHelperActor` -- 0-9, 11, 21-27
-- `OptionsListAccount` -- 163 slots between 15 and 668
+- `OptionsListAccount` -- 187 slots between 15 and 668
 - `Holes` -- 0-1, 3, 5, 7-9, 11-19, 21-24, 26, 28, 30-32
 - `Lv0` -- 0-4, 6-20
 - `DummyList` -- 1-2
@@ -32,9 +32,9 @@ Section and index names are the game's own. All measurements are from build
 - `EquipmentOrder` -- 0-2
 - `Sushi` -- 0-5, 7
 - `Ninja` -- 100, 102-103, 105-107
+- `Rift` -- 0-2
 - `NONdummies` -- 8, 14-21, 24, 42, 46, 55, 60, 67-68
 - `Breeding` -- 0-3
-- `Rift` -- 0, 2
 - `Summon` -- 0-3
 - `Compass` -- 0-4
 - `CauldronInfo` -- 0-2, 4, 8, 10
@@ -52,6 +52,8 @@ Section and index names are the game's own. All measurements are from build
 - `UpgVault` -- 60
 - `CauldronJobs` -- 0-1
 - `Meals` -- 0, 2
+- `StatueLevels` -- 2, 6, 8-9, 15-16, 29
+- `AchieveReg` -- 34, 42, 102, 118, 173, 183
 - `ExpReq0` -- 0
 - `KillsLeft2Advance` -- 50, 101, 250
 - `EquipmentMap` -- 0
@@ -112,24 +114,18 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**175** columns across **47** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
+**103** columns across **33** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
 
-(196 readers, 175 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(108 readers, 103 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
 
-**33 of them hold the same value in every row**, and that is said in brackets below. A position that never varies is a different question from one that varies unreadably -- it is either reserved for something or left over from something -- and either answer is a word rather than an explanation.
+**21 of them hold the same value in every row**, and that is said in brackets below. A position that never varies is a different question from one that varies unreadably -- it is either reserved for something or left over from something -- and either answer is a word rather than an explanation.
 
 - `AccountWideQuests` -- columns 1, 2
-- `ArcaneUpg` -- columns 3, 7 (`0` in all 63 rows), 8 (`0` in all 63 rows)
-- `ArmoryUpg` -- columns 3, 7 (`0` in all 83 rows), 8 (`0` in all 83 rows)
 - `BubbaUpg` -- columns 1, 5 (`0` in all 28 rows), 6 (`0` in all 28 rows)
-- `ButtonTasks` -- column 4
 - `ClassFamilyBonuses` -- columns 1, 2, 4 (`_` in all 42 rows), 5 (`_` in all 42 rows), 6 (`txt` in all 42 rows)
-- `ColosseumInfo` -- columns 0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14
 - `CompanionDB` -- columns 3, 4, 5
 - `CompassUpg` -- columns 6 (`0` in all 173 rows), 7, 8, 9, 10
-- `CoralReef` -- columns 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
 - `DreamUpg` -- columns 2, 3
-- `GamingPalette` -- column 9 (`9` in all 37 rows)
 - `GamingUpg` -- columns 1, 2
 - `GamingUpgrades` -- columns 1 (`1` in all 3 rows), 2 (`1` in all 3 rows), 3 (`1` in all 3 rows), 4 (`1` in all 3 rows)
 - `GrimoireUpg` -- columns 3, 7 (`0` in all 55 rows), 8 (`0` in all 55 rows)
@@ -139,19 +135,14 @@ the number of values in that entry.
 - `LampWishes` -- columns 1, 2, 3
 - `LegendTalents` -- column 3 (`filler` in all 50 rows)
 - `MTXinfo` -- column 4
-- `MainQuests` -- columns 0, 1, 2
+- `MainQuests` -- column 2
 - `MarketExoticInfo` -- columns 2, 3, 4, 5 (`2` in all 80 rows)
 - `NjEQ` -- columns 1, 3, 4, 5
-- `Occurrences` -- columns 1, 2, 3, 4, 5, 6
-- `OrbletMarket` -- columns 1, 2, 3, 4, 5
-- `Owlz` -- columns 1, 2, 3, 6
+- `Owlz` -- column 6
 - `PetGenes` -- column 2
-- `PetStats` -- columns 1, 2 (`2` in all 102 rows), 3, 4 (`3` in all 102 rows)
-- `PrayerInfo` -- columns 3, 4
 - `ResGridSquares` -- columns 2, 3 (`0` in all 240 rows), 4 (`0` in all 240 rows), 5
 - `RoyalResources` -- columns 0, 1, 2, 3
 - `SigilDesc` -- columns 7, 8, 9, 10, 11, 12
-- `SpelunkRocks` -- columns 2, 4, 5, 6, 7
 - `SpelunkUpg` -- columns 5 (`1` in all 68 rows), 8, 9
 - `Spelunky[18]`, comma-separated -- values 2, 3
 - `StarQuests` -- columns 1, 4, 5
@@ -159,12 +150,9 @@ the number of values in that entry.
 - `TDtraits` -- columns 1, 2, 4, 5
 - `TaskDescriptions` -- columns 2, 3
 - `TaskShopDesc` -- columns 2, 3, 4, 5, 6, 9, 11
-- `Titans` -- columns 1, 2, 3, 4, 5 (`1` in all 35 rows), 6 (`1` in all 35 rows), 7 (`1` in all 35 rows), 8 (`1` in all 35 rows), 9 (`0` in all 35 rows), 10, 11, 12
+- `Titans` -- columns 5 (`1` in all 35 rows), 6 (`1` in all 35 rows), 7 (`1` in all 35 rows), 8 (`1` in all 35 rows)
 - `TrappingInfo` -- columns 1, 3
-- `UpgradeVault` -- columns 3 (`0` in all 90 rows), 7 (`0` in all 90 rows), 8 (`0` in all 90 rows)
-- `WeeklySHOP` -- column 4
 - `WorshipBASEinfos` -- columns 0, 1, 3, 4, 5, 6, 7, 8
-- `ZenithMarket` -- column 5 (`1` in all 11 rows)
 
 
 ## 4. What are these called?
@@ -337,7 +325,7 @@ A sentence on where that choice is made would settle every map at once:
 
 ## 9. What is in these entries that nothing reads?
 
-**68** entries across **8** ragged sections that no
+**67** entries across **8** ragged sections that no
 formula reads and that hold only numbers, so there is nothing to go on but
 the numbers themselves. They are printed below. A ladder of costs, a run of
 levels, a list of ids into another table -- any of those would be an answer.
@@ -424,7 +412,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 - `[7]` w13: 1, 1, 7500000, 7500000, 200000, 12, 30, 21, 1, 1, 1, 1, 1
 - `[8]` w13: 10, 10, 9000000, 9000000, 1, 4, 4, 4, 1, 1, 1, 1, 1
 
-### `Spelunky` -- 7 entries
+### `Spelunky` -- 6 entries
 
 - `[3]` w12: 2, 10, 2, 1, 2, 3, 1, 1, 4, 1, 1, 1
 - `[8]` w15: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
@@ -432,12 +420,10 @@ levels, a list of ids into another table -- any of those would be an answer.
 - `[10]` w7: 23, 40, 50, 60, 85, 130, 35
 - `[11]` w7: 1, 2, 4, 7, 15, 50, 250
 - `[12]` w7: 1, 2, 3, 4, 7, 15, 25
-- `[26]` w50: 39, 7, 38, 14, 35, 2, 13, 3, 18, 5, 4, 9, 23, 33, 37, 1, …
 
 
 ## 10. What are these growth functions?
 
-**68** rows name a growth function that is not one of the thirteen `_customBlock_ArbitraryCode5Inputs` has a branch for. Each is either a branch somewhere else, or a word in that column that is not a growth function at all. Positions count from 0.
+**11** rows name a growth function that is not one of the thirteen `_customBlock_ArbitraryCode5Inputs` has a branch for. Each is either a branch somewhere else, or a word in that column that is not a growth function at all. Positions count from 0.
 
-- ButtonTasks column 2 -- `exponent` on 34, `linear` on 17, `step` on 6; no row of this column names one of the thirteen
 - ClassFamilyBonuses column 3 -- `txt` on 11; 31 row(s) of the same column name one of the thirteen
