@@ -83,7 +83,10 @@ class TestDiscovery:
         # row that has not got one.
         version = build(SpelunkRocks=[[rock("A", "50"), rock("B")]])
         rocks = DiscoveryRepo.load(version)
-        assert (rocks.require("A").x5, rocks.require("B").x5) == (50, None)
+        assert (
+            rocks.require("A").tunnel_pow_factor,
+            rocks.require("B").tunnel_pow_factor,
+        ) == (50, None)
 
 
 class TestChapters:

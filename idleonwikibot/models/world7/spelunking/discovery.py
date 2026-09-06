@@ -14,27 +14,52 @@ class SpelunkingDiscovery(Model):
     thing that says which tunnel a rock belongs to, so `tunnel` is filled in by
     the repository rather than read from a column.
 
-    Four of the eight columns are unnamed and nothing in the bundle labels them,
-    so they keep neutral names and are asked about
-    in `reports/questions-for-the-developer.md` -- a minified position is not a name
-    and a confident wrong one is worse.
+    **Six of the eight columns are named by the wiki's own table headers**, which
+    is the test this project applies: the game or the wiki names a column, or it
+    keeps a neutral one. `Spelunking` heads its per-tunnel tables *POW
+    Requirement*, *POW Requirement Multi*, *Health*, *Amber Amount Multiplier*
+    and *Minimum Depth To Spawn*, and every one of them agrees with a column
+    here on all 89 rocks both sides carry -- 88 for the amber multiplier, where
+    one row differs.
+
+    `x2` keeps its neutral name. Nothing labels it and it is 0 on 104 of the 115
+    rocks and 1 on the other 11, which is a flag whose meaning nobody has stated.
     """
 
     #: Which tunnel turns this rock up. The group's position in the section.
     tunnel: Count
 
     name: DisplayText = at(0)
-    chance: Numeric = at(1)
-    x1: Numeric = at(2)
-    value: Numeric = at(3)
+
+    #: The POW requirement, before the two multiplications that make it the
+    #: number a player sees: **`pow_base` x 100 x the tunnel's
+    #: :attr:`tunnel_pow_factor`**, which reproduces the wiki's own figure on
+    #: all 89 rocks. Not the requirement on its own, so it is not called that.
+    pow_base: Numeric = at(1)
+
+    health: Numeric = at(2)
+
+    #: The wiki's *Amber Amount Multiplier*.
+    amber_multiplier: Numeric = at(3)
+
+    #: 0 on 104 rocks and 1 on 11. A flag, and nothing says what it selects.
     x2: Numeric = at(4)
-    x3: Numeric = at(5)
-    x4: Numeric = at(6)
-    #: A number on the *first* rock of each tunnel -- 1, 50, 1500, up to
-    #: 1.75e28 -- and nothing on the other 105, so it is a per-tunnel value
-    #: carried on a row. The game writes that nothing as `f`, which
-    #: `types.BLANK_WORDS` now reads as blank.
-    x5: MaybeNumeric = at(7)
+
+    #: The wiki's *POW Requirement Multi*. 1 on 105 of the 115 rocks, and the
+    #: page prints an em dash rather than a number where it is -- so the eight
+    #: rows carrying anything else are the whole of the evidence, and all eight
+    #: agree.
+    pow_multi: Numeric = at(5)
+
+    #: The wiki's *Minimum Depth To Spawn*. Counted as the game counts, from
+    #: zero: the first rock of a tunnel spawns at 0.
+    minimum_depth: Numeric = at(6)
+
+    #: The tunnel's own POW factor, carried on its *first* rock and nothing on
+    #: the other 105 -- 1, 50, 1500, up to 1.75e28, one per tunnel. It is what
+    #: turns :attr:`pow_base` into the requirement a player is shown. The game
+    #: writes the nothing as `f`, which `types.BLANK_WORDS` reads as blank.
+    tunnel_pow_factor: MaybeNumeric = at(7)
 
     class Meta:
         width = 8

@@ -68,10 +68,11 @@ def test_a_field_is_labelled_the_way_the_model_names_it() -> None:
 
 
 def test_a_placeholder_field_keeps_its_own_name() -> None:
-    # `x1` says nobody knows what the column holds. "X 1" would make that
-    # admission look like a name. `DiscoveryRepo` still has five of them; the
-    # card's two were named once the wiki's own template said what they are.
-    assert style_for("DiscoveryRepo").label("x1") == "x1"
+    # `x2` says nobody knows what the column holds. "X 2" would make that
+    # admission look like a name. `DiscoveryRepo` is down to this one: the
+    # other five were named once the wiki's own table headers said what they
+    # are, which is the same test the card's two were named under.
+    assert style_for("DiscoveryRepo").label("x2") == "x2"
 
 
 def test_a_repository_is_titled_from_the_model_when_its_own_name_says_less() -> None:
