@@ -67,6 +67,9 @@ function p.store(frame)
             '|chapterItem=', value(one.chapterItem),
             '|order=', value(one.order),
             '|bonus=', value(one.bonus),
+            '|form=', value(one.form),
+            '|x1=', value(one.x1),
+            '|x2=', value(one.x2),
             '|requiredPages=', value(one.requiredPages),
             '}}',
         })
@@ -346,12 +349,44 @@ function p.shop(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
+-- One chapter bonus's sentence with its curve written into it.
+--
+-- Both of the game's marks here are the row's own curve: `{` where the game
+-- writes it as a percentage or a flat number, `}` where it writes it as a
+-- multiplier -- "}x Total Spelunking POW". The curve is Form/X1/X2 from the
+-- game's own row.
+--
+-- An `add` curve is a flat amount per level, so it is written the way the shop
+-- writes one, '''(N/Lvl)'''. Anything else takes both arguments and what the
+-- second means depends on the first, so both are shown with the function that
+-- reads them.
+--
+-- **Dropping the mark is not an option.** That is what this did before Form
+-- reached the table, and the cell read "x Total Spelunking POW": a finished
+-- sentence missing its number, which reads as if there were none.
+local function curved(row)
+    local text = row.Bonus or ''
+    local form = row.Form or ''
+    if form == '' then
+        return (text:gsub('[{}]', '?'))
+    end
+    local written
+    if form == 'add' then
+        written = "'''(" .. tostring(row.X1 or '') .. "/Lvl)'''"
+    else
+        written = "'''(" .. tostring(row.X1 or '') .. '/' .. tostring(row.X2 or '')
+            .. ' ' .. form .. ")'''"
+    end
+    return (text:gsub('[{}]', function() return written end))
+end
+
 -- The lore journal's chapters, one row each with its bonuses stacked in the
 -- cell. Cargo returns one row per BONUS -- a chapter is a heading over three or
 -- four of them -- and grouping rows back together is not what a query does.
 function p.chapters(frame)
     local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingChapters',
-        'Chapter,ChapterName,ChapterItem,Ordering,Bonus,RequiredPages',
+        'Chapter,ChapterName,ChapterItem,Ordering,Bonus,Form,X1,X2,'
+        .. 'RequiredPages',
         { orderBy = 'Chapter, Ordering', limit = '200' })
     if not ok or not rows or #rows == 0 then return '' end
 
@@ -381,7 +416,7 @@ function p.chapters(frame)
                 page = '[[File:' .. item .. '.png|link=]][[' .. item .. ']]'
             end
         end
-        local bonus = (row.Bonus or ''):gsub('{', ''):gsub('}', '')
+        local bonus = curved(row)
         cell[#cell + 1] = table.concat({
             "'''", bonus, "'''<br><small>Required pages: ",
             '{{Numdisplay|', tostring(row.RequiredPages or ''), '}}</small>',

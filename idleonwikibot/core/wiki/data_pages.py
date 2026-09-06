@@ -855,9 +855,30 @@ def spelunking_tunnel_rows(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-#: What the game fills in from a save while you are playing: a running total,
-#: and a count of something you have. Neither has a value on a page.
-READOUT = re.compile(r"\([^()]*[\^][^()]*\)|^Total Bonus.*$", re.MULTILINE)
+#: A parenthesised aside -- ``(You have ^ Discoveries)``. Whether it is a readout
+#: is decided by :func:`_only_readout` on what is inside it, not by the brackets.
+READOUT = re.compile(r"\([^()]*\)")
+
+#: The marks no page can ever carry, from the one place that says so.
+_NEVER = frozenset(
+    sign for sign, mark in marks.VOCABULARY.items() if not mark.sayable
+)
+
+
+def _only_readout(text: str) -> bool:
+    """Whether every mark in this text is one no page can ever carry.
+
+    The test that separates a clause about the upgrade from a clause about the
+    reader. *"You've found # of these so far"* has only ``#``, which is always a
+    tally of the reader's own; *"the $ that does #x Damage"* has ``$`` beside it,
+    and ``$`` is a number a page sometimes has -- so that clause is about the
+    upgrade and stays whole.
+
+    False for text with no mark in it at all, which is most text: a sentence
+    with nothing to substitute is not a readout of anything.
+    """
+    found = {character for character in text if character in marks.VOCABULARY}
+    return bool(found) and found <= _NEVER
 
 
 def _says(description: str) -> tuple[str, str]:
@@ -865,26 +886,54 @@ def _says(description: str) -> tuple[str, str]:
 
     A shop description is `@`-separated lines, and some of what the game writes
     is a **readout of your own save** rather than anything about the upgrade:
-    `Total Bonus:+$ POW`, `(You have ^ Discoveries)`. Those say nothing on a
-    page -- there is no save behind it -- and the wiki has never printed one.
+    `Total Bonus:+$ POW`, `(You have ^ Discoveries)`, `You've found # of these so
+    far`. Those say nothing on a page -- there is no save behind it -- and the
+    wiki has never printed one.
 
     They are **split off rather than dropped**, so every word the game wrote is
     still published and a page chooses which part to show. What is left is the
     sentence that describes the upgrade, marks and all.
+
+    Three shapes are split, and one principle picks all three: a clause whose
+    only marks are ones no page can ever carry. It is applied to a whole
+    `@`-separated part, to a parenthesised aside inside one, and to a trailing
+    clause after the last comma.
+
+    **A description is never emptied.** Where every part of it reads as a
+    readout the whole thing is kept, because a row whose only sentence is about
+    the reader still has to say something. `Min-Maxed Nova Blasts` is that row:
+    its one sentence is *"the best tool you've unlocked, which is the $ that
+    does #x Damage"*, and it stays whole.
     """
+    parts = [one.strip() for one in description.split("@")]
+    spare = any(
+        part and not part.startswith("Total Bonus") and not _only_readout(part)
+        for part in parts
+    )
     readouts: list[str] = []
     kept: list[str] = []
-    for part in (one.strip() for one in description.split("@")):
-        if part.startswith("Total Bonus"):
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("Total Bonus") or (spare and _only_readout(part)):
             readouts.append(part)
             continue
-        found = READOUT.findall(part)
-        if found:
-            readouts.extend(one.strip() for one in found)
-            part = READOUT.sub("", part).strip()
+        for aside in READOUT.findall(part):
+            if _only_readout(aside):
+                readouts.append(aside.strip())
+                part = part.replace(aside, "", 1).strip()
+        head, comma, tail = part.rpartition(",")
+        if comma and _only_readout(tail):
+            readouts.append(tail.strip())
+            part = head.strip()
         if part:
             kept.append(part)
     return " @ ".join(kept), " ".join(readouts)
+
+
+#: Which column of ``SpelunkUpg`` holds an upgrade's sentence. Named, because
+#: `readouts.toml` addresses a reading by column and the two have to agree.
+SHOP_TEXT = 12
 
 
 def _filled(description: str, readouts: ReadoutRepo, section: str, row: int) -> str:
@@ -904,7 +953,8 @@ def _filled(description: str, readouts: ReadoutRepo, section: str, row: int) -> 
     and nothing at all.
     """
     return marks.resolve(
-        _says(marks.address(description))[0], readouts.says(section, row)
+        _says(marks.address(description))[0],
+        readouts.says(section, SHOP_TEXT, str(row)),
     )
 
 
@@ -1088,6 +1138,19 @@ def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
     A chapter is not a row -- it is a heading over three to four bonuses -- so
     what is published is the bonuses, each carrying the chapter it belongs to.
     A page draws the heading by grouping on it.
+
+    ``form``, ``x1`` and ``x2`` are the game's own curve for the bonus: the
+    function it grows along and the two arguments that function takes. **All
+    three or none.** What ``x2`` means depends on the function beside it -- a
+    rate under ``add``, an interval under ``intervalAdd`` -- so a page handed one
+    without the other has a number it cannot read.
+
+    They are here because the bonus's own sentence needs them. It is written
+    with the game's marks -- ``+{% Total Spelunking Efficiency``, ``}x Total
+    Amber Found`` -- and both marks are the row's own curve: ``{`` where the
+    game writes it as a percentage or a flat number, ``}`` where it writes it as
+    a multiplier. Without the curve a page can only drop the mark, which is what
+    it did, and the sentence then read *"x Total Spelunking POW"*.
     """
     #: The chapter's own item -- `Chapter One 'The Fear Within'` -- which is what
     #: a reader collects and what the wiki has a page for. Matched on the words
@@ -1110,6 +1173,7 @@ def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
                     "chapterItem": item,
                     "order": order,
                     "bonus": str(bonus.name),
+                    **_scaling(bonus.scaling),
                     "requiredPages": _whole(bonus.required_pages),
                 }
             )
