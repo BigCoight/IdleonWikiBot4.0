@@ -126,6 +126,17 @@ excluded = [
   # join is made of, so the page held nothing the NPC page does not.
   "AccountWideQuestRepo",
 
+  # Carried whole by `NpcRepo.head`. Re-measured 2026-09-06 on 1.21: **99 head
+  # rows, 99 NPCs carrying one, the same 99 keys, and every row identical field
+  # for field** -- there is no head this page holds that the NPC page does not,
+  # and no field of one either. The older note here read "100 of its 101" and
+  # kept the page for the one; the one is gone.
+  #
+  # An NPC's head is read as part of the NPC on the wiki too, so a reader
+  # looking up Wavey Wayne's star sign was being sent to a second page that
+  # repeated four fields of the first.
+  "NpcHeadRepo",
+
   # The same drops read from the item's side. `ItemRepo.sources` carries a Drop
   # source for 773 of its 826 rows, and the monster's own page carries the
   # table it came from -- `Coins <- fm_rat 69` is on `Enemy`, on `Item`, and
@@ -245,7 +256,6 @@ excluded = [
 #                       that a monster's drop points at. Nothing else holds them.
 #   SubTableRepo        The other direction: which monsters reach each table.
 #   MapDataRepo         EnemyRepo.mapData carries 115 of its 327.
-#   NpcHeadRepo         NpcRepo.head carries 100 of its 101.
 #   PetStatRepo         Shared keys with EnemyRepo, its own stats.
 #   TalentRepo          80% of its page is carried, but `bonus` and `description`
 #                       are its own and are 800 field lines of one patch.
