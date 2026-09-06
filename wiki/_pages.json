@@ -60,6 +60,10 @@
     "title": "Data:Tome notes"
   },
   {
+    "file": "Module_Autolink.lua",
+    "title": "Module:Autolink"
+  },
+  {
     "file": "Module_Companion.lua",
     "title": "Module:Companion"
   },
@@ -94,6 +98,10 @@
   {
     "file": "Module_Tome.lua",
     "title": "Module:Tome"
+  },
+  {
+    "file": "Template_Autolink.wiki",
+    "title": "Template:Autolink"
   },
   {
     "file": "Template_CompanionNote.wiki",

@@ -13,10 +13,14 @@ Note that a boss has '''two''' pictures on this wiki: this one, and the
 different images of the same rock.
 
 === The Bonus column ===
-The game's own sentence. '''The wiki's links are not in it''' — the game writes
-"Unlocks the Exotic Market in Farming", with no link, and a
-[[Template:SpelunkingNote|SpelunkingNotes]] row supplies the linked wording as
-<code>display</code> where there is one.
+The game's own sentence, piped through [[Template:Autolink]], which puts the
+wiki's links into it at render time. The game writes "Unlocks the Exotic Market
+tab & Medal seed type in Farming!" with no link in it, and comes out with
+<code>Farming</code> linked.
+
+A [[Template:SpelunkingNote|SpelunkingNotes]] row still wins where one exists:
+<code>display</code> replaces the sentence outright, for the cases a term list
+cannot reach.
 
 === The POW shares ===
 Six lines, as the hand-written tables had. [[Template:SpelunkingPOW]] works each
@@ -35,5 +39,5 @@ reproduced, and '''not something the game states'''.
 <td>'''100%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|1}}<br>'''75%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.75}}<br>'''50%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.5}}<br>'''25%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.25}}<br>'''10%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.1}}<br>'''5%:''' {{SpelunkingPOW|{{{PowRequirement|0}}}|0.05}}</td>
 <td>{{{Health|}}}</td>
 <td>{{{MinimumDepth|}}}</td>
-<td>{{#if:{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{{LoreBonus|}}}}}</td>
+<td>{{#if:{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{Autolink|{{{LoreBonus|}}}}}}}</td>
 </tr></includeonly>
