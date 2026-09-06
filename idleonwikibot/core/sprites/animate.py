@@ -33,6 +33,10 @@ what stops a wide death animation padding out a narrow idle.
 The death animation fades out at the end, by an ordered dither that takes
 pixels away -- see :func:`_fade`. Scaling the alpha channel is what this did
 first and it faded nothing, because a GIF has one bit of transparency.
+
+**Every frame is then written at two pixels to one**, nearest-neighbour and
+after the fade. See :data:`SCALE` for what the wiki holds and :func:`upscaled`
+for why it is last.
 """
 
 from __future__ import annotations
@@ -78,6 +82,17 @@ BAYER = (
 #: The names the three animations are written under. Kept as the tool that
 #: produced these before used them -- files already exist under these names.
 IDLE, WALKING, DEATH = "Idle", "Walking", "Death"
+
+#: Output pixels per source pixel. **The wiki holds these animations at two and
+#: the game ships the art at one**, and that gap was closed by hand between the
+#: script and the upload until this did it -- measured against the wiki's own
+#: files: `Crystal Candalight Idle.gif` is 84x108 there against 42x54 written,
+#: and four more sampled agree at exactly 2.00 on both axes.
+#:
+#: **The doubling is not undoing a shrink.** No build this project holds ships
+#: art at two -- 0 of 18,454 assets on 1.21 and 0 on each of the other 51 -- so
+#: there is nothing larger to read and nearest-neighbour is the only route.
+SCALE = 2
 
 
 @dataclass(frozen=True, slots=True)
@@ -166,6 +181,7 @@ def write(
         images = framed(part)
         if name == DEATH:
             images = images + _fade(images[-1])
+        images = upscaled(images)
         target = destination / f"{monster} {name}.gif"
         save_transparent_gif(images, _durations(len(images), name), target)
         written.append(target)
@@ -196,6 +212,35 @@ def framed(part: list[Image.Image]) -> list[Image.Image]:
     right = max(box[2] for box in real) + 1
     bottom = max(box[3] for box in real) + 1
     return [image.crop((left, top, right, bottom)) for image in part]
+
+
+def upscaled(images: list[Image.Image]) -> list[Image.Image]:
+    """Every frame at :data:`SCALE` pixels to one, nearest-neighbour.
+
+    **Nearest and nothing else.** Any interpolating filter invents colours
+    between two pixels, which on art drawn a pixel at a time is a blur, and the
+    check that catches it is that every SCALE x SCALE block of every written
+    frame is one solid colour.
+
+    **Last, after the fade.** :func:`_fade` takes pixels away on a four-by-four
+    grid, so scaling before it would leave that grid four output pixels across
+    and scaling after leaves it eight. Eight is the coarser and the wanted one:
+    the masks the 2024 files were faded with repeat every ten output pixels, and
+    a dissolve finer than the sprite's own pixels reads as noise.
+
+    It costs a difference from those files that is worth stating rather than
+    discovering. **Their fade frames are not block-scaled** -- measured, every
+    `Idle` and `Walking` frame of the 2024 set is solid in two-by-two blocks and
+    every `Death` frame is not -- because the art they were composited over was
+    already at two. Ours dissolves in blocks. Nothing shipping today can
+    reproduce theirs, for the reason :data:`SCALE` gives.
+    """
+    return [
+        image.resize(
+            (image.width * SCALE, image.height * SCALE), Image.Resampling.NEAREST
+        )
+        for image in images
+    ]
 
 
 def _fade(last: Image.Image) -> list[Image.Image]:

@@ -361,6 +361,76 @@ class TestWritingTheGifs:
             assert opened.n_frames == 2 + animate.FADE_FRAMES  # type: ignore[attr-defined]
 
 
+class TestTheScale:
+    """Two output pixels to one of the game's, and nothing between them."""
+
+    def test_every_block_of_every_written_frame_is_one_colour(
+        self, tmp_path: Path
+    ) -> None:
+        # This is what says the filter was nearest. Any interpolating one puts a
+        # colour between two pixels, and on art drawn a pixel at a time that is a
+        # blur -- which nothing else here would notice, because the size would
+        # still be right and the picture would still open.
+        image = sheet(4, 4, 16)
+        parts = animate.split(animate.cut(image, Grid(4, 4), 16), 4, 12)
+        for target in animate.write(parts, tmp_path, "Blocky").written:
+            with Image.open(target) as opened:
+                for index in range(opened.n_frames):  # type: ignore[attr-defined]
+                    opened.seek(index)
+                    assert _blocks_are_solid(opened.convert("RGBA")), (
+                        f"{target.name} frame {index}"
+                    )
+
+    def test_a_frame_is_exactly_twice_what_it_was(self) -> None:
+        one = Image.new("RGBA", (7, 11), (0, 0, 0, 0))
+        assert animate.upscaled([one])[0].size == (14, 22)
+
+    def test_the_fade_is_scaled_with_the_frame_rather_than_over_it(
+        self, tmp_path: Path
+    ) -> None:
+        # The order is the decision. Scaling before the fade leaves the dither
+        # grid four output pixels across; scaling after leaves it eight, and
+        # eight is the one wanted -- a dissolve finer than the sprite's own
+        # pixels reads as noise rather than as fading.
+        image = sheet(2, 2, 4)
+        parts = animate.split(animate.cut(image, Grid(2, 2), 4), 0, 2)
+        written = animate.write(parts, tmp_path, "Fader")
+        death = next(p for p in written.written if p.name.endswith("Death.gif"))
+        with Image.open(death) as opened:
+            opened.seek(opened.n_frames - 2)  # type: ignore[attr-defined]
+            assert _blocks_are_solid(opened.convert("RGBA"))
+
+    def test_the_scale_does_not_cost_a_frame(self, tmp_path: Path) -> None:
+        # Pillow drops a frame whose bytes match its predecessor without giving
+        # its duration to the frame it kept, and scaling changes every frame's
+        # bytes. So the guard that stops that -- a transparency colour varying
+        # with the frame's ordinal -- is re-checked here rather than assumed.
+        one_cell = sheet(1, 1, 1)
+        frames = animate.upscaled([one_cell.copy() for _ in range(3)])
+        target = tmp_path / "Still.gif"
+        transparent_gif.save_transparent_gif(frames, 120, target)
+        with Image.open(target) as opened:
+            assert opened.n_frames == 3  # type: ignore[attr-defined]
+
+
+def _blocks_are_solid(frame: Image.Image) -> bool:
+    """Whether every SCALE x SCALE block of this frame is one colour."""
+    width, height = frame.size
+    if width % animate.SCALE or height % animate.SCALE:
+        return False
+    pixels = frame.load()
+    assert pixels is not None
+    step = animate.SCALE
+    for top in range(0, height, step):
+        for left in range(0, width, step):
+            corner = pixels[left, top]
+            for y in range(top, top + step):
+                for x in range(left, left + step):
+                    if pixels[x, y] != corner:
+                        return False
+    return True
+
+
 def test_a_gif_written_from_a_real_sheet_is_smaller_than_the_sheet(
     tmp_path: Path,
 ) -> None:

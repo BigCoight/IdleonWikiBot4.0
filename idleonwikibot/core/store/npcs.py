@@ -22,6 +22,11 @@ every NPC after the first gap as the one before it.
 Nothing here searches for a grid. An animation states its own ``across`` and
 ``down``, so the cut is the file's rather than the best fit found in the pixels,
 and neither :mod:`sprites.audit` nor an override has anything to add.
+
+**Written at the same scale the monsters are**, through the same
+:func:`~idleonwikibot.core.sprites.animate.upscaled`. One command writes both
+trees and a reader opening ``images/`` should not have to know which folder is
+the exception -- and 100 of these 122 names already have a file on the wiki.
 """
 
 from __future__ import annotations
@@ -39,7 +44,7 @@ from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.mbs_resources import Animation, Sprite, read_catalogue
 from idleonwikibot.core.extract.mbs_types import read_typedefs
 from idleonwikibot.core.extract.pak import Pak
-from idleonwikibot.core.sprites.animate import framed
+from idleonwikibot.core.sprites.animate import framed, upscaled
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
 from idleonwikibot.core.store.archive import SPRITES, ArchivedVersion
@@ -180,7 +185,9 @@ def _write_one(
         )
         return
     grid = Grid(animation.across, animation.down)
-    frames = framed([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)])
+    frames = upscaled(
+        framed([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)])
+    )
     save_transparent_gif(frames, _durations(animation), result.root / f"{_name(animation)}.gif")
     result.written += 1
     result.single += 1 if animation.single else 0
