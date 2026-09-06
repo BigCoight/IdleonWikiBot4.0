@@ -93,6 +93,7 @@ function p.store(frame)
             '|unlockCost=', value(one.unlockCost),
             '|levelCost=', value(one.levelCost),
             '|description=', value(one.description),
+            '|filled=', value(one.filled),
             '|totalBonus=', value(one.totalBonus),
             '|bonusPerLevel=', value(one.bonusPerLevel),
             '|costBase=', value(one.costBase),
@@ -190,6 +191,14 @@ local function zeros(text)
     return #(tostring(text):match('0*$') or '')
 end
 
+-- How big an amber icon is drawn.
+--
+-- The files are uploaded at twice the game's size, so left to itself one draws
+-- 60 pixels wide and towers over the sentence it sits in. Held to a height
+-- rather than a width: the five tiers are 27 pixels tall and between 27 and 30
+-- wide, so a width would leave them at four different heights on one line.
+local AMBER = 'x20px'
+
 -- The amber ladder: a bullet per tier, saying what one is worth in every tier
 -- below it.
 --
@@ -218,13 +227,13 @@ function p.amber(frame)
                 said[#said + 1] = table.concat({
                     '{{Numdisplay|1e', tostring(mine - theirs), '}} ',
                     '[[File:Spelunking Amber ', tostring(tonumber(other.Tier) + 1),
-                    '.png|link=]] ', named(other), ' Amber',
+                    '.png|', AMBER, '|link=]] ', named(other), ' Amber',
                 })
             end
         end
         out[#out + 1] = table.concat({
             '* [[File:Spelunking Amber ', tostring(tonumber(row.Tier) + 1),
-            '.png|link=]] ', named(row), ' Amber - ',
+            '.png|', AMBER, '|link=]] ', named(row), ' Amber - ',
             #said > 0 and table.concat(said, ', ') or (named(row) .. ' Amber'),
         })
     end
@@ -262,7 +271,7 @@ local function priced(value, ladder)
     for _, rung in ipairs(ladder) do
         if #digits > rung.zeros then
             return said .. ' ([[File:Spelunking Amber ' .. tostring(rung.tier + 1)
-                .. '.png|link=]] {{Numdisplay|'
+                .. '.png|' .. AMBER .. '|link=]] {{Numdisplay|'
                 .. digits:sub(1, #digits - rung.zeros) .. '}})'
         end
     end
@@ -299,7 +308,9 @@ function p.shop(frame)
         '{| class="wikitable mw-collapsible"',
         '|+ ' .. (frame.args.caption or 'Spelunking Shop Upgrades'),
         '!Column!!Image!!Name!!Description',
-        "!style='min-width:20%'|[[File:Spelunking Amber 1.png|link=]] Cost",
+        "!style='min-width:20%'|[[File:Spelunking Amber 1.png|" .. AMBER
+            .. "|link=]] Cost<br><small>Base cost. A talent, a meal and a Sushi "
+            .. "bonus each discount what you actually pay.</small>",
         '!Max Lv!!Upgrades To Unlock',
     }
     local seen = nil
@@ -334,8 +345,8 @@ function p.shop(frame)
             '|[[File:SpelunkingShop', tostring(row.Ordering), '.png|link=]]',
             "||'''", tostring(row.Name or ''), "'''",
             '||{{Autolink|', said, '}}',
-            "||'''Unlock: '''", priced(row.UnlockCost, ladder),
-            "<br>'''Base: '''", priced(row.LevelCost, ladder),
+            "||'''Base unlock: '''", priced(row.UnlockCost, ladder),
+            "<br>'''Base level 1: '''", priced(row.LevelCost, ladder),
             "<br>'''Increment: ''' ", tostring(row.CostIncrement or ''), 'x',
             '||', most >= 99999 and '&mdash;'
                 or ('{{Numdisplay|' .. tostring(row.MaxLevel or '') .. '}}'),
