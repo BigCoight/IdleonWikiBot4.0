@@ -48,6 +48,7 @@ function p.store(frame)
             '|order=', value(one.order),
             '|column=', value(one.column),
             '|description=', value(one.description),
+            '|totalBonus=', value(one.totalBonus),
             '|bonusPerLevel=', value(one.bonusPerLevel),
             '|costBase=', value(one.costBase),
             '|costIncrement=', value(one.costIncrement),

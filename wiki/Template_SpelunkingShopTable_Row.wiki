@@ -3,14 +3,26 @@ One row of [[Template:SpelunkingShopTable]], called by its Cargo query.
 Presentation only; safe to edit.
 
 === The Description column ===
-The game's sentence with its marks filled in: <code>{</code> becomes the
-per-level bonus in the shop's own wording — <code>'''(12/Lvl)'''</code> — and
-<code>@</code> becomes a line break. Then it goes through
-[[Template:Autolink]], so a mention of Gaming or Sailing links without the bot
-having to know this wiki exists.
+The game's sentence with its marks filled in, following what the hand-written
+table already did:
+
+* <code>{</code> becomes the per-level bonus in the shop's own wording — <code>'''(12/Lvl)'''</code>.
+* <code>@</code> becomes a space. The old table ran these on one line.
+* <code>$</code>, <code>#</code> and <code>^</code> become <code>x</code>. They are numbers the '''running game''' fills in — a chance, a count — and neither has a value on a page. The old table wrote <code>1 in x</code>, and that is where this comes from.
+
+Then it goes through [[Template:Autolink]], so a mention of Gaming or Sailing
+links without the bot having to know this wiki exists.
+
+'''<code>Total Bonus</code> is not shown''', and is not lost either: the bot
+splits that line off into its own field. It is a live readout of your own total,
+which says nothing on a page, and the hand-written table never printed one.
 
 === The Cost column ===
-'''Base''' and '''Increment''', which are the two numbers the game keeps on the
+<code>Base</code> is printed plainly when it is under 1 — <code>{{tl|Numdisplay}}</code>
+renders <code>0.07</code> as <code>0</code>, which would say the cheapest
+upgrade in the shop is free.
+
+'''Base''' and '''Increment''' are the two numbers the game keeps on the
 upgrade's row. '''There is no total''': the game multiplies those by the column,
 the tier, the current level and several of the player's own bonuses, so a single
 cost is not a fact about the upgrade.
@@ -27,8 +39,8 @@ of a line.
 <td>{{{ShopColumn|}}}</td>
 <td>[[File:SpelunkingShop{{{Ordering|}}}.png|link=]]</td>
 <td>'''{{{Name|}}}'''</td>
-<td>{{Autolink|{{#replace:{{#replace:{{{Description|}}}|{|'''({{{BonusPerLevel|}}}/Lvl)'''}}|@|<br>}}}}</td>
-<td>'''Base: '''{{Numdisplay|{{{CostBase|}}}}}<br>'''Increment: ''' {{{CostIncrement|}}}x</td>
+<td>{{Autolink|{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{{Description|}}}|{|'''({{{BonusPerLevel|}}}/Lvl)'''}}|@| }}|$|x}}|#|x}}|^|x}}}}</td>
+<td>'''Base: '''{{#ifexpr:{{{CostBase|0}}} < 1|{{{CostBase|}}}|{{Numdisplay|{{{CostBase|}}}}}}}<br>'''Increment: ''' {{{CostIncrement|}}}x</td>
 <td>{{#ifexpr:{{{MaxLevel|0}}} >= 99999|&mdash;|{{Numdisplay|{{{MaxLevel|}}}}}}}</td>
 <td>{{{RequiredUpgrades|}}}</td>
 </tr></includeonly>

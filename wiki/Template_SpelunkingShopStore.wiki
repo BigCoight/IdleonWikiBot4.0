@@ -37,6 +37,7 @@ mean a page that wants the sentence whole could not have it.
  |Ordering=Integer
  |ShopColumn=Integer
  |Description=Wikitext
+ |TotalBonus=Wikitext
  |BonusPerLevel=Float
  |CostBase=Float
  |CostIncrement=Float
@@ -48,6 +49,7 @@ mean a page that wants the sentence whole could not have it.
  |Ordering={{{order|}}}
  |ShopColumn={{{column|}}}
  |Description={{{description|}}}
+ |TotalBonus={{{totalBonus|}}}
  |BonusPerLevel={{{bonusPerLevel|}}}
  |CostBase={{{costBase|}}}
  |CostIncrement={{{costIncrement|}}}

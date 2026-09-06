@@ -421,7 +421,8 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "sectionKey": _name_key(one.section),
                 "slot": one.slot,
                 "order": order,
-                "description": str(one.description),
+                "description": _says(str(one.description))[0],
+                "totalBonus": _says(str(one.description))[1],
                 "cost": _whole(one.cost),
                 "maxPurchases": _limit(one.max_purchases),
                 "quantity": one.quantity,
@@ -846,6 +847,38 @@ def spelunking_tunnel_rows(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+#: What the game fills in from a save while you are playing: a running total,
+#: and a count of something you have. Neither has a value on a page.
+READOUT = re.compile(r"\([^()]*[\^][^()]*\)|^Total Bonus.*$", re.MULTILINE)
+
+
+def _says(description: str) -> tuple[str, str]:
+    """One description split into what it does and what the game reads out.
+
+    A shop description is `@`-separated lines, and some of what the game writes
+    is a **readout of your own save** rather than anything about the upgrade:
+    `Total Bonus:+$ POW`, `(You have ^ Discoveries)`. Those say nothing on a
+    page -- there is no save behind it -- and the wiki has never printed one.
+
+    They are **split off rather than dropped**, so every word the game wrote is
+    still published and a page chooses which part to show. What is left is the
+    sentence that describes the upgrade, marks and all.
+    """
+    readouts: list[str] = []
+    kept: list[str] = []
+    for part in (one.strip() for one in description.split("@")):
+        if part.startswith("Total Bonus"):
+            readouts.append(part)
+            continue
+        found = READOUT.findall(part)
+        if found:
+            readouts.extend(one.strip() for one in found)
+            part = READOUT.sub("", part).strip()
+        if part:
+            kept.append(part)
+    return " @ ".join(kept), " ".join(readouts)
+
+
 def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     """Every upgrade the spelunking shop sells, in the shop's own order.
 
@@ -860,9 +893,16 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     per level, and the two exponents the tier applies.
 
     The description keeps the game's own marks. ``{`` is where the per-level
-    bonus goes and ``@`` is a line break, and putting either in is presentation
-    -- a page that wants the sentence whole and a page that wants the parts
-    both get what they need.
+    bonus goes, ``@`` separates lines, and ``$`` and ``#`` are numbers the
+    running game fills in. Putting any of them in is presentation -- a page that
+    wants the sentence whole and a page that wants the parts both get what they
+    need.
+
+    ``totalBonus`` is split off rather than dropped. It is the game's own live
+    readout -- *"Total Bonus:+$ POW"* -- which says nothing without a save
+    behind it, and the wiki has never printed one. Splitting it keeps every word
+    the game wrote while letting a page show only the part that is a fact about
+    the upgrade.
     """
     rows: list[dict[str, Any]] = []
     for order, (_key, one) in enumerate(source.repo(UpgradeRepo).items(), start=1):
@@ -872,7 +912,8 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "nameKey": _name_key(str(one.name)),
                 "order": order,
                 "column": int(one.column) + 1,
-                "description": str(one.description),
+                "description": _says(str(one.description))[0],
+                "totalBonus": _says(str(one.description))[1],
                 "bonusPerLevel": _whole(one.bonus_per_level),
                 "costBase": _whole(one.cost_base),
                 "costIncrement": _whole(one.cost_increment),
