@@ -36,7 +36,12 @@ rests on re-derivation being reproducible, and it is not.
    plainly: `_units` and `counted` are deterministic, so the varying order is
    upstream. If a total order does not fix it, the finding is what else is
    moving -- and that is a better result than a green run you cannot explain.
-5. **A lock is the worse fix for the race.** The second run would wait five
+5. **The standing test is the deliverable, not the two fixes.** Task 48 made the
+   GIFs deterministic and that lesson stayed in one file, which is why this
+   defect reappeared in rule rendering. A worker who fixes both faults and
+   leaves no test has done the visible half. Mark it `slow`; the project already
+   uses `slow` and `archive` for exactly this.
+6. **A lock is the worse fix for the race.** The second run would wait five
    minutes or refuse, and refusing is what the page is trying not to do.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
@@ -91,6 +96,9 @@ BRIEF: .claude/tasks/99-a-re-derived-capture-is-the-same-capture.md
 
 6. EXECUTE, to the standards you read in step 1.
    - **The race first, then the sort.**
+   - **Leave a standing test that derivation is a pure function of its inputs**,
+     marked `slow`. Two derivations of one bundle, byte-compared, run by the
+     suite. This is the deliverable; the two fixes are what it catches today.
    - **No exclusive lock on the entry directory.**
    - **Do not weaken a comparison to make it agree.** The point is that the text
      is the same, not that the diff is empty.
@@ -100,6 +108,8 @@ BRIEF: .claude/tasks/99-a-re-derived-capture-is-the-same-capture.md
          .venv/Scripts/python.exe -m pytest -q
          .venv/Scripts/python.exe -m ruff check .
          .venv/Scripts/python.exe -m mypy
+   - **The standing test, and its output** -- the thing that stops the next
+     instance being found by a reader noticing a wrong number.
    - **One bundle re-derived N times, byte-identical**, with N stated and every
      hash pasted.
    - **The same with a second run racing it** -- the test this merge exists for.

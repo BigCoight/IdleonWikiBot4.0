@@ -73,6 +73,28 @@ made it. A torn read is possible too.
 **Task 88 made this the ordinary case** — run it in a terminal, watch the app —
 rather than something only two terminals could do.
 
+## Why the test matters more than either fix
+
+Task 48 made the **GIFs** deterministic — 590 files, traced to one unseeded
+`randrange` — and that was treated as a GIF problem. **It was a pipeline
+problem.** The same class of defect then appeared in rule rendering, and nothing
+was watching, because no part of this project states:
+
+> derivation is a pure function of (bundle, pak, code version)
+
+There is no test for it, so 48's lesson held in one file and was lost
+everywhere else. **The two faults below are what that missing invariant let
+through; they are not the point.** A worker who fixes both and leaves no
+standing check has done the visible half and left the next instance to be found
+the same way — by a reader noticing a number that looked wrong.
+
+It also hides well, which is why a person checking will not catch the next one.
+One derivation is about **144 seconds**, so verification gets sampled rather
+than measured: runs one and two agreed here and run three did not. A
+one-in-three defect is invisible behind a two-run check, and a mixed cache entry
+passes `_complete` and `_stale` because it has four artefacts and the right
+counters.
+
 ## Why they are one task
 
 They are the same guarantee from two directions, and **one test proves or
@@ -105,6 +127,10 @@ Neither is a blank page; both were left with a first step.
 
 ## Acceptance
 
+- **A standing test that derivation is a pure function of its inputs**, marked
+  `slow` so the fast run skips it, as `archive` and `slow` are already used for
+  exactly this. **This is the deliverable.** Two derivations of one bundle,
+  byte-compared, run by the suite rather than by a person once — see below.
 - **One bundle re-derived twice is byte-identical**, run serially — and not
   three times to be lucky; say how many runs you did.
 - **The same, with a second run racing it.** This is the test the merge exists
