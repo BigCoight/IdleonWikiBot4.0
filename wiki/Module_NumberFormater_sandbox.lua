@@ -65,6 +65,11 @@ local function round(value, places)
         math.floor(value * scale + 0.5) / scale))
 end
 
+-- Below this a fraction is written as an exponent rather than as a run of
+-- zeros. The same threshold Module:Chancedisplay already uses for the same
+-- reason, so the two read alike.
+local TINY = 0.001
+
 -- Three significant figures, which is what a fraction gets when no mode is
 -- asked for.
 --
@@ -78,6 +83,12 @@ end
 -- the whole range instead of two that meet in the middle.
 local function significant(value)
     if value == 0 then return '0' end
+    if value < TINY then
+        -- `1.23 E-5`, which is the form the top of the range already uses --
+        -- `4.29 E38` -- so one reader learns one notation.
+        local power = math.floor(math.log10(value))
+        return round(value / 10 ^ power, 2) .. ' E' .. tostring(power)
+    end
     -- `math.log10`, not `math.log(value, 10)`: Scribunto is Lua 5.1, where
     -- math.log takes one argument and silently ignores a base, giving natural
     -- logs and three significant figures of the wrong number.
@@ -120,6 +131,19 @@ local SMALL = {
 function p.formatnumber(arg, mode)
     local text = tostring(arg or ''):match('^%s*(.-)%s*$')
     if text == '' then return '' end
+    -- Lua writes a big number in exponent form -- `1e+22` -- and the digit
+    -- reader below would take that as 122. A caller handing over a number
+    -- rather than a string gets that for free, so it is undone here rather
+    -- than at every call site.
+    --
+    -- Only above 1. A small one is never read as digits: it is not equal to
+    -- its own floor, so it goes to `significant`, which works from the value.
+    -- Writing it out instead would need a fixed number of decimals, and any
+    -- number chosen is a cliff -- 20 of them turns 1e-21 into zero.
+    if text:lower():find('e') ~= nil and tonumber(text) ~= nil
+            and math.abs(tonumber(text)) >= 1 then
+        text = NumberParser.parse(text)
+    end
 
     local negative = text:sub(1, 1) == '-'
     local value = tonumber(text)
@@ -131,11 +155,15 @@ function p.formatnumber(arg, mode)
         said = SMALL.micro(math.abs(value))
     elseif SMALL[mode or ''] ~= nil and value ~= nil and math.abs(value) < 100 then
         said = SMALL[mode](math.abs(value))
-    elseif value ~= nil and text:find('%.') and value ~= math.floor(value) then
+    elseif value ~= nil and math.abs(value) < 1000 and value ~= math.floor(value) then
+        -- Tested on the VALUE, not on whether the text holds a point. Lua
+        -- writes a small float as `2e-06`, which has no point in it and whose
+        -- digits read as 206 -- so a millionth came out as two hundred and six.
         -- A fraction, and no mode asked for. The game floors here and the
         -- value disappears, so it is written to three significant figures
         -- instead -- see `significant`, which is the wiki's rule and not the
-        -- game's.
+        -- game's. A big whole number never reaches here: it equals its own
+        -- floor, so it goes on to the digit-string path that keeps it exact.
         said = significant(math.abs(value))
     elseif #whole <= 3 then
         said = whole
