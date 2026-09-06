@@ -1,0 +1,47 @@
+<noinclude>
+One word the bot's text should link, and the page it points at.
+
+Called from [[Data:Autolink]], one line per term. '''This is plain wikitext and
+it is the whole of what an editor has to touch''' — [[Module:Autolink]] is
+mechanism and holds no terms of its own.
+
+=== Usage ===
+<pre>{{AutolinkTerm|Sailing}}
+{{AutolinkTerm|Superbits|target=Gaming#Duperbits}}
+{{AutolinkTerm|Exotic|hide=yes|note=Only ever appears inside "Exotic Market", which is not an article.}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> or <code>term</code> || The words as they appear in the game's text. Matched whole, so <code>Sigil</code> will not fire inside <code>Sigils</code>.
+|-
+| <code>target</code> || The page to link to. Omit when it is the same as the term. Takes a section — <code>Gaming#Duperbits</code>.
+|-
+| <code>hide</code> || Anything non-empty keeps the row '''listed but not linked'''. For a candidate somebody has looked at and decided against, so the next person does not raise it again.
+|-
+| <code>note</code> || Why. Worth filling in on a hidden row.
+|}
+
+=== Longest wins ===
+<code>Royal Guardian</code> beats <code>Royal</code>, so a term made of several
+words does not need the shorter one hidden — though hiding it and saying why is
+kinder to whoever reads the list later.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=AutolinkTerms
+ |Term=String
+ |Target=String
+ |Hide=String
+ |Note=Wikitext
+}}</noinclude><includeonly>{{#cargo_store:_table=AutolinkTerms
+ |Term={{{1|{{{term|}}}}}}
+ |Target={{{target|}}}
+ |Hide={{{hide|}}}
+ |Note={{{note|}}}
+}}
+|-
+| <code>{{{1|{{{term|}}}}}}</code>
+| {{#if:{{{target|}}}|{{{target}}}|<span style="opacity:0.5">same</span>}}
+| {{#if:{{{hide|}}}|'''not linked'''|linked}}
+| {{{note|}}}</includeonly>

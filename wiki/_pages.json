@@ -1,5 +1,9 @@
 [
   {
+    "file": "Data_Autolink.wiki",
+    "title": "Data:Autolink"
+  },
+  {
     "file": "Data_Companion_notes.wiki",
     "title": "Data:Companion notes"
   },
@@ -102,6 +106,10 @@
   {
     "file": "Template_Autolink.wiki",
     "title": "Template:Autolink"
+  },
+  {
+    "file": "Template_AutolinkTerm.wiki",
+    "title": "Template:AutolinkTerm"
   },
   {
     "file": "Template_CompanionNote.wiki",

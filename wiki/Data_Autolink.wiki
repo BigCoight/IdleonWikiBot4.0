@@ -1,0 +1,38 @@
+The words the bot's text links, and the pages they point at.
+
+The bot publishes the game's own sentences, and the game writes ''"unlocked in
+Sailing!"'' with no link in it. [[Template:Autolink]] puts the links in when a
+page is drawn, using this list.
+
+'''Add a term by adding a line.''' Nothing else has to change, and it takes
+effect everywhere the bot's text mentions it — spelunking, the tome, quests,
+anything. A term that turns out to be wrong is removed the same way.
+
+'''Rows marked not linked are on purpose.''' They are candidates somebody has
+looked at and decided against, kept with the reason so the next person does not
+raise them again.
+
+{| class="wikitable sortable"
+! Term !! Target !! Linked !! Why
+{{AutolinkTerm|Royal Guardian}}
+{{AutolinkTerm|Drop Rate}}
+{{AutolinkTerm|Spelunking}}
+{{AutolinkTerm|Superbits}}
+{{AutolinkTerm|Kattlekruk}}
+{{AutolinkTerm|Research}}
+{{AutolinkTerm|Alchemy}}
+{{AutolinkTerm|Cooking}}
+{{AutolinkTerm|Farming}}
+{{AutolinkTerm|Sailing}}
+{{AutolinkTerm|Gaming}}
+{{AutolinkTerm|Sigils}}
+{{AutolinkTerm|Statues}}
+{{AutolinkTerm|Palette}}
+{{AutolinkTerm|Gemshop}}
+{{AutolinkTerm|Exotic|hide=yes|note=Only ever appears inside "Exotic Market", which is not an article. Linking half a name is worse than linking none of it.}}
+{{AutolinkTerm|Royal|hide=yes|note=Only ever appears inside "Royal Guardians", which is linked.}}
+{{AutolinkTerm|Sigil|hide=yes|note=Appears in "Sigil Syrup", which is not the Sigils page.}}
+{{AutolinkTerm|Statue|hide=yes|note=The plural is linked; the singular appears in other senses.}}
+{{AutolinkTerm|Lore|hide=yes|note=Appears in "Lore Journal" and "Lore Boss", neither of which is that article.}}
+{{AutolinkTerm|Gallery|hide=yes|note=Matched once and reads like a false friend. Check before enabling.}}
+|}
