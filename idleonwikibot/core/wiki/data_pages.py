@@ -983,6 +983,16 @@ def spelunking_amber_rows(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+def _quoted(name: str) -> str:
+    """A chapter's words, however they are cased or quoted.
+
+    `Chapter One 'The Fear Within'` and the game's own `The fear within` are the
+    same chapter said two ways, and this is what makes them match.
+    """
+    inside = name.split("'")[1] if "'" in name else name
+    return " ".join(inside.lower().split())
+
+
 def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
     """Every chapter bonus, one row each, in the chapter's own order.
 
@@ -990,13 +1000,25 @@ def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
     what is published is the bonuses, each carrying the chapter it belongs to.
     A page draws the heading by grouping on it.
     """
+    #: The chapter's own item -- `Chapter One 'The Fear Within'` -- which is what
+    #: a reader collects and what the wiki has a page for. Matched on the words
+    #: inside the quotes rather than by position, so an item inserted in the
+    #: list cannot shift every chapter onto the wrong page.
+    items = {
+        _quoted(str(one.display_name)): str(one.display_name)
+        for _key, one in source.repo(ItemRepo).items()
+        if one.display_name and str(one.display_name).startswith("Chapter ")
+    }
+
     rows: list[dict[str, Any]] = []
     for index, (_key, chapter) in enumerate(source.repo(ChapterRepo).items()):
+        item = items.get(_quoted(str(chapter.name)), "")
         for order, bonus in enumerate(chapter.bonuses, start=1):
             rows.append(
                 {
                     "chapter": index + 1,
                     "chapterName": str(chapter.name),
+                    "chapterItem": item,
                     "order": order,
                     "bonus": str(bonus.name),
                     "requiredPages": _whole(bonus.required_pages),

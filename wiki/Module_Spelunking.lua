@@ -64,6 +64,7 @@ function p.store(frame)
             '{{SpelunkingChapterStore',
             '|chapter=', value(one.chapter),
             '|chapterName=', value(one.chapterName),
+            '|chapterItem=', value(one.chapterItem),
             '|order=', value(one.order),
             '|bonus=', value(one.bonus),
             '|requiredPages=', value(one.requiredPages),
@@ -229,7 +230,7 @@ end
 -- four of them -- and grouping rows back together is not what a query does.
 function p.chapters(frame)
     local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingChapters',
-        'Chapter,ChapterName,Ordering,Bonus,RequiredPages',
+        'Chapter,ChapterName,ChapterItem,Ordering,Bonus,RequiredPages',
         { orderBy = 'Chapter, Ordering', limit = '200' })
     if not ok or not rows or #rows == 0 then return '' end
 
@@ -238,11 +239,11 @@ function p.chapters(frame)
         '|+ ' .. (frame.args.caption or 'Chapter Bonuses'),
         '!Page!!Chapter Bonuses',
     }
-    local seen, cell = nil, {}
+    local seen, page, cell = nil, '', {}
     local function flush()
         if seen == nil then return end
         out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. seen
+        out[#out + 1] = '|' .. page
         out[#out + 1] = '|' .. table.concat(cell, '<br>')
         cell = {}
     end
@@ -250,6 +251,14 @@ function p.chapters(frame)
         if row.ChapterName ~= seen then
             flush()
             seen = row.ChapterName
+            -- The article's Page cell is the chapter's ITEM, with its picture:
+            -- what a reader collects and what the wiki has a page for.
+            local item = row.ChapterItem
+            if item == nil or item == '' then
+                page = seen
+            else
+                page = '[[File:' .. item .. '.png|link=]][[' .. item .. ']]'
+            end
         end
         local bonus = (row.Bonus or ''):gsub('{', ''):gsub('}', '')
         cell[#cell + 1] = table.concat({

@@ -26,12 +26,14 @@ lists.
 {{#cargo_declare:_table=SpelunkingChapters
  |Chapter=Integer
  |ChapterName=String
+ |ChapterItem=String
  |Ordering=Integer
  |Bonus=Wikitext
  |RequiredPages=Float
 }}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingChapters
  |Chapter={{{chapter|}}}
  |ChapterName={{{chapterName|}}}
+ |ChapterItem={{{chapterItem|}}}
  |Ordering={{{order|}}}
  |Bonus={{{bonus|}}}
  |RequiredPages={{{requiredPages|}}}
