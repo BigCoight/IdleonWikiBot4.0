@@ -22,6 +22,13 @@ renderer: false
 `format` is false: no model changed and no exported key moved. `data_pages` gains
 a page, which is not part of the export's shape.
 
+- New wiki pages are named in Title Case, and a check now says so rather than
+  leaving it to whoever remembers. The fourteen that predate that decision are
+  named in the test as the debt they are, so a fifteenth cannot be added
+  quietly -- `Data:Spelunking Notes` was `notes` until it was caught by eye,
+  copied from `Data:Tome notes` without noticing that one is the debt rather
+  than the pattern.
+
 The nine presentation pages are in `wiki/`, named in `_pages.json`. Both tables
 were rendered against the live parser before anything was published, with the
 row templates joined the way Cargo joins them -- 4 and 3 `<tr>` where 4 and 3

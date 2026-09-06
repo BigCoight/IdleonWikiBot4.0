@@ -33,7 +33,7 @@ tenth column is a change to every row.
 === What updates itself now ===
 * '''A new boss''' appears with its tunnel, without a column being inserted anywhere.
 * '''Health, depth and the POW requirement''' are read per boss.
-* '''The bonus''' is what finishing the tunnel unlocks, published from the game's own text. The wiki's links live in [[Data:Spelunking notes]] rather than in the sentence.
+* '''The bonus''' is what finishing the tunnel unlocks, published from the game's own text. The wiki's links live in [[Data:Spelunking Notes]] rather than in the sentence.
 </noinclude><includeonly>{|class="wikitable sortable"
 |+{{{caption|Spelunking Lore Bosses}}}
 !Image

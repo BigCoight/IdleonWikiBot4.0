@@ -8,7 +8,7 @@ and never touches this. Anything the game does not say belongs here: a link, a
 tidier name, a caveat, and the linked wording of a lore boss's bonus.
 
 === Usage ===
-Called from [[Data:Spelunking notes]], one line per rock.
+Called from [[Data:Spelunking Notes]], one line per rock.
 
 <pre>{{SpelunkingNote|Scoundrel Pommsie|display=World's End island & the Omnipotent
 Artifact tier, unlocked in [[Sailing]]!}}</pre>
