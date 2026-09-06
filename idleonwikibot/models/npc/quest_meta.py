@@ -8,13 +8,29 @@ from idleonwikibot.models.types import Count, DisplayText
 
 
 class MainQuestLine(Model):
-    """Which of an NPC's quests belong to the main story.
+    """What an NPC's quest marker shows, and which of its steps are the story.
 
-    Three lists per NPC and nothing says what any of them is for. The middle one
-    is much the longest and holds numbers in an NPC's quest range, so it reads
-    like the quests themselves; the outer two are one or two values each, one of
-    which is always 99999. None of that is evidence, so all three keep neutral
-    names and are asked about.
+    **Read from the game, 2026-09-06.** All three lists are used, and the
+    bundle indexes them off the row it assigns to `_ListsFromCustMap`:
+
+    * `x2`, the middle and longest, holds the dialogue indices that are
+      **main-story** steps. An index in it draws `Qindicator2.png` above the
+      NPC instead of the ordinary marker, and marks that entry in the quest
+      journal with its own font and a `*` before the title. `Quest.main_story`
+      is this, joined on the NPC and the index -- 82 of its 160 entries are a
+      quest's index and the rest are ordinary dialogue lines, because the game
+      compares it against the player's dialogue position rather than against a
+      list of quests.
+    * `x3[0]` is the dialogue index at or past which the NPC shows
+      `Qindicator6.png`. Hence `99999` on the NPCs that never run out, and `20`
+      on Picnic Stowaway.
+    * `x1` is a pair pushed into the dialogue system when a conversation
+      starts; `x1[1]` sets the marker's height through `setYForImage`.
+
+    The two outer lists are about the NPC rather than about any one quest, so
+    they stay here. They are still `x1` and `x3`: what each *does* is now known,
+    and what to call them is not the same question -- see
+    `.claude/tasks/what-an-npcs-quest-marker-is-made-of.md`.
     """
 
     npc: str
@@ -33,8 +49,15 @@ class MainQuestLine(Model):
 class AccountWideQuest(Model):
     """A quest whose completion counts once for the whole account.
 
-    Keyed by the quest's own internal name, which is the same string
-    `QuestNameRepo` and `NpcRepo` carry.
+    **The key is not the quest's internal name**, though it looks like one.
+    `Potti1` here is the NPC's first *quest*, and the quest whose internal name
+    is `Potti1` sits at dialogue index 3 -- the two number differently wherever
+    an NPC's quests are not one per dialogue line. What joins is the pair the
+    row carries as its own columns, `npc` and `x1`, and on those all 96 rows
+    reach a quest `NpcRepo` already holds.
+
+    `Quest.account_wide` is that join, so this table is not published on its
+    own.
     """
 
     quest: str

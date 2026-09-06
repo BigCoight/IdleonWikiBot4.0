@@ -23,6 +23,8 @@ from idleonwikibot.models.npc.npc_place import NpcPlace, PlacementEvidence
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
+from idleonwikibot.repos.npc.main_quest_repo import MainQuestRepo
 from idleonwikibot.repos.npc.npc_head_repo import NpcHeadRepo
 from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
 
@@ -58,19 +60,28 @@ class NpcRepo(Repository[Npc]):
     category = "Npc"
 
     heads: NpcHeadRepo
+    account_wide: AccountWideQuestRepo
+    main_quests: MainQuestRepo
     quest_names: QuestNameRepo
     map_names: MapNameRepo
     scenes: MapSceneRepo
 
     def build(self) -> None:
         placed = self._placements()
+        marks = self._marked()
         for section in self.sections:
             for raw_name, lines in self.section(section).items():
                 name = str(raw_name).replace("_", " ")
                 internal_name = str(raw_name)
                 self.add(
                     name,
-                    self._npc(name, internal_name, lines, placed.get(internal_name, [])),
+                    self._npc(
+                        name,
+                        internal_name,
+                        lines,
+                        placed.get(internal_name, []),
+                        marks,
+                    ),
                 )
 
     # ------------------------------------------------------------------
@@ -168,7 +179,12 @@ class NpcRepo(Repository[Npc]):
         return found.name if found else ""
 
     def _npc(
-        self, name: str, internal_name: str, lines: Any, places: list[NpcPlace]
+        self,
+        name: str,
+        internal_name: str,
+        lines: Any,
+        places: list[NpcPlace],
+        marks: tuple[set[tuple[str, int]], set[tuple[str, int]]],
     ) -> Npc:
         dialogue: list[DialogueLine] = []
         quests: list[Quest] = []
@@ -189,7 +205,7 @@ class NpcRepo(Repository[Npc]):
                 )
             )
             if kind in QUEST_KINDS:
-                quests.append(self._quest(index, args, titled))
+                quests.append(self._quest(index, args, titled, name, marks))
         return Npc(
             internal_name=internal_name,
             name=name,
@@ -199,10 +215,25 @@ class NpcRepo(Repository[Npc]):
             derived_maps=places,
         )
 
-    def _quest(self, index: int, args: Any, titled: Any) -> Quest:
-        """One quest line. Requirements come from whichever shape it uses."""
+    def _quest(
+        self,
+        index: int,
+        args: Any,
+        titled: Any,
+        npc: str,
+        marks: tuple[set[tuple[str, int]], set[tuple[str, int]]],
+    ) -> Quest:
+        """One quest line. Requirements come from whichever shape it uses.
+
+        Two facts are carried in from tables of their own, because both are
+        about this quest and neither is on this row: whether finishing it
+        counts for the account, and whether it is a main-story step. Both are
+        keyed by the NPC and the dialogue index, which is what `index` is.
+        """
         return Quest(
             index=index,
+            account_wide=(npc, index) in marks[0],
+            main_story=(npc, index) in marks[1],
             internal_name=str(args.get("QuestName", "")),
             name=titled.name if titled else "",
             difficulty=titled.difficulty if titled else 0,
@@ -214,6 +245,39 @@ class NpcRepo(Repository[Npc]):
             custom_requirements=self._conditions(index, args),
             rewards=self._rewards(index, args),
         )
+
+    def _marked(self) -> tuple[set[tuple[str, int]], set[tuple[str, int]]]:
+        """Which `(npc, dialogue index)` pairs are account-wide, and main story.
+
+        **Both tables belong to a later patch.** `AccountWideQuests` is in
+        neither of the oldest builds this archive holds, and a repository that
+        reads a section its capture has not got refuses the whole build -- so
+        depending on them unguarded would lose every NPC of every early
+        capture, to set two flags. Absent means neither flag, which is what
+        those builds meant.
+
+        The join is the NPC and the dialogue index, which are the two columns
+        `AccountWideQuests` carries and the numbers `MainQuests`' middle list
+        holds. **Its own key is not the join**: that counts the NPC's quests,
+        and `Potti1` is the first quest of an NPC whose quests sit at dialogue
+        indices 3, 6, 9 and so on.
+
+        Gathered once rather than searched per quest -- 96 and 57 rows against
+        347 quests -- because the answer does not move while a build is read.
+        """
+        wide: set[tuple[str, int]] = set()
+        if self.account_wide.sections_present():
+            wide = {
+                (str(row.npc), int(row.x1)) for _key, row in self.account_wide.items()
+            }
+        story: set[tuple[str, int]] = set()
+        if self.main_quests.sections_present():
+            story = {
+                (str(row.npc).replace("_", " "), int(step))
+                for _key, row in self.main_quests.items()
+                for step in row.x2
+            }
+        return wide, story
 
     def _wanted_items(self, args: Any) -> list[Component]:
         """An `ItemsAndSpaceRequired` quest's shopping list.

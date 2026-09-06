@@ -116,6 +116,16 @@ excluded = [
   # goes.
   "SpecificItemRepo",
 
+  # Carried whole by `Quest.account_wide`. Measured on 1.21: **96 rows, and all
+  # 96 reach a quest `NpcRepo` already publishes** -- joined on the `npc` and
+  # `x1` columns, which are the NPC and the dialogue index. Its own key reads
+  # like a quest's internal name and is not one, which is why an earlier
+  # measurement put the overlap at 32.
+  #
+  # What is left on the row after the join is the key and the two columns the
+  # join is made of, so the page held nothing the NPC page does not.
+  "AccountWideQuestRepo",
+
   # The same drops read from the item's side. `ItemRepo.sources` carries a Drop
   # source for 773 of its 826 rows, and the monster's own page carries the
   # table it came from -- `Coins <- fm_rat 69` is on `Enemy`, on `Item`, and

@@ -9,16 +9,23 @@ from idleonwikibot.repos.base import Repository
 
 
 class AccountWideQuestRepo(Repository[AccountWideQuest]):
-    """`AccountWideQuests`, keyed by the quest's internal name.
+    """`AccountWideQuests`, keyed by a per-NPC quest number.
 
-    Ninety-five quests nothing had read. The key is the same string
-    `QuestNameRepo` and `NpcRepo` carry, so it joins to both directly.
+    The key reads like a quest's internal name and is not one: it counts the
+    NPC's quests, where the internal name counts differently again. `NpcRepo`
+    joins on the `npc` and `x1` columns instead -- the NPC and the dialogue
+    index -- which reaches a carried quest for all 96 rows.
     """
 
     sections = ("AccountWideQuests",)
     category = "Npc"
 
     def build(self) -> None:
+        # A table a later patch added is empty in an earlier build, not a fault
+        # in it. `NpcRepo` reads this one for two flags on a quest, so raising
+        # here would cost every NPC of every capture older than the table.
+        if not self.sections_present():
+            return
         entries: Any = self.section()
         if not isinstance(entries, dict):
             self.version.problem(

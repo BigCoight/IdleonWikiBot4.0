@@ -23,6 +23,11 @@ class MainQuestRepo(Repository[MainQuestLine]):
     category = "Npc"
 
     def build(self) -> None:
+        # A table a later patch added is empty in an earlier build, not a fault
+        # in it. `NpcRepo` reads this one for two flags on a quest, so raising
+        # here would cost every NPC of every capture older than the table.
+        if not self.sections_present():
+            return
         entries: Any = self.section()
         if not isinstance(entries, dict):
             self.version.problem(
