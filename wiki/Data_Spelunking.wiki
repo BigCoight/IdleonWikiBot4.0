@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores one row of the '''SpelunkingRocks''' Cargo table per rock, from the data [[Module:Spelunking/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:SpelunkingTable]], [[Template:SpelunkingBossTable]] or their row templates.<br/>Blanking this page empties the table, and every page querying it goes blank with it.
+}}
+
+{{#invoke:Spelunking|store}}

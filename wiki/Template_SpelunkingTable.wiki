@@ -1,0 +1,57 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''SpelunkingRocks''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:SpelunkingTable/Row]].
+}}
+
+Draws one tunnel's objects, in the layout the hand-written tables used.
+
+=== Usage ===
+<pre>{{SpelunkingTable|tunnel=Pebble Cove}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>tunnel</code> || The tunnel's name, as the game spells it — <code>Pebble Cove</code>, <code>Rustbelt 03</code>. Required.
+|-
+| <code>caption</code> || Defaults to the tunnel's name followed by <code>objects</code>.
+|-
+| <code>limit</code> || Rows to fetch. Defaults to 100; the largest tunnel has 16.
+|}
+
+=== What updates itself now ===
+* '''A new object''' appears without anybody adding a row, and '''a new tunnel''' needs one call rather than a table.
+* '''Health, amber multiplier and minimum depth''' are read per object.
+* '''The POW requirement''' is the game's own arithmetic — <code>100 x the tunnel's factor x the object's base</code> — so a rebalance moves it here without anybody recomputing a column by hand.
+* '''The tunnel's lore boss is in this table too''', because the game keeps it in the same list. [[Template:SpelunkingBossTable]] draws the bosses on their own.
+
+=== The POW percentages ===
+The hand-written tables showed the requirement at 100%, 75%, 50%, 25%, 10% and
+5%. Those figures are all exactly <code>POW x p^(5/3)</code>, but '''the game's
+own formula has no percentage in it''' — it multiplies by <code>PowMulti</code>
+raised to the depth past the object's first, and nothing else. Where the 5/3
+came from is not recorded anywhere this could check, so the column shows the
+requirement itself. Somebody who knows what the percentages mean can add them
+back here, in the row template, without the bot changing.
+</noinclude><includeonly>{|class="wikitable sortable"
+|+{{{caption|{{{tunnel|}}} objects}}}
+!Image
+!Name
+!{{Tooltip|100 x the tunnel's factor x the object's base. Where the object scales infinitely this is multiplied by the POW multi, raised to how far past its minimum depth you are.|POW Requirement}}
+!POW Multi
+!Health
+!Amber Amount Multiplier
+!Minimum Depth To Spawn
+{{#cargo_query:tables=SpelunkingRocks
+|fields=Name,NameKey,Tunnel,Ordering,PowRequirement,PowMulti,InfinitePowScaling,Health,AmberMultiplier,MinimumDepth
+|where=TunnelName='{{{tunnel|}}}'
+|order by=Ordering
+|limit={{{limit|100}}}
+|format=template
+|template=SpelunkingTable/Row
+|named args=yes
+}}
+|}</includeonly>

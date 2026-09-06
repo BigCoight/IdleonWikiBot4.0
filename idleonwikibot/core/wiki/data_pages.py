@@ -46,6 +46,8 @@ from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
+from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
+from idleonwikibot.repos.world7.spelunking.tunnel_repo import TunnelRepo
 
 #: What the game writes as a companion's bonus for a row it has not released.
 #: The developer's own sentence, and a better answer than anything derived.
@@ -742,6 +744,82 @@ def tome_data(source: Source, version: str) -> DataPage:
     )
 
 
+def spelunking_rows(source: Source) -> list[dict[str, Any]]:
+    """Every rock a tunnel turns up, in the order the tunnel turns them up.
+
+    **A lore boss is a rock**, in the same section and the same eight columns as
+    the pebbles around it. What marks one is its depth: a tunnel's boss is the
+    rock whose minimum depth is the tunnel's boss depth, which picks out exactly
+    one rock in each of the ten tunnels. It is published as a flag so a page can
+    draw the bosses as their own table without knowing that rule.
+
+    ``powRequirement`` is the game's own arithmetic, not a reading of the wiki's
+    table: ``100 x the tunnel's factor x the rock's base``. Where the rock
+    scales infinitely the game raises ``powMulti`` to the depth past the rock's
+    first, and that part is left to whoever draws it -- it depends on how deep
+    the player is, which is not a fact about the rock.
+    """
+    tunnels = {
+        int(one.index): one for _key, one in source.repo(TunnelRepo).items()
+    }
+    factor: dict[int, float] = {}
+    for _key, rock in source.repo(DiscoveryRepo).items():
+        if rock.tunnel_pow_factor is not None:
+            factor.setdefault(int(rock.tunnel), float(rock.tunnel_pow_factor))
+
+    rows: list[dict[str, Any]] = []
+    order: dict[int, int] = {}
+    for _key, rock in source.repo(DiscoveryRepo).items():
+        index = int(rock.tunnel)
+        tunnel = tunnels.get(index)
+        order[index] = order.get(index, 0) + 1
+        boss = tunnel is not None and int(rock.minimum_depth) == int(
+            tunnel.boss_depth
+        )
+        rows.append(
+            {
+                "name": str(rock.name),
+                "nameKey": _name_key(str(rock.name)),
+                "tunnel": index,
+                "tunnelName": str(tunnel.name) if tunnel else "",
+                "order": order[index],
+                "powRequirement": _whole(
+                    float(rock.pow_base) * 100 * factor.get(index, 1.0)
+                ),
+                "powMulti": _whole(rock.pow_multi),
+                "infinitePowScaling": int(float(rock.infinite_pow_scaling)),
+                "health": _whole(rock.health),
+                "amberMultiplier": _whole(rock.amber_multiplier),
+                "minimumDepth": int(rock.minimum_depth),
+                "isBoss": int(boss),
+                "loreBonus": str(tunnel.lore_bonus) if boss and tunnel else "",
+            }
+        )
+    rows.sort(key=lambda row: (row["tunnel"], row["order"]))
+    return rows
+
+
+def spelunking_data(source: Source, version: str) -> DataPage:
+    """The spelunking rocks, one row each, bosses among them."""
+    rows = spelunking_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "rocks": len(rows),
+            "bosses": sum(one["isBoss"] for one in rows),
+        },
+        "rocks": rows,
+    }
+    return DataPage(
+        title="Module:Spelunking/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Spelunking-data.json",
+    )
+
+
 def pages(source: Source, version: str) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -756,6 +834,7 @@ def pages(source: Source, version: str) -> list[DataPage]:
         talent_tab_data(source, version),
         gem_shop_data(source, version),
         tome_data(source, version),
+        spelunking_data(source, version),
         quest_data(source, version),
         npc_data(source, version),
         dialogue_data(source, version),

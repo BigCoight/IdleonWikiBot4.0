@@ -1,0 +1,34 @@
+<noinclude>
+One row of [[Template:SpelunkingBossTable]], called by its Cargo query.
+Presentation only; safe to edit.
+
+=== The Image column ===
+<code>Spelunking Lore Boss &lt;tunnel+1&gt;.png</code>, which is the wiki's own
+naming for these. A boss whose picture nobody has uploaded red-links
+deliberately, which is how an editor finds out one is missing.
+
+Note that a boss has '''two''' pictures on this wiki: this one, and the
+<code>SpelunkingTunnel&lt;n&gt;Object&lt;n&gt;.png</code> that
+[[Template:SpelunkingTable]] draws it with in its tunnel's own table. They are
+different images of the same rock.
+
+=== The Bonus column ===
+The game's own sentence. '''The wiki's links are not in it''' — the game writes
+"Unlocks the Exotic Market in Farming", with no link, and a
+[[Template:SpelunkingNote|SpelunkingNotes]] row supplies the linked wording as
+<code>display</code> where there is one.
+
+=== Guards ===
+* <code>more results text=</code> — otherwise Cargo appends a '''More...''' link.
+* <code>AND &lt;Field&gt; LIKE '_%'</code> — an empty field is not the same as no row.
+* Joins on <code>NameKey</code>, the name with apostrophes removed.
+* Emits <code><nowiki><tr></nowiki></code> rather than <code>{{!}}-</code>: Cargo joins these results with nothing between them, and a row separator only counts at the start of a line.
+</noinclude><includeonly><tr>
+<td>[[File:Spelunking Lore Boss {{#expr:{{{Tunnel|0}}}+1}}.png|link=]]</td>
+<td>'''{{{Name|}}}'''</td>
+<td>{{{TunnelName|}}}</td>
+<td>{{Numdisplay|{{{PowRequirement|}}}}}</td>
+<td>{{{Health|}}}</td>
+<td>{{{MinimumDepth|}}}</td>
+<td>{{#if:{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=SpelunkingNotes|fields=Display|where=NameKey='{{{NameKey|}}}' AND Display LIKE '_%'|limit=1|format=list|more results text=|default=}}|{{{LoreBonus|}}}}}</td>
+</tr></includeonly>
