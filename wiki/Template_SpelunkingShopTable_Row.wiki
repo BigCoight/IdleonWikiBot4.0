@@ -1,4 +1,11 @@
 <noinclude>
+{{MessageBox
+| label = UNUSED
+| class = warn
+| title = Nothing calls this any more.
+| content = [[Template:SpelunkingShopTable]] is drawn by [[Module:Spelunking]] now, because the '''Column''' cell has to span a varying number of rows and a Cargo query cannot do that. This page is kept only so the change can be read; it is safe to delete.
+}}
+
 One row of [[Template:SpelunkingShopTable]], called by its Cargo query.
 Presentation only; safe to edit.
 

@@ -21,31 +21,15 @@ Draws the spelunking shop, in the layout the hand-written table used.
 |}
 
 === What updates itself now ===
-* '''A new upgrade appears''', and so does a new column. The hand-written table stopped at column 16 while the game had 21 — five whole columns, fifteen upgrades, that nobody had added.
+* '''A new upgrade appears''', and so does a new column. The hand-written table stopped at column 15 while the game had 22 — seven whole columns, twenty-five upgrades, that nobody had added.
 * '''The description''' is the game's own sentence with its per-level bonus filled in, so a rebalance moves the number without anybody retyping the words.
+* '''Both prices''' are worked out from the game's own <code>ShopUpgCost</code>, and written again in the biggest amber they are worth one of.
 * '''Max level and the unlock requirement''' are read per upgrade.
 
-=== The column number is not a rowspan here ===
-The hand-written table grouped rows under a spanning cell per column. A Cargo
-query emits one row at a time and cannot span a variable number of them, so the
-column is shown '''on each row''' and the table is sortable by it instead. It is
-the one place this does not match the old layout, and it is a limit of the query
-rather than a choice.
-</noinclude><includeonly>{| class="wikitable mw-collapsible sortable"
-|+{{{caption|Spelunking Shop Upgrades}}}
-!Column
-!Image
-!Name
-!Description
-!style='min-width:20%'|[[File:Spelunking Amber 1.png|link=]] Cost
-!Max Lv
-!Upgrades To Unlock
-{{#cargo_query:tables=SpelunkingShop
-|fields=Name,NameKey,Ordering,ShopColumn,Description,BonusPerLevel,CostBase,CostIncrement,MaxLevel,RequiredUpgrades
-|order by=Ordering
-|limit={{{limit|200}}}
-|format=template
-|template=SpelunkingShopTable/Row
-|named args=yes
-}}
-|}</includeonly>
+=== Why this calls a module ===
+The '''Column''' cell spans a column's upgrades, and how many that is varies —
+two in some columns, five in others. A Cargo query emits one row after another
+and cannot span a variable number of them, so the table is drawn by
+[[Module:Spelunking]] instead. The data still comes from Cargo, so this table
+and a page querying '''SpelunkingShop''' cannot disagree.
+</noinclude><includeonly>{{#invoke:Spelunking|shop|caption={{{caption|Spelunking Shop Upgrades}}}|limit={{{limit|200}}}}}</includeonly>

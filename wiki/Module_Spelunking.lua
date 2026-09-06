@@ -89,6 +89,9 @@ function p.store(frame)
             '|nameKey=', value(one.nameKey),
             '|order=', value(one.order),
             '|column=', value(one.column),
+            '|tier=', value(one.tier),
+            '|unlockCost=', value(one.unlockCost),
+            '|levelCost=', value(one.levelCost),
             '|description=', value(one.description),
             '|totalBonus=', value(one.totalBonus),
             '|bonusPerLevel=', value(one.bonusPerLevel),
@@ -222,6 +225,110 @@ function p.amber(frame)
             #said > 0 and table.concat(said, ', ') or (named(row) .. ' Amber'),
         })
     end
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The amber ladder, biggest rung first: a tier and how many zeros its
+-- denominator has. Read from Cargo so the shop and the amber list cannot
+-- disagree about what a Blue Amber is worth.
+local function rungs()
+    local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingAmber',
+        'Tier,Denominator', { orderBy = 'Tier DESC', limit = '20' })
+    local found = {}
+    if not ok or not rows then return found end
+    for _, row in ipairs(rows) do
+        local tier = tonumber(row.Tier) or 0
+        if tier > 0 then
+            found[#found + 1] = { tier = tier, zeros = zeros(row.Denominator or '1') }
+        end
+    end
+    return found
+end
+
+-- A price, and the same price again in the biggest amber it is worth at least
+-- one of -- `238.1 K (blue 238)`.
+--
+-- Counted in digits rather than divided. The far corner of the shop costs more
+-- than 1e38 and Lua's number is a float, so dividing would round the answer
+-- before it reached the page. Every denominator is a power of ten, so dropping
+-- that many digits off the end IS the division, and it is exact.
+local function priced(value, ladder)
+    local digits = tostring(value or ''):gsub('[^%d]', '')
+    if digits == '' then return '' end
+    local said = '{{Numdisplay|' .. digits .. '}}'
+    for _, rung in ipairs(ladder) do
+        if #digits > rung.zeros then
+            return said .. ' ([[File:Spelunking Amber ' .. tostring(rung.tier + 1)
+                .. '.png|link=]] {{Numdisplay|'
+                .. digits:sub(1, #digits - rung.zeros) .. '}})'
+        end
+    end
+    return said
+end
+
+-- The shop, laid out as the hand-written table laid it out: a column's upgrades
+-- under one spanning cell.
+--
+-- Drawn here rather than by a Cargo query because of that cell. A query emits
+-- one row after another and cannot span a variable number of them, and the
+-- number varies -- a column holds two upgrades or five.
+--
+-- Ordered by column and then by the shop's own order, which is what the
+-- hand-written table did: column 12 comes before column 13 even though its two
+-- upgrades are stored after them.
+function p.shop(frame)
+    local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingShop',
+        'Name,Ordering,ShopColumn,Description,BonusPerLevel,UnlockCost,LevelCost,'
+        .. 'CostIncrement,MaxLevel,RequiredUpgrades',
+        { orderBy = 'ShopColumn, Ordering', limit = frame.args.limit or '200' })
+    if not ok or not rows or #rows == 0 then return '' end
+
+    local ladder = rungs()
+
+    -- how many upgrades each column holds, which is what its cell spans
+    local held = {}
+    for _, row in ipairs(rows) do
+        local column = tostring(row.ShopColumn or '')
+        held[column] = (held[column] or 0) + 1
+    end
+
+    local out = {
+        '{| class="wikitable mw-collapsible"',
+        '|+ ' .. (frame.args.caption or 'Spelunking Shop Upgrades'),
+        '!Column!!Image!!Name!!Description',
+        "!style='min-width:20%'|[[File:Spelunking Amber 1.png|link=]] Cost",
+        '!Max Lv!!Upgrades To Unlock',
+    }
+    local seen = nil
+    for _, row in ipairs(rows) do
+        local column = tostring(row.ShopColumn or '')
+        if column ~= seen then
+            seen = column
+            out[#out + 1] = '|-'
+            out[#out + 1] = '!rowspan="' .. tostring(held[column] + 1) .. '"|' .. column
+        end
+        -- The game's own sentence. `{` is where the per-level bonus goes, `$`,
+        -- `#` and `^` are numbers only a running game has, and `@` is a line
+        -- break it already writes a space either side of.
+        local said = (row.Description or '')
+            :gsub('{', "'''(" .. tostring(row.BonusPerLevel or '') .. "/Lvl)'''")
+            :gsub('[%$#%^]', 'x')
+            :gsub('@', '')
+        local most = tonumber(row.MaxLevel) or 0
+        out[#out + 1] = '|-'
+        out[#out + 1] = table.concat({
+            '|[[File:SpelunkingShop', tostring(row.Ordering), '.png|link=]]',
+            "||'''", tostring(row.Name or ''), "'''",
+            '||{{Autolink|', said, '}}',
+            "||'''Unlock: '''", priced(row.UnlockCost, ladder),
+            "<br>'''Base: '''", priced(row.LevelCost, ladder),
+            "<br>'''Increment: ''' ", tostring(row.CostIncrement or ''), 'x',
+            '||', most >= 99999 and '&mdash;'
+                or ('{{Numdisplay|' .. tostring(row.MaxLevel or '') .. '}}'),
+            '||', tostring(row.RequiredUpgrades or ''),
+        })
+    end
+    out[#out + 1] = '|}'
     return frame:preprocess(table.concat(out, '\n'))
 end
 
