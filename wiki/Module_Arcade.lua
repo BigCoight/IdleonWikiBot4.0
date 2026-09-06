@@ -128,8 +128,11 @@ function p.shop(frame)
                 '[[File:Gold Ball Shop ', tostring(row.Ordering), '.png|', ICON,
                 '|link=]] ',
                 "'''", tostring(row.Bonus or ''), "'''<br>",
+                -- No max level on a card: it is 100 for every bonus in the
+                -- shop, so saying it nine times a rotation is nine times the
+                -- same sentence. `MaxLevel` stays in Cargo for a page that
+                -- wants to state it once.
                 "<small>'''Max Bonus:''' ", most, '<br>',
-                "'''Max Level:''' ", tostring(row.MaxLevel or ''), '<br>',
                 -- No ball beside the number: the wiki has no file for a plain
                 -- gold ball, and a red link is worse than a bare figure.
                 "'''Cost to Max:''' {{Numdisplay|", tostring(row.CostToMax or ''),

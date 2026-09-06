@@ -40,6 +40,11 @@ look like a rotation with eight bonuses in it.
 Every figure is the bonus '''at full''': where it tops out, and what the whole
 hundred levels cost.
 
+'''The maximum level is not on a card.''' It is 100 for every bonus in the
+shop, so a grid saying it nine times says nothing nine times. It is in the
+'''ArcadeShop''' table as <code>MaxLevel</code> for a page that wants to state
+it once.
+
 '''There is no level and no next-level price.''' Both are read from a save and a
 wiki page has none. A site that reads your cloud save can show ''Lv 50/100,
 Cost 317''; this cannot, and a number invented for the look of it would be
