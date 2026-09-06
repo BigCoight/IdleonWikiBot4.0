@@ -65,6 +65,30 @@ What each looks like:
 | 62.5 | 62 | 63 | 62.5 | 63 | 62.5 |
 | 250.7 | 250 | 251 | 250 | 250 | 250 |
 
+## Really small numbers: the game has no answer
+
+Its finest mode is *micro*, which rounds to three decimals. So **0.001 is the
+smallest number the game can write**, and anything under 0.0005 comes out of
+every one of the six modes as `0`:
+
+| 0.00004 | default `0` | micro `0` | small `0` | smallish `0` | smaller `0` |
+| --- | --- | --- | --- | --- | --- |
+
+That is fine in a game, where a number that small is a rate you see multiplied
+up rather than printed. It is not fine on a page describing the rate itself.
+
+**So the wiki keeps three significant figures for any fraction**, which is the
+rule the suffix ladder already follows at the other end -- `1.24 M`, `124 M`.
+One rule then covers the whole range rather than two that meet in the middle,
+and nothing that is not zero is ever printed as zero.
+
+| 0.0000123 | 0.00004 | 0.004 | 0.07 | 9.99 | 15.25 | 250.7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.0000123 | 0.00004 | 0.004 | 0.07 | 9.99 | 15.3 | 251 |
+
+This is the module's one departure from the bundle, and it is marked in the
+code. Whole numbers are the game's behaviour exactly.
+
 ## Where the wiki module differed
 
 Measured across 25 numbers spanning 1 to 4×10³⁸.

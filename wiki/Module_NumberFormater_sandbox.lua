@@ -65,6 +65,27 @@ local function round(value, places)
         math.floor(value * scale + 0.5) / scale))
 end
 
+-- Three significant figures, which is what a fraction gets when no mode is
+-- asked for.
+--
+-- **This rule is the wiki's, and it is here because the game has none.** Its
+-- finest mode stops at three decimals, so 0.004 is the smallest number it can
+-- write: 0.0004 and everything below it comes out of the game as `0`. A page
+-- saying a bonus is `0` when it is not is worse than a page saying `0.0004`.
+--
+-- Three figures rather than some other count because that is what the suffix
+-- ladder gives at the other end -- `1.24 M`, `124 M` -- so one rule now covers
+-- the whole range instead of two that meet in the middle.
+local function significant(value)
+    if value == 0 then return '0' end
+    -- `math.log10`, not `math.log(value, 10)`: Scribunto is Lua 5.1, where
+    -- math.log takes one argument and silently ignores a base, giving natural
+    -- logs and three significant figures of the wrong number.
+    local places = 2 - math.floor(math.log10(value))
+    if places < 0 then places = 0 end
+    return round(value, places)
+end
+
 -- The game's five ways of writing a number too small for a suffix. Each is a
 -- sliding scale: the smaller the number, the more decimals it keeps. All of
 -- them round to NEAREST, unlike the suffix ladder above, which rounds up.
@@ -110,18 +131,14 @@ function p.formatnumber(arg, mode)
         said = SMALL.micro(math.abs(value))
     elseif SMALL[mode or ''] ~= nil and value ~= nil and math.abs(value) < 100 then
         said = SMALL[mode](math.abs(value))
+    elseif value ~= nil and text:find('%.') and value ~= math.floor(value) then
+        -- A fraction, and no mode asked for. The game floors here and the
+        -- value disappears, so it is written to three significant figures
+        -- instead -- see `significant`, which is the wiki's rule and not the
+        -- game's.
+        said = significant(math.abs(value))
     elseif #whole <= 3 then
-        -- The game floors here, so a fraction would vanish. One that really is
-        -- a fraction is written by the game's own `Smaller` rule instead --
-        -- **this is the wiki's choice, not the game's**, and the only place
-        -- this module departs from it. Without it {{Numdisplay|0.07}} is `0`.
-        local fraction = text:match('%.%d*')
-        if value ~= nil and math.abs(value) < 100 and fraction and
-                tonumber('0' .. fraction) ~= 0 then
-            said = SMALL.smaller(math.abs(value))
-        else
-            said = whole
-        end
+        said = whole
     elseif mode == 'bigish' and #whole <= 4 then
         said = whole
     else
