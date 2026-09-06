@@ -28,7 +28,6 @@ class ChapterBonus(Model):
 
     class Meta:
         width = 8
-        leaf = True
         match_on = "name"
 
     def render(self) -> str:

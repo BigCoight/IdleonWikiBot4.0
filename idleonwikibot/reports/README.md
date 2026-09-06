@@ -20,6 +20,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 | `bonuses.md` | `core.tools.reports.bonuses` |
 | `logic-inputs.md` | `core.tools.reports.logic_inputs` |
 | `maps.md`, `maps/` | `core.tools.scenes.map_picture` |
+| `named-columns.md` | `core.tools.reports.named_columns` |
 | `maps-changed.md`, `maps/changed/` | `core.tools.scenes.map_diff` |
 | `npc-placement.md` | `core.tools.reports.npc_places` |
 | `questions-for-the-developer.md` | `core.tools.reports.questions` |

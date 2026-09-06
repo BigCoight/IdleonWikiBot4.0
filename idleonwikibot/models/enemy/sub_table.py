@@ -21,7 +21,6 @@ class SubTableSource(Model):
     quantity: Numeric
 
     class Meta:
-        leaf = True
         match_on = "name"
 
     def render(self) -> str:

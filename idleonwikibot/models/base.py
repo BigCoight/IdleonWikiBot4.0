@@ -10,11 +10,6 @@ than what is done with it:
     A field built from several columns -- a curve and its two arguments --
     where three separate fields would publish meanings only true together.
 
-``Meta.leaf``
-    Never decompose me. In a diff or in JSON I am one value, rendered through my
-    formatter. This is why a recipe change reads ``5x Copper Ore`` on one line
-    instead of an ``{item: ..., quantity: ...}`` tree.
-
 ``Meta.match_on``
     When I appear in a list, match me to my counterpart by this field rather than
     by position, so inserting an entry at the front does not report every later
@@ -63,7 +58,14 @@ LATE_KEY = "late"
 
 #: Everything a model's optional ``Meta`` block may declare.
 #:
-#: ``leaf``      never decompose me; render as one value in diffs and JSON
+#: **There is no key meaning "render me as one value".** A model says itself in
+#: one sentence only where a hand-written function in :mod:`core.diff.subjects`
+#: puts it in ``SAID``, and a model is in ``SAID`` only where that sentence
+#: carries **everything the fields carry**. ``render`` will not do: it is a
+#: summary, and on most models it drops fields -- ``Source.render`` drops six --
+#: so a key routing diffs through it would hide them with no declaration and no
+#: count.
+#:
 #: ``match_on``  in a list, match entries by this field rather than by position
 #: ``width``     required row width for positional data; inferred if omitted
 #: ``labels``    ``{field: "Name a reader knows it by"}``, for the changelog
@@ -84,7 +86,6 @@ LATE_KEY = "late"
 #:               uses to say what it is about.
 META_KEYS = frozenset(
     {
-        "leaf",
         "match_on",
         "width",
         "labels",
@@ -275,10 +276,6 @@ class Model(BaseModel):
     @classmethod
     def meta(cls, name: str, default: Any = None) -> Any:
         return getattr(getattr(cls, "Meta", None), name, default)
-
-    @classmethod
-    def is_leaf(cls) -> bool:
-        return bool(cls.meta("leaf", False))
 
     @classmethod
     def match_on(cls) -> str | None:

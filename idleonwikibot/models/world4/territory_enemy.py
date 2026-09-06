@@ -26,7 +26,6 @@ class TerritoryEnemy(Model):
 
     class Meta:
         width = 4
-        leaf = True
         match_on = "id"
 
     def render(self) -> str:

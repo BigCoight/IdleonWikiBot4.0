@@ -13,7 +13,6 @@ class AttributeEntry(Model):
     value: str
 
     class Meta:
-        leaf = True
         match_on = "key"
 
     def render(self) -> str:

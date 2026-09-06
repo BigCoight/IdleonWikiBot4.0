@@ -333,12 +333,46 @@ def test_the_column_question_uses_no_vocabulary_of_this_project(
 
 
 def test_models_no_repository_declares_are_counted_not_asked_about() -> None:
-    # A stamp's curve and a post office slot are real questions, but neither is
-    # one column of a section's rows. Counting them keeps them visible without
-    # inventing an address for them.
+    # A post office slot and a chapter's four spare values are real questions,
+    # but neither is one column of a section's rows. Counting them keeps them
+    # visible without inventing an address for them.
     nested = nested_placeholders()
-    assert "StampData" in nested
+    assert "PostOfficeExtra" in nested
     assert all(name not in {site.model for site in field_sites()} for name in nested)
+
+
+def test_the_stamp_is_no_longer_one_of_them() -> None:
+    # Every one of the thirteen values a stamp's description line holds is read
+    # by `_customBlock_StampCostss` or `_customBlock_StampDetails`, so none of
+    # them keeps a positional name. A placeholder reappearing here means a
+    # column has lost the evidence that named it.
+    assert "StampData" not in nested_placeholders()
+
+
+def test_a_column_holding_one_value_throughout_says_so_in_the_public_question(
+    project: Path,
+) -> None:
+    # Told that a position is `0` in all 63 rows, the person who wrote the table
+    # answers "reserved" or "left over" in a word. Asked what it holds, they have
+    # to go and look. The two are different questions and only one of them is
+    # answerable quickly.
+    write_section(
+        project, "SpelunkRocks", [[["a", "1", "0"], ["b", "2", "0"], ["c", "3", "0"]]]
+    )
+    columns = unnamed_columns("1.19", project / "sections")
+    public = questions._unnamed_column_question(columns)
+    assert any("`0` in all 3 rows" in line for line in public)
+    assert questions.check_vocabulary(" ".join(public)) == []
+
+
+def test_one_row_is_not_enough_to_call_a_column_constant(project: Path) -> None:
+    # In a table of one row every column holds the same value in every row, and
+    # saying so is a statement about the table rather than about the column.
+    write_section(project, "SpelunkRocks", [[["a", "1", "0"]]])
+    columns = unnamed_columns("1.19", project / "sections")
+    assert all(
+        column.constant is None for section in columns for column in section.columns
+    )
 
 
 def test_a_repository_reading_two_sections_says_which_holds_its_columns() -> None:
@@ -346,7 +380,7 @@ def test_a_repository_reading_two_sections_says_which_holds_its_columns() -> Non
     # tables. Picking the first declared section would address a column of
     # whichever happened to be written first -- a plausible-looking wrong answer
     # rather than an admitted gap.
-    from idleonwikibot.core.tools.reports.unnamed_columns import _section_of
+    from idleonwikibot.core.tools.reports.unnamed_columns import section_of
     from idleonwikibot.models.base import Model
     from idleonwikibot.repos.base import Repository
 
@@ -357,11 +391,11 @@ def test_a_repository_reading_two_sections_says_which_holds_its_columns() -> Non
             """Never run: the sweep reads the class, it does not build it."""
 
     with pytest.raises(ValueError, match="columns_from"):
-        _section_of(Silent)
+        section_of(Silent)
 
 
 def test_a_repository_cannot_name_a_section_it_does_not_read() -> None:
-    from idleonwikibot.core.tools.reports.unnamed_columns import _section_of
+    from idleonwikibot.core.tools.reports.unnamed_columns import section_of
     from idleonwikibot.models.base import Model
     from idleonwikibot.repos.base import Repository
 
@@ -373,7 +407,7 @@ def test_a_repository_cannot_name_a_section_it_does_not_read() -> None:
             """Never run: the sweep reads the class, it does not build it."""
 
     with pytest.raises(ValueError, match="not one of the sections"):
-        _section_of(Wrong)
+        section_of(Wrong)
 
 
 def test_a_model_repr_is_never_asked_about() -> None:
@@ -420,6 +454,11 @@ def test_the_public_column_bullet_is_an_address_and_the_samples_are_internal(
     # reading the internal one is trying to work out what a column *is*, and
     # cannot do that without seeing values, so the samples go there instead of
     # nowhere.
+    #
+    # A column holding ONE value in every row is the exception and is not a
+    # sample: it changes the question rather than illustrating it. This fixture
+    # writes a single row, where nothing is constant in any useful sense, so no
+    # such value reaches the public document here.
     write_section(project, "SpelunkRocks", [[["0", "1", "2", "3", "4", "5", "6"]]])
     columns = unnamed_columns("1.19", project / "sections")
     sampled = [

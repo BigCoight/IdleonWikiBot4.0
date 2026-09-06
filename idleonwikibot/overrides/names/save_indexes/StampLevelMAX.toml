@@ -10,11 +10,23 @@
 # and why a container never takes its names from a shipped section of the same
 # name: README.md, beside this file.
 
+# TURNED DOWN, all three, and the name is kept so nothing proposes it again.
+#
+# `save.StampLevelMAX` holds THREE entries and each is a whole stamp book -- 44
+# levels, then 57, then 27 -- so slot 0 is book A and not a stamp. The route
+# read column 0 of `CustomLists.StampDescriptions`, whose three rows are the
+# books, and column 0 of a book is its FIRST STAMP's effect text. Every one of
+# these names is a real string from the right table at the right index, and none
+# of them is what the slot holds.
+#
+# The route no longer offers them: a table whose rows differ in width is a table
+# of groups and has no name column, and it is refused as a source.
+
 [[entry]]
 container = "StampLevelMAX"
 index = 0
 name = "+{ Base Damage"
-verdict = "proposed"
+verdict = "rejected"
 source = "paired index"
 confidence = 0.9
 evidence = "the game reads `save.StampLevelMAX` and `CustomLists.StampDescriptions` at the same index in one expression, 1 times, at `c.asNumber(this._GeneralINFO[36])` · a real save holds 3 entries in `StampLevelMAX`, which is long enough for all 3 rows of the table"
@@ -23,7 +35,7 @@ evidence = "the game reads `save.StampLevelMAX` and `CustomLists.StampDescriptio
 container = "StampLevelMAX"
 index = 1
 name = "+{ Base Mining Efficiency"
-verdict = "proposed"
+verdict = "rejected"
 source = "paired index"
 confidence = 0.9
 evidence = "the game reads `save.StampLevelMAX` and `CustomLists.StampDescriptions` at the same index in one expression, 1 times, at `c.asNumber(this._GeneralINFO[36])` · a real save holds 3 entries in `StampLevelMAX`, which is long enough for all 3 rows of the table"
@@ -32,7 +44,7 @@ evidence = "the game reads `save.StampLevelMAX` and `CustomLists.StampDescriptio
 container = "StampLevelMAX"
 index = 2
 name = "+{% Quest Exp"
-verdict = "proposed"
+verdict = "rejected"
 source = "paired index"
 confidence = 0.9
 evidence = "the game reads `save.StampLevelMAX` and `CustomLists.StampDescriptions` at the same index in one expression, 1 times, at `c.asNumber(this._GeneralINFO[36])` · a real save holds 3 entries in `StampLevelMAX`, which is long enough for all 3 rows of the table"

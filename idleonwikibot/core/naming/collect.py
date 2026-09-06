@@ -166,7 +166,12 @@ def build(
         sections = {path.stem for path in known.sections_root.joinpath(version).glob("*.json")}
 
     table = Table(version=version)
-    table.rows += save_slots.collect(source, formulas, known, _saves(known))
+    table.rows += save_slots.collect(
+        source,
+        {name: record.formula for name, record in rules.items()},
+        known,
+        _saves(known),
+    )
 
     entries = index_atlas.build(source, sections)
     table.rows += section_indexes.collect(entries, formulas)

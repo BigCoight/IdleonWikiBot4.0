@@ -12,7 +12,7 @@ where that would be visible.
 from __future__ import annotations
 
 from idleonwikibot.core.naming.collect import Table
-from idleonwikibot.core.naming.verdicts import Row, Verdict
+from idleonwikibot.core.naming.verdicts import BAND_MEANING, Row, Verdict
 
 #: How many rows of one subject's queue the document lists. The whole queue is
 #: thousands and the ordering is the point: past a couple of hundred a reader is
@@ -26,12 +26,7 @@ CEILING_ROWS = 40
 
 
 def _band(confidence: float) -> str:
-    return {
-        0.9: "two independent routes agree",
-        0.7: "one strong route",
-        0.4: "two routes, and they disagree",
-        0.2: "one weak route, which names no name",
-    }.get(confidence, f"{confidence:.1f}")
+    return BAND_MEANING.get(confidence, f"{confidence:.1f}")
 
 
 def _row_line(row: Row) -> str:

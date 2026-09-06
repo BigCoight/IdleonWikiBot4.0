@@ -17,9 +17,6 @@ class GoldenFoodData(Model):
     effect: str
     amount: Numeric
 
-    class Meta:
-        leaf = True
-
     def render(self) -> str:
         return f"{self.amount:g}x {self.effect}"
 

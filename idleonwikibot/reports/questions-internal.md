@@ -10,56 +10,57 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Save containers still open
 
-- `PixelHelperActor`: 304 sites, 18 slots
-- `OptionsListAccount`: 227 sites, 120 slots
-- `Holes`: 210 sites, 23 slots
+- `PixelHelperActor`: 441 sites, 18 slots
+- `OptionsListAccount`: 320 sites, 163 slots
+- `Holes`: 239 sites, 25 slots
+- `Lv0`: 138 sites, 20 slots
 - `DummyList`: 96 sites, 2 slots
-- `Spelunk`: 81 sites, 20 slots
-- `Lv0`: 69 sites, 15 slots
-- `GemItemsPurchased`: 46 sites, 24 slots
-- `UserInfo`: 42 sites, 1 slots
-- `Sailing`: 42 sites, 3 slots
+- `Spelunk`: 95 sites, 20 slots
+- `UserInfo`: 90 sites, 1 slots
+- `GemItemsPurchased`: 59 sites, 32 slots
+- `Tasks`: 49 sites, 6 slots
+- `Sailing`: 43 sites, 3 slots
+- `Bubba`: 40 sites, 6 slots
+- `Gaming`: 35 sites, 10 slots
+- `GamingSprout`: 33 sites, 5 slots
+- `PostOfficeInfo`: 33 sites, 4 slots
 - `AnvilPAstats`: 32 sites, 5 slots
+- `RoyalG`: 31 sites, 7 slots
+- `EquipmentOrder`: 30 sites, 3 slots
 - `Sushi`: 29 sites, 7 slots
-- `RoyalG`: 29 sites, 7 slots
 - `Ninja`: 28 sites, 6 slots
-- `GamingSprout`: 27 sites, 4 slots
-- `Tasks`: 25 sites, 4 slots
-- `Bubba`: 25 sites, 6 slots
-- `Gaming`: 24 sites, 7 slots
-- `NONdummies`: 23 sites, 14 slots
-- `Rift`: 20 sites, 2 slots
+- `NONdummies`: 27 sites, 16 slots
+- `Breeding`: 23 sites, 4 slots
+- `Rift`: 21 sites, 2 slots
+- `Summon`: 20 sites, 4 slots
+- `Compass`: 17 sites, 5 slots
+- `CauldronInfo`: 16 sites, 6 slots
 - `DungUpg`: 16 sites, 5 slots
-- `Compass`: 16 sites, 4 slots
+- `Cards`: 15 sites, 2 slots
+- `CauldronP2W`: 14 sites, 5 slots
 - `SailChests`: 14 sites, 1 slots
-- `CauldronInfo`: 13 sites, 6 slots
+- `Divinity`: 13 sites, 3 slots
 - `CookMaster`: 13 sites, 3 slots
-- `EquipmentOrder`: 12 sites, 2 slots
 - `FarmRank`: 12 sites, 2 slots
 - `PlayerMoveMaps`: 11 sites, 3 slots
-- `Cards`: 11 sites, 2 slots
+- `Dream`: 11 sites, 9 slots
+- `TotemInfo`: 10 sites, 1 slots
+- `Lab`: 9 sites, 3 slots
 - `UpgVault`: 9 sites, 1 slots
-- `TotemInfo`: 8 sites, 1 slots
-- `Summon`: 7 sites, 4 slots
-- `Dream`: 7 sites, 6 slots
-- `Divinity`: 7 sites, 3 slots
-- `Lab`: 7 sites, 2 slots
-- `StatueLevels`: 7 sites, 7 slots
-- `CauldronJobs`: 6 sites, 2 slots
-- `Meals`: 5 sites, 2 slots
-- `Breeding`: 5 sites, 3 slots
+- `CauldronJobs`: 8 sites, 2 slots
+- `Meals`: 7 sites, 2 slots
+- `ExpReq0`: 6 sites, 1 slots
 - `KillsLeft2Advance`: 5 sites, 3 slots
+- `EquipmentMap`: 4 sites, 1 slots
 - `FarmUpg`: 4 sites, 2 slots
-- `PostOfficeInfo`: 4 sites, 1 slots
+- `Atoms`: 4 sites, 3 slots
+- `Exp0`: 3 sites, 2 slots
 - `MapMonstersList`: 3 sites, 1 slots
-- `EquipmentMap`: 3 sites, 1 slots
 - `EquipmentQuantity`: 2 sites, 1 slots
-- `Exp0`: 2 sites, 1 slots
-- `CauldronP2W`: 2 sites, 1 slots
-- `Atoms`: 2 sites, 2 slots
+- `PetsStored`: 2 sites, 1 slots
+- `Tess`: 2 sites, 1 slots
 - `OptionsList`: 1 sites, 1 slots
 - `StampLevel`: 1 sites, 1 slots
-- `PetsStored`: 1 sites, 1 slots
 - `Ribbon`: 1 sites, 1 slots
 - `GetPlayersUsernames`: 1 sites, 1 slots
 - `PlayerStuff`: 1 sites, 1 slots
@@ -127,7 +128,7 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Unnamed columns still open
 
-**208** placeholder fields across **53** repositories, on **187** distinct columns of **51** sections. Asked per column, because a column two models both read is one question and not two.
+**196** placeholder fields across **49** repositories, on **175** distinct columns of **47** sections. Asked per column, because a column two models both read is one question and not two.
 
 The sampled values live here rather than in the public document. The person that one is written for wrote the tables, so naming a table and pointing at a position is the whole question; the person reading this one is trying to work out what the column is, and needs to see it.
 
@@ -135,20 +136,6 @@ The sampled values live here rather than in the public document. The person that
 
 - `AccountWideQuests` column 1 -- AccountWideQuest.x1 (AccountWideQuestRepo)
 - `AccountWideQuests` column 2 -- AccountWideQuest.x2 (AccountWideQuestRepo)
-
-### `AlchemyDescription`
-
-- `AlchemyDescription` column 1 -- Bubble.x1 (BubbleRepo)
-  - `1`, `2`, `50`, `23.5`, `100`, `4`
-- `AlchemyDescription` column 2 -- Bubble.x2 (BubbleRepo)
-  - `0`, `50`, `100`, `1.5`, `80`, `0`
-
-### `ArcadeShopInfo`
-
-- `ArcadeShopInfo` column 1 -- ArcadeBonus.x1 (ArcadeBonusRepo)
-  - `1`, `0.2`, `60`, `60`, `60`, `4`
-- `ArcadeShopInfo` column 2 -- ArcadeBonus.x2 (ArcadeBonusRepo)
-  - `0`, `0`, `100`, `100`, `100`, `100`
 
 ### `ArcaneUpg`
 
@@ -181,13 +168,6 @@ The sampled values live here rather than in the public document. The person that
 
 - `ButtonTasks` column 4 -- ButtonTask.x1 (ButtonTaskRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `CardStuff`
-
-- `CardStuff` column 2 -- Card.x1 (CardRepo)
-  - `5`, `10`, `6`, `7`, `8`, `9`
-- `CardStuff` column 4 -- Card.x2 (CardRepo)
-  - `12`, `3`, `10`, `7`, `2`, `1`
 
 ### `ClassFamilyBonuses`
 
@@ -237,14 +217,6 @@ The sampled values live here rather than in the public document. The person that
   - `-22`, `6`, `16`, `20`, `0`, `0`
 - `CompanionDB` column 5 -- Companion.x3 (CompanionRepo)
   - `-14`, `-14`, `-19`, `-8`, `-11`, `-5`
-- `CompanionDB` column 6 -- Companion.x4 (CompanionRepo)
-  - `2000`, `450`, `150`, `150`, `10`, `10`
-- `CompanionDB` column 7 -- Companion.x5 (CompanionRepo)
-  - `165`, `125`, `120`, `110`, `80`, `70`
-- `CompanionDB` column 8 -- Companion.x6 (CompanionRepo)
-  - `3000`, `2500`, `2100`, `1750`, `1500`, `1400`
-- `CompanionDB` column 9 -- Companion.x7 (CompanionRepo)
-  - `240`, `180`, `170`, `150`, `130`, `100`
 
 ### `CompassUpg`
 
@@ -324,13 +296,6 @@ The sampled values live here rather than in the public document. The person that
   - `0`, `0`, `0`, `0`, `0`, `0`
 - `GrimoireUpg` column 8 -- TieredUpgrade.x3 (GrimoireUpgradeRepo), VaultUpgrade.x3 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-
-### `GuildBonuses`
-
-- `GuildBonuses` column 4 -- GuildBonus.x1 (GuildBonusRepo)
-  - `700`, `40`, `70`, `10`, `10`, `30`
-- `GuildBonuses` column 5 -- GuildBonus.x2 (GuildBonusRepo)
-  - `100`, `50`, `50`, `50`, `50`, `50`
 
 ### `HoleFountUPG`
 
@@ -651,10 +616,8 @@ The sampled values live here rather than in the public document. The person that
 
 ### Not asked about
 
-**19** more placeholder fields sit on **5** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
+**11** more placeholder fields sit on **3** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
 
-- `ChapterBonus`: x1, x2, x3, x4, x5, x6
-- `DungeonPassive`: x1, x2
+- `ChapterBonus`: x3, x4, x5, x6
 - `PostOfficeExtra`: x1, x2, x3, x4, x5
-- `PostOfficeUpgrade`: x1, x2
-- `StampData`: x1, x2, i10, i12
+- `Scaling`: x1, x2

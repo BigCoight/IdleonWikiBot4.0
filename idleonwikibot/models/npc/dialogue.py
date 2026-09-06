@@ -22,7 +22,6 @@ class CustomRequirement(Model):
     start: DisplayText
 
     class Meta:
-        leaf = True
         match_on = "description"
 
     def render(self) -> str:

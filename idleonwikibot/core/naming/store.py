@@ -249,8 +249,14 @@ def decide(
             exists. Without it the next regeneration proposes the same thing
             again and the queue never shrinks.
         source: Which route the name came from. Never blended.
-        evidence: What that route saw. Written only when the entry is new; an
-            existing entry's evidence is somebody's own words and is left alone.
+        evidence: What that route saw. **Written whether the entry is new or
+            not**, because it is what the decision was taken on: the review view
+            passes the evidence that was in front of the person when they
+            clicked, and an entry confirmed today carrying a route's older
+            wording cannot be checked against its own name. It cost one --
+            `save.AnvilPA[0]` was confirmed as `Thread` beside an evidence line
+            that only ever said `CraftMat1`. Passing an empty string leaves what
+            is there, so a caller with nothing to add cannot blank it.
 
     Returns:
         The file that was written.
@@ -273,6 +279,8 @@ def decide(
         if all(line in block for line in target.keyed_by):
             block = _rewrite_field(block, "verdict", quote(verdict))
             block = _rewrite_field(block, target.names, quote(name))
+            if evidence:
+                block = _rewrite_field(block, "evidence", quote(evidence))
             target.path.write_text(text[:start] + block + text[end:], encoding="utf-8")
             overrides.load.cache_clear()
             return target.path

@@ -14,169 +14,169 @@
 container = "PrayersUnlocked"
 index = 0
 name = "Big Brain Time"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 1
 name = "Skilled Dimwit"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 2
 name = "Unending Energy"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 3
 name = "Shiny Snitch"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 4
 name = "Zerg Rushogen"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 5
 name = "Tachion of the Titans"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 6
 name = "Balance of Precision"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 7
 name = "Midas Minded"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 8
 name = "Jawbreaker"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 9
 name = "The Royal Sampler"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 10
 name = "Antifun Spirit"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 11
 name = "Circular Criticals"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 12
 name = "Ruck Sack"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 13
 name = "Fibers of Absence"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 14
 name = "Vacuous Tissue"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 15
 name = "Beefy For Real"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 16
 name = "Balance of Pain"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 17
 name = "Balance of Proficiency"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"
 
 [[entry]]
 container = "PrayersUnlocked"
 index = 18
 name = "Glitterbug"
-verdict = "proposed"
+verdict = "confirmed"
 source = "paired index"
 confidence = 0.9
-evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds 25 entries in `PrayersUnlocked`, which is long enough for all 25 rows of the table"
+evidence = "the game reads `save.PrayersUnlocked` and `CustomLists.PrayerInfo` at the same index in one expression, 25 times, at `t`, `c.asNumber(this._GenINFO[43])`, `e` · a real save holds exactly 25 entries in `PrayersUnlocked`, one for every row of the table"

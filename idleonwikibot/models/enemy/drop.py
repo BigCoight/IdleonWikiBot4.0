@@ -43,7 +43,6 @@ class Drop(Model):
     quest_link: str | None = None
 
     class Meta:
-        leaf = True
         match_on = "item"
 
     @classmethod

@@ -18,29 +18,70 @@ STAMP_COLUMNS = 13
 
 
 class StampData(Model):
-    """The upgrade curve behind one stamp.
+    """The upgrade curve and the two cost curves behind one stamp.
 
     Packed into the stamp's first description line as thirteen comma-separated
-    values. Five of them are named -- the rest are curve coefficients nothing in
-    the bundle reads by a name, so they keep their positions rather than being
-    given invented meanings.
+    values, and every one of them is named, because the game reads every one of
+    them: ``_customBlock_StampDetails`` splits the line and
+    ``_customBlock_StampCostss`` builds both costs out of it in a single
+    expression each.
+
+        material cost = [6] * discounts * pow([7], (round(level / [4]) - 1) ** 0.8)
+        coin cost     = [8] * bribe     * pow(max(1.05, [9] - ...), level * (10 / [4]))
+
+    **In both, the column is the base of the power and not its exponent.** The
+    exponent is worked out from the stamp's level; a name saying ``exponent``
+    puts this project's arithmetic on the game's column and reads exactly like a
+    measured one, which is how ``material_cost_exponent`` stood for as long as
+    it did.
+
+    The wiki publishes these as ``i4`` and ``i6``-``i12`` -- the game's column
+    numbers -- and goes on doing so whatever they are called here: the
+    ``{{stampdata}}`` call names its parameters after the columns and not after
+    these fields.
     """
 
+    #: What the bonus is, and the key the game looks it up by:
+    #: `_customBlock_StampBonusOfTypeX` is called with this column and nothing
+    #: else, so it is a bonus type and not a sentence for a reader.
     effect: str
     #: How the bonus grows with the stamp's level: the game's own function and
     #: the two arguments it takes. `{{stampdata}}` publishes them as `ftype=`,
     #: `x1=` and `x2=` -- together, and naming neither coefficient -- which is
     #: the same answer `{{Bubble}}` gives for a bubble's.
     scaling: Scaling | None = None
+    #: Levels per cost step. The game divides the stamp's level by it in both
+    #: cost branches, again in `_customBlock_StampOverLevel` as `200 / (20 * i4)`,
+    #: and again to pick the font the level is drawn in.
     upgrade_interval: Numeric
+    #: What an upgrade is paid in. Pushed into the cost list as the first of the
+    #: two entries the game builds, the second being the quantity below.
     material: Component
-    start_value: Numeric
-    material_cost_exponent: Numeric
-    starting_cost: Numeric
-    coin_cost_exponent: Numeric
-    i10: Numeric
+    #: What the material cost is multiplied out from: the quantity at level 0,
+    #: before the power and before the alchemy and sigil discounts.
+    material_cost_base: Numeric
+    #: The base of the power the material cost grows by, raised to
+    #: `(round(level / upgrade_interval) - 1) ** 0.8`. **Not the exponent.**
+    material_cost_growth: Numeric
+    #: What the coin cost is multiplied out from: the price at level 0, before
+    #: the power and before the bribe discount.
+    coin_cost_base: Numeric
+    #: The base of the power the coin cost grows by -- itself shaded down a
+    #: little as the level rises, and floored at 1.05. **Not the exponent.**
+    coin_cost_growth: Numeric
+    #: Which entry of `save.Lv0` lets this stamp go past its maximum level:
+    #: `_customBlock_StampOverLevel` reads `Lv0[i10]` and refuses to run at all
+    #: unless this is above zero. **Zero is not skill zero** -- it is 94 of the
+    #: 128 stamps, and the UI writes `Main` against it rather than a number.
+    overlevel_skill: Numeric
+    #: What the next level gives, drawn in the stamp window as it stands. The
+    #: one column of the thirteen that is text for a person rather than a number
+    #: for the game.
     upgrade_text: str
-    i12: Numeric
+    #: Pixels to shift the "owned / needed" material line right by, from 405.
+    #: A layout nudge and not data: 97 of the 128 stamps leave it at 0, and the
+    #: game reads it in one `drawString` and nowhere else.
+    material_text_offset: Numeric
 
     def render(self) -> str:
         return f"{self.effect} ({self.scaling.func if self.scaling else ''})"
@@ -122,12 +163,12 @@ class StampItem(BonusItem):
                 # The material is named without a quantity: how many are needed
                 # is the curve's job, not the row's.
                 "material": component_for(values[5], -1),
-                "start_value": values[6],
-                "material_cost_exponent": values[7],
-                "starting_cost": values[8],
-                "coin_cost_exponent": values[9],
-                "i10": values[10],
+                "material_cost_base": values[6],
+                "material_cost_growth": values[7],
+                "coin_cost_base": values[8],
+                "coin_cost_growth": values[9],
+                "overlevel_skill": values[10],
                 "upgrade_text": despace(values[11]),
-                "i12": values[12],
+                "material_text_offset": values[12],
             }
         )

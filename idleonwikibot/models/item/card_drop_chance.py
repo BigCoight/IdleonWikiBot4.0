@@ -25,8 +25,5 @@ class CardDropChance(Model):
     #: The card item's shipped name -- `CardsA14` is `Nutto`.
     display_name: ShippedName = None
 
-    class Meta:
-        leaf = True
-
     def render(self) -> str:
         return f"{self.drop_chance:g}"

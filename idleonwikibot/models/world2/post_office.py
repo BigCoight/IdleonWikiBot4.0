@@ -20,7 +20,6 @@ class PostOfficePart(Model):
 
     class Meta:
         width = 3
-        leaf = True
         match_on = "item"
 
     def render(self) -> str:
@@ -44,7 +43,6 @@ class PostOfficeExtra(Model):
 
     class Meta:
         width = 5
-        leaf = True
 
     def render(self) -> str:
         return f"{self.x1}, {self.x2}, {self.x3}, {self.x4}, {self.x5}"

@@ -23,7 +23,6 @@ class ColosseumEnemy(Model):
 
     class Meta:
         width = 4
-        leaf = True
         match_on = "monster"
 
     def render(self) -> str:

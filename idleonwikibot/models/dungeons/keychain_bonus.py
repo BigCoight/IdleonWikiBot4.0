@@ -15,7 +15,6 @@ class KeychainBonus(Model):
     lvl3: Numeric
 
     class Meta:
-        leaf = True
         match_on = "bonus"
 
     def render(self) -> str:

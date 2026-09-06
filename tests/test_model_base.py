@@ -110,18 +110,31 @@ class TestMeta:
         class Plain(Model):
             name: str
 
-        assert Plain.is_leaf() is False
         assert Plain.match_on() is None
+        assert Plain.expected_width() == 0
 
     def test_partial_meta_still_reads_missing_keys(self) -> None:
         class Partial(Model):
             item: str
 
             class Meta:
-                leaf = True
+                width = 3
 
-        assert Partial.is_leaf() is True
+        assert Partial.expected_width() == 3
         assert Partial.match_on() is None
+
+    def test_a_model_may_not_declare_itself_a_leaf(self) -> None:
+        # `leaf` meant "render me as one value" and nothing ever read it, while
+        # 27 models declared it. Accepting the key again would let the next
+        # model declare it, measure nothing, and believe it worked. A model
+        # says itself in one sentence only through `core.diff.subjects.SAID`.
+        with pytest.raises(TypeError, match="unknown key"):
+
+            class Leafy(Model):
+                item: str
+
+                class Meta:
+                    leaf = True
 
     def test_identity_returns_the_match_on_value(self) -> None:
         assert Upgrade.from_row(ROW).identity() == "Quick Ref Access"

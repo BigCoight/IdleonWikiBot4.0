@@ -20,14 +20,25 @@ objective.
 The bands, and what each means:
 
 ===== ======================================================================
-0.9   Two independent routes agree, sharing a word of four letters or more.
-0.7   One strong route, and nothing contradicting it.
+0.9   A strong route names it, and a second independent route reached the row
+      and did not contradict. Where both routes name it they share a word of
+      four letters or more; **usually only one of them names it at all.**
+0.7   One strong route, and nothing else reaching the row either way.
 0.4   Two routes reach it and share no word. Ranked *low*, not adjudicated:
       a disagreement is a finding, and neither side is quietly preferred.
 0.2   One weak route. It names the *system* the thing belongs to and not the
       thing, so a row here carries no name at all -- what it carries is
       somewhere to start.
 ===== ======================================================================
+
+**0.9 is not two names agreeing, and reading it that way overstates it.** A
+route that reaches the row and has nothing to call it corroborates -- that is
+deliberate, and :func:`judge` says why -- but the two are not worth the same and
+the band cannot tell them apart. Measured on 1.20d, **762 of the 763 rows at 0.9
+had exactly one route that produced a name**; the corroboration was a save whose
+length cleared the table, or a write shape. So the reviewer's question at 0.9 is
+*what did the second route actually see*, which is why every route's evidence is
+carried to the queue rather than a score alone.
 
 A size or shape coincidence is not a route and scores nothing. 127 asset
 families match some table's row count exactly and nearly all of it meant
@@ -57,6 +68,22 @@ CONTESTED = 0.4
 
 #: One weak route, which names a subject rather than a thing.
 WEAK = 0.2
+
+#: What each band means, in the words a reader needs beside the number. Kept
+#: here rather than beside each thing that prints it: the report and the review
+#: page had a copy each, they had already drifted apart in wording, and a band
+#: described two ways is a band nobody can quote.
+#:
+#: **0.9 does not say "two names agree"**, because on 1.20d only one row of 763
+#: had two routes that both produced a name. What it says is what actually
+#: happened, and the reviewer reads the routes' own evidence for the rest.
+BAND_MEANING: dict[float, str] = {
+    AGREED: "a strong route, and a second that reached the row and did not "
+    "contradict it -- usually without naming it",
+    STRONG: "one strong route, and nothing else reaching the row",
+    CONTESTED: "two routes, and they read it differently",
+    WEAK: "one weak route -- a system, not a name",
+}
 
 #: Words this short carry no signal -- "the", "own", "max" match each other's
 #: names by accident, and a word test that fires on them agrees with everything.

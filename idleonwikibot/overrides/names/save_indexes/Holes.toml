@@ -128,11 +128,11 @@ evidence = "`pocketUpgrade.linkedGods.push(holeData[11][30])`, data/domain/world
 container = "Holes"
 path = [11, 37]
 name = "Jar types owned"
-verdict = "proposed"
+verdict = "confirmed"
 source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_caverns617`; the slot is stepped from its own contents, so it is a running count"
-evidence = "`const ownedJars = holeData[11][37]`, data/domain/world-5/hole/hole.tsx:900."
+evidence = "`const ownedJars = holeData[11][37]`, data/domain/world-5/hole/hole.tsx:900. · read by the deciphered rule `Holes.CanWeAfford_Jar`, `Holes.JarExtraUI`, `Holes.JarNewJar_Cost`, which agrees with the name on `owned`, `types` · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_event_caverns617`"
 
 [[entry]]
 container = "Holes"
