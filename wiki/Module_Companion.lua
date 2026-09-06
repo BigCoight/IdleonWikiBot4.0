@@ -50,7 +50,12 @@ function p.store(frame)
 end
 
 function p.count()
-    return #data.companions
+    -- `#data.companions` is 0, not the count. mw.loadJsonData hands back a
+    -- read-only proxy whose length operator is not implemented; `ipairs`
+    -- walks it correctly, so counting by walking is the one that works.
+    local found = 0
+    for _ in ipairs(data.companions) do found = found + 1 end
+    return found
 end
 
 return p

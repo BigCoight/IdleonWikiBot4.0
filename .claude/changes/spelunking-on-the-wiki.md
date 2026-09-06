@@ -4,6 +4,15 @@ bump: minor
 format: false
 renderer: false
 ---
+- **A rock is one thing and a tunnel is another**, so each fills its own Cargo
+  table and every field belongs to exactly one of them. `SpelunkingRocks` holds
+  the 115 rocks with their tunnel's *number*; `SpelunkingTunnels` holds the ten
+  the game has named, with the boss depth and what finishing one unlocks. A page
+  wanting both joins on `Tunnel = Position` rather than reading a copied field.
+- **Five tunnels are not published.** The game's list holds fifteen and has named
+  ten; the rest are `Name11` to `Name15`, a position with nothing in it, and a
+  placeholder on a page reads as a place. The ten that remain are exactly the ten
+  that have rocks.
 - Spelunking's rocks are published to the wiki. `Module:Spelunking/data.json`
   carries all **115**, with the tunnel each belongs to, its POW requirement,
   health, amber multiplier and minimum depth -- and a flag saying which of them
@@ -29,7 +38,7 @@ a page, which is not part of the export's shape.
   copied from `Data:Tome notes` without noticing that one is the debt rather
   than the pattern.
 
-The nine presentation pages are in `wiki/`, named in `_pages.json`. Both tables
+The ten presentation pages are in `wiki/`, named in `_pages.json`. Both tables
 were rendered against the live parser before anything was published, with the
 row templates joined the way Cargo joins them -- 4 and 3 `<tr>` where 4 and 3
 were wanted, so neither collapses into one long row.

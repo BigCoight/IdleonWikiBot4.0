@@ -5,6 +5,11 @@ the handful **the bot owns outright**: created by it, replaced by it, and
 carrying a notice saying so. Today that is the companion data module, which the
 wiki has no equivalent of at all.
 
+``--only`` narrows a run to one subject. A run that rewrites every data page
+is the ordinary one, but a build extracted at an older format than the code
+reads is a reason to put up the page that has been checked and leave the rest
+alone rather than rewrite eight pages nobody has looked at.
+
 **Only the data pages are ever sent.** The module, the store template, the
 display templates and the notes page are written once by a person and then
 belong to whoever maintains the wiki; `data_pages.only_data` refuses anything
@@ -23,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
 from idleonwikibot.core.cli.common import (
     add_api,
@@ -52,11 +58,19 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--upload put them there. Prints what it would do and stops otherwise.",
     )
     write.add_argument("--version", help="Which build. Omit to use the newest capture.")
+    write.add_argument(
+        "--only",
+        help="Just the pages whose title mentions this, case-insensitively. "
+        "For putting one subject up without rewriting the rest.",
+    )
     add_api(write)
     write.add_argument(
         "--username",
         help="The wiki account. The password is read from the environment and "
         "is never printed or stored.",
+    )
+    write.add_argument(
+        "--credentials", type=Path, help="A credentials file other than the default."
     )
     write.add_argument(
         "--upload",
@@ -78,6 +92,12 @@ def run_wiki_data(args: argparse.Namespace) -> int:
     except (MissingArtefact, NotExtracted, FileNotFoundError, KeyError) as error:
         return fail(error)
 
+    if args.only:
+        wanted = args.only.lower()
+        owned = [one for one in owned if wanted in one.title.lower()]
+        if not owned:
+            return fail(f"no data page's title mentions {args.only!r}")
+
     root = args.sections_root.parent / "exported" / resolved.label / FOLDER
     root.mkdir(parents=True, exist_ok=True)
     for page in owned:
@@ -96,7 +116,10 @@ def run_wiki_data(args: argparse.Namespace) -> int:
 
     from idleonwikibot.core.wiki import upload
 
-    username, password = upload.credentials(args.username)
+    try:
+        username, password = upload.credentials(args.username, args.credentials)
+    except upload.CredentialsProblem as error:
+        return fail(error)
     if not username:
         return fail(f"no wiki account: pass --username or set ${upload.USER_VAR}")
     if not password:

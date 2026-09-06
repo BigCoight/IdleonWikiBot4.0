@@ -31,6 +31,7 @@ that is not valid JSON is refused there rather than published broken here.
 from __future__ import annotations
 
 import json
+import re
 import string
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -44,6 +45,7 @@ from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
@@ -753,6 +755,12 @@ def spelunking_rows(source: Source) -> list[dict[str, Any]]:
     one rock in each of the ten tunnels. It is published as a flag so a page can
     draw the bosses as their own table without knowing that rule.
 
+    **A tunnel's own facts are not copied onto its rocks.** The name and the
+    lore bonus belong to :func:`spelunking_tunnel_rows`, and a page that wants
+    them beside a rock joins the two tables on the tunnel's number. Carrying a
+    copy here would put one fact in two places and make a tunnel's bonus
+    findable only through whichever rock happened to hold it.
+
     ``powRequirement`` is the game's own arithmetic, not a reading of the wiki's
     table: ``100 x the tunnel's factor x the rock's base``. Where the rock
     scales infinitely the game raises ``powMulti`` to the depth past the rock's
@@ -781,7 +789,6 @@ def spelunking_rows(source: Source) -> list[dict[str, Any]]:
                 "name": str(rock.name),
                 "nameKey": _name_key(str(rock.name)),
                 "tunnel": index,
-                "tunnelName": str(tunnel.name) if tunnel else "",
                 "order": order[index],
                 "powRequirement": _whole(
                     float(rock.pow_base) * 100 * factor.get(index, 1.0)
@@ -792,16 +799,61 @@ def spelunking_rows(source: Source) -> list[dict[str, Any]]:
                 "amberMultiplier": _whole(rock.amber_multiplier),
                 "minimumDepth": int(rock.minimum_depth),
                 "isBoss": int(boss),
-                "loreBonus": str(tunnel.lore_bonus) if boss and tunnel else "",
             }
         )
     rows.sort(key=lambda row: (row["tunnel"], row["order"]))
     return rows
 
 
+def _named(name: str) -> bool:
+    """Whether the game has given this a name or only a position.
+
+    `placeholder_names()` knows `name` and does not know `Name11`, so the
+    numbered shape is tested here as well. It is the second place that has had
+    to: the wiki sweep needed the same test, which is a sign the shared list
+    wants the shape rather than another entry.
+    """
+    plain = " ".join(name.replace("_", " ").lower().split())
+    return bool(plain) and plain not in placeholder_names() and not re.fullmatch(
+        r"name\s*\d+", plain
+    )
+
+
+def spelunking_tunnel_rows(source: Source) -> list[dict[str, Any]]:
+    """Every tunnel the game has actually named.
+
+    The section holds fifteen and ten have rocks. **The other five are not
+    named**: the game writes ``Name11`` through ``Name15``, which is a position
+    with nothing in it, and publishing one would put a placeholder on a page as
+    though it were a place. They are dropped, and the ten that remain are
+    exactly the ten with rocks.
+    """
+    counted: dict[int, int] = {}
+    for _key, rock in source.repo(DiscoveryRepo).items():
+        counted[int(rock.tunnel)] = counted.get(int(rock.tunnel), 0) + 1
+    return [
+        {
+            "name": str(one.name),
+            "nameKey": _name_key(str(one.name)),
+            "position": int(one.index),
+            "bossDepth": int(one.boss_depth),
+            "loreBonus": str(one.lore_bonus),
+            "rocks": counted.get(int(one.index), 0),
+        }
+        for _key, one in source.repo(TunnelRepo).items()
+        if _named(str(one.name))
+    ]
+
+
 def spelunking_data(source: Source, version: str) -> DataPage:
-    """The spelunking rocks, one row each, bosses among them."""
+    """The spelunking rocks and the tunnels that turn them up.
+
+    One page holding two lists, because they are one subject and the page is the
+    bot's own business. They fill **two** Cargo tables: a rock is one thing and a
+    tunnel is another, and a field belongs to exactly one of them.
+    """
     rows = spelunking_rows(source)
+    tunnels = spelunking_tunnel_rows(source)
     payload = {
         "_generated": {
             "by": "IdleonWikiBot",
@@ -809,8 +861,10 @@ def spelunking_data(source: Source, version: str) -> DataPage:
             "notice": NOTICE,
             "rocks": len(rows),
             "bosses": sum(one["isBoss"] for one in rows),
+            "tunnels": len(tunnels),
         },
         "rocks": rows,
+        "tunnels": tunnels,
     }
     return DataPage(
         title="Module:Spelunking/data.json",

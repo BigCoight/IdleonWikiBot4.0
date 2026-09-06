@@ -17,6 +17,14 @@ table — a declaration alone does not build it. Use
 [[Special:RecreateCargoData/SpelunkingStore]] directly, as that wiki's
 [[Special:CargoTables]] errors.
 
+=== A tunnel's own facts are not here ===
+A tunnel's name, its boss depth and what finishing it unlocks belong to
+[[Template:SpelunkingTunnelStore|SpelunkingTunnels]]. A rock carries the
+tunnel's '''number''' and nothing else about it, and a page wanting both joins
+the two on <code>Tunnel = Position</code>. A copy here would put one fact in two
+places, and a tunnel's bonus would be findable only through whichever rock
+happened to be carrying it.
+
 === A lore boss is a rock ===
 The game keeps the bosses in <code>SpelunkRocks</code> beside the pebbles, in
 the same eight columns. What marks one is its depth: a tunnel's boss is the rock
@@ -24,9 +32,6 @@ whose minimum depth equals the tunnel's boss depth, and that picks out exactly
 one rock in each of the ten tunnels. The bot works that out and publishes
 <code>IsBoss</code>, so [[Template:SpelunkingBossTable]] can draw them without
 knowing the rule.
-
-<code>LoreBonus</code> is filled on a boss row only. It is what finishing the
-tunnel unlocks, and the game keeps it per tunnel rather than per rock.
 
 === PowRequirement ===
 The game's own arithmetic, not a reading of the old table:
@@ -44,7 +49,6 @@ a template can work it out.
  |Name=String
  |NameKey=String
  |Tunnel=Integer
- |TunnelName=String
  |Ordering=Integer
  |PowRequirement=Float
  |PowMulti=Float
@@ -53,12 +57,10 @@ a template can work it out.
  |AmberMultiplier=Float
  |MinimumDepth=Integer
  |IsBoss=Integer
- |LoreBonus=String
 }}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingRocks
  |Name={{{name|}}}
  |NameKey={{{nameKey|}}}
  |Tunnel={{{tunnel|}}}
- |TunnelName={{{tunnelName|}}}
  |Ordering={{{order|}}}
  |PowRequirement={{{pow|}}}
  |PowMulti={{{powMulti|}}}
@@ -67,5 +69,4 @@ a template can work it out.
  |AmberMultiplier={{{amber|}}}
  |MinimumDepth={{{depth|}}}
  |IsBoss={{{boss|}}}
- |LoreBonus={{{lore|}}}
 }}</includeonly>

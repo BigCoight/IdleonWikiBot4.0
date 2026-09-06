@@ -4,10 +4,13 @@
 -- the game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store   emits one {{SpelunkingStore}} per rock. Data:Spelunking calls this,
---           and that is what fills the Cargo table.
+-- p.store   emits one {{SpelunkingStore}} per rock and one
+--           {{SpelunkingTunnelStore}} per tunnel. Data:Spelunking calls this,
+--           and that is what fills the two Cargo tables. A rock is one thing
+--           and a tunnel is another, so each has its own table.
 -- p.count   how many rocks the data holds.
 -- p.bosses  how many of them are a tunnel's lore boss.
+-- p.tunnels how many tunnels the game has named.
 
 local data = mw.loadJsonData('Module:Spelunking/data.json')
 local p = {}
@@ -25,7 +28,6 @@ function p.store(frame)
             '|name=', value(one.name),
             '|nameKey=', value(one.nameKey),
             '|tunnel=', value(one.tunnel),
-            '|tunnelName=', value(one.tunnelName),
             '|order=', value(one.order),
             '|pow=', value(one.powRequirement),
             '|powMulti=', value(one.powMulti),
@@ -34,7 +36,18 @@ function p.store(frame)
             '|amber=', value(one.amberMultiplier),
             '|depth=', value(one.minimumDepth),
             '|boss=', value(one.isBoss),
+            '}}',
+        })
+    end
+    for _, one in ipairs(data.tunnels) do
+        out[#out + 1] = table.concat({
+            '{{SpelunkingTunnelStore',
+            '|name=', value(one.name),
+            '|nameKey=', value(one.nameKey),
+            '|position=', value(one.position),
+            '|bossDepth=', value(one.bossDepth),
             '|lore=', value(one.loreBonus),
+            '|rocks=', value(one.rocks),
             '}}',
         })
     end
@@ -42,8 +55,14 @@ function p.store(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
+-- `#data.rocks` is 0 here, not 115. mw.loadJsonData hands back a read-only
+-- proxy table, and the length operator is not implemented on it -- `ipairs`
+-- walks it correctly, so the two disagree and only the count is wrong. Counted
+-- by walking for that reason.
 function p.count()
-    return #data.rocks
+    local found = 0
+    for _ in ipairs(data.rocks) do found = found + 1 end
+    return found
 end
 
 function p.bosses()
@@ -51,6 +70,12 @@ function p.bosses()
     for _, one in ipairs(data.rocks) do
         if one.isBoss == 1 then found = found + 1 end
     end
+    return found
+end
+
+function p.tunnels()
+    local found = 0
+    for _ in ipairs(data.tunnels) do found = found + 1 end
     return found
 end
 
