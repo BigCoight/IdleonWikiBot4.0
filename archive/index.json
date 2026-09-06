@@ -764,6 +764,21 @@
       "assets": 18390,
       "rules": 1497,
       "blobs": 16646
+    },
+    {
+      "sha256": "47a60ba994e6e44b8f75df50756038c9c0f4fbeeb9e8f0c3f20ff8242874cf9a",
+      "directory": "47a60ba994e6",
+      "manifest": null,
+      "stated": "1.21",
+      "steamBuild": "25144753",
+      "captured": "2026-09-06 10:46:46",
+      "formatVersion": 15,
+      "rendererVersion": 3,
+      "sections": 319,
+      "repositories": 177,
+      "assets": 18454,
+      "rules": 1499,
+      "blobs": 16705
     }
   ]
 }
