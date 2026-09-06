@@ -1,5 +1,9 @@
 [
   {
+    "file": "Data_Arcade.wiki",
+    "title": "Data:Arcade"
+  },
+  {
     "file": "Data_Autolink.wiki",
     "title": "Data:Autolink"
   },
@@ -64,6 +68,10 @@
     "title": "Data:Tome notes"
   },
   {
+    "file": "Module_Arcade.lua",
+    "title": "Module:Arcade"
+  },
+  {
     "file": "Module_Autolink.lua",
     "title": "Module:Autolink"
   },
@@ -102,6 +110,14 @@
   {
     "file": "Module_Tome.lua",
     "title": "Module:Tome"
+  },
+  {
+    "file": "Template_ArcadeShop.wiki",
+    "title": "Template:ArcadeShop"
+  },
+  {
+    "file": "Template_ArcadeShopStore.wiki",
+    "title": "Template:ArcadeShopStore"
   },
   {
     "file": "Template_Autolink.wiki",

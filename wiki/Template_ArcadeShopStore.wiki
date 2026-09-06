@@ -1,0 +1,74 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Arcade/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ArcadeShop''' table.
+}}
+
+Declares and fills the '''ArcadeShop''' Cargo table — the 72 bonuses the Gold
+Ball Shop sells. [[Data:Arcade]] calls it once per bonus.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/ArcadeShopStore]].
+
+=== Ordering ===
+Counts from 1, which is what the wiki numbers the pictures by:
+<code>Ordering</code> 28 is [[:File:Gold Ball Shop 28.png]] and the game's own
+row 27.
+
+=== Bonus, MaxBonus and IsPercent ===
+<code>Bonus</code> is the game's own sentence with its <code>+{</code> taken
+off. The mark is where the running game writes your current total; the words
+after it are what the bonus does.
+
+<code>MaxBonus</code> is the curve at level 100. <code>IsPercent</code> says
+whether the mark stood in front of a <code>%</code> — a page printing ''15''
+where the game means ''15%'' has published a wrong number, and the sentence
+alone does not always say which.
+
+=== CostToMax ===
+Every gold ball the hundred levels cost, from the game's <code>ArcadeCost</code>.
+
+'''Levels 0 to 99, not 1 to 100.''' The price of the next level is worked out
+from the level you are on, so the hundredth is bought at level 99. The
+[[Arcade]] article's Bonus Cost table totals 1 to 100 instead and so prints
+every figure one step high — 33,155 for a standard bonus where the game charges
+'''32,457'''.
+
+The [[Gold Ball Stamp]] takes up to 40% off. That reads a save, so it is not
+here.
+
+=== The curve ===
+<code>Func</code>, <code>X1</code> and <code>X2</code> are the game's own growth
+function and its two arguments, published beside the value they produce so a
+page wanting the bonus at some other level has what it needs and cannot
+disagree with <code>MaxBonus</code>.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ArcadeShop
+ |Ordering=Integer
+ |Bonus=String
+ |Effect=String
+ |MaxBonus=Float
+ |IsPercent=Integer
+ |MaxLevel=Integer
+ |CostToMax=Integer
+ |Func=String
+ |X1=Float
+ |X2=Float
+}}</noinclude><includeonly>{{#cargo_store:_table=ArcadeShop
+ |Ordering={{{order|}}}
+ |Bonus={{{bonus|}}}
+ |Effect={{{effect|}}}
+ |MaxBonus={{{maxBonus|}}}
+ |IsPercent={{{isPercent|}}}
+ |MaxLevel={{{maxLevel|}}}
+ |CostToMax={{{costToMax|}}}
+ |Func={{{func|}}}
+ |X1={{{x1|}}}
+ |X2={{{x2|}}}
+}}</includeonly>
