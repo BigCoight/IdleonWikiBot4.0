@@ -39,6 +39,13 @@ evidence = "rule"
   15 depths, read by a repository about tunnels, is not a guess in the way a
   size coincidence is. Weaker than `rule` and stronger than nothing, and always
   written with a `note` saying what the contents are.
+- `developer` -- the game's author said so, in `docs/developer-notes.md`.
+  **The only one that outranks `rule`, and the only one that may correct it.**
+  A rule's name is the game's word for what *reads* the entry, which is not
+  always what the entry is: `Research[32]` was `UpgCost` from the rule that
+  reads it, and the author says it is the order the sushi upgrades are listed
+  in -- which its 45 entries, a permutation of 0 to 44 against a `SushiUPG` of
+  45 rows, bear out. Always written with a `note` quoting them.
 
 A size or shape coincidence is none of these and is not evidence at all.
 

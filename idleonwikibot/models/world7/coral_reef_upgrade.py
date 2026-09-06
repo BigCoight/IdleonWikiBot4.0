@@ -7,21 +7,41 @@ from idleonwikibot.models.types import DisplayText, Numeric
 
 
 class CoralReefUpgrade(Model):
-    """One row of the game's CoralReef data."""
+    """One upgrade of the coral reef, and where its parts are drawn.
+
+    Twelve of the fourteen columns are the developer's own notes: two are the
+    cost curve and the rest are screen positions, which is why nothing in the
+    game's logic ever named them.
+
+    **Column 13 is not carried.** The notes call it `maxed out description` and
+    nothing here reads it.
+    """
 
     desc: DisplayText = column(0)
-    x0: Numeric = column(1)
-    x1: Numeric = column(2)
-    x2: Numeric = column(3)
-    x3: Numeric = column(4)
-    x4: Numeric = column(5)
-    x5: Numeric = column(6)
-    x6: Numeric = column(7)
-    x7: Numeric = column(8)
-    x8: Numeric = column(9)
-    x9: Numeric = column(10)
-    x10: Numeric = column(11)
-    x11: Numeric = column(12)
+    #: The developer's notes: `Max LV`.
+    max_level: Numeric = column(1)
+    #: The developer's notes: `Cost base`.
+    cost_base: Numeric = column(2)
+    #: The developer's notes: `Cost^LV`.
+    cost_scaling: Numeric = column(3)
+    #: The developer's notes: `DescWidth`.
+    description_width: Numeric = column(4)
+    #: The developer's notes: `Xbg`.
+    background_x: Numeric = column(5)
+    #: The developer's notes: `Ybg`.
+    background_y: Numeric = column(6)
+    #: The developer's notes: `XcoralLv`.
+    level_x: Numeric = column(7)
+    #: The developer's notes: `YcoralLv`.
+    level_y: Numeric = column(8)
+    #: The developer's notes: `XoffsetcoralLV`.
+    level_offset_x: Numeric = column(9)
+    #: The developer's notes: `YoffsetcoralLV`.
+    level_offset_y: Numeric = column(10)
+    #: The developer's notes: `Xdesc(mid)`.
+    description_x: Numeric = column(11)
+    #: The developer's notes: `Ydesc`.
+    description_y: Numeric = column(12)
 
     class Meta:
         width = 14

@@ -1872,3 +1872,68 @@ only where the capture, the pak, or the match between them is missing. The rows
 come out of `generated/sections/`, which is regenerable and routinely absent, so
 that half skips through the same `NOT_EXTRACTED` wording the rest of the suite
 uses -- which is what puts the build's name in the run's closing summary.
+
+## The game's author answered, and an author is a fourth kind of evidence
+
+**245. `developer` outranks every other evidence kind, and is the only one that
+may correct a name.** `rule`, `function` and `content` are readings of the game's
+own code; `developer` is the person who wrote the table saying what they put in
+it, and it is recorded in `docs/developer-notes.md` verbatim. It is the only kind
+that can overturn a `rule`: a rule's name is the game's word for what *reads* an
+entry, which is not always what the entry is. `Research[32]` was `UpgCost` from
+the rule that reads it and is the order the sushi upgrades are listed in -- 45
+entries, a permutation of 0 to 44, against a `SushiUPG` of exactly 45 rows. So is
+`Research[43]`, which was `ArmoryUpgCost`.
+
+On a model field the same distinction is a `#:` line opening with *The
+developer's notes*, counted separately by
+`core/tools/reports/named_columns.py`: **543 names on positional columns, 135
+with evidence, 68 of them the author's own.** Both are evidence and they are not
+the same evidence, which is why the report prints the line rather than ticking a
+box.
+
+**246. A model shared by four tables cannot carry a per-table answer.**
+`TieredUpgrade` was one model over `ArcaneUpg`, `ArmoryUpg`, `GrimoireUpg` and
+`UpgradeVault`, and its own docstring gave the reason to expect trouble: the same
+unknown was three separate questions about three real tables. The author answered
+them differently -- column 3 is `Cost TYPE` in two, `Filler` in a third, and
+`GrimoireUpg` is not covered at all -- so one field would have to be right about
+all four and cannot be.
+
+The seven columns that mean the same thing everywhere stay on the base; the three
+that do not are on a subclass per table, and the repository declares which it
+builds. **`model_class` is overridden to return it**, because the generic
+parameter says `TieredUpgrade` for all four and anything asking the repository
+what its rows are -- the TypeScript export, the unnamed-column sweep -- would
+otherwise be told the base and attribute `GrimoireUpg`'s three unanswered columns
+to every table.
+
+**247. `filler` is an answer; "I do not remember" is not.** The author writing
+`filler` against a column says nobody need look again, which is better
+information than `x7` and is recorded as a field called `filler`. The author
+writing *"none of these were used, they were gonna be for elemental
+resistence"* and then *"huh i guess i went with something else"* is not an
+answer, and `Titans` columns 5 to 8 stay unnamed and stay on the developer list.
+Our own measurement -- all four are `1` on all 35 rows -- corroborates the first
+half of that and settles nothing.
+
+**Where the values argue with the word, both are kept.** `ButtonTasks` column 4
+is called `Filler` and holds `0` on 35 rows and `1` on 22; `Occurrences` column 5
+is called `unused` and holds seven distinct values. The maintainer's call was to
+take the author's word, so both are named `filler` -- and the measurement is
+written on the field beside the name, because a reader who sees only the name
+cannot tell those two from the fillers that really are constant.
+
+**248. `ButtonTasks` is a curve, and two of its three functions already existed
+under other names.** `exponent`, `linear` and `step` were three words no branch
+of `ArbitraryCode5Inputs` answered to, so the table kept a base, a function name
+and a coefficient as three separate fields. The author's notes write all three
+out as formulas, so they are `models/formula.py` branches and the three columns
+are a `Scaling` like every other curve in the game.
+
+**`linear` is arithmetically `bigBase` and `step` is `intervalAdd`.** They are
+registered separately anyway, because the table writes those words and a lookup
+that quietly answered to a different name would hide a real difference the day
+the game introduces one. Their argument is **total button clicks and not a
+level** -- `at(40)` is the target after forty clicks -- which is true only of
+these three, and `ButtonTasks` is the only table in the build that writes them.

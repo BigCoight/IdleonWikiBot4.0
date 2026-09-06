@@ -22,8 +22,8 @@ class SpelunkingDiscovery(Model):
     here on all 89 rocks both sides carry -- 88 for the amber multiplier, where
     one row differs.
 
-    `x2` keeps its neutral name. Nothing labels it and it is 0 on 104 of the 115
-    rocks and 1 on the other 11, which is a flag whose meaning nobody has stated.
+    The eighth is the developer's own, and it is the one the wiki had nothing
+    to say about: a flag on 11 of the 115 rocks.
     """
 
     #: Which tunnel turns this rock up. The group's position in the section.
@@ -43,7 +43,10 @@ class SpelunkingDiscovery(Model):
     amber_multiplier: Numeric = at(3)
 
     #: 0 on 104 rocks and 1 on 11. A flag, and nothing says what it selects.
-    x2: Numeric = at(4)
+    #: The developer's notes: `inf POW scaling?` -- their own shorthand, the
+    #: question mark included. `0` on 104 of the 115 rocks and `1` on the
+    #: other 11, which is the shape a yes-or-no column has.
+    infinite_pow_scaling: Numeric = at(4)
 
     #: The wiki's *POW Requirement Multi*. 1 on 105 of the 115 rocks, and the
     #: page prints an em dash rather than a number where it is -- so the eight

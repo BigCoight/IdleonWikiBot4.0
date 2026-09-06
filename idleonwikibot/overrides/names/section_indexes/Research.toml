@@ -73,8 +73,9 @@ note = "63 sushi names -- Fish_Eggs, Eggroll, Egg_Maki, Sashimi -- the same leng
 [[entry]]
 section = "Research"
 index = 32
-name = "UpgCost"
-evidence = "rule"
+name = "SushiUpgradeOrder"
+evidence = "developer"
+note = "The developer's own notes: `/32 - order of sushi UPGRADES/`. It was `UpgCost`, which is the name of the rule that reads it rather than what the row is: 45 entries, a permutation of 0 to 44, and `SushiUPG` ships exactly 45 rows."
 
 [[entry]]
 section = "Research"
@@ -128,5 +129,6 @@ evidence = "rule"
 [[entry]]
 section = "Research"
 index = 43
-name = "ArmoryUpgCost"
-evidence = "rule"
+name = "ArmoryUpgradeOrder"
+evidence = "developer"
+note = "The developer's own notes: `/43 - Royal Armory order of upgrades/`. It was `ArmoryUpgCost`, the rule that reads it. 69 entries, all distinct, the largest 82, into an `ArmoryUpg` of 83 rows."

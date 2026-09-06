@@ -295,6 +295,15 @@ index = 54
 name = "base_chance_breeding_id"
 sample = ["2", "3", "4"]
 
+# The developer's own notes say `PetStats` is "filled in via RandoLIST #55".
+# Which of its columns is not said: the row layout they annotate is
+# [ Name, Base Gene type, Filler, Filler, Filler, Index of pet in the chain ],
+# and the sentence sits between the gene type and the breeding-difficulty
+# remark. Measured, this list matches NEITHER positionally -- 3 of 71 against
+# the gene type and 4 of 71 against the chain index -- so the game applies it at
+# load and the shipped column is a placeholder. The name below is this
+# project's and is left as it was; which column it fills is a question for the
+# developer.
 [[entry]]
 index = 55
 name = "pet_genetics_discoverability_order"

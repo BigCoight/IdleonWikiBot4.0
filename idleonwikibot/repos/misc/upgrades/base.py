@@ -1,9 +1,16 @@
-"""The shared build for the three levelled-upgrade tables.
+"""The shared build for the four levelled-upgrade tables.
 
-`GrimoireUpg`, `ArcaneUpg` and `UpgradeVault` hold the same ten columns in the
-same order, so there is one loop and each subclass declares only its section and
-its model. Three repositories with the same body and the names changed means the
-same block of column comments written out three times.
+`GrimoireUpg`, `ArcaneUpg`, `ArmoryUpg` and `UpgradeVault` hold the same ten
+columns in the same order, so there is one loop and each subclass declares only
+its section and its model. Four repositories with the same body and the names
+changed means the same block of column comments written out four times.
+
+**The model is per table and the loop is shared.** Seven of the ten columns mean
+the same thing in all four, and three of them do not -- the developer's own
+notes call `ArcaneUpg` column 3 a cost type and `UpgradeVault` column 3 filler
+-- so each table brings its own subclass of `TieredUpgrade` and there is no
+default. A repository that forgets one fails on its first row rather than
+building every row with three columns missing.
 """
 
 from __future__ import annotations
@@ -17,8 +24,24 @@ from idleonwikibot.repos.base import Repository
 class TieredUpgradeRepo(Repository[TieredUpgrade]):
     """A levelled-upgrade table, keyed by the upgrade's name."""
 
-    #: The model to build each row with. `UpgradeVault` overrides it.
-    row_model: type[TieredUpgrade] = TieredUpgrade
+    #: The model to build each row with, declared by every subclass. No
+    #: default: the base names seven of the ten columns and the other three
+    #: differ per table, so a repository built with the base would silently
+    #: drop the three its own table answers.
+    row_model: type[TieredUpgrade]
+
+    @classmethod
+    def model_class(cls) -> type[TieredUpgrade]:
+        """The model this repository actually builds.
+
+        Overridden because the generic parameter cannot say it: every subclass
+        here inherits `Repository[TieredUpgrade]` and each builds a different
+        subclass of it. Anything asking the repository what its rows are --
+        the TypeScript export, the unnamed-column sweep -- would otherwise be
+        told the base, and the sweep would then attribute `GrimoireUpg`'s three
+        unanswered columns to all four tables.
+        """
+        return cls.row_model
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

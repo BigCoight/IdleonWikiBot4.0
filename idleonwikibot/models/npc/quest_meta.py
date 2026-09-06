@@ -27,15 +27,26 @@ class MainQuestLine(Model):
     * `x1` is a pair pushed into the dialogue system when a conversation
       starts; `x1[1]` sets the marker's height through `setYForImage`.
 
-    The two outer lists are about the NPC rather than about any one quest, so
-    they stay here. They are still `x1` and `x3`: what each *does* is now known,
-    and what to call them is not the same question -- see
-    `.claude/tasks/what-an-npcs-quest-marker-is-made-of.md`.
+    **One call site is enough where the site's own words name the value, and
+    the count is not the test.** `x1[1]` goes to `setYForImage`, so the game
+    itself says the value is a sprite's vertical position and the field is
+    named. `x3[0]` is compared to decide which `Qindicator` file is drawn, and
+    what indicator 6 means is recorded nowhere -- so the reading *"the index
+    past which this NPC is finished"* is ours rather than the game's, and it
+    stays a position and stays on the developer list.
     """
 
     npc: str
-    x1: list[Count] = at(0)
-    x2: list[Count] = at(1)
+    #: The pair the game pushes into the dialogue system when a conversation
+    #: starts. **The second element is passed to `setYForImage`** and sets how
+    #: far up the marker sprite is drawn; the first is pushed alongside it and
+    #: nothing observed reads it, so it is not called an X.
+    marker: list[Count] = at(0)
+    #: The dialogue indices that are main-story steps. An index here draws
+    #: `Qindicator2.png` above the NPC instead of the ordinary marker and marks
+    #: that entry in the journal with its own font and a `*`. Three call sites
+    #: agree, and `Quest.main_story` is this joined on the NPC and the index.
+    main_story: list[Count] = at(1)
     x3: list[Count] = at(2)
 
     class Meta:
@@ -43,7 +54,7 @@ class MainQuestLine(Model):
         match_on = "npc"
 
     def render(self) -> str:
-        return f"{self.npc}: {len(self.x2)} entries"
+        return f"{self.npc}: {len(self.main_story)} entries"
 
 
 class AccountWideQuest(Model):

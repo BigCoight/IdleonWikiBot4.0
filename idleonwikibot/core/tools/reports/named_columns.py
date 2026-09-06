@@ -62,6 +62,13 @@ PACKED: tuple[type[Model], ...] = (StampData, PostOfficeExtra, ChapterBonus, Sca
 #: models already use everywhere they document a field.
 EVIDENCE = "#:"
 
+#: How a field says its name came from the game's author rather than from our
+#: own reading. Written as prose so it reads in the source, and matched as a
+#: constant so the census can count it: **a name with an author behind it and a
+#: name somebody worked out are not worth the same**, and until this existed a
+#: reader could not tell them apart on the field.
+AUTHORED = "The developer's notes"
+
 
 @dataclass(frozen=True, slots=True)
 class NamedColumn:
@@ -81,6 +88,11 @@ class NamedColumn:
     @property
     def backed(self) -> bool:
         return bool(self.evidence)
+
+    @property
+    def authored(self) -> bool:
+        """Whether the evidence is the game's author rather than our reading."""
+        return AUTHORED in self.evidence
 
 
 def _comments(model: type[Model]) -> dict[str, str]:
@@ -176,6 +188,7 @@ def render(census: list[NamedColumn]) -> str:
     """The census as a markdown document, the unbacked names first."""
     backed = [one for one in census if one.backed]
     inherited = [one for one in census if not one.backed]
+    authored = [one for one in backed if one.authored]
     lines = [
         "# The names this project gave to the game's columns",
         "",
@@ -185,6 +198,13 @@ def render(census: list[NamedColumn]) -> str:
         f"**{len(census)} fields read a column by position**, so the game named "
         f"none of them. **{len(backed)}** say what the name rests on and "
         f"**{len(inherited)}** do not.",
+        "",
+        f"Of the {len(backed)}, **{len(authored)}** carry the game author's own "
+        f"words from `docs/developer-notes.md` and "
+        f"**{len(backed) - len(authored)}** carry this project's reading of the "
+        f"game's code or the wiki's tables. Both are evidence and they are not "
+        f"the same evidence, which is why the line is printed rather than "
+        f"ticked.",
         "",
         "An inherited name is not a wrong one. It is one nobody has checked, and",
         "it reads exactly like a measured one -- which is the whole reason this",
@@ -226,7 +246,11 @@ def main(argv: list[str] | None = None) -> int:
     args.out.write_text(render(census), encoding="utf-8")
 
     backed = sum(1 for one in census if one.backed)
-    print(f"{len(census)} names on positional columns, {backed} with evidence")
+    authored = sum(1 for one in census if one.authored)
+    print(
+        f"{len(census)} names on positional columns, {backed} with evidence, "
+        f"{authored} of them the author's own"
+    )
     print(f"written to {args.out}")
     return 0
 
