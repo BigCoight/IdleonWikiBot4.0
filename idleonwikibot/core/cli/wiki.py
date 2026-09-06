@@ -291,6 +291,12 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
 
     report = build_changelog(old, new, mode=mode)
     root = folder_of(args.exported_root / new.label, Tree.CHANGES)
+    # **Cleared before writing, not swept afterwards.** The tree is named for
+    # the newer build alone, so every comparison ending at this version writes
+    # here whatever it compared; a page this run does not produce would
+    # otherwise survive from the last one, in a directory the upload reads by
+    # listing.
+    cleared = changes.empty(root)
     changes.write_pair(root, old.label, new.label, mode)
     names = _names_for(new.label, args.sections_root)
     written = []
@@ -301,6 +307,12 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         written.append(where)
     print(f"{old.label} -> {new.label}: {len(written)} pages -> {root}")
     print(f"  compared using {mode}")
+    gone = sorted(set(cleared) - set(written))
+    if gone:
+        print(
+            f"  cleared {len(gone)} page(s) an earlier comparison left and this "
+            f"one does not produce: {', '.join(gone)}"
+        )
     for where in written:
         print(f"  {where}.txt -> {changes.page_title(new.label, where.rpartition('/')[2])}")
     return 0
@@ -527,6 +539,23 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
     if not tree_root.is_dir():
         wrote = "wiki" if tree is Tree.REPO else "wiki-changes"
         return fail(f"nothing written at {tree_root}; run `{wrote}` first")
+
+    if tree is Tree.CHANGES and changes.read_mode(tree_root) == AT_THE_TIME:
+        # **A patch note is about the game, and this tree is not.** Compared
+        # at-the-time, the two builds' artefacts were written by code months
+        # apart, so every model this project has changed in between reads as
+        # something the game did: on 1.20d -> 1.21 that is eleven whole pages,
+        # including all 232 bubbles and all 273 cards.
+        #
+        # Refused rather than warned. The mode is recorded in the tree itself
+        # and the reader of a published page has no way to know, so this is the
+        # last point at which anything can tell.
+        return fail(
+            f"{tree_root} was compared using {AT_THE_TIME}, so its pages report "
+            f"this project's own model changes as the game's. Re-derive both "
+            f"builds before publishing:\n"
+            f"    python -m idleonwikibot wiki-changes <old> {resolved.label}"
+        )
 
     pages = _written_pages(root, tree, resolved.label, args.only)
     hub = changes.hub_title(resolved.label) if tree is Tree.CHANGES else ""

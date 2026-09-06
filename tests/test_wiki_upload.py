@@ -19,6 +19,7 @@ from idleonwikibot.core.cli.common import api_for
 from idleonwikibot.core.diff import changelog, presentation
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
+from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
 from idleonwikibot.core.wiki import changes, client, handover, omit, trees, upload
 
 VERSION = "1.20d"
@@ -1155,3 +1156,98 @@ class _Holding:
 
     def edit(self, title: str, text: str, summary: str) -> None:
         raise AssertionError(f"a dry run wrote {title}")
+
+
+# ----------------------------------------------------------------------
+# a run owns its output directory
+
+
+class TestAClearedTree:
+    """A comparison's output is what that comparison produced, and nothing else.
+
+    The tree is named for the newer build alone, so every comparison ending at
+    a version writes into the same directory whatever it compared or how. A
+    page the last run wrote is overwritten only when this run happens to write
+    the same one, and `wiki-upload` reads the directory by listing it.
+    """
+
+    def test_pages_an_earlier_comparison_left_are_taken(self, tmp_path: Path) -> None:
+        root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
+        (root / "Worlds" / "2").mkdir(parents=True)
+        (root / "Worlds" / "2" / "BubbleRepo.txt").write_text("b", encoding="utf-8")
+        (root / "Cards").mkdir(parents=True)
+        (root / "Cards" / "CardRepo.txt").write_text("c", encoding="utf-8")
+
+        taken = changes.empty(root)
+
+        assert taken == ["Cards/CardRepo", "Worlds/2/BubbleRepo"]
+        assert list(root.rglob("*.txt")) == []
+
+    def test_the_directories_they_sat_in_go_with_them(self, tmp_path: Path) -> None:
+        # A category left standing and empty says a page is filed under it.
+        root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
+        (root / "Worlds" / "7").mkdir(parents=True)
+        (root / "Worlds" / "7" / "UpgradeRepo.txt").write_text("u", encoding="utf-8")
+
+        changes.empty(root)
+
+        assert not (root / "Worlds").exists()
+
+    def test_the_records_are_kept(self, tmp_path: Path) -> None:
+        # `_pair.json` the caller rewrites immediately; `_uploaded.json` is what
+        # was last published, and nothing regenerates it.
+        root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
+        root.mkdir(parents=True, exist_ok=True)
+        changes.write_pair(root, "1.20d", VERSION, REDERIVED)
+        (root / "_uploaded.json").write_text("{}", encoding="utf-8")
+
+        changes.empty(root)
+
+        assert (root / changes.PAIR).is_file()
+        assert (root / "_uploaded.json").is_file()
+
+    def test_a_tree_that_is_not_there_is_not_an_error(self, tmp_path: Path) -> None:
+        assert changes.empty(tmp_path / "nothing here") == []
+
+
+class TestAnAtTheTimeTreeIsNotPublished:
+    """Compared at-the-time, the two builds' artefacts were written by code
+    months apart, so every model this project changed in between reads as
+    something the game did. On 1.20d -> 1.21 that is eleven whole pages.
+    """
+
+    def test_the_upload_refuses_it(
+        self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root = trees.folder_of(changelog_written / VERSION, trees.Tree.CHANGES)
+        changes.write_pair(root, "1.20d", VERSION, AT_THE_TIME)
+        wrote = _Wrote()
+
+        code = _changes_run(monkeypatch, wrote, changelog_written)
+
+        # 2, the code `fail` gives every command: the arguments parsed and what
+        # they named is not fit to send.
+        assert code == 2
+        assert wrote.edits == []
+
+    def test_a_re_derived_tree_is_published(
+        self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # The gate is about the one mode, not about recording a mode at all.
+        root = trees.folder_of(changelog_written / VERSION, trees.Tree.CHANGES)
+        changes.write_pair(root, "1.20d", VERSION, REDERIVED)
+        wrote = _Wrote()
+
+        assert _changes_run(monkeypatch, wrote, changelog_written) == 0
+
+    def test_a_tree_recording_nothing_is_left_to_the_person(
+        self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A tree written before the record existed is a real case, and refusing
+        # it would refuse something that may be perfectly good. Not knowing is a
+        # different thing from knowing it is wrong.
+        root = trees.folder_of(changelog_written / VERSION, trees.Tree.CHANGES)
+        (root / changes.PAIR).unlink()
+        wrote = _Wrote()
+
+        assert _changes_run(monkeypatch, wrote, changelog_written) == 0

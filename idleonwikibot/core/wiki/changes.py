@@ -149,6 +149,60 @@ def write_pair(root: Path, old: str, new: str, mode: str) -> Path:
     return path
 
 
+def empty(root: Path) -> list[str]:
+    """Take every page a previous comparison left, so a run starts clean.
+
+    **A run's output is what that run produced, and nothing else.** The tree is
+    named for the *newer* build alone, so every comparison ending at 1.21 writes
+    into `1.21/wikitext/changes` whatever it compared or how -- and a page the
+    last run wrote is only overwritten when this run happens to write the same
+    one. A page it no longer produces used to survive, indefinitely, in a
+    directory `wiki-upload` reads by listing.
+
+    That is not hypothetical. `wiki-changes 1.20d 1.21 --at-the-time` writes 24
+    pages; re-derived, the same pair writes 13. The other 11 stayed on disk --
+    all 232 bubbles, all 273 cards, 400 items -- and an upload planned to
+    publish them as 1.21's news, when they are this project's own models moving.
+
+    The records are kept: `_pair.json` is rewritten by the caller immediately,
+    and `_uploaded.json` is what was last published, which nothing regenerates.
+
+    Returns:
+        The page names removed, in sorted order, so a run can say what it
+        cleared rather than doing it silently.
+    """
+    if not root.is_dir():
+        return []
+    taken = sorted(
+        str(path.relative_to(root).with_suffix("")).replace("\\", "/")
+        for path in root.rglob("*.txt")
+    )
+    for path in root.rglob("*.txt"):
+        path.unlink()
+    # Directories the pages sat in, emptied by the above. Deepest first, so a
+    # category holding only an emptied world goes too.
+    for path in sorted(root.rglob("*"), key=lambda one: -len(one.parts)):
+        if path.is_dir() and not any(path.iterdir()):
+            path.rmdir()
+    return taken
+
+
+def read_mode(root: Path) -> str | None:
+    """How the tree at `root` was compared, or None where nothing recorded it.
+
+    None for a tree written before the record existed, which is not the same as
+    a tree that recorded an answer -- the caller decides what to do about not
+    knowing, and refusing to publish is a different decision from refusing to
+    publish something known to be wrong.
+    """
+    path = root / PAIR
+    if not path.is_file():
+        return None
+    found = json.loads(path.read_text(encoding="utf-8"))
+    mode = found.get("compared")
+    return str(mode) if mode else None
+
+
 def read_pair(root: Path) -> tuple[str, str] | None:
     """The pair a written tree is of, or None where nothing recorded one.
 
