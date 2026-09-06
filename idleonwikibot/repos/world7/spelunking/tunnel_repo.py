@@ -59,7 +59,9 @@ class TunnelRepo(Repository[SpelunkingTunnel]):
                 SpelunkingTunnel(
                     index=index,
                     name=name,
-                    boss_depth=depths[index] if index < len(depths) else 0,
+                    boss_depth=(
+                        int(depths[index]) + 1 if index < len(depths) else 0
+                    ),
                     lore_bonus=lore[index] if index < len(lore) else "",
                     discoveries=found,
                 ),

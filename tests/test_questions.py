@@ -306,12 +306,14 @@ def test_a_grouping_level_is_unwrapped_before_a_column_is_sampled(
     #
     # `CardStuff` was this test's subject until the wiki's own `InfoCard`
     # settled what a card's two numbers are, which took the section out of the
-    # report entirely -- which is what the report is for.
+    # report entirely -- which is what the report is for. The same has since
+    # happened to five of this section's eight columns, on the headings
+    # `Spelunking` prints, so the first column still unnamed is position 4.
     write_section(project, "SpelunkRocks", [[["0", "1", "2", "3", "4", "5", "6"]]])
     columns = unnamed_columns("1.19", project / "sections")
     rocks = next(one for one in columns if one.section == "SpelunkRocks")
     assert rocks.width == 7
-    assert rocks.columns[0].sample == ["2"]
+    assert rocks.columns[0].sample == ["4"]
 
 
 def test_a_section_that_cannot_be_read_says_so_rather_than_sampling_nothing(
@@ -356,8 +358,18 @@ def test_a_column_holding_one_value_throughout_says_so_in_the_public_question(
     # answers "reserved" or "left over" in a word. Asked what it holds, they have
     # to go and look. The two are different questions and only one of them is
     # answerable quickly.
+    # The constant sits at position 4, which is the one column of this
+    # section the wiki does not name.
     write_section(
-        project, "SpelunkRocks", [[["a", "1", "0"], ["b", "2", "0"], ["c", "3", "0"]]]
+        project,
+        "SpelunkRocks",
+        [
+            [
+                ["a", "1", "2", "3", "0"],
+                ["b", "2", "3", "4", "0"],
+                ["c", "3", "4", "5", "0"],
+            ]
+        ],
     )
     columns = unnamed_columns("1.19", project / "sections")
     public = questions._unnamed_column_question(columns)

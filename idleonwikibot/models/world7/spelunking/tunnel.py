@@ -17,7 +17,13 @@ class SpelunkingTunnel(Model):
 
     index: Count
     name: DisplayText
-    #: The depth at which the tunnel's boss appears.
+    #: The depth at which the tunnel's boss appears, **counted as the game
+    #: counts it to a player**. The stored column is one less, and the game adds
+    #: the one back when it says so out loud:
+    #: ``"Lore_Boss_found_at_Depth_" + Math.round(Spelunky[7][tunnel] + 1)``.
+    #: The raw value is the internal depth index, which the game compares
+    #: against its own counter; publishing that under a heading reading *Depth*
+    #: would be off by one from everything a player is told.
     boss_depth: Count
     lore_bonus: DisplayText = ""
     #: The rocks this tunnel turns up, by name, from `DiscoveryRepo`.
