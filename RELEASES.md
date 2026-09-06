@@ -42,6 +42,49 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.66.0 — 2026-09-07
+
+**Format version 17 → 18.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- Every animation is now written at **two pixels to one**, nearest-neighbour,
+  which is the scale the wiki has held them at since 2024 and the bot has never
+  written. 718 GIFs on 1.21, 7,845 frames, **every 2x2 block one solid colour**
+  and every animation exactly twice its previous size on both axes.
+- The NPC animations are written at the same scale as the monsters. They are cut
+  by their own code and would otherwise have been the one folder in `images/`
+  still at one.
+- Frame counts, durations and byte-reproducibility are unmoved: 718 of 718
+  identical across two runs, and no animation gained or lost a frame.
+**The 2x was never a resize, which is why no script had one.** Measured over the
+2024 files on the wiki: every `Idle` and `Walking` frame is solid in 2x2 blocks
+and **every `Death` frame is not** -- their fade dissolves a single pixel at a
+time, which happens only where the art was already at two when the fade was
+composited over it. Nothing shipping can be read at that scale (0 of 18,454
+assets on 1.21, and 0 on each of the other 51 builds held), so nearest-neighbour
+doubling is the only route and that fade cannot be reproduced. Ours dissolves in
+blocks, and `animate.upscaled` says so.
+**The sizes do not match those files and are not meant to.** The 2024 script took
+one bounding box over a whole sheet and cropped width only per animation; ours
+crops both axes per animation and pads by a pixel. Twice our Candalight idle is
+88x96 against the wiki's 84x108. "Exactly twice what the bot wrote yesterday" is
+the check that can hold.
+- The game's substitution marks have a vocabulary in one module, `core/bonuses/marks.py`: eight of them, what each stands for, and which can never be a page value. `{` and `@` stay for the presentation layer.
+- `overrides/tables/readouts.toml` says what a mark on a particular row is worth, with the bundle expression quoted beside each entry. `ReadoutRepo` refuses one whose row has been renamed or whose sentence no longer has that mark, so a renumbered shop is caught rather than published against the wrong upgrade.
+- The spelunking shop's Cargo table gains `Filled`: the game's sentence with the numbers a page can carry put in, **beside** the raw `Description` and not instead of it. Six shop rows the wiki drew as `xx more amber` and `xx more resources` are gone; six rows now say their arithmetic, and nine readouts are recorded as unsayable with the reason.
+- A mark with no entry prints `?` rather than `x`. The game writes `x` after a multiplier itself, which is what produced the doubled letter.
+**The placeholder, and why `?`.** Measured on 1.21: six shop rows rendered a doubled `x` -- 18, 21, 22, 40, 49 and 65. `x` beside the game's own `x` cannot be told from it. The maintainer chose one placeholder for every mark and every section over dropping the clause, which on rows 40 and 43 would have left no sentence.
+**How `format` was measured.** The same capture exported with the old code and the new, into a scratch tree either side. Every one of the 797 existing files is byte-identical; five are added -- `list/Misc/ReadoutRepo.json`, `repo/Misc/ReadoutRepo.json`, `ts/data/ReadoutRepo.ts` and two model files. That is the whole of the change to the export: a new repository, and no field of an existing one moved. `Filled` is a wiki data page and not part of the export.
+**How `renderer` was measured.** Nothing under `core/logic/`, `core/extract/` or the deciphering path is touched, and the export diff above is additive only. `generated/exported/*/logic/` is written by the `logic` command, which reads none of the modules this branch changes.
+**Two rows where the survey note was wrong, and the maintainer ruled on both.**
+`Deep Pockets` (21) is not `1 + 7 x {%`: the bundle reads
+`1 + ShopUpgBonus(21, 0) * (GenINFO[70] + 1) / 150`, an unnamed live depth, so the
+sentence's own *"on Depth 7"* example cannot be reproduced from it.
+`Rope Subsidy` (22) has **no rule anywhere in the extracted logic** -- the only
+basis for filling it was that two other `}` rows in the same section are
+`1 + b/100`, and a section convention is not evidence for a row. Both are
+recorded as unsayable.
+**Three things the note's survey did not have.** There are **eight** marks, not six: `]` is real in `Owlz` (*"]x Faster"*) and `GuildBonuses` (*"] members or less"*), and `[` in `DungPlatforms`. `}` has **six** readings across 52 sections, not five -- the sixth is that in `TaskShopDesc` and `TaskDescriptions` it is **a name and not a number**, *"Unlocks recipe to craft Amarok }"*, which is what a generalised arithmetic rule would have written over. And the counts, re-taken over the sections the game ships in English: `{` 4,393, `}` 794, `$` 215, `#` 44, `^` 30, `~` 26.
+
 ## 4.65.0 — 2026-09-06
 
 - **A rock is one thing and a tunnel is another**, so each fills its own Cargo
