@@ -15,6 +15,11 @@ class SpelunkingUpgrade(Model):
     ``9.5 ** column`` and ``6.3 ** tier``, so a shop laid out differently is a
     shop priced differently.
 
+    ``unlocked_by`` is a **position in this same table**, not a count.
+    ``ShopUpgVisible`` reads ``save.Spelunk[5][SpelunkUpg[t][6]]``, so it is the
+    upgrade that has to be owned before this one is on offer. The first upgrade
+    is visible unconditionally and its field says nothing.
+
     **The tier is read, not counted.** It is not the order the rows are stored
     in: column 4 holds upgrades 12, 13 and 14 and draws them 12, 14, 13. Reading
     it reproduces every unlock price the wiki's hand-written table printed, all
@@ -27,7 +32,7 @@ class SpelunkingUpgrade(Model):
     max_level: Count = at(3)
     bonus_per_level: Count = at(4)
     x1: Count = at(5)
-    required_upgrades: Count = at(6)
+    unlocked_by: Count = at(6)
     column: Count = at(7)
     tier: Count = at(8)
     x3: Count = at(9)

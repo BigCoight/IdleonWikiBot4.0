@@ -948,6 +948,12 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     wants the sentence whole and a page that wants the parts both get what they
     need.
 
+    ``unlockedBy`` is **which upgrade has to be owned first**, by the same
+    number the page puts on the pictures. The game holds it as a position in its
+    own table, counted from 0, and ``ShopUpgVisible`` looks the save up at that
+    position -- so it is one upgrade, not a count of them. The first upgrade is
+    visible unconditionally and gets nothing.
+
     ``totalBonus`` is split off rather than dropped. It is the game's own live
     readout -- *"Total Bonus:+$ POW"* -- which says nothing without a save
     behind it, and the wiki has never printed one. Splitting it keeps every word
@@ -972,7 +978,7 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "costBase": _whole(one.cost_base),
                 "costIncrement": _whole(one.cost_increment),
                 "maxLevel": _whole(one.max_level),
-                "requiredUpgrades": _whole(one.required_upgrades),
+                "unlockedBy": "" if order == 1 else int(one.unlocked_by) + 1,
             }
         )
     return rows

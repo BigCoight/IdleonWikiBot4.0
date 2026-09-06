@@ -33,11 +33,22 @@ about the upgrade.
 <code>CostBase</code> and <code>CostIncrement</code> stay beside them because
 they are the two numbers the game's own row holds.
 
+=== UnlockedBy is one upgrade, not a count ===
+It is '''which''' upgrade has to be owned before this one is on offer, by the
+number the page puts on the pictures. The game holds a position in its own
+table and <code>ShopUpgVisible</code> looks the save up at that position. The
+hand-written table read it as a count and printed it one too low on every row
+but the first, and four too low on two of them.
+
+The first upgrade is visible unconditionally and gets nothing.
+
 === Description ===
 The game's own sentence, marks and all. <code>{</code> is where the per-level
-bonus goes and <code>@</code> is a line break;
-[[Template:SpelunkingShopTable/Row]] puts them in, because doing it here would
-mean a page that wants the sentence whole could not have it.
+bonus goes, <code>@</code> is a line break, and <code>$</code>, <code>#</code>,
+<code>^</code>, <code>~</code> and <code>}</code> are numbers only a running
+game has — your current total, your current chance. [[Module:Spelunking]] puts
+them in, because doing it here would mean a page that wants the sentence whole
+could not have it.
 
 === Cargo Declare ===
 {{#cargo_declare:_table=SpelunkingShop
@@ -54,7 +65,7 @@ mean a page that wants the sentence whole could not have it.
  |CostBase=Float
  |CostIncrement=Float
  |MaxLevel=Integer
- |RequiredUpgrades=Integer
+ |UnlockedBy=Integer
 }}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingShop
  |Name={{{name|}}}
  |NameKey={{{nameKey|}}}
@@ -69,5 +80,5 @@ mean a page that wants the sentence whole could not have it.
  |CostBase={{{costBase|}}}
  |CostIncrement={{{costIncrement|}}}
  |MaxLevel={{{maxLevel|}}}
- |RequiredUpgrades={{{requiredUpgrades|}}}
+ |UnlockedBy={{{unlockedBy|}}}
 }}</includeonly>

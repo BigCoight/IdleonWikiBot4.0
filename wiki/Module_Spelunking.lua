@@ -98,7 +98,7 @@ function p.store(frame)
             '|costBase=', value(one.costBase),
             '|costIncrement=', value(one.costIncrement),
             '|maxLevel=', value(one.maxLevel),
-            '|requiredUpgrades=', value(one.requiredUpgrades),
+            '|unlockedBy=', value(one.unlockedBy),
             '}}',
         })
     end
@@ -279,7 +279,7 @@ end
 function p.shop(frame)
     local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingShop',
         'Name,Ordering,ShopColumn,Description,BonusPerLevel,UnlockCost,LevelCost,'
-        .. 'CostIncrement,MaxLevel,RequiredUpgrades',
+        .. 'CostIncrement,MaxLevel,UnlockedBy',
         { orderBy = 'ShopColumn, Ordering', limit = frame.args.limit or '200' })
     if not ok or not rows or #rows == 0 then return '' end
 
@@ -312,7 +312,7 @@ function p.shop(frame)
         -- break it already writes a space either side of.
         local said = (row.Description or '')
             :gsub('{', "'''(" .. tostring(row.BonusPerLevel or '') .. "/Lvl)'''")
-            :gsub('[%$#%^]', 'x')
+            :gsub('[%$#%^~}]', 'x')
             :gsub('@', '')
         local most = tonumber(row.MaxLevel) or 0
         out[#out + 1] = '|-'
@@ -325,7 +325,7 @@ function p.shop(frame)
             "<br>'''Increment: ''' ", tostring(row.CostIncrement or ''), 'x',
             '||', most >= 99999 and '&mdash;'
                 or ('{{Numdisplay|' .. tostring(row.MaxLevel or '') .. '}}'),
-            '||', tostring(row.RequiredUpgrades or ''),
+            '||', tostring(row.UnlockedBy or ''),
         })
     end
     out[#out + 1] = '|}'
