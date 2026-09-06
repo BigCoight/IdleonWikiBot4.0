@@ -33,9 +33,11 @@ from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive, LabelConflict
 from idleonwikibot.core.store.capture import CaptureError, GameInputs, capture, identify
 from idleonwikibot.core.store.naming import CannotName, derive
+from idleonwikibot.core.store.rederived_build import part_builds
 from idleonwikibot.core.store.rederived_cache import (
     REDERIVED,
     NotOurs,
+    is_entry,
     remove_superseded,
     superseded,
 )
@@ -350,19 +352,30 @@ def run_rederived(args: argparse.Namespace) -> int:
         print(f"No re-derivation cache at {root}. Nothing has been re-derived here.")
         return 0
 
-    entries = sorted(one for one in root.iterdir() if one.is_dir())
+    entries = sorted(one for one in root.iterdir() if is_entry(one))
     stale = dict(superseded(root))
     print(f"{'bundle':<14} {'size':>10}  state")
     for work in entries:
-        size = sum(f.stat().st_size for f in work.rglob("*") if f.is_file())
         state = stale.get(work, "usable")
-        print(f"{work.name:<14} {size / 1e6:>7.1f} MB  {state}")
-    total = sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
+        print(f"{work.name:<14} {_size(work) / 1e6:>7.1f} MB  {state}")
+    # Over the entries and not over the root: a run's unfinished workings sit
+    # beside them, and counting those here would report bytes as cache that no
+    # prune will ever take out.
+    total = sum(_size(work) for work in entries)
     print()
     print(
         f"{len(entries)} entr(y/ies), {total / 1e6:.1f} MB; "
         f"{len(stale)} of them cannot be served"
     )
+
+    # Listed and never removed: a build takes the entry's name by rename only
+    # when it is whole, so a run that died left one of these, and the pid in the
+    # name may belong to a run still going. `part_builds` carries that rule.
+    unfinished = part_builds(root)
+    if unfinished:
+        print()
+    for work in unfinished:
+        print(f"{work.name:<32} {_size(work) / 1e6:>7.1f} MB  unfinished, serves nobody")
 
     if not args.prune:
         if stale:
@@ -372,7 +385,12 @@ def run_rederived(args: argparse.Namespace) -> int:
         gone = remove_superseded(root, progress=lambda line: print(f"  {line}"))
     except NotOurs as error:
         return fail(error)
-    left = sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
+    left = sum(_size(work) for work in root.iterdir() if is_entry(work))
     print(f"{gone.render()} across {len(gone.entries)} entr(y/ies)")
     print(f"{total / 1e6:.1f} MB -> {left / 1e6:.1f} MB")
     return 0
+
+
+def _size(work: Path) -> int:
+    """How many bytes one directory holds."""
+    return sum(one.stat().st_size for one in work.rglob("*") if one.is_file())

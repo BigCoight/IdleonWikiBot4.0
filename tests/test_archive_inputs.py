@@ -1001,14 +1001,19 @@ def at_counters(monkeypatch: pytest.MonkeyPatch, shape: int, renderer: int) -> N
 
 
 def without_the_pipeline(monkeypatch: pytest.MonkeyPatch) -> list[Path]:
-    """Record which directories the pipeline was asked to build, and build none."""
+    """Record which entry the pipeline was asked to rebuild, and build none.
+
+    The entry, not the directory: a build happens in a sibling and takes the
+    entry's name by rename once it is whole, so what the pipeline is handed is
+    never the entry itself. Which capture was rebuilt is the subject here.
+    """
     built: list[Path] = []
 
     def record(
-        archive: Archive, entry: VersionEntry, work: Path, progress: object
+        archive: Archive, entry: VersionEntry, into: Path, progress: object
     ) -> None:
-        built.append(work)
-        work.mkdir(parents=True, exist_ok=True)
+        built.append(into.with_name(into.name.split(".", 1)[0]))
+        into.mkdir(parents=True, exist_ok=True)
 
     monkeypatch.setattr("idleonwikibot.core.store.rederive._run_pipeline", record)
     return built
