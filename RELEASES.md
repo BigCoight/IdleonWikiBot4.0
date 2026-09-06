@@ -42,6 +42,36 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.64.0 — 2026-09-06
+
+**Format version 16 → 17.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- **The game's author's own notes are transcribed onto the models, and question 3
+  falls from 171 columns across 47 tables to 103 across 33.** Sixty-eight
+  columns answered: 66 from the document and 2 from what task 98 had already
+  read but never named.
+- **Question 10 falls from 68 rows to 11.** The author writes out `exponent`,
+  `linear` and `step` as formulas, so `models/formula.py` knows them and
+  `ButtonTasks` carries a `Scaling` like every other curve in the game. Two of
+  the three turn out to be curves it already had: `linear` is `bigBase` and
+  `step` is `intervalAdd`.
+- **`TieredUpgrade` is one model over four tables and the author answers them
+  differently**, so the three columns they disagree on move to a subclass per
+  table -- `Cost TYPE` in `ArcaneUpg` and `ArmoryUpg`, `Filler` in
+  `UpgradeVault`, and `GrimoireUpg` keeps positions because the document does
+  not cover it.
+- **Two names were the rule that reads them rather than what the row is.**
+  `Research[32]` was `UpgCost` and is the order the sushi upgrades are listed
+  in; `Research[43]` was `ArmoryUpgCost` and is the Royal Armory's. Both are
+  corroborated by being permutations against tables of exactly the right size.
+  `Spelunky[26]` is newly named, and `evidence = "developer"` is a fourth kind
+  -- the only one that may correct a `rule`.
+- **`Titans` columns 5 to 8 are unchanged and the reason is on the model.** The
+  author says they were meant for elemental resistance and then that they do not
+  remember, which is not an answer; all four are `1` on all 35 rows.
+- **`named-columns.md` now counts the author's words apart from ours**: 543
+  names on positional columns, 135 with evidence, 68 of them authored.
+
 ## 4.63.0 — 2026-09-06
 
 **Format version 15 → 16.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
