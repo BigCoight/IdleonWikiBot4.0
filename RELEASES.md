@@ -42,6 +42,163 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.63.0 — 2026-09-06
+
+**Format version 15 → 16.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- **618 names confirmed against 196, and the queue's first 3 rejections.** 383
+  save slots where the game reads the container and a shipped table at one index
+  and a real save is *exactly* as long as that table, and 39 more where the
+  game's own name for the function or rule a slot lives in shares a word with a
+  name transcribed from a cloud save.
+- **The 0.9 band no longer claims two names agreed.** It is documented as "two
+  independent routes agree" and 762 of its 763 rows had exactly one route that
+  produced a name; the corroborating route reached the row and said nothing. The
+  band now says what happened, and a save's length says "exactly as long as the
+  table" or "long enough, with 66 spare, and worth nothing beyond that".
+- **Three names at 0.9 were wrong, and a reader could not have told.**
+  `save.StampLevelMAX[0]` was proposed as "+{ Base Damage" -- a real string from
+  the right table at the right index, on a slot holding a whole stamp book. A
+  table whose rows differ in width is a table of groups and has no name column,
+  and is refused as a source of names.
+- **`Meta.leaf` removed** -- the key, `Model.is_leaf()`, and all 27 declarations
+  across 26 models. 15 of the 27 have a `render()` that drops at least one field,
+  so it could never have been wired up as declared, and `SAID` already does the
+  half that works. Declaring it now raises.
+- **Every one of a stamp's thirteen values is named from the game's own cost
+  function.** `material_cost_exponent` and `coin_cost_exponent` were the *base*
+  of a power rather than its exponent; `start_value` is the material cost's
+  multiplicand; `i10` indexes `save.Lv0` and governs over-levelling; `i12` is a
+  pixel offset on one drawn line.
+- **New report `named-columns.md`**: 458 names this project gave to positions in
+  the game's data, and how many say what they rest on. 64 today.
+- **Question 3 re-measured at 175 columns across 47 tables**, and 33 of them hold
+  the same value in every row -- said beside the position, because "reserved" or
+  "left over" is a one-word answer and "what does it hold" is not.
+- A command that needs a re-derived comparison now does the re-derivation,
+  says so, and carries on. `changelog`, `update` and the app join
+  `wiki-changes`; 1.21's changelog previously named its own defect, printed the
+  command that fixes it, and published the distorted numbers underneath.
+- `changelog --rederive` inverts to `changelog --at-the-time`, the name
+  `wiki-changes` already uses, and `--rebuild` comes across with it. `update`
+  takes `--at-the-time` too. Both modes are still reachable and every run says
+  which of the two it answered.
+- Whether a capture is behind is now one rule, `store.rederive.behind`, asked of
+  what this code writes and on **both** counters. The three surfaces disagreed:
+  `wiki-changes` asked the format against the current one, `changelog` compared
+  the two captures' renderers to each other, and `update` and the app asked
+  nothing.
+- The app builds the comparison you opened, showing the reason and a live
+  progress bar, and every later view of that pair is immediate. It runs the real
+  `changelog` command through the app's own runner rather than the pipeline, so
+  it holds the one-run-at-a-time lock and is recorded in the run log. Both the
+  index and each repository page now say which of the two questions their
+  numbers answer.
+- A cache entry no run can serve is removed by the rule that identified it,
+  **file by file and never a directory whole**, and the run says what it removed
+  -- two measured rebuilds each reported `removed 1,186 files, 126.7 MB`. A link
+  anywhere under an entry stops the removal rather than being followed.
+- New `archive rederived`, which lists the re-derivation cache with the counters
+  that made each entry, and `--prune`, which removes every superseded one
+  without re-deriving anything. On 2026-09-06 the cache held **9 entries at
+  1,008.8 MB, 7 of them (755.1 MB) unservable** -- at formats 6, 12 and 13
+  against a current 15.
+- `store/rederive.py` grew from 337 lines to 565 and holds two subjects, so the
+  second one is now `store/rederived_cache.py`: what a previous re-derivation
+  left on disk and whether this code can use it. **333 and 272 lines**, both
+  under the cap. The new module never starts a pipeline, which is what makes it
+  safe to ask from a web request.
+- **Measured 2026-09-06.** One re-derivation is **144.2 s** (extracting 108.1,
+  exporting 11.9, deciphering 24.1) and 124 MB; a pair is ~288 s. The same pair
+  from the cache is **0.003 s**, against the 2.2-3.6 s `build_changelog` already
+  spends. A second consecutive `changelog 1.20d 1.21` took **4.0 s** and both
+  sides said they read the cache.
+- The bot can now set a subject's presentation pages up itself. `wiki-pages`
+  creates the modules and templates in `wiki/` that make the wiki read a
+  subject's Cargo data, so the once-per-subject paste is a command rather than
+  fifty-five files by hand. **Created, never edited**: a page already on the
+  wiki is reported and left alone, because after the first write it belongs to
+  whoever maintains it. `--overwrite` rewrites one anyway, for a template still
+  being designed, and prints the diff of what it would replace first.
+- `wiki-edit-once` edits **one article, once**, to swap a hand-written table for
+  a call to the generated one. It writes no marker and records no ownership, so
+  the article stays its editors'; it takes one page and one file and there is no
+  way to give it a list. It refuses a page the bot already owns, a page that is
+  not there, and a file that would blank one.
+- How much of a page the project claims is now one thing rather than two.
+  `Ownership` names the three that are real -- **owned** (marked, rewritten every
+  run), **created** (marked, written once) and **handed over** (unmarked, written
+  once, then somebody's) -- and the marker follows from it. The fourth
+  combination, unmarked and rewritten, is a page claimed without saying so and no
+  caller can ask for it.
+- A handed-over page carries no marker, so the marker guard cannot be what stops
+  an article being rewritten from `wiki/`. The bound is the namespace: nothing
+  outside `Template:`, `Module:` and `Data:` may be named there, checked against
+  the real folder rather than a fixture.
+- `wiki/_pages.json` names each file's page, because a filename cannot be turned
+  back into a title -- `_` stands for a colon, a slash or a space depending on
+  where it falls. A test holds the manifest and the folder in step both ways.
+- `credentials_home()` says it returns a file rather than the directory holding
+  one. Read as a folder it produces `credentials.toml\credentials.toml`.
+- `tests/test_npcs.py` read two builds at once: the NPC sprite sheet came from
+  "the newest capture that still has its pak" and the dialogue rows were pinned
+  to `1.20d`. Capturing 1.21 turned `main` red on `Wavey_Wayne`, 1.21's new NPC,
+  who has a sprite and a dialogue row and was extracted correctly on both sides.
+  Both halves now name one build, in one module-level constant.
+- The assertion is untouched. `questDisp` is still the one animation allowed to
+  match no row, and the test still goes red on a sheet carrying a name no
+  dialogue table has -- shown by giving it an invented `Nobody_Home`.
+- **The sweep, which is the deliverable.** Of **37 tests whose colour depends on
+  this checkout's own data**, **35 name a build and do not follow the archive**,
+  **1** parametrises over every archived capture and names each in its own test
+  id (`test_export.py`'s registry check, deliberate and marked `archive`), and
+  **1** did both -- this one. **There is no second instance.** Task 77 swept 170
+  tests that named *no* build; a test naming one in half of itself is the shape
+  that sweep could not see.
+- **Measured 2026-09-06**, all four pairings of the two builds. 1.21's sheet has
+  **122** animations and 1.20d's **121**; 1.21's dialogue tables have **123**
+  rows and 1.20d's **122**. Sheet and rows from the same build pass either way
+  round -- which is what says the fix is *the halves agree* rather than *1.21
+  specifically*. The mixed pairing the code produced fails; **the other mixed
+  pairing passes and should not**, so an NPC the game had dropped would have
+  gone unreported. Only one of the two ways to disagree was ever loud.
+- **A comparison empties its output directory before it writes.** The changes
+  tree is named for the newer build alone, so every comparison ending at 1.21
+  writes into `1.21/wikitext/changes` whatever it compared or how — and
+  `run_wiki_changes` only ever wrote. A page the previous run produced and this
+  one does not survived indefinitely.
+- **Eleven stale pages were one command from being published as 1.21's news.**
+  An at-the-time run of 1.20d → 1.21 left 24 pages; the re-derived run of the
+  same pair produced 13 and overwrote those, leaving 11. They were `Bubble` (all
+  232 rows), `Card` (all 273), `Item` (400), `Talent Tree`, `Arcade Bonus`,
+  `Guild Bonus`, `Post Office Upgrades`, `Chapter`, `Bonus`, `Gem Shop` and
+  `Dungeon Passive` — **precisely the repositories tasks 79 and 83 converted.**
+  This project's own model work, wearing the game's clothes.
+- `changes.empty(root)` takes every page and the directories they sat in before
+  the run writes, and **returns what it took so the run says so**. `_pair.json`
+  the caller rewrites immediately; `_uploaded.json` is what was last published
+  and nothing regenerates it, so both are kept.
+- **An at-the-time tree is refused at upload**, from the mode `_pair.json`
+  already records. Refused rather than warned: the mode is knowable here and
+  invisible to a reader of the published page. **A tree recording no mode is
+  still published**, because not knowing is not the same as knowing it is wrong.
+- Five of the eight columns on a spelunking rock have names now, taken from the
+  headings the wiki's own `Spelunking` tables print and checked against every
+  rock both sides carry: `x1` is **Health** (89/89), `x4` is **Minimum Depth To
+  Spawn** (89/89), `value` is **Amber Amount Multiplier** (88/89), `x3` is **POW
+  Requirement Multi** (8/8 -- the page prints an em dash on the other 107), and
+  `x5` is **the tunnel's POW factor**, one per tunnel. `chance` becomes
+  `pow_base`: it is not the POW requirement on its own, but `pow_base x 100 x
+  the tunnel's factor` reproduces the wiki's figure on all 89.
+- `x2` keeps its neutral name. It is 0 on 104 rocks and 1 on 11, and nothing
+  says what it selects.
+- **A tunnel's boss depth is the depth the game tells a player**, which is one
+  more than the column holds. The game does the adding itself --
+  `"Lore_Boss_found_at_Depth_" + Math.round(Spelunky[7][tunnel] + 1)` -- and
+  compares the raw value against its own depth counter, so the stored number is
+  an index and publishing it under a heading reading *Depth* was off by one
+  everywhere. All nine depths the wiki publishes now agree exactly.
+
 ## 4.62.0 — 2026-09-06
 
 **Format version 14 → 15.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.

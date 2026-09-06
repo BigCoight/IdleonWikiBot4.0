@@ -3,18 +3,18 @@
 # table would declare this installable, which it is not. See RELEASES.md.
 
 [tool.idleonwikibot]
-version = "4.62.0"
+version = "4.63.0"
 # Bumped only when the shape of the exported data changes. Stamped into every
 # capture's index.json entry so a comparison across a change of shape can say so
 # rather than reporting our own models as the game's. Decision 96.
-format_version = 15
+format_version = 16
 # Bumped whenever the deciphered logic's *text* changes for reasons that are
 # ours -- a rewrite rule, a layout change, a new annotation. The archive stores
 # rendered text, so a change here makes every stored rule read as changed;
 # 1.20b -> 1.20c reported 247 changed rules against a true 20 for exactly that
 # reason. `format_version` cannot cover it: a pure renderer change alters no
 # exported key, so it ships without a format bump and nothing notices.
-renderer_version = 3
+renderer_version = 4
 
 [tool.ruff]
 line-length = 90
