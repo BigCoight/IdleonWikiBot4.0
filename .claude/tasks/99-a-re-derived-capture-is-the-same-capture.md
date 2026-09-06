@@ -1,0 +1,107 @@
+# Task 99 — A re-derived capture is the same capture
+
+**Absorbs Task 96 and Task 97** (decision 94). Both briefs stay at
+`.claude/tasks/done/` and their measurements are carried here; **read them
+both.**
+
+Task 88 made every surface re-derive on demand, and every one of those surfaces
+now rests on a promise nobody has checked: **that re-deriving a bundle twice
+gives the same answer.** It does not, in two independent ways, and one test
+covers both.
+
+**Everything below was measured 2026-09-06. Re-take it.**
+
+## Fault one — the text is not deterministic
+
+Re-deriving 1.20d three times, identical code over the identical archived
+bundle:
+
+| run | `rules.json` | bytes |
+| --- | --- | ---: |
+| first | `37a9ca3d67e0d1f6` | 887,995 |
+| second | `37a9ca3d67e0d1f6` | 887,995 |
+| third | **`921f8584781e85df`** | 887,995 |
+
+Same byte count. **One rule of 1,497 differs** — `DungAction.SwitchActivated` —
+and two hoisted temporaries of equal length swap which value they take:
+
+```
+run A   ..._value  = ... == 25          run B   ..._value  = ... == 14
+        ..._value2 = ... == 14                  ..._value2 = ... == 25
+```
+
+`921f8584…` is also what the main checkout's cache has held for weeks, written
+by different code. **The same code produces both outputs.**
+
+The suspect is located: `core/logic/simplify_hoists.py`, `_repeated_reads` ends
+`sorted(found, key=len, reverse=True)` — **not a total order.** Two units of the
+same length keep arrival order, and these two are the same length.
+
+## Fault two — an entry can be written by two runs at once
+
+`core/app/runner.py` holds one run at a time and **that lock is the app's
+alone**. A `changelog` typed in a terminal neither takes it nor is seen by it.
+Observed: a terminal `--rebuild` removed the entry, the app found none, started
+its own, and **both processes extracted, exported and deciphered into the same
+directory.**
+
+Nothing detects the result. `_complete` sees four artefacts, `_stale` sees a
+stamp with the right counters, and a mixed entry is served as though one run
+made it. A torn read is possible too.
+
+**Task 88 made this the ordinary case** — run it in a terminal, watch the app —
+rather than something only two terminals could do.
+
+## Why they are one task
+
+They are the same guarantee from two directions, and **one test proves or
+disproves both**: re-derive one bundle twice and compare the bytes — serially,
+then with a second run racing it. A worker fixing the sort would be chasing
+ghosts if the race were still live underneath; a worker fixing the race would
+call it done on output that still differs run to run.
+
+They are also both invisible in exactly the same way. The archive stores
+deciphered logic as **text**, and a changelog counts differences in that text.
+Either fault reports a rule as changed when the game did not change it — **the
+distortion re-derivation exists to remove, arriving from inside re-derivation.**
+
+## What the two briefs already propose
+
+Neither is a blank page; both were left with a first step.
+
+- **Fault one:** make the sort a total order (`key=(len(one), one)`) and
+  re-derive 1.20d twice. If they then agree, the ordering was the only
+  non-determinism reaching the text. **This is a renderer change** and needs a
+  `renderer:` bump, which puts every archived capture behind and makes the next
+  comparison re-derive both sides once.
+- **Fault two:** build into `<hash>.building-<pid>` and rename into place when
+  whole. A rename within one filesystem is cheap even at 124 MB, no reader sees
+  a half-written entry, and a run that dies leaves something obviously not an
+  entry rather than a plausible one. `_remove_entry` already exists to clear
+  what the rename replaces. **An exclusive lock is the other option and is
+  worse**: the second run would have to wait five minutes or refuse, and
+  refusing is what the page is trying not to do.
+
+## Acceptance
+
+- **One bundle re-derived twice is byte-identical**, run serially — and not
+  three times to be lucky; say how many runs you did.
+- **The same, with a second run racing it.** This is the test the merge exists
+  for.
+- **`DungAction.SwitchActivated` comes out the same every time**, shown.
+- **Whether the sort was the only non-determinism reaching the text**, answered
+  from measurement rather than assumed. If it was not, say what else is.
+- **A partly-written entry is never served.** Show a killed run leaving
+  something no reader mistakes for an entry.
+- **`renderer:` measured and declared** if the rendered text moves — it almost
+  certainly does, and that is expected, not a problem to avoid.
+- Tests, `ruff`, `mypy --strict` clean; test count has not fallen.
+
+## If you need more
+
+`.claude/tasks/done/96-one-rule-in-1497-is-not-reproducible.md` has the three
+hashes, the differing rule and the reasoning about which structures in
+`simplify_hoists` could and could not be the source.
+`.claude/tasks/done/97-two-runs-can-build-one-cache-entry-at-once.md` has the
+observation and why a lock is the worse fix. `core/store/rederive.py` holds
+`_run_pipeline`, `_complete`, `_stale` and `_remove_entry`.

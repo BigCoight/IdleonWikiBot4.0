@@ -7,7 +7,7 @@
 | **Document** | [`docs/developer-notes.md`](../../docs/developer-notes.md) — the developer's own words, verbatim |
 | **Model** | **Opus** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready.** Take a worktree. |
+| **Status** | **Ready.** Take a worktree. **Absorbs Task 98.** |
 
 **Why this model.** Most of it is transcription, and transcription is not where
 this goes wrong. It goes wrong at the three or four places where the document is
@@ -38,7 +38,11 @@ cost of leaving 173 columns as `x1`. This is the author answering, and it is
    from where it stops or from a neighbouring table's shape.
 4. **This is not a naming sweep.** Task 86 was, and it is done. Rename only what
    the document names, and cite it on every field you touch.
-5. **Check the name against the values.** A column the developer calls `Max LV`
+5. **`MainQuests` is task 98's half and the document does not cover it.** It
+   asks the same question from the other side: is one call site enough evidence
+   to name a field? `x2` had three and was named; `x3[0]` and `x1[1]` have one
+   each. Answer it once and apply it both ways.
+6. **Check the name against the values.** A column the developer calls `Max LV`
    that holds `0` in every row is a finding worth reporting, not a name to take
    quietly.
 

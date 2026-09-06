@@ -1,5 +1,11 @@
 # Task 93 — The developer answered
 
+**Absorbs Task 98** (decision 94), whose brief stays at
+`.claude/tasks/done/98-what-an-npcs-quest-marker-is-made-of.md`. It is the same
+question this task exists to answer -- *is this evidence enough to name a field*
+-- asked of `MainQuests`, whose columns 0, 1 and 2 are on the very list this task
+shrinks and which the developer's document does **not** cover.
+
 The maintainer supplied the game's developer's own notes on their tables,
 2026-09-06. Saved verbatim at **`docs/developer-notes.md`** with a header saying
 what it is and where it is thin.
@@ -76,6 +82,36 @@ fills its breed-difficulty from.
   either `ButtonTasks` folds into `Scaling` now, or say why it still does not.
 - **Check the six extra tables** against what we hold.
 
+## The part the document does not answer — `MainQuests`
+
+`MainQuests` gives each NPC three lists, and question 3 asks about columns 0, 1
+and 2. **The developer's notes do not mention it.** Task 98 read the 1.21 bundle
+and established what all three are *for*, which is not the same as knowing what
+to call two of them:
+
+- **`x2`** is named `main_story`, because the game's use is unambiguous — the
+  index draws `Qindicator2.png` and marks the journal entry. **Three call sites
+  agree.**
+- **`x3[0]`** would be *"the dialogue index past which this NPC's marker means
+  finished"*, from **one** call site.
+- **`x1[1]`** is passed to `setYForImage` for the marker sprite — *"how far up
+  the marker is drawn"* — from **one** call site. `x1[0]` is pushed alongside it
+  and nothing observed reads it further.
+
+98 left both neutral and put the evidence in the model's docstring rather than
+invent two names that would then look as settled as `main_story`.
+
+**The question is whether one call site is enough**, and it is the same question
+as declining a name the document offers that the values disagree with. Answer it
+once, for both. If one site is enough, these describe the *NPC's marker* rather
+than any quest and belong on the NPC — `MainQuestRepo` exists only to hold them
+once `x2` is carried. If it is not, they go on the developer list, which already
+asks about columns nobody has read.
+
+`Qindicator` sprites run `Qindicator0.png` to `Qindicator6.png`, and **which
+number means what is itself unrecorded** — that would settle most of this and is
+worth one line on the list either way.
+
 ## What must not happen
 
 - **No inference from a neighbouring entry.** The document is incomplete and
@@ -96,6 +132,9 @@ fills its breed-difficulty from.
 - **`filler` distinguished from unknown**, shown on a field of each.
 - **`Titans` 5–8 unchanged**, and the reason recorded where the next reader
   meets it.
+- **`MainQuests` answered**: one call site is enough evidence or it is not, said
+  once and applied to `x3[0]` and `x1[1]` both. Whichever way, `x2` stays
+  `main_story` and the evidence stays in the docstring.
 - `format` measured — renaming a field moves the export. Tests, `ruff`,
   `mypy --strict` clean; test count has not fallen.
 
