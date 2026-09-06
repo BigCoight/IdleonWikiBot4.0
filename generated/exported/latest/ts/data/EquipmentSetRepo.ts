@@ -1,4 +1,5 @@
 import { EquipmentSetModel } from '../model/equipmentSetModel';
+import { GameText } from '../model/gameText';
 
 export class EquipmentSetBase { constructor(public index: number, public data: EquipmentSetModel) { } }
 
@@ -26,8 +27,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 1,
             "weaponsRequired": 0,
             "bonusValue": 60,
-            "description": "+{% Mining and Chopping Efficiency",
-            "descriptionWide": "+{% Mining and Chopping Efficiency"
+            "description": new GameText("+{%_Mining_and|Chopping_Efficiency"),
+            "descriptionWide": new GameText("+{%_Mining_and_Chopping|Efficiency")
         }),
         new EquipmentSetBase(1, <EquipmentSetModel>{
             "name": "IRON_SET",
@@ -48,8 +49,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 1,
             "weaponsRequired": 0,
             "bonusValue": 25,
-            "description": "+{% Class EXP Gain",
-            "descriptionWide": "+{% Class EXP Gain"
+            "description": new GameText("+{%_Class_EXP_Gain"),
+            "descriptionWide": new GameText("+{%_Class_EXP_Gain")
         }),
         new EquipmentSetBase(2, <EquipmentSetModel>{
             "name": "AMAROK_SET",
@@ -65,8 +66,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 0,
             "weaponsRequired": 0,
             "bonusValue": 40,
-            "description": "+{% Accuracy and Defence",
-            "descriptionWide": "+{% Accuracy and Defence"
+            "description": new GameText("+{%_Accuracy_and|Defence"),
+            "descriptionWide": new GameText("+{%_Accuracy_and_Defence")
         }),
         new EquipmentSetBase(3, <EquipmentSetModel>{
             "name": "GOLD_SET",
@@ -93,8 +94,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 1,
             "weaponsRequired": 1,
             "bonusValue": 50,
-            "description": "}x Coins Dropped by Monsters",
-            "descriptionWide": "}x Coins Dropped by Monsters"
+            "description": new GameText("}x_Coins_Dropped|by_Monsters"),
+            "descriptionWide": new GameText("}x_Coins_Dropped_by_Monsters")
         }),
         new EquipmentSetBase(4, <EquipmentSetModel>{
             "name": "PLATINUM_SET",
@@ -121,8 +122,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 1,
             "weaponsRequired": 1,
             "bonusValue": 60,
-            "description": "+{% Fishing and Catching Efficiency",
-            "descriptionWide": "+{% Fishing and Catching Efficiency"
+            "description": new GameText("+{%_Fishing_and|Catching_Efficiency"),
+            "descriptionWide": new GameText("+{%_Fishing_and_Catching|Efficiency")
         }),
         new EquipmentSetBase(5, <EquipmentSetModel>{
             "name": "EFAUNT_SET",
@@ -138,8 +139,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 0,
             "weaponsRequired": 0,
             "bonusValue": 25,
-            "description": "+{% Drop Rate",
-            "descriptionWide": "+{% Drop Rate"
+            "description": new GameText("+{%_Drop_Rate"),
+            "descriptionWide": new GameText("+{%_Drop_Rate")
         }),
         new EquipmentSetBase(6, <EquipmentSetModel>{
             "name": "DEMENTIA_SET",
@@ -167,8 +168,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 2,
             "weaponsRequired": 1,
             "bonusValue": 50,
-            "description": "+{% Critters and Souls gained",
-            "descriptionWide": "+{% Critters and Souls gained"
+            "description": new GameText("+{%_Critters_and|Souls_gained"),
+            "descriptionWide": new GameText("+{%_Critters_and_Souls_gained")
         }),
         new EquipmentSetBase(7, <EquipmentSetModel>{
             "name": "VOID_SET",
@@ -196,8 +197,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 2,
             "weaponsRequired": 1,
             "bonusValue": 10,
-            "description": "+{% AFK Gains",
-            "descriptionWide": "+{% AFK Gains"
+            "description": new GameText("+{%_AFK_Gains"),
+            "descriptionWide": new GameText("+{%_AFK_Gains")
         }),
         new EquipmentSetBase(8, <EquipmentSetModel>{
             "name": "CHIZOAR_SET",
@@ -213,8 +214,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 0,
             "weaponsRequired": 0,
             "bonusValue": 40,
-            "description": "+{% All Skill EXP Gain",
-            "descriptionWide": "+{% All Skill EXP Gain"
+            "description": new GameText("+{%_All_Skill_EXP|Gain"),
+            "descriptionWide": new GameText("+{%_All_Skill_EXP_Gain")
         }),
         new EquipmentSetBase(9, <EquipmentSetModel>{
             "name": "LUSTRE_SET",
@@ -242,8 +243,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 2,
             "weaponsRequired": 1,
             "bonusValue": 75,
-            "description": "+{% Total Damage",
-            "descriptionWide": "+{% Total Damage"
+            "description": new GameText("+{%_Total_Damage"),
+            "descriptionWide": new GameText("+{%_Total_Damage")
         }),
         new EquipmentSetBase(10, <EquipmentSetModel>{
             "name": "DIABOLICAL_SET",
@@ -271,8 +272,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 2,
             "weaponsRequired": 1,
             "bonusValue": 20,
-            "description": "+{% Faster Monster Respawning",
-            "descriptionWide": "+{% Faster Monster Respawning"
+            "description": new GameText("+{%_Faster_Monster|Respawning"),
+            "descriptionWide": new GameText("+{%_Faster_Monster_Respawning")
         }),
         new EquipmentSetBase(11, <EquipmentSetModel>{
             "name": "TROLL_SET",
@@ -288,8 +289,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 0,
             "weaponsRequired": 0,
             "bonusValue": 25,
-            "description": "}x Higher Bonuses from Tome",
-            "descriptionWide": "}x Higher Bonuses from Tome"
+            "description": new GameText("}x_Higher_Bonuses|from_Tome"),
+            "descriptionWide": new GameText("}x_Higher_Bonuses_from_Tome")
         }),
         new EquipmentSetBase(12, <EquipmentSetModel>{
             "name": "MAGMA_SET",
@@ -317,8 +318,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 3,
             "weaponsRequired": 1,
             "bonusValue": 100,
-            "description": "+{% Lab and Divinity EXP Gain",
-            "descriptionWide": "+{% Lab and Divinity EXP Gain"
+            "description": new GameText("+{%_Lab_and|Divinity_EXP_Gain"),
+            "descriptionWide": new GameText("+{%_Lab_and_Divinity_EXP_Gain")
         }),
         new EquipmentSetBase(13, <EquipmentSetModel>{
             "name": "KATTLEKRUK_SET",
@@ -340,8 +341,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 0,
             "weaponsRequired": 1,
             "bonusValue": 5,
-            "description": "+{ LV for all Talents",
-            "descriptionWide": "+{ LV for all Talents"
+            "description": new GameText("+{_LV_for_all_Talents"),
+            "descriptionWide": new GameText("+{_LV_for_all_Talents")
         }),
         new EquipmentSetBase(14, <EquipmentSetModel>{
             "name": "MARBIGLASS_SET",
@@ -369,8 +370,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 4,
             "weaponsRequired": 1,
             "bonusValue": 10,
-            "description": "+{% All Stat",
-            "descriptionWide": "+{% All Stat"
+            "description": new GameText("+{%_All_Stat"),
+            "descriptionWide": new GameText("+{%_All_Stat")
         }),
         new EquipmentSetBase(15, <EquipmentSetModel>{
             "name": "GODSHARD_SET",
@@ -398,8 +399,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 6,
             "weaponsRequired": 1,
             "bonusValue": 15,
-            "description": "}x Higher Winners Bonuses from Summoning",
-            "descriptionWide": "}x Higher Winners Bonuses from Summoning"
+            "description": new GameText("}x_Higher_Winners|Bonuses_from_Summoning"),
+            "descriptionWide": new GameText("}x_Higher_Winners_Bonuses_from|Summoning")
         }),
         new EquipmentSetBase(16, <EquipmentSetModel>{
             "name": "EMPEROR_SET",
@@ -418,8 +419,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 0,
             "weaponsRequired": 0,
             "bonusValue": 20,
-            "description": "Ribbons and Exalted Stamps give }x more multi",
-            "descriptionWide": "Ribbons and Exalted Stamps give }x more multi"
+            "description": new GameText("Ribbons_and_Exalted|Stamps_give_}x_more_multi"),
+            "descriptionWide": new GameText("Ribbons_and_Exalted_Stamps|give_}x_more_multi")
         }),
         new EquipmentSetBase(17, <EquipmentSetModel>{
             "name": "PREHISTORIC_SET",
@@ -447,8 +448,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 6,
             "weaponsRequired": 1,
             "bonusValue": 100,
-            "description": "}x EXP Gain in all World 7 Skills",
-            "descriptionWide": "}x EXP Gain in all World 7 Skills"
+            "description": new GameText("}x_EXP_Gain_in_all|World_7_Skills"),
+            "descriptionWide": new GameText("}x_EXP_Gain_in_all_World_7|Skills")
         }),
         new EquipmentSetBase(18, <EquipmentSetModel>{
             "name": "SECRET_SET",
@@ -465,8 +466,8 @@ export const initEquipmentSetRepo = () => {
             "toolsRequired": 0,
             "weaponsRequired": 0,
             "bonusValue": 25,
-            "description": "}x Gold Food effect",
-            "descriptionWide": "}x Gold Food effect"
+            "description": new GameText("}x_Gold_Food|effect"),
+            "descriptionWide": new GameText("}x_Gold_Food_effect")
         })    
 ]
 }

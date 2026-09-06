@@ -1,6 +1,6 @@
 # Labb
 
-14 rules, rewritten from the game bundle.
+15 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -15,6 +15,7 @@
 - [filler](#filler)
 - [GeneSpiralQTY](#genespiralqty)
 - [Player](#player)
+- [SigilBonus](#sigilbonus)
 - [SigilBonusSpeed](#sigilbonusspeed)
 - [TotalGreenSigils](#totalgreensigils)
 - [TotalPurpleSigils](#totalpurplesigils)
@@ -228,6 +229,29 @@ if "X" == t
 ```
 
 **Reads:** `Lab`  
+
+### SigilBonus
+
+**Inputs:** `i`
+
+```python
+Summoning2_value = 1 + Summoning2("MeritocBonusz", 21, 0) / 100
+Sailing_value = 1 + Sailing("ArtifactBonus", 16, 0)
+CauldronP2W_entry = save.CauldronP2W[4][floor(1 + 2 * i)]
+return if "Tutorial" not in getCurrentSceneName() then if CauldronP2W_entry < -0.1 then 0 else if CauldronP2W_entry < 0.5
+    then CustomLists.SigilDesc[floor(i)][3] * Sailing_value
+    * Summoning2_value else if CauldronP2W_entry < 1.5 then CustomLists.SigilDesc[floor(i)][4]
+      * Sailing_value
+    * Summoning2_value else if CauldronP2W_entry < 2.5 then CustomLists.SigilDesc[floor(i)][8]
+      * Sailing_value
+    * Summoning2_value else if CauldronP2W_entry < 3.5 then CustomLists.SigilDesc[floor(i)][10]
+      * Sailing_value
+    * Summoning2_value else CustomLists.SigilDesc[floor(i)][12]
+      * Sailing_value * Summoning2_value else 0
+```
+
+**Uses:** `Sailing`, `Summoning2`  
+**Reads:** `CauldronP2W`, `CustomLists`  
 
 ### SigilBonusSpeed
 

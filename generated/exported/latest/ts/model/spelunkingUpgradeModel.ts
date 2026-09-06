@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface SpelunkingUpgradeModel {
-    name: string,
+    name: GameText,
     costBase: number,
     costIncrement: number,
     maxLevel: number,
@@ -9,8 +11,8 @@ export interface SpelunkingUpgradeModel {
     column: number,
     x2: number,
     x3: number,
-    dash1: string,
-    dash2: string,
-    description: string,
-    dash3: string
+    dash1: GameText,
+    dash2: GameText,
+    description: GameText,
+    dash3: GameText
 }

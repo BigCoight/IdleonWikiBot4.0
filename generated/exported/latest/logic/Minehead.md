@@ -328,7 +328,7 @@ else:
 **Uses:** `DamageDealed`, `ExpMulti`, `FarmingStuffs`, `GamingStatType`, `PetStuff`, `Sailing`, `Spelunk`, `TotalStats`, `indexOf`  
 **Reads:** `Bubba`, `Cards`, `CauldronInfo`, `DNSM`, `Divinity`, `FarmCrop`, `Gaming`, `GamingSprout`, `Lv0`, `Meals`, `Money`, `Ninja`, `OptionsListAccount`, `PetsStored`, `PixelHelperActor`, `Printer`, `Ribbon`, `Sailing`, `Spelunk`, `StampLevel`, `StatueLevels`, `Summon`, `Sushi`, `TotemInfo`  
 
-**Follows on to:** [Max](DamageDealed.md#max)
+**Follows on to:** [AGI](TotalStats.md#agi), [Drop_Rarity](TotalStats.md#drop_rarity), [LUK](TotalStats.md#luk), [Max](DamageDealed.md#max), [STR](TotalStats.md#str), [WIS](TotalStats.md#wis)
 
 **Engine residue:** `engine-behavior`, `index-search`
 
@@ -355,6 +355,7 @@ ResearchStuff("Grid_Bonus", 129, 0)
     * (1 + ResearchStuff("Grid_Bonus", 148, 0) / 100)
     * max(1, RoyalG("OutpostROGbon", 3, 0))
     * (1 + SushiStuff("RoG_BonusQTY", 12, 0) / 100)
+    * (1 + 10 * save.Tasks[2][6][4] / 100)
     * max(
         1,
         min(2, Companions(143 = Boomy Mine))
@@ -384,7 +385,7 @@ ResearchStuff("Grid_Bonus", 129, 0)
 ```
 
 **Uses:** `ArcadeBonus`, `AtomCollider`, `CompLV2`, `Companions`, `Minehead`, `ResearchStuff`, `RoyalG`, `Summoning`, `SushiStuff`, `Thingies`, `getLOG`  
-**Reads:** `DNSM`, `Research`  
+**Reads:** `DNSM`, `Research`, `Tasks`  
 
 ### CurrentOutgoingDMG
 

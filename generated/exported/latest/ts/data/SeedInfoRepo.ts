@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { SeedInfoModel } from '../model/seedInfoModel';
 
 export class SeedInfoBase { constructor(public index: number, public data: SeedInfoModel) { } }
@@ -7,7 +8,7 @@ export class SeedInfoBase { constructor(public index: number, public data: SeedI
 export const initSeedInfoRepo = () => {
     return [    
         new SeedInfoBase(0, <SeedInfoModel>{
-            "name": "BASIC",
+            "name": new GameText("BASIC"),
             "seedId": 0,
             "cropIdMin": 0,
             "cropIdMax": 20,
@@ -16,7 +17,7 @@ export const initSeedInfoRepo = () => {
             "nextCropDecay": 0.75
         }),
         new SeedInfoBase(1, <SeedInfoModel>{
-            "name": "EARTHY",
+            "name": new GameText("EARTHY"),
             "seedId": 1,
             "cropIdMin": 21,
             "cropIdMax": 45,
@@ -25,7 +26,7 @@ export const initSeedInfoRepo = () => {
             "nextCropDecay": 0.63
         }),
         new SeedInfoBase(2, <SeedInfoModel>{
-            "name": "BULBO",
+            "name": new GameText("BULBO"),
             "seedId": 2,
             "cropIdMin": 46,
             "cropIdMax": 60,
@@ -34,7 +35,7 @@ export const initSeedInfoRepo = () => {
             "nextCropDecay": 0.3
         }),
         new SeedInfoBase(3, <SeedInfoModel>{
-            "name": "SUSHI",
+            "name": new GameText("SUSHI"),
             "seedId": 3,
             "cropIdMin": 61,
             "cropIdMax": 83,
@@ -43,7 +44,7 @@ export const initSeedInfoRepo = () => {
             "nextCropDecay": 0.4
         }),
         new SeedInfoBase(4, <SeedInfoModel>{
-            "name": "MUSHIE",
+            "name": new GameText("MUSHIE"),
             "seedId": 4,
             "cropIdMin": 84,
             "cropIdMax": 106,
@@ -52,7 +53,7 @@ export const initSeedInfoRepo = () => {
             "nextCropDecay": 0.2
         }),
         new SeedInfoBase(5, <SeedInfoModel>{
-            "name": "GLASSY",
+            "name": new GameText("GLASSY"),
             "seedId": 5,
             "cropIdMin": 107,
             "cropIdMax": 229,
@@ -61,7 +62,7 @@ export const initSeedInfoRepo = () => {
             "nextCropDecay": 0.05
         }),
         new SeedInfoBase(6, <SeedInfoModel>{
-            "name": "MEDAL",
+            "name": new GameText("MEDAL"),
             "seedId": 6,
             "cropIdMin": 230,
             "cropIdMax": 329,

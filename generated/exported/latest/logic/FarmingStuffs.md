@@ -1,16 +1,18 @@
 # FarmingStuffs
 
-37 rules, rewritten from the game bundle.
+41 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
 - [AttemptMegacropGrowth](#attemptmegacropgrowth)
+- [BasketUpgQTY](#basketupgqty)
 - [BeanTradeQTY](#beantradeqty)
 - [CropsBonusValue](#cropsbonusvalue)
 - [CropSCbonMulti](#cropscbonmulti)
 - [CropSCbonus](#cropscbonus)
+- [CropsFound](#cropsfound)
 - [CropsOnVine](#cropsonvine)
 - [CropType](#croptype)
 - [ExoticBonusQTY](#exoticbonusqty)
@@ -29,6 +31,7 @@
 - [MarketMaxLV](#marketmaxlv)
 - [MarketUpgUnlocked](#marketupgunlocked)
 - [MedalSeedsAvailable](#medalseedsavailable)
+- [NewPlotUnlocked](#newplotunlocked)
 - [NextCropChance](#nextcropchance)
 - [NextCropChanceDENOM](#nextcropchancedenom)
 - [NextOGchance](#nextogchance)
@@ -37,6 +40,7 @@
 - [OGunlocked](#ogunlocked)
 - [PCTofExoticPurchasesFREE](#pctofexoticpurchasesfree)
 - [PlotOwned](#plotowned)
+- [PlotRankGain](#plotrankgain)
 - [StickerBonus](#stickerbonus)
 - [StickerDMGmulti](#stickerdmgmulti)
 - [StickerOdds](#stickerodds)
@@ -56,6 +60,36 @@ if ResearchStuff("FarmingStickersUnlocked", 0, 0) == 1
 ```
 
 **Uses:** `FarmingStuffs`, `ResearchStuff`  
+
+### BasketUpgQTY
+
+**Inputs:** `t`, `i`
+
+```python
+PixelHelperActor_value = save.PixelHelperActor[24].ActorEvents_623._GenINFO[71][round(floor(i
+  / 2) + floor(i / 7))]
+FarmUpg_entry = save.FarmUpg[round(2 + i + 8)]
+return if t == 0 then save.FarmUpg[round(2 + i + 8 * min(1, t))]
+    * CustomLists.MarketInfo[round(i
+      + 8 * min(1, t))][8] else if t == 99 then if i == 7 then 1
+      + FarmUpg_entry
+    * CustomLists.MarketInfo[round(i + 8)][8] * PixelHelperActor_value
+    / 100 else if i == 1 then max(1, FarmingStuffs("BasketUpgQTY", 99, 7))
+    * pow(1 + FarmUpg_entry * CustomLists.MarketInfo[round(i + 8)][8]
+      / 100, PixelHelperActor_value) else if i == 5 then if FarmUpg_entry >= 1 then 1 else 0
+    else max(1, FarmingStuffs("BasketUpgQTY", 99, 7))
+    * (1 + FarmUpg_entry * CustomLists.MarketInfo[round(i + 8)][8]
+      * PixelHelperActor_value / 100) else if i == 1 or i == 3
+    then 1 + save.FarmUpg[round(2 + i + 8 * t)]
+    * CustomLists.MarketInfo[round(i + 8 * t)][8]
+    / 100 else save.FarmUpg[round(2 + i + 8 * t)]
+    * CustomLists.MarketInfo[round(i + 8 * t)][8]
+```
+
+**Uses:** `FarmingStuffs`  
+**Reads:** `CustomLists`, `FarmUpg`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
 
 ### BeanTradeQTY
 
@@ -233,6 +267,14 @@ else:
 **Uses:** `FarmingStuffs`, `Ninja`  
 **Reads:** `FarmCrop`  
 
+### CropsFound
+
+```python
+len(save.FarmCrop)
+```
+
+**Reads:** `FarmCrop`  
+
 ### CropsOnVine
 
 ```python
@@ -272,7 +314,7 @@ round(
 if cache.DNSM.ExoticFarmBon is not set or t == -1:
     cache.DNSM.ExoticFarmBon = []
     cache.DNSM.ExoticFarmDN = 0
-    for index in range(80): # walks save.FarmUpg[20..99]
+    for index in range(80): # walks save.FarmUpg[20..99 = Exotic Market levels]
         cache.DNSM.ExoticFarmDN += ceil(save.FarmUpg[round(20 + index)])
         if CustomLists.MarketExoticInfo[index][4] == 1:
             cache.DNSM.ExoticFarmBon.push(
@@ -612,6 +654,12 @@ min(50, Spelunk("DoWeHaveLoreN1", 3, 0))
 
 **Uses:** `Spelunk`  
 
+### NewPlotUnlocked
+
+```python
+0
+```
+
 ### NextCropChance
 
 **Inputs:** `t`
@@ -806,6 +854,27 @@ round(min(36, 1 + (FarmingStuffs("BasketUpgQTY", 0, 0)
 
 **Uses:** `FarmingStuffs`  
 **Reads:** `GemItemsPurchased`, `Tasks`  
+
+### PlotRankGain
+
+```python
+(1 + getbonus2(1, 206, -1) / 100)
+    * (
+        1
+        + (
+            FarmingStuffs("BasketUpgQTY", 0, 7)
+            + (
+                FarmingStuffs("ExoticBonusQTY", 9, 0)
+                + FarmingStuffs("ExoticBonusQTY", 10, 0)
+            )
+            + FarmingStuffs("ExoticBonusQTY", 11, 0)
+        ) / 100
+    )
+    * (1 + FarmingStuffs("ExoticBonusQTY", 12, 0) / 100)
+    * (1 + FarmingStuffs("ExoticBonusQTY", 13, 0) / 100)
+```
+
+**Uses:** `FarmingStuffs`, `getbonus2`  
 
 ### StickerBonus
 

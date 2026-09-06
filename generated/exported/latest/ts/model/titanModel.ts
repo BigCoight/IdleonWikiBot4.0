@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface TitanModel {
-    monster: string,
+    monster: GameText,
     x1: number,
     x2: number,
     x3: number,

@@ -1,12 +1,14 @@
 # ForgeEtcDetails
 
-1 rules, rewritten from the game bundle.
+3 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
 - [BarsMade](#barsmade)
+- [CardChance](#cardchance)
+- [CardChanceBONUS](#cardchancebonus)
 
 ---
 
@@ -37,3 +39,19 @@ return cache.DNSM.ForgeETCdn
 
 **Uses:** `FoodBonuses`, `ForgeStats`  
 **Reads:** `DNSM`, `ForgeItemOrder`, `GemItemsPurchased`, `ItemDefinitionsGET`  
+
+### CardChance
+
+**Inputs:** `t`
+
+```python
+if t < 4 then 100 else if t < 8 then 400 else if t < 12 or t < 16 then 100000 else 400
+```
+
+### CardChanceBONUS
+
+```python
+1 + ForgeStats(5) / 100
+```
+
+**Uses:** `ForgeStats`  

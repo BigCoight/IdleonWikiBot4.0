@@ -1,4 +1,5 @@
 import { ConstellationModel } from '../model/constellationModel';
+import { GameText } from '../model/gameText';
 
 export class ConstellationBase { constructor(public index: number, public data: ConstellationModel) { } }
 
@@ -15,7 +16,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 3,
-            "requirement": "Reach Lv 30 on four players @ Progress:{/}",
+            "requirement": new GameText("Reach_Lv_30_on_four_players_@_Progress:{/}"),
             "kind": 1
         }),
         new ConstellationBase(1, <ConstellationModel>{
@@ -27,7 +28,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 1,
             "starChartPoints": 3,
-            "requirement": "AFK here for 1+ hours. @ Progress:{/}",
+            "requirement": new GameText("AFK_here_for_1+_hours._@_Progress:{/}"),
             "kind": 3
         }),
         new ConstellationBase(2, <ConstellationModel>{
@@ -39,7 +40,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 3,
-            "requirement": "Reach this star on 4 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_4_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(3, <ConstellationModel>{
@@ -51,7 +52,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 4,
-            "requirement": "Reach this star on 3 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_3_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(4, <ConstellationModel>{
@@ -63,7 +64,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 5,
-            "requirement": "Defeat Dr. Defecaus on 3 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_Dr._Defecaus_on_3_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(5, <ConstellationModel>{
@@ -75,7 +76,7 @@ export const initConstellationRepo = () => {
             "x2": 30,
             "x3": 1,
             "starChartPoints": 3,
-            "requirement": "Reach this star as any Archer Class @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_as_any_Archer_Class_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(6, <ConstellationModel>{
@@ -87,7 +88,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 2,
             "starChartPoints": 3,
-            "requirement": "AFK here for 2+ hours on 2 players @ Progress:{/}",
+            "requirement": new GameText("AFK_here_for_2+_hours_on_2_players_@_Progress:{/}"),
             "kind": 3
         }),
         new ConstellationBase(7, <ConstellationModel>{
@@ -99,7 +100,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 4,
-            "requirement": "Clear the colosseum on 3 players @ Progress:{/}",
+            "requirement": new GameText("Clear_the_colosseum_on_3_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(8, <ConstellationModel>{
@@ -111,7 +112,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 5,
-            "requirement": "Defeat Amarok in under 20 seconds on 3 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_Amarok_in_under_20_seconds_on_3_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(9, <ConstellationModel>{
@@ -123,7 +124,7 @@ export const initConstellationRepo = () => {
             "x2": 43,
             "x3": 1,
             "starChartPoints": 4,
-            "requirement": "Reach this star as any Mage Class @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_as_any_Mage_Class_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(10, <ConstellationModel>{
@@ -135,7 +136,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(11, <ConstellationModel>{
@@ -147,7 +148,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(12, <ConstellationModel>{
@@ -159,7 +160,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 4,
-            "requirement": "Reach this star on 3 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_3_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(13, <ConstellationModel>{
@@ -171,7 +172,7 @@ export const initConstellationRepo = () => {
             "x2": 43,
             "x3": 1,
             "starChartPoints": 4,
-            "requirement": "Reach this star as any Mage Class @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_as_any_Mage_Class_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(14, <ConstellationModel>{
@@ -183,7 +184,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 4,
-            "requirement": "AFK here for 4+ hours on 3 players @ Progress:{/}",
+            "requirement": new GameText("AFK_here_for_4+_hours_on_3_players_@_Progress:{/}"),
             "kind": 3
         }),
         new ConstellationBase(15, <ConstellationModel>{
@@ -195,7 +196,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 5,
-            "requirement": "Reach this star on 4 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_4_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(16, <ConstellationModel>{
@@ -207,7 +208,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 3,
-            "requirement": "Clear the colosseum on 4 players @ Progress:{/}",
+            "requirement": new GameText("Clear_the_colosseum_on_4_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(17, <ConstellationModel>{
@@ -219,7 +220,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 1,
             "starChartPoints": 5,
-            "requirement": "Defeat Efaunt as any Beginner Class @ Progress:{/}",
+            "requirement": new GameText("Defeat_Efaunt_as_any_Beginner_Class_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(18, <ConstellationModel>{
@@ -231,7 +232,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 3,
-            "requirement": "AFK here for 8+ hours on 3 players @ Progress:{/}",
+            "requirement": new GameText("AFK_here_for_8+_hours_on_3_players_@_Progress:{/}"),
             "kind": 3
         }),
         new ConstellationBase(19, <ConstellationModel>{
@@ -243,7 +244,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 4,
-            "requirement": "Reach Lv 65 on four players @ Progress:{/}",
+            "requirement": new GameText("Reach_Lv_65_on_four_players_@_Progress:{/}"),
             "kind": 1
         }),
         new ConstellationBase(20, <ConstellationModel>{
@@ -255,7 +256,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(21, <ConstellationModel>{
@@ -267,7 +268,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(22, <ConstellationModel>{
@@ -279,7 +280,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(23, <ConstellationModel>{
@@ -291,7 +292,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 6,
             "starChartPoints": 6,
-            "requirement": "Reach Lv 90 on 6 players @ Progress:{/}",
+            "requirement": new GameText("Reach_Lv_90_on_6_players_@_Progress:{/}"),
             "kind": 1
         }),
         new ConstellationBase(24, <ConstellationModel>{
@@ -303,7 +304,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 4,
-            "requirement": "Defeat a sheepie barehanded on four players @ Progress:{/}",
+            "requirement": new GameText("Defeat_a_sheepie_barehanded_on_four_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(25, <ConstellationModel>{
@@ -315,7 +316,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 5,
             "starChartPoints": 4,
-            "requirement": "Reach Lv 15 trapping on five players @ Progress:{/}",
+            "requirement": new GameText("Reach_Lv_15_trapping_on_five_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(26, <ConstellationModel>{
@@ -327,7 +328,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 4,
-            "requirement": "AFK for 16+ hrs on 3 players @ Progress:{/}",
+            "requirement": new GameText("AFK_for_16+_hrs_on_3_players_@_Progress:{/}"),
             "kind": 3
         }),
         new ConstellationBase(27, <ConstellationModel>{
@@ -339,7 +340,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 5,
-            "requirement": "Reach wave 11 on 4 players @ Progress:{/}",
+            "requirement": new GameText("Reach_wave_11_on_4_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(28, <ConstellationModel>{
@@ -351,7 +352,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 9,
             "starChartPoints": 5,
-            "requirement": "AFK for 10+ hrs on 9 players @ Progress:{/}",
+            "requirement": new GameText("AFK_for_10+_hrs_on_9_players_@_Progress:{/}"),
             "kind": 3
         }),
         new ConstellationBase(29, <ConstellationModel>{
@@ -363,7 +364,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 6,
             "starChartPoints": 6,
-            "requirement": "Reach this star on 6 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_6_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(30, <ConstellationModel>{
@@ -375,7 +376,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 5,
-            "requirement": "Kill a bloodbone on 4 players @ Progress:{/}",
+            "requirement": new GameText("Kill_a_bloodbone_on_4_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(31, <ConstellationModel>{
@@ -387,7 +388,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(32, <ConstellationModel>{
@@ -399,7 +400,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(33, <ConstellationModel>{
@@ -411,7 +412,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(34, <ConstellationModel>{
@@ -423,7 +424,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 8,
             "starChartPoints": 5,
-            "requirement": "Reach Lv 120 on 8 players @ Progress:{/}",
+            "requirement": new GameText("Reach_Lv_120_on_8_players_@_Progress:{/}"),
             "kind": 1
         }),
         new ConstellationBase(35, <ConstellationModel>{
@@ -435,7 +436,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 3,
-            "requirement": "Defeat all mushrooms before any respawn on 3 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_all_mushrooms_before_any_respawn_on_3_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(36, <ConstellationModel>{
@@ -447,7 +448,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 4,
-            "requirement": "Reach Lv 15 Cooking on 4 players @ Progress:{/}",
+            "requirement": new GameText("Reach_Lv_15_Cooking_on_4_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(37, <ConstellationModel>{
@@ -459,7 +460,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 4,
-            "requirement": "Reach this star on 3 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_3_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(38, <ConstellationModel>{
@@ -471,7 +472,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 3,
-            "requirement": "Defeat all choccies before any respawn on 4 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_all_choccies_before_any_respawn_on_4_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(39, <ConstellationModel>{
@@ -483,7 +484,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 3,
-            "requirement": "Reach this star on 4 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_4_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(40, <ConstellationModel>{
@@ -495,7 +496,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 3,
-            "requirement": "Hit a megacrit on a Clammy on 4 players @ Progress:{/}",
+            "requirement": new GameText("Hit_a_megacrit_on_a_Clammy_on_4_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(41, <ConstellationModel>{
@@ -507,7 +508,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(42, <ConstellationModel>{
@@ -519,7 +520,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(43, <ConstellationModel>{
@@ -531,7 +532,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(44, <ConstellationModel>{
@@ -543,7 +544,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 10,
             "starChartPoints": 5,
-            "requirement": "Reach Lv 200 on 10 players @ Progress:{/}",
+            "requirement": new GameText("Reach_Lv_200_on_10_players_@_Progress:{/}"),
             "kind": 1
         }),
         new ConstellationBase(45, <ConstellationModel>{
@@ -555,7 +556,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 6,
             "starChartPoints": 4,
-            "requirement": "Defeat all maccies before any respawn on 6 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_all_maccies_before_any_respawn_on_6_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(46, <ConstellationModel>{
@@ -567,7 +568,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 10,
             "starChartPoints": 3,
-            "requirement": "Reach this star on 10 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_10_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(47, <ConstellationModel>{
@@ -579,7 +580,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 4,
-            "requirement": "Successfully gather dandielogs on 3 players @ Progress:{/}",
+            "requirement": new GameText("Successfully_gather_dandielogs_on_3_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(48, <ConstellationModel>{
@@ -591,7 +592,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 7,
             "starChartPoints": 5,
-            "requirement": "Defeat all citringes before any respawn on 7 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_all_citringes_before_any_respawn_on_7_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(49, <ConstellationModel>{
@@ -603,7 +604,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 10,
             "starChartPoints": 5,
-            "requirement": "Reach this star on 10 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_10_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(50, <ConstellationModel>{
@@ -615,7 +616,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 5,
             "starChartPoints": 8,
-            "requirement": "Defeat 100 Wurms in under 100 sec from entering the map, on 5 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_100_Wurms_in_under_100_sec_from_entering_the_map,_on_5_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(51, <ConstellationModel>{
@@ -627,7 +628,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(52, <ConstellationModel>{
@@ -639,7 +640,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(53, <ConstellationModel>{
@@ -651,7 +652,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         }),
         new ConstellationBase(54, <ConstellationModel>{
@@ -663,7 +664,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 7,
-            "requirement": "Reach Lv 420 on 4 players, and keep this Constellation a secret... just a lil' secret between you and me... @ Progress:{/}",
+            "requirement": new GameText("Reach_Lv_420_on_4_players,_and_keep_this_Constellation_a_secret..._just_a_lil'_secret_between_you_and_me..._@_Progress:{/}"),
             "kind": 1
         }),
         new ConstellationBase(55, <ConstellationModel>{
@@ -675,7 +676,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 6,
-            "requirement": "Take no damage on 3 players, you need 28521 DEF to be damageless @ Progress:{/}",
+            "requirement": new GameText("Take_no_damage_on_3_players,_you_need_28521_DEF_to_be_damageless_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(56, <ConstellationModel>{
@@ -687,7 +688,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 10,
             "starChartPoints": 6,
-            "requirement": "Reach this star on 10 players @ Progress:{/}",
+            "requirement": new GameText("Reach_this_star_on_10_players_@_Progress:{/}"),
             "kind": 0
         }),
         new ConstellationBase(57, <ConstellationModel>{
@@ -699,7 +700,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 3,
             "starChartPoints": 6,
-            "requirement": "Defeat all Woodlins without a helmet or weapon equipped on 3 players. You must enter the map without helmet or weapon. @ Progress:{/}",
+            "requirement": new GameText("Defeat_all_Woodlins_without_a_helmet_or_weapon_equipped_on_3_players._You_must_enter_the_map_without_helmet_or_weapon._@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(58, <ConstellationModel>{
@@ -711,7 +712,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 4,
             "starChartPoints": 6,
-            "requirement": "Run from left portal to right portal without touching a lantern spirit, on 4 players. All mobs must be alive when you start. @ Progress:{/}",
+            "requirement": new GameText("Run_from_left_portal_to_right_portal_without_touching_a_lantern_spirit,_on_4_players._All_mobs_must_be_alive_when_you_start._@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(59, <ConstellationModel>{
@@ -723,7 +724,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 5,
             "starChartPoints": 7,
-            "requirement": "Defeat a Giant Leek Spirit on 5 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_a_Giant_Leek_Spirit_on_5_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(60, <ConstellationModel>{
@@ -735,7 +736,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 5,
             "starChartPoints": 7,
-            "requirement": "Successfully gather Effervescent Logs on 5 players @ Progress:{/}",
+            "requirement": new GameText("Successfully_gather_Effervescent_Logs_on_5_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(61, <ConstellationModel>{
@@ -747,7 +748,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 7,
             "starChartPoints": 8,
-            "requirement": "Defeat all Royal Eggs before any respawn on 7 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_all_Royal_Eggs_before_any_respawn_on_7_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(62, <ConstellationModel>{
@@ -759,7 +760,7 @@ export const initConstellationRepo = () => {
             "x2": 99,
             "x3": 8,
             "starChartPoints": 9,
-            "requirement": "Defeat 100 Samurai Guardians within 100 seconds of entering the map, on 8 players @ Progress:{/}",
+            "requirement": new GameText("Defeat_100_Samurai_Guardians_within_100_seconds_of_entering_the_map,_on_8_players_@_Progress:{/}"),
             "kind": 4
         }),
         new ConstellationBase(63, <ConstellationModel>{
@@ -771,7 +772,7 @@ export const initConstellationRepo = () => {
             "x2": 0,
             "x3": 0,
             "starChartPoints": 0,
-            "requirement": "",
+            "requirement": new GameText(""),
             "kind": 0
         })    
 ]

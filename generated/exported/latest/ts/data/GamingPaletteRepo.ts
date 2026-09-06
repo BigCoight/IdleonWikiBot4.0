@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { GamingPaletteModel } from '../model/gamingPaletteModel';
 
 export class GamingPaletteBase { constructor(public index: number, public data: GamingPaletteModel) { } }
@@ -10,482 +11,482 @@ export const initGamingPaletteRepo = () => {
             "red": 128,
             "green": 150,
             "blue": 0,
-            "name": "Olive Green",
+            "name": new GameText("Olive_Green"),
             "bonusValue": 10,
             "usesDecay": 0,
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 2100000,
             "x9": 9,
-            "bonus": "Nothing yet..."
+            "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(1, <GamingPaletteModel>{
             "red": 147,
             "green": 200,
             "blue": 0,
-            "name": "Mossy Green",
+            "name": new GameText("Mossy_Green"),
             "bonusValue": 1,
             "usesDecay": 0,
             "levelUpBase": 2000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 650000,
             "x9": 9,
-            "bonus": "Nothing yet..."
+            "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(2, <GamingPaletteModel>{
             "red": 145,
             "green": 255,
             "blue": 65,
-            "name": "Lime Green",
+            "name": new GameText("Lime_Green"),
             "bonusValue": 25,
             "usesDecay": 0,
             "levelUpBase": 700,
             "levelUpExponent": 1.25,
             "unlockChanceBase": 110000,
             "x9": 9,
-            "bonus": "}x New Collectible Chance from Jars in Cavern 11"
+            "bonus": new GameText("}x_New_Collectible_Chance_from_Jars_in_Cavern_11")
         }),
         new GamingPaletteBase(3, <GamingPaletteModel>{
             "red": 46,
             "green": 255,
             "blue": 85,
-            "name": "Neon Tree",
+            "name": new GameText("Neon_Tree"),
             "bonusValue": 80,
             "usesDecay": 1,
             "levelUpBase": 600,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 60000,
             "x9": 9,
-            "bonus": "+{% Palette Luck"
+            "bonus": new GameText("+{%_Palette_Luck")
         }),
         new GamingPaletteBase(4, <GamingPaletteModel>{
             "red": 0,
             "green": 227,
             "blue": 156,
-            "name": "Bold Teal",
+            "name": new GameText("Bold_Teal"),
             "bonusValue": 3,
             "usesDecay": 0,
             "levelUpBase": 2000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 600000,
             "x9": 9,
-            "bonus": "+{% Extra Dust for Windwalkers"
+            "bonus": new GameText("+{%_Extra_Dust_for_Windwalkers")
         }),
         new GamingPaletteBase(5, <GamingPaletteModel>{
             "red": 0,
             "green": 248,
             "blue": 255,
-            "name": "Bright Cyan",
+            "name": new GameText("Bright_Cyan"),
             "bonusValue": 300,
             "usesDecay": 1,
             "levelUpBase": 5000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 1000000,
             "x9": 9,
-            "bonus": "}x Artifact Find chance"
+            "bonus": new GameText("}x_Artifact_Find_chance")
         }),
         new GamingPaletteBase(6, <GamingPaletteModel>{
             "red": 29,
             "green": 189,
             "blue": 255,
-            "name": "Sky Blue",
+            "name": new GameText("Sky_Blue"),
             "bonusValue": 1,
             "usesDecay": 0,
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 2500000,
             "x9": 9,
-            "bonus": "Nothing yet..."
+            "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(7, <GamingPaletteModel>{
             "red": 190,
             "green": 190,
             "blue": 0,
-            "name": "DJ Musto",
+            "name": new GameText("DJ_Musto"),
             "bonusValue": 10,
             "usesDecay": 0,
             "levelUpBase": 5000,
             "levelUpExponent": 1.2,
             "unlockChanceBase": 1100000,
             "x9": 9,
-            "bonus": "}x extra Bits gained from all Sprouts"
+            "bonus": new GameText("}x_extra_Bits_gained_from_all_Sprouts")
         }),
         new GamingPaletteBase(8, <GamingPaletteModel>{
             "red": 213,
             "green": 227,
             "blue": 0,
-            "name": "Chartreuse",
+            "name": new GameText("Chartreuse"),
             "bonusValue": 10,
             "usesDecay": 0,
             "levelUpBase": 700,
             "levelUpExponent": 1.18,
             "unlockChanceBase": 100000,
             "x9": 9,
-            "bonus": "}x Sprout Growth speed"
+            "bonus": new GameText("}x_Sprout_Growth_speed")
         }),
         new GamingPaletteBase(9, <GamingPaletteModel>{
             "red": 203,
             "green": 255,
             "blue": 72,
-            "name": "Zesty Green",
+            "name": new GameText("Zesty_Green"),
             "bonusValue": 30,
             "usesDecay": 1,
             "levelUpBase": 250,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 3500,
             "x9": 9,
-            "bonus": "+{% higher chance for a Free Log Game"
+            "bonus": new GameText("+{%_higher_chance_for_a_Free_Log_Game")
         }),
         new GamingPaletteBase(10, <GamingPaletteModel>{
             "red": 177,
             "green": 255,
             "blue": 131,
-            "name": "Pair Green",
+            "name": new GameText("Pair_Green"),
             "bonusValue": 5,
             "usesDecay": 0,
             "levelUpBase": 50,
             "levelUpExponent": 1.25,
             "unlockChanceBase": 200,
             "x9": 9,
-            "bonus": "+{% All Skill Efficiency"
+            "bonus": new GameText("+{%_All_Skill_Efficiency")
         }),
         new GamingPaletteBase(11, <GamingPaletteModel>{
             "red": 153,
             "green": 255,
             "blue": 196,
-            "name": "Minty Blue",
+            "name": new GameText("Minty_Blue"),
             "bonusValue": 8,
             "usesDecay": 0,
             "levelUpBase": 30,
             "levelUpExponent": 1.15,
             "unlockChanceBase": 500,
             "x9": 9,
-            "bonus": "}x Sprout Growth speed"
+            "bonus": new GameText("}x_Sprout_Growth_speed")
         }),
         new GamingPaletteBase(12, <GamingPaletteModel>{
             "red": 127,
             "green": 246,
             "blue": 255,
-            "name": "Babby Blue",
+            "name": new GameText("Babby_Blue"),
             "bonusValue": 2,
             "usesDecay": 0,
             "levelUpBase": 120,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 6000,
             "x9": 9,
-            "bonus": "+{% Critters when collecting from Trapping Drone"
+            "bonus": new GameText("+{%_Critters_when_collecting_from_Trapping_Drone")
         }),
         new GamingPaletteBase(13, <GamingPaletteModel>{
             "red": 102,
             "green": 203,
             "blue": 255,
-            "name": "Ocean Blue",
+            "name": new GameText("Ocean_Blue"),
             "bonusValue": 200,
             "usesDecay": 1,
             "levelUpBase": 600,
             "levelUpExponent": 1.32,
             "unlockChanceBase": 150000,
             "x9": 9,
-            "bonus": "}x Total Spelunking POW"
+            "bonus": new GameText("}x_Total_Spelunking_POW")
         }),
         new GamingPaletteBase(14, <GamingPaletteModel>{
             "red": 65,
             "green": 108,
             "blue": 255,
-            "name": "Bleu Royale",
+            "name": new GameText("Bleu_Royale"),
             "bonusValue": 1,
             "usesDecay": 0,
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 800000,
             "x9": 9,
-            "bonus": "Nothing yet..."
+            "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(15, <GamingPaletteModel>{
             "red": 255,
             "green": 202,
             "blue": 24,
-            "name": "Golden Yellow",
+            "name": new GameText("Golden_Yellow"),
             "bonusValue": 40,
             "usesDecay": 1,
             "levelUpBase": 900,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 400000,
             "x9": 9,
-            "bonus": "+#% Gold Ball gain from Arcade"
+            "bonus": new GameText("+#%_Gold_Ball_gain_from_Arcade")
         }),
         new GamingPaletteBase(16, <GamingPaletteModel>{
             "red": 255,
             "green": 232,
             "blue": 56,
-            "name": "Lemon Yellow",
+            "name": new GameText("Lemon_Yellow"),
             "bonusValue": 25,
             "usesDecay": 1,
             "levelUpBase": 500,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 35000,
             "x9": 9,
-            "bonus": "Gold Sprinkler has +#% chance to not use up charge"
+            "bonus": new GameText("Gold_Sprinkler_has_+#%_chance_to_not_use_up_charge")
         }),
         new GamingPaletteBase(17, <GamingPaletteModel>{
             "red": 252,
             "green": 255,
             "blue": 171,
-            "name": "Pastel Yellow",
+            "name": new GameText("Pastel_Yellow"),
             "bonusValue": 100,
             "usesDecay": 1,
             "levelUpBase": 40,
             "levelUpExponent": 1.23,
             "unlockChanceBase": 1,
             "x9": 9,
-            "bonus": "+{% chance for Double Snail Mail"
+            "bonus": new GameText("+{%_chance_for_Double_Snail_Mail")
         }),
         new GamingPaletteBase(18, <GamingPaletteModel>{
             "red": 234,
             "green": 234,
             "blue": 234,
-            "name": "Offwhite",
+            "name": new GameText("Offwhite"),
             "bonusValue": 6,
             "usesDecay": 0,
             "levelUpBase": 30,
             "levelUpExponent": 1.15,
             "unlockChanceBase": 1,
             "x9": 9,
-            "bonus": "}x extra Bits gained from all Sprouts"
+            "bonus": new GameText("}x_extra_Bits_gained_from_all_Sprouts")
         }),
         new GamingPaletteBase(19, <GamingPaletteModel>{
             "red": 212,
             "green": 245,
             "blue": 255,
-            "name": "Light Cyan",
+            "name": new GameText("Light_Cyan"),
             "bonusValue": 25,
             "usesDecay": 1,
             "levelUpBase": 40,
             "levelUpExponent": 1.25,
             "unlockChanceBase": 1,
             "x9": 9,
-            "bonus": "+#% chance for monsters to drop double Statues"
+            "bonus": new GameText("+#%_chance_for_monsters_to_drop_double_Statues")
         }),
         new GamingPaletteBase(20, <GamingPaletteModel>{
             "red": 167,
             "green": 184,
             "blue": 255,
-            "name": "Periwinkle",
+            "name": new GameText("Periwinkle"),
             "bonusValue": 150,
             "usesDecay": 1,
             "levelUpBase": 200,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 20000,
             "x9": 9,
-            "bonus": "}x Sigil EXP gain"
+            "bonus": new GameText("}x_Sigil_EXP_gain")
         }),
         new GamingPaletteBase(21, <GamingPaletteModel>{
             "red": 155,
             "green": 132,
             "blue": 255,
-            "name": "Lavendar",
+            "name": new GameText("Lavendar"),
             "bonusValue": 1,
             "usesDecay": 0,
             "levelUpBase": 2000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 500000,
             "x9": 9,
-            "bonus": "Nothing yet..."
+            "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(22, <GamingPaletteModel>{
             "red": 227,
             "green": 140,
             "blue": 0,
-            "name": "Toasty Orange",
+            "name": new GameText("Toasty_Orange"),
             "bonusValue": 3,
             "usesDecay": 0,
             "levelUpBase": 900,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 300000,
             "x9": 9,
-            "bonus": "+{% extra Bones for Deathbringers"
+            "bonus": new GameText("+{%_extra_Bones_for_Deathbringers")
         }),
         new GamingPaletteBase(23, <GamingPaletteModel>{
             "red": 255,
             "green": 202,
             "blue": 77,
-            "name": "Honey Yellow",
+            "name": new GameText("Honey_Yellow"),
             "bonusValue": 8,
             "usesDecay": 1,
             "levelUpBase": 500,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 80000,
             "x9": 9,
-            "bonus": "+#% higher Exalted Stamp bonus"
+            "bonus": new GameText("+#%_higher_Exalted_Stamp_bonus")
         }),
         new GamingPaletteBase(24, <GamingPaletteModel>{
             "red": 255,
             "green": 210,
             "blue": 146,
-            "name": "Creamy Orange",
+            "name": new GameText("Creamy_Orange"),
             "bonusValue": 25,
             "usesDecay": 1,
             "levelUpBase": 175,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 15000,
             "x9": 9,
-            "bonus": "+#% chance for monsters to drop double Gold Food"
+            "bonus": new GameText("+#%_chance_for_monsters_to_drop_double_Gold_Food")
         }),
         new GamingPaletteBase(25, <GamingPaletteModel>{
             "red": 255,
             "green": 219,
             "blue": 216,
-            "name": "Peachy Pink",
+            "name": new GameText("Peachy_Pink"),
             "bonusValue": 1,
             "usesDecay": 0,
             "levelUpBase": 80,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 850,
             "x9": 9,
-            "bonus": "}x higher Construction Build Rate"
+            "bonus": new GameText("}x_higher_Construction_Build_Rate")
         }),
         new GamingPaletteBase(26, <GamingPaletteModel>{
             "red": 236,
             "green": 220,
             "blue": 255,
-            "name": "Lilac Purple",
+            "name": new GameText("Lilac_Purple"),
             "bonusValue": 5,
             "usesDecay": 0,
             "levelUpBase": 100,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 1500,
             "x9": 9,
-            "bonus": "}x Mob Damage in Breeding fights"
+            "bonus": new GameText("}x_Mob_Damage_in_Breeding_fights")
         }),
         new GamingPaletteBase(27, <GamingPaletteModel>{
             "red": 217,
             "green": 178,
             "blue": 255,
-            "name": "Heather Purple",
+            "name": new GameText("Heather_Purple"),
             "bonusValue": 2,
             "usesDecay": 0,
             "levelUpBase": 140,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 10000,
             "x9": 9,
-            "bonus": "+{% Laboratory EXP gain"
+            "bonus": new GameText("+{%_Laboratory_EXP_gain")
         }),
         new GamingPaletteBase(28, <GamingPaletteModel>{
             "red": 214,
             "green": 122,
             "blue": 255,
-            "name": "Violet",
+            "name": new GameText("Violet"),
             "bonusValue": 6,
             "usesDecay": 1,
             "levelUpBase": 2000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 420069,
             "x9": 9,
-            "bonus": "+#% higher Prisma Bubble bonus"
+            "bonus": new GameText("+#%_higher_Prisma_Bubble_bonus")
         }),
         new GamingPaletteBase(29, <GamingPaletteModel>{
             "red": 210,
             "green": 71,
             "blue": 255,
-            "name": "Fuchsia",
+            "name": new GameText("Fuchsia"),
             "bonusValue": 3,
             "usesDecay": 0,
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 1000000,
             "x9": 9,
-            "bonus": "+{% extra Tachyons for Arcane Cultists"
+            "bonus": new GameText("+{%_extra_Tachyons_for_Arcane_Cultists")
         }),
         new GamingPaletteBase(30, <GamingPaletteModel>{
             "red": 232,
             "green": 93,
             "blue": 0,
-            "name": "Burnt Sienna",
+            "name": new GameText("Burnt_Sienna"),
             "bonusValue": 1,
             "usesDecay": 0,
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 1500000,
             "x9": 9,
-            "bonus": "+{ Max Charm LV in Sneaking"
+            "bonus": new GameText("+{_Max_Charm_LV_in_Sneaking")
         }),
         new GamingPaletteBase(31, <GamingPaletteModel>{
             "red": 255,
             "green": 118,
             "blue": 50,
-            "name": "Red Orange",
+            "name": new GameText("Red_Orange"),
             "bonusValue": 15,
             "usesDecay": 1,
             "levelUpBase": 2000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 750000,
             "x9": 9,
-            "bonus": "+#% chance for a Mega Nut from Squirrel worth 50x"
+            "bonus": new GameText("+#%_chance_for_a_Mega_Nut_from_Squirrel_worth_50x")
         }),
         new GamingPaletteBase(32, <GamingPaletteModel>{
             "red": 255,
             "green": 156,
             "blue": 135,
-            "name": "Orange Red",
+            "name": new GameText("Orange_Red"),
             "bonusValue": 10,
             "usesDecay": 1,
             "levelUpBase": 900,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 400000,
             "x9": 9,
-            "bonus": "+#% Bonus Ballot multiplier"
+            "bonus": new GameText("+#%_Bonus_Ballot_multiplier")
         }),
         new GamingPaletteBase(33, <GamingPaletteModel>{
             "red": 255,
             "green": 117,
             "blue": 104,
-            "name": "Balmy Red",
+            "name": new GameText("Balmy_Red"),
             "bonusValue": 100,
             "usesDecay": 1,
             "levelUpBase": 5000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 1200000,
             "x9": 9,
-            "bonus": "+{% chance to get an extra Ribbon each day"
+            "bonus": new GameText("+{%_chance_to_get_an_extra_Ribbon_each_day")
         }),
         new GamingPaletteBase(34, <GamingPaletteModel>{
             "red": 255,
             "green": 32,
             "blue": 63,
-            "name": "Maroon Four",
+            "name": new GameText("Maroon_Four"),
             "bonusValue": 50,
             "usesDecay": 1,
             "levelUpBase": 900,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 300000,
             "x9": 9,
-            "bonus": "}x total Damage for all players"
+            "bonus": new GameText("}x_total_Damage_for_all_players")
         }),
         new GamingPaletteBase(35, <GamingPaletteModel>{
             "red": 255,
             "green": 32,
             "blue": 173,
-            "name": "Hot Pink",
+            "name": new GameText("Hot_Pink"),
             "bonusValue": 80,
             "usesDecay": 1,
             "levelUpBase": 5000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 900000,
             "x9": 9,
-            "bonus": "{% cheaper Atom costs at the Atom Collider"
+            "bonus": new GameText("{%_cheaper_Atom_costs_at_the_Atom_Collider")
         }),
         new GamingPaletteBase(36, <GamingPaletteModel>{
             "red": 203,
             "green": 0,
             "blue": 192,
-            "name": "Magenta",
+            "name": new GameText("Magenta"),
             "bonusValue": 40,
             "usesDecay": 1,
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 3500000,
             "x9": 9,
-            "bonus": "}x extra King Tokens per hour"
+            "bonus": new GameText("}x_extra_King_Tokens_per_hour")
         })    
 ]
 }

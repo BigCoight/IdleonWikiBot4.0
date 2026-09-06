@@ -1,9 +1,10 @@
 import { ComponentModel } from './componentModel';
+import { GameText } from './gameText';
 
 export interface BuildingModel {
-    name: string,
-    description: string,
-    bonus: string,
+    name: GameText,
+    description: GameText,
+    bonus: GameText,
     levelUpReq?: ComponentModel[],
     maxLevel: number,
     costIncrement: number,

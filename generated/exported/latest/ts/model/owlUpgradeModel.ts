@@ -1,8 +1,11 @@
+import { GameText } from './gameText';
+
 export interface OwlUpgradeModel {
-    name: string,
+    name: GameText,
     x0: number,
     x1: number,
     unlock?: number,
-    description: string,
+    bonus: GameText,
+    description: GameText,
     x2: number
 }

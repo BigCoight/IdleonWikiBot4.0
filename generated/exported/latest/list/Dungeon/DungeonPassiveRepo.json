@@ -2,53 +2,51 @@
   {
     "source": "Dungeon",
     "passives": [
-      {"effect": "Max HP", "x1": 1, "x2": 0, "scaling": "add", "stat": "", "levelUpText": "maxHp"},
-      {"effect": "Max MP", "x1": 1, "x2": 0, "scaling": "add", "stat": "", "levelUpText": "maxMp"},
+      {
+        "effect": "Max HP",
+        "scaling": {"func": "add", "x1": 1, "x2": 0},
+        "stat": "",
+        "levelUpText": "maxHp"
+      },
+      {
+        "effect": "Max MP",
+        "scaling": {"func": "add", "x1": 1, "x2": 0},
+        "stat": "",
+        "levelUpText": "maxMp"
+      },
       {
         "effect": "Base Damage",
-        "x1": 100,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 100, "x2": 100},
         "stat": "",
         "levelUpText": "baseDmg"
       },
       {
         "effect": "Total Dmg",
-        "x1": 250,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 250, "x2": 100},
         "stat": "%",
         "levelUpText": "pctDmg"
       },
       {
         "effect": "Crit Chance",
-        "x1": 50,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 50, "x2": 100},
         "stat": "%",
         "levelUpText": "critChance"
       },
       {
         "effect": "Move Speed",
-        "x1": 70,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 70, "x2": 100},
         "stat": "%",
         "levelUpText": "MoveSpeed"
       },
       {
         "effect": "Block Chance",
-        "x1": 50,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 50, "x2": 100},
         "stat": "%",
         "levelUpText": "BlockChance"
       },
       {
         "effect": "Drop Rarity",
-        "x1": 150,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 150, "x2": 100},
         "stat": "%",
         "levelUpText": "DropRarity"
       }
@@ -59,51 +57,49 @@
     "passives": [
       {
         "effect": "Weapon Power",
-        "x1": 50,
-        "x2": 80,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 50, "x2": 80},
         "stat": "",
         "levelUpText": "WepPow"
       },
       {
         "effect": "Talent Pts",
-        "x1": 1,
-        "x2": 0,
-        "scaling": "add",
+        "scaling": {"func": "add", "x1": 1, "x2": 0},
         "stat": "",
         "levelUpText": "TalPtAll"
       },
       {
         "effect": "Class Exp",
-        "x1": 45,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 45, "x2": 100},
         "stat": "%",
         "levelUpText": "EXP"
       },
       {
         "effect": "Skilling Exp",
-        "x1": 90,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 90, "x2": 100},
         "stat": "%",
         "levelUpText": "skillEXP"
       },
       {
         "effect": "Monster Cash",
-        "x1": 75,
-        "x2": 100,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 75, "x2": 100},
         "stat": "%",
         "levelUpText": "MonsterCash"
       },
-      {"effect": "Accuracy", "x1": 1, "x2": 0, "scaling": "add", "stat": "%", "levelUpText": "Acc"},
-      {"effect": "Defence", "x1": 1, "x2": 0, "scaling": "add", "stat": "%", "levelUpText": "Def"},
+      {
+        "effect": "Accuracy",
+        "scaling": {"func": "add", "x1": 1, "x2": 0},
+        "stat": "%",
+        "levelUpText": "Acc"
+      },
+      {
+        "effect": "Defence",
+        "scaling": {"func": "add", "x1": 1, "x2": 0},
+        "stat": "%",
+        "levelUpText": "Def"
+      },
       {
         "effect": "AFK Gains",
-        "x1": 10,
-        "x2": 50,
-        "scaling": "decay",
+        "scaling": {"func": "decay", "x1": 10, "x2": 50},
         "stat": "%",
         "levelUpText": "AFKgains"
       }

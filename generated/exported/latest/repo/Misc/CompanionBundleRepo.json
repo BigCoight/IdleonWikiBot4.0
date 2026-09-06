@@ -1,0 +1,21 @@
+{
+  "143": {"member": 143, "bundle": "bon_s"},
+  "155": {"member": 155, "bundle": "bon_t"},
+  "51": {"member": 51, "bundle": "bon_p"},
+  "49": {"member": 49, "bundle": "bon_l"},
+  "32": {"member": 32, "bundle": "bon_i"},
+  "33": {"member": 33, "bundle": "bon_k"},
+  "34": {"member": 34, "bundle": "bon_m"},
+  "35": {"member": 35, "bundle": "bon_o"},
+  "36": {"member": 36, "bundle": "bon_n"},
+  "27": {"member": 27, "bundle": "bon_f"},
+  "24": {"member": 24, "bundle": "bon_c"},
+  "25": {"member": 25, "bundle": "bon_d"},
+  "26": {"member": 26, "bundle": "bon_e"},
+  "159": {"member": 159, "bundle": "bon_u"},
+  "145": {"member": 145, "bundle": "bon_v"},
+  "162": {"member": 162, "bundle": "ban_a"},
+  "163": {"member": 163, "bundle": "ban_b"},
+  "135": {"member": 135, "bundle": "ban_c"},
+  "87": {"member": 87, "bundle": "ban_d"}
+}

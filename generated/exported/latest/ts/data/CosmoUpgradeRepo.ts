@@ -1,4 +1,5 @@
 import { CosmoUpgradeModel } from '../model/cosmoUpgradeModel';
+import { GameText } from '../model/gameText';
 
 export class CosmoUpgradeBase { constructor(public index: number, public data: CosmoUpgradeModel) { } }
 
@@ -10,232 +11,232 @@ export const initCosmoUpgradeRepo = () => {
             "group": 0,
             "index": 0,
             "bonusPerLevel": 25,
-            "name": "Monumental Vibes",
-            "description": "All of your Monument Bonuses are }x higher! 9 out of 10 monument enjoyers recommend this bonus!"
+            "name": new GameText("Monumental_Vibes"),
+            "description": new GameText("All_of_your_Monument_Bonuses_are_}x_higher!_9_out_of_10_monument_enjoyers_recommend_this_bonus!")
         }),
         new CosmoUpgradeBase(1, <CosmoUpgradeModel>{
             "group": 0,
             "index": 1,
             "bonusPerLevel": 1,
-            "name": "String is Strung",
-            "description": "Adds { more string to your harp, cluck it with pride! Err, pluck it. I'm not a chicken that was just a typo!!"
+            "name": new GameText("String_is_Strung"),
+            "description": new GameText("Adds_{_more_string_to_your_harp,_cluck_it_with_pride!_Err,_pluck_it._I'm_not_a_chicken_that_was_just_a_typo!!")
         }),
         new CosmoUpgradeBase(2, <CosmoUpgradeModel>{
             "group": 0,
             "index": 2,
             "bonusPerLevel": 30,
-            "name": "Wishy Washy",
-            "description": "+{% chance to get an additional Wish every day at the Lamp!"
+            "name": new GameText("Wishy_Washy"),
+            "description": new GameText("+{%_chance_to_get_an_additional_Wish_every_day_at_the_Lamp!")
         }),
         new CosmoUpgradeBase(3, <CosmoUpgradeModel>{
             "group": 0,
             "index": 3,
             "bonusPerLevel": 35,
-            "name": "Rupies Everywhere",
-            "description": "Increases the chance for jars to have multiple rupies by +{%"
+            "name": new GameText("Rupies_Everywhere"),
+            "description": new GameText("Increases_the_chance_for_jars_to_have_multiple_rupies_by_+{%")
         }),
         new CosmoUpgradeBase(4, <CosmoUpgradeModel>{
             "group": 0,
             "index": 4,
             "bonusPerLevel": 1,
-            "name": "Profoun-tain",
-            "description": "Each level gives +1 Max Coin Stack size, 1.25x all coins value, and 1.10x Marble rate for The Fountain cave!"
+            "name": new GameText("Profoun-tain"),
+            "description": new GameText("Each_level_gives_+1_Max_Coin_Stack_size,_1.25x_all_coins_value,_and_1.10x_Marble_rate_for_The_Fountain_cave!")
         }),
         new CosmoUpgradeBase(5, <CosmoUpgradeModel>{
             "group": 0,
             "index": 5,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(6, <CosmoUpgradeModel>{
             "group": 0,
             "index": 6,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(7, <CosmoUpgradeModel>{
             "group": 0,
             "index": 7,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(8, <CosmoUpgradeModel>{
             "group": 0,
             "index": 8,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(9, <CosmoUpgradeModel>{
             "group": 1,
             "index": 0,
             "bonusPerLevel": 30,
-            "name": "Opal Enthusiasm",
-            "description": "Every 10th opal invested in a villager boosts their own exp gain by +{%"
+            "name": new GameText("Opal_Enthusiasm"),
+            "description": new GameText("Every_10th_opal_invested_in_a_villager_boosts_their_own_exp_gain_by_+{%")
         }),
         new CosmoUpgradeBase(10, <CosmoUpgradeModel>{
             "group": 1,
             "index": 1,
             "bonusPerLevel": 1,
-            "name": "Contented Creator",
-            "description": "+{% villager exp gain per schematic created. @ Total Bonus: + %"
+            "name": new GameText("Contented_Creator"),
+            "description": new GameText("+{%_villager_exp_gain_per_schematic_created._@_Total_Bonus:_+|%")
         }),
         new CosmoUpgradeBase(11, <CosmoUpgradeModel>{
             "group": 1,
             "index": 2,
             "bonusPerLevel": 10,
-            "name": "Cosmo, Enhance!",
-            "description": "You can now enhance conjuror bonuses! Also, uh, +{% villager exp gain, why not?"
+            "name": new GameText("Cosmo,_Enhance!"),
+            "description": new GameText("You_can_now_enhance_conjuror_bonuses!_Also,_uh,_+{%_villager_exp_gain,_why_not?")
         }),
         new CosmoUpgradeBase(12, <CosmoUpgradeModel>{
             "group": 1,
             "index": 3,
             "bonusPerLevel": 25,
-            "name": "Lengthmeister",
-            "description": "All measurement bonuses are }x higher! Inchredible! Meterrific! Footastic! Yards!!!!"
+            "name": new GameText("Lengthmeister"),
+            "description": new GameText("All_measurement_bonuses_are_}x_higher!_Inchredible!_Meterrific!_Footastic!_Yards!!!!")
         }),
         new CosmoUpgradeBase(13, <CosmoUpgradeModel>{
             "group": 1,
             "index": 4,
             "bonusPerLevel": 20,
-            "name": "Study All Nighter",
-            "description": "+{% Study Rate for Bolaia!"
+            "name": new GameText("Study_All_Nighter"),
+            "description": new GameText("+{%_Study_Rate_for_Bolaia!")
         }),
         new CosmoUpgradeBase(14, <CosmoUpgradeModel>{
             "group": 1,
             "index": 5,
             "bonusPerLevel": 2,
-            "name": "Equal Spread",
-            "description": "+{% villager exp per 5 opals invested in the villager with the LEAST opals! @ Total Bonus: +$%"
+            "name": new GameText("Equal_Spread"),
+            "description": new GameText("+{%_villager_exp_per_5_opals_invested_in_the_villager_with_the_LEAST_opals!_@_Total_Bonus:_+$%")
         }),
         new CosmoUpgradeBase(15, <CosmoUpgradeModel>{
             "group": 1,
             "index": 6,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Don't conjure this... it does nothing yet! Wait for future updates, where this bonus and more will be added!"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Don't_conjure_this..._it_does_nothing_yet!_Wait_for_future_updates,_where_this_bonus_and_more_will_be_added!")
         }),
         new CosmoUpgradeBase(16, <CosmoUpgradeModel>{
             "group": 1,
             "index": 7,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(17, <CosmoUpgradeModel>{
             "group": 1,
             "index": 8,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(18, <CosmoUpgradeModel>{
             "group": 1,
             "index": 9,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(19, <CosmoUpgradeModel>{
             "group": 1,
             "index": 10,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(20, <CosmoUpgradeModel>{
             "group": 1,
             "index": 11,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(21, <CosmoUpgradeModel>{
             "group": 2,
             "index": 0,
             "bonusPerLevel": 1,
-            "name": "Pocket Divinity",
-            "description": "Get the link bonuses from this god: @ Y @ Z"
+            "name": new GameText("Pocket_Divinity"),
+            "description": new GameText("Get_the_link_bonuses_from_this_god:_@_Y_@_Z")
         }),
         new CosmoUpgradeBase(22, <CosmoUpgradeModel>{
             "group": 2,
             "index": 1,
             "bonusPerLevel": 2,
-            "name": "Beeg Beeg Forge",
-            "description": "Increase the forge capacity by {x"
+            "name": new GameText("Beeg_Beeg_Forge"),
+            "description": new GameText("Increase_the_forge_capacity_by_{x")
         }),
         new CosmoUpgradeBase(23, <CosmoUpgradeModel>{
             "group": 2,
             "index": 2,
             "bonusPerLevel": 100,
-            "name": "Resource Bursting",
-            "description": "Increase the max Multi-Ore by {% but not just for ore... for ALL resources! Multi-fish, Multi-everything!"
+            "name": new GameText("Resource_Bursting"),
+            "description": new GameText("Increase_the_max_Multi-Ore_by_{%_but_not_just_for_ore..._for_ALL_resources!_Multi-fish,_Multi-everything!")
         }),
         new CosmoUpgradeBase(24, <CosmoUpgradeModel>{
             "group": 2,
             "index": 3,
             "bonusPerLevel": 6,
-            "name": "Voter Integrity",
-            "description": "Get +{% Ballot Box bonus multiplier! This way you can be even MORE emotionally invested in the vote outcome!"
+            "name": new GameText("Voter_Integrity"),
+            "description": new GameText("Get_+{%_Ballot_Box_bonus_multiplier!_This_way_you_can_be_even_MORE_emotionally_invested_in_the_vote_outcome!")
         }),
         new CosmoUpgradeBase(25, <CosmoUpgradeModel>{
             "group": 2,
             "index": 4,
             "bonusPerLevel": 75,
-            "name": "Weapon Relevancy",
-            "description": "The effect Weapon Power has on DMG is {% higher."
+            "name": new GameText("Weapon_Relevancy"),
+            "description": new GameText("The_effect_Weapon_Power_has_on_DMG_is_{%_higher.")
         }),
         new CosmoUpgradeBase(26, <CosmoUpgradeModel>{
             "group": 2,
             "index": 5,
             "bonusPerLevel": 12,
-            "name": "Equinox Maxim",
-            "description": "Increases the Equinox Bar Fill Rate by a multiplicative +{%"
+            "name": new GameText("Equinox_Maxim"),
+            "description": new GameText("Increases_the_Equinox_Bar_Fill_Rate_by_a_multiplicative_+{%")
         }),
         new CosmoUpgradeBase(27, <CosmoUpgradeModel>{
             "group": 2,
             "index": 6,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Don't conjure this... it does nothing yet! Wait for future updates, where this bonus and more will be added!"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Don't_conjure_this..._it_does_nothing_yet!_Wait_for_future_updates,_where_this_bonus_and_more_will_be_added!")
         }),
         new CosmoUpgradeBase(28, <CosmoUpgradeModel>{
             "group": 2,
             "index": 7,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(29, <CosmoUpgradeModel>{
             "group": 2,
             "index": 8,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(30, <CosmoUpgradeModel>{
             "group": 2,
             "index": 9,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(31, <CosmoUpgradeModel>{
             "group": 2,
             "index": 10,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         }),
         new CosmoUpgradeBase(32, <CosmoUpgradeModel>{
             "group": 2,
             "index": 11,
             "bonusPerLevel": 10,
-            "name": "Confused Bonus",
-            "description": "Who am I to tell you what bonus I give?"
+            "name": new GameText("Confused_Bonus"),
+            "description": new GameText("Who_am_I_to_tell_you_what_bonus_I_give?")
         })    
 ]
 }

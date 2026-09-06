@@ -1,8 +1,10 @@
+import { GameText } from './gameText';
+
 export interface TowerTraitModel {
-    bonus: string,
+    bonus: GameText,
     x1: number,
     x2: number,
-    upgradedBonus: string,
+    upgradedBonus: GameText,
     x3: number,
     x4: number
 }

@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { TrapBoxModel } from '../model/trapBoxModel';
 import { TrapBoxTimeModel } from '../model/trapBoxTimeModel';
 
@@ -34,7 +35,7 @@ export const initTrapBoxRepo = () => {
                     "shinyX": 0
                 }
             ],
-            "displayName": "Cardboard Traps"
+            "displayName": new GameText("Cardboard_Traps")
         }),
         new TrapBoxBase(1, <TrapBoxModel>{
             "times": [
@@ -69,7 +70,7 @@ export const initTrapBoxRepo = () => {
                     "shinyX": 50
                 }
             ],
-            "displayName": "Silkskin Traps"
+            "displayName": new GameText("Silkskin_Traps")
         }),
         new TrapBoxBase(2, <TrapBoxModel>{
             "times": [
@@ -104,7 +105,7 @@ export const initTrapBoxRepo = () => {
                     "shinyX": 0
                 }
             ],
-            "displayName": "Wooden Traps"
+            "displayName": new GameText("Wooden_Traps")
         }),
         new TrapBoxBase(3, <TrapBoxModel>{
             "times": [
@@ -133,7 +134,7 @@ export const initTrapBoxRepo = () => {
                     "shinyX": 0
                 }
             ],
-            "displayName": "Natural Traps"
+            "displayName": new GameText("Natural_Traps")
         }),
         new TrapBoxBase(4, <TrapBoxModel>{
             "times": [
@@ -162,7 +163,7 @@ export const initTrapBoxRepo = () => {
                     "shinyX": 60
                 }
             ],
-            "displayName": "Steel Traps"
+            "displayName": new GameText("Steel_Traps")
         }),
         new TrapBoxBase(5, <TrapBoxModel>{
             "times": [
@@ -191,7 +192,7 @@ export const initTrapBoxRepo = () => {
                     "shinyX": 0
                 }
             ],
-            "displayName": "Meaty Traps"
+            "displayName": new GameText("Meaty_Traps")
         }),
         new TrapBoxBase(6, <TrapBoxModel>{
             "times": [
@@ -232,7 +233,7 @@ export const initTrapBoxRepo = () => {
                     "shinyX": 1150
                 }
             ],
-            "displayName": "Royal Traps"
+            "displayName": new GameText("Royal_Traps")
         })    
 ]
 }

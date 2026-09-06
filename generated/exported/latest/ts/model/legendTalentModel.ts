@@ -1,8 +1,10 @@
+import { GameText } from './gameText';
+
 export interface LegendTalentModel {
-    name: string,
+    name: GameText,
     maxLevel: number,
     bonusValue?: number,
-    x3: string,
-    bonus: string,
-    description: string
+    x3: GameText,
+    bonus: GameText,
+    description: GameText
 }

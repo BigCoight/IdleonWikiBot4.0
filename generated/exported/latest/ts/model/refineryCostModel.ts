@@ -1,7 +1,8 @@
 import { ComponentModel } from './componentModel';
+import { GameText } from './gameText';
 
 export interface RefineryCostModel {
-    name: string,
+    name: GameText,
     cost?: ComponentModel[],
     displayName?: string
 }

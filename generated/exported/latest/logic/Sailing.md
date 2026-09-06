@@ -1,6 +1,6 @@
 # Sailing
 
-30 rules, rewritten from the game bundle.
+33 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -33,6 +33,9 @@
 - [NewCaptBoatSlot](#newcaptboatslot)
 - [OmnipotentChances](#omnipotentchances)
 - [RareTreasureChance](#raretreasurechance)
+- [SailingExpMulti](#sailingexpmulti)
+- [SlabboBonus](#slabbobonus)
+- [SlabboBonus_AllMulti](#slabbobonus_allmulti)
 - [SovereignChances](#sovereignchances)
 - [TranscendentChances](#transcendentchances)
 - [TreasureGoldBarConvert](#treasuregoldbarconvert)
@@ -785,6 +788,64 @@ if t < 6 then 120000 + 40000 * t else 10000 * (1 + 50 * (t - 5) / 100)
 ```python
 0.05
 ```
+
+### SailingExpMulti
+
+```python
+SkillStats("AllSkillxpMULTI")
+    * (
+        1
+        + (
+            getbonus2(1, 326, -1)
+            + cache.DNSM.AlchVials.SailXP
+            + 10 * save.Tasks[2][4][4]
+            + 25 * RiftStuff("RiftSkillBonus,12", 0)
+            + GuildBonuses(14 = Skilley Skillet)
+            + Summoning("VaultUpgBonus", 66, 0)
+        ) / 100
+    )
+```
+
+**Uses:** `GuildBonuses`, `RiftStuff`, `SkillStats`, `Summoning`, `getbonus2`  
+**Reads:** `DNSM`, `Tasks`  
+
+**Follows on to:** [AllSkillxpMULTI](SkillStats.md#allskillxpmulti)
+
+### SlabboBonus
+
+**Inputs:** `t`
+
+```python
+if t == 4 then if Ninja("EmporiumBonus", 17, 0) == 1 then 5
+    * (1 + MainframeBonus(15) / 100)
+    * Sailing("SlabboBonus_AllMulti", 0, 0)
+    * floor(max(0, len(save.Cards[1]) - 1000) / 10) else 0 else if t == 5
+    then if Ninja("EmporiumBonus", 18, 0) == 1 then 3
+    * (1 + MainframeBonus(15) / 100)
+    * Sailing("SlabboBonus_AllMulti", 0, 0)
+    * floor(max(0, len(save.Cards[1]) - 1000) / 10) else 0 else if t == 6
+    then if GamingStatType("SuperBitType", 25, 0) == 1 then 3
+    * (1 + MainframeBonus(15) / 100)
+    * Sailing("SlabboBonus_AllMulti", 0, 0)
+    * floor(max(0, len(save.Cards[1]) - 1300) / 5) else 0
+    else if t == 7 and GamingStatType("SuperBitType", 34, 0) == 1 then 0.1
+    * (1 + MainframeBonus(15) / 100)
+    * Sailing("SlabboBonus_AllMulti", 0, 0)
+    * floor(max(0, len(save.Cards[1]) - 1300) / 5) else 0
+```
+
+**Uses:** `GamingStatType`, `MainframeBonus`, `Ninja`, `Sailing`  
+**Reads:** `Cards`  
+
+### SlabboBonus_AllMulti
+
+```python
+(1 + Summoning2("MeritocBonusz", 23, 0) / 100)
+    * (1 + Thingies("LegendPTS_bonus", 28, 0) / 100)
+    * (1 + Summoning("VaultUpgBonus", 74, 0) / 100)
+```
+
+**Uses:** `Summoning`, `Summoning2`, `Thingies`  
 
 ### SovereignChances
 

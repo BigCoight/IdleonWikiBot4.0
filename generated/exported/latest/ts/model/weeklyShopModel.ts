@@ -1,10 +1,11 @@
 import { WeeklyShopSectionEnum } from '../enum/weeklyShopSectionEnum';
+import { GameText } from './gameText';
 
 export interface WeeklyShopModel {
-    name: string,
+    name: GameText,
     cost: number,
     internalName: string,
-    description: string,
+    description: GameText,
     x1: number,
     section?: WeeklyShopSectionEnum
 }

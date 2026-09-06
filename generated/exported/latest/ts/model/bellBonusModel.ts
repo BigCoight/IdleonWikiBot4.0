@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface BellBonusModel {
     index: number,
-    description: string,
+    description: GameText,
     value: number
 }

@@ -1,0 +1,57 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Task Description}}
+{{patchnote/bold|Marathon Delver|0}}
+{{patchnote|Description| |Use up { or more Stamina in a single Spelunking Delve|1}}
+{{patchnote|x1| |Blank420q|1}}
+{{patchnote|x2| |10|1}}
+{{patchnote|Second line| |2 0 Ok, now go use up IRL Stamina on a real marathon!|1}}
+{{patchnote|Thresholds| |1) 100 · 2) 500 · 3) 3100 · 4) 8000 · 5) 20000 · 6) 40000 · 7) 80000 · 8) 150000 · 9) 250000 · 10) 500000|1}}
+{{patchnote|Group| |6|1}}
+{{patchnote/bold|Record Depths|0}}
+{{patchnote|Description| |Have a total Best Depth of { across all tunnels, including Manic Mode!|1}}
+{{patchnote|x1| |Blank420q|1}}
+{{patchnote|x2| |10|1}}
+{{patchnote|Second line| |2 0 Quit while you're ahead... or, below? I guess?|1}}
+{{patchnote|Thresholds| |1) 50 · 2) 300 · 3) 1000 · 4) 2500 · 5) 5000 · 6) 10000 · 7) 25000 · 8) 50000 · 9) 100000 · 10) 10000|1}}
+{{patchnote|Group| |6|1}}
+{{patchnote/bold|Minehead 1HKO|0}}
+{{patchnote|Description| |Deal { Damage in a single round of Minehead's Depth Charge!|1}}
+{{patchnote|x1| |Blank420q|1}}
+{{patchnote|x2| |10|1}}
+{{patchnote|Second line| |1 0 Aw shucks, I knew you liked minehead all along!|1}}
+{{patchnote|Thresholds| |1) 5000 · 2) 20000 · 3) 100000 · 4) 500000 · 5) 2500000 · 6) 10000000 · 7) 50000000 · 8) 250000000 · 9) 1000000000 · 10) 2000000000|1}}
+{{patchnote|Group| |6|1}}
+{{patchnote/bold|Smarti Sushi|0}}
+{{patchnote|Description| |Reach a total Knowledge LV across all your Sushi of {|1}}
+{{patchnote|x1| |Blank420q|1}}
+{{patchnote|x2| |10|1}}
+{{patchnote|Second line| |2 0 It's not real knowledge ya know, it's just pixellated sushi.|1}}
+{{patchnote|Thresholds| |1) 100 · 2) 200 · 3) 300 · 4) 500 · 5) 750 · 6) 1000 · 7) 1300 · 8) 1600 · 9) 2000 · 10) 2500|1}}
+{{patchnote|Group| |6|1}}
+{{patchnote/bold|Undisclosed Task|0}}
+{{patchnote|Description| |To be revealed in World 7 Part 3!|1}}
+{{patchnote|x1| |Blank420q|1}}
+{{patchnote|x2| |10|1}}
+{{patchnote|Second line| |1 0 Essentially speaking, you have a lot of unspent essence.|1}}
+{{patchnote|Thresholds| |1) 4 · 2) 10 · 3) 15 · 4) 20 · 5) 30 · 6) 45 · 7) 60 · 8) 80 · 9) 100 · 10) 125|1}}
+{{patchnote|Group| |6|1}}
+{{patchnote/bold|Sinking the Nautilus!|0}}
+{{patchnote|Description| |}|1}}
+{{patchnote|x1| |Defeat the World 7 boss! Reach Showdown 3 by defeating the Emperor twice Defeat the Emperor on 3 players, in order, starting with the 1st Reach Showdown 5 by defeating the Emperor twice. Reach Showdown 10 by defeating the Emperor nine times. Reach Showdown 15 by defeating the Emperor fourteen times. Reach Showdown 21 by defeating the Emperor twenty times Reach Showdown 50 by defeating the Emperor fourty nine times Reach Showdown 75 by defeating the Emperor seventy four times Reach Showdown 100 by defeating the Emperor ninety nine times|1}}
+{{patchnote|x2| |10|1}}
+{{patchnote|Second line| |2 1 Kattlekruk's demeanor gives you the feeling there are powers greater than the Gods|1}}
+{{patchnote|Thresholds| |1) 1 · 2) 1 · 3) 3 · 4) 1 · 5) 1 · 6) 1 · 7) 1 · 8) 1 · 9) 1 · 10) 1|1}}
+{{patchnote|Group| |6|1}}
+{{patchnote/bold|Achievement Diver|0}}
+{{patchnote|Description| |Complete { Shimmerfin Achievements, not that you can yet!|1}}
+{{patchnote|x1| |Blank420q|1}}
+{{patchnote|x2| |10|1}}
+{{patchnote|Second line| |2 0 Filler haha|1}}
+{{patchnote|Thresholds| |1) 5 · 2) 10 · 3) 15 · 4) 20 · 5) 25 · 6) 30 · 7) 40 · 8) 50 · 9) 60 · 10) 70|1}}
+{{patchnote|Group| |6|1}}
+|}
+
+</div></div>

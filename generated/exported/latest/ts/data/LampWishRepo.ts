@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { LampWishModel } from '../model/lampWishModel';
 
 export class LampWishBase { constructor(public index: number, public data: LampWishModel) { } }
@@ -7,88 +8,88 @@ export class LampWishBase { constructor(public index: number, public data: LampW
 export const initLampWishRepo = () => {
     return [    
         new LampWishBase(0, <LampWishModel>{
-            "name": "More Wishes",
+            "name": new GameText("More_Wishes"),
             "x1": 1,
             "x2": 3,
             "x3": 1,
-            "desc": "Your wish is my command... wait stop no you can't just wish for more wishes!!"
+            "desc": new GameText("Your_wish_is_my_command..._wait_stop_no_you_can't_just_wish_for_more_wishes!!")
         }),
         new LampWishBase(1, <LampWishModel>{
-            "name": "Another Try",
+            "name": new GameText("Another_Try"),
             "x1": 6,
             "x2": 0,
             "x3": 0,
-            "desc": "That sounds like a fair request, what exactly would you like another try at? @"
+            "desc": new GameText("That_sounds_like_a_fair_request,_what_exactly_would_you_like_another_try_at?_@_|")
         }),
         new LampWishBase(2, <LampWishModel>{
-            "name": "1000000 Opals",
+            "name": new GameText("1000000_Opals"),
             "x1": 2,
             "x2": 2,
             "x3": 1,
-            "desc": "A million opals??!? M'lord please, lets be reasonable here! I can give to you but one opal..."
+            "desc": new GameText("A_million_opals??!?_M'lord_please,_lets_be_reasonable_here!_I_can_give_to_you_but_one_opal...")
         }),
         new LampWishBase(3, <LampWishModel>{
-            "name": "Bring Them Back",
+            "name": new GameText("Bring_Them_Back"),
             "x1": 2,
             "x2": 0,
             "x3": 0,
-            "desc": "I'm sorry, I can't do this... it wouldn't be right. @ But I can grant 12 hours of respect, to whom should it go? @"
+            "desc": new GameText("I'm_sorry,_I_can't_do_this..._it_wouldn't_be_right._@_But_I_can_grant_12_hours_of_respect,_to_whom_should_it_go?_@_|")
         }),
         new LampWishBase(4, <LampWishModel>{
-            "name": "World 4 Stuff",
+            "name": new GameText("World_4_Stuff"),
             "x1": 1,
             "x2": 0.2,
             "x3": 1,
-            "desc": "Uhh, sure, how about these bonuses: @ +{% Cooking Speed @ +}% Shiny Mob LV Up & Breedability Rate @ +~% Lab EXP gain"
+            "desc": new GameText("Uhh,_sure,_how_about_these_bonuses:_@_+{%_Cooking_Speed_@_+}%_Shiny_Mob_LV_Up_&_Breedability_Rate_@_+~%_Lab_EXP_gain")
         }),
         new LampWishBase(5, <LampWishModel>{
-            "name": "A Moderate Discount",
+            "name": new GameText("A_Moderate_Discount"),
             "x1": 2,
             "x2": 0.5,
             "x3": 1,
-            "desc": "A... discount? Just a discount? Thats uh, yea, that is certainly doable m'lord. @ I can grant an additional 15% discount on the next Engineer Schematic creation!"
+            "desc": new GameText("A..._discount?_Just_a_discount?_Thats_uh,_yea,_that_is_certainly_doable_m'lord._@_I_can_grant_an_additional_15%_discount_on_the_next_Engineer_Schematic_creation!")
         }),
         new LampWishBase(6, <LampWishModel>{
-            "name": "World 5 Things",
+            "name": new GameText("World_5_Things"),
             "x1": 1,
             "x2": 0.2,
             "x3": 1,
-            "desc": "Wow very specific! How about: @ +{% Sailing Loot Value @ +}% Bits gain @ +~% Divinity Pts gain"
+            "desc": new GameText("Wow_very_specific!_How_about:_@_+{%_Sailing_Loot_Value_@_+}%_Bits_gain_@_+~%_Divinity_Pts_gain")
         }),
         new LampWishBase(7, <LampWishModel>{
-            "name": "Infinite Resources",
+            "name": new GameText("Infinite_Resources"),
             "x1": 1,
             "x2": 0.05,
             "x3": 1,
-            "desc": "Infinite is more of a concept... instead, I'll grant a #x bonus to Well and Harp resource gain! Oh, and $x for Jar Rupie gain and Fountain Currency value!"
+            "desc": new GameText("Infinite_is_more_of_a_concept..._instead,_I'll_grant_a_#x_bonus_to_Well_and_Harp_resource_gain!_Oh,_and_$x_for_Jar_Rupie_gain_and_Fountain_Currency_value!")
         }),
         new LampWishBase(8, <LampWishModel>{
-            "name": "World 6 Majigers",
+            "name": new GameText("World_6_Majigers"),
             "x1": 1,
             "x2": 0.2,
             "x3": 1,
-            "desc": "Yes yes majigers, how about things like: @ +{% Next Crop chance @ +}% Stealth for Ninja twins @ +~% All Essence gain"
+            "desc": new GameText("Yes_yes_majigers,_how_about_things_like:_@_+{%_Next_Crop_chance_@_+}%_Stealth_for_Ninja_twins_@_+~%_All_Essence_gain")
         }),
         new LampWishBase(9, <LampWishModel>{
-            "name": "Knowledge of Future",
+            "name": new GameText("Knowledge_of_Future"),
             "x1": 999,
             "x2": 999,
             "x3": 1,
-            "desc": "If I told you what the future was, it wouldn't really be the future anymore would it m'lord? No, you'll have to wait for the future to be the now."
+            "desc": new GameText("If_I_told_you_what_the_future_was,_it_wouldn't_really_be_the_future_anymore_would_it_m'lord?_No,_you'll_have_to_wait_for_the_future_to_be_the_now.")
         }),
         new LampWishBase(10, <LampWishModel>{
-            "name": "World 7 Watsinames",
+            "name": new GameText("World_7_Watsinames"),
             "x1": 3,
             "x2": 0.5,
             "x3": 1,
-            "desc": "Hmm... I suspect you're wanting things like +{% total Spelunking Amber, and maybe a little bit for the future skills...? Granted!"
+            "desc": new GameText("Hmm..._I_suspect_you're_wanting_things_like_+{%_total_Spelunking_Amber,_and_maybe_a_little_bit_for_the_future_skills...?_Granted!")
         }),
         new LampWishBase(11, <LampWishModel>{
-            "name": "World 8 Stuff",
+            "name": new GameText("World_8_Stuff"),
             "x1": 999,
             "x2": 999,
             "x3": 1,
-            "desc": "Oh please, World 8? Is this 'World 8' in the room with us right now? M'lord, you waste both our time!"
+            "desc": new GameText("Oh_please,_World_8?_Is_this_'World_8'_in_the_room_with_us_right_now?_M'lord,_you_waste_both_our_time!")
         })    
 ]
 }

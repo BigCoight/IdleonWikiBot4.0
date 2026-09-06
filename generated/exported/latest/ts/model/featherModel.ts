@@ -1,9 +1,11 @@
+import { GameText } from './gameText';
+
 export interface FeatherModel {
-    name: string,
+    name: GameText,
     x1: number,
     x2: number,
-    x3: string,
-    bonus1: string,
-    bonus2: string,
+    x3: GameText,
+    bonus1: GameText,
+    bonus2: GameText,
     x4?: number
 }

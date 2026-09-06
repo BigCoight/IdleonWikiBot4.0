@@ -1,12 +1,13 @@
 # KilledMonsterType
 
-1 rules, rewritten from the game bundle.
+2 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
 - [branch](#branch)
+- [poopD](#poopd)
 
 ---
 
@@ -23,3 +24,14 @@ if save.QuestComplete.Sprout2 == 0:
 ```
 
 **Reads:** `DummyNumber`, `EquipmentOrder`, `QuestComplete`, `QuestStatus`  
+
+### poopD
+
+```python
+save.QuestComplete.Meel1 == 0
+    and (
+        save.QuestStatus.Meel1[0] = save.QuestStatus.Meel1[0] + 1
+    )
+```
+
+**Reads:** `QuestComplete`, `QuestStatus`  

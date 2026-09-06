@@ -1,6 +1,6 @@
 # Holes2
 
-41 rules, rewritten from the game bundle.
+68 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -8,13 +8,40 @@
 
 - [CanWeAfford_Fountain](#canweafford_fountain)
 - [CanWeAfford_FountainUPG](#canweafford_fountainupg)
+- [CanWeAfford_Marbleize](#canweafford_marbleize)
 - [CanWeAffordTemple](#canweaffordtemple)
 - [CanWeBreakAll](#canwebreakall)
+- [CanWeBUY_Marbleize](#canwebuy_marbleize)
+- [Cglunko_AFKgains](#cglunko_afkgains)
+- [Cglunko_Bdig](#cglunko_bdig)
+- [Cglunko_DoublePickup](#cglunko_doublepickup)
+- [Cglunko_DR](#cglunko_dr)
+- [Cglunko_MKbase](#cglunko_mkbase)
+- [Cglunko_MKtier](#cglunko_mktier)
+- [Cglunko_Pdig](#cglunko_pdig)
+- [Cglunko_Respawn](#cglunko_respawn)
+- [Cglunko_upgBon](#cglunko_upgbon)
+- [Cglunko_upgCost](#cglunko_upgcost)
 - [Cost_FountainUPG](#cost_fountainupg)
+- [Fount_CurrencyALLmulti](#fount_currencyallmulti)
+- [Fount_CurrencyBaseValue](#fount_currencybasevalue)
 - [Fount_CurrencyKEEP](#fount_currencykeep)
+- [Fount_CurrencyTotValue](#fount_currencytotvalue)
+- [Fount_DesireMulti](#fount_desiremulti)
+- [Fount_DuckChance](#fount_duckchance)
+- [Fount_DuckMulti](#fount_duckmulti)
 - [Fount_GenerateCoin](#fount_generatecoin)
+- [Fount_LuckyCoinChance](#fount_luckycoinchance)
+- [Fount_LuckyCoinValue](#fount_luckycoinvalue)
+- [Fount_LuckyCoinValuePER](#fount_luckycoinvalueper)
+- [Fount_MarbleizeCost](#fount_marbleizecost)
+- [Fount_MarblePerFill](#fount_marbleperfill)
+- [Fount_RoyalChance](#fount_royalchance)
+- [Fount_RoyalMulti](#fount_royalmulti)
 - [Fount_SpaceXY](#fount_spacexy)
 - [Fountain_BonTOT](#fountain_bontot)
+- [Fountain_MarbleBon](#fountain_marblebon)
+- [Fountain_MarbleBonNEXT](#fountain_marblebonnext)
 - [Fountain_OpalCost](#fountain_opalcost)
 - [Fountain_UpgUnlocked](#fountain_upgunlocked)
 - [Fountain_WatersOwned](#fountain_watersowned)
@@ -71,6 +98,17 @@ if save.Holes[9][round(30 + CustomLists.HoleFountUPG[floor(t)][floor(i)][3])] >=
 **Uses:** `Holes2`  
 **Reads:** `CustomLists`, `Holes`  
 
+### CanWeAfford_Marbleize
+
+**Inputs:** `t`, `i`
+
+```python
+if save.Holes[11][81] >= Holes2("Fount_MarbleizeCost", t, i) then 1 else 0
+```
+
+**Uses:** `Holes2`  
+**Reads:** `Holes`  
+
 ### CanWeAffordTemple
 
 **Inputs:** `t`
@@ -90,6 +128,175 @@ if Holes("B_UPG", 69, 1) == 1 then 1 else 0
 
 **Uses:** `Holes`  
 
+### CanWeBUY_Marbleize
+
+**Inputs:** `t`, `i`
+
+```python
+if t + ("temp" + i) in CustomLists.HolesInfo[76 = Holes2] then 0 else 1
+```
+
+**Reads:** `CustomLists`  
+
+### Cglunko_AFKgains
+
+```python
+(
+    10
+    + Holes2("Cglunko_upgBon", 8, 0)
+    + Holes2("Cglunko_upgBon", 13, 0)
+) / 100
+```
+
+**Uses:** `Holes2`  
+
+### Cglunko_Bdig
+
+```python
+ceil(getLOG(save.OptionsListAccount[654]))
+  + (ceil(getLOG(save.OptionsListAccount[655]))
+  + (ceil(getLOG(save.OptionsListAccount[656]))
+  + (ceil(getLOG(save.OptionsListAccount[657]))
+  + (ceil(getLOG(save.OptionsListAccount[658])) + ceil(getLOG(save.OptionsListAccount[659]))))))
+```
+
+**Uses:** `getLOG`  
+**Reads:** `OptionsListAccount`  
+
+### Cglunko_DoublePickup
+
+```python
+min(
+    (
+        Holes("B_UPG", 101, 10)
+        + Holes("B_UPG", 103, 10)
+        + Holes("B_UPG", 105, 10)
+    ) / 100, 3
+)
+```
+
+**Uses:** `Holes`  
+
+### Cglunko_DR
+
+```python
+(
+    1
+    + (
+        Holes2("Cglunko_upgBon", 1, 0)
+        + Holes2("Cglunko_upgBon", 17, 0)
+        + Holes2("Cglunko_upgBon", 21, 0)
+    ) / 100
+)
+    * (1 + Holes2("Cglunko_upgBon", 3, 0) / 100)
+    * (1 + Holes2("Cglunko_upgBon", 12, 0) / 100)
+    * (
+        1
+        + Holes2("Cglunko_upgBon", 10, 0)
+        * Holes2("Cglunko_Bdig", 0, 0) / 100
+    )
+    * (
+        1
+        + Holes2("Cglunko_upgBon", 22, 0)
+        * Holes2("Cglunko_Pdig", 0, 0) / 100
+    )
+    * (
+        1
+        + Holes2("Cglunko_upgBon", 4, 0)
+        * ceil(getLOG(save.OptionsListAccount[668])) / 100
+    )
+    * (
+        1
+        + Holes2("Cglunko_upgBon", 18, 0)
+        * ceil(getLOG(save.OptionsListAccount[200])) / 100
+    )
+```
+
+**Uses:** `Holes2`, `getLOG`  
+**Reads:** `OptionsListAccount`  
+
+### Cglunko_MKbase
+
+```python
+Holes2("Cglunko_upgBon", 15, 0)
+```
+
+**Uses:** `Holes2`  
+
+### Cglunko_MKtier
+
+```python
+Holes2("Cglunko_upgBon", 6, 0)
+```
+
+**Uses:** `Holes2`  
+
+### Cglunko_Pdig
+
+```python
+ceil(getLOG(save.OptionsListAccount[660]))
+  + (ceil(getLOG(save.OptionsListAccount[661]))
+  + (ceil(getLOG(save.OptionsListAccount[662]))
+  + (ceil(getLOG(save.OptionsListAccount[663]))
+  + (ceil(getLOG(save.OptionsListAccount[664])) + ceil(getLOG(save.OptionsListAccount[665]))))))
+```
+
+**Uses:** `getLOG`  
+**Reads:** `OptionsListAccount`  
+
+### Cglunko_Respawn
+
+```python
+Holes2("Cglunko_upgBon", 2, 0)
+```
+
+**Uses:** `Holes2`  
+
+### Cglunko_upgBon
+
+**Inputs:** `t`
+
+```python
+save.OptionsListAccount[round(630 + t)]
+    * CustomLists.RandoListo2[13][floor(t)]
+```
+
+**Reads:** `CustomLists`, `OptionsListAccount`  
+
+### Cglunko_upgCost
+
+**Inputs:** `t`
+
+```python
+(
+    temp = cache.DNSM,
+    r = (
+        pow(
+            CustomLists.RandoListo2[14][floor(t)],
+            save.OptionsListAccount[round(630 + t)]
+        )
+        + save.OptionsListAccount[round(630 + t)]
+    )
+    * (1 / (1 + Holes2("Cglunko_upgBon", 7, 0)
+      / 100)), temp.Cglunko_upgCost = r, t % 2 == 1
+    and (
+        temp = cache.DNSM, r = 5
+        * cache.DNSM.Cglunko_upgCost, temp.Cglunko_upgCost = r
+    ),
+    round(save.OptionsListAccount[604]) < Holes("StudyBolaiaBonuses", 17, 0)
+    and (
+        temp = cache.DNSM, r = 0.85
+        * cache.DNSM.Cglunko_upgCost, temp.Cglunko_upgCost = r
+    ),
+    if cache.DNSM.Cglunko_upgCost < 1000000
+    then floor(max(1, cache.DNSM.Cglunko_upgCost))
+    else cache.DNSM.Cglunko_upgCost
+)
+```
+
+**Uses:** `Holes`, `Holes2`  
+**Reads:** `CustomLists`, `DNSM`, `OptionsListAccount`  
+
 ### Cost_FountainUPG
 
 **Inputs:** `t`, `i`
@@ -104,6 +311,110 @@ return if HoleFountUPG_entry == 1 then (Holes_entry + HoleFountUPG_entry)
 
 **Reads:** `CustomLists`, `Holes`  
 
+### Fount_CurrencyALLmulti
+
+```python
+(1 + Holes2("Fountain_BonTOT", 0, 0) / 100)
+    * (1 + Holes2("Cglunko_upgBon", 14, 0) / 100)
+    * (
+        1
+        + (
+            Holes2("Fountain_BonTOT", 0, 1)
+            + Holes2("Fountain_BonTOT", 1, 1)
+            + Holes2("Fountain_BonTOT", 2, 1)
+            + Holes2("Fountain_BonTOT", 1, 12)
+        ) / 100
+    )
+    * max(
+        1,
+        Holes("B_UPG", 94, 1)
+        * pow(1.1, save.Holes[11][7])
+    )
+    * (1 + Holes2("Fountain_BonTOT", 1, 0) / 100)
+    * (1 + Holes2("Fountain_BonTOT", 2, 0) / 100)
+    * (1 + 25 * Holes("CosmoBonusQTY", 0, 4) / 100)
+    * (1 + Holes("LampBonuses", 99, 0) / 400)
+    * (1 + Holes("MeasurementBonusTOTAL", 16, 0) / 100)
+    * (1 + Holes("BellBonuss", 6, 0) / 100)
+```
+
+**Uses:** `Holes`, `Holes2`  
+**Reads:** `Holes`  
+
+### Fount_CurrencyBaseValue
+
+**Inputs:** `t`
+
+```python
+if t == 0 then 1 + Holes2("Fountain_BonTOT", 0, 2)
+    * (1 + Holes2("Fountain_BonTOT", 0, 2) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][3])
+        * Holes2("Fountain_BonTOT", 0, 19) / 100
+    ) else if t == 1
+    then 1 + Holes2("Fountain_BonTOT", 0, 3)
+    * (1 + Holes2("Fountain_BonTOT", 0, 5) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][3])
+        * Holes2("Fountain_BonTOT", 0, 19) / 100
+    ) else if t == 2
+    then 1 + Holes2("Fountain_BonTOT", 0, 4)
+    * (1 + Holes2("Fountain_BonTOT", 0, 6) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][3])
+        * Holes2("Fountain_BonTOT", 0, 19) / 100
+    ) else if t == 3
+    then 1 + Holes2("Fountain_BonTOT", 1, 2)
+    * (1 + Holes2("Fountain_BonTOT", 0, 7) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][16])
+        * Holes2("Fountain_BonTOT", 1, 19) / 100
+    ) else if t == 4
+    then 1 + Holes2("Fountain_BonTOT", 1, 3)
+    * (1 + Holes2("Fountain_BonTOT", 1, 5) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][16])
+        * Holes2("Fountain_BonTOT", 1, 19) / 100
+    ) else if t == 5
+    then 1 + Holes2("Fountain_BonTOT", 1, 4)
+    * (1 + Holes2("Fountain_BonTOT", 1, 6) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][16])
+        * Holes2("Fountain_BonTOT", 1, 19) / 100
+    ) else if t == 6
+    then 1 + Holes2("Fountain_BonTOT", 2, 2)
+    * (1 + Holes2("Fountain_BonTOT", 1, 7) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][20])
+        * Holes2("Fountain_BonTOT", 2, 19) / 100
+    ) else if t == 7
+    then 1 + Holes2("Fountain_BonTOT", 2, 3)
+    * (1 + Holes2("Fountain_BonTOT", 2, 5) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][20])
+        * Holes2("Fountain_BonTOT", 2, 19) / 100
+    ) else if t == 8
+    then 1 + Holes2("Fountain_BonTOT", 2, 4)
+    * (1 + Holes2("Fountain_BonTOT", 2, 6) / 100)
+    * (
+        1
+        + getLOG(save.Holes[9][20])
+        * Holes2("Fountain_BonTOT", 2, 19) / 100
+    )
+    else 1 + Holes2("Fountain_BonTOT", 2, 7) / 100
+```
+
+**Uses:** `Holes2`, `getLOG`  
+**Reads:** `Holes`  
+
 ### Fount_CurrencyKEEP
 
 ```python
@@ -112,6 +423,78 @@ return if HoleFountUPG_entry == 1 then (Holes_entry + HoleFountUPG_entry)
 ```
 
 **Uses:** `Holes2`  
+
+### Fount_CurrencyTotValue
+
+**Inputs:** `t`
+
+```python
+if t == save.Holes[11][82] then if t >= 6
+    then pow(
+        Holes2("Fount_DesireMulti", 0, 0)
+        * Holes2("Fount_CurrencyBaseValue", t, 0)
+        * Holes2("Fount_CurrencyALLmulti", 0, 0), 0.5
+    )
+    * Holes2("Fount_LuckyCoinValue", t, 0)
+    * Holes2("Fount_DuckMulti", 0, 0)
+    else Holes2("Fount_DesireMulti", 0, 0)
+    * Holes2("Fount_CurrencyBaseValue", t, 0)
+    * Holes2("Fount_CurrencyALLmulti", 0, 0)
+    * Holes2("Fount_LuckyCoinValue", t, 0)
+    * Holes2("Fount_DuckMulti", 0, 0) else if t >= 6
+    then pow(
+        Holes2("Fount_DesireMulti", 0, 0)
+        * Holes2("Fount_CurrencyBaseValue", t, 0)
+        * Holes2("Fount_CurrencyALLmulti", 0, 0), 0.5
+    )
+    * Holes2("Fount_LuckyCoinValue", t, 0)
+    * Holes2("Fount_DuckMulti", 0, 0)
+    else Holes2("Fount_CurrencyBaseValue", t, 0)
+    * Holes2("Fount_CurrencyALLmulti", 0, 0)
+    * Holes2("Fount_LuckyCoinValue", t, 0)
+    * Holes2("Fount_DuckMulti", 0, 0)
+```
+
+**Uses:** `Holes2`  
+**Reads:** `Holes`  
+
+### Fount_DesireMulti
+
+```python
+1 + Holes2("Fountain_BonTOT", 1, 11) / 100
+```
+
+**Uses:** `Holes2`  
+
+### Fount_DuckChance
+
+```python
+0.3333333333333333
+    * (
+        1
+        + (
+            Holes2("Fountain_BonTOT", 2, 12)
+            + Holes2("Fountain_BonTOT", 2, 10)
+        ) / 100
+    )
+    * pow(0.2, save.OptionsListAccount[601])
+```
+
+**Uses:** `Holes2`  
+**Reads:** `OptionsListAccount`  
+
+### Fount_DuckMulti
+
+```python
+pow(
+    1
+    + Holes2("Fountain_BonTOT", 2, 11) / 100,
+    save.OptionsListAccount[601]
+)
+```
+
+**Uses:** `Holes2`  
+**Reads:** `OptionsListAccount`  
 
 ### Fount_GenerateCoin
 
@@ -146,6 +529,86 @@ return if len(cache.DNSM.FountDL1) > 0
 
 **Uses:** `Holes2`, `push`  
 **Reads:** `DNSM`, `Holes`, `Number2Letter`  
+
+### Fount_LuckyCoinChance
+
+**Inputs:** `t`
+
+```python
+if Holes2("Fountain_BonTOT", 2, 8) == 0 then 0 else 0.001
+    * (
+        1
+        + (
+            Holes2("Fountain_BonTOT", 2, 8)
+            + Holes2("Fountain_BonTOT", 2, 10)
+        ) / 100
+    )
+    * pow(0.25, save.Holes[30][floor(t)])
+```
+
+**Uses:** `Holes2`  
+**Reads:** `Holes`  
+
+### Fount_LuckyCoinValue
+
+**Inputs:** `t`
+
+```python
+1 + save.Holes[30][floor(t)]
+    * Holes2("Fount_LuckyCoinValuePER", 0, 0) / 100
+```
+
+**Uses:** `Holes2`  
+**Reads:** `Holes`  
+
+### Fount_LuckyCoinValuePER
+
+```python
+25 + Holes2("Fountain_BonTOT", 2, 9)
+```
+
+**Uses:** `Holes2`  
+
+### Fount_MarbleizeCost
+
+**Inputs:** `t`, `i`
+
+```python
+Holes_entry = save.Holes[32][floor(t)][floor(i)]
+return if t >= 2 then 250000 * pow(2
+  * (5 + Holes_entry), Holes_entry) else if i == 13 then 1500
+  * pow(10 + 5 * Holes_entry, Holes_entry) else 500
+  * pow(5 + Holes_entry, Holes_entry)
+```
+
+**Reads:** `Holes`  
+
+### Fount_MarblePerFill
+
+```python
+100
+    * (1 + Holes2("Fountain_BonTOT", 1, 10) / 100)
+    * (1 + Holes("StudyBolaiaBonuses", 15, 0) / 100)
+    * (1 + 10 * Holes("CosmoBonusQTY", 0, 4) / 100)
+```
+
+**Uses:** `Holes`, `Holes2`  
+
+### Fount_RoyalChance
+
+```python
+0.0033333333333333335 * (1 + Holes2("Fountain_BonTOT", 1, 8) / 100)
+```
+
+**Uses:** `Holes2`  
+
+### Fount_RoyalMulti
+
+```python
+5 + Holes2("Fountain_BonTOT", 1, 9) / 100
+```
+
+**Uses:** `Holes2`  
 
 ### Fount_SpaceXY
 
@@ -197,6 +660,27 @@ return if t == -1 then 0 else round(cache.DNSM.FountBonT[floor(t)][floor(i)])
 
 **Uses:** `Holes2`, `push`  
 **Reads:** `CustomLists`, `DNSM`, `Holes`  
+
+### Fountain_MarbleBon
+
+**Inputs:** `t`, `i`
+
+```python
+if save.Holes[32][floor(t)][floor(i)] == 0 then 1 else 1.5 + 0.5
+    * save.Holes[32][floor(t)][floor(i)]
+```
+
+**Reads:** `Holes`  
+
+### Fountain_MarbleBonNEXT
+
+**Inputs:** `t`, `i`
+
+```python
+1.5 + 0.5 * (save.Holes[32][floor(t)][floor(i)] + 1)
+```
+
+**Reads:** `Holes`  
 
 ### Fountain_OpalCost
 

@@ -1,5 +1,6 @@
 import { ComponentKindEnum } from '../enum/componentKindEnum';
 import { ComponentModel } from '../model/componentModel';
+import { GameText } from '../model/gameText';
 import { RefineryCostModel } from '../model/refineryCostModel';
 
 export class RefineryCostBase { constructor(public index: number, public data: RefineryCostModel) { } }
@@ -9,7 +10,7 @@ export class RefineryCostBase { constructor(public index: number, public data: R
 export const initRefineryCostRepo = () => {
     return [    
         new RefineryCostBase(0, <RefineryCostModel>{
-            "name": "Refinery1",
+            "name": new GameText("Refinery1"),
             "cost": [
                 {
                     "item": "Grasslands1",
@@ -22,10 +23,10 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Redox Salts"
+            "displayName": new GameText("Redox_Salts")
         }),
         new RefineryCostBase(1, <RefineryCostModel>{
-            "name": "Refinery2",
+            "name": new GameText("Refinery2"),
             "cost": [
                 {
                     "item": "Forest3",
@@ -43,10 +44,10 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Explosive Salts"
+            "displayName": new GameText("Explosive_Salts")
         }),
         new RefineryCostBase(2, <RefineryCostModel>{
-            "name": "Refinery3",
+            "name": new GameText("Refinery3"),
             "cost": [
                 {
                     "item": "DesertA1",
@@ -69,10 +70,10 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Spontaneity Salts"
+            "displayName": new GameText("Spontaneity_Salts")
         }),
         new RefineryCostBase(3, <RefineryCostModel>{
-            "name": "Refinery4",
+            "name": new GameText("Refinery4"),
             "cost": [
                 {
                     "item": "SnowA1",
@@ -95,10 +96,10 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dioxide Synthesis"
+            "displayName": new GameText("Dioxide_Synthesis")
         }),
         new RefineryCostBase(4, <RefineryCostModel>{
-            "name": "Refinery5",
+            "name": new GameText("Refinery5"),
             "cost": [
                 {
                     "item": "SnowB4",
@@ -126,10 +127,10 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Purple Salt"
+            "displayName": new GameText("Purple_Salt")
         }),
         new RefineryCostBase(5, <RefineryCostModel>{
-            "name": "Refinery6",
+            "name": new GameText("Refinery6"),
             "cost": [
                 {
                     "item": "SnowC4",
@@ -162,10 +163,10 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Nullo Salt"
+            "displayName": new GameText("Nullo_Salt")
         }),
         new RefineryCostBase(6, <RefineryCostModel>{
-            "name": "Refinery7",
+            "name": new GameText("Refinery7"),
             "cost": [
                 {
                     "item": "SpiB2",
@@ -188,10 +189,10 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Crosslink Salt"
+            "displayName": new GameText("Crosslink_Salt")
         }),
         new RefineryCostBase(7, <RefineryCostModel>{
-            "name": "Refinery8",
+            "name": new GameText("Refinery8"),
             "cost": [
                 {
                     "item": "w7A1",
@@ -219,10 +220,10 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Propagated Salt"
+            "displayName": new GameText("Propagated_Salt")
         }),
         new RefineryCostBase(8, <RefineryCostModel>{
-            "name": "Refinery9",
+            "name": new GameText("Refinery9"),
             "cost": [
                 {
                     "item": "w7B10",
@@ -255,7 +256,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Anionic Salt"
+            "displayName": new GameText("Anionic_Salt")
         })    
 ]
 }

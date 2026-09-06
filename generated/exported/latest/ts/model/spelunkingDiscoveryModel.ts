@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface SpelunkingDiscoveryModel {
     tunnel: number,
-    name: string,
+    name: GameText,
     chance: number,
     x1: number,
     value: number,

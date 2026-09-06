@@ -1,10 +1,12 @@
+import { GameText } from './gameText';
+
 export interface DungeonItemModel {
-    name: string,
+    name: GameText,
     bonus: string,
     increment: number,
     rarity: string,
-    description: string,
-    levelText: string,
+    description: GameText,
+    levelText: GameText,
     baseValue: number,
     maxLevel: number
 }

@@ -145,8 +145,11 @@ return round(min(cache.DNSM.rArmoryDN, len(CustomLists.Research[43 = ArmoryUpgCo
 
 ```python
 cache.DNSM.rBarXPdn2 = 1
-if len(save.RoyalMaps[floor(i)]) > 3 and save.RoyalMaps[floor(i)][12] >= 1:
-    cache.DNSM.rBarXPdn2 = 2 * cache.DNSM.rBarXPdn2
+if len(save.RoyalMaps[floor(i)]) > 3:
+    cache.DNSM.rBarXPdn2 += RoyalG("OutpostLV_Bonuses", 2, 0)
+        * save.RoyalMaps[floor(i)][2] / 100
+    if save.RoyalMaps[floor(i)][12] >= 1:
+        cache.DNSM.rBarXPdn2 = 2 * cache.DNSM.rBarXPdn2
 return RoyalG("BarExpRate_Base", t, 1)
     * cache.DNSM.rBarXPdn2
     * (1 + 200 * RoyalG("isMapPurified", t, 0) / 100)

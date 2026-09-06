@@ -79,6 +79,8 @@ return if cache.DNSM.AnvilPAxpDN < 20
 **Uses:** `SkillStats`  
 **Reads:** `AnvilPAstats`, `DNSM`  
 
+**Follows on to:** [SmithingEXPmulti](SkillStats.md#smithingexpmulti)
+
 ### ProdSpdBonus
 
 ```python
@@ -121,6 +123,8 @@ return 1 + cache.DNSM.ProdAGIspd
 
 **Uses:** `TotalStats`  
 **Reads:** `DNSM`  
+
+**Follows on to:** [AGI](TotalStats.md#agi)
 
 ### ProductionSpeed
 

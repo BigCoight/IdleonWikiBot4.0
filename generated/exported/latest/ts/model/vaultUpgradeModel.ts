@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface VaultUpgradeModel {
-    name: string,
+    name: GameText,
     baseCost: number,
     costScaling: number,
     x1: number,
@@ -8,7 +10,7 @@ export interface VaultUpgradeModel {
     unlockRequirement: number,
     x2: number,
     x3: number,
-    description: string,
+    description: GameText,
     hasTooltip?: boolean,
-    description2: string
+    description2: GameText
 }

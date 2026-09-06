@@ -1,10 +1,12 @@
+import { GameText } from './gameText';
+
 export interface ArtifactModel {
-    name: string,
+    name: GameText,
     baseBonus: number,
     baseFindChance: number,
     qtyBonus: number,
-    bonus: string,
-    ancientBonus: string,
+    bonus: GameText,
+    ancientBonus: GameText,
     ancientBonusQty: number,
     eldritchBonus?: string,
     eldritchBonusQty?: number,

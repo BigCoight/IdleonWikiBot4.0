@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface CompassUpgradeModel {
-    name: string,
+    name: GameText,
     baseCost: number,
     costScaling: number,
     dustType: number,
@@ -10,6 +12,6 @@ export interface CompassUpgradeModel {
     x3: number,
     x4: number,
     x5: number,
-    description: string,
+    description: GameText,
     group?: string
 }

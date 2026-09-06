@@ -421,6 +421,8 @@ return cache.DNSM.TotStatMAP.MaxDmg812
 **Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `FarmingStuffs`, `FoodBonuses`, `GamingStatType`, `GetBribeBonus`, `GetBuffBonuses`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `Labb`, `Log2`, `MainframeBonus`, `MealBonus`, `Minehead`, `Ninja`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeedBonus`, `ReturnClasses`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `SaltLick`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`, `push`  
 **Reads:** `BundlesReceived`, `CharacterClass`, `CustomMaps`, `DNSM`, `Divinity`, `Dream`, `DummyNumbersStatManager`, `EquipmentOrder`, `EquipmentQuantity`, `FamilyValuesMap`, `FoodSlotsOwned`, `GetPlayersUsernames`, `ItemDefinitionsGET`, `Lv0`, `OptionsListAccount`, `PixelHelperActor`, `QuestComplete`, `UserInfo`, `WeeklyBoss`  
 
+**Follows on to:** [AGI](TotalStats.md#agi), [LUK](TotalStats.md#luk), [STR](TotalStats.md#str), [TotalQuestsComplete](ArbitraryCode.md#totalquestscomplete), [WIS](TotalStats.md#wis), [Weapon_Power](TotalStats.md#weapon_power)
+
 **Engine residue:** `engine-behavior`, `index-search`
 
 ### Min

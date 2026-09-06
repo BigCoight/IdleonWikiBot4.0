@@ -1,6 +1,6 @@
 # Divinity
 
-7 rules, rewritten from the game bundle.
+14 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -10,7 +10,14 @@
 - [BlesssBonus](#blesssbonus)
 - [Bonus_MAJOR](#bonus_major)
 - [Bonus_Minor](#bonus_minor)
+- [DivMinorBonus](#divminorbonus)
+- [DivMulti](#divmulti)
+- [DivMultiTOTAL](#divmultitotal)
 - [DivPerHr](#divperhr)
+- [DivPerHr_EXP](#divperhr_exp)
+- [DivPTSPerHr](#divptsperhr)
+- [OfferingCost](#offeringcost)
+- [OfferingOdds](#offeringodds)
 - [StyleLvReq](#stylelvreq)
 - [W7divChosen](#w7divchosen)
 
@@ -78,7 +85,7 @@ else:
 **Uses:** `Ninja`, `SkillStats`, `TotalStats`  
 **Reads:** `CustomLists`, `DNSM`, `Divinity`  
 
-**Follows on to:** [AllEfficiencies](SkillStats.md#allefficiencies)
+**Follows on to:** [AGI](TotalStats.md#agi), [AllEfficiencies](SkillStats.md#allefficiencies), [STR](TotalStats.md#str), [WIS](TotalStats.md#wis)
 
 ### Bonus_MAJOR
 
@@ -139,7 +146,7 @@ for s in range(10):
     cache.DNSM.BminorDivQdl.push(CustomLists.GodsInfo[s][13])
 if t == -1:
     cache.DNSM.BminorDivQ = 0
-    for index in range(12): # walks save.Divinity[12..23]
+    for index in range(12): # walks save.Divinity[12..23 = The god each character is linked to]
         if Companions(0 = King Doot) != 1
             and Holes("PocketDivOwned", i, 0) != 1
             and save.OptionsListAccount[425] != round(i + 1)
@@ -202,6 +209,68 @@ else:
 
 **Engine residue:** `index-search`
 
+### DivMinorBonus
+
+**Inputs:** `t`, `i`
+
+```python
+if "Tutorial" in getCurrentSceneName() then 0
+    else if save.GetPlayersUsernames.indexOf(save.UserInfo[0]) == t
+    then max(1, cache.DNSM.AlchBubbles.Y2ACTIVE)
+    * (
+        (1 + Thingies("CoralKidUpgBonus", 3, 0) / 100)
+        * save.Lv0[14]
+        / (60 + save.Lv0[14])
+    )
+    * CustomLists.GodsInfo[floor(CustomLists.GodsInfo[floor(i)][13])][3]
+    else (
+        temp = 1
+        + Thingies("CoralKidUpgBonus", 3, 0) / 100,
+        e = save.PlayerDATABASE,
+        r = str(save.GetPlayersUsernames[floor(t)]), temp *= e[r].Lv0[14],
+        e = save.PlayerDATABASE,
+        r = str(save.GetPlayersUsernames[floor(t)]),
+        max(1, cache.DNSM.AlchBubbles.Y2ACTIVE) * (temp / (60 + e[r].Lv0[14]))
+        * CustomLists.GodsInfo[floor(CustomLists.GodsInfo[floor(i)][13])][3]
+    )
+```
+
+**Uses:** `Thingies`, `indexOf`  
+**Reads:** `CustomLists`, `DNSM`, `GetPlayersUsernames`, `Lv0`, `PlayerDATABASE`, `UserInfo`  
+
+**Engine residue:** `index-search`
+
+### DivMulti
+
+**Inputs:** `t`
+
+```python
+if t == 0 then 1 + Divinity("BlesssBonus", 0, 0)
+    / 100 else if t == 1 then 1 + Divinity("BlesssBonus", 1, 0)
+    / 100 else if t == 2 then 1 + Sailing("ArtifactBonus", 11, 0)
+    / 100 else if t == 3 then 1 + Divinity("BlesssBonus", 3, 0)
+    / 100 else if t == 4 then 1 + Divinity("BlesssBonus", 5, 0)
+    / 100 else 1 + Sailing("ArtifactBonus", 18, 0) / 100
+```
+
+**Uses:** `Divinity`, `Sailing`  
+
+### DivMultiTOTAL
+
+```python
+max(
+    1,
+    Divinity("DivMulti", 0, 0)
+    * Divinity("DivMulti", 1, 0)
+    * Divinity("DivMulti", 2, 0)
+    * Divinity("DivMulti", 3, 0)
+    * Divinity("DivMulti", 4, 0)
+    * Divinity("DivMulti", 5, 0)
+)
+```
+
+**Uses:** `Divinity`  
+
 ### DivPerHr
 
 **Inputs:** `t`
@@ -233,6 +302,190 @@ return 0
 **Reads:** `AFKtarget`, `Divinity`, `GetPlayersUsernames`, `Holes`, `PlayerDATABASE`, `UserInfo`  
 
 **Engine residue:** `index-search`
+
+### DivPerHr_EXP
+
+**Inputs:** `t`
+
+```python
+Divinity_entry = save.Divinity[floor(t)]
+return (
+    cache.DNSM.DivPerHr = 0,
+    if Divinity_entry == 0 then cache.DNSM.DivPerHr = 1 else if Divinity_entry == 1 then cache.DNSM.DivPerHr = 2 else if Divinity_entry == 2
+    or Divinity_entry == 3
+    then cache.DNSM.DivPerHr = 1 else if Divinity_entry == 4
+    then cache.DNSM.DivPerHr = 7 else if Divinity_entry == 5
+    then cache.DNSM.DivPerHr = 3 else if Divinity_entry == 6
+    then cache.DNSM.DivPerHr = 8 else Divinity_entry == 7
+    and cache.DNSM.DivPerHr = 10,
+    cache.DNSM.DivPerHr
+    * (1 + save.GemItemsPurchased[130] / 4)
+    * (1 + Thingies("LegendPTS_bonus", 15, 0) / 100)
+    * SkillStats("AllSkillxpMULTI")
+    * (1 + Thingies("CoralKidUpgBonus", 0, 0) / 100)
+    * max(1, 1 + Divinity("Bonus_MAJOR", 0, 6))
+    * (1 + getbonus2(1, 506, -1) / 100)
+    * (1 + Companions(16 = Crystal Capybara))
+    * (
+        1
+        + (
+            10 * max(0, save.Divinity[25] - 10)
+            + cache.DNSM.BoxRewards["22c"]
+            + Labb("SigilBonus", "Blank", 22, 0)
+            + 6 * RunCodeOfTypeXforThingY("CardLv", "w5a5")
+            + StampBonus("DivineExp")
+            + cache.DNSM.AlchBubbles.M3ACTIVE
+            + ArbitraryCode("StatueBonusGiven23")
+            + MealBonus("DivExp")
+            + cache.DNSM.AlchVials.DivXP
+            + Talent(1, 464 = INNER PEACE)
+            + 10 * save.Tasks[2][4][4]
+            + 25 * RiftStuff("RiftSkillBonus,13", 0)
+            + cache.DNSM.StarSigns[62]
+            + GuildBonuses(14 = Skilley Skillet)
+            + ArcadeBonus(37 = +{% Divinity EXP)
+            + EtcBonus("74" = % DIVINITY EXP)
+            + Summoning("VotingBonusz", 23, 0)
+            + GetSetBonus("MAGMA_SET", "Bonus", 0, 0)
+            + Summoning("VaultUpgBonus", 72, 0)
+        ) / 100
+    )
+)
+```
+
+**Uses:** `ArbitraryCode`, `ArcadeBonus`, `Companions`, `Divinity`, `EtcBonus`, `GetSetBonus`, `GuildBonuses`, `Labb`, `MealBonus`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`, `Thingies`, `getbonus2`  
+**Reads:** `DNSM`, `Divinity`, `GemItemsPurchased`, `Tasks`  
+
+**Follows on to:** [AllSkillxpMULTI](SkillStats.md#allskillxpmulti)
+
+### DivPTSPerHr
+
+**Inputs:** `t`, `i`
+
+```python
+Divinity_entry = save.Divinity[floor(t)]
+return (
+    cache.DNSM.DivPerHr = 0,
+    if Divinity_entry == 0
+    then cache.DNSM.DivPerHr = 1 else if Divinity_entry == 1
+    then cache.DNSM.DivPerHr = 2 else if Divinity_entry == 2
+    then cache.DNSM.DivPerHr = 4 else if Divinity_entry == 3
+    then cache.DNSM.DivPerHr = 0 else if Divinity_entry == 4
+    then cache.DNSM.DivPerHr = 2 else if Divinity_entry == 5
+    then cache.DNSM.DivPerHr = 0 else if Divinity_entry == 6
+    then cache.DNSM.DivPerHr = 8 else Divinity_entry == 7
+    and cache.DNSM.DivPerHr = 15,
+    if i == 999 then cache.DNSM.DivPerHr
+    * (1 + save.GemItemsPurchased[130] / 4)
+    * (1 + 0.25 * CompLV2(0))
+    * (1 + SushiStuff("RoG_BonusQTY", 46, 0) / 100)
+    * Divinity("DivMultiTOTAL", 0, 0)
+    * (1 + getbonus2(1, 505, -1) / 100)
+    * max(1, 1 + Divinity("Bonus_MAJOR", 0, 6))
+    * (1 + Summoning("VotingBonusz", 23, 0) / 100)
+    * (1 + Holes("LampBonuses", 1, 2) / 100)
+    * (
+        1
+        + (
+            save.Spelunk[13][0]
+            + save.Spelunk[13][1]
+            + save.Spelunk[13][2]
+            + save.Spelunk[13][3]
+            + save.Spelunk[13][4]
+            + save.Spelunk[13][5]
+        )
+        * Thingies("CoralKidUpgBonus", 4, 0) / 100
+    )
+    * (
+        1
+        + (
+            cache.DNSM.BoxRewards["22c"]
+            + 10 * AchieveStatus(298 = Voraci Vantasia)
+            + 10 * AchieveStatus(304 = Legendary Wormhole)
+            + 15 * RiftStuff("RiftSkillBonus,13", 1)
+            + GetBribeBonus("38" = Divine PTS Miscounting)
+            + Summoning("VaultUpgBonus", 71, 0)
+        ) / 100
+    )
+    else cache.DNSM.DivPerHr
+    * (1 + save.GemItemsPurchased[130] / 4)
+    * (1 + 0.25 * CompLV2(0))
+    * (1 + SushiStuff("RoG_BonusQTY", 46, 0) / 100)
+    * (1 + getbonus2(1, 505, -1) / 100)
+    * Divinity("DivPerHr", t, 0)
+    * Divinity("DivMultiTOTAL", 0, 0)
+    * max(1, 1 + Divinity("Bonus_MAJOR", 0, 6))
+    * (1 + Summoning("VotingBonusz", 23, 0) / 100)
+    * (1 + Holes("LampBonuses", 1, 2) / 100)
+    * (
+        1
+        + (
+            save.Spelunk[13][0]
+            + save.Spelunk[13][1]
+            + save.Spelunk[13][2]
+            + save.Spelunk[13][3]
+            + save.Spelunk[13][4]
+            + save.Spelunk[13][5]
+        )
+        * Thingies("CoralKidUpgBonus", 4, 0) / 100
+    )
+    * (
+        1
+        + (
+            cache.DNSM.BoxRewards["22c"]
+            + 10 * AchieveStatus(298 = Voraci Vantasia)
+            + 10 * AchieveStatus(304 = Legendary Wormhole)
+            + 15 * RiftStuff("RiftSkillBonus,13", 1)
+            + GetBribeBonus("38" = Divine PTS Miscounting)
+            + Summoning("VaultUpgBonus", 71, 0)
+        ) / 100
+    )
+)
+```
+
+**Uses:** `AchieveStatus`, `CompLV2`, `Divinity`, `GetBribeBonus`, `Holes`, `RiftStuff`, `Summoning`, `SushiStuff`, `Thingies`, `getbonus2`  
+**Reads:** `DNSM`, `Divinity`, `GemItemsPurchased`, `Spelunk`  
+
+### OfferingCost
+
+**Inputs:** `t`
+
+```python
+(
+    e = cache.DNSM,
+    s = (
+        20
+        * pow(save.Divinity[25] + 1.3, 2.3)
+        * pow(2.2, save.Divinity[25]) + 60
+    )
+    * Divinity("OfferingOdds", t, 0), e.DivOffzCost = s,
+    save.Divinity[25] > 2
+    and (
+        e = cache.DNSM,
+        s = cache.DNSM.DivOffzCost
+        * pow(min(1.8, max(1, 1 + FirebaseStorage.getServerVarLoad("DivCostAfter3")
+          / 100)), save.Divinity[25] - 2), e.DivOffzCost = s
+    ),
+    if cache.DNSM.DivOffzCost < 1 then 1
+    else if cache.DNSM.DivOffzCost < 1000000
+    then ceil(cache.DNSM.DivOffzCost)
+    else cache.DNSM.DivOffzCost
+)
+```
+
+**Uses:** `Divinity`  
+**Reads:** `DNSM`, `Divinity`  
+
+### OfferingOdds
+
+**Inputs:** `t`
+
+```python
+Divinity_entry = save.Divinity[floor(t + 26)]
+return if Divinity_entry == 0 then 0.01 else if Divinity_entry == 1 then 0.05 else if Divinity_entry == 2 then 0.1 else if Divinity_entry == 3 then 0.25 else if Divinity_entry == 4 then 0.5 else 1
+```
+
+**Reads:** `Divinity`  
 
 ### StyleLvReq
 

@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { TieredUpgradeModel } from '../model/tieredUpgradeModel';
 
 export class TieredUpgradeBase { constructor(public index: number, public data: TieredUpgradeModel) { } }
@@ -7,7 +8,7 @@ export class TieredUpgradeBase { constructor(public index: number, public data: 
 export const initGrimoireUpgradeRepo = () => {
     return [    
         new TieredUpgradeBase(0, <TieredUpgradeModel>{
-            "name": "Wraith Damage",
+            "name": new GameText("Wraith_Damage"),
             "baseCost": 8,
             "costScaling": 1.1,
             "x1": 0,
@@ -16,11 +17,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 0,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Wraith Form",
+            "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(1, <TieredUpgradeModel>{
-            "name": "Wraith Accuracy",
+            "name": new GameText("Wraith_Accuracy"),
             "baseCost": 8,
             "costScaling": 1.04,
             "x1": 0,
@@ -29,11 +30,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Wraith Form",
+            "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(2, <TieredUpgradeModel>{
-            "name": "Wraith Defence",
+            "name": new GameText("Wraith_Defence"),
             "baseCost": 9,
             "costScaling": 1.1,
             "x1": 0,
@@ -42,11 +43,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Wraith Form",
+            "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(3, <TieredUpgradeModel>{
-            "name": "Wraith Health",
+            "name": new GameText("Wraith_Health"),
             "baseCost": 10,
             "costScaling": 1.07,
             "x1": 0,
@@ -55,11 +56,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 10,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base HP in Wraith Form",
+            "description": new GameText("+{_Base_HP_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(4, <TieredUpgradeModel>{
-            "name": "Ribbon Shelf",
+            "name": new GameText("Ribbon_Shelf"),
             "baseCost": 1000,
             "costScaling": 1.3,
             "x1": 0,
@@ -68,11 +69,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 25,
             "x2": 0,
             "x3": 0,
-            "description": "Unlocks Ribbons for Meals, found at Le Menu in W4",
+            "description": new GameText("Unlocks_Ribbons_for_Meals,_found_at_Le_Menu_in_W4"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(5, <TieredUpgradeModel>{
-            "name": "Ribbon Winning",
+            "name": new GameText("Ribbon_Winning"),
             "baseCost": 50,
             "costScaling": 1.6,
             "x1": 0,
@@ -81,11 +82,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 26,
             "x2": 0,
             "x3": 0,
-            "description": "Get +1 Daily Ribbon, +{% chance for rare quality",
+            "description": new GameText("Get_+1_Daily_Ribbon,_+{%_chance_for_rare_quality"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(6, <TieredUpgradeModel>{
-            "name": "Wraith Damage II",
+            "name": new GameText("Wraith_Damage_II"),
             "baseCost": 25,
             "costScaling": 1.11,
             "x1": 0,
@@ -94,11 +95,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 80,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Wraith Form",
+            "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(7, <TieredUpgradeModel>{
-            "name": "Wraith of all Trades",
+            "name": new GameText("Wraith_of_all_Trades"),
             "baseCost": 50,
             "costScaling": 1.18,
             "x1": 0,
@@ -107,11 +108,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 125,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Accuracy, Defence, and HP in Wraith Form",
+            "description": new GameText("+{%_Accuracy,_Defence,_and_HP_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(8, <TieredUpgradeModel>{
-            "name": "Wraith Destruction",
+            "name": new GameText("Wraith_Destruction"),
             "baseCost": 70,
             "costScaling": 1.15,
             "x1": 0,
@@ -120,11 +121,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 155,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Wraith Form",
+            "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(9, <TieredUpgradeModel>{
-            "name": "Land Rank Database Maxim",
+            "name": new GameText("Land_Rank_Database_Maxim"),
             "baseCost": 100,
             "costScaling": 10,
             "x1": 0,
@@ -133,11 +134,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 190,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Max LV for 5th column Land Rank upgrades",
+            "description": new GameText("+{_Max_LV_for_5th_column_Land_Rank_upgrades"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(10, <TieredUpgradeModel>{
-            "name": "Wraith Crits",
+            "name": new GameText("Wraith_Crits"),
             "baseCost": 150,
             "costScaling": 1.25,
             "x1": 0,
@@ -146,11 +147,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 220,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Crit Chance in Wraith Form",
+            "description": new GameText("+{%_Crit_Chance_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(11, <TieredUpgradeModel>{
-            "name": "Pure Opals",
+            "name": new GameText("Pure_Opals"),
             "baseCost": 1500,
             "costScaling": 1.8,
             "x1": 1,
@@ -159,11 +160,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 255,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Opals to give to your Villagers in World 5",
+            "description": new GameText("+{_Opals_to_give_to_your_Villagers_in_World_5"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(12, <TieredUpgradeModel>{
-            "name": "Wraith Accuracy II",
+            "name": new GameText("Wraith_Accuracy_II"),
             "baseCost": 200,
             "costScaling": 1.06,
             "x1": 0,
@@ -172,11 +173,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 290,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Wraith Form",
+            "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(13, <TieredUpgradeModel>{
-            "name": "Knockout! (#)",
+            "name": new GameText("Knockout!_(#)"),
             "baseCost": 450,
             "costScaling": 1.45,
             "x1": 1,
@@ -185,11 +186,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 330,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Wraith DMG per KO! Target:$",
+            "description": new GameText("+{%_Wraith_DMG_per_KO!_Target:$"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(14, <TieredUpgradeModel>{
-            "name": "Sacrifice of Harvest",
+            "name": new GameText("Sacrifice_of_Harvest"),
             "baseCost": 300,
             "costScaling": 1.04,
             "x1": 0,
@@ -198,11 +199,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 380,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher Crop Evo chance",
+            "description": new GameText("}x_higher_Crop_Evo_chance"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(15, <TieredUpgradeModel>{
-            "name": "Wraith Defence II",
+            "name": new GameText("Wraith_Defence_II"),
             "baseCost": 500,
             "costScaling": 1.12,
             "x1": 1,
@@ -211,11 +212,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 425,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Wraith Form",
+            "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(16, <TieredUpgradeModel>{
-            "name": "Wraith Damage III",
+            "name": new GameText("Wraith_Damage_III"),
             "baseCost": 750,
             "costScaling": 1.12,
             "x1": 1,
@@ -224,11 +225,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 470,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Wraith Form",
+            "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(17, <TieredUpgradeModel>{
-            "name": "Grey Tome Book",
+            "name": new GameText("Grey_Tome_Book"),
             "baseCost": 2000,
             "costScaling": 1.25,
             "x1": 1,
@@ -237,11 +238,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 500,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from the Tome",
+            "description": new GameText("}x_higher_bonuses_from_the_Tome"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(18, <TieredUpgradeModel>{
-            "name": "Femur Hoarding",
+            "name": new GameText("Femur_Hoarding"),
             "baseCost": 3500,
             "costScaling": 1.15,
             "x1": 1,
@@ -250,11 +251,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 550,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Wraith DMG per POW 10 Femurs owned",
+            "description": new GameText("+{%_Wraith_DMG_per_POW_10_Femurs_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(19, <TieredUpgradeModel>{
-            "name": "Wraith Health II",
+            "name": new GameText("Wraith_Health_II"),
             "baseCost": 4000,
             "costScaling": 1.07,
             "x1": 1,
@@ -263,11 +264,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 650,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base HP in Wraith Form",
+            "description": new GameText("+{_Base_HP_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(20, <TieredUpgradeModel>{
-            "name": "Wraith Strikeforce",
+            "name": new GameText("Wraith_Strikeforce"),
             "baseCost": 5800,
             "costScaling": 1.15,
             "x1": 1,
@@ -276,11 +277,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 770,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Crit DMG in Wraith Form",
+            "description": new GameText("+{%_Crit_DMG_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(21, <TieredUpgradeModel>{
-            "name": "Elimination! (#)",
+            "name": new GameText("Elimination!_(#)"),
             "baseCost": 6250,
             "costScaling": 1.45,
             "x1": 1,
@@ -289,11 +290,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 900,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Wraith DMG per elim! Target:$",
+            "description": new GameText("+{%_Wraith_DMG_per_elim!_Target:$"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(22, <TieredUpgradeModel>{
-            "name": "Superior Crop Research",
+            "name": new GameText("Superior_Crop_Research"),
             "baseCost": 7500,
             "costScaling": 1.25,
             "x1": 0,
@@ -302,11 +303,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1050,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from the Crop Scientist",
+            "description": new GameText("}x_higher_bonuses_from_the_Crop_Scientist"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(23, <TieredUpgradeModel>{
-            "name": "Bones o' Plenty",
+            "name": new GameText("Bones_o'_Plenty"),
             "baseCost": 8000,
             "costScaling": 1.2,
             "x1": 1,
@@ -315,11 +316,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1250,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Extra Bones",
+            "description": new GameText("+{%_Extra_Bones"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(24, <TieredUpgradeModel>{
-            "name": "Skull of Major Experience",
+            "name": new GameText("Skull_of_Major_Experience"),
             "baseCost": 8500,
             "costScaling": 1.03,
             "x1": 1,
@@ -328,11 +329,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1475,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Class EXP bonus for all characters, always!",
+            "description": new GameText("+{%_Class_EXP_bonus_for_all_characters,_always!"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(25, <TieredUpgradeModel>{
-            "name": "Wraith Accuracy III",
+            "name": new GameText("Wraith_Accuracy_III"),
             "baseCost": 10500,
             "costScaling": 1.07,
             "x1": 2,
@@ -341,11 +342,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1700,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Wraith Form",
+            "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(26, <TieredUpgradeModel>{
-            "name": "Supreme Head Chef Status",
+            "name": new GameText("Supreme_Head_Chef_Status"),
             "baseCost": 11000,
             "costScaling": 1.4,
             "x1": 1,
@@ -354,11 +355,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 1900,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Max LV for all Meals. Go max them!",
+            "description": new GameText("+{_Max_LV_for_all_Meals._Go_max_them!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(27, <TieredUpgradeModel>{
-            "name": "Ribcage Hoarding",
+            "name": new GameText("Ribcage_Hoarding"),
             "baseCost": 12000,
             "costScaling": 1.2,
             "x1": 0,
@@ -367,11 +368,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2150,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Wraith DEF per POW 10 Ribcages owned",
+            "description": new GameText("+{%_Wraith_DEF_per_POW_10_Ribcages_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(28, <TieredUpgradeModel>{
-            "name": "Wraith Destruction II",
+            "name": new GameText("Wraith_Destruction_II"),
             "baseCost": 13900,
             "costScaling": 1.17,
             "x1": 1,
@@ -380,11 +381,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2300,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Wraith Form",
+            "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(29, <TieredUpgradeModel>{
-            "name": "Villager Extraciricular",
+            "name": new GameText("Villager_Extraciricular"),
             "baseCost": 15000,
             "costScaling": 1.15,
             "x1": 2,
@@ -393,11 +394,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2500,
             "x2": 0,
             "x3": 0,
-            "description": "}x Villager EXP gain in World 5",
+            "description": new GameText("}x_Villager_EXP_gain_in_World_5"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(30, <TieredUpgradeModel>{
-            "name": "Wraith Defence III",
+            "name": new GameText("Wraith_Defence_III"),
             "baseCost": 14500,
             "costScaling": 1.11,
             "x1": 2,
@@ -406,11 +407,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2800,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Wraith Form",
+            "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(31, <TieredUpgradeModel>{
-            "name": "Annihilation! (#)",
+            "name": new GameText("Annihilation!_(#)"),
             "baseCost": 16500,
             "costScaling": 1.55,
             "x1": 2,
@@ -419,11 +420,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 2900,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Wraith DMG per stack! Target:$",
+            "description": new GameText("+{%_Wraith_DMG_per_stack!_Target:$"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(32, <TieredUpgradeModel>{
-            "name": "Talents for Me, not for Thee",
+            "name": new GameText("Talents_for_Me,_not_for_Thee"),
             "baseCost": 18000,
             "costScaling": 1.1,
             "x1": 2,
@@ -432,11 +433,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 3150,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent PTS for the Death Bringer class only",
+            "description": new GameText("+{_Talent_PTS_for_the_Death_Bringer_class_only"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(33, <TieredUpgradeModel>{
-            "name": "Wraith Damage IV",
+            "name": new GameText("Wraith_Damage_IV"),
             "baseCost": 19750,
             "costScaling": 1.13,
             "x1": 2,
@@ -445,11 +446,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 3300,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Wraith Form",
+            "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(34, <TieredUpgradeModel>{
-            "name": "Wraith Health III",
+            "name": new GameText("Wraith_Health_III"),
             "baseCost": 21500,
             "costScaling": 1.07,
             "x1": 2,
@@ -458,11 +459,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 3500,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base HP in Wraith Form",
+            "description": new GameText("+{_Base_HP_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(35, <TieredUpgradeModel>{
-            "name": "Skull of Major Damage",
+            "name": new GameText("Skull_of_Major_Damage"),
             "baseCost": 23000,
             "costScaling": 1.04,
             "x1": 2,
@@ -471,11 +472,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 3750,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total DMG bonus for all characters, always!",
+            "description": new GameText("+{%_Total_DMG_bonus_for_all_characters,_always!"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(36, <TieredUpgradeModel>{
-            "name": "Writhing Grimoire",
+            "name": new GameText("Writhing_Grimoire"),
             "baseCost": 27000,
             "costScaling": 1.2,
             "x1": 1,
@@ -484,11 +485,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4100,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from most Grimoire upgrades",
+            "description": new GameText("}x_higher_bonuses_from_most_Grimoire_upgrades"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(37, <TieredUpgradeModel>{
-            "name": "Wraith Accuracy IV",
+            "name": new GameText("Wraith_Accuracy_IV"),
             "baseCost": 34000,
             "costScaling": 1.08,
             "x1": 2,
@@ -497,11 +498,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4200,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Wraith Form",
+            "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(38, <TieredUpgradeModel>{
-            "name": "Wraith of all Trades II",
+            "name": new GameText("Wraith_of_all_Trades_II"),
             "baseCost": 42000,
             "costScaling": 1.06,
             "x1": 3,
@@ -510,11 +511,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4500,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Accuracy, Defence, and HP in Wraith Form",
+            "description": new GameText("+{%_Accuracy,_Defence,_and_HP_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(39, <TieredUpgradeModel>{
-            "name": "Skull of Major Talent",
+            "name": new GameText("Skull_of_Major_Talent"),
             "baseCost": 50000,
             "costScaling": 1.65,
             "x1": 3,
@@ -523,11 +524,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4600,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent LVs for all characters, always!",
+            "description": new GameText("+{_Talent_LVs_for_all_characters,_always!"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(40, <TieredUpgradeModel>{
-            "name": "Wraith Defence IV",
+            "name": new GameText("Wraith_Defence_IV"),
             "baseCost": 57000,
             "costScaling": 1.13,
             "x1": 3,
@@ -536,11 +537,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 4800,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Wraith Form",
+            "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(41, <TieredUpgradeModel>{
-            "name": "Cranium Hoarding",
+            "name": new GameText("Cranium_Hoarding"),
             "baseCost": 63000,
             "costScaling": 1.07,
             "x1": 3,
@@ -549,11 +550,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5000,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Wraith Accuracy per POW 10 Craniums owned",
+            "description": new GameText("+{%_Wraith_Accuracy_per_POW_10_Craniums_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(42, <TieredUpgradeModel>{
-            "name": "Wraith Health IV",
+            "name": new GameText("Wraith_Health_IV"),
             "baseCost": 75000,
             "costScaling": 1.09,
             "x1": 3,
@@ -562,11 +563,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5200,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base HP in Wraith Form",
+            "description": new GameText("+{_Base_HP_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(43, <TieredUpgradeModel>{
-            "name": "Wraith Destruction III",
+            "name": new GameText("Wraith_Destruction_III"),
             "baseCost": 85000,
             "costScaling": 1.17,
             "x1": 3,
@@ -575,11 +576,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5400,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Wraith form",
+            "description": new GameText("+{%_Total_Damage_in_Wraith_form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(44, <TieredUpgradeModel>{
-            "name": "Skull of Major Droprate",
+            "name": new GameText("Skull_of_Major_Droprate"),
             "baseCost": 100000,
             "costScaling": 1.08,
             "x1": 3,
@@ -588,11 +589,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5600,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Drop Rate bonus for all characters, always!",
+            "description": new GameText("+{%_Drop_Rate_bonus_for_all_characters,_always!"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(45, <TieredUpgradeModel>{
-            "name": "Ok fine, Talents for Thee too",
+            "name": new GameText("Ok_fine,_Talents_for_Thee_too"),
             "baseCost": 120000,
             "costScaling": 1.15,
             "x1": 3,
@@ -601,11 +602,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 5850,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent PTS for all other Master Classes",
+            "description": new GameText("+{_Talent_PTS_for_all_other_Master_Classes"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(46, <TieredUpgradeModel>{
-            "name": "Wraith Damage V",
+            "name": new GameText("Wraith_Damage_V"),
             "baseCost": 150000,
             "costScaling": 1.15,
             "x1": 2,
@@ -614,11 +615,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 6200,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Wraith Form",
+            "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(47, <TieredUpgradeModel>{
-            "name": "Wraith Accuracy V",
+            "name": new GameText("Wraith_Accuracy_V"),
             "baseCost": 200000,
             "costScaling": 1.1,
             "x1": 2,
@@ -627,11 +628,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 6500,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Wraith Form",
+            "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(48, <TieredUpgradeModel>{
-            "name": "Bovinae Hoarding",
+            "name": new GameText("Bovinae_Hoarding"),
             "baseCost": 300000,
             "costScaling": 1.35,
             "x1": 2,
@@ -640,11 +641,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 6800,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Extra Bones per POW 10 Bovinae owned",
+            "description": new GameText("+{%_Extra_Bones_per_POW_10_Bovinae_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(49, <TieredUpgradeModel>{
-            "name": "Wraith Defence V",
+            "name": new GameText("Wraith_Defence_V"),
             "baseCost": 500000,
             "costScaling": 1.15,
             "x1": 3,
@@ -653,11 +654,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7100,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Wraith Form",
+            "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(50, <TieredUpgradeModel>{
-            "name": "Wraith Destruction IV",
+            "name": new GameText("Wraith_Destruction_IV"),
             "baseCost": 600000,
             "costScaling": 1.18,
             "x1": 3,
@@ -666,11 +667,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7200,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Wraith Form",
+            "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(51, <TieredUpgradeModel>{
-            "name": "Death of the Atom Price",
+            "name": new GameText("Death_of_the_Atom_Price"),
             "baseCost": 750000,
             "costScaling": 1.15,
             "x1": 3,
@@ -679,11 +680,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7500,
             "x2": 0,
             "x3": 0,
-            "description": "All Atoms are +{% cheaper to upgrade",
+            "description": new GameText("All_Atoms_are_+{%_cheaper_to_upgrade"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(52, <TieredUpgradeModel>{
-            "name": "Ripped Page",
+            "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,
             "x1": 1,
@@ -692,11 +693,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7600,
             "x2": 0,
             "x3": 0,
-            "description": "These pages are missing...",
+            "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(53, <TieredUpgradeModel>{
-            "name": "Ripped Page",
+            "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,
             "x1": 1,
@@ -705,11 +706,11 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7700,
             "x2": 0,
             "x3": 0,
-            "description": "These pages are missing...",
+            "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(54, <TieredUpgradeModel>{
-            "name": "Ripped Page",
+            "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,
             "x1": 1,
@@ -718,7 +719,7 @@ export const initGrimoireUpgradeRepo = () => {
             "unlockRequirement": 7800,
             "x2": 0,
             "x3": 0,
-            "description": "These pages are missing...",
+            "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false
         })    
 ]

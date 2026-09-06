@@ -1,4 +1,5 @@
 import { BubbaUpgradeModel } from '../model/bubbaUpgradeModel';
+import { GameText } from '../model/gameText';
 
 export class BubbaUpgradeBase { constructor(public index: number, public data: BubbaUpgradeModel) { } }
 
@@ -7,284 +8,284 @@ export class BubbaUpgradeBase { constructor(public index: number, public data: B
 export const initBubbaUpgradeRepo = () => {
     return [    
         new BubbaUpgradeBase(0, <BubbaUpgradeModel>{
-            "name": "1st Slice",
+            "name": new GameText("1st_Slice"),
             "x0": 1,
             "costExponent": 1.07,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Produce +{ Meat Slices per second. @ Click the upgrade again to upgrade it! @ Or, Hold Down on an upgrade to upgrade fast!"
+            "description": new GameText("Produce_+{_Meat_Slices_per_second._@_Click_the_upgrade_again_to_upgrade_it!_@_Or,_Hold_Down_on_an_upgrade_to_upgrade_fast!")
         }),
         new BubbaUpgradeBase(1, <BubbaUpgradeModel>{
-            "name": "Happi Boi",
+            "name": new GameText("Happi_Boi"),
             "x0": 1,
             "costExponent": 1.3,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Unlocks the Happiness Meter, multiplying Meat Slice production! @ You can pat Bubba $ times per hour, giving +{ Happiness each time. @ Your next pats come in ~"
+            "description": new GameText("Unlocks_the_Happiness_Meter,_multiplying_Meat_Slice_production!_@_You_can_pat_Bubba_$_times_per_hour,_giving_+{_Happiness_each_time._@_Your_next_pats_come_in_~")
         }),
         new BubbaUpgradeBase(2, <BubbaUpgradeModel>{
-            "name": "Good Meat",
+            "name": new GameText("Good_Meat"),
             "x0": 0.6,
             "costExponent": 1.07,
             "bonus": 2,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Boosts Meat Slice production by +{%"
+            "description": new GameText("Boosts_Meat_Slice_production_by_+{%")
         }),
         new BubbaUpgradeBase(3, <BubbaUpgradeModel>{
-            "name": "Bubba Boon",
+            "name": new GameText("Bubba_Boon"),
             "x0": 1,
             "costExponent": 10,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Gain a permanent bonus for the rest of IdleOn! @ This upgrade never resets, so those bonuses at the bottom are permanent!"
+            "description": new GameText("Gain_a_permanent_bonus_for_the_rest_of_IdleOn!_@_This_upgrade_never_resets,_so_those_bonuses_at_the_bottom_are_permanent!")
         }),
         new BubbaUpgradeBase(4, <BubbaUpgradeModel>{
-            "name": "Bargain",
+            "name": new GameText("Bargain"),
             "x0": 1,
             "costExponent": 1.12,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "All upgrades are $% cheaper"
+            "description": new GameText("All_upgrades_are_$%_cheaper")
         }),
         new BubbaUpgradeBase(5, <BubbaUpgradeModel>{
-            "name": "Buyer Grin",
+            "name": new GameText("Buyer_Grin"),
             "x0": 1.3,
             "costExponent": 1.5,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Bubba gains +$ Happiness for every upgrade you purchase!"
+            "description": new GameText("Bubba_gains_+$_Happiness_for_every_upgrade_you_purchase!")
         }),
         new BubbaUpgradeBase(6, <BubbaUpgradeModel>{
-            "name": "Charisma",
+            "name": new GameText("Charisma"),
             "x0": 1,
             "costExponent": 1.1,
             "bonus": 5,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Unlocks the Charisma Chart, boosting stats as you level up attributes! @ Click the (?) Icon to get started! @ This upgrade boosts attribute Lv Up speed by +{%"
+            "description": new GameText("Unlocks_the_Charisma_Chart,_boosting_stats_as_you_level_up_attributes!_@_Click_the_(?)_Icon_to_get_started!_@_This_upgrade_boosts_attribute_Lv_Up_speed_by_+{%")
         }),
         new BubbaUpgradeBase(7, <BubbaUpgradeModel>{
-            "name": "2nd Slice",
+            "name": new GameText("2nd_Slice"),
             "x0": 1,
             "costExponent": 1.1,
             "bonus": 6,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Produce an extra +{ Meat Slices per second"
+            "description": new GameText("Produce_an_extra_+{_Meat_Slices_per_second")
         }),
         new BubbaUpgradeBase(8, <BubbaUpgradeModel>{
-            "name": "Megaflesh",
+            "name": new GameText("Megaflesh"),
             "x0": 1.6,
             "costExponent": 125,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Reset it all. Get a permanent Megaflesh."
+            "description": new GameText("Reset_it_all._Get_a_permanent_Megaflesh.")
         }),
         new BubbaUpgradeBase(9, <BubbaUpgradeModel>{
-            "name": "Fun Gifts",
+            "name": new GameText("Fun_Gifts"),
             "x0": 0.4,
             "costExponent": 3000,
             "bonus": 1,
             "maxLevel": 6,
             "x2": 0,
             "x3": 0,
-            "description": "Start each run with a new gift. You can choose from { different options!"
+            "description": new GameText("Start_each_run_with_a_new_gift._You_can_choose_from_{_different_options!")
         }),
         new BubbaUpgradeBase(10, <BubbaUpgradeModel>{
-            "name": "Open Gift",
+            "name": new GameText("Open_Gift"),
             "x0": 1,
             "costExponent": 3,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Trigger the effect of your gifts! Remember, each one has a unique effect!"
+            "description": new GameText("Trigger_the_effect_of_your_gifts!_Remember,_each_one_has_a_unique_effect!")
         }),
         new BubbaUpgradeBase(11, <BubbaUpgradeModel>{
-            "name": "Great Meat",
+            "name": new GameText("Great_Meat"),
             "x0": 1,
             "costExponent": 1.1,
             "bonus": 8,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Boosts Meat Slice production by +{%"
+            "description": new GameText("Boosts_Meat_Slice_production_by_+{%")
         }),
         new BubbaUpgradeBase(12, <BubbaUpgradeModel>{
-            "name": "Dice Roll",
+            "name": new GameText("Dice_Roll"),
             "x0": 1,
             "costExponent": 25,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Unlocks the Frozen Dice, which boost Meat Slice production by the sum of their rolls. Each upgrade here rerolls dice. @ Price resets in ~"
+            "description": new GameText("Unlocks_the_Frozen_Dice,_which_boost_Meat_Slice_production_by_the_sum_of_their_rolls._Each_upgrade_here_rerolls_dice._@_Price_resets_in_~")
         }),
         new BubbaUpgradeBase(13, <BubbaUpgradeModel>{
-            "name": "Super Chart",
+            "name": new GameText("Super_Chart"),
             "x0": 1,
             "costExponent": 1.8,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "All Attributes from Bubba's Charisma Chart give a }x higher bonus!"
+            "description": new GameText("All_Attributes_from_Bubba's_Charisma_Chart_give_a_}x_higher_bonus!")
         }),
         new BubbaUpgradeBase(14, <BubbaUpgradeModel>{
-            "name": "More Dice",
+            "name": new GameText("More_Dice"),
             "x0": 1,
             "costExponent": 75000,
             "bonus": 1,
             "maxLevel": 6,
             "x2": 0,
             "x3": 0,
-            "description": "Increase the number of Dice you roll by +{"
+            "description": new GameText("Increase_the_number_of_Dice_you_roll_by_+{")
         }),
         new BubbaUpgradeBase(15, <BubbaUpgradeModel>{
-            "name": "Smoker",
+            "name": new GameText("Smoker"),
             "x0": 1,
             "costExponent": 1.2,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Unlock the Smoker, making Smoked Meats that multiply Meat Slice production! @ Each upgrade makes a Smoked Meat based on how long you wait! @ Your smoker has been smoking for ~"
+            "description": new GameText("Unlock_the_Smoker,_making_Smoked_Meats_that_multiply_Meat_Slice_production!_@_Each_upgrade_makes_a_Smoked_Meat_based_on_how_long_you_wait!_@_Your_smoker_has_been_smoking_for_~")
         }),
         new BubbaUpgradeBase(16, <BubbaUpgradeModel>{
-            "name": "More Sides",
+            "name": new GameText("More_Sides"),
             "x0": 1,
             "costExponent": 1000,
             "bonus": 1,
             "maxLevel": 9,
             "x2": 0,
             "x3": 0,
-            "description": "Increase the number of sides of each Dice by +{, so your highest possible dice roll is now $!"
+            "description": new GameText("Increase_the_number_of_sides_of_each_Dice_by_+{,_so_your_highest_possible_dice_roll_is_now_$!")
         }),
         new BubbaUpgradeBase(17, <BubbaUpgradeModel>{
-            "name": "Uber Gifts",
+            "name": new GameText("Uber_Gifts"),
             "x0": 1,
             "costExponent": 1.6,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "The passive bonus of your gifts is }x higher!"
+            "description": new GameText("The_passive_bonus_of_your_gifts_is_}x_higher!")
         }),
         new BubbaUpgradeBase(18, <BubbaUpgradeModel>{
-            "name": "Cost Saver",
+            "name": new GameText("Cost_Saver"),
             "x0": 1,
             "costExponent": 1.23,
             "bonus": 2,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "All upgrades are $% cheaper"
+            "description": new GameText("All_upgrades_are_$%_cheaper")
         }),
         new BubbaUpgradeBase(19, <BubbaUpgradeModel>{
-            "name": "Best Meat",
+            "name": new GameText("Best_Meat"),
             "x0": 1,
             "costExponent": 1.12,
             "bonus": 25,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Boosts Meat Slice production by +{%"
+            "description": new GameText("Boosts_Meat_Slice_production_by_+{%")
         }),
         new BubbaUpgradeBase(20, <BubbaUpgradeModel>{
-            "name": "Real Love",
+            "name": new GameText("Real_Love"),
             "x0": 1,
             "costExponent": 1.5,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "All happiness gained for Bubba from all sources is now }x higher!"
+            "description": new GameText("All_happiness_gained_for_Bubba_from_all_sources_is_now_}x_higher!")
         }),
         new BubbaUpgradeBase(21, <BubbaUpgradeModel>{
-            "name": "Spare Coins",
+            "name": new GameText("Spare_Coins"),
             "x0": 1,
             "costExponent": 1.8,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "{% chance to find a random coin when upgrading, each one multiplying Meat Slice production. Better coins are rarer..."
+            "description": new GameText("{%_chance_to_find_a_random_coin_when_upgrading,_each_one_multiplying_Meat_Slice_production._Better_coins_are_rarer...")
         }),
         new BubbaUpgradeBase(22, <BubbaUpgradeModel>{
-            "name": "Loaded Dice",
+            "name": new GameText("Loaded_Dice"),
             "x0": 1,
             "costExponent": 1.3,
             "bonus": 1,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Your dice are all {% luckier. This will make low rolls rarer, and big rolls more common!"
+            "description": new GameText("Your_dice_are_all_{%_luckier._This_will_make_low_rolls_rarer,_and_big_rolls_more_common!")
         }),
         new BubbaUpgradeBase(23, <BubbaUpgradeModel>{
-            "name": "3rd Slice",
+            "name": new GameText("3rd_Slice"),
             "x0": 1,
             "costExponent": 1.22,
             "bonus": 50,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "Produce and extra +{ Meat Slices per second"
+            "description": new GameText("Produce_and_extra_+{_Meat_Slices_per_second")
         }),
         new BubbaUpgradeBase(24, <BubbaUpgradeModel>{
-            "name": "Crossover",
+            "name": new GameText("Crossover"),
             "x0": 1,
             "costExponent": 1.75,
             "bonus": 5,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Meat Slice production per POW 10 fish you own over at Poppy's Fish Pond!"
+            "description": new GameText("+{%_Meat_Slice_production_per_POW_10_fish_you_own_over_at_Poppy's_Fish_Pond!")
         }),
         new BubbaUpgradeBase(25, <BubbaUpgradeModel>{
-            "name": "2X Smoke",
+            "name": new GameText("2X_Smoke"),
             "x0": 1,
             "costExponent": 1.12,
             "bonus": 2,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "You now get double Smoked Meat when curing! Not every time, but {% of the time!"
+            "description": new GameText("You_now_get_double_Smoked_Meat_when_curing!_Not_every_time,_but_{%_of_the_time!")
         }),
         new BubbaUpgradeBase(26, <BubbaUpgradeModel>{
-            "name": "Perma Sale",
+            "name": new GameText("Perma_Sale"),
             "x0": 1,
             "costExponent": 1.3,
             "bonus": 4,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "All upgrades are $% cheaper"
+            "description": new GameText("All_upgrades_are_$%_cheaper")
         }),
         new BubbaUpgradeBase(27, <BubbaUpgradeModel>{
-            "name": "Big Ol Coin",
+            "name": new GameText("Big_Ol_Coin"),
             "x0": 1,
             "costExponent": 1.5,
             "bonus": 2,
             "maxLevel": 999,
             "x2": 0,
             "x3": 0,
-            "description": "{% chance to find two coins instead of one when finding Spare Coins!"
+            "description": new GameText("{%_chance_to_find_two_coins_instead_of_one_when_finding_Spare_Coins!")
         })    
 ]
 }

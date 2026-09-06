@@ -1,4 +1,5 @@
 import { ActiveTalentModel } from '../model/activeTalentModel';
+import { GameText } from '../model/gameText';
 
 export class ActiveTalentBase { constructor(public index: number, public data: ActiveTalentModel) { } }
 
@@ -7,7 +8,7 @@ export class ActiveTalentBase { constructor(public index: number, public data: A
 export const initActiveTalentRepo = () => {
     return [    
         new ActiveTalentBase(0, <ActiveTalentModel>{
-            "name": "BLAH",
+            "name": new GameText("BLAH"),
             "k": 1.1,
             "d": 1.3,
             "s": 1,
@@ -20,7 +21,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(1, <ActiveTalentModel>{
-            "name": "INDIANA ATTACK",
+            "name": new GameText("INDIANA_ATTACK"),
             "k": 1.15,
             "d": 1.35,
             "s": 1.3,
@@ -33,7 +34,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(2, <ActiveTalentModel>{
-            "name": "BREAKIN' THE BANK",
+            "name": new GameText("BREAKIN'_THE_BANK"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -46,7 +47,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(3, <ActiveTalentModel>{
-            "name": "GIMME GIMME",
+            "name": new GameText("GIMME_GIMME"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -59,7 +60,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(4, <ActiveTalentModel>{
-            "name": "ITS YOUR BIRTHDAY!",
+            "name": new GameText("ITS_YOUR_BIRTHDAY!"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -72,7 +73,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(5, <ActiveTalentModel>{
-            "name": "COIN TOSS",
+            "name": new GameText("COIN_TOSS"),
             "k": 1.2,
             "d": 1.3,
             "s": 1.3,
@@ -85,7 +86,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(6, <ActiveTalentModel>{
-            "name": "PRINTER GO BRRR",
+            "name": new GameText("PRINTER_GO_BRRR"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -98,7 +99,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(7, <ActiveTalentModel>{
-            "name": "MAESTRO TRANSFUSION",
+            "name": new GameText("MAESTRO_TRANSFUSION"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -111,7 +112,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(8, <ActiveTalentModel>{
-            "name": "VOID TRIAL RERUN",
+            "name": new GameText("VOID_TRIAL_RERUN"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -124,7 +125,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(9, <ActiveTalentModel>{
-            "name": "VOID RADIUS",
+            "name": new GameText("VOID_RADIUS"),
             "k": 1.15,
             "d": 1.35,
             "s": 1.3,
@@ -137,7 +138,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(10, <ActiveTalentModel>{
-            "name": "POWER STRIKE",
+            "name": new GameText("POWER_STRIKE"),
             "k": 1.1,
             "d": 1.17,
             "s": 1.1,
@@ -150,7 +151,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(11, <ActiveTalentModel>{
-            "name": "WHIRL",
+            "name": new GameText("WHIRL"),
             "k": 1.1,
             "d": 1.18,
             "s": 1.2,
@@ -163,7 +164,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(12, <ActiveTalentModel>{
-            "name": "FIRMLY GRASP IT",
+            "name": new GameText("FIRMLY_GRASP_IT"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -176,7 +177,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -1
         }),
         new ActiveTalentBase(13, <ActiveTalentModel>{
-            "name": "BIG PICK",
+            "name": new GameText("BIG_PICK"),
             "k": 1.05,
             "d": 1.4,
             "s": 1,
@@ -189,7 +190,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 1
         }),
         new ActiveTalentBase(14, <ActiveTalentModel>{
-            "name": "BEAR SWIPE",
+            "name": new GameText("BEAR_SWIPE"),
             "k": 1.1,
             "d": 1.25,
             "s": 1.2,
@@ -202,7 +203,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(15, <ActiveTalentModel>{
-            "name": "AXE HURL",
+            "name": new GameText("AXE_HURL"),
             "k": 1,
             "d": 1.25,
             "s": 1.1,
@@ -215,7 +216,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(16, <ActiveTalentModel>{
-            "name": "MOCKING SHOUT",
+            "name": new GameText("MOCKING_SHOUT"),
             "k": 1,
             "d": 1,
             "s": 1.1,
@@ -228,7 +229,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(17, <ActiveTalentModel>{
-            "name": "NO PAIN NO GAIN",
+            "name": new GameText("NO_PAIN_NO_GAIN"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -241,7 +242,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(18, <ActiveTalentModel>{
-            "name": "WORMING UNDERCOVER",
+            "name": new GameText("WORMING_UNDERCOVER"),
             "k": 1,
             "d": 1.4,
             "s": 1,
@@ -254,7 +255,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 4
         }),
         new ActiveTalentBase(19, <ActiveTalentModel>{
-            "name": "FIRED UP",
+            "name": new GameText("FIRED_UP"),
             "k": 1,
             "d": 1.4,
             "s": 1,
@@ -267,7 +268,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(20, <ActiveTalentModel>{
-            "name": "COMBUSTION",
+            "name": new GameText("COMBUSTION"),
             "k": 1.1,
             "d": 1.25,
             "s": 1.2,
@@ -280,7 +281,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(21, <ActiveTalentModel>{
-            "name": "SERRATED SWIPE",
+            "name": new GameText("SERRATED_SWIPE"),
             "k": 1.1,
             "d": 1.25,
             "s": 1.2,
@@ -293,7 +294,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(22, <ActiveTalentModel>{
-            "name": "TASTE TEST",
+            "name": new GameText("TASTE_TEST"),
             "k": 1.1,
             "d": 1.25,
             "s": 1.2,
@@ -306,7 +307,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(23, <ActiveTalentModel>{
-            "name": "SHOCKWAVE SLASH",
+            "name": new GameText("SHOCKWAVE_SLASH"),
             "k": 1.2,
             "d": 1.4,
             "s": 1,
@@ -319,7 +320,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(24, <ActiveTalentModel>{
-            "name": "DAGGERANG",
+            "name": new GameText("DAGGERANG"),
             "k": 1,
             "d": 1.4,
             "s": 1,
@@ -332,7 +333,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(25, <ActiveTalentModel>{
-            "name": "BRICKY SKIN",
+            "name": new GameText("BRICKY_SKIN"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -345,7 +346,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(26, <ActiveTalentModel>{
-            "name": "BALANCED SPIRIT",
+            "name": new GameText("BALANCED_SPIRIT"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -358,7 +359,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(27, <ActiveTalentModel>{
-            "name": "REFINERY THROTTLE",
+            "name": new GameText("REFINERY_THROTTLE"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -371,7 +372,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(28, <ActiveTalentModel>{
-            "name": "KNIGHTLY DISCIPLE",
+            "name": new GameText("KNIGHTLY_DISCIPLE"),
             "k": 1.2,
             "d": 1.4,
             "s": 1.2,
@@ -384,7 +385,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(29, <ActiveTalentModel>{
-            "name": "DIVINE INTERVENTION",
+            "name": new GameText("DIVINE_INTERVENTION"),
             "k": 1.2,
             "d": 1.2,
             "s": 1,
@@ -397,7 +398,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(30, <ActiveTalentModel>{
-            "name": "ORB OF REMEMBRANCE",
+            "name": new GameText("ORB_OF_REMEMBRANCE"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -410,7 +411,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(31, <ActiveTalentModel>{
-            "name": "WRAITH FORM",
+            "name": new GameText("WRAITH_FORM"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -423,7 +424,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(32, <ActiveTalentModel>{
-            "name": "GRIMOIRE",
+            "name": new GameText("GRIMOIRE"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -436,7 +437,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(33, <ActiveTalentModel>{
-            "name": "GRAVEYARD SHIFT",
+            "name": new GameText("GRAVEYARD_SHIFT"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -449,7 +450,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(34, <ActiveTalentModel>{
-            "name": "CASTLE CONVENE",
+            "name": new GameText("CASTLE_CONVENE"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -462,7 +463,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(35, <ActiveTalentModel>{
-            "name": "ROYAL ARMORY",
+            "name": new GameText("ROYAL_ARMORY"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -475,7 +476,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(36, <ActiveTalentModel>{
-            "name": "GUARDIAN DISCIPLE",
+            "name": new GameText("GUARDIAN_DISCIPLE"),
             "k": 1.2,
             "d": 1.4,
             "s": 1.2,
@@ -488,7 +489,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(37, <ActiveTalentModel>{
-            "name": "LIL' ORBLETS",
+            "name": new GameText("LIL'_ORBLETS"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -501,7 +502,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(38, <ActiveTalentModel>{
-            "name": "PIERCING ARROW",
+            "name": new GameText("PIERCING_ARROW"),
             "k": 1.15,
             "d": 1.19,
             "s": 1.15,
@@ -514,7 +515,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(39, <ActiveTalentModel>{
-            "name": "KUNG FU KICK",
+            "name": new GameText("KUNG_FU_KICK"),
             "k": 1,
             "d": 1.15,
             "s": 1,
@@ -527,7 +528,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(40, <ActiveTalentModel>{
-            "name": "STRAFE",
+            "name": new GameText("STRAFE"),
             "k": 1,
             "d": 1,
             "s": 1.2,
@@ -540,7 +541,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -1
         }),
         new ActiveTalentBase(41, <ActiveTalentModel>{
-            "name": "HOMING ARROWS",
+            "name": new GameText("HOMING_ARROWS"),
             "k": 1,
             "d": 1.25,
             "s": 1.1,
@@ -553,7 +554,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(42, <ActiveTalentModel>{
-            "name": "MAGIC SHORTBOW",
+            "name": new GameText("MAGIC_SHORTBOW"),
             "k": 1.1,
             "d": 1.2,
             "s": 1.05,
@@ -566,7 +567,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(43, <ActiveTalentModel>{
-            "name": "EXTENDO RANGEO",
+            "name": new GameText("EXTENDO_RANGEO"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -579,7 +580,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(44, <ActiveTalentModel>{
-            "name": "360 NOSCOPE",
+            "name": new GameText("360_NOSCOPE"),
             "k": 1.2,
             "d": 1.3,
             "s": 1,
@@ -592,7 +593,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(45, <ActiveTalentModel>{
-            "name": "BEAR TRAP",
+            "name": new GameText("BEAR_TRAP"),
             "k": 1.2,
             "d": 1.15,
             "s": 1,
@@ -605,7 +606,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(46, <ActiveTalentModel>{
-            "name": "UWU RAWRRR",
+            "name": new GameText("UWU_RAWRRR"),
             "k": 1,
             "d": 1,
             "s": 1.1,
@@ -618,7 +619,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(47, <ActiveTalentModel>{
-            "name": "STOP RIGHT THERE",
+            "name": new GameText("STOP_RIGHT_THERE"),
             "k": 1,
             "d": 1,
             "s": 1.1,
@@ -631,7 +632,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(48, <ActiveTalentModel>{
-            "name": "EAGLE EYE",
+            "name": new GameText("EAGLE_EYE"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -644,7 +645,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(49, <ActiveTalentModel>{
-            "name": "CANNONBALL",
+            "name": new GameText("CANNONBALL"),
             "k": 1,
             "d": 1.5,
             "s": 1,
@@ -657,7 +658,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(50, <ActiveTalentModel>{
-            "name": "SUPPRESSING FIRE",
+            "name": new GameText("SUPPRESSING_FIRE"),
             "k": 1.3,
             "d": 1.2,
             "s": 1.1,
@@ -670,7 +671,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(51, <ActiveTalentModel>{
-            "name": "FIREBOMB",
+            "name": new GameText("FIREBOMB"),
             "k": 1,
             "d": 1.4,
             "s": 1,
@@ -683,7 +684,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(52, <ActiveTalentModel>{
-            "name": "PIRATE FLAG",
+            "name": new GameText("PIRATE_FLAG"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -696,7 +697,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(53, <ActiveTalentModel>{
-            "name": "BALLISTA",
+            "name": new GameText("BALLISTA"),
             "k": 1.1,
             "d": 1.3,
             "s": 1,
@@ -709,7 +710,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(54, <ActiveTalentModel>{
-            "name": "BOAR RUSH",
+            "name": new GameText("BOAR_RUSH"),
             "k": 1.1,
             "d": 1.2,
             "s": 1.1,
@@ -722,7 +723,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(55, <ActiveTalentModel>{
-            "name": "WHALE WALLOP",
+            "name": new GameText("WHALE_WALLOP"),
             "k": 1.2,
             "d": 1.1,
             "s": 1.1,
@@ -735,7 +736,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(56, <ActiveTalentModel>{
-            "name": "NACHO PARTY",
+            "name": new GameText("NACHO_PARTY"),
             "k": 1.1,
             "d": 1.1,
             "s": 1.2,
@@ -748,7 +749,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(57, <ActiveTalentModel>{
-            "name": "ARENA SPIRIT",
+            "name": new GameText("ARENA_SPIRIT"),
             "k": 1.1,
             "d": 1.1,
             "s": 1.2,
@@ -761,7 +762,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(58, <ActiveTalentModel>{
-            "name": "TEMPEST FORM",
+            "name": new GameText("TEMPEST_FORM"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -774,7 +775,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(59, <ActiveTalentModel>{
-            "name": "COMPASS",
+            "name": new GameText("COMPASS"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -787,7 +788,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(60, <ActiveTalentModel>{
-            "name": "ETERNAL HUNT",
+            "name": new GameText("ETERNAL_HUNT"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -800,7 +801,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(61, <ActiveTalentModel>{
-            "name": "SHINY MEDALLIONS",
+            "name": new GameText("SHINY_MEDALLIONS"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -813,7 +814,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(62, <ActiveTalentModel>{
-            "name": "ENERGY BOLT",
+            "name": new GameText("ENERGY_BOLT"),
             "k": 1,
             "d": 1.21,
             "s": 1,
@@ -826,7 +827,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(63, <ActiveTalentModel>{
-            "name": "MINI FIREBALL",
+            "name": new GameText("MINI_FIREBALL"),
             "k": 1.05,
             "d": 1.2,
             "s": 1.1,
@@ -839,7 +840,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(64, <ActiveTalentModel>{
-            "name": "TELEPORT",
+            "name": new GameText("TELEPORT"),
             "k": 1,
             "d": 1,
             "s": 1.3,
@@ -852,7 +853,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(65, <ActiveTalentModel>{
-            "name": "LOG ON LOGS",
+            "name": new GameText("LOG_ON_LOGS"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -865,7 +866,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 3
         }),
         new ActiveTalentBase(66, <ActiveTalentModel>{
-            "name": "ICE SHARDS",
+            "name": new GameText("ICE_SHARDS"),
             "k": 1.1,
             "d": 1.3,
             "s": 1,
@@ -878,7 +879,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(67, <ActiveTalentModel>{
-            "name": "FLOOR IS LAVA",
+            "name": new GameText("FLOOR_IS_LAVA"),
             "k": 1.1,
             "d": 1.3,
             "s": 1.02,
@@ -891,7 +892,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(68, <ActiveTalentModel>{
-            "name": "TORNADO",
+            "name": new GameText("TORNADO"),
             "k": 1.1,
             "d": 1.3,
             "s": 1.02,
@@ -904,7 +905,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(69, <ActiveTalentModel>{
-            "name": "SPEEDY BOOK",
+            "name": new GameText("SPEEDY_BOOK"),
             "k": 1,
             "d": 1,
             "s": 1.05,
@@ -917,7 +918,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(70, <ActiveTalentModel>{
-            "name": "MANA IS LIFE",
+            "name": new GameText("MANA_IS_LIFE"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -930,7 +931,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(71, <ActiveTalentModel>{
-            "name": "CHARGE SYPHON",
+            "name": new GameText("CHARGE_SYPHON"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -943,7 +944,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(72, <ActiveTalentModel>{
-            "name": "CRAZY CONCOCTIONS",
+            "name": new GameText("CRAZY_CONCOCTIONS"),
             "k": 1.1,
             "d": 1.3,
             "s": 1.02,
@@ -956,7 +957,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(73, <ActiveTalentModel>{
-            "name": "AUSPICIOUS AURA",
+            "name": new GameText("AUSPICIOUS_AURA"),
             "k": 1.05,
             "d": 1.21,
             "s": 1.1,
@@ -969,7 +970,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(74, <ActiveTalentModel>{
-            "name": "SIZZLING SKULL",
+            "name": new GameText("SIZZLING_SKULL"),
             "k": 1.05,
             "d": 1.21,
             "s": 1.1,
@@ -982,7 +983,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(75, <ActiveTalentModel>{
-            "name": "CRANIUM COOKING",
+            "name": new GameText("CRANIUM_COOKING"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -995,7 +996,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(76, <ActiveTalentModel>{
-            "name": "METEOR SHOWER",
+            "name": new GameText("METEOR_SHOWER"),
             "k": 1.2,
             "d": 1.2,
             "s": 1,
@@ -1008,7 +1009,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(77, <ActiveTalentModel>{
-            "name": "LIGHTNING BARRAGE",
+            "name": new GameText("LIGHTNING_BARRAGE"),
             "k": 1,
             "d": 1.3,
             "s": 1,
@@ -1021,7 +1022,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(78, <ActiveTalentModel>{
-            "name": "RADIANT CHAINBOLT",
+            "name": new GameText("RADIANT_CHAINBOLT"),
             "k": 1.3,
             "d": 1,
             "s": 1,
@@ -1034,7 +1035,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(79, <ActiveTalentModel>{
-            "name": "DIMENSIONAL WORMHOLE",
+            "name": new GameText("DIMENSIONAL_WORMHOLE"),
             "k": 1,
             "d": 1,
             "s": 1.3,
@@ -1047,7 +1048,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(80, <ActiveTalentModel>{
-            "name": "CHEMICAL WARFARE",
+            "name": new GameText("CHEMICAL_WARFARE"),
             "k": 1,
             "d": 1.21,
             "s": 1,
@@ -1060,7 +1061,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(81, <ActiveTalentModel>{
-            "name": "FLATULENT SPIRIT",
+            "name": new GameText("FLATULENT_SPIRIT"),
             "k": 1,
             "d": 1.21,
             "s": 1,
@@ -1073,7 +1074,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(82, <ActiveTalentModel>{
-            "name": "TAMPERED INJECTION",
+            "name": new GameText("TAMPERED_INJECTION"),
             "k": 1,
             "d": 1.21,
             "s": 1,
@@ -1086,7 +1087,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(83, <ActiveTalentModel>{
-            "name": "RAISE DEAD",
+            "name": new GameText("RAISE_DEAD"),
             "k": 1,
             "d": 1.21,
             "s": 1,
@@ -1099,7 +1100,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": 0
         }),
         new ActiveTalentBase(84, <ActiveTalentModel>{
-            "name": "ARCANIST FORM",
+            "name": new GameText("ARCANIST_FORM"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -1112,7 +1113,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(85, <ActiveTalentModel>{
-            "name": "TESSERACT",
+            "name": new GameText("TESSERACT"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -1125,7 +1126,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(86, <ActiveTalentModel>{
-            "name": "ARCANE CRYSTALS",
+            "name": new GameText("ARCANE_CRYSTALS"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -1138,7 +1139,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(87, <ActiveTalentModel>{
-            "name": "ROLL DA DICE",
+            "name": new GameText("ROLL_DA_DICE"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -1151,7 +1152,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -1
         }),
         new ActiveTalentBase(88, <ActiveTalentModel>{
-            "name": "EXP CONVERTER",
+            "name": new GameText("EXP_CONVERTER"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -1164,7 +1165,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(89, <ActiveTalentModel>{
-            "name": "TELEKINETIC STORAGE",
+            "name": new GameText("TELEKINETIC_STORAGE"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -1177,7 +1178,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(90, <ActiveTalentModel>{
-            "name": "PRINTER SAMPLING",
+            "name": new GameText("PRINTER_SAMPLING"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -1190,7 +1191,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(91, <ActiveTalentModel>{
-            "name": "SHRINE ARCHITECT",
+            "name": new GameText("SHRINE_ARCHITECT"),
             "k": 1,
             "d": 1,
             "s": 1,
@@ -1203,7 +1204,7 @@ export const initActiveTalentRepo = () => {
             "afkActivity": -2
         }),
         new ActiveTalentBase(92, <ActiveTalentModel>{
-            "name": "FROM DOWNTOWN",
+            "name": new GameText("FROM_DOWNTOWN"),
             "k": 1,
             "d": 1.3,
             "s": 1,

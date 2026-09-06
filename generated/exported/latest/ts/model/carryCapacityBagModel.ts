@@ -1,4 +1,6 @@
+import { GameText } from './gameText';
+
 export interface CarryCapacityBagModel {
     index: number,
-    carries: string[]
+    carries: GameText[]
 }

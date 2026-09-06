@@ -1,8 +1,10 @@
+import { GameText } from './gameText';
+
 export interface BribeModel {
-    name: string,
-    desc: string,
+    name: GameText,
+    desc: GameText,
     cost: number,
-    type: string,
-    intName: string,
-    amount: string
+    type: GameText,
+    intName: GameText,
+    amount: GameText
 }

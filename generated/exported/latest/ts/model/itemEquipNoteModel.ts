@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface ItemEquipNoteModel {
     item: string,
-    note: string,
+    note: GameText,
     displayName?: string
 }

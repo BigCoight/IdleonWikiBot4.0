@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface WeeklyTaskModel {
-    desc: string,
+    desc: GameText,
     reqFor50: number,
-    requirement: string,
-    icon: string
+    requirement: GameText,
+    icon: GameText
 }

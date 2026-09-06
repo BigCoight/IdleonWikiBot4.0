@@ -1,7 +1,9 @@
+import { GameText } from './gameText';
+
 export interface SpelunkingTunnelModel {
     index: number,
-    name: string,
+    name: GameText,
     bossDepth: number,
-    loreBonus?: string,
+    loreBonus?: GameText,
     discoveries?: string[]
 }

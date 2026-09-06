@@ -1,0 +1,2624 @@
+{
+  "GrasslandaTown": {
+    "id": 0,
+    "internalName": "GrasslandaTown",
+    "name": "Blunder Hills",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [1, 0],
+    "maxOnScreen": 0,
+    "mainNpc": "Scripticus",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "MininggA"},
+      {"toMap": 6, "scene": "zDesertaTown"},
+      {"toMap": 7, "scene": "GrasslandsA"}
+    ],
+    "npcNodes": [9, 10, 16, 13, 15, 14, 17, 18]
+  },
+  "GrasslandsA": {
+    "id": 1,
+    "internalName": "GrasslandsA",
+    "name": "Spore Meadows",
+    "world": "Blunder Hills",
+    "enemy": "mushG",
+    "portalRequirements": [21],
+    "maxOnScreen": 15,
+    "mainNpc": "Woodsman",
+    "afkTargetSide": "OakTree",
+    "transitions": [
+      {"toMap": 8, "scene": "GrasslandaTown"},
+      {"toMap": 9, "scene": "GrasslandsB"}
+    ],
+    "npcNodes": []
+  },
+  "GrasslandsB": {
+    "id": 2,
+    "internalName": "GrasslandsB",
+    "name": "Froggy Fields",
+    "world": "Blunder Hills",
+    "enemy": "frogG",
+    "portalRequirements": [25],
+    "maxOnScreen": 34,
+    "mainNpc": "Picnic_Stowaway",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "GrasslandsA"},
+      {"toMap": 10, "scene": "GrasslandsC"},
+      {"toMap": 15, "scene": "GrasslandsE"}
+    ],
+    "npcNodes": []
+  },
+  "JungleZ": {
+    "id": 3,
+    "internalName": "JungleZ",
+    "name": "JungleZ",
+    "world": "Blunder Hills",
+    "enemy": "JungleZ",
+    "portalRequirements": [150, 10],
+    "maxOnScreen": 34,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 10, "scene": "GrasslandaTown"},
+      {"toMap": 12, "scene": "GrasslandaTown"}
+    ],
+    "npcNodes": []
+  },
+  "PlayerSelect": {
+    "id": 4,
+    "internalName": "PlayerSelect",
+    "name": "PlayerSelect",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [150],
+    "maxOnScreen": 0,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": null, "scene": "GrasslandaTown"}
+    ],
+    "npcNodes": []
+  },
+  "MininggA": {
+    "id": 6,
+    "internalName": "MininggA",
+    "name": "Tunnels Entrance",
+    "world": "Blunder Hills",
+    "enemy": "Copper",
+    "portalRequirements": [10],
+    "maxOnScreen": 11,
+    "mainNpc": "Glumlee",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "GrasslandaTown"},
+      {"toMap": 3, "scene": "MininggB"}
+    ],
+    "npcNodes": [4]
+  },
+  "MininggB": {
+    "id": 7,
+    "internalName": "MininggB",
+    "name": "Freefall Caverns",
+    "world": "Blunder Hills",
+    "enemy": "Iron",
+    "portalRequirements": [25, 81],
+    "maxOnScreen": 20,
+    "mainNpc": "Krunk",
+    "afkTargetSide": "Gold",
+    "transitions": [
+      {"toMap": 18, "scene": "MininggA"},
+      {"toMap": 19, "scene": "MininggC"},
+      {"toMap": 20, "scene": "GrasslandsH"}
+    ],
+    "npcNodes": []
+  },
+  "SewerA": {
+    "id": 8,
+    "internalName": "SewerA",
+    "name": "Poopy Sewers",
+    "world": "Blunder Hills",
+    "enemy": "poopSmall",
+    "portalRequirements": [20000],
+    "maxOnScreen": 28,
+    "mainNpc": "",
+    "afkTargetSide": "ToiletTree",
+    "transitions": [
+      {"toMap": 8, "scene": "GrasslandaTown"},
+      {"toMap": 9, "scene": "SewerB"}
+    ],
+    "npcNodes": []
+  },
+  "SewerC": {
+    "id": 9,
+    "internalName": "SewerC",
+    "name": "The Office",
+    "world": "Blunder Hills",
+    "enemy": "poopSmall",
+    "portalRequirements": [0],
+    "maxOnScreen": 7,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 2, "scene": "SewerB"},
+      {"toMap": 4, "scene": "SewerD"}
+    ],
+    "npcNodes": []
+  },
+  "MininggC": {
+    "id": 10,
+    "internalName": "MininggC",
+    "name": "The Ol' Straightaway",
+    "world": "Blunder Hills",
+    "enemy": "Plat",
+    "portalRequirements": [40],
+    "maxOnScreen": 18,
+    "mainNpc": "",
+    "afkTargetSide": "Dementia",
+    "transitions": [
+      {"toMap": 6, "scene": "MininggB"},
+      {"toMap": 7, "scene": "MininggD"}
+    ],
+    "npcNodes": []
+  },
+  "MininggD": {
+    "id": 11,
+    "internalName": "MininggD",
+    "name": "Echoing Egress",
+    "world": "Blunder Hills",
+    "enemy": "Void",
+    "portalRequirements": [50, 60],
+    "maxOnScreen": 29,
+    "mainNpc": "",
+    "afkTargetSide": "Lustre",
+    "transitions": [
+      {"toMap": 14, "scene": "MininggC"},
+      {"toMap": 99, "scene": "Miningg2"},
+      {"toMap": 16, "scene": "MininggE"}
+    ],
+    "npcNodes": []
+  },
+  "MininggE": {
+    "id": 12,
+    "internalName": "MininggE",
+    "name": "Slip Slidy Ledges",
+    "world": "Blunder Hills",
+    "enemy": "Starfire",
+    "portalRequirements": [60],
+    "maxOnScreen": 16,
+    "mainNpc": "Keymaster",
+    "afkTargetSide": "Dreadlo",
+    "transitions": [
+      {"toMap": 13, "scene": "MininggD"},
+      {"toMap": 14, "scene": "MininggF"}
+    ],
+    "npcNodes": [2]
+  },
+  "TreeInteriorA": {
+    "id": 13,
+    "internalName": "TreeInteriorA",
+    "name": "The Base Of The Bark",
+    "world": "Blunder Hills",
+    "enemy": "branch",
+    "portalRequirements": [2500, 50000],
+    "maxOnScreen": 25,
+    "mainNpc": "Sprout",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 15, "scene": "JungleA"},
+      {"toMap": 14, "scene": "TreeInteriorB"},
+      {"toMap": 16, "scene": "TreeInteriorD"}
+    ],
+    "npcNodes": []
+  },
+  "GrasslandsC": {
+    "id": 14,
+    "internalName": "GrasslandsC",
+    "name": "Valley Of The Beans",
+    "world": "Blunder Hills",
+    "enemy": "beanG",
+    "portalRequirements": [50, 2000],
+    "maxOnScreen": 22,
+    "mainNpc": "Promotheus",
+    "afkTargetSide": "BirchTree",
+    "transitions": [
+      {"toMap": 8, "scene": "GrasslandsB"},
+      {"toMap": 9, "scene": "JungleA"},
+      {"toMap": 10, "scene": "GrasslandsD"}
+    ],
+    "npcNodes": []
+  },
+  "SewerB": {
+    "id": 15,
+    "internalName": "SewerB",
+    "name": "Rats Nest",
+    "world": "Blunder Hills",
+    "enemy": "ratB",
+    "portalRequirements": [35000],
+    "maxOnScreen": 25,
+    "mainNpc": "TP_Pete",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 10, "scene": "SewerA"},
+      {"toMap": 11, "scene": "SewerC"}
+    ],
+    "npcNodes": []
+  },
+  "JungleA": {
+    "id": 16,
+    "internalName": "JungleA",
+    "name": "Jungle Perimeter",
+    "world": "Blunder Hills",
+    "enemy": "slimeG",
+    "portalRequirements": [60, 3000],
+    "maxOnScreen": 25,
+    "mainNpc": "Stiltzcho",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "GrasslandsC"},
+      {"toMap": 10, "scene": "JungleB"},
+      {"toMap": 11, "scene": "TreeInteriorA"}
+    ],
+    "npcNodes": []
+  },
+  "GrasslandsD": {
+    "id": 17,
+    "internalName": "GrasslandsD",
+    "name": "Birch Enclave",
+    "world": "Blunder Hills",
+    "enemy": "mushR",
+    "portalRequirements": [0],
+    "maxOnScreen": 15,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "GrasslandsC"}
+    ],
+    "npcNodes": []
+  },
+  "TreeInteriorB": {
+    "id": 18,
+    "internalName": "TreeInteriorB",
+    "name": "Hollowed Trunk",
+    "world": "Blunder Hills",
+    "enemy": "acorn",
+    "portalRequirements": [5000],
+    "maxOnScreen": 25,
+    "mainNpc": "Dazey",
+    "afkTargetSide": "StumpTree",
+    "transitions": [
+      {"toMap": 13, "scene": "TreeInteriorA"},
+      {"toMap": 14, "scene": "TreeInteriorC"}
+    ],
+    "npcNodes": []
+  },
+  "JungleB": {
+    "id": 19,
+    "internalName": "JungleB",
+    "name": "Winding Willows",
+    "world": "Blunder Hills",
+    "enemy": "snakeG",
+    "portalRequirements": [90],
+    "maxOnScreen": 17,
+    "mainNpc": "Funguy",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "JungleA"},
+      {"toMap": 7, "scene": "JungleC"}
+    ],
+    "npcNodes": []
+  },
+  "TutorialA": {
+    "id": 20,
+    "internalName": "TutorialA",
+    "name": "TutorialA",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [7],
+    "maxOnScreen": 7,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 4, "scene": "TutorialA"},
+      {"toMap": 2, "scene": "TutorialB"}
+    ],
+    "npcNodes": []
+  },
+  "TutorialB": {
+    "id": 21,
+    "internalName": "TutorialB",
+    "name": "TutorialB",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [5],
+    "maxOnScreen": 6,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 4, "scene": "TutorialA"},
+      {"toMap": 5, "scene": "TutorialC"}
+    ],
+    "npcNodes": []
+  },
+  "TutorialC": {
+    "id": 22,
+    "internalName": "TutorialC",
+    "name": "TutorialC",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 13, "scene": "TreeInteriorA"}
+    ],
+    "npcNodes": []
+  },
+  "TutorialD": {
+    "id": 23,
+    "internalName": "TutorialD",
+    "name": "TutorialD",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": null, "scene": "JungleZ"}
+    ],
+    "npcNodes": []
+  },
+  "JungleC": {
+    "id": 24,
+    "internalName": "JungleC",
+    "name": "Vegetable Patch",
+    "world": "Blunder Hills",
+    "enemy": "carrotO",
+    "portalRequirements": [120, 2000],
+    "maxOnScreen": 16,
+    "mainNpc": "Bushlyte",
+    "afkTargetSide": "JungleTree",
+    "transitions": [
+      {"toMap": 13, "scene": "JungleB"},
+      {"toMap": 14, "scene": "ForestA"},
+      {"toMap": 15, "scene": "JungleGAME"}
+    ],
+    "npcNodes": []
+  },
+  "JungleX": {
+    "id": 25,
+    "internalName": "JungleX",
+    "name": "JungleX",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "Nothing",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 13, "scene": "TreeInteriorA"}
+    ],
+    "npcNodes": []
+  },
+  "ForestA": {
+    "id": 26,
+    "internalName": "ForestA",
+    "name": "Forest Outskirts",
+    "world": "Blunder Hills",
+    "enemy": "goblinG",
+    "portalRequirements": [130],
+    "maxOnScreen": 21,
+    "mainNpc": "Forest_Soul",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "JungleC"},
+      {"toMap": 9, "scene": "ForestB"}
+    ],
+    "npcNodes": []
+  },
+  "ForestB": {
+    "id": 27,
+    "internalName": "ForestB",
+    "name": "Encroaching Forest Villas",
+    "world": "Blunder Hills",
+    "enemy": "plank",
+    "portalRequirements": [30, 4200],
+    "maxOnScreen": 17,
+    "mainNpc": "Tiki_Chief",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "ForestA"},
+      {"toMap": 16, "scene": "JungleGAME"},
+      {"toMap": 11, "scene": "ForestC"}
+    ],
+    "npcNodes": [12, 13, 16]
+  },
+  "ForestC": {
+    "id": 28,
+    "internalName": "ForestC",
+    "name": "Tucked Away",
+    "world": "Blunder Hills",
+    "enemy": "frogBIG",
+    "portalRequirements": [0],
+    "maxOnScreen": 16,
+    "mainNpc": "Papua_Piggea",
+    "afkTargetSide": "ForestTree",
+    "transitions": [
+      {"toMap": 5, "scene": "ForestB"}
+    ],
+    "npcNodes": []
+  },
+  "ForestBOSS": {
+    "id": 29,
+    "internalName": "ForestBOSS",
+    "name": "End Of The Road",
+    "world": "Blunder Hills",
+    "enemy": "plank",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "Tiki_Chief",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "ForestB"}
+    ],
+    "npcNodes": []
+  },
+  "TreeInteriorD": {
+    "id": 30,
+    "internalName": "TreeInteriorD",
+    "name": "The Roots",
+    "world": "Blunder Hills",
+    "enemy": "acorn",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "Root_Soul",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "TreeInteriorA"}
+    ],
+    "npcNodes": []
+  },
+  "TreeInteriorC": {
+    "id": 31,
+    "internalName": "TreeInteriorC",
+    "name": "Where the Branches End",
+    "world": "Blunder Hills",
+    "enemy": "mushW",
+    "portalRequirements": [0],
+    "maxOnScreen": 7,
+    "mainNpc": "Telescope",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "TreeInteriorB"}
+    ],
+    "npcNodes": [8]
+  },
+  "MininggF": {
+    "id": 32,
+    "internalName": "MininggF",
+    "name": "Motherlode Pit",
+    "world": "Blunder Hills",
+    "enemy": "Godshard",
+    "portalRequirements": [0],
+    "maxOnScreen": 15,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 13, "scene": "MininggE"}
+    ],
+    "npcNodes": []
+  },
+  "NOTHINGLOL": {
+    "id": 33,
+    "internalName": "NOTHINGLOL",
+    "name": "How Did u get here",
+    "world": "Blunder Hills",
+    "enemy": "Z",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "",
+    "afkTargetSide": "map33",
+    "transitions": [
+      {"toMap": 99, "scene": "SewerC"}
+    ],
+    "npcNodes": []
+  },
+  "Miningg1": {
+    "id": 34,
+    "internalName": "Miningg1",
+    "name": "Miningg1",
+    "world": "Blunder Hills",
+    "enemy": "Z",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "",
+    "afkTargetSide": "map34",
+    "transitions": [
+      {"toMap": 99, "scene": "MininggB"}
+    ],
+    "npcNodes": []
+  },
+  "Miningg2": {
+    "id": 35,
+    "internalName": "Miningg2",
+    "name": "Miningg2",
+    "world": "Blunder Hills",
+    "enemy": "Z",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "",
+    "afkTargetSide": "map35",
+    "transitions": [
+      {"toMap": 99, "scene": "MininggD"}
+    ],
+    "npcNodes": []
+  },
+  "ColosseumA": {
+    "id": 36,
+    "internalName": "ColosseumA",
+    "name": "Dewdrop Colosseum",
+    "world": "Blunder Hills",
+    "enemy": "frogG",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "Toadstall",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "GrasslandsB"}
+    ],
+    "npcNodes": []
+  },
+  "JungleGAME": {
+    "id": 37,
+    "internalName": "JungleGAME",
+    "name": "Spike Surprise",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 10,
+    "mainNpc": "Nothing",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 12, "scene": "PREVIOUSMAP"}
+    ],
+    "npcNodes": []
+  },
+  "SewerD": {
+    "id": 38,
+    "internalName": "SewerD",
+    "name": "Meel's Crypt",
+    "world": "Blunder Hills",
+    "enemy": "poopD",
+    "portalRequirements": [0],
+    "maxOnScreen": 30,
+    "mainNpc": "Meel",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 2, "scene": "SewerC"}
+    ],
+    "npcNodes": []
+  },
+  "GrasslandsE": {
+    "id": 39,
+    "internalName": "GrasslandsE",
+    "name": "Grandfrog's Backyard",
+    "world": "Blunder Hills",
+    "enemy": "frogG",
+    "portalRequirements": [0],
+    "maxOnScreen": 5,
+    "mainNpc": "Toadstall",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 2, "scene": "GrasslandsB"}
+    ],
+    "npcNodes": [4]
+  },
+  "Dungeon1": {
+    "id": 40,
+    "internalName": "Dungeon1",
+    "name": "Grandfrog's Gazebo",
+    "world": "Blunder Hills",
+    "enemy": "frogG",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "Toadstall",
+    "afkTargetSide": "",
+    "transitions": [],
+    "npcNodes": []
+  },
+  "GrasslandsF": {
+    "id": 41,
+    "internalName": "GrasslandsF",
+    "name": "Pet Park",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "Pet_Dog",
+    "afkTargetSide": "Z",
+    "transitions": [],
+    "npcNodes": []
+  },
+  "GrasslandsG": {
+    "id": 42,
+    "internalName": "GrasslandsG",
+    "name": "Grand Owl Perch",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "",
+    "afkTargetSide": "Z",
+    "transitions": [
+      {"toMap": 4, "scene": "GrasslandsD"}
+    ],
+    "npcNodes": []
+  },
+  "GrasslandsH": {
+    "id": 43,
+    "internalName": "GrasslandsH",
+    "name": "The Royal Castle",
+    "world": "Blunder Hills",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 15,
+    "mainNpc": "",
+    "afkTargetSide": "Z",
+    "transitions": [
+      {"toMap": 2, "scene": "PREVIOUSMAP"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertaTown": {
+    "id": 50,
+    "internalName": "zDesertaTown",
+    "name": "YumYum Grotto",
+    "world": "Yum-Yum Desert",
+    "enemy": "",
+    "portalRequirements": [1, 0, 0],
+    "maxOnScreen": 0,
+    "mainNpc": "Cowbo_Jones",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 4, "scene": "zFishingA"},
+      {"toMap": 5, "scene": "ySnowaTown"},
+      {"toMap": 6, "scene": "zDesertCalmA"},
+      {"toMap": 15, "scene": "GrasslandaTown"}
+    ],
+    "npcNodes": [7, 8, 9, 10, 12, 13, 14]
+  },
+  "zDesertCalmA": {
+    "id": 51,
+    "internalName": "zDesertCalmA",
+    "name": "Jar Bridge",
+    "world": "Yum-Yum Desert",
+    "enemy": "jarSand",
+    "portalRequirements": [100],
+    "maxOnScreen": 17,
+    "mainNpc": "",
+    "afkTargetSide": "Bug1",
+    "transitions": [
+      {"toMap": 6, "scene": "zDesertaTown"},
+      {"toMap": 7, "scene": "zDesertCalmB"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertCalmB": {
+    "id": 52,
+    "internalName": "zDesertCalmB",
+    "name": "The Mimic Hole",
+    "world": "Yum-Yum Desert",
+    "enemy": "mimicA",
+    "portalRequirements": [120, 1000],
+    "maxOnScreen": 21,
+    "mainNpc": "Centurion",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "zDesertCalmA"},
+      {"toMap": 9, "scene": "zDesertCalmC"},
+      {"toMap": 10, "scene": "zDesertCavernA"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertCalmC": {
+    "id": 53,
+    "internalName": "zDesertCalmC",
+    "name": "Dessert Dunes",
+    "world": "Yum-Yum Desert",
+    "enemy": "crabcake",
+    "portalRequirements": [150],
+    "maxOnScreen": 18,
+    "mainNpc": "Speccius",
+    "afkTargetSide": "PalmTree",
+    "transitions": [
+      {"toMap": 8, "scene": "zDesertCalmB"},
+      {"toMap": 9, "scene": "zDesertMildA"}
+    ],
+    "npcNodes": []
+  },
+  "zFishingA": {
+    "id": 54,
+    "internalName": "zFishingA",
+    "name": "Salty Shores",
+    "world": "Yum-Yum Desert",
+    "enemy": "FishSmall",
+    "portalRequirements": [15],
+    "maxOnScreen": 2,
+    "mainNpc": "Whattso",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "zDesertaTown"},
+      {"toMap": 7, "scene": "zFishingB"}
+    ],
+    "npcNodes": [8]
+  },
+  "zFishingB": {
+    "id": 55,
+    "internalName": "zFishingB",
+    "name": "Faraway Piers",
+    "world": "Yum-Yum Desert",
+    "enemy": "FishSmall",
+    "portalRequirements": [30],
+    "maxOnScreen": 3,
+    "mainNpc": "Fishpaste97",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "zFishingA"},
+      {"toMap": 10, "scene": "zFishingC"}
+    ],
+    "npcNodes": [11]
+  },
+  "zDesertMildA": {
+    "id": 57,
+    "internalName": "zDesertMildA",
+    "name": "The Grandioso Canyon",
+    "world": "Yum-Yum Desert",
+    "enemy": "coconut",
+    "portalRequirements": [200],
+    "maxOnScreen": 15,
+    "mainNpc": "XxX_Cattleprod_XxX",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "zDesertCalmC"},
+      {"toMap": 6, "scene": "zDesertMildB"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertMildB": {
+    "id": 58,
+    "internalName": "zDesertMildB",
+    "name": "Shifty Sandbox",
+    "world": "Yum-Yum Desert",
+    "enemy": "sandcastle",
+    "portalRequirements": [250],
+    "maxOnScreen": 18,
+    "mainNpc": "Goldric",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 4, "scene": "zDesertMildA"},
+      {"toMap": 5, "scene": "zDesertMildC"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertMildC": {
+    "id": 59,
+    "internalName": "zDesertMildC",
+    "name": "Pincer Plateau",
+    "world": "Yum-Yum Desert",
+    "enemy": "pincermin",
+    "portalRequirements": [300],
+    "maxOnScreen": 14,
+    "mainNpc": "",
+    "afkTargetSide": "Bug3",
+    "transitions": [
+      {"toMap": 12, "scene": "zDesertMildB"},
+      {"toMap": 13, "scene": "zDesertMildD"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertMildD": {
+    "id": 60,
+    "internalName": "zDesertMildD",
+    "name": "Slamabam Straightaway",
+    "world": "Yum-Yum Desert",
+    "enemy": "potato",
+    "portalRequirements": [500, 0],
+    "maxOnScreen": 17,
+    "mainNpc": "Carpetiem",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "zDesertMildC"},
+      {"toMap": 6, "scene": "zDesertNightA"}
+    ],
+    "npcNodes": []
+  },
+  "zFishingC": {
+    "id": 61,
+    "internalName": "zFishingC",
+    "name": "Deepwater Docks",
+    "world": "Yum-Yum Desert",
+    "enemy": "FishMed",
+    "portalRequirements": [30],
+    "maxOnScreen": 3,
+    "mainNpc": "Omar_Da_Ogar",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 1, "scene": "zFishingB"}
+    ],
+    "npcNodes": [11]
+  },
+  "zDesertNightA": {
+    "id": 62,
+    "internalName": "zDesertNightA",
+    "name": "The Ring",
+    "world": "Yum-Yum Desert",
+    "enemy": "steak",
+    "portalRequirements": [1000],
+    "maxOnScreen": 17,
+    "mainNpc": "steak",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "zDesertMildD"},
+      {"toMap": 10, "scene": "zDesertNightB"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertNightB": {
+    "id": 63,
+    "internalName": "zDesertNightB",
+    "name": "Up Up Down Down",
+    "world": "Yum-Yum Desert",
+    "enemy": "moonman",
+    "portalRequirements": [2000],
+    "maxOnScreen": 15,
+    "mainNpc": "Dune_Soul",
+    "afkTargetSide": "Bug4",
+    "transitions": [
+      {"toMap": 9, "scene": "zDesertNightA"},
+      {"toMap": 10, "scene": "zDesertNightC"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertNightC": {
+    "id": 64,
+    "internalName": "zDesertNightC",
+    "name": "Sands of Time",
+    "world": "Yum-Yum Desert",
+    "enemy": "sandgiant",
+    "portalRequirements": [3000],
+    "maxOnScreen": 27,
+    "mainNpc": "Wellington",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "zDesertNightB"},
+      {"toMap": 10, "scene": "zDesertNightD"},
+      {"toMap": 11, "scene": "zDesertMummy"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertNightD": {
+    "id": 65,
+    "internalName": "zDesertNightD",
+    "name": "Djonnuttown",
+    "world": "Yum-Yum Desert",
+    "enemy": "snailZ",
+    "portalRequirements": [1],
+    "maxOnScreen": 13,
+    "mainNpc": "Djonnut",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "zDesertNightC"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertNightZboss": {
+    "id": 66,
+    "internalName": "zDesertNightZboss",
+    "name": "Efaunt's Tomb",
+    "world": "Yum-Yum Desert",
+    "enemy": "snailZ",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "snailZ",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 16, "scene": "zDesertNightD"}
+    ],
+    "npcNodes": [6]
+  },
+  "zDesertCavernA": {
+    "id": 67,
+    "internalName": "zDesertCavernA",
+    "name": "Bandit Bob's Hideout",
+    "world": "Yum-Yum Desert",
+    "enemy": "Bug2",
+    "portalRequirements": [0],
+    "maxOnScreen": 2,
+    "mainNpc": "Bandit_Bob",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "zDesertCalmB"},
+      {"toMap": 6, "scene": "zDesertCavernB"}
+    ],
+    "npcNodes": []
+  },
+  "ColosseumB": {
+    "id": 68,
+    "internalName": "ColosseumB",
+    "name": "Sandstone Colosseum",
+    "world": "Yum-Yum Desert",
+    "enemy": "mimicA",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "zDesertCalmB"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertMummy": {
+    "id": 69,
+    "internalName": "zDesertMummy",
+    "name": "Mummy Memorial",
+    "world": "Yum-Yum Desert",
+    "enemy": "sandgiant",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 2, "scene": "zDesertNightC"}
+    ],
+    "npcNodes": []
+  },
+  "zDesertCavernB": {
+    "id": 70,
+    "internalName": "zDesertCavernB",
+    "name": "Heaty Hole",
+    "world": "Yum-Yum Desert",
+    "enemy": "mimicA",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "Gangster_Gus",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "zDesertCavernA"}
+    ],
+    "npcNodes": [7]
+  },
+  "Dungeon2": {
+    "id": 71,
+    "internalName": "Dungeon2",
+    "name": "Gravel Tomb",
+    "world": "Yum-Yum Desert",
+    "enemy": "mimicA",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 99, "scene": "zDesertCavernA"}
+    ],
+    "npcNodes": []
+  },
+  "zFishingD": {
+    "id": 72,
+    "internalName": "zFishingD",
+    "name": "YumYum Islands",
+    "world": "Yum-Yum Desert",
+    "enemy": "FishMed",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "",
+    "afkTargetSide": "FishBig",
+    "transitions": [
+      {"toMap": 99, "scene": "zFishingD"}
+    ],
+    "npcNodes": [1]
+  },
+  "zDesertCalmD": {
+    "id": 73,
+    "internalName": "zDesertCalmD",
+    "name": "The Oasis",
+    "world": "Yum-Yum Desert",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "",
+    "afkTargetSide": "Z",
+    "transitions": [
+      {"toMap": 2, "scene": "zDesertCalmC"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowaTown": {
+    "id": 100,
+    "internalName": "ySnowaTown",
+    "name": "Frostbite Towndra",
+    "world": "Frostbite Tundra",
+    "enemy": "",
+    "portalRequirements": [1, 0],
+    "maxOnScreen": 0,
+    "mainNpc": "Hoggindaz",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "ySnowA1"},
+      {"toMap": 9, "scene": "xSpaceaaTown"},
+      {"toMap": 8, "scene": "ySnowZ1"},
+      {"toMap": 10, "scene": "zDesertaTown"},
+      {"toMap": 21, "scene": "ySnowA4"}
+    ],
+    "npcNodes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "ySnowA1": {
+    "id": 101,
+    "internalName": "ySnowA1",
+    "name": "Steep Sheep Ledge",
+    "world": "Frostbite Tundra",
+    "enemy": "sheep",
+    "portalRequirements": [1000],
+    "maxOnScreen": 16,
+    "mainNpc": "",
+    "afkTargetSide": "SaharanFoal",
+    "transitions": [
+      {"toMap": 8, "scene": "ySnowaTown"},
+      {"toMap": 9, "scene": "ySnowA2"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowZ1": {
+    "id": 102,
+    "internalName": "ySnowZ1",
+    "name": "Trappers Folley",
+    "world": "Frostbite Tundra",
+    "enemy": "",
+    "portalRequirements": [4000],
+    "maxOnScreen": 0,
+    "mainNpc": "Lord_of_the_Hunt",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 3, "scene": "ySnowaTown"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowA2": {
+    "id": 103,
+    "internalName": "ySnowA2",
+    "name": "Snowfield Outskirts",
+    "world": "Frostbite Tundra",
+    "enemy": "flake",
+    "portalRequirements": [2000],
+    "maxOnScreen": 14,
+    "mainNpc": "Lonely_Hunter",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "ySnowA1"},
+      {"toMap": 8, "scene": "ySnowA3"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowA3": {
+    "id": 104,
+    "internalName": "ySnowA3",
+    "name": "The Stache Split",
+    "world": "Frostbite Tundra",
+    "enemy": "stache",
+    "portalRequirements": [3000, 100000],
+    "maxOnScreen": 21,
+    "mainNpc": "Snouts",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "ySnowA2"},
+      {"toMap": 10, "scene": "ySnowB1"},
+      {"toMap": 11, "scene": "ySnowD1"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowB1": {
+    "id": 105,
+    "internalName": "ySnowB1",
+    "name": "Refrigeration Station",
+    "world": "Frostbite Tundra",
+    "enemy": "bloque",
+    "portalRequirements": [4000],
+    "maxOnScreen": 19,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "ySnowA3"},
+      {"toMap": 9, "scene": "ySnowB2"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowB2": {
+    "id": 106,
+    "internalName": "ySnowB2",
+    "name": "Mamooooth Mountain",
+    "world": "Frostbite Tundra",
+    "enemy": "mamoth",
+    "portalRequirements": [6000],
+    "maxOnScreen": 21,
+    "mainNpc": "Shuvelle",
+    "afkTargetSide": "Bug5",
+    "transitions": [
+      {"toMap": 8, "scene": "ySnowB1"},
+      {"toMap": 9, "scene": "ySnowB3"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowB3": {
+    "id": 107,
+    "internalName": "ySnowB3",
+    "name": "Rollin' Tundra",
+    "world": "Frostbite Tundra",
+    "enemy": "snowball",
+    "portalRequirements": [8000],
+    "maxOnScreen": 19,
+    "mainNpc": "Frigid_Soul",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "ySnowB2"},
+      {"toMap": 7, "scene": "ySnowB4"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowB4": {
+    "id": 108,
+    "internalName": "ySnowB4",
+    "name": "Signature Slopes",
+    "world": "Frostbite Tundra",
+    "enemy": "penguin",
+    "portalRequirements": [11000],
+    "maxOnScreen": 13,
+    "mainNpc": "Yondergreen",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "ySnowB3"},
+      {"toMap": 10, "scene": "ySnowB5"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowB5": {
+    "id": 109,
+    "internalName": "ySnowB5",
+    "name": "Thermonuclear Climb",
+    "world": "Frostbite Tundra",
+    "enemy": "thermostat",
+    "portalRequirements": [15000],
+    "maxOnScreen": 18,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 10, "scene": "ySnowB4"},
+      {"toMap": 11, "scene": "ySnowC1"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowC1": {
+    "id": 110,
+    "internalName": "ySnowC1",
+    "name": "Waterlogged Entrance",
+    "world": "Frostbite Tundra",
+    "enemy": "glass",
+    "portalRequirements": [18000],
+    "maxOnScreen": 20,
+    "mainNpc": "",
+    "afkTargetSide": "Tree7",
+    "transitions": [
+      {"toMap": 10, "scene": "ySnowB5"},
+      {"toMap": 11, "scene": "ySnowC2"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowC2": {
+    "id": 111,
+    "internalName": "ySnowC2",
+    "name": "Cryo Catacombs",
+    "world": "Frostbite Tundra",
+    "enemy": "snakeB",
+    "portalRequirements": [22000],
+    "maxOnScreen": 20,
+    "mainNpc": "Crystalswine",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "ySnowC1"},
+      {"toMap": 10, "scene": "ySnowC3"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowC3": {
+    "id": 112,
+    "internalName": "ySnowC3",
+    "name": "Overpass of Sound",
+    "world": "Frostbite Tundra",
+    "enemy": "speaker",
+    "portalRequirements": [35000],
+    "maxOnScreen": 18,
+    "mainNpc": "Bill_Brr",
+    "afkTargetSide": "Bug6",
+    "transitions": [
+      {"toMap": 8, "scene": "ySnowC2"},
+      {"toMap": 9, "scene": "ySnowC4"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowC4": {
+    "id": 113,
+    "internalName": "ySnowC4",
+    "name": "Crystal Basecamp",
+    "world": "Frostbite Tundra",
+    "enemy": "eye",
+    "portalRequirements": [120000],
+    "maxOnScreen": 22,
+    "mainNpc": "Bellows",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 10, "scene": "ySnowC3"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowCBOSS": {
+    "id": 114,
+    "internalName": "ySnowCBOSS",
+    "name": "Chizoar's Cavern",
+    "world": "Frostbite Tundra",
+    "enemy": "eye",
+    "portalRequirements": [1000],
+    "maxOnScreen": 0,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "ySnowC4"}
+    ],
+    "npcNodes": []
+  },
+  "ColosseumC": {
+    "id": 115,
+    "internalName": "ColosseumC",
+    "name": "Coldsnap Colosseum",
+    "world": "Frostbite Tundra",
+    "enemy": "flake",
+    "portalRequirements": [1000],
+    "maxOnScreen": 0,
+    "mainNpc": "flake",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "ySnowA2"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowD1": {
+    "id": 116,
+    "internalName": "ySnowD1",
+    "name": "Wam Wonderland",
+    "world": "Frostbite Tundra",
+    "enemy": "ram",
+    "portalRequirements": [250000],
+    "maxOnScreen": 20,
+    "mainNpc": "ram",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "ySnowA3"},
+      {"toMap": 7, "scene": "ySnowD2"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowD2": {
+    "id": 117,
+    "internalName": "ySnowD2",
+    "name": "Hell Hath Frozen Over",
+    "world": "Frostbite Tundra",
+    "enemy": "skele2",
+    "portalRequirements": [0],
+    "maxOnScreen": 17,
+    "mainNpc": "skele2",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 2, "scene": "ySnowD1"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowA4": {
+    "id": 118,
+    "internalName": "ySnowA4",
+    "name": "Inside the Igloo",
+    "world": "Frostbite Tundra",
+    "enemy": "sheep",
+    "portalRequirements": [0],
+    "maxOnScreen": 5,
+    "mainNpc": "Worldo",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 3, "scene": "ySnowaTown"}
+    ],
+    "npcNodes": [4]
+  },
+  "Dungeon3": {
+    "id": 119,
+    "internalName": "Dungeon3",
+    "name": "Igloo's Basement",
+    "world": "Frostbite Tundra",
+    "enemy": "sheep",
+    "portalRequirements": [0],
+    "maxOnScreen": 3,
+    "mainNpc": "Worldo",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 99, "scene": "ySnowA4"}
+    ],
+    "npcNodes": []
+  },
+  "ySnowD3": {
+    "id": 120,
+    "internalName": "ySnowD3",
+    "name": "Equinox Valley",
+    "world": "Frostbite Tundra",
+    "enemy": "ram",
+    "portalRequirements": [0],
+    "maxOnScreen": 1,
+    "mainNpc": "",
+    "afkTargetSide": "Z",
+    "transitions": [
+      {"toMap": 3, "scene": "ySnowD2"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceaaTown": {
+    "id": 150,
+    "internalName": "xSpaceaaTown",
+    "name": "Outer World Town",
+    "world": "Hyperion Nebula",
+    "enemy": "",
+    "portalRequirements": [1, 0],
+    "maxOnScreen": 0,
+    "mainNpc": "Gobo",
+    "afkTargetSide": "Laboratory",
+    "transitions": [
+      {"toMap": 10, "scene": "ySnowaTown"},
+      {"toMap": 12, "scene": "wLavaaTown"},
+      {"toMap": 11, "scene": "xSpaceA1"}
+    ],
+    "npcNodes": [13, 14, 15, 16, 18, 19]
+  },
+  "xSpaceA1": {
+    "id": 151,
+    "internalName": "xSpaceA1",
+    "name": "Spaceway Raceway",
+    "world": "Hyperion Nebula",
+    "enemy": "mushP",
+    "portalRequirements": [5000],
+    "maxOnScreen": 13,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "xSpaceaaTown"},
+      {"toMap": 7, "scene": "xSpaceA2"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceA2": {
+    "id": 152,
+    "internalName": "xSpaceA2",
+    "name": "TV Outpost",
+    "world": "Hyperion Nebula",
+    "enemy": "w4a2",
+    "portalRequirements": [12000],
+    "maxOnScreen": 20,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 11, "scene": "xSpaceA1"},
+      {"toMap": 12, "scene": "xSpaceA3"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceA3": {
+    "id": 153,
+    "internalName": "xSpaceA3",
+    "name": "Donut Drive-In",
+    "world": "Hyperion Nebula",
+    "enemy": "w4a3",
+    "portalRequirements": [18000],
+    "maxOnScreen": 17,
+    "mainNpc": "Oinkin",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 4, "scene": "xSpaceA2"},
+      {"toMap": 5, "scene": "xSpaceA4"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceA4": {
+    "id": 154,
+    "internalName": "xSpaceA4",
+    "name": "Outskirts of Fallstar Isle",
+    "world": "Hyperion Nebula",
+    "enemy": "demonP",
+    "portalRequirements": [25000],
+    "maxOnScreen": 16,
+    "mainNpc": "Eliteus",
+    "afkTargetSide": "AlienTree",
+    "transitions": [
+      {"toMap": 11, "scene": "xSpaceA3"},
+      {"toMap": 12, "scene": "xSpaceB1"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceB1": {
+    "id": 155,
+    "internalName": "xSpaceB1",
+    "name": "Mountainous Deugh",
+    "world": "Hyperion Nebula",
+    "enemy": "w4b2",
+    "portalRequirements": [40000],
+    "maxOnScreen": 26,
+    "mainNpc": "Squish_Soul",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 15, "scene": "xSpaceA4"},
+      {"toMap": 16, "scene": "xSpaceB2"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceB2": {
+    "id": 156,
+    "internalName": "xSpaceB2",
+    "name": "Wurm Highway",
+    "world": "Hyperion Nebula",
+    "enemy": "w4b1",
+    "portalRequirements": [60000],
+    "maxOnScreen": 22,
+    "mainNpc": "Royal_Worm",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "xSpaceB1"},
+      {"toMap": 8, "scene": "xSpaceB3"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceB3": {
+    "id": 157,
+    "internalName": "xSpaceB3",
+    "name": "Jelly Cube Bridge",
+    "world": "Hyperion Nebula",
+    "enemy": "w4b3",
+    "portalRequirements": [90000],
+    "maxOnScreen": 20,
+    "mainNpc": "Capital_P",
+    "afkTargetSide": "Bug7",
+    "transitions": [
+      {"toMap": 6, "scene": "xSpaceB2"},
+      {"toMap": 7, "scene": "xSpaceB4"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceB4": {
+    "id": 158,
+    "internalName": "xSpaceB4",
+    "name": "Cocoa Tunnel",
+    "world": "Hyperion Nebula",
+    "enemy": "w4b4",
+    "portalRequirements": [120000],
+    "maxOnScreen": 18,
+    "mainNpc": "Blobbo",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "xSpaceB3"},
+      {"toMap": 8, "scene": "xSpaceB5"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceB5": {
+    "id": 159,
+    "internalName": "xSpaceB5",
+    "name": "Standstill Plains",
+    "world": "Hyperion Nebula",
+    "enemy": "w4b5",
+    "portalRequirements": [150000],
+    "maxOnScreen": 16,
+    "mainNpc": "",
+    "afkTargetSide": "Tree8",
+    "transitions": [
+      {"toMap": 13, "scene": "xSpaceB4"},
+      {"toMap": 14, "scene": "xSpaceC1"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceC1": {
+    "id": 160,
+    "internalName": "xSpaceC1",
+    "name": "Shelled Shores",
+    "world": "Hyperion Nebula",
+    "enemy": "w4c1",
+    "portalRequirements": [190000],
+    "maxOnScreen": 22,
+    "mainNpc": "w4c1",
+    "afkTargetSide": "Bug8",
+    "transitions": [
+      {"toMap": 6, "scene": "xSpaceB5"},
+      {"toMap": 7, "scene": "xSpaceC2"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceC2": {
+    "id": 161,
+    "internalName": "xSpaceC2",
+    "name": "The Untraveled Octopath",
+    "world": "Hyperion Nebula",
+    "enemy": "w4c2",
+    "portalRequirements": [250000],
+    "maxOnScreen": 19,
+    "mainNpc": "Rift_Ripper",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 11, "scene": "xSpaceC1"},
+      {"toMap": 12, "scene": "xSpaceC3"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceC3": {
+    "id": 162,
+    "internalName": "xSpaceC3",
+    "name": "Flamboyant Bayou",
+    "world": "Hyperion Nebula",
+    "enemy": "w4c3",
+    "portalRequirements": [300000],
+    "maxOnScreen": 26,
+    "mainNpc": "Monolith",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 10, "scene": "xSpaceC2"},
+      {"toMap": 11, "scene": "xSpaceC4"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceC4": {
+    "id": 163,
+    "internalName": "xSpaceC4",
+    "name": "Enclave of Eyes",
+    "world": "Hyperion Nebula",
+    "enemy": "w4c4",
+    "portalRequirements": [350000],
+    "maxOnScreen": 14,
+    "mainNpc": "w4c4",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "xSpaceC3"}
+    ],
+    "npcNodes": []
+  },
+  "ColosseumD": {
+    "id": 164,
+    "internalName": "ColosseumD",
+    "name": "Astro Colosseum",
+    "world": "Hyperion Nebula",
+    "enemy": "mushP",
+    "portalRequirements": [250],
+    "maxOnScreen": 0,
+    "mainNpc": "mushP",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 2, "scene": "xSpaceA2"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceCBOSS": {
+    "id": 165,
+    "internalName": "xSpaceCBOSS",
+    "name": "Enclave a la Troll",
+    "world": "Hyperion Nebula",
+    "enemy": "w4c4",
+    "portalRequirements": [700],
+    "maxOnScreen": 0,
+    "mainNpc": "w4c4",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 12, "scene": "xSpaceC4"}
+    ],
+    "npcNodes": []
+  },
+  "xSpaceRift": {
+    "id": 166,
+    "internalName": "xSpaceRift",
+    "name": "The Rift",
+    "world": "Hyperion Nebula",
+    "enemy": "riftAll",
+    "portalRequirements": [100],
+    "maxOnScreen": 40,
+    "mainNpc": "Z",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 15, "scene": "xSpaceC2"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaaTown": {
+    "id": 200,
+    "internalName": "wLavaaTown",
+    "name": "Magma Rivertown",
+    "world": "Smolderin' Plateau",
+    "enemy": "",
+    "portalRequirements": [1, 0],
+    "maxOnScreen": 0,
+    "mainNpc": "Nothing",
+    "afkTargetSide": "Divinity",
+    "transitions": [
+      {"toMap": 12, "scene": "xSpaceaaTown"},
+      {"toMap": 13, "scene": "vSpiritaTown"},
+      {"toMap": 14, "scene": "wLavaA1"}
+    ],
+    "npcNodes": [17, 18, 19, 22, 23]
+  },
+  "wLavaA1": {
+    "id": 201,
+    "internalName": "wLavaA1",
+    "name": "Naut Sake Perimeter",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5a1",
+    "portalRequirements": [15000],
+    "maxOnScreen": 16,
+    "mainNpc": "Slargon",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "wLavaaTown"},
+      {"toMap": 6, "scene": "wLavaA2"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaA2": {
+    "id": 202,
+    "internalName": "wLavaA2",
+    "name": "Niagrilled Falls",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5a2",
+    "portalRequirements": [25000],
+    "maxOnScreen": 25,
+    "mainNpc": "w5a2",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "wLavaA1"},
+      {"toMap": 9, "scene": "wLavaA3"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaA3": {
+    "id": 203,
+    "internalName": "wLavaA3",
+    "name": "The Killer Roundabout",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5a3",
+    "portalRequirements": [40000],
+    "maxOnScreen": 25,
+    "mainNpc": "w5a3",
+    "afkTargetSide": "Tree9",
+    "transitions": [
+      {"toMap": 9, "scene": "wLavaA2"},
+      {"toMap": 10, "scene": "wLavaA4"},
+      {"toMap": 12, "scene": "wLavaAhole"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaA4": {
+    "id": 204,
+    "internalName": "wLavaA4",
+    "name": "Cracker Jack Lake",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5a4",
+    "portalRequirements": [50000],
+    "maxOnScreen": 25,
+    "mainNpc": "Pirate_Porkchop",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "wLavaA3"},
+      {"toMap": 9, "scene": "wLavaA5"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaA5": {
+    "id": 205,
+    "internalName": "wLavaA5",
+    "name": "The Great Molehill",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5a5",
+    "portalRequirements": [75000],
+    "maxOnScreen": 30,
+    "mainNpc": "w5a5",
+    "afkTargetSide": "Bug9",
+    "transitions": [
+      {"toMap": 16, "scene": "wLavaA4"},
+      {"toMap": 17, "scene": "wLavaB1"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaB1": {
+    "id": 206,
+    "internalName": "wLavaB1",
+    "name": "Erruption River",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5b1",
+    "portalRequirements": [100000],
+    "maxOnScreen": 21,
+    "mainNpc": "w5b1",
+    "afkTargetSide": "Tree10",
+    "transitions": [
+      {"toMap": 7, "scene": "wLavaA5"},
+      {"toMap": 8, "scene": "wLavaB2"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaB2": {
+    "id": 207,
+    "internalName": "wLavaB2",
+    "name": "Mount Doomish",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5b2",
+    "portalRequirements": [200000],
+    "maxOnScreen": 26,
+    "mainNpc": "w5b2",
+    "afkTargetSide": "Bug10",
+    "transitions": [
+      {"toMap": 11, "scene": "wLavaB1"},
+      {"toMap": 12, "scene": "wLavaB3"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaB3": {
+    "id": 208,
+    "internalName": "wLavaB3",
+    "name": "OJ Bay",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5b3",
+    "portalRequirements": [300000],
+    "maxOnScreen": 27,
+    "mainNpc": "Oozie_Soul",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 4, "scene": "wLavaB2"},
+      {"toMap": 5, "scene": "wLavaB4"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaB4": {
+    "id": 209,
+    "internalName": "wLavaB4",
+    "name": "Lampar Lake",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5b4",
+    "portalRequirements": [450000],
+    "maxOnScreen": 19,
+    "mainNpc": "Poigu",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "wLavaB3"},
+      {"toMap": 7, "scene": "wLavaB5"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaB5": {
+    "id": 210,
+    "internalName": "wLavaB5",
+    "name": "Spitfire River",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5b5",
+    "portalRequirements": [600000],
+    "maxOnScreen": 23,
+    "mainNpc": "w5b5",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "wLavaB4"},
+      {"toMap": 10, "scene": "wLavaB6"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaB6": {
+    "id": 211,
+    "internalName": "wLavaB6",
+    "name": "Miner Mole Outskirts",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5b6",
+    "portalRequirements": [1000000],
+    "maxOnScreen": 22,
+    "mainNpc": "Tired_Mole",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 10, "scene": "wLavaB5"},
+      {"toMap": 11, "scene": "wLavaC1"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaC1": {
+    "id": 212,
+    "internalName": "wLavaC1",
+    "name": "Crawly Catacombs",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5c1",
+    "portalRequirements": [3000000],
+    "maxOnScreen": 27,
+    "mainNpc": "w5c1",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 13, "scene": "wLavaB6"},
+      {"toMap": 14, "scene": "wLavaC2"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaC2": {
+    "id": 213,
+    "internalName": "wLavaC2",
+    "name": "The Worm Nest",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5c2",
+    "portalRequirements": [60000],
+    "maxOnScreen": 35,
+    "mainNpc": "w5c2",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "wLavaC1"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaCBOSS": {
+    "id": 214,
+    "internalName": "wLavaCBOSS",
+    "name": "KattleKruk's Volcano",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5b6",
+    "portalRequirements": [100],
+    "maxOnScreen": 0,
+    "mainNpc": "w5a1",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 2, "scene": "wLavaB6"}
+    ],
+    "npcNodes": []
+  },
+  "ColosseumE": {
+    "id": 215,
+    "internalName": "ColosseumE",
+    "name": "Molten Colosseum",
+    "world": "Smolderin' Plateau",
+    "enemy": "w5a2",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "w5b6",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "wLavaA2"}
+    ],
+    "npcNodes": []
+  },
+  "wLavaAhole": {
+    "id": 216,
+    "internalName": "wLavaAhole",
+    "name": "The Hole",
+    "world": "Smolderin' Plateau",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 30,
+    "mainNpc": "Z",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "wLavaA3"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritaTown": {
+    "id": 250,
+    "internalName": "vSpiritaTown",
+    "name": "Spirit Village",
+    "world": "Spirited Valley",
+    "enemy": "",
+    "portalRequirements": [1, 0],
+    "maxOnScreen": 0,
+    "mainNpc": "Nothing",
+    "afkTargetSide": "Farming",
+    "transitions": [
+      {"toMap": 12, "scene": "wLavaaTown"},
+      {"toMap": 13, "scene": "uAquaaTown"},
+      {"toMap": 14, "scene": "vSpiritA1"}
+    ],
+    "npcNodes": [17, 18, 19, 22, 23]
+  },
+  "vSpiritA1": {
+    "id": 251,
+    "internalName": "vSpiritA1",
+    "name": "Gooble Goop Creek",
+    "world": "Spirited Valley",
+    "enemy": "w6a1",
+    "portalRequirements": [30000],
+    "maxOnScreen": 16,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "vSpiritaTown"},
+      {"toMap": 7, "scene": "vSpiritA2"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritA2": {
+    "id": 252,
+    "internalName": "vSpiritA2",
+    "name": "Picnic Bridgeways",
+    "world": "Spirited Valley",
+    "enemy": "w6a2",
+    "portalRequirements": [50000],
+    "maxOnScreen": 18,
+    "mainNpc": "Hoov",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "vSpiritA1"},
+      {"toMap": 8, "scene": "vSpiritA3"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritA3": {
+    "id": 253,
+    "internalName": "vSpiritA3",
+    "name": "Irrigation Station",
+    "world": "Spirited Valley",
+    "enemy": "w6a3",
+    "portalRequirements": [100000],
+    "maxOnScreen": 19,
+    "mainNpc": "",
+    "afkTargetSide": "Tree12",
+    "transitions": [
+      {"toMap": 5, "scene": "vSpiritA2"},
+      {"toMap": 6, "scene": "vSpiritA4"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritA4": {
+    "id": 254,
+    "internalName": "vSpiritA4",
+    "name": "Troll Playground",
+    "world": "Spirited Valley",
+    "enemy": "w6a4",
+    "portalRequirements": [250000],
+    "maxOnScreen": 21,
+    "mainNpc": "Masterius",
+    "afkTargetSide": "Bug12",
+    "transitions": [
+      {"toMap": 7, "scene": "vSpiritA3"},
+      {"toMap": 8, "scene": "vSpiritA5"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritA5": {
+    "id": 255,
+    "internalName": "vSpiritA5",
+    "name": "Edge of the Valley",
+    "world": "Spirited Valley",
+    "enemy": "w6a5",
+    "portalRequirements": [400000],
+    "maxOnScreen": 22,
+    "mainNpc": "Woodlin_Elder",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 12, "scene": "vSpiritA4"},
+      {"toMap": 13, "scene": "vSpiritB1"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritB1": {
+    "id": 256,
+    "internalName": "vSpiritB1",
+    "name": "Bamboo Laboredge",
+    "world": "Spirited Valley",
+    "enemy": "w6b1",
+    "portalRequirements": [1100000],
+    "maxOnScreen": 20,
+    "mainNpc": "Tribal_Shaman",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "vSpiritA5"},
+      {"toMap": 8, "scene": "vSpiritB2"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritB2": {
+    "id": 257,
+    "internalName": "vSpiritB2",
+    "name": "Lightway Path",
+    "world": "Spirited Valley",
+    "enemy": "w6b2",
+    "portalRequirements": [3200000],
+    "maxOnScreen": 21,
+    "mainNpc": "",
+    "afkTargetSide": "Bug13",
+    "transitions": [
+      {"toMap": 5, "scene": "vSpiritB1"},
+      {"toMap": 6, "scene": "vSpiritB3"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritB3": {
+    "id": 258,
+    "internalName": "vSpiritB3",
+    "name": "Troll Broodnest",
+    "world": "Spirited Valley",
+    "enemy": "w6b3",
+    "portalRequirements": [8000000],
+    "maxOnScreen": 25,
+    "mainNpc": "Legumulyte",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 11, "scene": "vSpiritB2"},
+      {"toMap": 12, "scene": "vSpiritB4"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritB4": {
+    "id": 259,
+    "internalName": "vSpiritB4",
+    "name": "Above the Clouds",
+    "world": "Spirited Valley",
+    "enemy": "w6b4",
+    "portalRequirements": [12000000],
+    "maxOnScreen": 26,
+    "mainNpc": "Brezy_Soul",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 11, "scene": "vSpiritB3"},
+      {"toMap": 12, "scene": "vSpiritC1"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritC1": {
+    "id": 260,
+    "internalName": "vSpiritC1",
+    "name": "Sleepy Skyline",
+    "world": "Spirited Valley",
+    "enemy": "w6c1",
+    "portalRequirements": [25000000],
+    "maxOnScreen": 22,
+    "mainNpc": "Potti",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 15, "scene": "vSpiritB4"},
+      {"toMap": 16, "scene": "vSpiritC2"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritC2": {
+    "id": 261,
+    "internalName": "vSpiritC2",
+    "name": "Dozey Dogpark",
+    "world": "Spirited Valley",
+    "enemy": "w6c2",
+    "portalRequirements": [70000000],
+    "maxOnScreen": 24,
+    "mainNpc": "",
+    "afkTargetSide": "Tree13",
+    "transitions": [
+      {"toMap": 7, "scene": "vSpiritC1"},
+      {"toMap": 8, "scene": "vSpiritD1"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritD1": {
+    "id": 262,
+    "internalName": "vSpiritD1",
+    "name": "Yolkrock Basin",
+    "world": "Spirited Valley",
+    "enemy": "w6d1",
+    "portalRequirements": [100000000],
+    "maxOnScreen": 27,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 21, "scene": "vSpiritC2"},
+      {"toMap": 22, "scene": "vSpiritD2"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritD2": {
+    "id": 263,
+    "internalName": "vSpiritD2",
+    "name": "Chieftain Stairway",
+    "world": "Spirited Valley",
+    "enemy": "w6d2",
+    "portalRequirements": [150000000],
+    "maxOnScreen": 31,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "vSpiritD1"},
+      {"toMap": 9, "scene": "vSpiritD3"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritD3": {
+    "id": 264,
+    "internalName": "vSpiritD3",
+    "name": "Emperor's Castle Doorstep",
+    "world": "Spirited Valley",
+    "enemy": "w6d3",
+    "portalRequirements": [100],
+    "maxOnScreen": 36,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "vSpiritD2"}
+    ],
+    "npcNodes": []
+  },
+  "ColosseumF": {
+    "id": 265,
+    "internalName": "ColosseumF",
+    "name": "Whimsical Colosseum",
+    "world": "Spirited Valley",
+    "enemy": "w6a2",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "Z",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 4, "scene": "vSpiritA2"}
+    ],
+    "npcNodes": []
+  },
+  "vSpiritCBOSS": {
+    "id": 266,
+    "internalName": "vSpiritCBOSS",
+    "name": "Emperor's Castle",
+    "world": "Spirited Valley",
+    "enemy": "w6d3",
+    "portalRequirements": [0],
+    "maxOnScreen": 0,
+    "mainNpc": "Z",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 5, "scene": "vSpiritD3"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaaTown": {
+    "id": 300,
+    "internalName": "uAquaaTown",
+    "name": "Shimmerfin Grove",
+    "world": "Shimmerfin Deep",
+    "enemy": "",
+    "portalRequirements": [1, 0],
+    "maxOnScreen": 0,
+    "mainNpc": "Nothing",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 12, "scene": "vSpiritaTown"},
+      {"toMap": 13, "scene": "NEXTWORLD"},
+      {"toMap": 14, "scene": "uAquaA1"}
+    ],
+    "npcNodes": [15, 16, 17, 18, 19, 22, 23]
+  },
+  "uAquaA1": {
+    "id": 301,
+    "internalName": "uAquaA1",
+    "name": "Refraction Bend",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a1",
+    "portalRequirements": [100000],
+    "maxOnScreen": 16,
+    "mainNpc": "",
+    "afkTargetSide": "Spelunking0",
+    "transitions": [
+      {"toMap": 6, "scene": "uAquaaTown"},
+      {"toMap": 7, "scene": "uAquaA2"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA2": {
+    "id": 302,
+    "internalName": "uAquaA2",
+    "name": "Doodle Reef",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a2",
+    "portalRequirements": [250000],
+    "maxOnScreen": 19,
+    "mainNpc": "Zenelith",
+    "afkTargetSide": "Tree14",
+    "transitions": [
+      {"toMap": 15, "scene": "uAquaA1"},
+      {"toMap": 16, "scene": "uAquaA3"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA3": {
+    "id": 303,
+    "internalName": "uAquaA3",
+    "name": "Seaweed Street",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a3",
+    "portalRequirements": [10000000, 1500000],
+    "maxOnScreen": 19,
+    "mainNpc": "Snootie",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "uAquaA2"},
+      {"toMap": 8, "scene": "uAquaA7"},
+      {"toMap": 7, "scene": "uAquaA4"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA4": {
+    "id": 304,
+    "internalName": "uAquaA4",
+    "name": "Barnacle Curb",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a4",
+    "portalRequirements": [5000000],
+    "maxOnScreen": 15,
+    "mainNpc": "D._Coral",
+    "afkTargetSide": "Spelunking1",
+    "transitions": [
+      {"toMap": 7, "scene": "uAquaA3"},
+      {"toMap": 8, "scene": "uAquaA5"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA5": {
+    "id": 305,
+    "internalName": "uAquaA5",
+    "name": "Balloon Bay",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a5",
+    "portalRequirements": [20000000, 1000000],
+    "maxOnScreen": 29,
+    "mainNpc": "Coral_Kid",
+    "afkTargetSide": "Prehistrium",
+    "transitions": [
+      {"toMap": 27, "scene": "uAquaA4"},
+      {"toMap": 28, "scene": "uAquaB1"},
+      {"toMap": 29, "scene": "uAquaA6"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA6": {
+    "id": 306,
+    "internalName": "uAquaA6",
+    "name": "The Clamworks",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a6",
+    "portalRequirements": [0],
+    "maxOnScreen": 25,
+    "mainNpc": "Musselini",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 3, "scene": "uAquaA5"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA7": {
+    "id": 307,
+    "internalName": "uAquaA7",
+    "name": "Plastic Basin",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a7",
+    "portalRequirements": [250000000, 20000000],
+    "maxOnScreen": 20,
+    "mainNpc": "Sad_Urie",
+    "afkTargetSide": "Bug15",
+    "transitions": [
+      {"toMap": 11, "scene": "uAquaA3"},
+      {"toMap": 12, "scene": "uAquaA10"},
+      {"toMap": 13, "scene": "uAquaA8"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA8": {
+    "id": 308,
+    "internalName": "uAquaA8",
+    "name": "Puffpuff Overpass",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a8",
+    "portalRequirements": [60000000],
+    "maxOnScreen": 19,
+    "mainNpc": "Deeps_Soul",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 20, "scene": "uAquaA7"},
+      {"toMap": 21, "scene": "uAquaA9"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA9": {
+    "id": 309,
+    "internalName": "uAquaA9",
+    "name": "Pinpoint Summit",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a9",
+    "portalRequirements": [0],
+    "maxOnScreen": 16,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 16, "scene": "uAquaA8"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA10": {
+    "id": 310,
+    "internalName": "uAquaA10",
+    "name": "Middle of Nowhere",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a10",
+    "portalRequirements": [500000000, 75000000],
+    "maxOnScreen": 25,
+    "mainNpc": "",
+    "afkTargetSide": "Spelunking2",
+    "transitions": [
+      {"toMap": 8, "scene": "uAquaA7"},
+      {"toMap": 9, "scene": "uAquaA11"},
+      {"toMap": 10, "scene": "uAquaA10"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA11": {
+    "id": 311,
+    "internalName": "uAquaA11",
+    "name": "Coralcave Outskirts",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a11",
+    "portalRequirements": [1000000000],
+    "maxOnScreen": 20,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 14, "scene": "uAquaA10"},
+      {"toMap": 15, "scene": "uAquaA12"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA12": {
+    "id": 312,
+    "internalName": "uAquaA12",
+    "name": "Coralcave Perimeter",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7a12",
+    "portalRequirements": [0],
+    "maxOnScreen": 40,
+    "mainNpc": "Coralcave_Prince",
+    "afkTargetSide": "Spelunking3",
+    "transitions": [
+      {"toMap": 5, "scene": "uAquaA11"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA13": {
+    "id": 313,
+    "internalName": "uAquaA13",
+    "name": "Unused",
+    "world": "Shimmerfin Deep",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 19,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "uAquaA10"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaA14": {
+    "id": 314,
+    "internalName": "uAquaA14",
+    "name": "Unused",
+    "world": "Shimmerfin Deep",
+    "enemy": "",
+    "portalRequirements": [0],
+    "maxOnScreen": 21,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "uAquaA2"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB1": {
+    "id": 315,
+    "internalName": "uAquaB1",
+    "name": "Deep End of the Koipond",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b1",
+    "portalRequirements": [2000000],
+    "maxOnScreen": 17,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 14, "scene": "uAquaA5"},
+      {"toMap": 15, "scene": "uAquaB2"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB2": {
+    "id": 316,
+    "internalName": "uAquaB2",
+    "name": "Minefield",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b2",
+    "portalRequirements": [6000000],
+    "maxOnScreen": 18,
+    "mainNpc": "Minehead",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 8, "scene": "uAquaB1"},
+      {"toMap": 9, "scene": "uAquaB3"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB3": {
+    "id": 317,
+    "internalName": "uAquaB3",
+    "name": "Pirate Upper Deck",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b3",
+    "portalRequirements": [1000000000, 40000000],
+    "maxOnScreen": 23,
+    "mainNpc": "Glimbo",
+    "afkTargetSide": "Spelunking4",
+    "transitions": [
+      {"toMap": 11, "scene": "uAquaB2"},
+      {"toMap": 12, "scene": "uAquaB11"},
+      {"toMap": 13, "scene": "uAquaB4"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB4": {
+    "id": 318,
+    "internalName": "uAquaB4",
+    "name": "Sushi Perimeter",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b4",
+    "portalRequirements": [60000000],
+    "maxOnScreen": 16,
+    "mainNpc": "Sushi_Station",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "uAquaB3"},
+      {"toMap": 10, "scene": "uAquaB5"}
+    ],
+    "npcNodes": [0]
+  },
+  "uAquaB5": {
+    "id": 319,
+    "internalName": "uAquaB5",
+    "name": "Jellofish Fields",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b5",
+    "portalRequirements": [125000000],
+    "maxOnScreen": 21,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 11, "scene": "uAquaB4"},
+      {"toMap": 12, "scene": "uAquaB6"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB6": {
+    "id": 320,
+    "internalName": "uAquaB6",
+    "name": "Where the Kelp Meets Trench",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b6",
+    "portalRequirements": [250000000],
+    "maxOnScreen": 18,
+    "mainNpc": "",
+    "afkTargetSide": "Spelunking5",
+    "transitions": [
+      {"toMap": 17, "scene": "uAquaB5"},
+      {"toMap": 18, "scene": "uAquaB7"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB7": {
+    "id": 321,
+    "internalName": "uAquaB7",
+    "name": "Trench Precipice",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b7",
+    "portalRequirements": [350000000],
+    "maxOnScreen": 19,
+    "mainNpc": "The_Button",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 7, "scene": "uAquaB6"},
+      {"toMap": 8, "scene": "uAquaB8"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB8": {
+    "id": 322,
+    "internalName": "uAquaB8",
+    "name": "The Glowing Underbelly",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b8",
+    "portalRequirements": [500000000],
+    "maxOnScreen": 20,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 9, "scene": "uAquaB7"},
+      {"toMap": 10, "scene": "uAquaB9"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB9": {
+    "id": 323,
+    "internalName": "uAquaB9",
+    "name": "Ancient Fissure",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b9",
+    "portalRequirements": [750000000],
+    "maxOnScreen": 16,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 12, "scene": "uAquaB8"},
+      {"toMap": 13, "scene": "uAquaB9"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB10": {
+    "id": 324,
+    "internalName": "uAquaB10",
+    "name": "fillername",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b10",
+    "portalRequirements": [1000000000],
+    "maxOnScreen": 22,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 15, "scene": "uAquaB9"},
+      {"toMap": 16, "scene": "uAquaB10"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB11": {
+    "id": 325,
+    "internalName": "uAquaB11",
+    "name": "Pirate Mess Hall",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b11",
+    "portalRequirements": [2000000000],
+    "maxOnScreen": 33,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 11, "scene": "uAquaB3"},
+      {"toMap": 12, "scene": "uAquaB12"}
+    ],
+    "npcNodes": []
+  },
+  "uAquaB12": {
+    "id": 326,
+    "internalName": "uAquaB12",
+    "name": "Dreadnaught Chamber",
+    "world": "Shimmerfin Deep",
+    "enemy": "w7b12",
+    "portalRequirements": [0],
+    "maxOnScreen": 37,
+    "mainNpc": "",
+    "afkTargetSide": "",
+    "transitions": [
+      {"toMap": 6, "scene": "uAquaB11"}
+    ],
+    "npcNodes": []
+  }
+}

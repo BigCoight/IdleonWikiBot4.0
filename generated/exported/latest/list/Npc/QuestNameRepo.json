@@ -2782,5 +2782,13 @@
     "reclaimable": false,
     "name": "RESEARCH STUDIES",
     "difficulty": 1
+  },
+  {
+    "npc": "Wavey Wayne",
+    "dialogueIndex": 2,
+    "internalName": "Wavey_Wayne1",
+    "reclaimable": false,
+    "name": "Briny Tasks",
+    "difficulty": 5
   }
 ]

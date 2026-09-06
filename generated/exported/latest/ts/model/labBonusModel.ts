@@ -1,3 +1,5 @@
+import { GameText } from './gameText';
+
 export interface LabBonusModel {
     number: number,
     x: number,
@@ -5,6 +7,6 @@ export interface LabBonusModel {
     reach: number,
     bonusOff: number,
     bonusOn: number,
-    name: string,
-    description: string
+    name: GameText,
+    description: GameText
 }

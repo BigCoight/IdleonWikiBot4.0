@@ -1,0 +1,10 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Tome}}
+{{patchnote/bold|Average kills for a Crystal Spawn|0}}
+{{patchnote|Description|This tracks your Crystal Mob spawn chance! While this is capped at 1 in 100, you get BONUS Exp and Drops if your Crystal Spawn is better! For example, if your average kills is 20, you're getting 5x Exp and Drops from Crystals!|This tracks your Crystal Mob spawn chance! While this is capped at 1 in 10, you get BONUS Exp and Drops if your Crystal Spawn is better! For example, if your average kills is 1 in 5, you're getting 2x Exp and Drops from Crystals!|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

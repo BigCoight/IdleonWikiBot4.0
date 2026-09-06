@@ -1,33 +1,148 @@
 # WorkbenchStuff
 
-20 rules, rewritten from the game bundle.
+39 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
+- [AdditionExtraDMG](#additionextradmg)
+- [AdditionExtraEXPnDR](#additionextraexpndr)
+- [AdditionExtraPrinting](#additionextraprinting)
+- [BookReqTime](#bookreqtime)
 - [CogBuildClaims](#cogbuildclaims)
 - [CogBuildReq](#cogbuildreq)
 - [CogBuildSpdBonus](#cogbuildspdbonus)
+- [CogRewardPsuffix](#cogrewardpsuffix)
 - [CogSlots](#cogslots)
 - [ConstMasteryBonus](#constmasterybonus)
+- [ConstructHUDhideText](#constructhudhidetext)
 - [DeathNoteRank](#deathnoterank)
 - [ExtraBuildSPDmulti](#extrabuildspdmulti)
 - [ExtraFlaggyRatemulti](#extraflaggyratemulti)
 - [ExtraMaxLvAtom](#extramaxlvatom)
+- [ExtraPrinting](#extraprinting)
 - [FlagReq](#flagreq)
 - [FlagSpeed](#flagspeed)
+- [maxBookLv](#maxbooklv)
+- [minBookLv](#minbooklv)
 - [MultiKill_base](#multikill_base)
 - [MultiKill_perTier](#multikill_pertier)
 - [MultiKillTOTAL](#multikilltotal)
 - [OverkillQTY](#overkillqty)
 - [PlayerBuildSpd](#playerbuildspd)
+- [PlayerConExp](#playerconexp)
 - [PrayerMaxLv](#prayermaxlv)
+- [PrinterBigSlots](#printerbigslots)
+- [PrinterSampleSlots](#printersampleslots)
+- [SampleSizeBONUS](#samplesizebonus)
+- [ShrineExpBonus](#shrineexpbonus)
+- [ShrineHrREQ](#shrinehrreq)
 - [TotalFlags](#totalflags)
 - [TotalGildedBoostio](#totalgildedboostio)
 - [TotalGildedSlots](#totalgildedslots)
+- [TowerBuildReq](#towerbuildreq)
+- [TowerBuildSlots](#towerbuildslots)
+- [TowerMatCost](#towermatcost)
+- [TowerSaltCost](#towersaltcost)
 
 ---
+
+### AdditionExtraDMG
+
+```python
+(
+    1
+    + getbonus2(1, 508, -1)
+    * getLOG(save.OptionsListAccount[152]) / 100
+)
+    * (
+        1
+        + getbonus2(1, 208, -1)
+        * getLOG(save.OptionsListAccount[329]) / 100
+    )
+```
+
+**Uses:** `getLOG`, `getbonus2`  
+**Reads:** `OptionsListAccount`  
+
+### AdditionExtraEXPnDR
+
+```python
+1 + getbonus2(1, 328, -1)
+    * getLOG(save.OptionsListAccount[139]) / 100
+```
+
+**Uses:** `getLOG`, `getbonus2`  
+**Reads:** `OptionsListAccount`  
+
+### AdditionExtraPrinting
+
+```python
+(
+    1
+    + save.OptionsListAccount[125]
+    * (2 + Sailing("ArtifactBonus", 4, 1)) / 100
+)
+    * (
+        1
+        + getbonus2(1, 178, -1)
+        * getLOG(save.OptionsListAccount[138]) / 100
+    )
+    * (
+        1
+        + (
+            RiftStuff("RiftSkillETC", 3)
+            + Ninja("PristineBon", 15, 0)
+        ) / 100
+    )
+    * (1 + Summoning("VotingBonusz", 11, 0) / 100)
+    * (
+        1 + 2
+        * save.OptionsListAccount[323]
+        * Summoning("EventShopOwned", 4, 0) / 100
+    )
+    * (
+        1
+        + save.OptionsListAccount[354]
+        * Companions(17 = Biggole Mole) / 100
+    )
+    * (
+        1
+        + save.OptionsListAccount[364]
+        * Windwalker("CompassBonus", 43, 0) / 100
+    )
+```
+
+**Uses:** `Companions`, `Ninja`, `RiftStuff`, `Sailing`, `Summoning`, `Windwalker`, `getLOG`, `getbonus2`  
+**Reads:** `OptionsListAccount`  
+
+### BookReqTime
+
+```python
+round(
+    3600
+    / (
+        (1 + MealBonus("Lib") / 100)
+        * (1 + AtomCollider("AtomBonuses", 7, 0) / 100)
+        * (
+            1
+            + (
+                5 * save.TowerInfo[1]
+                + cache.DNSM.AlchBubbles.booksSpeed
+                + cache.DNSM.AlchVials.TalBookSpd
+                + StampBonus("BookSpd")
+                + min(30, max(0, 30 * AchieveStatus(145 = Checkout Takeout)))
+                + GamingStatType("SuperBitType", 12, 0) * save.Lv0[15]
+            ) / 100
+        )
+    ) * 4
+    * (1 + 10 * pow(save.OptionsListAccount[55], 1.4) / 100)
+)
+```
+
+**Uses:** `AchieveStatus`, `AtomCollider`, `GamingStatType`, `MealBonus`, `StampBonus`  
+**Reads:** `DNSM`, `Lv0`, `OptionsListAccount`, `TowerInfo`  
 
 ### CogBuildClaims
 
@@ -69,6 +184,14 @@ if save.OptionsListAccount[406] == 5
 
 **Uses:** `RunCodeOfTypeXforThingY`  
 **Reads:** `DNSM`, `OptionsListAccount`, `TowerInfo`  
+
+### CogRewardPsuffix
+
+**Inputs:** `t`
+
+```python
+if t > 2 then 4 else if t > 1.75 then 3 else if t > 1.5 then 2 else if t > 1.25 then 1 else 0
+```
 
 ### CogSlots
 
@@ -127,6 +250,22 @@ else:
 **Reads:** `PixelHelperActor`, `Rift`  
 
 **Engine residue:** `engine-behavior`
+
+### ConstructHUDhideText
+
+**Inputs:** `t`, `i`
+
+```python
+if t - 9 * floor(t / 9) < 5 then if i >= t
+  - 9 * floor(t / 18) + 1 and i <= t
+  - 9 * floor(t / 18) + 4 or i >= t
+  - 9 * floor(t / 18) + 10 and i <= t
+  - 9 * floor(t / 18) + 13 then 1 else 0 else if i >= t
+  - 9 * floor(t / 18) - 4 and i <= t
+  - 9 * floor(t / 18) - 1 or i >= t
+  - 9 * floor(t / 18) + 5 and i <= t
+  - 9 * floor(t / 18) + 8 then 1 else 0
+```
 
 ### DeathNoteRank
 
@@ -224,6 +363,25 @@ else:
 **Uses:** `Holes`, `SushiStuff`, `WorkbenchStuff`  
 **Reads:** `Atoms`, `Spelunk`  
 
+### ExtraPrinting
+
+**Inputs:** `t`
+
+```python
+(
+    if MainframeBonus(1) == 2 then (s = "Laboratory" == save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].AFKtarget or Divinity("Bonus_MAJOR", t, 2) == 1) else s = false,
+    if s then if Divinity("Bonus_MAJOR", t, 3) == 1 then 6
+    * WorkbenchStuff("AdditionExtraPrinting", 0, 0) else 2
+    * WorkbenchStuff("AdditionExtraPrinting", 0, 0)
+    else if Divinity("Bonus_MAJOR", t, 3) == 1 then 3
+    * WorkbenchStuff("AdditionExtraPrinting", 0, 0)
+    else WorkbenchStuff("AdditionExtraPrinting", 0, 0)
+)
+```
+
+**Uses:** `Divinity`, `MainframeBonus`, `WorkbenchStuff`  
+**Reads:** `GetPlayersUsernames`, `PlayerDATABASE`  
+
 ### FlagReq
 
 **Inputs:** `t`
@@ -246,6 +404,37 @@ if null != save.PixelHelperActor[8].ActorEvents_481._GenINFO[12]
 **Reads:** `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`
+
+### maxBookLv
+
+```python
+round(
+    125
+    + Sailing("ArtifactBonus", 21, 0)
+    + Summoning("WinBonus", 19, 0)
+    + 10 * min(save.Atoms[7], 1)
+    + min(5, max(0, 5 * AchieveStatus(145 = Checkout Takeout)))
+    + SaltLick(4 = +{ Max level for talent books from the li…)
+    + CustomLists.TaskShopDesc[2][2][11] * save.Tasks[2][2][2]
+)
+```
+
+**Uses:** `AchieveStatus`, `Sailing`, `SaltLick`, `Summoning`  
+**Reads:** `Atoms`, `CustomLists`, `Tasks`  
+
+### minBookLv
+
+```python
+round(
+    101
+    + 5 * save.GemItemsPurchased[113]
+    + GetBribeBonus("18" = Library Double Agent)
+    + save.Atoms[7]
+)
+```
+
+**Uses:** `GetBribeBonus`  
+**Reads:** `Atoms`, `GemItemsPurchased`  
 
 ### MultiKill_base
 
@@ -456,6 +645,82 @@ return 1
 
 **Engine residue:** `engine-behavior`
 
+### PlayerConExp
+
+**Inputs:** `t`
+
+```python
+if t >= 0
+    then if save.UserInfo[0] == save.GetPlayersUsernames[floor(t)]
+    then (
+        pow(WorkbenchStuff("PlayerBuildSpd", t, 0), 0.7) / 2 + 2
+        + 6 * save.Lv0[8]
+    )
+    * (
+        1
+        + (
+            cache.DNSM.AlchBubbles.conEXPACTIVE
+            + Talent(1, 132 = SHARPER SAWS)
+            + Talent(1, 104 = TEMPESTUOUS EMOTIONS)
+            + cache.DNSM.AlchVials.ConsExp
+            + ArbitraryCode("StatueBonusGiven18")
+            + StampBonus("ConstructionExp")
+            + Summoning("VotingBonusz", 18, 0)
+            + cache.DNSM.StarSigns.ConstExp
+            + max(0, 0.5 * (save.PostOfficeInfo[3][17][0] - 100))
+        ) / 100
+    )
+    * (1 + ResearchStuff("SmallCogBonusTOTAL", 2, 0) / 100)
+    else (
+        cache.DNSM.ConstructDN2 = 0,
+        (
+            "_11" in save.CauldronBubbles[floor(t)]
+            or Companions(4 = Sheepie) == 1
+        )
+        and (
+            e = save.PlayerDATABASE,
+            i = str(save.GetPlayersUsernames[floor(t)]),
+            if e[i].CharacterClass < 18 then (e = cache.DNSM, s = CauldronStats("BubbleBonus", 0, 11, 0)
+              * max(1, cache.DNSM.AlchBubbles.Opassz)
+              + cache.DNSM.AlchVials.ConsExp) else (e = cache.DNSM, s = CauldronStats("BubbleBonus", 0, 11, 0)
+              + cache.DNSM.AlchVials.ConsExp), e.ConstructDN2 = s
+        ),
+        e = cache.DNSM,
+        s = cache.DNSM.ConstructDN2,
+        r = str(CustomLists.TalentDescriptions[132 = WorkbenchStuff][1][2]),
+        temp = CustomLists.TalentDescriptions[132 = WorkbenchStuff][1][0],
+        o = CustomLists.TalentDescriptions[132 = WorkbenchStuff][1][1],
+        u = save.PlayerDATABASE,
+        i = str(save.GetPlayersUsernames[floor(t)]),
+        s += ArbitraryCode5Inputs(r, temp, o, u[i].SkillLevels[132], 0, 0), e.ConstructDN2 = s,
+        e = cache.DNSM,
+        s = cache.DNSM.ConstructDN2,
+        u = save.PlayerDATABASE,
+        i = str(save.GetPlayersUsernames[floor(t)]), r = u[i].StatueLevels[18][0]
+        * CustomLists.StatueInfo[18 = WorkbenchStuff][3],
+        temp = StampBonus("ConstructionExp")
+        + Summoning("VotingBonusz", 18, 0),
+        u = save.PlayerDATABASE,
+        i = str(save.GetPlayersUsernames[floor(t)]), o = (1
+          + (s + (r + (temp + max(0, 0.5 * (u[i].PostOfficeInfo[17][0] - 100)))))
+          / 100)
+        * (1 + ResearchStuff("SmallCogBonusTOTAL", 2, 0) / 100), e.ConstructDN2 = o,
+        e = save.PlayerDATABASE,
+        i = str(save.GetPlayersUsernames[floor(t)]), "45" in e[i].PersonalValuesMap.StarSign
+        and (
+            e = cache.DNSM,
+            s = cache.DNSM.ConstructDN2 + 25, e.ConstructDN2 = s
+        ),
+        s = pow(WorkbenchStuff("PlayerBuildSpd", t, 0), 0.7) / 2,
+        e = save.PlayerDATABASE,
+        i = str(save.GetPlayersUsernames[floor(t)]), (s + (2 + 6 * e[i].Lv0[8]))
+        * cache.DNSM.ConstructDN2
+    ) else 1
+```
+
+**Uses:** `ArbitraryCode`, `ArbitraryCode5Inputs`, `CauldronStats`, `Companions`, `ResearchStuff`, `StampBonus`, `Summoning`, `Talent`, `WorkbenchStuff`  
+**Reads:** `CauldronBubbles`, `CustomLists`, `DNSM`, `GetPlayersUsernames`, `Lv0`, `PlayerDATABASE`, `PostOfficeInfo`, `UserInfo`  
+
 ### PrayerMaxLv
 
 **Inputs:** `t`
@@ -465,6 +730,89 @@ CustomLists.PrayerInfo[floor(t)][9]
 ```
 
 **Reads:** `CustomLists`  
+
+### PrinterBigSlots
+
+```python
+round(1 + save.GemItemsPurchased[111])
+```
+
+**Reads:** `GemItemsPurchased`  
+
+### PrinterSampleSlots
+
+```python
+round(4 + save.GemItemsPurchased[112])
+```
+
+**Reads:** `GemItemsPurchased`  
+
+### SampleSizeBONUS
+
+```python
+min(
+    0.9,
+    (
+        Talent(1, 635 = PRINTER SAMPLING)
+        + (
+            SaltLick(0 = Samples taken for the 3D printer are +{%…)
+            + EtcBonus("60" = % SAMPLE SIZE)
+        )
+        + cache.DNSM.AlchBubbles.SampleSize
+        + Talent(1, 133 = SUPER SAMPLES)
+        + min(1, AchieveStatus(158 = Saharan Skull))
+        + cache.DNSM.AlchVials.SampleSize
+        + prayersReal(9, 0)
+        + StampBonus("SampleRate")
+        + min(5, 0.5 * save.Tasks[2][2][4])
+        + min(5, cache.DNSM.FamBonusQTYs[6])
+        + ArcadeBonus(5 = +{% Sample Size)
+        + cache.DNSM.BoxRewards["13a"]
+    ) / 100
+)
+```
+
+**Uses:** `AchieveStatus`, `ArcadeBonus`, `EtcBonus`, `SaltLick`, `StampBonus`, `Talent`, `prayersReal`  
+**Reads:** `DNSM`, `Tasks`  
+
+### ShrineExpBonus
+
+**Inputs:** `t`
+
+```python
+(1 + 50 * GamingStatType("SuperBitType", 8, 0) / 100)
+    * (
+        1
+        + (
+            Sailing("ArtifactBonus", 0, 1) + 15
+            * RiftStuff("RiftSkillBonus,7", 1)
+        ) / 100
+    )
+    * (1 + Summoning("VotingBonusz", 19, 0) / 100)
+    * (1 + 10 * save.TowerInfo[floor(t + 18)] / 100)
+    * (
+        1
+        + (
+            Shrine(2 = Crystal Shrine)
+            + cache.DNSM.BoxRewards["17b"]
+            + GoldFoodBonuses("ShrineEffect")
+            + Talent(1, 639 = SHRINE ARCHITECT)
+            + cache.DNSM.AlchVials.ShrineSpd
+        ) / 100
+    )
+```
+
+**Uses:** `GamingStatType`, `GoldFoodBonuses`, `RiftStuff`, `Sailing`, `Shrine`, `Summoning`, `Talent`  
+**Reads:** `DNSM`, `TowerInfo`  
+
+### ShrineHrREQ
+
+**Inputs:** `t`
+
+```python
+if t < 20 then floor(20 * (t - 1) + 6 * t * pow(1.63, t - 1)) else 20
+  * (t - 1) + 6 * t * pow(1.63, t - 1)
+```
 
 ### TotalFlags
 
@@ -491,3 +839,68 @@ round(min(8, min(1, Minehead("BonusQTY", 18, 0))
 
 **Uses:** `Holes`, `MainframeBonus`, `Minehead`, `Summoning`, `Thingies`  
 **Reads:** `Atoms`  
+
+### TowerBuildReq
+
+**Inputs:** `t`
+
+```python
+if t == 0 then 2
+    * pow(save.TowerInfo[floor(t)] + 1, 2)
+    * pow(1.3, save.TowerInfo[floor(t)] + 1)
+    else CustomLists.RANDOlist[13 = WorkbenchStuff][floor(t)]
+    * pow(
+        CustomLists.TowerInfo[floor(t)][9],
+        save.TowerInfo[floor(t)]
+    )
+```
+
+**Reads:** `CustomLists`, `TowerInfo`  
+
+### TowerBuildSlots
+
+```python
+round(
+    2
+    + save.GemItemsPurchased[117]
+    + ceil(save.Tasks[2][2][0] / 2)
+)
+```
+
+**Reads:** `GemItemsPurchased`, `Tasks`  
+
+### TowerMatCost
+
+**Inputs:** `t`
+
+```python
+floor(min(10000000, max(0.2, 1
+  - (min(0.1, 0.1 * floor((save.TowerInfo[5] + 999) / 1000)) + max(0, save.TowerInfo[5] - 1) * CustomLists.TowerInfo[5 = WorkbenchStuff][2] / 100))
+  * CustomLists.TowerInfo[floor(t)][7]
+  * pow(CustomLists.TowerInfo[floor(t)][9]
+  + 0.03 - (CustomLists.TowerInfo[floor(t)][9] + 0.03 - 1.05)
+  * save.TowerInfo[floor(t)] / (CustomLists.TowerInfo[floor(t)][8] / 2 + save.TowerInfo[floor(t)]), save.TowerInfo[floor(t)])))
+```
+
+**Reads:** `CustomLists`, `TowerInfo`  
+
+### TowerSaltCost
+
+**Inputs:** `t`
+
+```python
+floor(
+    max(
+        0.2, 1
+        - (
+            min(0.1, 0.1 * floor((save.TowerInfo[5] + 999) / 1000))
+            + max(0, save.TowerInfo[5] - 1)
+            * CustomLists.TowerInfo[5 = WorkbenchStuff][2] / 100
+        )
+    )
+    * CustomLists.TowerInfo[floor(t)][6]
+    * (save.TowerInfo[floor(t)] + 1)
+)
+```
+
+**Reads:** `CustomLists`, `TowerInfo`  

@@ -1,13 +1,14 @@
 import { ComponentModel } from './componentModel';
+import { GameText } from './gameText';
+import { ScalingModel } from './scalingModel';
 
 export interface BubbleModel {
     cauldron: string,
     index: number,
-    name: string,
-    x1: number,
-    x2: number,
-    scaling: string,
-    description: string,
+    name: GameText,
+    scaling?: ScalingModel,
+    description: GameText,
     bonusKey?: string,
-    requirements?: ComponentModel[]
+    requirements?: ComponentModel[],
+    chance?: number
 }

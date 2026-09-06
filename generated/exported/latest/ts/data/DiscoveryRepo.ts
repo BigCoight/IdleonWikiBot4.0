@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { SpelunkingDiscoveryModel } from '../model/spelunkingDiscoveryModel';
 
 export class SpelunkingDiscoveryBase { constructor(public index: number, public data: SpelunkingDiscoveryModel) { } }
@@ -8,7 +9,7 @@ export const initDiscoveryRepo = () => {
     return [    
         new SpelunkingDiscoveryBase(0, <SpelunkingDiscoveryModel>{
             "tunnel": 0,
-            "name": "Smol Pebbles",
+            "name": new GameText("Smol_Pebbles"),
             "chance": 0.01,
             "x1": 1,
             "value": 1,
@@ -19,7 +20,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(1, <SpelunkingDiscoveryModel>{
             "tunnel": 0,
-            "name": "Smooth Rocks",
+            "name": new GameText("Smooth_Rocks"),
             "chance": 0.1,
             "x1": 1,
             "value": 1.3,
@@ -30,7 +31,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(2, <SpelunkingDiscoveryModel>{
             "tunnel": 0,
-            "name": "Big Stone",
+            "name": new GameText("Big_Stone"),
             "chance": 10,
             "x1": 2,
             "value": 1.5,
@@ -41,7 +42,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(3, <SpelunkingDiscoveryModel>{
             "tunnel": 0,
-            "name": "Gravel Pile",
+            "name": new GameText("Gravel_Pile"),
             "chance": 300,
             "x1": 2,
             "value": 1.8,
@@ -52,7 +53,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(4, <SpelunkingDiscoveryModel>{
             "tunnel": 0,
-            "name": "Granite Stack",
+            "name": new GameText("Granite_Stack"),
             "chance": 5000,
             "x1": 3,
             "value": 2.1,
@@ -63,7 +64,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(5, <SpelunkingDiscoveryModel>{
             "tunnel": 0,
-            "name": "Stonespire",
+            "name": new GameText("Stonespire"),
             "chance": 30000,
             "x1": 4,
             "value": 3,
@@ -74,7 +75,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(6, <SpelunkingDiscoveryModel>{
             "tunnel": 0,
-            "name": "Scoundrel Pommsie",
+            "name": new GameText("Scoundrel_Pommsie"),
             "chance": 1,
             "x1": 10,
             "value": 10,
@@ -85,7 +86,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(7, <SpelunkingDiscoveryModel>{
             "tunnel": 1,
-            "name": "Stubby Coral",
+            "name": new GameText("Stubby_Coral"),
             "chance": 0.2,
             "x1": 1,
             "value": 2,
@@ -96,7 +97,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(8, <SpelunkingDiscoveryModel>{
             "tunnel": 1,
-            "name": "Fuzzy Fungi",
+            "name": new GameText("Fuzzy_Fungi"),
             "chance": 0.8,
             "x1": 1,
             "value": 2.5,
@@ -107,7 +108,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(9, <SpelunkingDiscoveryModel>{
             "tunnel": 1,
-            "name": "Vibrant Coral",
+            "name": new GameText("Vibrant_Coral"),
             "chance": 4,
             "x1": 2,
             "value": 3,
@@ -118,7 +119,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(10, <SpelunkingDiscoveryModel>{
             "tunnel": 1,
-            "name": "Spikey Shell",
+            "name": new GameText("Spikey_Shell"),
             "chance": 20,
             "x1": 3,
             "value": 3.7,
@@ -129,7 +130,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(11, <SpelunkingDiscoveryModel>{
             "tunnel": 1,
-            "name": "Seaweed Tuft",
+            "name": new GameText("Seaweed_Tuft"),
             "chance": 100,
             "x1": 4,
             "value": 4.5,
@@ -140,7 +141,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(12, <SpelunkingDiscoveryModel>{
             "tunnel": 1,
-            "name": "Giant Conch",
+            "name": new GameText("Giant_Conch"),
             "chance": 300,
             "x1": 5,
             "value": 5.5,
@@ -151,7 +152,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(13, <SpelunkingDiscoveryModel>{
             "tunnel": 1,
-            "name": "Coralissimus",
+            "name": new GameText("Coralissimus"),
             "chance": 1000,
             "x1": 6,
             "value": 7,
@@ -162,7 +163,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(14, <SpelunkingDiscoveryModel>{
             "tunnel": 1,
-            "name": "Esquire Numbo",
+            "name": new GameText("Esquire_Numbo"),
             "chance": 50,
             "x1": 15,
             "value": 25,
@@ -173,7 +174,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(15, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "Sheet Metal",
+            "name": new GameText("Sheet_Metal"),
             "chance": 1,
             "x1": 1,
             "value": 4,
@@ -184,7 +185,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(16, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "CTR Television",
+            "name": new GameText("CTR_Television"),
             "chance": 4,
             "x1": 2,
             "value": 5,
@@ -195,7 +196,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(17, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "Rusted Girders",
+            "name": new GameText("Rusted_Girders"),
             "chance": 15,
             "x1": 3,
             "value": 6,
@@ -206,7 +207,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(18, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "Corroded Pipe",
+            "name": new GameText("Corroded_Pipe"),
             "chance": 30,
             "x1": 3,
             "value": 7,
@@ -217,7 +218,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(19, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "Sign of Haltage",
+            "name": new GameText("Sign_of_Haltage"),
             "chance": 75,
             "x1": 4,
             "value": 8,
@@ -228,7 +229,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(20, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "E-Waste Pile",
+            "name": new GameText("E-Waste_Pile"),
             "chance": 250,
             "x1": 5,
             "value": 10,
@@ -239,7 +240,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(21, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "Scrap Heap",
+            "name": new GameText("Scrap_Heap"),
             "chance": 500,
             "x1": 6,
             "value": 12,
@@ -250,7 +251,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(22, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "No Man's Crossroad",
+            "name": new GameText("No_Man's_Crossroad"),
             "chance": 1000,
             "x1": 7,
             "value": 15,
@@ -261,7 +262,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(23, <SpelunkingDiscoveryModel>{
             "tunnel": 2,
-            "name": "Sentinelbot 447",
+            "name": new GameText("Sentinelbot_447"),
             "chance": 30,
             "x1": 40,
             "value": 50,
@@ -272,7 +273,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(24, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Lil Shroomie",
+            "name": new GameText("Lil_Shroomie"),
             "chance": 1,
             "x1": 2,
             "value": 8,
@@ -283,7 +284,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(25, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Fly Amanita",
+            "name": new GameText("Fly_Amanita"),
             "chance": 3,
             "x1": 3,
             "value": 12,
@@ -294,7 +295,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(26, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Toadstool Sprouts",
+            "name": new GameText("Toadstool_Sprouts"),
             "chance": 5,
             "x1": 4,
             "value": 15,
@@ -305,7 +306,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(27, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Fungi Trunk",
+            "name": new GameText("Fungi_Trunk"),
             "chance": 12,
             "x1": 4,
             "value": 20,
@@ -316,7 +317,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(28, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Tabletop Shroomie",
+            "name": new GameText("Tabletop_Shroomie"),
             "chance": 30,
             "x1": 5,
             "value": 25,
@@ -327,7 +328,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(29, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Speckled Amanita",
+            "name": new GameText("Speckled_Amanita"),
             "chance": 70,
             "x1": 6,
             "value": 32,
@@ -338,7 +339,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(30, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Toadshool Thicket",
+            "name": new GameText("Toadshool_Thicket"),
             "chance": 200,
             "x1": 7,
             "value": 40,
@@ -349,7 +350,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(31, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Rotwood Colony",
+            "name": new GameText("Rotwood_Colony"),
             "chance": 2000,
             "x1": 8,
             "value": 50,
@@ -360,7 +361,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(32, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Plurabella",
+            "name": new GameText("Plurabella"),
             "chance": 10000,
             "x1": 9,
             "value": 65,
@@ -371,7 +372,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(33, <SpelunkingDiscoveryModel>{
             "tunnel": 3,
-            "name": "Greg",
+            "name": new GameText("Greg"),
             "chance": 1000,
             "x1": 100,
             "value": 100,
@@ -382,7 +383,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(34, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Cotton Candy",
+            "name": new GameText("Cotton_Candy"),
             "chance": 1,
             "x1": 2,
             "value": 25,
@@ -393,7 +394,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(35, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Tiny Teddy",
+            "name": new GameText("Tiny_Teddy"),
             "chance": 3,
             "x1": 3,
             "value": 35,
@@ -404,7 +405,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(36, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Nacho Box",
+            "name": new GameText("Nacho_Box"),
             "chance": 5,
             "x1": 4,
             "value": 50,
@@ -415,7 +416,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(37, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Milk Stack",
+            "name": new GameText("Milk_Stack"),
             "chance": 20,
             "x1": 5,
             "value": 100,
@@ -426,7 +427,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(38, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Stuffed Grizzly",
+            "name": new GameText("Stuffed_Grizzly"),
             "chance": 35,
             "x1": 5,
             "value": 120,
@@ -437,7 +438,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(39, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Discarded Popcorn",
+            "name": new GameText("Discarded_Popcorn"),
             "chance": 100,
             "x1": 6,
             "value": 180,
@@ -448,7 +449,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(40, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Broken Horsey",
+            "name": new GameText("Broken_Horsey"),
             "chance": 700,
             "x1": 7,
             "value": 230,
@@ -459,7 +460,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(41, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Broken Dispenser",
+            "name": new GameText("Broken_Dispenser"),
             "chance": 1000,
             "x1": 8,
             "value": 260,
@@ -470,7 +471,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(42, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Knockdown Tower",
+            "name": new GameText("Knockdown_Tower"),
             "chance": 2500,
             "x1": 9,
             "value": 350,
@@ -481,7 +482,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(43, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Forgotten Funhouse",
+            "name": new GameText("Forgotten_Funhouse"),
             "chance": 20000,
             "x1": 10,
             "value": 600,
@@ -492,7 +493,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(44, <SpelunkingDiscoveryModel>{
             "tunnel": 4,
-            "name": "Blind Gallopera",
+            "name": new GameText("Blind_Gallopera"),
             "chance": 1250,
             "x1": 150,
             "value": 500,
@@ -503,7 +504,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(45, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Skull Pile",
+            "name": new GameText("Skull_Pile"),
             "chance": 1,
             "x1": 2,
             "value": 150,
@@ -514,7 +515,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(46, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Stuck Sword",
+            "name": new GameText("Stuck_Sword"),
             "chance": 2,
             "x1": 2,
             "value": 220,
@@ -525,7 +526,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(47, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Proud Flag",
+            "name": new GameText("Proud_Flag"),
             "chance": 15,
             "x1": 3,
             "value": 420,
@@ -536,7 +537,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(48, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Old Bones",
+            "name": new GameText("Old_Bones"),
             "chance": 20,
             "x1": 4,
             "value": 500,
@@ -547,7 +548,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(49, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Wall Remnants",
+            "name": new GameText("Wall_Remnants"),
             "chance": 200,
             "x1": 5,
             "value": 800,
@@ -558,7 +559,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(50, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Heroic Remains",
+            "name": new GameText("Heroic_Remains"),
             "chance": 300,
             "x1": 6,
             "value": 920,
@@ -569,7 +570,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(51, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Knightly Twohander",
+            "name": new GameText("Knightly_Twohander"),
             "chance": 600,
             "x1": 7,
             "value": 1200,
@@ -580,7 +581,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(52, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Vacant Throne",
+            "name": new GameText("Vacant_Throne"),
             "chance": 1500,
             "x1": 8,
             "value": 1500,
@@ -591,7 +592,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(53, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Kingdom Flags",
+            "name": new GameText("Kingdom_Flags "),
             "chance": 5000,
             "x1": 9,
             "value": 1900,
@@ -602,7 +603,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(54, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Fallen Castle",
+            "name": new GameText("Fallen_Castle"),
             "chance": 20000,
             "x1": 10,
             "value": 2500,
@@ -613,7 +614,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(55, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Monolith",
+            "name": new GameText("Monolith"),
             "chance": 110000,
             "x1": 11,
             "value": 4500,
@@ -624,7 +625,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(56, <SpelunkingDiscoveryModel>{
             "tunnel": 5,
-            "name": "Esquire Skuumbus",
+            "name": new GameText("Esquire_Skuumbus"),
             "chance": 15000,
             "x1": 250,
             "value": 3000,
@@ -635,7 +636,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(57, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Lil Peeper",
+            "name": new GameText("Lil_Peeper"),
             "chance": 1,
             "x1": 2,
             "value": 1200,
@@ -646,7 +647,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(58, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Snoozebox",
+            "name": new GameText("Snoozebox"),
             "chance": 3,
             "x1": 2,
             "value": 1900,
@@ -657,7 +658,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(59, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Stuckstream",
+            "name": new GameText("Stuckstream"),
             "chance": 9,
             "x1": 3,
             "value": 3000,
@@ -668,7 +669,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(60, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Stacked Gaze",
+            "name": new GameText("Stacked_Gaze"),
             "chance": 25,
             "x1": 4,
             "value": 4500,
@@ -679,7 +680,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(61, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Upstairs",
+            "name": new GameText("Upstairs"),
             "chance": 80,
             "x1": 5,
             "value": 6000,
@@ -690,7 +691,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(62, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Oz Mirror",
+            "name": new GameText("Oz_Mirror"),
             "chance": 300,
             "x1": 6,
             "value": 8000,
@@ -701,7 +702,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(63, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Flowffee",
+            "name": new GameText("Flowffee"),
             "chance": 1000,
             "x1": 7,
             "value": 11500,
@@ -712,7 +713,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(64, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Ordinary Door",
+            "name": new GameText("Ordinary_Door"),
             "chance": 5000,
             "x1": 8,
             "value": 15000,
@@ -723,7 +724,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(65, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Grandmother Clock",
+            "name": new GameText("Grandmother_Clock"),
             "chance": 20000,
             "x1": 9,
             "value": 21000,
@@ -734,7 +735,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(66, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Implausible Statue",
+            "name": new GameText("Implausible_Statue"),
             "chance": 100000,
             "x1": 10,
             "value": 30000,
@@ -745,7 +746,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(67, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Robust Mirror",
+            "name": new GameText("Robust_Mirror"),
             "chance": 300000,
             "x1": 11,
             "value": 50000,
@@ -756,7 +757,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(68, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Persisting Time",
+            "name": new GameText("Persisting_Time"),
             "chance": 1000000,
             "x1": 15,
             "value": 75000,
@@ -767,7 +768,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(69, <SpelunkingDiscoveryModel>{
             "tunnel": 6,
-            "name": "Mister Jazzie",
+            "name": new GameText("Mister_Jazzie"),
             "chance": 200000,
             "x1": 500,
             "value": 100,
@@ -778,18 +779,18 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(70, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Opie",
+            "name": new GameText("Opie"),
             "chance": 1,
             "x1": 2,
             "value": 15000,
             "x2": 0,
             "x3": 1,
             "x4": 0,
-            "x5": 5000000000000000000
+            "x5": 5e+18
         }),
         new SpelunkingDiscoveryBase(71, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Bloo",
+            "name": new GameText("Bloo"),
             "chance": 2,
             "x1": 2,
             "value": 20000,
@@ -800,7 +801,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(72, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Onyx",
+            "name": new GameText("Onyx"),
             "chance": 10,
             "x1": 3,
             "value": 32000,
@@ -811,7 +812,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(73, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Merald",
+            "name": new GameText("Merald"),
             "chance": 20,
             "x1": 4,
             "value": 45000,
@@ -822,7 +823,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(74, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Gumborox",
+            "name": new GameText("Gumborox"),
             "chance": 100,
             "x1": 5,
             "value": 65000,
@@ -833,7 +834,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(75, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Beeg Rubee",
+            "name": new GameText("Beeg_Rubee"),
             "chance": 200,
             "x1": 6,
             "value": 80000,
@@ -844,7 +845,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(76, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Chaomeraldi",
+            "name": new GameText("Chaomeraldi"),
             "chance": 500,
             "x1": 7,
             "value": 110000,
@@ -855,7 +856,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(77, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Ammatheist",
+            "name": new GameText("Ammatheist"),
             "chance": 1000,
             "x1": 8,
             "value": 140000,
@@ -866,7 +867,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(78, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Solidary Pilar",
+            "name": new GameText("Solidary_Pilar"),
             "chance": 5000,
             "x1": 9,
             "value": 190000,
@@ -877,7 +878,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(79, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Supreme Onyx",
+            "name": new GameText("Supreme_Onyx"),
             "chance": 25000,
             "x1": 10,
             "value": 250000,
@@ -888,7 +889,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(80, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Spagettical",
+            "name": new GameText("Spagettical"),
             "chance": 150000,
             "x1": 11,
             "value": 350000,
@@ -899,7 +900,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(81, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Flaming Lavarock",
+            "name": new GameText("Flaming_Lavarock"),
             "chance": 2000000,
             "x1": 12,
             "value": 600000,
@@ -910,7 +911,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(82, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Magnum Opus",
+            "name": new GameText("Magnum_Opus"),
             "chance": 10000000,
             "x1": 25,
             "value": 1000000,
@@ -921,7 +922,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(83, <SpelunkingDiscoveryModel>{
             "tunnel": 7,
-            "name": "Bah Dazzul",
+            "name": new GameText("Bah_Dazzul"),
             "chance": 2500000,
             "x1": 1000,
             "value": 250000,
@@ -932,18 +933,18 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(84, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Snow",
+            "name": new GameText("Snow"),
             "chance": 1,
             "x1": 2,
             "value": 15000,
             "x2": 0,
             "x3": 1,
             "x4": 0,
-            "x5": 8000000000000000000000
+            "x5": 8e+21
         }),
         new SpelunkingDiscoveryBase(85, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Keep Out",
+            "name": new GameText("Keep_Out"),
             "chance": 2,
             "x1": 3,
             "value": 20000,
@@ -954,7 +955,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(86, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Radi Ooze",
+            "name": new GameText("Radi_Ooze"),
             "chance": 10,
             "x1": 5,
             "value": 32000,
@@ -965,7 +966,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(87, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Smolman",
+            "name": new GameText("Smolman"),
             "chance": 20,
             "x1": 8,
             "value": 45000,
@@ -976,7 +977,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(88, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Dead Tree",
+            "name": new GameText("Dead_Tree"),
             "chance": 100,
             "x1": 10,
             "value": 65000,
@@ -987,7 +988,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(89, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Barbed Wire",
+            "name": new GameText("Barbed_Wire"),
             "chance": 200,
             "x1": 15,
             "value": 80000,
@@ -998,7 +999,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(90, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Small Sonar",
+            "name": new GameText("Small_Sonar"),
             "chance": 500,
             "x1": 25,
             "value": 110000,
@@ -1009,7 +1010,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(91, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Cherno Bile",
+            "name": new GameText("Cherno_Bile"),
             "chance": 1000,
             "x1": 35,
             "value": 140000,
@@ -1020,7 +1021,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(92, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Incognisnow",
+            "name": new GameText("Incognisnow"),
             "chance": 5000,
             "x1": 40,
             "value": 190000,
@@ -1031,7 +1032,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(93, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Labeled Waste",
+            "name": new GameText("Labeled_Waste"),
             "chance": 25000,
             "x1": 50,
             "value": 250000,
@@ -1042,7 +1043,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(94, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Artificial Tree",
+            "name": new GameText("Artificial_Tree"),
             "chance": 150000,
             "x1": 60,
             "value": 350000,
@@ -1053,7 +1054,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(95, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Contained Impurity",
+            "name": new GameText("Contained_Impurity"),
             "chance": 2000000,
             "x1": 80,
             "value": 600000,
@@ -1064,7 +1065,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(96, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "Legrange Sonar",
+            "name": new GameText("Legrange_Sonar"),
             "chance": 10000000,
             "x1": 100,
             "value": 1000000,
@@ -1075,7 +1076,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(97, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "DMK Snowgoon",
+            "name": new GameText("DMK_Snowgoon"),
             "chance": 30000000,
             "x1": 120,
             "value": 1200000,
@@ -1086,7 +1087,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(98, <SpelunkingDiscoveryModel>{
             "tunnel": 8,
-            "name": "SCP 4745",
+            "name": new GameText("SCP_4745"),
             "chance": 3000000,
             "x1": 2500,
             "value": 250000,
@@ -1097,18 +1098,18 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(99, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Candles",
+            "name": new GameText("Candles"),
             "chance": 1,
             "x1": 2,
             "value": 15000,
             "x2": 0,
             "x3": 1,
             "x4": 0,
-            "x5": 17499999999999999820215353344
+            "x5": 1.75e+28
         }),
         new SpelunkingDiscoveryBase(100, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Lil Jar",
+            "name": new GameText("Lil_Jar"),
             "chance": 2,
             "x1": 3,
             "value": 20000,
@@ -1119,7 +1120,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(101, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Wreath",
+            "name": new GameText("Wreath"),
             "chance": 5,
             "x1": 5,
             "value": 32000,
@@ -1130,7 +1131,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(102, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Stool",
+            "name": new GameText("Stool"),
             "chance": 10,
             "x1": 8,
             "value": 45000,
@@ -1141,7 +1142,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(103, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Candlssimo",
+            "name": new GameText("Candlssimo"),
             "chance": 50,
             "x1": 10,
             "value": 65000,
@@ -1152,7 +1153,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(104, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Vase of Air",
+            "name": new GameText("Vase_of_Air"),
             "chance": 125,
             "x1": 15,
             "value": 80000,
@@ -1163,7 +1164,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(105, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Barrier Rope",
+            "name": new GameText("Barrier_Rope"),
             "chance": 300,
             "x1": 25,
             "value": 110000,
@@ -1174,7 +1175,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(106, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Vase of Thistle",
+            "name": new GameText("Vase_of_Thistle"),
             "chance": 750,
             "x1": 35,
             "value": 140000,
@@ -1185,7 +1186,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(107, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Chair",
+            "name": new GameText("Chair"),
             "chance": 3000,
             "x1": 40,
             "value": 190000,
@@ -1196,7 +1197,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(108, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Marble Urn",
+            "name": new GameText("Marble_Urn"),
             "chance": 15000,
             "x1": 50,
             "value": 250000,
@@ -1207,7 +1208,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(109, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Holy Visage",
+            "name": new GameText("Holy_Visage"),
             "chance": 60000,
             "x1": 60,
             "value": 350000,
@@ -1218,7 +1219,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(110, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Candelabra",
+            "name": new GameText("Candelabra"),
             "chance": 200000,
             "x1": 80,
             "value": 600000,
@@ -1229,7 +1230,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(111, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Squarelumn",
+            "name": new GameText("Squarelumn"),
             "chance": 5000000,
             "x1": 100,
             "value": 1000000,
@@ -1240,7 +1241,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(112, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Crown Jewel",
+            "name": new GameText("Crown_Jewel"),
             "chance": 20000000,
             "x1": 120,
             "value": 1200000,
@@ -1251,7 +1252,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(113, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Vase of Sanctimony",
+            "name": new GameText("Vase_of_Sanctimony"),
             "chance": 60000000,
             "x1": 150,
             "value": 1500000,
@@ -1262,7 +1263,7 @@ export const initDiscoveryRepo = () => {
         }),
         new SpelunkingDiscoveryBase(114, <SpelunkingDiscoveryModel>{
             "tunnel": 9,
-            "name": "Esquire Morose",
+            "name": new GameText("Esquire_Morose"),
             "chance": 10000000,
             "x1": 15000,
             "value": 250000,

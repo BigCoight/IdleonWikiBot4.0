@@ -1,0 +1,100 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Spelunking Chapter}}
+{{patchnote/bold|The fear within|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Scaling| |5 per level (add)|3}}
+{{patchnote|X1|5|(no such field)|3}}
+{{patchnote|X2|0|(no such field)|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Scaling| |approaches 1000, half of it at level 1000 (decay)|3}}
+{{patchnote|X1|1000|(no such field)|3}}
+{{patchnote|X2|1000|(no such field)|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Scaling| |approaches 30, half of it at level 2000 (decay)|3}}
+{{patchnote|X1|30|(no such field)|3}}
+{{patchnote|X2|2000|(no such field)|3}}
+{{patchnote/bold|Decay surrounds|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Scaling| |10 per level (add)|3}}
+{{patchnote|X1|10|(no such field)|3}}
+{{patchnote|X2|0|(no such field)|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Scaling| |approaches 30, half of it at level 500 (decay)|3}}
+{{patchnote|X1|30|(no such field)|3}}
+{{patchnote|X2|500|(no such field)|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Scaling| |multiplier approaching 5x, half of it at level 1000 (decayMulti)|3}}
+{{patchnote|X1|4|(no such field)|3}}
+{{patchnote|X2|1000|(no such field)|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Scaling| |multiplier approaching 5x, half of it at level 1000 (decayMulti)|3}}
+{{patchnote|X1|4|(no such field)|3}}
+{{patchnote|X2|1000|(no such field)|3}}
+{{patchnote/bold|This is gospel|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Scaling| |approaches 25, half of it at level 500 (decay)|3}}
+{{patchnote|X1|25|(no such field)|3}}
+{{patchnote|X2|500|(no such field)|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Scaling| |approaches 50, half of it at level 600 (decay)|3}}
+{{patchnote|X1|50|(no such field)|3}}
+{{patchnote|X2|600|(no such field)|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Scaling| |approaches 250, half of it at level 1000 (decay)|3}}
+{{patchnote|X1|250|(no such field)|3}}
+{{patchnote|X2|1000|(no such field)|3}}
+{{patchnote/bold|No escape|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Scaling| |approaches 10, half of it at level 400 (decay)|3}}
+{{patchnote|X1|10|(no such field)|3}}
+{{patchnote|X2|400|(no such field)|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Scaling| |approaches 50, half of it at level 600 (decay)|3}}
+{{patchnote|X1|50|(no such field)|3}}
+{{patchnote|X2|600|(no such field)|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Scaling| |approaches 3, half of it at level 1000 (decay)|3}}
+{{patchnote|X1|3|(no such field)|3}}
+{{patchnote|X2|1000|(no such field)|3}}
+{{patchnote/bold|4|2}}
+{{patchnote|Scaling| |approaches 50, half of it at level 2000 (decay)|3}}
+{{patchnote|X1|50|(no such field)|3}}
+{{patchnote|X2|2000|(no such field)|3}}
+{{patchnote/bold|Sunken Plunder|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Scaling| |approaches 25, half of it at level 1000 (decay)|3}}
+{{patchnote|X1|25|(no such field)|3}}
+{{patchnote|X2|1000|(no such field)|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Scaling| |approaches 3, half of it at level 3500 (decay)|3}}
+{{patchnote|X1|3|(no such field)|3}}
+{{patchnote|X2|3500|(no such field)|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Scaling| |approaches 3, half of it at level 3500 (decay)|3}}
+{{patchnote|X1|3|(no such field)|3}}
+{{patchnote|X2|3500|(no such field)|3}}
+{{patchnote/bold|Kelp Primeval|0}}
+{{patchnote/bold|Bonuses|1}}
+{{patchnote/bold|1|2}}
+{{patchnote|Scaling| |approaches 10, half of it at level 3500 (decay)|3}}
+{{patchnote|X1|10|(no such field)|3}}
+{{patchnote|X2|3500|(no such field)|3}}
+{{patchnote/bold|2|2}}
+{{patchnote|Scaling| |approaches 10, half of it at level 3500 (decay)|3}}
+{{patchnote|X1|10|(no such field)|3}}
+{{patchnote|X2|3500|(no such field)|3}}
+{{patchnote/bold|3|2}}
+{{patchnote|Scaling| |approaches 60, half of it at level 6000 (decay)|3}}
+{{patchnote|X1|60|(no such field)|3}}
+{{patchnote|X2|6000|(no such field)|3}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

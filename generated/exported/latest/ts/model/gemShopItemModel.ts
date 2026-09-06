@@ -1,11 +1,15 @@
+import { GameText } from './gameText';
+
 export interface GemShopItemModel {
     item: string,
-    shopName: string,
-    description: string,
+    shopName: GameText,
+    description: GameText,
     cost?: number,
     x1?: number,
     maxPurchases: number,
     quantity: number,
     costIncrement?: number,
-    section?: string
+    tab?: string,
+    section?: string,
+    slot?: number
 }

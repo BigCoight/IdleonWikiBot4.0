@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { TaskDescriptionModel } from '../model/taskDescriptionModel';
 
 export class TaskDescriptionBase { constructor(public index: number, public data: TaskDescriptionModel) { } }
@@ -7,11 +8,11 @@ export class TaskDescriptionBase { constructor(public index: number, public data
 export const initTaskDescriptionRepo = () => {
     return [    
         new TaskDescriptionBase(0, <TaskDescriptionModel>{
-            "name": "Faceless Deathmachine",
-            "description": "Defeat a total of { monsters. Thats { }, all thanks to you!",
-            "x1": "broken homes more widows sad children grieving families life insurance claims extra gravestones bitter memories steps to extinction lives cut short loot rolls",
+            "name": new GameText("Faceless_Deathmachine"),
+            "description": new GameText("Defeat_a_total_of_{_monsters._Thats_{_},_all_thanks_to_you!"),
+            "x1": new GameText("broken_homes|more_widows|sad_children|grieving_families|life_insurance_claims|extra_gravestones|bitter_memories|steps_to_extinction|lives_cut_short|loot_rolls"),
             "x2": 5,
-            "secondLine": "1 0 Was it worth it? All that bloodshed, all for nothi-- oh wow thats some cool loot!",
+            "secondLine": new GameText("1|0|Was_it_worth_it?_All_that_bloodshed,_all_for_nothi--_oh_wow_thats_some_cool_loot!"),
             "thresholds": [
                 2000,
                 10000,
@@ -27,11 +28,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(1, <TaskDescriptionModel>{
-            "name": "Just One More Before Bed",
-            "description": "Level up { times. This is shared between all characters, as is every other task!",
-            "x1": "Blank420q",
+            "name": new GameText("Just_One_More_Before_Bed"),
+            "description": new GameText("Level_up_{_times._This_is_shared_between_all_characters,_as_is_every_other_task!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "1 0 Be honest, you just kept playing in bed from your phone didn't you",
+            "secondLine": new GameText("1|0|Be_honest,_you_just_kept_playing_in_bed_from_your_phone_didn't_you"),
             "thresholds": [
                 30,
                 70,
@@ -47,11 +48,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(2, <TaskDescriptionModel>{
-            "name": "Super Explosive Gameplay",
-            "description": "Claim { hours of AFK gains.",
-            "x1": "Blank420q",
+            "name": new GameText("Super_Explosive_Gameplay"),
+            "description": new GameText("Claim_{_hours_of_AFK_gains."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "1 0 The waiiiiiiiting is the hardest parrrt. Well, and the everything else too.",
+            "secondLine": new GameText("1|0|The_waiiiiiiiting_is_the_hardest_parrrt._Well,_and_the_everything_else_too."),
             "thresholds": [
                 10,
                 70,
@@ -67,11 +68,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(3, <TaskDescriptionModel>{
-            "name": "Nakedknuckle Boxing",
-            "description": "Defeat { }s with no weapon equipped. Must be done actively, ya knob!",
-            "x1": "Bored Bean Slime Carrotman Gigafrog Poop Rat Nutto Amarok Baba Yaga Dr Defecaus",
+            "name": new GameText("Nakedknuckle_Boxing"),
+            "description": new GameText("Defeat_{_}s_with_no_weapon_equipped._Must_be_done_actively,_ya_knob!"),
+            "x1": new GameText("Bored_Bean|Slime|Carrotman|Gigafrog|Poop|Rat|Nutto|Amarok|Baba_Yaga|Dr_Defecaus"),
             "x2": 5,
-            "secondLine": "2 1 This quest really sounds like it'd be about something else, doesn't it.",
+            "secondLine": new GameText("2|1|This_quest_really_sounds_like_it'd_be_about_something_else,_doesn't_it."),
             "thresholds": [
                 50,
                 50,
@@ -87,11 +88,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(4, <TaskDescriptionModel>{
-            "name": "Pack Mule Crafter",
-            "description": "Craft { different Items. No using Storage Chest, leaving town, or dropping items!",
-            "x1": "Blank420q",
+            "name": new GameText("Pack_Mule_Crafter"),
+            "description": new GameText("Craft_{_different_Items._No_using_Storage_Chest,_leaving_town,_or_dropping_items!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "2 1 Imagine even thinking about possibly using the Storage Chest. Bah, preposterous!",
+            "secondLine": new GameText("2|1|Imagine_even_thinking_about_possibly_using_the_Storage_Chest._Bah,_preposterous!"),
             "thresholds": [
                 3,
                 8,
@@ -107,11 +108,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(5, <TaskDescriptionModel>{
-            "name": "Stamp Coolection",
-            "description": "Upgrade your stamps a total of { times. Dont let them piggies steal 'em back!",
-            "x1": "Blank420q",
+            "name": new GameText("Stamp_Coolection"),
+            "description": new GameText("Upgrade_your_stamps_a_total_of_{_times._Dont_let_them_piggies_steal_'em_back!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "2 0 Wow that's a dope collection, you could impress people IRL with it I'm sure!",
+            "secondLine": new GameText("2|0|Wow_that's_a_dope_collection,_you_could_impress_people_IRL_with_it_I'm_sure!"),
             "thresholds": [
                 15,
                 40,
@@ -127,11 +128,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(6, <TaskDescriptionModel>{
-            "name": "Such Rock Very Dog Wow",
-            "description": "}",
-            "x1": "Defeat Amarock without pooping your pants IRL out of fear! Defeat Amarock 5 times. That first one didn't count I wasn't looking! Defeat Amarock with Boxing Gloves equipped from the start of the fight. Defeat Amarok without taking ANY damage. Not a single hit, not even one! Defeat Amarok on your 1st, 2nd, 3rd, and 4th player, in that order! Defeat Amarok on Chaotic mode. Defeat Amarok on Chaotic mode, without equipping a weapon or helmet! Kill Amarok on Chaotic mode on 6 players. This must be done in order! Defeat Amarok on Nightmare. Heh, imagine having a nightmare about pixel art Defeat Amarok on Nightmare with no Talent Points Spent. Star Talents are fine.",
+            "name": new GameText("Such_Rock_Very_Dog_Wow"),
+            "description": new GameText("}"),
+            "x1": new GameText("Defeat_Amarock_without_pooping_your_pants_IRL_out_of_fear!|Defeat_Amarock_5_times._That_first_one_didn't_count_I_wasn't_looking!|Defeat_Amarock_with_Boxing_Gloves_equipped_from_the_start_of_the_fight.|Defeat_Amarok_without_taking_ANY_damage._Not_a_single_hit,_not_even_one!|Defeat_Amarok_on_your_1st,_2nd,_3rd,_and_4th_player,_in_that_order!|Defeat_Amarok_on_Chaotic_mode.|Defeat_Amarok_on_Chaotic_mode,_without_equipping_a_weapon_or_helmet!|Kill_Amarok_on_Chaotic_mode_on_6_players._This_must_be_done_in_order!|Defeat_Amarok_on_Nightmare._Heh,_imagine_having_a_nightmare_about_pixel_art|Defeat_Amarok_on_Nightmare_with_no_Talent_Points_Spent._Star_Talents_are_fine."),
             "x2": 5,
-            "secondLine": "2 1 The Wolf Golem says they were under strict command to steal the gem, but from who..?",
+            "secondLine": new GameText("2|1|The_Wolf_Golem_says_they_were_under_strict_command_to_steal_the_gem,_but_from_who..?"),
             "thresholds": [
                 1,
                 5,
@@ -147,11 +148,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(7, <TaskDescriptionModel>{
-            "name": "Achievement Hunter",
-            "description": "Complete { Blunder Hills achievements, accessed with that button in the top left!",
-            "x1": "",
+            "name": new GameText("Achievement_Hunter"),
+            "description": new GameText("Complete_{_Blunder_Hills_achievements,_accessed_with_that_button_in_the_top_left!"),
+            "x1": new GameText(""),
             "x2": 5,
-            "secondLine": "2 0 Filler lol",
+            "secondLine": new GameText("2|0|Filler_lol"),
             "thresholds": [
                 5,
                 10,
@@ -167,11 +168,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(8, <TaskDescriptionModel>{
-            "name": "It's a me, Regularigi!",
-            "description": "Defeat { Poops. Try to resist your urge to jump on them though...",
-            "x1": "Blank420q",
+            "name": new GameText("It's_a_me,_Regularigi!"),
+            "description": new GameText("Defeat_{_Poops._Try_to_resist_your_urge_to_jump_on_them_though..."),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69,
                 undefined,
@@ -187,11 +188,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(9, <TaskDescriptionModel>{
-            "name": "Sayin' yo to your bro",
-            "description": "Say hi to Funguy. Like... literally say hi.",
-            "x1": "Blank420q",
+            "name": new GameText("Sayin'_yo_to_your_bro"),
+            "description": new GameText("Say_hi_to_Funguy._Like..._literally_say_hi."),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -207,11 +208,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(10, <TaskDescriptionModel>{
-            "name": "Cant stop my Chop A",
-            "description": "Chop { oak logs. Minigames will probably make this easier!",
-            "x1": "Blank420q",
+            "name": new GameText("Cant_stop_my_Chop_A"),
+            "description": new GameText("Chop_{_oak_logs._Minigames_will_probably_make_this_easier!"),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 250,
                 undefined,
@@ -227,11 +228,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(11, <TaskDescriptionModel>{
-            "name": "Cant stop my Chop B",
-            "description": "Chop { bleach logs. Minigames will probably make this easier!",
-            "x1": "Blank420q",
+            "name": new GameText("Cant_stop_my_Chop_B"),
+            "description": new GameText("Chop_{_bleach_logs._Minigames_will_probably_make_this_easier!"),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 200,
                 undefined,
@@ -247,11 +248,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(12, <TaskDescriptionModel>{
-            "name": "Cant stop my Chop C",
-            "description": "Chop { jungle logs. Minigames will probably make this easier!",
-            "x1": "Blank420q",
+            "name": new GameText("Cant_stop_my_Chop_C"),
+            "description": new GameText("Chop_{_jungle_logs._Minigames_will_probably_make_this_easier!"),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 150,
                 undefined,
@@ -267,11 +268,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(13, <TaskDescriptionModel>{
-            "name": "Cant stop my Chop D",
-            "description": "Chop { forest fibre logs. Minigames will probably make this easier!",
-            "x1": "Blank420q",
+            "name": new GameText("Cant_stop_my_Chop_D"),
+            "description": new GameText("Chop_{_forest_fibre_logs._Minigames_will_probably_make_this_easier!"),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 100,
                 undefined,
@@ -287,11 +288,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(14, <TaskDescriptionModel>{
-            "name": "Cant stop my Chop E",
-            "description": "Chop { toilet logs. You can find this tree somewhere smelly!",
-            "x1": "Blank420q",
+            "name": new GameText("Cant_stop_my_Chop_E"),
+            "description": new GameText("Chop_{_toilet_logs._You_can_find_this_tree_somewhere_smelly!"),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 75,
                 undefined,
@@ -307,11 +308,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(15, <TaskDescriptionModel>{
-            "name": "Cant stop my Chop F",
-            "description": "Chop { veiny logs. You can find this tree somewhere tree-y!",
-            "x1": "Blank420q",
+            "name": new GameText("Cant_stop_my_Chop_F"),
+            "description": new GameText("Chop_{_veiny_logs._You_can_find_this_tree_somewhere_tree-y!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 50,
                 undefined,
@@ -327,11 +328,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(16, <TaskDescriptionModel>{
-            "name": "... so I started swingin A",
-            "description": "Mine { copper ores.",
-            "x1": "Blank420q",
+            "name": new GameText("..._so_I_started_swingin_A"),
+            "description": new GameText("Mine_{_copper_ores."),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 200,
                 undefined,
@@ -347,11 +348,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(17, <TaskDescriptionModel>{
-            "name": "... so I started swingin B",
-            "description": "Mine { iron ores.",
-            "x1": "Blank420q",
+            "name": new GameText("..._so_I_started_swingin_B"),
+            "description": new GameText("Mine_{_iron_ores."),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 125,
                 undefined,
@@ -367,11 +368,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(18, <TaskDescriptionModel>{
-            "name": "... so I started swingin C",
-            "description": "Mine { gold ores.",
-            "x1": "Blank420q",
+            "name": new GameText("..._so_I_started_swingin_C"),
+            "description": new GameText("Mine_{_gold_ores."),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 80,
                 undefined,
@@ -387,11 +388,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(19, <TaskDescriptionModel>{
-            "name": "... so I started swingin D",
-            "description": "Mine { platinum ores.",
-            "x1": "Blank420q",
+            "name": new GameText("..._so_I_started_swingin_D"),
+            "description": new GameText("Mine_{_platinum_ores."),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 50,
                 undefined,
@@ -407,11 +408,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(20, <TaskDescriptionModel>{
-            "name": "Escapin' the 'laws",
-            "description": "Save the Picnic Stowaway from having lunch with his Inlaws",
-            "x1": "Blank420q",
+            "name": new GameText("Escapin'_the_'laws"),
+            "description": new GameText("Save_the_Picnic_Stowaway_from_having_lunch_with_his_Inlaws"),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -427,11 +428,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(21, <TaskDescriptionModel>{
-            "name": "Spiketrap Strikeout",
-            "description": "Get a score of at least 3 in the Spiketrap Surprise minigame.",
-            "x1": "Blank420q",
+            "name": new GameText("Spiketrap_Strikeout"),
+            "description": new GameText("Get_a_score_of_at_least_3_in_the_Spiketrap_Surprise_minigame."),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 3,
                 undefined,
@@ -447,11 +448,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(22, <TaskDescriptionModel>{
-            "name": "Lol get rekt rocco doggo",
-            "description": "Say 'sit noob' over the destroyed rubble of a very big bad doggy",
-            "x1": "Blank420q",
+            "name": new GameText("Lol_get_rekt_rocco_doggo"),
+            "description": new GameText("Say_'sit_noob'_over_the_destroyed_rubble_of_a_very_big_bad_doggy"),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -467,11 +468,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(23, <TaskDescriptionModel>{
-            "name": "Oh no, not mikey!",
-            "description": "Sell one of your boss keys to the tiki vendor in the Forest Villa town.",
-            "x1": "Blank420q",
+            "name": new GameText("Oh_no,_not_mikey!"),
+            "description": new GameText("Sell_one_of_your_boss_keys_to_the_tiki_vendor_in_the_Forest_Villa_town."),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -487,11 +488,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(24, <TaskDescriptionModel>{
-            "name": "Baboon Yoda",
-            "description": "Gaze upon Bolby Yoga... or is it Baba Yo Gabba Gabba? Just go see the House Boss",
-            "x1": "Blank420q",
+            "name": new GameText("Baboon_Yoda"),
+            "description": new GameText("Gaze_upon_Bolby_Yoga..._or_is_it_Baba_Yo_Gabba_Gabba?_Just_go_see_the_House_Boss"),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -507,11 +508,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(25, <TaskDescriptionModel>{
-            "name": "Pranking the prankster",
-            "description": "Drop a green leaf on Stiltzcho.",
-            "x1": "Blank420q",
+            "name": new GameText("Pranking_the_prankster"),
+            "description": new GameText("Drop_a_green_leaf_on_Stiltzcho."),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -527,11 +528,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(26, <TaskDescriptionModel>{
-            "name": "No Purchase Necessary",
-            "description": "Wear a Gem Shop hat. Or say in chat 'Gimme a free pass Lava or Ill rate 1 star'.",
-            "x1": "Blank420q",
+            "name": new GameText("No_Purchase_Necessary"),
+            "description": new GameText("Wear_a_Gem_Shop_hat._Or_say_in_chat_'Gimme_a_free_pass_Lava_or_Ill_rate_1_star'."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -547,11 +548,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(27, <TaskDescriptionModel>{
-            "name": "Here Friend!",
-            "description": "Send a bonus to a friend! Easily done through the Friends Tab in the Codex!",
-            "x1": "Blank420q",
+            "name": new GameText("Here_Friend!"),
+            "description": new GameText("Send_a_bonus_to_a_friend!_Easily_done_through_the_Friends_Tab_in_the_Codex!"),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -567,11 +568,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(28, <TaskDescriptionModel>{
-            "name": "Best Friend Forever!",
-            "description": "Add someone to your friends list! Make sure to enable '2x tap' in the Options!",
-            "x1": "Blank420q",
+            "name": new GameText("Best_Friend_Forever!"),
+            "description": new GameText("Add_someone_to_your_friends_list!_Make_sure_to_enable_'2x_tap'_in_the_Options!"),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -587,11 +588,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(29, <TaskDescriptionModel>{
-            "name": "Look son, a legend!",
-            "description": "Double tap on a player who is over Lv. 50! Make sure to enable '2x tap' in the Options!",
-            "x1": "Blank420q",
+            "name": new GameText("Look_son,_a_legend!"),
+            "description": new GameText("Double_tap_on_a_player_who_is_over_Lv._50!_Make_sure_to_enable_'2x_tap'_in_the_Options!"),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -607,11 +608,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(30, <TaskDescriptionModel>{
-            "name": "Statue Simp",
-            "description": "Deposit a statue because I told you to, you simp! lol... whats a simp btw?",
-            "x1": "Blank420q",
+            "name": new GameText("Statue_Simp"),
+            "description": new GameText("Deposit_a_statue_because_I_told_you_to,_you_simp!_lol..._whats_a_simp_btw?"),
+            "x1": new GameText("Blank420q"),
             "x2": 2,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -627,11 +628,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(31, <TaskDescriptionModel>{
-            "name": "Forge Foreman Grillin",
-            "description": "Grill some raw iron into a sizzlin stack of 25 Iron Bars! Juicy!",
-            "x1": "Blank420q",
+            "name": new GameText("Forge_Foreman_Grillin"),
+            "description": new GameText("Grill_some_raw_iron_into_a_sizzlin_stack_of_25_Iron_Bars!_Juicy!"),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -647,11 +648,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(32, <TaskDescriptionModel>{
-            "name": "The sun burns my eyes!",
-            "description": "Craft 5 Farmer Brims.",
-            "x1": "Blank420q",
+            "name": new GameText("The_sun_burns_my_eyes!"),
+            "description": new GameText("Craft_5_Farmer_Brims."),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 5,
                 undefined,
@@ -667,11 +668,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(33, <TaskDescriptionModel>{
-            "name": "The grass ticles my feet!",
-            "description": "Craft 1 Flip Flops.",
-            "x1": "Blank420q",
+            "name": new GameText("The_grass_ticles_my_feet!"),
+            "description": new GameText("Craft_1_Flip_Flops."),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -687,11 +688,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(34, <TaskDescriptionModel>{
-            "name": "The thorns cut my ankle!",
-            "description": "Craft 3 Torn Jeans. Hopefully it isnt their right ankle being scraped...",
-            "x1": "Blank420q",
+            "name": new GameText("The_thorns_cut_my_ankle!"),
+            "description": new GameText("Craft_3_Torn_Jeans._Hopefully_it_isnt_their_right_ankle_being_scraped..."),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 3,
                 undefined,
@@ -707,11 +708,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(35, <TaskDescriptionModel>{
-            "name": "The wind chills my body!",
-            "description": "Craft 4 Orange Tee's, better make them Extra Large too.",
-            "x1": "Blank420q",
+            "name": new GameText("The_wind_chills_my_body!"),
+            "description": new GameText("Craft_4_Orange_Tee's,_better_make_them_Extra_Large_too."),
+            "x1": new GameText("Blank420q"),
             "x2": 3,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 4,
                 undefined,
@@ -727,11 +728,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 0
         }),
         new TaskDescriptionBase(36, <TaskDescriptionModel>{
-            "name": "Road to Max Damage",
-            "description": "Deal { damage in a single attack. Crit damage counts!",
-            "x1": "Blank420q",
+            "name": new GameText("Road_to_Max_Damage"),
+            "description": new GameText("Deal_{_damage_in_a_single_attack._Crit_damage_counts!"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 The most damage you've ever done in one hit is {!",
+            "secondLine": new GameText("1|0|The_most_damage_you've_ever_done_in_one_hit_is_{!"),
             "thresholds": [
                 600,
                 2000,
@@ -747,11 +748,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(37, <TaskDescriptionModel>{
-            "name": "Investing in... bubbles?",
-            "description": "Reach a total level of { across all your Alchemy Bubbles. No, vials don't count.",
-            "x1": "Blank420q",
+            "name": new GameText("Investing_in..._bubbles?"),
+            "description": new GameText("Reach_a_total_level_of_{_across_all_your_Alchemy_Bubbles._No,_vials_don't_count."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 Ahahahaha, it's a giraffe!!!",
+            "secondLine": new GameText("1|0|Ahahahaha,_it's_a_giraffe!!!"),
             "thresholds": [
                 15,
                 60,
@@ -767,11 +768,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(38, <TaskDescriptionModel>{
-            "name": "Avast, Bankruptcy Ho!",
-            "description": "Buy a total of { Golden Dubloons. Ye can do this across multiple days, arrgh!",
-            "x1": "Blank420q",
+            "name": new GameText("Avast,_Bankruptcy_Ho!"),
+            "description": new GameText("Buy_a_total_of_{_Golden_Dubloons._Ye_can_do_this_across_multiple_days,_arrgh!"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 Ye thinks ye plundered the store, but ye got plundered by thar store arrgagagaga!",
+            "secondLine": new GameText("1|0|Ye_thinks_ye_plundered_the_store,_but_ye_got_plundered_by_thar_store_arrgagagaga!"),
             "thresholds": [
                 5,
                 20,
@@ -787,11 +788,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(39, <TaskDescriptionModel>{
-            "name": "Maximum Efficiency",
-            "description": "Have at least } Skill efficiency in { different skills across your account.",
-            "x1": "500 1500 3000 5000 10000 25000 50000 250000 1000000 5000000 10000000",
+            "name": new GameText("Maximum_Efficiency"),
+            "description": new GameText("Have_at_least_}_Skill_efficiency_in_{_different_skills_across_your_account."),
+            "x1": new GameText("500|1500|3000|5000|10000|25000|50000|250000|1000000|5000000|10000000"),
             "x2": 11,
-            "secondLine": "2 1 YouresoefficientIbetspacebars wouldbeunnecessaryforyou!",
+            "secondLine": new GameText("2|1|YouresoefficientIbetspacebars_wouldbeunnecessaryforyou!"),
             "thresholds": [
                 2,
                 2,
@@ -807,11 +808,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(40, <TaskDescriptionModel>{
-            "name": "No Time to Brews!",
-            "description": "Have the speed of your 4 Bubble Cauldrons add up to at least {/hr.",
-            "x1": "Blank420q",
+            "name": new GameText("No_Time_to_Brews!"),
+            "description": new GameText("Have_the_speed_of_your_4_Bubble_Cauldrons_add_up_to_at_least_{/hr."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 So much speed... and yet so few bubbles left to unlock haha!",
+            "secondLine": new GameText("2|0|So_much_speed..._and_yet_so_few_bubbles_left_to_unlock_haha!"),
             "thresholds": [
                 30,
                 100,
@@ -827,11 +828,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(41, <TaskDescriptionModel>{
-            "name": "The Unstoppable USPS",
-            "description": "Complete a total of { Post Office Orders across all companies.",
-            "x1": "Blank420q",
+            "name": new GameText("The_Unstoppable_USPS"),
+            "description": new GameText("Complete_a_total_of_{_Post_Office_Orders_across_all_companies."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 Congrats! Postboy Pablob has decided to promote you! But who cares, that doesn't affect gameplay.",
+            "secondLine": new GameText("2|0|Congrats!_Postboy_Pablob_has_decided_to_promote_you!_But_who_cares,_that_doesn't_affect_gameplay."),
             "thresholds": [
                 10,
                 25,
@@ -847,11 +848,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(42, <TaskDescriptionModel>{
-            "name": "Twilight Tombstone",
-            "description": "}",
-            "x1": "Defeat Efaunt without playing his ribs like a xylophone, tempting as it may be Defeat Efaunt 5 times... no, 7 times. Defeat Efaunt without a Helmet and Shirt. Defeat Efaunt in under 2 minutes Defeat Efaunt on 6 players, in order starting with the 1st. Defeat all arms of Chaotic Efaunt Defeat Chaotic Efaunt without taking any damage Defeat Nightmare Efaunt Defeat Nightmare Efaunt in less than 120 seconds Defeat Nightmare Efaunt with no helmet or weapon.",
+            "name": new GameText("Twilight_Tombstone"),
+            "description": new GameText("}"),
+            "x1": new GameText("Defeat_Efaunt_without_playing_his_ribs_like_a_xylophone,_tempting_as_it_may_be|Defeat_Efaunt_5_times..._no,_7_times.|Defeat_Efaunt_without_a_Helmet_and_Shirt.|Defeat_Efaunt_in_under_2_minutes|Defeat_Efaunt_on_6_players,_in_order_starting_with_the_1st.|Defeat_all_arms_of_Chaotic_Efaunt|Defeat_Chaotic_Efaunt_without_taking_any_damage|Defeat_Nightmare_Efaunt|Defeat_Nightmare_Efaunt_in_less_than_120_seconds|Defeat_Nightmare_Efaunt_with_no_helmet_or_weapon."),
             "x2": 10,
-            "secondLine": "2 1 The elephant shakes his head, saying he was just doing as 'the big one' instructed.",
+            "secondLine": new GameText("2|1|The_elephant_shakes_his_head,_saying_he_was_just_doing_as_'the_big_one'_instructed."),
             "thresholds": [
                 1,
                 7,
@@ -867,11 +868,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(43, <TaskDescriptionModel>{
-            "name": "Achievement Cowboy",
-            "description": "Complete { Yum-Yum Desert achieves, accessed with that button in the top left!",
-            "x1": "Blank420q",
+            "name": new GameText("Achievement_Cowboy"),
+            "description": new GameText("Complete_{_Yum-Yum_Desert_achieves,_accessed_with_that_button_in_the_top_left!"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 Filler haha",
+            "secondLine": new GameText("2|0|Filler_haha"),
             "thresholds": [
                 5,
                 10,
@@ -887,11 +888,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(44, <TaskDescriptionModel>{
-            "name": "Fishin for Fishies A",
-            "description": "Reel in { Goldfish. No, theyre not smiling back, why do u ask?",
-            "x1": "Blank420q",
+            "name": new GameText("Fishin_for_Fishies_A"),
+            "description": new GameText("Reel_in_{_Goldfish._No,_theyre_not_smiling_back,_why_do_u_ask?"),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 150,
                 undefined,
@@ -907,11 +908,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(45, <TaskDescriptionModel>{
-            "name": "Fishin for Fishies B",
-            "description": "Reel in { Hermit Cans. Mhmmmm, oily!",
-            "x1": "Blank420q",
+            "name": new GameText("Fishin_for_Fishies_B"),
+            "description": new GameText("Reel_in_{_Hermit_Cans._Mhmmmm,_oily!"),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 80,
                 undefined,
@@ -927,11 +928,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(46, <TaskDescriptionModel>{
-            "name": "Fishin for Fishies C",
-            "description": "Reel in { Jellyfish. Don't use their tentacles as shoelaces!",
-            "x1": "Blank420q",
+            "name": new GameText("Fishin_for_Fishies_C"),
+            "description": new GameText("Reel_in_{_Jellyfish._Don't_use_their_tentacles_as_shoelaces!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 50,
                 undefined,
@@ -947,11 +948,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(47, <TaskDescriptionModel>{
-            "name": "Fishin for Fishies D",
-            "description": "Reel in { Bloaches. Go on then, no use reading any longer!",
-            "x1": "Blank420q",
+            "name": new GameText("Fishin_for_Fishies_D"),
+            "description": new GameText("Reel_in_{_Bloaches._Go_on_then,_no_use_reading_any_longer!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 20,
                 undefined,
@@ -967,11 +968,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(48, <TaskDescriptionModel>{
-            "name": "Doing the Dev's Job A",
-            "description": "Catch { bugs, specifically Flies.",
-            "x1": "Blank420q",
+            "name": new GameText("Doing_the_Dev's_Job_A"),
+            "description": new GameText("Catch_{_bugs,_specifically_Flies."),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 200,
                 undefined,
@@ -987,11 +988,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(49, <TaskDescriptionModel>{
-            "name": "Doing the Dev's Job B",
-            "description": "Catch { bugs, specifically Butterflies.",
-            "x1": "Blank420q",
+            "name": new GameText("Doing_the_Dev's_Job_B"),
+            "description": new GameText("Catch_{_bugs,_specifically_Butterflies."),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 150,
                 undefined,
@@ -1007,11 +1008,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(50, <TaskDescriptionModel>{
-            "name": "Doing the Dev's Job C",
-            "description": "Catch { bugs, specifically Cereal.",
-            "x1": "Blank420q",
+            "name": new GameText("Doing_the_Dev's_Job_C"),
+            "description": new GameText("Catch_{_bugs,_specifically_Cereal."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 100,
                 undefined,
@@ -1027,11 +1028,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(51, <TaskDescriptionModel>{
-            "name": "Doing the Dev's Job D",
-            "description": "Catch { bugs, specifically Fruitflies.",
-            "x1": "Blank420q",
+            "name": new GameText("Doing_the_Dev's_Job_D"),
+            "description": new GameText("Catch_{_bugs,_specifically_Fruitflies."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 50,
                 undefined,
@@ -1047,11 +1048,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(52, <TaskDescriptionModel>{
-            "name": "Obol, More like Garbo!",
-            "description": "Turn { Obols into fragments.",
-            "x1": "Blank420q",
+            "name": new GameText("Obol,_More_like_Garbo!"),
+            "description": new GameText("Turn_{_Obols_into_fragments."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 2,
                 undefined,
@@ -1067,11 +1068,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(53, <TaskDescriptionModel>{
-            "name": "Well Yes, but Actually No",
-            "description": "Say 'Those would be cool crusade bosses' at the Sands of Time",
-            "x1": "Blank420q",
+            "name": new GameText("Well_Yes,_but_Actually_No"),
+            "description": new GameText("Say_'Those_would_be_cool_crusade_bosses'_at_the_Sands_of_Time"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1087,11 +1088,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(54, <TaskDescriptionModel>{
-            "name": "Lol Gottem!",
-            "description": "Get hit by the desert boss's most deadly attack",
-            "x1": "Blank420q",
+            "name": new GameText("Lol_Gottem!"),
+            "description": new GameText("Get_hit_by_the_desert_boss's_most_deadly_attack"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1107,11 +1108,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(55, <TaskDescriptionModel>{
-            "name": "Into the Mix You Go!",
-            "description": "Drop Bobjoepickle into the Cauldron. Good luck!",
-            "x1": "Blank420q",
+            "name": new GameText("Into_the_Mix_You_Go!"),
+            "description": new GameText("Drop_Bobjoepickle_into_the_Cauldron._Good_luck!"),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1127,11 +1128,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(56, <TaskDescriptionModel>{
-            "name": "Lift with your Back!",
-            "description": "Pick up { Items. Also, don't lift with your back IRL, only in game!",
-            "x1": "Blank420q",
+            "name": new GameText("Lift_with_your_Back!"),
+            "description": new GameText("Pick_up_{_Items._Also,_don't_lift_with_your_back_IRL,_only_in_game!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 300,
                 undefined,
@@ -1147,11 +1148,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(57, <TaskDescriptionModel>{
-            "name": "Take a Breather",
-            "description": "No Daily Task today, have a rest day!",
-            "x1": "Blank420q",
+            "name": new GameText("Take_a_Breather"),
+            "description": new GameText("No_Daily_Task_today,_have_a_rest_day!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1167,11 +1168,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(58, <TaskDescriptionModel>{
-            "name": "Pie is Better!",
-            "description": "Defeat { Crabcakes actively.",
-            "x1": "Blank420q",
+            "name": new GameText("Pie_is_Better!"),
+            "description": new GameText("Defeat_{_Crabcakes_actively."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69,
                 undefined,
@@ -1187,11 +1188,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(59, <TaskDescriptionModel>{
-            "name": "I am the High Tide",
-            "description": "Defeat { Sandcastles actively.",
-            "x1": "Blank420q",
+            "name": new GameText("I_am_the_High_Tide"),
+            "description": new GameText("Defeat_{_Sandcastles_actively."),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69,
                 undefined,
@@ -1207,11 +1208,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(60, <TaskDescriptionModel>{
-            "name": "Boppin' Spuds",
-            "description": "Defeat { Mashed Potatos actively.",
-            "x1": "Blank420q",
+            "name": new GameText("Boppin'_Spuds"),
+            "description": new GameText("Defeat_{_Mashed_Potatos_actively."),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69,
                 undefined,
@@ -1227,11 +1228,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 1
         }),
         new TaskDescriptionBase(61, <TaskDescriptionModel>{
-            "name": "Why so Salty?",
-            "description": "Refine a total of { Salts of any type.",
-            "x1": "Blank420q",
+            "name": new GameText("Why_so_Salty?"),
+            "description": new GameText("Refine_a_total_of_{_Salts_of_any_type."),
+            "x1": new GameText("Blank420q"),
             "x2": 15,
-            "secondLine": "1 0 As long as you remember to throw it over your left shoulder you'll be fine.",
+            "secondLine": new GameText("1|0|As_long_as_you_remember_to_throw_it_over_your_left_shoulder_you'll_be_fine."),
             "thresholds": [
                 25,
                 150,
@@ -1247,11 +1248,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(62, <TaskDescriptionModel>{
-            "name": "Poof, Cogone!",
-            "description": "Trash a total of { Cogs. Er, I mean crocs... no, I did mean cogs.",
-            "x1": "Blank420q",
+            "name": new GameText("Poof,_Cogone!"),
+            "description": new GameText("Trash_a_total_of_{_Cogs._Er,_I_mean_crocs..._no,_I_did_mean_cogs."),
+            "x1": new GameText("Blank420q"),
             "x2": 15,
-            "secondLine": "1 0 The cogs are gone! At least all the ones you trashed. The rest are still there.",
+            "secondLine": new GameText("1|0|The_cogs_are_gone!_At_least_all_the_ones_you_trashed._The_rest_are_still_there."),
             "thresholds": [
                 10,
                 40,
@@ -1267,11 +1268,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(63, <TaskDescriptionModel>{
-            "name": "My Shrines, m'lord.",
-            "description": "In a single map, have the total lv of all shrines be at least {",
-            "x1": "Blank420q",
+            "name": new GameText("My_Shrines,_m'lord."),
+            "description": new GameText("In_a_single_map,_have_the_total_lv_of_all_shrines_be_at_least_{"),
+            "x1": new GameText("Blank420q"),
             "x2": 15,
-            "secondLine": "1 1 My shrines aren't even half the LV of yours! Please, go teach mine how to be better.",
+            "secondLine": new GameText("1|1|My_shrines_aren't_even_half_the_LV_of_yours!_Please,_go_teach_mine_how_to_be_better."),
             "thresholds": [
                 4,
                 12,
@@ -1287,11 +1288,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(64, <TaskDescriptionModel>{
-            "name": "Printer go Brrrr",
-            "description": "Print a total of { resources. If only you could sample gems...",
-            "x1": "Blank420q",
+            "name": new GameText("Printer_go_Brrrr"),
+            "description": new GameText("Print_a_total_of_{_resources._If_only_you_could_sample_gems..."),
+            "x1": new GameText("Blank420q"),
             "x2": 15,
-            "secondLine": "2 0 And brrr it went, all through the night.",
+            "secondLine": new GameText("2|0|And_brrr_it_went,_all_through_the_night."),
             "thresholds": [
                 5000,
                 25000,
@@ -1307,11 +1308,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(65, <TaskDescriptionModel>{
-            "name": "The True TD Wizard",
-            "description": "Have your 'Best Waves' in Worship add up to at least {",
-            "x1": "Blank420q",
+            "name": new GameText("The_True_TD_Wizard"),
+            "description": new GameText("Have_your_'Best_Waves'_in_Worship_add_up_to_at_least_{"),
+            "x1": new GameText("Blank420q"),
             "x2": 15,
-            "secondLine": "2 0 Congratulations!!! What, what are you looking at? I was talking to the wizards...",
+            "secondLine": new GameText("2|0|Congratulations!!!_What,_what_are_you_looking_at?_I_was_talking_to_the_wizards..."),
             "thresholds": [
                 25,
                 40,
@@ -1327,11 +1328,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(66, <TaskDescriptionModel>{
-            "name": "Come 'ere Critters!",
-            "description": "Collect a total of { Traps. +2% shiny chance each time you complete this!",
-            "x1": "Blank420q",
+            "name": new GameText("Come_'ere_Critters!"),
+            "description": new GameText("Collect_a_total_of_{_Traps._+2%_shiny_chance_each_time_you_complete_this!_"),
+            "x1": new GameText("Blank420q"),
             "x2": 15,
-            "secondLine": "2 0 Remember when you naively placed all those 10 minute traps? Haha good times.",
+            "secondLine": new GameText("2|0|Remember_when_you_naively_placed_all_those_10_minute_traps?_Haha_good_times."),
             "thresholds": [
                 10,
                 50,
@@ -1347,11 +1348,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(67, <TaskDescriptionModel>{
-            "name": "Chill Out Big Boy!",
-            "description": "}",
-            "x1": "Defeat Chizoar without making a pun about how 'cool' they are. Defeat Chizoar 5 times. Like, for real this time, just 5. Defeat Chizoar without a helmet, shirt, or pants. Defeat Chizoar before he spawns ice orbs a 2nd time. Defeat Chizoar on 8 players, in order starting with the 1st. Defeat Chaotic Chizoar Defeat Chaotic Chizoar without taking any damage Defeat Nightmare Chizoar Defeat Nightmare Chizoar before he spawns ice orbs a 3rd time. Defeat Nightmare Chizoar on 4 players, in order starting from the 1st.",
+            "name": new GameText("Chill_Out_Big_Boy!"),
+            "description": new GameText("}"),
+            "x1": new GameText("Defeat_Chizoar_without_making_a_pun_about_how_'cool'_they_are.|Defeat_Chizoar_5_times._Like,_for_real_this_time,_just_5.|Defeat_Chizoar_without_a_helmet,_shirt,_or_pants.|Defeat_Chizoar_before_he_spawns_ice_orbs_a_2nd_time.|Defeat_Chizoar_on_8_players,_in_order_starting_with_the_1st.|Defeat_Chaotic_Chizoar|Defeat_Chaotic_Chizoar_without_taking_any_damage|Defeat_Nightmare_Chizoar|Defeat_Nightmare_Chizoar_before_he_spawns_ice_orbs_a_3rd_time.|Defeat_Nightmare_Chizoar_on_4_players,_in_order_starting_from_the_1st."),
             "x2": 17,
-            "secondLine": "2 1 The cloaked figure crumbles, revealing it was posessed by a greater power",
+            "secondLine": new GameText("2|1|The_cloaked_figure_crumbles,_revealing_it_was_posessed_by_a_greater_power"),
             "thresholds": [
                 1,
                 5,
@@ -1367,11 +1368,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(68, <TaskDescriptionModel>{
-            "name": "Achievement Inuit",
-            "description": "Complete { Frostbite Tundra achieves, accessed with that button in the top left!",
-            "x1": "Blank420q",
+            "name": new GameText("Achievement_Inuit"),
+            "description": new GameText("Complete_{_Frostbite_Tundra_achieves,_accessed_with_that_button_in_the_top_left!"),
+            "x1": new GameText("Blank420q"),
             "x2": 15,
-            "secondLine": "2 0 There snow better feeling than an ice fully completed achievement list!",
+            "secondLine": new GameText("2|0|There_snow_better_feeling_than_an_ice_fully_completed_achievement_list!"),
             "thresholds": [
                 5,
                 10,
@@ -1387,11 +1388,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(69, <TaskDescriptionModel>{
-            "name": "Critter Collector A",
-            "description": "Collect { Froge from a trap. Just don't let it hop away!",
-            "x1": "Blank420q",
+            "name": new GameText("Critter_Collector_A"),
+            "description": new GameText("Collect_{_Froge_from_a_trap._Just_don't_let_it_hop_away!"),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1407,11 +1408,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(70, <TaskDescriptionModel>{
-            "name": "Critter Collector B",
-            "description": "Collect { scorpie trap. Just don't let it sting you in 'that' area!",
-            "x1": "Blank420q",
+            "name": new GameText("Critter_Collector_B"),
+            "description": new GameText("Collect_{_scorpie_trap._Just_don't_let_it_sting_you_in_'that'_area!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1427,11 +1428,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(71, <TaskDescriptionModel>{
-            "name": "Critter Collector C",
-            "description": "Collect { Mousey from a trap. Just don't let it gross you out!",
-            "x1": "Blank420q",
+            "name": new GameText("Critter_Collector_C"),
+            "description": new GameText("Collect_{_Mousey_from_a_trap._Just_don't_let_it_gross_you_out!"),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1447,11 +1448,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(72, <TaskDescriptionModel>{
-            "name": "Critter Collector D",
-            "description": "Collect { Pingy from a trap. Just don't let it ping you in discord!",
-            "x1": "Blank420q",
+            "name": new GameText("Critter_Collector_D"),
+            "description": new GameText("Collect_{_Pingy_from_a_trap._Just_don't_let_it_ping_you_in_discord!"),
+            "x1": new GameText("Blank420q"),
             "x2": 7,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1467,11 +1468,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(73, <TaskDescriptionModel>{
-            "name": "Worship my Skill A",
-            "description": "Defeat { Glublins in Tower Defence. Good, they're ugly anyway!",
-            "x1": "Blank420q",
+            "name": new GameText("Worship_my_Skill_A"),
+            "description": new GameText("Defeat_{_Glublins_in_Tower_Defence._Good,_they're_ugly_anyway!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 150,
                 undefined,
@@ -1487,11 +1488,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(74, <TaskDescriptionModel>{
-            "name": "Worship my Skill B",
-            "description": "Defeat { Moonmoons in Tower Defence.",
-            "x1": "Blank420q",
+            "name": new GameText("Worship_my_Skill_B"),
+            "description": new GameText("Defeat_{_Moonmoons_in_Tower_Defence."),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 100,
                 undefined,
@@ -1507,11 +1508,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(75, <TaskDescriptionModel>{
-            "name": "Worship my Skill C",
-            "description": "Defeat { Nuttos in Tower Defence.",
-            "x1": "Blank420q",
+            "name": new GameText("Worship_my_Skill_C"),
+            "description": new GameText("Defeat_{_Nuttos_in_Tower_Defence."),
+            "x1": new GameText("Blank420q"),
             "x2": 7,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 80,
                 undefined,
@@ -1527,11 +1528,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(76, <TaskDescriptionModel>{
-            "name": "Worship my Skill D",
-            "description": "Defeat { Snowmen in Tower Defence.",
-            "x1": "Blank420q",
+            "name": new GameText("Worship_my_Skill_D"),
+            "description": new GameText("Defeat_{_Snowmen_in_Tower_Defence."),
+            "x1": new GameText("Blank420q"),
             "x2": 8,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 60,
                 undefined,
@@ -1547,11 +1548,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(77, <TaskDescriptionModel>{
-            "name": "Cogs, Crocs, Clocks!",
-            "description": "Make { Cogs. You can make them in Quick-ref by the way!!",
-            "x1": "Blank420q",
+            "name": new GameText("Cogs,_Crocs,_Clocks!"),
+            "description": new GameText("Make_{_Cogs._You_can_make_them_in_Quick-ref_by_the_way!!"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 4,
                 undefined,
@@ -1567,11 +1568,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(78, <TaskDescriptionModel>{
-            "name": "Star Spangled Bookworm",
-            "description": "Checkout 'Star Player' Talent for any class, { times.",
-            "x1": "Blank420q",
+            "name": new GameText("Star_Spangled_Bookworm"),
+            "description": new GameText("Checkout_'Star_Player'_Talent_for_any_class,_{_times."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1587,11 +1588,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(79, <TaskDescriptionModel>{
-            "name": "Begone, Skeleton!",
-            "description": "Defeat { Xylobones in the Colosseum, summoned from the Skull Rock.",
-            "x1": "Blank420q",
+            "name": new GameText("Begone,_Skeleton!"),
+            "description": new GameText("Defeat_{_Xylobones_in_the_Colosseum,_summoned_from_the_Skull_Rock."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 10,
                 undefined,
@@ -1607,11 +1608,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(80, <TaskDescriptionModel>{
-            "name": "Wizard Boom Boom Pow",
-            "description": "Defeat { of any monster in Tower Defence.",
-            "x1": "Blank420q",
+            "name": new GameText("Wizard_Boom_Boom_Pow"),
+            "description": new GameText("Defeat_{_of_any_monster_in_Tower_Defence."),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 300,
                 undefined,
@@ -1627,11 +1628,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(81, <TaskDescriptionModel>{
-            "name": "LMNOP Up in Here",
-            "description": "Say 'LMNOP Gang' next to anyone whose name starts with L,M,N,O or P",
-            "x1": "Blank420q",
+            "name": new GameText("LMNOP_Up_in_Here"),
+            "description": new GameText("Say_'LMNOP_Gang'_next_to_anyone_whose_name_starts_with_L,M,N,O_or_P"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1647,11 +1648,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(82, <TaskDescriptionModel>{
-            "name": "Dying To Refine",
-            "description": "Refine any salt. Yep, super painless, right?",
-            "x1": "Blank420q",
+            "name": new GameText("Dying_To_Refine"),
+            "description": new GameText("Refine_any_salt._Yep,_super_painless,_right?"),
+            "x1": new GameText("Blank420q"),
             "x2": 7,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1667,11 +1668,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(83, <TaskDescriptionModel>{
-            "name": "But they're so Cute!",
-            "description": "Defeat { Sheepies actively",
-            "x1": "Blank420q",
+            "name": new GameText("But_they're_so_Cute!"),
+            "description": new GameText("Defeat_{_Sheepies_actively"),
+            "x1": new GameText("Blank420q"),
             "x2": 5,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69,
                 undefined,
@@ -1687,11 +1688,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(84, <TaskDescriptionModel>{
-            "name": "You're So Hot!",
-            "description": "Melt { Bloques actively. You know, like defeat them.",
-            "x1": "Blank420q",
+            "name": new GameText("You're_So_Hot!"),
+            "description": new GameText("Melt_{_Bloques_actively._You_know,_like_defeat_them."),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69,
                 undefined,
@@ -1707,11 +1708,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(85, <TaskDescriptionModel>{
-            "name": "You broke my Glasses!",
-            "description": "Defeat { Quenchies actively.",
-            "x1": "Blank420q",
+            "name": new GameText("You_broke_my_Glasses!"),
+            "description": new GameText("Defeat_{_Quenchies_actively."),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69,
                 undefined,
@@ -1727,11 +1728,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 2
         }),
         new TaskDescriptionBase(86, <TaskDescriptionModel>{
-            "name": "Firing Up Le Grill",
-            "description": "Have { Fire when finishing a recipe in a kitchen.",
-            "x1": "Blank420q",
+            "name": new GameText("Firing_Up_Le_Grill"),
+            "description": new GameText("Have_{_Fire_when_finishing_a_recipe_in_a_kitchen."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 1 I may be called LavaFlame2, but you're more Fiery than me!",
+            "secondLine": new GameText("1|1|I_may_be_called_LavaFlame2,_but_you're_more_Fiery_than_me!"),
             "thresholds": [
                 200,
                 1000,
@@ -1747,11 +1748,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(87, <TaskDescriptionModel>{
-            "name": "Dishin' Out Some Meals",
-            "description": "Upgrade Meal } to Lv. { within the Dinner Menu!",
-            "x1": "Turkey a la Thank Salad Garlic Bread Cabbage Sawdust Bunt Cake Mutton Massive Fig Giant Tomato BillJackPepper",
+            "name": new GameText("Dishin'_Out_Some_Meals"),
+            "description": new GameText("Upgrade_Meal_}_to_Lv._{_within_the_Dinner_Menu!"),
+            "x1": new GameText("Turkey_a_la_Thank|Salad|Garlic_Bread|Cabbage|Sawdust|Bunt_Cake|Mutton|Massive_Fig|Giant_Tomato|BillJackPepper"),
             "x2": 10,
-            "secondLine": "1 1 All that meal prep and it's still RAW! PATHETIC!",
+            "secondLine": new GameText("1|1|All_that_meal_prep_and_it's_still_RAW!_PATHETIC!"),
             "thresholds": [
                 2,
                 5,
@@ -1767,11 +1768,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(88, <TaskDescriptionModel>{
-            "name": "Cracking Eggs",
-            "description": "Breed a } Mob { times.",
-            "x1": "Squirrel Piggo Mallay Wild Boar Mecho Mouse Choccie Cool Bird Chippy Panda Hedgehog",
+            "name": new GameText("Cracking_Eggs"),
+            "description": new GameText("Breed_a_}_Mob_{_times."),
+            "x1": new GameText("Squirrel|Piggo|Mallay|Wild_Boar|Mecho_Mouse|Choccie|Cool_Bird|Chippy|Panda|Hedgehog"),
             "x2": 10,
-            "secondLine": "1 1 I tell u hwat that right thers quite the animal farm ya got pardner!",
+            "secondLine": new GameText("1|1|I_tell_u_hwat_that_right_thers_quite_the_animal_farm_ya_got_pardner!"),
             "thresholds": [
                 5,
                 10,
@@ -1787,11 +1788,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(89, <TaskDescriptionModel>{
-            "name": "Mob Bullet Bursting",
-            "description": "Deal { dmg in a Mob Battle within a 5sec timeframe.",
-            "x1": "Blank420q",
+            "name": new GameText("Mob_Bullet_Bursting"),
+            "description": new GameText("Deal_{_dmg_in_a_Mob_Battle_within_a_5sec_timeframe."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 1 Wow that was a KILLER team you used just now!",
+            "secondLine": new GameText("2|1|Wow_that_was_a_KILLER_team_you_used_just_now!"),
             "thresholds": [
                 200,
                 1250,
@@ -1807,11 +1808,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(90, <TaskDescriptionModel>{
-            "name": "Light 'em Up Up Up",
-            "description": "Light up { lab features at the same time. Bonuses and jewels both count!",
-            "x1": "Blank420q",
+            "name": new GameText("Light_'em_Up_Up_Up"),
+            "description": new GameText("Light_up_{_lab_features_at_the_same_time._Bonuses_and_jewels_both_count!"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 IM ON FIIIIIIIREEE!!!!",
+            "secondLine": new GameText("2|0|IM_ON_FIIIIIIIREEE!!!!"),
             "thresholds": [
                 4,
                 8,
@@ -1827,11 +1828,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(91, <TaskDescriptionModel>{
-            "name": "Consolidating Chips",
-            "description": "Equip { chips across all players in the Lab. Gonna need some lab levels for this",
-            "x1": "Blank420q",
+            "name": new GameText("Consolidating_Chips"),
+            "description": new GameText("Equip_{_chips_across_all_players_in_the_Lab._Gonna_need_some_lab_levels_for_this"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 So many chips, so little space...",
+            "secondLine": new GameText("2|0|So_many_chips,_so_little_space..."),
             "thresholds": [
                 4,
                 9,
@@ -1847,11 +1848,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(92, <TaskDescriptionModel>{
-            "name": "Begone Troll!",
-            "description": "}",
-            "x1": "Defeat the Massive Troll. He's the one who trolled you a while back... Succeed at 20 of the Troll's mindgames, aka when he lets you hit him Defeat the Massive Troll without failing a single Mindgame. He heals when you fail one. Defeat the Troll on 5 players, in order, starting with the 1st Kill the Chaotic Massive Troll, or CMT for short, or Chaotical Massiveie Trolle for long Kill Chaotic Massive Troll on 6 players, starting with the 1st. Kill Chaotic Massive Troll within the first 10 mindgames Defeat the Nightmare Massive Troll, or Nightmare Massive T for short Defeat Nightmare Troll on 10 players, in order from the 1st Defeat Nightmare Troll within 5 mindgames, equipping the red boxing gloves",
+            "name": new GameText("Begone_Troll!"),
+            "description": new GameText("}"),
+            "x1": new GameText("Defeat_the_Massive_Troll._He's_the_one_who_trolled_you_a_while_back...|Succeed_at_20_of_the_Troll's_mindgames,_aka_when_he_lets_you_hit_him|Defeat_the_Massive_Troll_without_failing_a_single_Mindgame._He_heals_when_you_fail_one.|Defeat_the_Troll_on_5_players,_in_order,_starting_with_the_1st|Kill_the_Chaotic_Massive_Troll,_or_CMT_for_short,_or_Chaotical_Massiveie_Trolle_for_long|Kill_Chaotic_Massive_Troll_on_6_players,_starting_with_the_1st.|Kill_Chaotic_Massive_Troll_within_the_first_10_mindgames|Defeat_the_Nightmare_Massive_Troll,_or_Nightmare_Massive_T_for_short|Defeat_Nightmare_Troll_on_10_players,_in_order_from_the_1st|Defeat_Nightmare_Troll_within_5_mindgames,_equipping_the_red_boxing_gloves"),
             "x2": 10,
-            "secondLine": "2 1 The troll obviously isn't dying despite insisting he is... very suspicious...",
+            "secondLine": new GameText("2|1|The_troll_obviously_isn't_dying_despite_insisting_he_is..._very_suspicious..."),
             "thresholds": [
                 1,
                 20,
@@ -1867,11 +1868,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(93, <TaskDescriptionModel>{
-            "name": "Achievement Astronaut",
-            "description": "Complete { Hyperion Nebula achieves, accessed with that button in the top left!",
-            "x1": "Blank420q",
+            "name": new GameText("Achievement_Astronaut"),
+            "description": new GameText("Complete_{_Hyperion_Nebula_achieves,_accessed_with_that_button_in_the_top_left!"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 Filler haha",
+            "secondLine": new GameText("2|0|Filler_haha"),
             "thresholds": [
                 5,
                 10,
@@ -1887,11 +1888,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(94, <TaskDescriptionModel>{
-            "name": "Cracked Crystals",
-            "description": "Defeat { Crystal monster from any world.",
-            "x1": "Blank420q",
+            "name": new GameText("Cracked_Crystals"),
+            "description": new GameText("Defeat_{_Crystal_monster_from_any_world."),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1907,11 +1908,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(95, <TaskDescriptionModel>{
-            "name": "Miniboss Masher",
-            "description": "Defeat { Miniboss from any world.",
-            "x1": "Blank420q",
+            "name": new GameText("Miniboss_Masher"),
+            "description": new GameText("Defeat_{_Miniboss_from_any_world."),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 1,
                 undefined,
@@ -1927,11 +1928,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 3
         }),
         new TaskDescriptionBase(96, <TaskDescriptionModel>{
-            "name": "Sailin' Round Town",
-            "description": "Travel a total of {m in sailing.",
-            "x1": "Blank420q",
+            "name": new GameText("Sailin'_Round_Town"),
+            "description": new GameText("Travel_a_total_of_{m_in_sailing."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 Now do you understand, that the singular piece isn't fake???",
+            "secondLine": new GameText("1|0|Now_do_you_understand,_that_the_singular_piece_isn't_fake???"),
             "thresholds": [
                 100,
                 1000,
@@ -1947,11 +1948,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(97, <TaskDescriptionModel>{
-            "name": "Decked out Decks",
-            "description": "Upgrade your boats { times. In other words, the Lv of all your boats combined.",
-            "x1": "Blank420q",
+            "name": new GameText("Decked_out_Decks"),
+            "description": new GameText("Upgrade_your_boats_{_times._In_other_words,_the_Lv_of_all_your_boats_combined."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 Thems some fiiiine lookin' boats! I guess you really are the captian now!",
+            "secondLine": new GameText("1|0|Thems_some_fiiiine_lookin'_boats!_I_guess_you_really_are_the_captian_now!"),
             "thresholds": [
                 20,
                 160,
@@ -1967,11 +1968,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(98, <TaskDescriptionModel>{
-            "name": "Divinilicious Licks",
-            "description": "Have the total Divinity LV of all your characters add up to {",
-            "x1": "Blank420q",
+            "name": new GameText("Divinilicious_Licks"),
+            "description": new GameText("Have_the_total_Divinity_LV_of_all_your_characters_add_up_to_{"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 If Idleoneers could draw, they'd draw their gods in their image.",
+            "secondLine": new GameText("1|0|If_Idleoneers_could_draw,_they'd_draw_their_gods_in_their_image."),
             "thresholds": [
                 25,
                 60,
@@ -1987,11 +1988,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(99, <TaskDescriptionModel>{
-            "name": "Truly Riveting Gaming",
-            "description": "Pick a total of { plants in gaming.",
-            "x1": "Blank420q",
+            "name": new GameText("Truly_Riveting_Gaming"),
+            "description": new GameText("Pick_a_total_of_{_plants_in_gaming."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 Wow! You should go wishlist IdleOn Gardening Deluxe, my next spinoff game! Haha jk, unless...?",
+            "secondLine": new GameText("2|0|Wow!_You_should_go_wishlist_IdleOn_Gardening_Deluxe,_my_next_spinoff_game!_Haha_jk,_unless...?"),
             "thresholds": [
                 25,
                 100,
@@ -2007,11 +2008,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(100, <TaskDescriptionModel>{
-            "name": "Now I Aint Sayin You A...",
-            "description": "Get A Gold Nugget Multi of at least {x.",
-            "x1": "Blank420q",
+            "name": new GameText("Now_I_Aint_Sayin_You_A..."),
+            "description": new GameText("Get_A_Gold_Nugget_Multi_of_at_least_{x."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 You're quite the Digger mate! But u don't hang 'round no broken spade...",
+            "secondLine": new GameText("2|0|You're_quite_the_Digger_mate!_But_u_don't_hang_'round_no_broken_spade..."),
             "thresholds": [
                 10,
                 100,
@@ -2027,11 +2028,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(101, <TaskDescriptionModel>{
-            "name": "Slab of Legend",
-            "description": "Find a total of { items in the Slab.",
-            "x1": "Blank420q",
+            "name": new GameText("Slab_of_Legend"),
+            "description": new GameText("Find_a_total_of_{_items_in_the_Slab."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 You found EVERYTHING! Well, everything until I add more hehe!",
+            "secondLine": new GameText("2|0|You_found_EVERYTHING!_Well,_everything_until_I_add_more_hehe!"),
             "thresholds": [
                 500,
                 600,
@@ -2047,11 +2048,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(102, <TaskDescriptionModel>{
-            "name": "Cracking The Kruk!",
-            "description": "}",
-            "x1": "Defeat the evil KattleKruk Divinity from within his Volcano Defeat Kattlekruk without letting moles heal him more than 5 times Defeat Kattlekruk on 6 players, in order, starting with the 1st Kill Chaotic Kattlekruk. Kill Chaotic Kattlekruk without letting moles heal more than 3 times. Defeat Chaotic Kattlekruk within 30 seconds of entering. Defeat Chaotic Kattlekruk on 7 players, in order from the 1st Defeat Nightmare Kattlekruk, the scariest boss of all time. Defeat Nightmare Kattlekruk before he heals even once from moles Defeat Nightmare Kattlekruk on 10 players, in order from the 1st",
+            "name": new GameText("Cracking_The_Kruk!"),
+            "description": new GameText("}"),
+            "x1": new GameText("Defeat_the_evil_KattleKruk_Divinity_from_within_his_Volcano|Defeat_Kattlekruk_without_letting_moles_heal_him_more_than_5_times|Defeat_Kattlekruk_on_6_players,_in_order,_starting_with_the_1st|Kill_Chaotic_Kattlekruk.|Kill_Chaotic_Kattlekruk_without_letting_moles_heal_more_than_3_times.|Defeat_Chaotic_Kattlekruk_within_30_seconds_of_entering.|Defeat_Chaotic_Kattlekruk_on_7_players,_in_order_from_the_1st|Defeat_Nightmare_Kattlekruk,_the_scariest_boss_of_all_time.|Defeat_Nightmare_Kattlekruk_before_he_heals_even_once_from_moles|Defeat_Nightmare_Kattlekruk_on_10_players,_in_order_from_the_1st"),
             "x2": 10,
-            "secondLine": "2 1 Kattlekruk's demeanor gives you the feeling there are powers greater than the Gods",
+            "secondLine": new GameText("2|1|Kattlekruk's_demeanor_gives_you_the_feeling_there_are_powers_greater_than_the_Gods"),
             "thresholds": [
                 1,
                 1,
@@ -2067,11 +2068,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(103, <TaskDescriptionModel>{
-            "name": "Achievement Promethean",
-            "description": "Complete { Smolderin Plateau achieves, accessed with that button in the top left!",
-            "x1": "Blank420q",
+            "name": new GameText("Achievement_Promethean"),
+            "description": new GameText("Complete_{_Smolderin_Plateau_achieves,_accessed_with_that_button_in_the_top_left!"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 Filler haha",
+            "secondLine": new GameText("2|0|Filler_haha"),
             "thresholds": [
                 5,
                 10,
@@ -2087,11 +2088,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(104, <TaskDescriptionModel>{
-            "name": "Nope",
-            "description": "You have enough daily stuff already. Go do the other world's daily task!",
-            "x1": "Blank420q",
+            "name": new GameText("Nope"),
+            "description": new GameText("You_have_enough_daily_stuff_already._Go_do_the_other_world's_daily_task!"),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69420,
                 undefined,
@@ -2107,11 +2108,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(105, <TaskDescriptionModel>{
-            "name": "Nuh uh",
-            "description": "Seriously, you don't need more daily stuff to do. I wont let you.",
-            "x1": "Blank420q",
+            "name": new GameText("Nuh_uh"),
+            "description": new GameText("Seriously,_you_don't_need_more_daily_stuff_to_do._I_wont_let_you."),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69420,
                 undefined,
@@ -2127,11 +2128,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 4
         }),
         new TaskDescriptionBase(106, <TaskDescriptionModel>{
-            "name": "Crop Numbah",
-            "description": "Have a total of { digits across all crops owned, so 813 apples is +3 digits",
-            "x1": "Blank420q",
+            "name": new GameText("Crop_Numbah"),
+            "description": new GameText("Have_a_total_of_{_digits_across_all_crops_owned,_so_813_apples_is_+3_digits"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 Thats a LOT of crops... yea best I can give is 4 magic beans.",
+            "secondLine": new GameText("2|0|Thats_a_LOT_of_crops..._yea_best_I_can_give_is_4_magic_beans."),
             "thresholds": [
                 30,
                 60,
@@ -2147,11 +2148,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(107, <TaskDescriptionModel>{
-            "name": "OG, Oh Geez",
-            "description": "Overgrow your crops a total of { times.",
-            "x1": "Blank420q",
+            "name": new GameText("OG,_Oh_Geez"),
+            "description": new GameText("Overgrow_your_crops_a_total_of_{_times."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 Oh Geez... you lost so much gains by waiting for 1024x all those times!",
+            "secondLine": new GameText("1|0|Oh_Geez..._you_lost_so_much_gains_by_waiting_for_1024x_all_those_times!"),
             "thresholds": [
                 100,
                 300,
@@ -2167,11 +2168,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(108, <TaskDescriptionModel>{
-            "name": "Peak Sneak",
-            "description": "Have at least one Ninja Twin with a Sneaking LV of {",
-            "x1": "Blank420q",
+            "name": new GameText("Peak_Sneak"),
+            "description": new GameText("Have_at_least_one_Ninja_Twin_with_a_Sneaking_LV_of_{"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 Woah impressive, when did you finish this? I didn't even notice...",
+            "secondLine": new GameText("2|0|Woah_impressive,_when_did_you_finish_this?_I_didn't_even_notice..."),
             "thresholds": [
                 20,
                 30,
@@ -2187,11 +2188,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(109, <TaskDescriptionModel>{
-            "name": "Gold's Charm",
-            "description": "Have the total +LV of all your best Gold Charms in Sneaking add up to {",
-            "x1": "Blank420q",
+            "name": new GameText("Gold's_Charm"),
+            "description": new GameText("Have_the_total_+LV_of_all_your_best_Gold_Charms_in_Sneaking_add_up_to_{"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 All those LVs and you still want more, when will it be enough?",
+            "secondLine": new GameText("1|0|All_those_LVs_and_you_still_want_more,_when_will_it_be_enough?"),
             "thresholds": [
                 20,
                 50,
@@ -2207,11 +2208,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(110, <TaskDescriptionModel>{
-            "name": "Essential Digits",
-            "description": "Have a total of { digits across all essence owned within Summoning.",
-            "x1": "Blank420q",
+            "name": new GameText("Essential_Digits"),
+            "description": new GameText("Have_a_total_of_{_digits_across_all_essence_owned_within_Summoning."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 Essentially speaking, you have a lot of unspent essence.",
+            "secondLine": new GameText("1|0|Essentially_speaking,_you_have_a_lot_of_unspent_essence."),
             "thresholds": [
                 4,
                 10,
@@ -2227,11 +2228,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(111, <TaskDescriptionModel>{
-            "name": "I'll Take It",
-            "description": "Find { items while sneaking around.",
-            "x1": "Blank420q",
+            "name": new GameText("I'll_Take_It"),
+            "description": new GameText("Find_{_items_while_sneaking_around."),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "1 0 You stole all those items. Hope you're proud... oh you are? Well good!",
+            "secondLine": new GameText("1|0|You_stole_all_those_items._Hope_you're_proud..._oh_you_are?_Well_good!"),
             "thresholds": [
                 10,
                 25,
@@ -2247,11 +2248,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(112, <TaskDescriptionModel>{
-            "name": "Pillaging The Emperor!",
-            "description": "}",
-            "x1": "Defeat the Emperor on his own sacred Castle Grounds Reach Showdown 3 by defeating the Emperor twice Defeat the Emperor on 3 players, in order, starting with the 1st Reach Showdown 5 by defeating the Emperor twice. Reach Showdown 10 by defeating the Emperor nine times. Reach Showdown 15 by defeating the Emperor fourteen times. Reach Showdown 21 by defeating the Emperor twenty times Reach Showdown 50 by defeating the Emperor fourty nine times Reach Showdown 75 by defeating the Emperor seventy four times Reach Showdown 100 by defeating the Emperor ninety nine times",
+            "name": new GameText("Pillaging_The_Emperor!"),
+            "description": new GameText("}"),
+            "x1": new GameText("Defeat_the_Emperor_on_his_own_sacred_Castle_Grounds|Reach_Showdown_3_by_defeating_the_Emperor_twice|Defeat_the_Emperor_on_3_players,_in_order,_starting_with_the_1st|Reach_Showdown_5_by_defeating_the_Emperor_twice.|Reach_Showdown_10_by_defeating_the_Emperor_nine_times.|Reach_Showdown_15_by_defeating_the_Emperor_fourteen_times.|Reach_Showdown_21_by_defeating_the_Emperor_twenty_times|Reach_Showdown_50_by_defeating_the_Emperor_fourty_nine_times|Reach_Showdown_75_by_defeating_the_Emperor_seventy_four_times|Reach_Showdown_100_by_defeating_the_Emperor_ninety_nine_times"),
             "x2": 10,
-            "secondLine": "2 1 Kattlekruk's demeanor gives you the feeling there are powers greater than the Gods",
+            "secondLine": new GameText("2|1|Kattlekruk's_demeanor_gives_you_the_feeling_there_are_powers_greater_than_the_Gods"),
             "thresholds": [
                 1,
                 1,
@@ -2267,11 +2268,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(113, <TaskDescriptionModel>{
-            "name": "Achievement Theist",
-            "description": "Complete { Spirited Valley achieves, accessed with that button in the top left!",
-            "x1": "Blank420q",
+            "name": new GameText("Achievement_Theist"),
+            "description": new GameText("Complete_{_Spirited_Valley_achieves,_accessed_with_that_button_in_the_top_left!"),
+            "x1": new GameText("Blank420q"),
             "x2": 10,
-            "secondLine": "2 0 Filler haha",
+            "secondLine": new GameText("2|0|Filler_haha"),
             "thresholds": [
                 5,
                 10,
@@ -2287,11 +2288,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(114, <TaskDescriptionModel>{
-            "name": "Nope",
-            "description": "You have enough daily stuff already. Go do the other world's daily task!",
-            "x1": "Blank420q",
+            "name": new GameText("Nope"),
+            "description": new GameText("You_have_enough_daily_stuff_already._Go_do_the_other_world's_daily_task!"),
+            "x1": new GameText("Blank420q"),
             "x2": 6,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69420,
                 undefined,
@@ -2307,11 +2308,11 @@ export const initTaskDescriptionRepo = () => {
             "group": 5
         }),
         new TaskDescriptionBase(115, <TaskDescriptionModel>{
-            "name": "Nuh uh",
-            "description": "Seriously, you don't need more daily stuff to do. I wont let you.",
-            "x1": "Blank420q",
+            "name": new GameText("Nuh_uh"),
+            "description": new GameText("Seriously,_you_don't_need_more_daily_stuff_to_do._I_wont_let_you."),
+            "x1": new GameText("Blank420q"),
             "x2": 4,
-            "secondLine": "0",
+            "secondLine": new GameText("0"),
             "thresholds": [
                 69420,
                 undefined,
@@ -2325,6 +2326,206 @@ export const initTaskDescriptionRepo = () => {
                 undefined
             ],
             "group": 5
+        }),
+        new TaskDescriptionBase(116, <TaskDescriptionModel>{
+            "name": new GameText("Marathon_Delver"),
+            "description": new GameText("Use_up_{_or_more_Stamina_in_a_single_Spelunking_Delve"),
+            "x1": new GameText("Blank420q"),
+            "x2": 10,
+            "secondLine": new GameText("2|0|Ok,_now_go_use_up_IRL_Stamina_on_a_real_marathon!"),
+            "thresholds": [
+                100,
+                500,
+                3100,
+                8000,
+                20000,
+                40000,
+                80000,
+                150000,
+                250000,
+                500000
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(117, <TaskDescriptionModel>{
+            "name": new GameText("Record_Depths"),
+            "description": new GameText("Have_a_total_Best_Depth_of_{_across_all_tunnels,_including_Manic_Mode!"),
+            "x1": new GameText("Blank420q"),
+            "x2": 10,
+            "secondLine": new GameText("2|0|Quit_while_you're_ahead..._or,_below?_I_guess?"),
+            "thresholds": [
+                50,
+                300,
+                1000,
+                2500,
+                5000,
+                10000,
+                25000,
+                50000,
+                100000,
+                10000
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(118, <TaskDescriptionModel>{
+            "name": new GameText("Minehead_1HKO"),
+            "description": new GameText("Deal_{_Damage_in_a_single_round_of_Minehead's_Depth_Charge!"),
+            "x1": new GameText("Blank420q"),
+            "x2": 10,
+            "secondLine": new GameText("1|0|Aw_shucks,_I_knew_you_liked_minehead_all_along!"),
+            "thresholds": [
+                5000,
+                20000,
+                100000,
+                500000,
+                2500000,
+                10000000,
+                50000000,
+                250000000,
+                1000000000,
+                2000000000
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(119, <TaskDescriptionModel>{
+            "name": new GameText("Smarti_Sushi"),
+            "description": new GameText("Reach_a_total_Knowledge_LV_across_all_your_Sushi_of_{"),
+            "x1": new GameText("Blank420q"),
+            "x2": 10,
+            "secondLine": new GameText("2|0|It's_not_real_knowledge_ya_know,_it's_just_pixellated_sushi."),
+            "thresholds": [
+                100,
+                200,
+                300,
+                500,
+                750,
+                1000,
+                1300,
+                1600,
+                2000,
+                2500
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(120, <TaskDescriptionModel>{
+            "name": new GameText("Undisclosed_Task"),
+            "description": new GameText("To_be_revealed_in_World_7_Part_3!"),
+            "x1": new GameText("Blank420q"),
+            "x2": 10,
+            "secondLine": new GameText("1|0|Essentially_speaking,_you_have_a_lot_of_unspent_essence."),
+            "thresholds": [
+                4,
+                10,
+                15,
+                20,
+                30,
+                45,
+                60,
+                80,
+                100,
+                125
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(121, <TaskDescriptionModel>{
+            "name": new GameText("Undisclosed_Task"),
+            "description": new GameText("To_be_revealed_in_World_7_Part_3!"),
+            "x1": new GameText("Blank420q"),
+            "x2": 10,
+            "secondLine": new GameText("1|0|You_stole_all_those_items._Hope_you're_proud..._oh_you_are?_Well_good!"),
+            "thresholds": [
+                10,
+                25,
+                100,
+                250,
+                500,
+                1000,
+                2000,
+                3500,
+                7500,
+                15000
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(122, <TaskDescriptionModel>{
+            "name": new GameText("Sinking_the_Nautilus!"),
+            "description": new GameText("}"),
+            "x1": new GameText("Defeat_the_World_7_boss!|Reach_Showdown_3_by_defeating_the_Emperor_twice|Defeat_the_Emperor_on_3_players,_in_order,_starting_with_the_1st|Reach_Showdown_5_by_defeating_the_Emperor_twice.|Reach_Showdown_10_by_defeating_the_Emperor_nine_times.|Reach_Showdown_15_by_defeating_the_Emperor_fourteen_times.|Reach_Showdown_21_by_defeating_the_Emperor_twenty_times|Reach_Showdown_50_by_defeating_the_Emperor_fourty_nine_times|Reach_Showdown_75_by_defeating_the_Emperor_seventy_four_times|Reach_Showdown_100_by_defeating_the_Emperor_ninety_nine_times"),
+            "x2": 10,
+            "secondLine": new GameText("2|1|Kattlekruk's_demeanor_gives_you_the_feeling_there_are_powers_greater_than_the_Gods"),
+            "thresholds": [
+                1,
+                1,
+                3,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(123, <TaskDescriptionModel>{
+            "name": new GameText("Achievement_Diver"),
+            "description": new GameText("Complete_{_Shimmerfin_Achievements,_not_that_you_can_yet!"),
+            "x1": new GameText("Blank420q"),
+            "x2": 10,
+            "secondLine": new GameText("2|0|Filler_haha"),
+            "thresholds": [
+                5,
+                10,
+                15,
+                20,
+                25,
+                30,
+                40,
+                50,
+                60,
+                70
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(124, <TaskDescriptionModel>{
+            "name": new GameText("Nope"),
+            "description": new GameText("You_have_enough_daily_stuff_already._Go_do_the_other_world's_daily_task!"),
+            "x1": new GameText("Blank420q"),
+            "x2": 6,
+            "secondLine": new GameText("0"),
+            "thresholds": [
+                69420,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined
+            ],
+            "group": 6
+        }),
+        new TaskDescriptionBase(125, <TaskDescriptionModel>{
+            "name": new GameText("Nuh_uh"),
+            "description": new GameText("Seriously,_you_don't_need_more_daily_stuff_to_do._I_wont_let_you."),
+            "x1": new GameText("Blank420q"),
+            "x2": 4,
+            "secondLine": new GameText("0"),
+            "thresholds": [
+                69420,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined
+            ],
+            "group": 6
         })    
 ]
 }

@@ -1,6 +1,6 @@
 # Summoning
 
-68 rules, rewritten from the game bundle.
+70 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -55,6 +55,8 @@
 - [RooShinyLuck](#rooshinyluck)
 - [RooShinyMulti](#rooshinymulti)
 - [RooTarOwned](#rootarowned)
+- [SpikePlacementDMG](#spikeplacementdmg)
+- [SummEXPgain](#summexpgain)
 - [SummUpgBonus](#summupgbonus)
 - [SummVictories](#summvictories)
 - [TomeBonus](#tomebonus)
@@ -996,6 +998,54 @@ min(
 ```
 
 **Uses:** `Summoning`  
+
+### SpikePlacementDMG
+
+```python
+(
+    Summoning("SummUpgBonus", 15, 0)
+    + Summoning("UnitDMG", -1, 0)
+    * (Summoning("SummUpgBonus", 68, 0) / 100)
+)
+    * (1 + Summoning("SummUpgBonus", 77, 0) / 100)
+```
+
+**Uses:** `Summoning`  
+
+### SummEXPgain
+
+```python
+max(1, getbonus2(1, 596, -1))
+    * SkillStats("AllSkillxpMULTI")
+    * (
+        1
+        + (
+            cache.DNSM.AlchVials["6SummEXP"]
+            + 3 * RunCodeOfTypeXforThingY("CardLv", "w6b1")
+            + MealBonus("zSummonExp")
+            + MainframeBonus(16)
+            + Summoning("VaultUpgBonus", 84, 0)
+        ) / 100
+    )
+    * (1 + ArcadeBonus(53 = +{% Summon XP multi) / 100)
+    * (1 + Companions(121 = Lampar))
+    * (
+        1
+        + (
+            Breeding("ShinyBonusS", "Nah", 25, -1)
+            + 25 * RiftStuff("RiftSkillBonus,17", 0)
+            + StampBonus("SummonExp")
+            + cache.DNSM.StarSigns[77]
+            + GuildBonuses(14 = Skilley Skillet)
+            + Summoning("VotingBonusz", 28, 0)
+        ) / 100
+    )
+```
+
+**Uses:** `ArcadeBonus`, `Breeding`, `Companions`, `GuildBonuses`, `MainframeBonus`, `MealBonus`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `SkillStats`, `StampBonus`, `Summoning`, `getbonus2`  
+**Reads:** `DNSM`  
+
+**Follows on to:** [AllSkillxpMULTI](SkillStats.md#allskillxpmulti)
 
 ### SummUpgBonus
 

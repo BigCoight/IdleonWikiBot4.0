@@ -1,9 +1,12 @@
+import { GameText } from './gameText';
+
 export interface TomeModel {
-    name: string,
+    name: GameText,
     keyQuantity: number,
-    scaling: string,
+    scaling?: GameText,
+    scalingId?: number,
     totalValue: number,
     decimalDisplay?: number,
-    description?: string,
+    description?: GameText,
     uiPosition?: number
 }

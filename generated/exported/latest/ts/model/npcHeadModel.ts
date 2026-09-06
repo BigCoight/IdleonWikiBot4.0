@@ -4,6 +4,5 @@ export interface NpcHeadModel {
     kind?: string,
     birthWeight?: number,
     starSign?: string,
-    mothersMaidenName?: string,
-    rolled?: boolean
+    mothersMaidenName?: string
 }

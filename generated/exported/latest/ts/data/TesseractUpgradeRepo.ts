@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { TieredUpgradeModel } from '../model/tieredUpgradeModel';
 
 export class TieredUpgradeBase { constructor(public index: number, public data: TieredUpgradeModel) { } }
@@ -7,7 +8,7 @@ export class TieredUpgradeBase { constructor(public index: number, public data: 
 export const initTesseractUpgradeRepo = () => {
     return [    
         new TieredUpgradeBase(0, <TieredUpgradeModel>{
-            "name": "Arcanist Damage",
+            "name": new GameText("Arcanist_Damage"),
             "baseCost": 8,
             "costScaling": 1.08,
             "x1": 0,
@@ -16,11 +17,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 0,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Arcanist Form",
+            "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(1, <TieredUpgradeModel>{
-            "name": "Arcanist Accuracy",
+            "name": new GameText("Arcanist_Accuracy"),
             "baseCost": 8,
             "costScaling": 1.1,
             "x1": 0,
@@ -29,11 +30,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 1,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Arcanist Form",
+            "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(2, <TieredUpgradeModel>{
-            "name": "Arcanist Defence",
+            "name": new GameText("Arcanist_Defence"),
             "baseCost": 9,
             "costScaling": 1.12,
             "x1": 0,
@@ -42,11 +43,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 5,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Arcanist Form",
+            "description": new GameText("+{_Base_Defence_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(3, <TieredUpgradeModel>{
-            "name": "The Prisma Bubble is Real",
+            "name": new GameText("The_Prisma_Bubble_is_Real"),
             "baseCost": 10,
             "costScaling": 1.07,
             "x1": 0,
@@ -55,11 +56,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 10,
             "x2": 0,
             "x3": 0,
-            "description": "While in Arcanist Form, 1 in $ mobs drop Prisma Bubbles",
+            "description": new GameText("While_in_Arcanist_Form,_1_in_$_mobs_drop_Prisma_Bubbles"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(4, <TieredUpgradeModel>{
-            "name": "Arcanist Cataclysm",
+            "name": new GameText("Arcanist_Cataclysm"),
             "baseCost": 1000,
             "costScaling": 1.15,
             "x1": 0,
@@ -68,11 +69,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 25,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Arcanist Form",
+            "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(5, <TieredUpgradeModel>{
-            "name": "Wand Drops",
+            "name": new GameText("Wand_Drops"),
             "baseCost": 50,
             "costScaling": 1.2,
             "x1": 0,
@@ -81,11 +82,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 40,
             "x2": 0,
             "x3": 0,
-            "description": "Mobs can drop Arcanist Weapons up to {% Quality",
+            "description": new GameText("Mobs_can_drop_Arcanist_Weapons_up_to_{%_Quality"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(6, <TieredUpgradeModel>{
-            "name": "Arcanist Damage II",
+            "name": new GameText("Arcanist_Damage_II"),
             "baseCost": 25,
             "costScaling": 1.11,
             "x1": 0,
@@ -94,11 +95,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 70,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Arcanist Form",
+            "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(7, <TieredUpgradeModel>{
-            "name": "Tenteyecle Nostalgia",
+            "name": new GameText("Tenteyecle_Nostalgia"),
             "baseCost": 50,
             "costScaling": 1.27,
             "x1": 0,
@@ -107,11 +108,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 75,
             "x2": 0,
             "x3": 0,
-            "description": "Tenteyecle now works again, but only has a $% chance",
+            "description": new GameText("Tenteyecle_now_works_again,_but_only_has_a_$%_chance"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(8, <TieredUpgradeModel>{
-            "name": "Arcanist Crits",
+            "name": new GameText("Arcanist_Crits"),
             "baseCost": 70,
             "costScaling": 1.4,
             "x1": 0,
@@ -120,11 +121,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 105,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Critical Hit chance in Arcanist Form",
+            "description": new GameText("+{%_Critical_Hit_chance_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(9, <TieredUpgradeModel>{
-            "name": "Arcanist Accuracy II",
+            "name": new GameText("Arcanist_Accuracy_II"),
             "baseCost": 100,
             "costScaling": 1.12,
             "x1": 0,
@@ -133,11 +134,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 120,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Arcanist Form",
+            "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(10, <TieredUpgradeModel>{
-            "name": "World Ender",
+            "name": new GameText("World_Ender"),
             "baseCost": 1000,
             "costScaling": 1.25,
             "x1": 0,
@@ -146,11 +147,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 130,
             "x2": 0,
             "x3": 0,
-            "description": "Defeating the World Boss now unlocks the next world",
+            "description": new GameText("Defeating_the_World_Boss_now_unlocks_the_next_world"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(11, <TieredUpgradeModel>{
-            "name": "Arcanist Defence II",
+            "name": new GameText("Arcanist_Defence_II"),
             "baseCost": 150,
             "costScaling": 1.15,
             "x1": 1,
@@ -159,11 +160,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 160,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Arcanist Form",
+            "description": new GameText("+{_Base_Defence_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(12, <TieredUpgradeModel>{
-            "name": "Singulon Hoarding",
+            "name": new GameText("Singulon_Hoarding"),
             "baseCost": 200,
             "costScaling": 1.16,
             "x1": 1,
@@ -172,11 +173,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 190,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Arcanist Damage per POW 10 Purple Tachyon owned",
+            "description": new GameText("+{%_Arcanist_Damage_per_POW_10_Purple_Tachyon_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(13, <TieredUpgradeModel>{
-            "name": "Arcane Charging",
+            "name": new GameText("Arcane_Charging"),
             "baseCost": 350,
             "costScaling": 1.35,
             "x1": 1,
@@ -185,11 +186,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 220,
             "x2": 0,
             "x3": 0,
-            "description": "Arcane Crystals take $ kills to charge instead of 200",
+            "description": new GameText("Arcane_Crystals_take_$_kills_to_charge_instead_of_200"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(14, <TieredUpgradeModel>{
-            "name": "Arcanist Supercharge",
+            "name": new GameText("Arcanist_Supercharge"),
             "baseCost": 500,
             "costScaling": 1.25,
             "x1": 1,
@@ -198,11 +199,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 250,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Critical Damage in Arcanist Form",
+            "description": new GameText("+{%_Critical_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(15, <TieredUpgradeModel>{
-            "name": "Arcanist Damage III",
+            "name": new GameText("Arcanist_Damage_III"),
             "baseCost": 800,
             "costScaling": 1.11,
             "x1": 2,
@@ -211,11 +212,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 290,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Arcanist Form",
+            "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(16, <TieredUpgradeModel>{
-            "name": "Spheres of Gold",
+            "name": new GameText("Spheres_of_Gold"),
             "baseCost": 1200,
             "costScaling": 5,
             "x1": 1,
@@ -224,11 +225,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 330,
             "x2": 0,
             "x3": 0,
-            "description": "+{% extra Gold Balls earned in the Arcade",
+            "description": new GameText("+{%_extra_Gold_Balls_earned_in_the_Arcade"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(17, <TieredUpgradeModel>{
-            "name": "Ripple in Spacetime",
+            "name": new GameText("Ripple_in_Spacetime"),
             "baseCost": 1550,
             "costScaling": 1.23,
             "x1": 1,
@@ -237,11 +238,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 375,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Extra Tachyons",
+            "description": new GameText("+{%_Extra_Tachyons"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(18, <TieredUpgradeModel>{
-            "name": "Parallel Statues",
+            "name": new GameText("Parallel_Statues"),
             "baseCost": 2000,
             "costScaling": 1.55,
             "x1": 2,
@@ -250,11 +251,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 415,
             "x2": 0,
             "x3": 0,
-            "description": "{% chance for Statues to drop with 2x Quantity",
+            "description": new GameText("{%_chance_for_Statues_to_drop_with_2x_Quantity"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(19, <TieredUpgradeModel>{
-            "name": "Arcanist Accuracy III",
+            "name": new GameText("Arcanist_Accuracy_III"),
             "baseCost": 3500,
             "costScaling": 1.13,
             "x1": 2,
@@ -263,11 +264,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 460,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Arcanist Form",
+            "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(20, <TieredUpgradeModel>{
-            "name": "Arcane Basics",
+            "name": new GameText("Arcane_Basics"),
             "baseCost": 10000,
             "costScaling": 1.07,
             "x1": 2,
@@ -276,11 +277,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 510,
             "x2": 0,
             "x3": 0,
-            "description": "Basic attacks now do Arcane damage",
+            "description": new GameText("Basic_attacks_now_do_Arcane_damage"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(21, <TieredUpgradeModel>{
-            "name": "Fastcasting",
+            "name": new GameText("Fastcasting"),
             "baseCost": 5800,
             "costScaling": 1.15,
             "x1": 2,
@@ -289,11 +290,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 560,
             "x2": 0,
             "x3": 0,
-            "description": "+{% faster Attack Speed while in Arcanist Form",
+            "description": new GameText("+{%_faster_Attack_Speed_while_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(22, <TieredUpgradeModel>{
-            "name": "Arcanist of All Trades",
+            "name": new GameText("Arcanist_of_All_Trades"),
             "baseCost": 6250,
             "costScaling": 1.18,
             "x1": 1,
@@ -302,11 +303,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 610,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Defence and Accuracy in Arcanist Form",
+            "description": new GameText("+{%_Defence_and_Accuracy_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(23, <TieredUpgradeModel>{
-            "name": "Ring Drops",
+            "name": new GameText("Ring_Drops"),
             "baseCost": 7500,
             "costScaling": 1.2,
             "x1": 3,
@@ -315,11 +316,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 670,
             "x2": 0,
             "x3": 0,
-            "description": "Mobs can drop Arcanist Rings up to {% Quality",
+            "description": new GameText("Mobs_can_drop_Arcanist_Rings_up_to_{%_Quality"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(24, <TieredUpgradeModel>{
-            "name": "Arcanist Cataclysm II",
+            "name": new GameText("Arcanist_Cataclysm_II"),
             "baseCost": 8000,
             "costScaling": 1.21,
             "x1": 1,
@@ -328,11 +329,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 735,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Arcanist Form",
+            "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(25, <TieredUpgradeModel>{
-            "name": "Ethereal Opals",
+            "name": new GameText("Ethereal_Opals"),
             "baseCost": 8500,
             "costScaling": 1.8,
             "x1": 2,
@@ -341,11 +342,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 800,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Opals to give to villagers",
+            "description": new GameText("+{_Opals_to_give_to_villagers"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(26, <TieredUpgradeModel>{
-            "name": "Inviting a Plus One",
+            "name": new GameText("Inviting_a_Plus_One"),
             "baseCost": 5000,
             "costScaling": 1.15,
             "x1": 3,
@@ -354,11 +355,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 890,
             "x2": 0,
             "x3": 0,
-            "description": "+{% chance for crystals to spawn +1 more Arcane Mob",
+            "description": new GameText("+{%_chance_for_crystals_to_spawn_+1_more_Arcane_Mob"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(27, <TieredUpgradeModel>{
-            "name": "Doubulon Hoarding",
+            "name": new GameText("Doubulon_Hoarding"),
             "baseCost": 11000,
             "costScaling": 1.28,
             "x1": 0,
@@ -367,11 +368,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 990,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Arcanist Accuracy per POW 10 Brown Tachyons owned",
+            "description": new GameText("+{%_Arcanist_Accuracy_per_POW_10_Brown_Tachyons_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(28, <TieredUpgradeModel>{
-            "name": "Jewel of Deadly Wrath",
+            "name": new GameText("Jewel_of_Deadly_Wrath"),
             "baseCost": 50000,
             "costScaling": 1.2,
             "x1": 3,
@@ -380,11 +381,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 1050,
             "x2": 0,
             "x3": 0,
-            "description": "Permanently unlocks a new Jewel in the Lab",
+            "description": new GameText("Permanently_unlocks_a_new_Jewel_in_the_Lab"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(29, <TieredUpgradeModel>{
-            "name": "Arcanist Defence III",
+            "name": new GameText("Arcanist_Defence_III"),
             "baseCost": 13900,
             "costScaling": 1.16,
             "x1": 2,
@@ -393,11 +394,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 1150,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Arcanist Form",
+            "description": new GameText("+{_Base_Defence_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(30, <TieredUpgradeModel>{
-            "name": "Parallel Golden Food",
+            "name": new GameText("Parallel_Golden_Food"),
             "baseCost": 7000,
             "costScaling": 1.55,
             "x1": 3,
@@ -406,11 +407,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 1250,
             "x2": 0,
             "x3": 0,
-            "description": "{% chance for Golden Food to drop with 2x Quantity",
+            "description": new GameText("{%_chance_for_Golden_Food_to_drop_with_2x_Quantity"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(31, <TieredUpgradeModel>{
-            "name": "Arcanist Cataclysm III",
+            "name": new GameText("Arcanist_Cataclysm_III"),
             "baseCost": 14500,
             "costScaling": 1.15,
             "x1": 2,
@@ -419,11 +420,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 1350,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Arcanist Form",
+            "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(32, <TieredUpgradeModel>{
-            "name": "Villager Indoctrination",
+            "name": new GameText("Villager_Indoctrination"),
             "baseCost": 16500,
             "costScaling": 1.16,
             "x1": 3,
@@ -432,11 +433,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 1500,
             "x2": 0,
             "x3": 0,
-            "description": "}x Villager EXP gain in World 5",
+            "description": new GameText("}x_Villager_EXP_gain_in_World_5"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(33, <TieredUpgradeModel>{
-            "name": "My Talents, and Mine Alone",
+            "name": new GameText("My_Talents,_and_Mine_Alone"),
             "baseCost": 9000,
             "costScaling": 1.11,
             "x1": 3,
@@ -445,11 +446,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 1650,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent PTS for the Arcane Cultist class only",
+            "description": new GameText("+{_Talent_PTS_for_the_Arcane_Cultist_class_only"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(34, <TieredUpgradeModel>{
-            "name": "Verdon Hoarding",
+            "name": new GameText("Verdon_Hoarding"),
             "baseCost": 19750,
             "costScaling": 1.26,
             "x1": 1,
@@ -458,11 +459,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 1800,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Extra Tachyon per POW 10 Green Tachyons owned",
+            "description": new GameText("+{%_Extra_Tachyon_per_POW_10_Green_Tachyons_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(35, <TieredUpgradeModel>{
-            "name": "Jewel of the North Winds",
+            "name": new GameText("Jewel_of_the_North_Winds"),
             "baseCost": 200000,
             "costScaling": 1.07,
             "x1": 3,
@@ -471,11 +472,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 2000,
             "x2": 0,
             "x3": 0,
-            "description": "Permanently unlocks a new Jewel in the Lab",
+            "description": new GameText("Permanently_unlocks_a_new_Jewel_in_the_Lab"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(36, <TieredUpgradeModel>{
-            "name": "Arcanist Damage IV",
+            "name": new GameText("Arcanist_Damage_IV"),
             "baseCost": 14000,
             "costScaling": 1.04,
             "x1": 3,
@@ -484,11 +485,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 2050,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Arcanist Form",
+            "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(37, <TieredUpgradeModel>{
-            "name": "Eternal Stream",
+            "name": new GameText("Eternal_Stream"),
             "baseCost": 20000,
             "costScaling": 1.35,
             "x1": 4,
@@ -497,11 +498,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 2350,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher Equinox Bar Fill Rate",
+            "description": new GameText("}x_higher_Equinox_Bar_Fill_Rate"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(38, <TieredUpgradeModel>{
-            "name": "Arcanist Accuracy IV",
+            "name": new GameText("Arcanist_Accuracy_IV"),
             "baseCost": 30000,
             "costScaling": 1.08,
             "x1": 3,
@@ -510,11 +511,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 2600,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Arcanist Form",
+            "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(39, <TieredUpgradeModel>{
-            "name": "Fractal Tesseract",
+            "name": new GameText("Fractal_Tesseract"),
             "baseCost": 40000,
             "costScaling": 2.35,
             "x1": 4,
@@ -523,11 +524,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 2750,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from most Tesseract upgrades",
+            "description": new GameText("}x_higher_bonuses_from_most_Tesseract_upgrades"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(40, <TieredUpgradeModel>{
-            "name": "Astrology Cultism",
+            "name": new GameText("Astrology_Cultism"),
             "baseCost": 50000,
             "costScaling": 150,
             "x1": 4,
@@ -536,11 +537,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 2850,
             "x2": 0,
             "x3": 0,
-            "description": "Seraph Cosmos's multiplier is now $x instead of 1.10x",
+            "description": new GameText("Seraph_Cosmos's_multiplier_is_now_$x_instead_of_1.10x"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(41, <TieredUpgradeModel>{
-            "name": "Bludon Hoarding",
+            "name": new GameText("Bludon_Hoarding"),
             "baseCost": 57000,
             "costScaling": 1.25,
             "x1": 2,
@@ -549,11 +550,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 3000,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Arcanist DEF per POW 10 Red Tachyons owned",
+            "description": new GameText("+{%_Arcanist_DEF_per_POW_10_Red_Tachyons_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(42, <TieredUpgradeModel>{
-            "name": "Arcanist Cataclysm IV",
+            "name": new GameText("Arcanist_Cataclysm_IV"),
             "baseCost": 63000,
             "costScaling": 1.17,
             "x1": 3,
@@ -562,11 +563,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 3350,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Arcanist Form",
+            "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(43, <TieredUpgradeModel>{
-            "name": "Jewel of Eternal Energy",
+            "name": new GameText("Jewel_of_Eternal_Energy"),
             "baseCost": 1500000,
             "costScaling": 1.09,
             "x1": 4,
@@ -575,11 +576,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 3700,
             "x2": 0,
             "x3": 0,
-            "description": "Permanently unlocks a new Jewel in the Lab",
+            "description": new GameText("Permanently_unlocks_a_new_Jewel_in_the_Lab"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(44, <TieredUpgradeModel>{
-            "name": "Arcanist of All Trades II",
+            "name": new GameText("Arcanist_of_All_Trades_II"),
             "baseCost": 85000,
             "costScaling": 1.22,
             "x1": 3,
@@ -588,11 +589,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 3850,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Defence and Accuracy in Arcanist Form",
+            "description": new GameText("+{%_Defence_and_Accuracy_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(45, <TieredUpgradeModel>{
-            "name": "Pinnacle of Prisma",
+            "name": new GameText("Pinnacle_of_Prisma"),
             "baseCost": 10000,
             "costScaling": 40,
             "x1": 5,
@@ -601,11 +602,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 4000,
             "x2": 0,
             "x3": 0,
-            "description": "Prisma Bubbles give $x higher bonuses instead of 2.00x",
+            "description": new GameText("Prisma_Bubbles_give_$x_higher_bonuses_instead_of_2.00x"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(46, <TieredUpgradeModel>{
-            "name": "Arcanist Defence IV",
+            "name": new GameText("Arcanist_Defence_IV"),
             "baseCost": 120000,
             "costScaling": 1.15,
             "x1": 4,
@@ -614,11 +615,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 4300,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Defence in Arcanist Form",
+            "description": new GameText("+{_Base_Defence_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(47, <TieredUpgradeModel>{
-            "name": "Gambit Grandmaster",
+            "name": new GameText("Gambit_Grandmaster"),
             "baseCost": 150000,
             "costScaling": 1.25,
             "x1": 4,
@@ -627,11 +628,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 4600,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher total PTS in the Gambit Cavern",
+            "description": new GameText("}x_higher_total_PTS_in_the_Gambit_Cavern"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(48, <TieredUpgradeModel>{
-            "name": "Vicar of the Emperor",
+            "name": new GameText("Vicar_of_the_Emperor"),
             "baseCost": 50000,
             "costScaling": 4.5,
             "x1": 5,
@@ -640,11 +641,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 4900,
             "x2": 0,
             "x3": 0,
-            "description": "All bonuses from defeating The Emperor are }x higher",
+            "description": new GameText("All_bonuses_from_defeating_The_Emperor_are_}x_higher"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(49, <TieredUpgradeModel>{
-            "name": "Massivon Hoarding",
+            "name": new GameText("Massivon_Hoarding"),
             "baseCost": 300000,
             "costScaling": 1.35,
             "x1": 3,
@@ -653,11 +654,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 5100,
             "x2": 0,
             "x3": 0,
-            "description": "+{% cheaper upgrades per POW 10 Silver Tachyons owned",
+            "description": new GameText("+{%_cheaper_upgrades_per_POW_10_Silver_Tachyons_owned"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(50, <TieredUpgradeModel>{
-            "name": "Arcanist Damage V",
+            "name": new GameText("Arcanist_Damage_V"),
             "baseCost": 500000,
             "costScaling": 1.14,
             "x1": 4,
@@ -666,11 +667,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 5400,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage in Arcanist Form",
+            "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(51, <TieredUpgradeModel>{
-            "name": "Drop Rate Crossfire",
+            "name": new GameText("Drop_Rate_Crossfire"),
             "baseCost": 600000,
             "costScaling": 1.5,
             "x1": 4,
@@ -679,11 +680,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 5700,
             "x2": 0,
             "x3": 0,
-            "description": "{% of your Drop Rate affects Prisma Bubble drop chance",
+            "description": new GameText("{%_of_your_Drop_Rate_affects_Prisma_Bubble_drop_chance"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(52, <TieredUpgradeModel>{
-            "name": "Arcanist Accuracy V",
+            "name": new GameText("Arcanist_Accuracy_V"),
             "baseCost": 750000,
             "costScaling": 1.15,
             "x1": 4,
@@ -692,11 +693,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 5900,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Accuracy in Arcanist Form",
+            "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(53, <TieredUpgradeModel>{
-            "name": "Arcanist Cataclysm V",
+            "name": new GameText("Arcanist_Cataclysm_V"),
             "baseCost": 950000,
             "costScaling": 1.17,
             "x1": 5,
@@ -705,11 +706,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 6200,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage in Arcanist Form",
+            "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(54, <TieredUpgradeModel>{
-            "name": "Endless Reductions",
+            "name": new GameText("Endless_Reductions"),
             "baseCost": 1200000,
             "costScaling": 1.8,
             "x1": 5,
@@ -718,11 +719,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 6500,
             "x2": 0,
             "x3": 0,
-            "description": "+{% cheaper Summoning upgrades per Endless Mode Victory",
+            "description": new GameText("+{%_cheaper_Summoning_upgrades_per_Endless_Mode_Victory"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(55, <TieredUpgradeModel>{
-            "name": "Arcanist of All Trades III",
+            "name": new GameText("Arcanist_of_All_Trades_III"),
             "baseCost": 1500000,
             "costScaling": 1.35,
             "x1": 5,
@@ -731,11 +732,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 6750,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Defence and Accuracy in Arcanist Form",
+            "description": new GameText("+{%_Defence_and_Accuracy_in_Arcanist_Form"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(56, <TieredUpgradeModel>{
-            "name": "Aurion Hoarding",
+            "name": new GameText("Aurion_Hoarding"),
             "baseCost": 2000000,
             "costScaling": 1.8,
             "x1": 4,
@@ -744,11 +745,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 7000,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Extra Tachyons per POW 10 Gold Tachyons owned",
+            "description": new GameText("+{%_Extra_Tachyons_per_POW_10_Gold_Tachyons_owned"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(57, <TieredUpgradeModel>{
-            "name": "Universe Talent",
+            "name": new GameText("Universe_Talent"),
             "baseCost": 3000000,
             "costScaling": 500,
             "x1": 5,
@@ -757,11 +758,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 7300,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent LVs for all characters, always!",
+            "description": new GameText("+{_Talent_LVs_for_all_characters,_always!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(58, <TieredUpgradeModel>{
-            "name": "Beyond All Limits",
+            "name": new GameText("Beyond_All_Limits"),
             "baseCost": 5000000,
             "costScaling": 200,
             "x1": 5,
@@ -770,11 +771,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 7600,
             "x2": 0,
             "x3": 0,
-            "description": "The max Arcane Crystal bonus is +$x higher",
+            "description": new GameText("The_max_Arcane_Crystal_bonus_is_+$x_higher"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(59, <TieredUpgradeModel>{
-            "name": "Boundless Energy",
+            "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
             "x1": 1,
@@ -783,11 +784,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 7800,
             "x2": 0,
             "x3": 0,
-            "description": "These pages are missing...",
+            "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(60, <TieredUpgradeModel>{
-            "name": "Boundless Energy",
+            "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
             "x1": 1,
@@ -796,11 +797,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 8200,
             "x2": 0,
             "x3": 0,
-            "description": "These pages are missing...",
+            "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(61, <TieredUpgradeModel>{
-            "name": "Boundless Energy",
+            "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
             "x1": 1,
@@ -809,11 +810,11 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 8500,
             "x2": 0,
             "x3": 0,
-            "description": "These pages are missing...",
+            "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(62, <TieredUpgradeModel>{
-            "name": "Boundless Energy",
+            "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
             "x1": 1,
@@ -822,7 +823,7 @@ export const initTesseractUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "These pages are missing...",
+            "description": new GameText("These_pages_are_missing..."),
             "hasTooltip": false
         })    
 ]

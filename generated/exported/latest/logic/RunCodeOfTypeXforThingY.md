@@ -1,6 +1,6 @@
 # RunCodeOfTypeXforThingY
 
-17 rules, rewritten from the game bundle.
+18 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -23,6 +23,7 @@
 - [ShopQtyBonus](#shopqtybonus)
 - [Stat2num](#stat2num)
 - [TalentBannedforAllLV](#talentbannedforalllv)
+- [WhatPetComingFromBoxVisual](#whatpetcomingfromboxvisual)
 
 ---
 
@@ -164,6 +165,8 @@ return if cache.DNSM.Chnc2HarvDN >= 0.25
 
 **Uses:** `SkillStats`, `Spelunk`  
 **Reads:** `AFKtarget`, `DummyNumbersStatManager`, `MonsterDefinitionsGET`, `OtherPlayers`, `UserInfo`  
+
+**Follows on to:** [CatchingEfficiency](SkillStats.md#catchingefficiency)
 
 ### IsRGsuperAllowed
 
@@ -371,6 +374,8 @@ else:
 **Uses:** `ArbitraryCode`  
 **Reads:** `AFKtarget`, `CustomMaps`, `DNSM`, `MonsterDefinitionsGET`  
 
+**Follows on to:** [CatchProwess](ArbitraryCode.md#catchprowess), [ChopProwess](ArbitraryCode.md#chopprowess), [FishProwess](ArbitraryCode.md#fishprowess), [MiningProwess](ArbitraryCode.md#miningprowess)
+
 ### SellPrice
 
 **Inputs:** `t`
@@ -434,3 +439,122 @@ return cache.DNSM.S2Nz3
 ```python
 if t >= 49 and t <= 59 or t == 149 or t == 374 or t == 539 or t == 505 or t > 614 then 1 else 0
 ```
+
+### WhatPetComingFromBoxVisual
+
+**Inputs:** `t`
+
+```python
+if t == 0
+    then (
+        r = cache.DNSM, s = randomFloat(), r.PetViz29 = s,
+        if cache.DNSM.PetViz29 < 0.002
+        then randomInt(
+            floor(PetSetInfo(999, 0)),
+            round(PetSetInfo(999, 2))
+        )
+        else if cache.DNSM.PetViz29 < 0.01
+        then randomInt(
+            floor(PetSetInfo(999, 3)),
+            round(PetSetInfo(999, 3) + -1)
+        )
+        else if cache.DNSM.PetViz29 < 0.05
+        then randomInt(
+            floor(PetSetInfo(999, 4)),
+            round(PetSetInfo(999, 4) + -2)
+        )
+        else if cache.DNSM.PetViz29 < 0.2
+        then randomInt(
+            floor(PetSetInfo(999, 5)),
+            round(PetSetInfo(999, 5) + -2)
+        )
+        else randomInt(
+            floor(PetSetInfo(999, 6)),
+            round(PetSetInfo(999, 6) + -2)
+        )
+    ) else if t == 1
+    then (
+        r = cache.DNSM, s = randomFloat(), r.PetViz29 = s,
+        if cache.DNSM.PetViz29 < 0.006
+        then randomInt(
+            floor(PetSetInfo(999, 0)),
+            round(PetSetInfo(999, 2))
+        )
+        else if cache.DNSM.PetViz29 < 0.02
+        then randomInt(
+            floor(PetSetInfo(999, 3)),
+            round(PetSetInfo(999, 3) + -1)
+        )
+        else if cache.DNSM.PetViz29 < 0.1
+        then randomInt(
+            floor(PetSetInfo(999, 4)),
+            round(PetSetInfo(999, 4) + -2)
+        )
+        else if cache.DNSM.PetViz29 < 0.35
+        then randomInt(
+            floor(PetSetInfo(999, 5)),
+            round(PetSetInfo(999, 5) + -2)
+        )
+        else randomInt(
+            floor(PetSetInfo(999, 6)),
+            round(PetSetInfo(999, 6) + -2)
+        )
+    ) else if t == 2
+    then (
+        r = cache.DNSM, s = randomFloat(), r.PetViz29 = s,
+        if cache.DNSM.PetViz29 < 0.014
+        then randomInt(
+            floor(PetSetInfo(999, 0)),
+            round(PetSetInfo(999, 2))
+        )
+        else if cache.DNSM.PetViz29 < 0.039
+        then randomInt(
+            floor(PetSetInfo(999, 3)),
+            round(PetSetInfo(999, 3) + -1)
+        )
+        else if cache.DNSM.PetViz29 < 0.219
+        then randomInt(
+            floor(PetSetInfo(999, 4)),
+            round(PetSetInfo(999, 4) + -2)
+        )
+        else if cache.DNSM.PetViz29 < 0.62
+        then randomInt(
+            floor(PetSetInfo(999, 5)),
+            round(PetSetInfo(999, 5) + -2)
+        )
+        else randomInt(
+            floor(PetSetInfo(999, 6)),
+            round(PetSetInfo(999, 6) + -2)
+        )
+    )
+    else (
+        r = cache.DNSM, s = randomFloat(), r.PetViz29 = s,
+        if cache.DNSM.PetViz29 < 0.03
+        then randomInt(
+            floor(PetSetInfo(999, 0)),
+            round(PetSetInfo(999, 2))
+        )
+        else if cache.DNSM.PetViz29 < 0.075
+        then randomInt(
+            floor(PetSetInfo(999, 3)),
+            round(PetSetInfo(999, 3) + -1)
+        )
+        else if cache.DNSM.PetViz29 < 0.315
+        then randomInt(
+            floor(PetSetInfo(999, 4)),
+            round(PetSetInfo(999, 4) + -2)
+        )
+        else if cache.DNSM.PetViz29 < 0.88
+        then randomInt(
+            floor(PetSetInfo(999, 5)),
+            round(PetSetInfo(999, 5) + -2)
+        )
+        else randomInt(
+            floor(PetSetInfo(999, 6)),
+            round(PetSetInfo(999, 6) + -2)
+        )
+    )
+```
+
+**Uses:** `PetSetInfo`  
+**Reads:** `DNSM`  

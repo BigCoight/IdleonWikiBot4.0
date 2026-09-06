@@ -1,13 +1,15 @@
+import { GameText } from './gameText';
+
 export interface GamingPaletteModel {
     red: number,
     green: number,
     blue: number,
-    name: string,
+    name: GameText,
     bonusValue: number,
     usesDecay: number,
     levelUpBase: number,
     levelUpExponent: number,
     unlockChanceBase: number,
     x9: number,
-    bonus: string
+    bonus: GameText
 }

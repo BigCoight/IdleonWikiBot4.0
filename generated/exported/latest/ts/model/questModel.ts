@@ -1,12 +1,13 @@
 import { ComponentModel } from './componentModel';
 import { CustomRequirementModel } from './customRequirementModel';
+import { GameText } from './gameText';
 
 export interface QuestModel {
     index: number,
     internalName: string,
-    name?: string,
+    name?: GameText,
     difficulty?: number,
-    text?: string,
+    text?: GameText,
     consumeItems?: boolean,
     inventorySpacesNeeded?: number,
     noSpaceIndex?: number,

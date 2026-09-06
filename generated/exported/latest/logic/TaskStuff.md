@@ -1,6 +1,6 @@
 # TaskStuff
 
-6 rules, rewritten from the game bundle.
+7 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -11,6 +11,7 @@
 - [RecipesUnlockedNUM](#recipesunlockednum)
 - [TaskPointREQ](#taskpointreq)
 - [UnlockColumnsOpened](#unlockcolumnsopened)
+- [UnlockPtsFORMULA](#unlockptsformula)
 - [UnlockPtsOwned](#unlockptsowned)
 
 ---
@@ -87,6 +88,14 @@ return round(cache.DNSM.taskppNum3)
 **Reads:** `CurrenciesOwned`, `DNSM`, `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`
+
+### UnlockPtsFORMULA
+
+**Inputs:** `t`
+
+```python
+9 * t + (2 * max(0, t - 5) + (7 * max(0, t - 12) + 11 * max(0, t - 20))) + 1
+```
 
 ### UnlockPtsOwned
 

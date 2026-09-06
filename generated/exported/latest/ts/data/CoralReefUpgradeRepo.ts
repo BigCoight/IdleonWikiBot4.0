@@ -1,4 +1,5 @@
 import { CoralReefUpgradeModel } from '../model/coralReefUpgradeModel';
+import { GameText } from '../model/gameText';
 
 export class CoralReefUpgradeBase { constructor(public index: number, public data: CoralReefUpgradeModel) { } }
 
@@ -7,7 +8,7 @@ export class CoralReefUpgradeBase { constructor(public index: number, public dat
 export const initCoralReefUpgradeRepo = () => {
     return [    
         new CoralReefUpgradeBase(0, <CoralReefUpgradeModel>{
-            "desc": "Every day you play, your Grind Time bubble gets +{ LVs",
+            "desc": new GameText("Every_day_you_play,_your_Grind_Time_bubble_gets_+{_LVs"),
             "x0": 15,
             "x1": 10,
             "x2": 1.25,
@@ -22,7 +23,7 @@ export const initCoralReefUpgradeRepo = () => {
             "x11": 389
         }),
         new CoralReefUpgradeBase(1, <CoralReefUpgradeModel>{
-            "desc": "Orange...",
+            "desc": new GameText("Orange..."),
             "x0": 1,
             "x1": 10,
             "x2": 1.5,
@@ -37,7 +38,7 @@ export const initCoralReefUpgradeRepo = () => {
             "x11": 400
         }),
         new CoralReefUpgradeBase(2, <CoralReefUpgradeModel>{
-            "desc": "Adds a new bonus to your Tome's Epilogue in World 4, which goes up with your Tome Score!",
+            "desc": new GameText("Adds_a_new_bonus_to_your_Tome's_Epilogue_in_World_4,_which_goes_up_with_your_Tome_Score!"),
             "x0": 10,
             "x1": 15,
             "x2": 1.75,
@@ -52,7 +53,7 @@ export const initCoralReefUpgradeRepo = () => {
             "x11": 381
         }),
         new CoralReefUpgradeBase(3, <CoralReefUpgradeModel>{
-            "desc": "Adds a new mini 'Ninja Knowledge' upgrade, level it up with your Jade!",
+            "desc": new GameText("Adds_a_new_mini_'Ninja_Knowledge'_upgrade,_level_it_up_with_your_Jade!"),
             "x0": 12,
             "x1": 10,
             "x2": 1.65,
@@ -67,7 +68,7 @@ export const initCoralReefUpgradeRepo = () => {
             "x11": 384
         }),
         new CoralReefUpgradeBase(4, <CoralReefUpgradeModel>{
-            "desc": "The Gallery gives +{% higher bonuses, @ and has +} more slots for Trophies",
+            "desc": new GameText("The_Gallery_gives_+{%_higher_bonuses,_@_and_has_+}_more_slots_for_Trophies"),
             "x0": 10,
             "x1": 40,
             "x2": 1.6,
@@ -82,7 +83,7 @@ export const initCoralReefUpgradeRepo = () => {
             "x11": 189
         }),
         new CoralReefUpgradeBase(5, <CoralReefUpgradeModel>{
-            "desc": "Blue...",
+            "desc": new GameText("Blue..."),
             "x0": 1,
             "x1": 10,
             "x2": 1.5,

@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface GuildIconModel {
-    shape: string,
-    colour: string,
+    shape: GameText,
+    colour: GameText,
     index: number
 }

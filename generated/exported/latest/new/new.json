@@ -1,11 +1,578 @@
 {
-  "against": "1.20c",
-  "version": "1.20d",
-  "art": [],
+  "against": "1.20d",
+  "version": "1.21",
+  "art": [
+    {
+      "key": "JellyBG_0.png",
+      "id": "assets/data/JellyBG_0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 23460,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyCellBG.png",
+      "id": "assets/data/JellyCellBG.png",
+      "name": "",
+      "picture": "",
+      "bytes": 826,
+      "note": "not a picture"
+    },
+    {
+      "key": "MfaceT185.png",
+      "id": "assets/data/MfaceT185.png",
+      "name": "",
+      "picture": "",
+      "bytes": 107,
+      "note": "not a picture"
+    },
+    {
+      "key": "MfaceT186.png",
+      "id": "assets/data/MfaceT186.png",
+      "name": "",
+      "picture": "",
+      "bytes": 107,
+      "note": "not a picture"
+    },
+    {
+      "key": "MfaceT187.png",
+      "id": "assets/data/MfaceT187.png",
+      "name": "",
+      "picture": "",
+      "bytes": 107,
+      "note": "not a picture"
+    },
+    {
+      "key": "MfaceT188.png",
+      "id": "assets/data/MfaceT188.png",
+      "name": "",
+      "picture": "",
+      "bytes": 107,
+      "note": "not a picture"
+    },
+    {
+      "key": "MfaceT189.png",
+      "id": "assets/data/MfaceT189.png",
+      "name": "",
+      "picture": "",
+      "bytes": 107,
+      "note": "not a picture"
+    },
+    {
+      "key": "MfaceT190.png",
+      "id": "assets/data/MfaceT190.png",
+      "name": "",
+      "picture": "",
+      "bytes": 107,
+      "note": "not a picture"
+    },
+    {
+      "key": "SushiUpg45.png",
+      "id": "assets/data/SushiUpg45.png",
+      "name": "",
+      "picture": "",
+      "bytes": 769,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchBoard7.png",
+      "id": "assets/data/TaskAchBoard7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 7451,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchBorder7.png",
+      "id": "assets/data/TaskAchBorder7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 565,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG1.png",
+      "id": "assets/data/TaskAchG1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1592,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG10.png",
+      "id": "assets/data/TaskAchG10.png",
+      "name": "",
+      "picture": "",
+      "bytes": 730,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG11.png",
+      "id": "assets/data/TaskAchG11.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1868,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG12.png",
+      "id": "assets/data/TaskAchG12.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1625,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG13.png",
+      "id": "assets/data/TaskAchG13.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1778,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG14.png",
+      "id": "assets/data/TaskAchG14.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1583,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG15.png",
+      "id": "assets/data/TaskAchG15.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1507,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG16.png",
+      "id": "assets/data/TaskAchG16.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1556,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG17.png",
+      "id": "assets/data/TaskAchG17.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1658,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG18.png",
+      "id": "assets/data/TaskAchG18.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1410,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG19.png",
+      "id": "assets/data/TaskAchG19.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1136,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG2.png",
+      "id": "assets/data/TaskAchG2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1515,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG20.png",
+      "id": "assets/data/TaskAchG20.png",
+      "name": "",
+      "picture": "",
+      "bytes": 790,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG21.png",
+      "id": "assets/data/TaskAchG21.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1106,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG22.png",
+      "id": "assets/data/TaskAchG22.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1661,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG23.png",
+      "id": "assets/data/TaskAchG23.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1503,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG24.png",
+      "id": "assets/data/TaskAchG24.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1638,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG25.png",
+      "id": "assets/data/TaskAchG25.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2067,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG26.png",
+      "id": "assets/data/TaskAchG26.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1530,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG27.png",
+      "id": "assets/data/TaskAchG27.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1353,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG28.png",
+      "id": "assets/data/TaskAchG28.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1337,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG29.png",
+      "id": "assets/data/TaskAchG29.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1532,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG3.png",
+      "id": "assets/data/TaskAchG3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1230,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG30.png",
+      "id": "assets/data/TaskAchG30.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1569,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG31.png",
+      "id": "assets/data/TaskAchG31.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1845,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG32.png",
+      "id": "assets/data/TaskAchG32.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1905,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG33.png",
+      "id": "assets/data/TaskAchG33.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1178,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG34.png",
+      "id": "assets/data/TaskAchG34.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1746,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG35.png",
+      "id": "assets/data/TaskAchG35.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1154,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG4.png",
+      "id": "assets/data/TaskAchG4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1537,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG5.png",
+      "id": "assets/data/TaskAchG5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1444,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG6.png",
+      "id": "assets/data/TaskAchG6.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1844,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG7.png",
+      "id": "assets/data/TaskAchG7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1491,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG8.png",
+      "id": "assets/data/TaskAchG8.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1639,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskAchG9.png",
+      "id": "assets/data/TaskAchG9.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1222,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskBGB7.png",
+      "id": "assets/data/TaskBGB7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 93,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskBGBb7.png",
+      "id": "assets/data/TaskBGBb7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 93,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskBGC7.png",
+      "id": "assets/data/TaskBGC7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 54224,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskBGD7.png",
+      "id": "assets/data/TaskBGD7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 486,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskBGE7.png",
+      "id": "assets/data/TaskBGE7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 6975,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskBar7.png",
+      "id": "assets/data/TaskBar7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 99,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskBoard7.png",
+      "id": "assets/data/TaskBoard7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1766,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskBuy7.png",
+      "id": "assets/data/TaskBuy7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2117,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskNPCshad7.png",
+      "id": "assets/data/TaskNPCshad7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 375,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskRet7.png",
+      "id": "assets/data/TaskRet7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2262,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskShopBoard7.png",
+      "id": "assets/data/TaskShopBoard7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 3908,
+      "note": "not a picture"
+    },
+    {
+      "key": "TaskShopButton7.png",
+      "id": "assets/data/TaskShopButton7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2905,
+      "note": "not a picture"
+    },
+    {
+      "key": "Tasksy1.png",
+      "id": "assets/data/Tasksy1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1212,
+      "note": "not a picture"
+    },
+    {
+      "key": "Tasksy2.png",
+      "id": "assets/data/Tasksy2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1440,
+      "note": "not a picture"
+    },
+    {
+      "key": "Tasksy3.png",
+      "id": "assets/data/Tasksy3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 882,
+      "note": "not a picture"
+    },
+    {
+      "key": "Tasksy4.png",
+      "id": "assets/data/Tasksy4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1106,
+      "note": "not a picture"
+    },
+    {
+      "key": "Tasksy5.png",
+      "id": "assets/data/Tasksy5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1272,
+      "note": "not a picture"
+    },
+    {
+      "key": "sprite-84-128.png",
+      "id": "assets/graphics/1x/sprite-84-128.png",
+      "name": "NPCs",
+      "picture": "",
+      "bytes": 2924,
+      "note": "not a picture"
+    }
+  ],
   "sheets": [],
-  "rules": [],
+  "rules": [
+    "SushiStuff.ComboMulti",
+    "SushiStuff.ComboSysUnlocked"
+  ],
   "functions": [],
-  "rows": {},
+  "rows": {
+    "Companion": [
+      "Glowfish  (w7b8)",
+      "Ancientfish  (w7b9)"
+    ],
+    "Death Note": [
+      "Pirate Deckhand  (w7b11)",
+      "Dreadnaught Captain  (w7b12)",
+      "Glowfish  (w7b8)",
+      "Ancientfish  (w7b9)",
+      "Magni Pufferfin  (w7b10)"
+    ],
+    "Gem Shop": [
+      "COSMIC CANDY",
+      "DEATHBLOSSOM PENDANT"
+    ],
+    "Task Description": [
+      "Marathon Delver",
+      "Record Depths",
+      "Minehead 1HKO",
+      "Smarti Sushi",
+      "Undisclosed Task",
+      "Sinking the Nautilus!",
+      "Achievement Diver"
+    ],
+    "Task Shop Desc": [
+      "6:0",
+      "6:1",
+      "6:2",
+      "6:3",
+      "6:4",
+      "6:5"
+    ],
+    "Account Wide Quest": [
+      "Wavey_Wayne2"
+    ],
+    "Main Quest": [
+      "Wavey Wayne"
+    ],
+    "Npc Head": [
+      "Wavey Wayne"
+    ],
+    "Npc": [
+      "Wavey Wayne"
+    ],
+    "Quest Name": [
+      "Wavey Wayne2"
+    ],
+    "Sushi Station Upgrade": [
+      "Combo Meter"
+    ]
+  },
   "sections": [],
   "not_comparable": []
 }

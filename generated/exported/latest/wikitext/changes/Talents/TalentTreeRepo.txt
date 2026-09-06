@@ -1,0 +1,3262 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Talent Tree}}
+{{patchnote/bold|BEGINNER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Health Booster}}|2}}
+{{patchnote|Description| |Increases Max HP by {|3}}
+{{patchnote|Bonus| |+{ HP|3}}
+{{patchnote|First| |1.15 for the first level, then 0.15 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Mana Booster}}|2}}
+{{patchnote|Id| |1|3}}
+{{patchnote|Description| |Increases Max MP by {, which is used to cast Class Attacks|3}}
+{{patchnote|Bonus| |+{ MP|3}}
+{{patchnote|First| |1.1 for the first level, then 0.1 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Star Player}}|2}}
+{{patchnote|Id| |8|3}}
+{{patchnote|Description| |Gives { Star Talent Points. Star Talents are found later in the game|3}}
+{{patchnote|Bonus| |+1 Star Talent Point|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Bucklered Up}}|2}}
+{{patchnote|Id| |9|3}}
+{{patchnote|Description| |Increases Total Defense by +{%|3}}
+{{patchnote|Bonus| |+{% Total DEF|3}}
+{{patchnote|First| |approaches 40, half of it at level 60 (decay)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Sharpened Axe}}|2}}
+{{patchnote|Id| |5|3}}
+{{patchnote|Description| |Increases Base Weapon Power by {. This increases damage!!|3}}
+{{patchnote|Bonus| |+{ Base Weapon Power|3}}
+{{patchnote|First| |0.4 per level (add)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Fist of Rage}}|2}}
+{{patchnote|Id| |10|3}}
+{{patchnote|Description| |Increases your Base STR by {|3}}
+{{patchnote|Bonus| |+{ STR|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Quickness Boots}}|2}}
+{{patchnote|Id| |11|3}}
+{{patchnote|Description| |Increases your Base AGI by {|3}}
+{{patchnote|Bonus| |+{ AGI|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Book of the Wise}}|2}}
+{{patchnote|Id| |12|3}}
+{{patchnote|Description| |Increases your Base WIS by {|3}}
+{{patchnote|Bonus| |+{ WIS|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Clover}}|2}}
+{{patchnote|Id| |13|3}}
+{{patchnote|Description| |Increases your Base LUK by {|3}}
+{{patchnote|Bonus| |+{ LUK|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Gilded Sword}}|2}}
+{{patchnote|Id| |6|3}}
+{{patchnote|Description| |Boosts Damage dealt to all monsters by {%|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Happy Dude}}|2}}
+{{patchnote|Id| |75|3}}
+{{patchnote|Description| |Increases Exp Gain for all Skills by {%|3}}
+{{patchnote|Bonus| |+{% Exp Gain|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Knucklebuster}}|2}}
+{{patchnote|Id| |76|3}}
+{{patchnote|Description| |Increases Critical Hit Damage by {%|3}}
+{{patchnote|Bonus| |+{% Critical Damage|3}}
+{{patchnote|First| |approaches 30, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Feather Flight}}|2}}
+{{patchnote|Id| |77|3}}
+{{patchnote|Description| |Increases Movement Speed by {%|3}}
+{{patchnote|Bonus| |+{% Move Speed|3}}
+{{patchnote|First| |approaches 20, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Extra Bags}}|2}}
+{{patchnote|Id| |78|3}}
+{{patchnote|Description| |Carry Capacity for materials is increased by {%|3}}
+{{patchnote|Bonus| |+{% Mat Carry Cap|3}}
+{{patchnote|First| |approaches 200, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Sleepin' On The Job}}|2}}
+{{patchnote|Id| |79|3}}
+{{patchnote|Description| |AFK Gains Rate for Fighting is increased by {%|3}}
+{{patchnote|Bonus| |+{% AFK Gains Rate|3}}
+{{patchnote|First| |approaches 21, half of it at level 50 (decay)|3}}
+{{patchnote|Enhancement| |Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains.|3}}
+{{patchnote/bold|JOURNEYMAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Indiana Attack}}|2}}
+{{patchnote|Id| |15|3}}
+{{patchnote|Description| |Whip forward, dealing {% dmg and pulling in up to } monsters.|3}}
+{{patchnote|Bonus| |+{% Dmg & +} Mobs|3}}
+{{patchnote|First| |50 base, plus 1 per level (bigBase)|3}}
+{{patchnote|Second| |3, plus 1 every 30 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.15|4}}
+{{patchnote|D| |1.35|4}}
+{{patchnote|S| |1.3|4}}
+{{patchnote|Cooldown| |12|4}}
+{{patchnote|Cast time| |1.4|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |90|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Breakin' The Bank}}|2}}
+{{patchnote|Id| |16|3}}
+{{patchnote|Description| |Multiplies value of all coins on ground by {x.|3}}
+{{patchnote|Bonus| |+{x Multi|3}}
+{{patchnote|First| |multiplier approaching 1.6x, half of it at level 100 (decayMulti)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |2000|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Supernova Player}}|2}}
+{{patchnote|Id| |17|3}}
+{{patchnote|Description| |Gives { Star Talent Points.|3}}
+{{patchnote|Bonus| |+1 Star Talent Point|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Two Punch Man}}|2}}
+{{patchnote|Id| |18|3}}
+{{patchnote|Description| |Regular punches do +{% more damage and also hit a 2nd time for }% damage|3}}
+{{patchnote|Bonus| |+{% Dmg & +}% 2nd Dmg|3}}
+{{patchnote|First| |0.6 per level (add)|3}}
+{{patchnote|Second| |25, plus 1 every 3 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Gimme Gimme}}|2}}
+{{patchnote|Id| |19|3}}
+{{patchnote|Description| |Monsters have a {% chance to drop 2x loot for } Minutes|3}}
+{{patchnote|Bonus| |+{% Chance & +} Minutes|3}}
+{{patchnote|First| |approaches 80, half of it at level 60 (decay)|3}}
+{{patchnote|Second| |3, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |120|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Lucky Hit}}|2}}
+{{patchnote|Id| |20|3}}
+{{patchnote|Description| |LUK's effect on Damage is increased by {%|3}}
+{{patchnote|Bonus| |+{% Effect|3}}
+{{patchnote|First| |0.4 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|F'luk'ey Fabrics}}|2}}
+{{patchnote|Id| |21|3}}
+{{patchnote|Description| |All Equipment gives {% more LUK than what's listed|3}}
+{{patchnote|Bonus| |+{% more LUK from equips|3}}
+{{patchnote|First| |approaches 220, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Chaching!}}|2}}
+{{patchnote|Id| |22|3}}
+{{patchnote|Description| |Straight up cash, yo. +{% more to be exact.|3}}
+{{patchnote|Bonus| |+{% Mo Money|3}}
+{{patchnote|First| |approaches 50, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Horseshoe}}|2}}
+{{patchnote|Id| |23|3}}
+{{patchnote|Description| |+{ base LUK|3}}
+{{patchnote|Bonus| |+{ LUK|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Curse Of Mr Looty Booty}}|2}}
+{{patchnote|Id| |24|3}}
+{{patchnote|Description| |+{% Drop rate, and -}% Total Damage. Cmon, do it! Or are u too scared?|3}}
+{{patchnote|Bonus| |+{% Drop & -}% Dmg|3}}
+{{patchnote|First| |approaches 70, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |approaches 120, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Its Your Birthday!}}|2}}
+{{patchnote|Id| |25|3}}
+{{patchnote|Description| |Drops some random reward. Has a {% chance to have no cooldown!|3}}
+{{patchnote|Bonus| |+{% chance|3}}
+{{patchnote|First| |approaches 35, half of it at level 50 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |86000|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Cmon Out Crystals}}|2}}
+{{patchnote|Id| |26|3}}
+{{patchnote|Description| |+{% Crystal Mob spawn chance|3}}
+{{patchnote|Bonus| |+{% Spawn Chance|3}}
+{{patchnote|First| |approaches 300, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Reroll Pls}}|2}}
+{{patchnote|Id| |27|3}}
+{{patchnote|Description| |{% Chance to get a reroll on AFK rewards. Can trigger multiple times!|3}}
+{{patchnote|Bonus| |+{% Chance|3}}
+{{patchnote|First| |approaches 36, half of it at level 60 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Cards Galore}}|2}}
+{{patchnote|Id| |28|3}}
+{{patchnote|Description| |+{% Card Drop Chance. As with all card drop bonuses, this affects AFK too.|3}}
+{{patchnote|Bonus| |+{% Card Drop Chance|3}}
+{{patchnote|First| |approaches 50, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Rares Everywhere!}}|2}}
+{{patchnote|Id| |29|3}}
+{{patchnote|Description| |Items in all Rare Drop Tables are {% more likely to drop!|3}}
+{{patchnote|Bonus| |+{% Rare Drop Table Items|3}}
+{{patchnote|First| |approaches 30, half of it at level 80 (decay)|3}}
+{{patchnote/bold|MAESTRO|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Coin Toss}}|2}}
+{{patchnote|Id| |30|3}}
+{{patchnote|Description| |Throws a coin which deals {% Dmg. Damage also increases the more money you have|3}}
+{{patchnote|Bonus| |+{% Dmg|3}}
+{{patchnote|First| |100 base, plus 1 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.3|4}}
+{{patchnote|S| |1.3|4}}
+{{patchnote|Input req| |1|4}}
+{{patchnote|Cooldown| |20|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |projectile|4}}
+{{patchnote/bold|{{TalentDisplay|Skillage Damage}}|2}}
+{{patchnote|Id| |31|3}}
+{{patchnote|Description| |+{% DMG for every 5 levels of your lowest LV Skill|3}}
+{{patchnote|Bonus| |+{% DMG|3}}
+{{patchnote|First| |approaches 50, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Printer Go Brrr}}|2}}
+{{patchnote|Id| |32|3}}
+{{patchnote|Description| |Print { Hours of printer samples instantly. }% chance to have no cooldown!|3}}
+{{patchnote|Bonus| |{ Hours & +}% No CD chance|3}}
+{{patchnote|First| |1, plus 1 every 40 levels (intervalAdd)|3}}
+{{patchnote|Second| |approaches 95, half of it at level 60 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |82000|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Triple Jab}}|2}}
+{{patchnote|Id| |33|3}}
+{{patchnote|Description| |Punches now hit a 3rd time for {% dmg. The other hits do +}% more Dmg|3}}
+{{patchnote|Bonus| |+{% 3rd Dmg & +} other Dmg|3}}
+{{patchnote|First| |20, plus 1 every 4 levels (intervalAdd)|3}}
+{{patchnote|Second| |0.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|One Step Ahead}}|2}}
+{{patchnote|Id| |34|3}}
+{{patchnote|Description| |Check-Mate! +{ Points for the Vee Man!|3}}
+{{patchnote|Bonus| |Pawn to B{|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Charms}}|2}}
+{{patchnote|Id| |35|3}}
+{{patchnote|Description| |LUK's effect on Class EXP Gain is increased by {%|3}}
+{{patchnote|Bonus| |+{% Effect|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote|Enhancement| |Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%|3}}
+{{patchnote/bold|{{TalentDisplay|Clever Clover Obols}}|2}}
+{{patchnote|Id| |36|3}}
+{{patchnote|Description| |Obols give +{% more LUK than what's listed|3}}
+{{patchnote|Bonus| |+{% more LUK from Obols|3}}
+{{patchnote|First| |approaches 60, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Skilliest Statue}}|2}}
+{{patchnote|Id| |37|3}}
+{{patchnote|Description| |'EhExPee', 'Kachow', and 'Feasty' statues give {% higher bonuses|3}}
+{{patchnote|Bonus| |+{% higher bonuses|3}}
+{{patchnote|First| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Bliss N Chips}}|2}}
+{{patchnote|Id| |38|3}}
+{{patchnote|Description| |+{ Max LV to 'Happy Dude', and +} Max LV to Lucky Horseshoe|3}}
+{{patchnote|Bonus| |+{ Max LV & +} Max LV|3}}
+{{patchnote|First| |2 per level (add)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Colloquial Containers}}|2}}
+{{patchnote|Id| |39|3}}
+{{patchnote|Description| |Each Lv of 'Lotto Skills' Bubble raises max Lv of 'Sleepin On The Job' Talent, up to +{|3}}
+{{patchnote|Bonus| |+{ Max LV for Sleep On Job|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Maestro Transfusion}}|2}}
+{{patchnote|Id| |40|3}}
+{{patchnote|Description| |+{% Skill EXP Gain, and -}% Skill Efficiency. Affects all Skills.|3}}
+{{patchnote|Bonus| |+{% EXP gain & -}% Efficiency|3}}
+{{patchnote|First| |2.5 per level (add)|3}}
+{{patchnote|Second| |approaches 120, half of it at level 100 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |120|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Crystal Countdown}}|2}}
+{{patchnote|Id| |41|3}}
+{{patchnote|Description| |Killing a Crystal or Giant lowers REQ Exp of a random skill by 2%. Stacks up to {%.|3}}
+{{patchnote|Bonus| |+{% max exp reduction|3}}
+{{patchnote|First| |approaches 99, half of it at level 72 (decay)|3}}
+{{patchnote|Second| |11 for the first level, then 1 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Left Hand of Learning}}|2}}
+{{patchnote|Id| |42|3}}
+{{patchnote|Description| |+{% Skill EXP Gain for your other characters, if their Skill LV is lower than Maestro's.|3}}
+{{patchnote|Bonus| |+{% Skill EXP to family|3}}
+{{patchnote|First| |approaches 200, half of it at level 100 (decay)|3}}
+{{patchnote|Enhancement| |Left Hand of Learning also applies for you, and gives double its bonus to you specifically.|3}}
+{{patchnote/bold|{{TalentDisplay|Right Hand of Action}}|2}}
+{{patchnote|Id| |43|3}}
+{{patchnote|Description| |+{% Skill Efficiency for your other characters, if their Skill LV is lower than Maestro's.|3}}
+{{patchnote|Bonus| |+{% Skill Eff to family|3}}
+{{patchnote|First| |approaches 150, half of it at level 100 (decay)|3}}
+{{patchnote|Enhancement| |Right Hand of Action also applies for you, and gives double its bonus to you specifically.|3}}
+{{patchnote/bold|{{TalentDisplay|Jman Was Better}}|2}}
+{{patchnote|Id| |44|3}}
+{{patchnote|Description| |+{ Talent Points for the 'Journeyman' tab. Maestro not worth the wait, eh?|3}}
+{{patchnote|Bonus| |+1 Journeyman Point|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|VOIDWALKER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Void Trial Rerun}}|2}}
+{{patchnote|Id| |45|3}}
+{{patchnote|Description| |Begin a Speedrun, lasts for {s. Gives } Void Talent Pts per portal unlocked from kills.|3}}
+{{patchnote|Bonus| |+{s Speedrun Total Time|3}}
+{{patchnote|First| |150 base, plus 1.5 per level (bigBase)|3}}
+{{patchnote|Second| |30 base, plus 0 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |70010|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Void Radius}}|2}}
+{{patchnote|Id| |46|3}}
+{{patchnote|Description| |Hits every mob within {px. Also gives +}% Multikill Per Tier for 20 sec if speedrunning.|3}}
+{{patchnote|Bonus| |+{px hit range|3}}
+{{patchnote|First| |250 base, plus 2 per level (bigBase)|3}}
+{{patchnote|Second| |400 base, plus 5 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.15|4}}
+{{patchnote|D| |1.35|4}}
+{{patchnote|S| |1.3|4}}
+{{patchnote|Cooldown| |40|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |200|4}}
+{{patchnote|Afk range| |400|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Bossing Vain}}|2}}
+{{patchnote|Id| |47|3}}
+{{patchnote|Description| |Boss kills count as portals. Also, each unique boss kill during the speedrun makes mobs respawn +}% faster|3}}
+{{patchnote|Bonus| |+}% Bonus per Boss Kill|3}}
+{{patchnote|First| |100 per level (add)|3}}
+{{patchnote|Second| |approaches 80, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Quad Jab}}|2}}
+{{patchnote|Id| |48|3}}
+{{patchnote|Description| |Punches now hit a 4th time for {% dmg. The other hits do +}% more Dmg|3}}
+{{patchnote|Bonus| |+{% 4th Dmg & +} other Dmg|3}}
+{{patchnote|First| |15, plus 1 every 3 levels (intervalAdd)|3}}
+{{patchnote|Second| |0.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Enhancement Eclipse}}|2}}
+{{patchnote|Id| |49|3}}
+{{patchnote|Description| |Enhances a new Talent for another class every 25 points invested, up to 250.|3}}
+{{patchnote|Bonus| |New Enhancement every 25 Pts|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote|Enhancement| |>|3}}
+{{patchnote/bold|{{TalentDisplay|Power Orb}}|2}}
+{{patchnote|Id| |50|3}}
+{{patchnote|Description| |+{% DMG for all characters, for every 50 Class LV they are over 200.|3}}
+{{patchnote|Bonus| |+{% DMG per 50 Class LV|3}}
+{{patchnote|First| |approaches 25, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Str}}|2}}
+{{patchnote|Id| |51|3}}
+{{patchnote|Description| |+{ base STR for all characters. Also +} max LV to 'Fist of Rage'|3}}
+{{patchnote|Bonus| |+{ base STR and Max LV|3}}
+{{patchnote|First| |2 per level (add)|3}}
+{{patchnote|Second| |2 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Agi}}|2}}
+{{patchnote|Id| |52|3}}
+{{patchnote|Description| |+{ base AGI for all characters. Also +} max LV to 'Quickness Boots'|3}}
+{{patchnote|Bonus| |+{ base AGI and Max LV|3}}
+{{patchnote|First| |2 per level (add)|3}}
+{{patchnote|Second| |2 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Wis}}|2}}
+{{patchnote|Id| |53|3}}
+{{patchnote|Description| |+{ base WIS for all characters. Also +} max LV to 'Book of the Wise'|3}}
+{{patchnote|Bonus| |+{ base WIS and Max LV|3}}
+{{patchnote|First| |2 per level (add)|3}}
+{{patchnote|Second| |2 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Luk}}|2}}
+{{patchnote|Id| |54|3}}
+{{patchnote|Description| |+{ base LUK for all characters. Also +} max LV to 'Lucky Horseshoe'|3}}
+{{patchnote|Bonus| |+{ base LUK and Max LV|3}}
+{{patchnote|First| |2 per level (add)|3}}
+{{patchnote|Second| |2 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Exp Cultivation}}|2}}
+{{patchnote|Id| |55|3}}
+{{patchnote|Description| |+{% Class EXP for all characters.|3}}
+{{patchnote|Bonus| |+{% Class EXP|3}}
+{{patchnote|First| |approaches 400, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Voodoo Statufication}}|2}}
+{{patchnote|Id| |56|3}}
+{{patchnote|Description| |All statues give {% higher Bonuses to all characters|3}}
+{{patchnote|Bonus| |+{% higher bonuses|3}}
+{{patchnote|First| |approaches 200, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Species Epoch}}|2}}
+{{patchnote|Id| |57|3}}
+{{patchnote|Description| |+{% Critters and Souls per combined Trapping and Worship LV above 100|3}}
+{{patchnote|Bonus| |+{% Critters and Souls|3}}
+{{patchnote|First| |approaches 10, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Master Of The System}}|2}}
+{{patchnote|Id| |58|3}}
+{{patchnote|Description| |+{% Multikill per tier per 5 maps of Speedrun highscore. Applies to all characters.|3}}
+{{patchnote|Bonus| |+{% Multikill per Tier|3}}
+{{patchnote|First| |approaches 20, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Blood Marrow}}|2}}
+{{patchnote|Id| |59|3}}
+{{patchnote|Description| |+{% Multiplicative Meal Cooking Spd per total LV of all Meals upgraded on the Dinner Table Menu|3}}
+{{patchnote|Bonus| |+{% Meal Spd per Upg LV|3}}
+{{patchnote|First| |approaches 2.1, half of it at level 220 (decay)|3}}
+{{patchnote/bold|INFINILYTE|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote|1 → Id| |60|2}}
+{{patchnote|2 → Id| |61|2}}
+{{patchnote|3 → Id| |62|2}}
+{{patchnote|4 → Id| |63|2}}
+{{patchnote|5 → Id| |64|2}}
+{{patchnote|6 → Id| |65|2}}
+{{patchnote|7 → Id| |66|2}}
+{{patchnote|8 → Id| |67|2}}
+{{patchnote|9 → Id| |68|2}}
+{{patchnote|10 → Id| |69|2}}
+{{patchnote|11 → Id| |70|2}}
+{{patchnote|12 → Id| |71|2}}
+{{patchnote|13 → Id| |72|2}}
+{{patchnote|14 → Id| |73|2}}
+{{patchnote|15 → Id| |74|2}}
+{{patchnote/bold|RAGE BASICS|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Health Booster}}|2}}
+{{patchnote|Description| |Increases Max HP by {|3}}
+{{patchnote|Bonus| |+{ HP|3}}
+{{patchnote|First| |1.15 for the first level, then 0.15 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Mana Booster}}|2}}
+{{patchnote|Id| |1|3}}
+{{patchnote|Description| |Increases Max MP by {, which is used to cast Class Attacks|3}}
+{{patchnote|Bonus| |+{ MP|3}}
+{{patchnote|First| |1.1 for the first level, then 0.1 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Star Player}}|2}}
+{{patchnote|Id| |8|3}}
+{{patchnote|Description| |Gives { Star Talent Points. Star Talents are found later in the game|3}}
+{{patchnote|Bonus| |+1 Star Talent Point|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Bucklered Up}}|2}}
+{{patchnote|Id| |9|3}}
+{{patchnote|Description| |Increases Total Defense by +{%|3}}
+{{patchnote|Bonus| |+{% Total DEF|3}}
+{{patchnote|First| |approaches 40, half of it at level 60 (decay)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Sharpened Axe}}|2}}
+{{patchnote|Id| |5|3}}
+{{patchnote|Description| |Increases Base Weapon Power by {. This increases damage!!|3}}
+{{patchnote|Bonus| |+{ Base Weapon Power|3}}
+{{patchnote|First| |0.4 per level (add)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Fist of Rage}}|2}}
+{{patchnote|Id| |10|3}}
+{{patchnote|Description| |Increases your Base STR by {|3}}
+{{patchnote|Bonus| |+{ STR|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Quickness Boots}}|2}}
+{{patchnote|Id| |11|3}}
+{{patchnote|Description| |Increases your Base AGI by {|3}}
+{{patchnote|Bonus| |+{ AGI|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Book of the Wise}}|2}}
+{{patchnote|Id| |12|3}}
+{{patchnote|Description| |Increases your Base WIS by {|3}}
+{{patchnote|Bonus| |+{ WIS|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Clover}}|2}}
+{{patchnote|Id| |13|3}}
+{{patchnote|Description| |Increases your Base LUK by {|3}}
+{{patchnote|Bonus| |+{ LUK|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Gilded Sword}}|2}}
+{{patchnote|Id| |6|3}}
+{{patchnote|Description| |Boosts Damage dealt to all monsters by {%|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Brute Efficiency}}|2}}
+{{patchnote|Id| |85|3}}
+{{patchnote|Description| |Increases the total efficiency of all specialized skills by {%|3}}
+{{patchnote|Bonus| |+{% Efficiency|3}}
+{{patchnote|First| |1.02 for the first level, then 0.02 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Meat Shank}}|2}}
+{{patchnote|Id| |86|3}}
+{{patchnote|Description| |Damage dealt is increased by {% for every power of 10 Max HP you have|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |approaches 100, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Critikill}}|2}}
+{{patchnote|Id| |87|3}}
+{{patchnote|Description| |Increases Critical Hit Damage by {%|3}}
+{{patchnote|Bonus| |+{% Critical Damage|3}}
+{{patchnote|First| |approaches 52, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Idle Brawling}}|2}}
+{{patchnote|Id| |88|3}}
+{{patchnote|Description| |AFK Gains Rate for Fighting is increased by {%|3}}
+{{patchnote|Bonus| |+{% AFK Gains Rate|3}}
+{{patchnote|First| |approaches 20, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Idle Skilling}}|2}}
+{{patchnote|Id| |89|3}}
+{{patchnote|Description| |AFK Gains Rate for all Specialized Skills is increased by {%|3}}
+{{patchnote|Bonus| |+{% AFK Gains Rate|3}}
+{{patchnote|First| |approaches 20, half of it at level 40 (decay)|3}}
+{{patchnote/bold|WARRIOR|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Power Strike}}|2}}
+{{patchnote|Id| |90|3}}
+{{patchnote|Description| |Slash forward dealing {% damage to up to 2 monsters|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |130 base, plus 3 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.17|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |3|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |3|4}}
+{{patchnote|Afk range| |80|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Whirl}}|2}}
+{{patchnote|Id| |91|3}}
+{{patchnote|Description| |Swing your weapon around you dealing {% damage to up to } monsters|3}}
+{{patchnote|Bonus| |+{% Damage & +} Mobs Hit|3}}
+{{patchnote|First| |60 base, plus 1.5 per level (bigBase)|3}}
+{{patchnote|Second| |5, plus 1 every 40 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.18|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |5|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |45|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Health Overdrive}}|2}}
+{{patchnote|Id| |92|3}}
+{{patchnote|Description| |Increase max HP by {%|3}}
+{{patchnote|Bonus| |+{% HP|3}}
+{{patchnote|First| |0.52 for the first level, then 0.02 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Double Strike}}|2}}
+{{patchnote|Id| |93|3}}
+{{patchnote|Description| |Basic Attacks with Warrior Weapons have a {% chance to hit twice|3}}
+{{patchnote|Bonus| |{% Double Hit Chance|3}}
+{{patchnote|First| |approaches 110, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Firmly Grasp It}}|2}}
+{{patchnote|Id| |94|3}}
+{{patchnote|Description| |Temporarily boosts base STR by { for } minutes|3}}
+{{patchnote|Bonus| |+{ STR & +} Mins|3}}
+{{patchnote|First| |15 base, plus 1 per level (bigBase)|3}}
+{{patchnote|Second| |2, plus 1 every 4 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |30|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-1|4}}
+{{patchnote/bold|{{TalentDisplay|Strength In Numbers}}|2}}
+{{patchnote|Id| |95|3}}
+{{patchnote|Description| |STR's effect on both Damage and HP is increased by {%|3}}
+{{patchnote|Bonus| |+{% Effect|3}}
+{{patchnote|First| |0.75 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|'str'ess Tested Garb}}|2}}
+{{patchnote|Id| |96|3}}
+{{patchnote|Description| |All Equipment gives {% more STR than what's listed|3}}
+{{patchnote|Bonus| |+{% more STR from equips|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Carry A Big Stick}}|2}}
+{{patchnote|Id| |97|3}}
+{{patchnote|Description| |The effect Weapon Power has on Damage Dealt is increased by {%|3}}
+{{patchnote|Bonus| |+{% Weapon Power Effect|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Absolute Unit}}|2}}
+{{patchnote|Id| |98|3}}
+{{patchnote|Description| |+{ base STR|3}}
+{{patchnote|Bonus| |+{ STR|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Haungry For Gold}}|2}}
+{{patchnote|Id| |99|3}}
+{{patchnote|Description| |Golden Food bonuses are increased by {%|3}}
+{{patchnote|Bonus| |+{% Bonus|3}}
+{{patchnote|First| |approaches 55, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Big Pick}}|2}}
+{{patchnote|Id| |100|3}}
+{{patchnote|Description| |Swings forward and mines the rock with +{% bonus Mining Efficiency|3}}
+{{patchnote|Bonus| |+{% Efficiency|3}}
+{{patchnote|First| |150 base, plus 15 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.05|4}}
+{{patchnote|D| |1.4|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |12|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |10|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |1|4}}
+{{patchnote/bold|{{TalentDisplay|Copper Collector}}|2}}
+{{patchnote|Id| |101|3}}
+{{patchnote|Description| |Mining Efficiency is increased by +{% for every power of 10 Copper Ore in Storage Chest.|3}}
+{{patchnote|Bonus| |+{% efficiency|3}}
+{{patchnote|First| |approaches 20, half of it at level 70 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Motherlode Miner}}|2}}
+{{patchnote|Id| |102|3}}
+{{patchnote|Description| |+{% base multi-ore drop chance. This can trigger up to 4 times in a row per swing.|3}}
+{{patchnote|Bonus| |+{% Multi-Ore Base Chance|3}}
+{{patchnote|First| |approaches 20, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Tool Proficiency}}|2}}
+{{patchnote|Id| |103|3}}
+{{patchnote|Description| |Pickaxes give +{% more Mining Power than whats listed for every 10 Mining Lv you have|3}}
+{{patchnote|Bonus| |+{% POW per 10 Mining Lv|3}}
+{{patchnote|First| |approaches 16, half of it at level 40 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Tempestuous Emotions}}|2}}
+{{patchnote|Id| |104|3}}
+{{patchnote|Description| |Increases Exp Gain for all Specialized Skills by {%|3}}
+{{patchnote|Bonus| |+{% Exp Gain|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|BARBARIAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Bear Swipe}}|2}}
+{{patchnote|Id| |105|3}}
+{{patchnote|Description| |A big ol' bear claw swipes up to 5 monsters in front of you, dealing }% damage|3}}
+{{patchnote|Bonus| |+}% dmg|3}}
+{{patchnote|First| |3, plus 1 every 30 levels (intervalAdd)|3}}
+{{patchnote|Second| |160 base, plus 1 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.25|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |8|4}}
+{{patchnote|Cast time| |0.8|4}}
+{{patchnote|Mana cost| |20|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Axe Hurl}}|2}}
+{{patchnote|Id| |106|3}}
+{{patchnote|Description| |Throws axe in a downward arc, which deals {% dmg to up to } monsters.|3}}
+{{patchnote|Bonus| |+{% dmg & +} mobs|3}}
+{{patchnote|First| |150 base, plus 1 per level (bigBase)|3}}
+{{patchnote|Second| |2, plus 1 every 50 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.25|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |17|4}}
+{{patchnote|Cast time| |0.8|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |200|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Mocking Shout}}|2}}
+{{patchnote|Id| |107|3}}
+{{patchnote|Description| |Every 0.5 sec, monsters move toward you and heal for {% HP. Lasts for } seconds|3}}
+{{patchnote|Bonus| |+1% heal, +} sec|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote|Second| |20 base, plus 0.2 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |600|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|No Pain No Gain}}|2}}
+{{patchnote|Id| |108|3}}
+{{patchnote|Description| |Reduces max HP by {%, increases damage by }%. Also, you take double damage.|3}}
+{{patchnote|Bonus| |-{% HP & +}% damage|3}}
+{{patchnote|First| |approaches 100, half of it at level 30 (decay)|3}}
+{{patchnote|Second| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |30|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |20|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Monster Decimator}}|2}}
+{{patchnote|Id| |109|3}}
+{{patchnote|Description| |There is a {% chance for a monster kill to be counted as double for opening portals and killcount.|3}}
+{{patchnote|Bonus| |+{% double count chance|3}}
+{{patchnote|First| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Apocalypse Zow}}|2}}
+{{patchnote|Id| |110|3}}
+{{patchnote|Description| |+{% Dmg for every monster you kill over 100,000 times. Counts } monster types|3}}
+{{patchnote|Bonus| |+{% Dmg & +1 mob type|3}}
+{{patchnote|First| |2, plus 1 every 33 levels (intervalAdd)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Fistful Of Obol}}|2}}
+{{patchnote|Id| |111|3}}
+{{patchnote|Description| |Obols give +{% more STR than what's listed|3}}
+{{patchnote|Bonus| |+{% more STR from Obols|3}}
+{{patchnote|First| |approaches 60, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Strongest Statues}}|2}}
+{{patchnote|Id| |112|3}}
+{{patchnote|Description| |'Power', 'Mining', and 'Oceanman' statues give {% higher bonuses|3}}
+{{patchnote|Bonus| |+{% higher bonuses|3}}
+{{patchnote|First| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|STR Summore}}|2}}
+{{patchnote|Id| |81|3}}
+{{patchnote|Description| |+{ Max Talent Level for 'Fist of Rage'|3}}
+{{patchnote|Bonus| |+{ Max Lv|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Beefy Bottles}}|2}}
+{{patchnote|Id| |114|3}}
+{{patchnote|Description| |Each Lv of 'Warriors Rule' Bubble raises max Lv of 'CritiKill' Talent, up to +{|3}}
+{{patchnote|Bonus| |+{ Max LV for Critikill Talent|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Worming Undercover}}|2}}
+{{patchnote|Id| |115|3}}
+{{patchnote|Description| |{% chance to wake the sleeper agent worm within the fish, letting you instantly catch|3}}
+{{patchnote|Bonus| |+1% Chance|3}}
+{{patchnote|First| |9.3 base, plus 0.7 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.4|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |15|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |4|4}}
+{{patchnote/bold|{{TalentDisplay|Bobbin' Bobbers}}|2}}
+{{patchnote|Id| |116|3}}
+{{patchnote|Description| |+{% Minigame reward, and +1 Fishing Power per pt of your Highscore, up to +}|3}}
+{{patchnote|Bonus| |+{% reward & +} Cap|3}}
+{{patchnote|First| |12 base, plus 3 per level (bigBase)|3}}
+{{patchnote|Second| |5, plus 1 every 3 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|All Fish Diet}}|2}}
+{{patchnote|Id| |117|3}}
+{{patchnote|Description| |+{% Fishing EXP, since like, fish is brain food and so it makes sense that... eh forget it.|3}}
+{{patchnote|Bonus| |+1.5% Fishing EXP|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Catching Some Zzz's}}|2}}
+{{patchnote|Id| |118|3}}
+{{patchnote|Description| |+{% Away Gains for Fishing only. Just fishing. It totally doesn't boost anything else!|3}}
+{{patchnote|Bonus| |+{% Fishing Away Gains|3}}
+{{patchnote|First| |approaches 20, half of it at level 60 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Back To Basics}}|2}}
+{{patchnote|Id| |119|3}}
+{{patchnote|Description| |+{ Talent Points for the 'Warrior' talent tab, and +10 dmg to these Talents' feelings!|3}}
+{{patchnote|Bonus| |+1 Talent Pt|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|SQUIRE|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Shockwave Slash}}|2}}
+{{patchnote|Id| |120|3}}
+{{patchnote|Description| |Slash forward, causing a shockwave which deals {% dmg to up to } enemies|3}}
+{{patchnote|Bonus| |+{% DMG & +} Mobs hit|3}}
+{{patchnote|First| |175 base, plus 2 per level (bigBase)|3}}
+{{patchnote|Second| |3, plus 1 every 30 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.4|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |14|4}}
+{{patchnote|Cast time| |1.8|4}}
+{{patchnote|Mana cost| |25|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Daggerang}}|2}}
+{{patchnote|Id| |121|3}}
+{{patchnote|Description| |Throw a dagger which comes right back to you, dealing {% Dmg to up to } mobs|3}}
+{{patchnote|Bonus| |+{% DMG & +} Mobs hit|3}}
+{{patchnote|First| |200 base, plus 1.5 per level (bigBase)|3}}
+{{patchnote|Second| |4, plus 1 every 30 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.4|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |16|4}}
+{{patchnote|Cast time| |0.8|4}}
+{{patchnote|Mana cost| |30|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Bricky Skin}}|2}}
+{{patchnote|Id| |122|3}}
+{{patchnote|Description| |Block {% of all damage. Also, passively gives +} base DEF at all times, even when not in use!|3}}
+{{patchnote|Bonus| |+{% Block, +} Base DEF|3}}
+{{patchnote|First| |20 base, plus 0.4 per level (bigBase)|3}}
+{{patchnote|Second| |1, plus 1 every 3 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |30|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |20|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Mastery Up}}|2}}
+{{patchnote|Id| |123|3}}
+{{patchnote|Description| |+{% Mastery. This affects how big your minimum damage is compared to max damage!|3}}
+{{patchnote|Bonus| |+{% Mastery|3}}
+{{patchnote|First| |approaches 18, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Balanced Spirit}}|2}}
+{{patchnote|Id| |124|3}}
+{{patchnote|Description| |Boosts Accuracy and DEF by +{%, but lowers damage by -}%|3}}
+{{patchnote|Bonus| |+{% Acc/DEF, -}% Dmg|3}}
+{{patchnote|First| |approaches 25, half of it at level 50 (decay)|3}}
+{{patchnote|Second| |approaches 39, half of it at level 40 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |30|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Precision Power}}|2}}
+{{patchnote|Id| |125|3}}
+{{patchnote|Description| |+{% Dmg per Refinery Rank if accuracy is 1.5x higher than needed for 100% hit chance|3}}
+{{patchnote|Bonus| |+{% Dmg if ACC big|3}}
+{{patchnote|First| |approaches 11, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Fistful Of Obol}}|2}}
+{{patchnote|Id| |111|3}}
+{{patchnote|Description| |Obols give +{% more STR than what's listed|3}}
+{{patchnote|Bonus| |+{% more STR from Obols|3}}
+{{patchnote|First| |approaches 60, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Shieldiest Statues}}|2}}
+{{patchnote|Id| |127|3}}
+{{patchnote|Description| |'Power', 'Mining', and 'Defence' statues give {% higher bonuses|3}}
+{{patchnote|Bonus| |+{% higher bonuses|3}}
+{{patchnote|First| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|STR Summore}}|2}}
+{{patchnote|Id| |81|3}}
+{{patchnote|Description| |+{ Max Talent Level for 'Fist of Rage'|3}}
+{{patchnote|Bonus| |+{ Max Lv|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Blocky Bottles}}|2}}
+{{patchnote|Id| |129|3}}
+{{patchnote|Description| |Each Lv of 'Warriors Rule' Bubble raises max Lv of 'Meat Shank' Talent, up to +{|3}}
+{{patchnote|Bonus| |+{ Max LV for Meat Shank|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Refinery Throttle}}|2}}
+{{patchnote|Id| |130|3}}
+{{patchnote|Description| |Automatically trigger { Refinery Cycles. Still costs materials, though.|3}}
+{{patchnote|Bonus| |+1 Cycle Every 8 Lvs|3}}
+{{patchnote|First| |3, plus 1 every 8 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |72000|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |10|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Redox Rates}}|2}}
+{{patchnote|Id| |131|3}}
+{{patchnote|Description| |+{% Build Speed per power of 10 Redox Salts in your Storage Chest|3}}
+{{patchnote|Bonus| |+{% Build Spd|3}}
+{{patchnote|First| |approaches 40, half of it at level 70 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Sharper Saws}}|2}}
+{{patchnote|Id| |132|3}}
+{{patchnote|Description| |+{% Construction EXP gain. More like Cogstruction am I right fellas?|3}}
+{{patchnote|Bonus| |+{% Construction EXP|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Super Samples}}|2}}
+{{patchnote|Id| |133|3}}
+{{patchnote|Description| |+{% Sample Size when taking Samples for the 3d printer.|3}}
+{{patchnote|Bonus| |+{% Sample Size|3}}
+{{patchnote|First| |approaches 9, half of it at level 75 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Back To Basics}}|2}}
+{{patchnote|Id| |119|3}}
+{{patchnote|Description| |+{ Talent Points for the 'Warrior' talent tab, and +10 dmg to these Talents' feelings!|3}}
+{{patchnote|Bonus| |+1 Talent Pt|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|BLOOD BERSERKER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Fired Up}}|2}}
+{{patchnote|Id| |135|3}}
+{{patchnote|Description| |Inflame yourself for {s, boosting attack spd. Basic attacks refresh time you are inflamed.|3}}
+{{patchnote|Bonus| |+{s Inflame Timer|3}}
+{{patchnote|First| |7, plus 1 every 15 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.4|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |60|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Combustion}}|2}}
+{{patchnote|Id| |136|3}}
+{{patchnote|Description| |If inflamed, set off a combustion explosion which deals {% dmg to up to } mobs near you|3}}
+{{patchnote|Bonus| |+{% DMG & +} Mobs hit|3}}
+{{patchnote|First| |300 base, plus 1.5 per level (bigBase)|3}}
+{{patchnote|Second| |13, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.25|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |20|4}}
+{{patchnote|Cast time| |0.8|4}}
+{{patchnote|Mana cost| |20|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Serrated Swipe}}|2}}
+{{patchnote|Id| |137|3}}
+{{patchnote|Description| |Slashes repeatedly if you're inflamed, dealing {% dmg to a max of } mobs|3}}
+{{patchnote|Bonus| |+{% dmg & +} Mob|3}}
+{{patchnote|First| |40 base, plus 0.4 per level (bigBase)|3}}
+{{patchnote|Second| |2, plus 1 every 50 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.25|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |15|4}}
+{{patchnote|Cast time| |0.8|4}}
+{{patchnote|Mana cost| |25|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Ember Bear}}|2}}
+{{patchnote|Id| |138|3}}
+{{patchnote|Description| |Ignites the bear claw, boosting max mobs hit to 12 and multihit by {%|3}}
+{{patchnote|Bonus| |+{% Claw Multihit chance|3}}
+{{patchnote|First| |approaches 250, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Ferocity Strike}}|2}}
+{{patchnote|Id| |139|3}}
+{{patchnote|Description| |Basic Attacks with Warrior Weapons have a {% chance to hit again|3}}
+{{patchnote|Bonus| |{% Chance|3}}
+{{patchnote|First| |approaches 100, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Tough Steaks}}|2}}
+{{patchnote|Id| |140|3}}
+{{patchnote|Description| |+{ Weapon Power for every 10 Cooking Lvs of this character.|3}}
+{{patchnote|Bonus| |+{ Wep Power per 10 Lv|3}}
+{{patchnote|First| |approaches 10, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Charred Skulls}}|2}}
+{{patchnote|Id| |141|3}}
+{{patchnote|Description| |+{% Kill per Kill per 1000 STR. Each kill is worth more for opening portals and Deathnote!|3}}
+{{patchnote|Bonus| |+{% Kill Per Kill Per 1000|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Skill Strengthen}}|2}}
+{{patchnote|Id| |142|3}}
+{{patchnote|Description| |STR has a {% larger impact on Skill Efficiency. Also, +} STR.|3}}
+{{patchnote|Bonus| |+{% impact & } STR|3}}
+{{patchnote|First| |approaches 60, half of it at level 80 (decay)|3}}
+{{patchnote|Second| |1, plus 1 every 2 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Overblown Testosterone}}|2}}
+{{patchnote|Id| |143|3}}
+{{patchnote|Description| |+{% STR, and +} Max Talent Lv for 'Fist of Rage'|3}}
+{{patchnote|Bonus| |+{% STR & +} Max LV|3}}
+{{patchnote|First| |approaches 15, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote|Id| |144|3}}
+{{patchnote|Description| |+{% larger Family Bonuses than what is displayed from bonuses given by this player|3}}
+{{patchnote|Bonus| |+{% Bonus|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Taste Test}}|2}}
+{{patchnote|Id| |145|3}}
+{{patchnote|Description| |Finishes all recipes, but the kitchens keep {% of the fire.|3}}
+{{patchnote|Bonus| |+{% of the Fire Kept|3}}
+{{patchnote|First| |approaches 100, half of it at level 100 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.25|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |200000|4}}
+{{patchnote|Cast time| |0.8|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |125|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Apocalypse Chow}}|2}}
+{{patchnote|Id| |146|3}}
+{{patchnote|Description| |+{% Cooking EXP and Eff for every mob you kill over 1m times up to } mobs|3}}
+{{patchnote|Bonus| |+{% Bonus & +} Mob|3}}
+{{patchnote|First| |approaches 20, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote|Enhancement| |Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {|3}}
+{{patchnote/bold|{{TalentDisplay|Waiting To Cool}}|2}}
+{{patchnote|Id| |147|3}}
+{{patchnote|Description| |+{% Cooking AFK Gains rate. Gotta wait for things to cool by the window sill!|3}}
+{{patchnote|Bonus| |+{% AFK Gains rate|3}}
+{{patchnote|First| |approaches 20, half of it at level 60 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Overflowing Ladle}}|2}}
+{{patchnote|Id| |148|3}}
+{{patchnote|Description| |Ladles used on this character give +{% more AFK time than normal|3}}
+{{patchnote|Bonus| |+{% Better Ladles|3}}
+{{patchnote|First| |approaches 100, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~r}}|2}}
+{{patchnote|Id| |149|3}}
+{{patchnote|Description| |+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs|3}}
+{{patchnote|Bonus| |+1 all LVs every 20 LVs|3}}
+{{patchnote|First| |1, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|DIVINE KNIGHT|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Knightly Disciple}}|2}}
+{{patchnote|Id| |165|3}}
+{{patchnote|Description| |Spawn a knight disciple who generates shockwaves for { sec.|3}}
+{{patchnote|Bonus| |+0.15 sec duration|3}}
+{{patchnote|First| |10 base, plus 0.15 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.4|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |40|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |60|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote|Enhancement| |Knightly Disciple lasts 20 sec longer than normal.|3}}
+{{patchnote/bold|{{TalentDisplay|Mega Mongorang}}|2}}
+{{patchnote|Id| |166|3}}
+{{patchnote|Description| |Your daggerang is now +{% larger in size, and hits up to } more mobs.|3}}
+{{patchnote|Bonus| |+{% Size & +} Mobs|3}}
+{{patchnote|First| |100 base, plus 2 per level (bigBase)|3}}
+{{patchnote|Second| |2, plus 1 every 25 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Divine Intervention}}|2}}
+{{patchnote|Id| |167|3}}
+{{patchnote|Description| |While active if all mobs on screen are dead, instantly revive all. Also +{% crit dmg|3}}
+{{patchnote|Bonus| |+{% crit dmg|3}}
+{{patchnote|First| |approaches 200, half of it at level 300 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.2|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |40|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Orb Of Remembrance}}|2}}
+{{patchnote|Id| |168|3}}
+{{patchnote|Description| |+1% active EXP and Drop Rate per mob kill shown above Orb. Orb lasts for { sec|3}}
+{{patchnote|Bonus| |+0.4 sec Duration|3}}
+{{patchnote|First| |30 base, plus 0.4 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |160|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Imbued Shockwaves}}|2}}
+{{patchnote|Id| |169|3}}
+{{patchnote|Description| |Every basic attack with a spear has a {% chance of sending out a shockwave.|3}}
+{{patchnote|Bonus| |+{% shockwave chance|3}}
+{{patchnote|First| |approaches 100, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Gamer Strength}}|2}}
+{{patchnote|Id| |170|3}}
+{{patchnote|Description| |+{ Weapon Power for every 10 Gaming Lvs of this character.|3}}
+{{patchnote|Bonus| |+{ Wep Power per 10 Lv|3}}
+{{patchnote|First| |approaches 7, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Charred Skulls}}|2}}
+{{patchnote|Id| |141|3}}
+{{patchnote|Description| |+{% Kill per Kill per 1000 STR. Each kill is worth more for opening portals and Deathnote!|3}}
+{{patchnote|Bonus| |+{% Kill Per Kill Per 1000|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Skill Strengthen}}|2}}
+{{patchnote|Id| |142|3}}
+{{patchnote|Description| |STR has a {% larger impact on Skill Efficiency. Also, +} STR.|3}}
+{{patchnote|Bonus| |+{% impact & } STR|3}}
+{{patchnote|First| |approaches 60, half of it at level 80 (decay)|3}}
+{{patchnote|Second| |1, plus 1 every 2 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Overblown Testosterone}}|2}}
+{{patchnote|Id| |143|3}}
+{{patchnote|Description| |+{% STR, and +} Max Talent Lv for 'Fist of Rage'|3}}
+{{patchnote|Bonus| |+{% STR & +} Max LV|3}}
+{{patchnote|First| |approaches 15, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote|Id| |144|3}}
+{{patchnote|Description| |+{% larger Family Bonuses than what is displayed from bonuses given by this player|3}}
+{{patchnote|Bonus| |+{% Bonus|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Undying Passion}}|2}}
+{{patchnote|Id| |175|3}}
+{{patchnote|Description| |+{% Chance to get Gaming AFK progress when claiming AFK gains, but not from candy.|3}}
+{{patchnote|Bonus| |+{% chance|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|1000 Hours Played}}|2}}
+{{patchnote|Id| |176|3}}
+{{patchnote|Description| |+{% Gaming EXP gain for all characters!|3}}
+{{patchnote|Bonus| |+{% Gaming EXP|3}}
+{{patchnote|First| |approaches 60, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Bitty Litty}}|2}}
+{{patchnote|Id| |177|3}}
+{{patchnote|Description| |+{% Bits gained per Gaming LV, no matter which character you're on!|3}}
+{{patchnote|Bonus| |+{% bits per gaming lv|3}}
+{{patchnote|First| |approaches 20, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|King Of The Remembered}}|2}}
+{{patchnote|Id| |178|3}}
+{{patchnote|Description| |+{% printer output for every POW 10 kills ever done with the rememberance orb.|3}}
+{{patchnote|Bonus| |+{% printer output|3}}
+{{patchnote|First| |approaches 5, half of it at level 150 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~r}}|2}}
+{{patchnote|Id| |149|3}}
+{{patchnote|Description| |+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs|3}}
+{{patchnote|Bonus| |+1 all LVs every 20 LVs|3}}
+{{patchnote|First| |1, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|DEATH BRINGER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Wraith Form}}|2}}
+{{patchnote|Id| |195|3}}
+{{patchnote|Description| |Enter/Exit Wraith Form to collect Bones from mobs, while coping with new combat stats. Also gives +{% Wraith DMG|3}}
+{{patchnote|Bonus| |+{% Wraith Form DMG|3}}
+{{patchnote|First| |approaches 250, half of it at level 250 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |5|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Grimoire}}|2}}
+{{patchnote|Id| |196|3}}
+{{patchnote|Description| |Opens the Grimoire, which upgrades Wraith Form and much more. Also gives a passive +{% boost to Bones found.|3}}
+{{patchnote|Bonus| |+{% Bones Found|3}}
+{{patchnote|First| |approaches 150, half of it at level 300 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |3|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Sentinel Axes}}|2}}
+{{patchnote|Id| |197|3}}
+{{patchnote|Description| |All axes are now +{% bigger and hits } more mobs. You also throw axes every basic attack.|3}}
+{{patchnote|Bonus| |+{% Size & +} Mobs|3}}
+{{patchnote|First| |30 base, plus 0.4 per level (bigBase)|3}}
+{{patchnote|Second| |1, plus 1 every 50 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Graveyard Shift}}|2}}
+{{patchnote|Id| |198|3}}
+{{patchnote|Description| |Spawns a Horde. When killed, respawns and boosts Bones found by +{%. Also normal mobs respawn +}% faster.|3}}
+{{patchnote|Bonus| |+{% Bones +}% Respawn|3}}
+{{patchnote|First| |approaches 3, half of it at level 200 (decay)|3}}
+{{patchnote|Second| |approaches 600, half of it at level 120 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |310|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Detonation}}|2}}
+{{patchnote|Id| |199|3}}
+{{patchnote|Description| |{% chance to trigger a combustion explosion when defeating a horde. Also, +}% larger combustion range|3}}
+{{patchnote|Bonus| |+{% chance & +}% range|3}}
+{{patchnote|First| |approaches 200, half of it at level 300 (decay)|3}}
+{{patchnote|Second| |approaches 200, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Marauder Style}}|2}}
+{{patchnote|Id| |200|3}}
+{{patchnote|Description| |+{% Wraith DMG and Accuracy per 100 Grimoire Upgrades total|3}}
+{{patchnote|Bonus| |+{% DMG & Acc|3}}
+{{patchnote|First| |approaches 50, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Bulwark Style}}|2}}
+{{patchnote|Id| |201|3}}
+{{patchnote|Description| |+{% Wraith Defence and HP per 100 Grimoire Upgrades total|3}}
+{{patchnote|Bonus| |+{% Defence and HP|3}}
+{{patchnote|First| |approaches 50, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Famine O' Fish}}|2}}
+{{patchnote|Id| |202|3}}
+{{patchnote|Description| |+{% Wraith Crit Chance, and +}% Wraith Crit DMG, per POW 10 Fishing Efficiency|3}}
+{{patchnote|Bonus| |+{% crit, +}% dmg|3}}
+{{patchnote|First| |approaches 4, half of it at level 200 (decay)|3}}
+{{patchnote|Second| |approaches 14, half of it at level 170 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Built Different}}|2}}
+{{patchnote|Id| |203|3}}
+{{patchnote|Description| |+{ base STR|3}}
+{{patchnote|Bonus| |+{ STR|3}}
+{{patchnote|First| |5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Ribbon Winning}}|2}}
+{{patchnote|Id| |204|3}}
+{{patchnote|Description| |There's a {% chance to get an extra ribbon every day! Works for all players of course.|3}}
+{{patchnote|Bonus| |+{% Xtra Ribbon Chance|3}}
+{{patchnote|First| |approaches 300, half of it at level 300 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Mass Irrigation}}|2}}
+{{patchnote|Id| |205|3}}
+{{patchnote|Description| |{x Crop Evo chance. Also, instagrows give 2x more growth for selected crop, and also grow all crops above and below!|3}}
+{{patchnote|Bonus| |+{x Crop Evo Chance|3}}
+{{patchnote|First| |multiplier approaching 51x, half of it at level 300 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Agricultural 'preciation}}|2}}
+{{patchnote|Id| |206|3}}
+{{patchnote|Description| |+{% Farming EXP and +{% Land Rank EXP gain. Works on all characters!|3}}
+{{patchnote|Bonus| |+{% Farming & Rank EXP|3}}
+{{patchnote|First| |2 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Dank Ranks}}|2}}
+{{patchnote|Id| |207|3}}
+{{patchnote|Description| |All bonuses in Land Rank Database gives a {x higher bonus!|3}}
+{{patchnote|Bonus| |+{x bonus|3}}
+{{patchnote|First| |multiplier approaching 3x, half of it at level 200 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Wraith Overlord}}|2}}
+{{patchnote|Id| |208|3}}
+{{patchnote|Description| |+{% DMG MULTI for all characters per POW 10 wraith bones ever collected.|3}}
+{{patchnote|Bonus| |+{% DMG per POW 10|3}}
+{{patchnote|First| |approaches 2, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Apocalypse Wow}}|2}}
+{{patchnote|Id| |209|3}}
+{{patchnote|Description| |+{% Gold Food Effect for every monster you kill 1 billion times on this class. Bonus works for all players!|3}}
+{{patchnote|Bonus| |+{% Gold Food effect|3}}
+{{patchnote|First| |approaches 2, half of it at level 200 (decay)|3}}
+{{patchnote/bold|ROYAL GUARDIAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Castle Convene}}|2}}
+{{patchnote|Id| |225|3}}
+{{patchnote|Description| |Teleports you to the Royal Castle. Also, +{% Resource Collection Rate for all outposts!|3}}
+{{patchnote|Bonus| |+{% Resource Collection|3}}
+{{patchnote|First| |approaches 120, half of it at level 50 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |3|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Royal Armory}}|2}}
+{{patchnote|Id| |226|3}}
+{{patchnote|Description| |Opens the Royal Armory, letting you spend Royal Resources to expand your Kingdom. Also, +{% Resource Collection!|3}}
+{{patchnote|Bonus| |+{% Resource Collection|3}}
+{{patchnote|First| |approaches 150, half of it at level 300 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |3|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Guardian Disciple}}|2}}
+{{patchnote|Id| |227|3}}
+{{patchnote|Description| |Spawn a Guardian Disciple for { sec, who throw daggerangs and make mobs who respawn nearby Regal Mobs.|3}}
+{{patchnote|Bonus| |+0.1 sec duration|3}}
+{{patchnote|First| |15 base, plus 0.1 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.4|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |40|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |60|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Regal Intervention}}|2}}
+{{patchnote|Id| |229|3}}
+{{patchnote|Description| |When D.I. respawns all monsters, there's a {% chance that } Regal mobs are spawned too!|3}}
+{{patchnote|Bonus| |+{% chance & +} mobs|3}}
+{{patchnote|First| |approaches 5, half of it at level 150 (decay)|3}}
+{{patchnote|Second| |5, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Orb Of Verisimilitude}}|2}}
+{{patchnote|Id| |228|3}}
+{{patchnote|Description| |The Orb lasts +{ seconds longer, and now gets +2 kills from Regal Mobs.|3}}
+{{patchnote|Bonus| |+{s Orb Duration|3}}
+{{patchnote|First| |approaches 60, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Industrial Politics}}|2}}
+{{patchnote|Id| |230|3}}
+{{patchnote|Description| |All outposts get a {x boost to their Resource Collection Rate|3}}
+{{patchnote|Bonus| |+{x Resource Collection|3}}
+{{patchnote|First| |multiplier approaching 7x, half of it at level 300 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Warbound Politics}}|2}}
+{{patchnote|Id| |231|3}}
+{{patchnote|Description| |All forms of clearing mobs to build outposts, via Militia or Yourself, is {x more effective|3}}
+{{patchnote|Bonus| |+{x Mob Clearing|3}}
+{{patchnote|First| |multiplier approaching 6x, half of it at level 400 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Aesthetic Politics}}|2}}
+{{patchnote|Id| |232|3}}
+{{patchnote|Description| |Monsters in outposts drop Marble {x more often|3}}
+{{patchnote|Bonus| |+{x Marble Drop Rate|3}}
+{{patchnote|First| |multiplier approaching 2.6x, half of it at level 400 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Built Different}}|2}}
+{{patchnote|Id| |203|3}}
+{{patchnote|Description| |+{ base STR|3}}
+{{patchnote|Bonus| |+{ STR|3}}
+{{patchnote|First| |5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Lil' Orblets}}|2}}
+{{patchnote|Id| |234|3}}
+{{patchnote|Description| |The Orb drops 1 orblet every 1000 kills, with a {% chance to drop two. Use this talent to open the Orblet shop!|3}}
+{{patchnote|Bonus| |+{% chance for 2x Orblets|3}}
+{{patchnote|First| |approaches 110, half of it at level 300 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |5|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Amber Hoard}}|2}}
+{{patchnote|Id| |235|3}}
+{{patchnote|Description| |All Spelunking Shop upgrades are {% cheaper for every total Royal Statue LV you have.|3}}
+{{patchnote|Bonus| |{% Cheaper Upg|3}}
+{{patchnote|First| |approaches 50, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Spelunking Specialty}}|2}}
+{{patchnote|Id| |236|3}}
+{{patchnote|Description| |+{% Max Stamina and }x Spelunking EXP gain. This works on all characters!|3}}
+{{patchnote|Bonus| |+{% Max & }x EXP|3}}
+{{patchnote|First| |approaches 200, half of it at level 250 (decay)|3}}
+{{patchnote|Second| |multiplier approaching 16x, half of it at level 250 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Pit O' Pages}}|2}}
+{{patchnote|Id| |237|3}}
+{{patchnote|Description| |{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars.|3}}
+{{patchnote|Bonus| |{x Eff & }% Speed|3}}
+{{patchnote|First| |multiplier approaching 6x, half of it at level 300 (decayMulti)|3}}
+{{patchnote|Second| |30 base, plus 2 per level (bigBase)|3}}
+{{patchnote/bold|{{TalentDisplay|Grand Vein}}|2}}
+{{patchnote|Id| |238|3}}
+{{patchnote|Description| |{x higher Grand Discovery Chance in Spelunking. Works on all characters!|3}}
+{{patchnote|Bonus| |{x G.D. chance|3}}
+{{patchnote|First| |multiplier approaching 21x, half of it at level 400 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Graded Rate}}|2}}
+{{patchnote|Id| |239|3}}
+{{patchnote|Description| |+{% Drop Rate per Resource Grade across all worlds.|3}}
+{{patchnote|Bonus| |+{% DR per Grade|3}}
+{{patchnote|First| |approaches 3, half of it at level 500 (decay)|3}}
+{{patchnote/bold|CALM BASICS|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Health Booster}}|2}}
+{{patchnote|Description| |Increases Max HP by {|3}}
+{{patchnote|Bonus| |+{ HP|3}}
+{{patchnote|First| |1.15 for the first level, then 0.15 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Mana Booster}}|2}}
+{{patchnote|Id| |1|3}}
+{{patchnote|Description| |Increases Max MP by {, which is used to cast Class Attacks|3}}
+{{patchnote|Bonus| |+{ MP|3}}
+{{patchnote|First| |1.1 for the first level, then 0.1 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Star Player}}|2}}
+{{patchnote|Id| |8|3}}
+{{patchnote|Description| |Gives { Star Talent Points. Star Talents are found later in the game|3}}
+{{patchnote|Bonus| |+1 Star Talent Point|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Bucklered Up}}|2}}
+{{patchnote|Id| |9|3}}
+{{patchnote|Description| |Increases Total Defense by +{%|3}}
+{{patchnote|Bonus| |+{% Total DEF|3}}
+{{patchnote|First| |approaches 40, half of it at level 60 (decay)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Sharpened Axe}}|2}}
+{{patchnote|Id| |5|3}}
+{{patchnote|Description| |Increases Base Weapon Power by {. This increases damage!!|3}}
+{{patchnote|Bonus| |+{ Base Weapon Power|3}}
+{{patchnote|First| |0.4 per level (add)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Fist of Rage}}|2}}
+{{patchnote|Id| |10|3}}
+{{patchnote|Description| |Increases your Base STR by {|3}}
+{{patchnote|Bonus| |+{ STR|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Quickness Boots}}|2}}
+{{patchnote|Id| |11|3}}
+{{patchnote|Description| |Increases your Base AGI by {|3}}
+{{patchnote|Bonus| |+{ AGI|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Book of the Wise}}|2}}
+{{patchnote|Id| |12|3}}
+{{patchnote|Description| |Increases your Base WIS by {|3}}
+{{patchnote|Bonus| |+{ WIS|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Clover}}|2}}
+{{patchnote|Id| |13|3}}
+{{patchnote|Description| |Increases your Base LUK by {|3}}
+{{patchnote|Bonus| |+{ LUK|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Gilded Sword}}|2}}
+{{patchnote|Id| |6|3}}
+{{patchnote|Description| |Boosts Damage dealt to all monsters by {%|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Elusive Efficiency}}|2}}
+{{patchnote|Id| |263|3}}
+{{patchnote|Description| |Increases the total efficiency of all specialized skills by {%|3}}
+{{patchnote|Bonus| |+{% Efficiency|3}}
+{{patchnote|First| |1.02 for the first level, then 0.02 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Featherweight}}|2}}
+{{patchnote|Id| |266|3}}
+{{patchnote|Description| |Increases Movement Speed by {% so you can outrun those slowpoke Warriors and Mages|3}}
+{{patchnote|Bonus| |+{% Move Speed|3}}
+{{patchnote|First| |approaches 25, half of it at level 40 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|I See You}}|2}}
+{{patchnote|Id| |267|3}}
+{{patchnote|Description| |Increases Critical Hit Chance by {%|3}}
+{{patchnote|Bonus| |+{% Crit Chance|3}}
+{{patchnote|First| |approaches 27, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Idle Shooting}}|2}}
+{{patchnote|Id| |268|3}}
+{{patchnote|Description| |AFK Gains Rate for Fighting is increased by {%|3}}
+{{patchnote|Bonus| |+{% AFK Gains Rate|3}}
+{{patchnote|First| |approaches 20, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Broken Time}}|2}}
+{{patchnote|Id| |269|3}}
+{{patchnote|Description| |Production Speed in all Town Skills is increased by {%|3}}
+{{patchnote|Bonus| |+{% Production Speed|3}}
+{{patchnote|First| |approaches 100, half of it at level 75 (decay)|3}}
+{{patchnote/bold|ARCHER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Piercing Arrow}}|2}}
+{{patchnote|Id| |270|3}}
+{{patchnote|Description| |Shoots an arrow that deals {% damage to up to } monsters|3}}
+{{patchnote|Bonus| |+{% Damage & +} Mobs Hit|3}}
+{{patchnote|First| |125 base, plus 2 per level (bigBase)|3}}
+{{patchnote|Second| |5, plus 1 every 50 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.15|4}}
+{{patchnote|D| |1.19|4}}
+{{patchnote|S| |1.15|4}}
+{{patchnote|Cooldown| |5|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |300|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Kung Fu Kick}}|2}}
+{{patchnote|Id| |271|3}}
+{{patchnote|Description| |Pushes back nearby monsters by { pixels while dealing }% damage|3}}
+{{patchnote|Bonus| |+{ pixels & +}% DMG|3}}
+{{patchnote|First| |25 base, plus 1 per level (bigBase)|3}}
+{{patchnote|Second| |60 base, plus 2 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.15|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |7|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |3|4}}
+{{patchnote|Afk range| |80|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Hema Overdrive}}|2}}
+{{patchnote|Id| |272|3}}
+{{patchnote|Description| |Increase max HP and max MP by {%|3}}
+{{patchnote|Bonus| |+{% HP and MP|3}}
+{{patchnote|First| |0.41 for the first level, then 0.01 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Strafe}}|2}}
+{{patchnote|Id| |273|3}}
+{{patchnote|Description| |Temporarily boosts Movement Speed by {% for } minutes|3}}
+{{patchnote|Bonus| |+{% Speed & +} Mins|3}}
+{{patchnote|First| |5 base, plus 0.3 per level (bigBase)|3}}
+{{patchnote|Second| |2, plus 1 every 15 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |30|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-1|4}}
+{{patchnote/bold|{{TalentDisplay|Have Another!}}|2}}
+{{patchnote|Id| |274|3}}
+{{patchnote|Description| |Basic Attacks have a {% chance to fire 1 additional arrow|3}}
+{{patchnote|Bonus| |+{% Chance|3}}
+{{patchnote|First| |approaches 120, half of it at level 40 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Veins Of The Infernal}}|2}}
+{{patchnote|Id| |284|3}}
+{{patchnote|Description| |Increases Damage Dealt by {% every 10 Smithing Levels (Capped at Smithing Lv 100)|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |approaches 35, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Garb Of Un'agi'ng Quality}}|2}}
+{{patchnote|Id| |276|3}}
+{{patchnote|Description| |All Equipment gives {% more AGI than what's listed|3}}
+{{patchnote|Bonus| |+{% more AGI from equips|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|High Polymer Limbs}}|2}}
+{{patchnote|Id| |277|3}}
+{{patchnote|Description| |The effect Weapon Power has on Damage Dealt is increased by {%|3}}
+{{patchnote|Bonus| |+{% Weapon Power Effect|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Sanic Speed}}|2}}
+{{patchnote|Id| |278|3}}
+{{patchnote|Description| |+{ base AGI|3}}
+{{patchnote|Bonus| |+{ AGI|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Robbinghood}}|2}}
+{{patchnote|Id| |279|3}}
+{{patchnote|Description| |Monster drop rate increased by {%|3}}
+{{patchnote|Bonus| |+{% rarity|3}}
+{{patchnote|First| |approaches 40, half of it at level 65 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Smeltin' Erryday}}|2}}
+{{patchnote|Id| |280|3}}
+{{patchnote|Description| |Every kill has a {% chance to give } seconds of instant forge progress|3}}
+{{patchnote|Bonus| |+{% for } forge secs|3}}
+{{patchnote|First| |approaches 50, half of it at level 80 (decay)|3}}
+{{patchnote|Second| |1, plus 1 every 60 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Acme Anvil}}|2}}
+{{patchnote|Id| |281|3}}
+{{patchnote|Description| |Get 1 Anvil Production Point, and also gain +{ extra pts every 10 Smithing Lvs|3}}
+{{patchnote|Bonus| |+{ extra pts|3}}
+{{patchnote|First| |1, plus 1 every 15 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Yea I Already Know}}|2}}
+{{patchnote|Id| |282|3}}
+{{patchnote|Description| |Start with {% exp per 250 AGI when you lv up any Specialized Skill. Caps at }%.|3}}
+{{patchnote|Bonus| |+{% Exp, and +}% Cap|3}}
+{{patchnote|First| |approaches 5, half of it at level 90 (decay)|3}}
+{{patchnote|Second| |5, plus 1 every 10 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Godly Creation}}|2}}
+{{patchnote|Id| |283|3}}
+{{patchnote|Description| |{% chance to apply a special bonus to any equip crafted at the anvil.|3}}
+{{patchnote|Bonus| |+{% Chance|3}}
+{{patchnote|First| |approaches 50, half of it at level 75 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Focused Soul}}|2}}
+{{patchnote|Id| |265|3}}
+{{patchnote|Description| |EXP Gain for all Specialized Skills is increased by {%|3}}
+{{patchnote|Bonus| |+{% EXP gain in Spec Skills|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|BOWMAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Homing Arrows}}|2}}
+{{patchnote|Id| |285|3}}
+{{patchnote|Description| |Fires { arrows into the air, which seek out nearby monsters and deal }% damage|3}}
+{{patchnote|Bonus| |+{ arrow & +}% damage|3}}
+{{patchnote|First| |2, plus 1 every 15 levels (intervalAdd)|3}}
+{{patchnote|Second| |27 base, plus 3 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.25|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |15|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |18|4}}
+{{patchnote|Afk range| |300|4}}
+{{patchnote|Afk type| |circle|4}}
+{{patchnote/bold|{{TalentDisplay|Magic Shortbow}}|2}}
+{{patchnote|Id| |286|3}}
+{{patchnote|Description| |Magic shortbows fire at your target, and up to { nearby monsters, for }% damage|3}}
+{{patchnote|Bonus| |+{ monsters & +}% dmg|3}}
+{{patchnote|First| |2, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote|Second| |47 base, plus 3 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.2|4}}
+{{patchnote|S| |1.05|4}}
+{{patchnote|Cooldown| |6|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |7|4}}
+{{patchnote|Afk range| |100|4}}
+{{patchnote|Afk type| |target|4}}
+{{patchnote/bold|{{TalentDisplay|Flax Instastring}}|2}}
+{{patchnote|Id| |287|3}}
+{{patchnote|Description| |Basic attacks have a {% chance to spawn a Magic Shortbow.|3}}
+{{patchnote|Bonus| |+{% trigger chance|3}}
+{{patchnote|First| |approaches 40, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Extendo Rangeo}}|2}}
+{{patchnote|Id| |288|3}}
+{{patchnote|Description| |Attack range is increased by +{ Pixels, and +}% accuracy, for a few minutes|3}}
+{{patchnote|Bonus| |+{px Range & +} mins|3}}
+{{patchnote|First| |19.5 base, plus 0.5 per level (bigBase)|3}}
+{{patchnote|Second| |approaches 40, half of it at level 60 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |30|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |8|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Woah, That Was Fast!}}|2}}
+{{patchnote|Id| |289|3}}
+{{patchnote|Description| |All attack talent cooldowns are {% lower. No, not regular attacks lol|3}}
+{{patchnote|Bonus| |+{% lower cooldowns|3}}
+{{patchnote|First| |approaches 30, half of it at level 40 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Speedna}}|2}}
+{{patchnote|Id| |290|3}}
+{{patchnote|Description| |+{% Damage for every 15% movement spd you have above 100% (Capped at 1000% Spd)|3}}
+{{patchnote|Bonus| |+{% damage|3}}
+{{patchnote|First| |approaches 45, half of it at level 60 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Shoeful Of Obol}}|2}}
+{{patchnote|Id| |291|3}}
+{{patchnote|Description| |Obols give +{% more AGI than what is listed|3}}
+{{patchnote|Bonus| |+{% more AGI|3}}
+{{patchnote|First| |approaches 135, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Shwifty Statues}}|2}}
+{{patchnote|Id| |292|3}}
+{{patchnote|Description| |'Speed', 'Anvil', and 'Ol Reliable' statues give +{% more bonus|3}}
+{{patchnote|Bonus| |+{% higher bonuses|3}}
+{{patchnote|First| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Agi Again}}|2}}
+{{patchnote|Id| |293|3}}
+{{patchnote|Description| |+{ Max Talent Level for 'Quickness Boots'|3}}
+{{patchnote|Bonus| |+{ Max Lv|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Velocity Vessels}}|2}}
+{{patchnote|Id| |294|3}}
+{{patchnote|Description| |Each Lv of 'Archer or Bust' Bubble raises max Lv of 'Featherweight', up to +{|3}}
+{{patchnote|Bonus| |+{ Max LV cap|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Teleki'net'ic Logs}}|2}}
+{{patchnote|Id| |295|3}}
+{{patchnote|Description| |+{% Catching Efficiency for every power of 10 Oak Logs in the storage chest|3}}
+{{patchnote|Bonus| |+{% Efficiency|3}}
+{{patchnote|First| |approaches 20, half of it at level 70 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Briar Patch Runner}}|2}}
+{{patchnote|Id| |296|3}}
+{{patchnote|Description| |AGI has a +{% larger effect on Catching Efficiency than normal|3}}
+{{patchnote|Bonus| |+{% effect|3}}
+{{patchnote|First| |0.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Bug Enthusiast}}|2}}
+{{patchnote|Id| |297|3}}
+{{patchnote|Description| |+{% Catching EXP. You're one step closer to figuring out how butter can fly!|3}}
+{{patchnote|Bonus| |+{% Catching EXP|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Sunset On The Hives}}|2}}
+{{patchnote|Id| |298|3}}
+{{patchnote|Description| |+{% Away Gain for Catching Hint:Useful for when you idle on catching!|3}}
+{{patchnote|Bonus| |+{% Away Gains|3}}
+{{patchnote|First| |approaches 20, half of it at level 60 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Previous Points}}|2}}
+{{patchnote|Id| |299|3}}
+{{patchnote|Description| |+{ Talent Points for the 'Archer' talent tab. But,what's wrong with these talents?|3}}
+{{patchnote|Bonus| |+1 Talent Pt|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|HUNTER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|360 Noscope}}|2}}
+{{patchnote|Id| |300|3}}
+{{patchnote|Description| |Deal {% DMG split between all hit monsters. The more mobs hit, the less dmg done|3}}
+{{patchnote|Bonus| |+{% damage|3}}
+{{patchnote|First| |225 base, plus 3 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.3|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Input req| |2|4}}
+{{patchnote|Cooldown| |20|4}}
+{{patchnote|Cast time| |1.1|4}}
+{{patchnote|Mana cost| |25|4}}
+{{patchnote|Afk range| |200|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Bear Trap}}|2}}
+{{patchnote|Id| |301|3}}
+{{patchnote|Description| |Lay down { bear traps that deal }% dmg when a monster triggers it|3}}
+{{patchnote|Bonus| |+{ Traps & +}% Dmg|3}}
+{{patchnote|First| |2, plus 1 every 30 levels (intervalAdd)|3}}
+{{patchnote|Second| |150 base, plus 2 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.15|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |9|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |30|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Uwu Rawrrr}}|2}}
+{{patchnote|Id| |302|3}}
+{{patchnote|Description| |When mobs die, their respawn time is { seconds faster!|3}}
+{{patchnote|Bonus| |+{ seconds faster|3}}
+{{patchnote|First| |approaches 55, half of it at level 60 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |120|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |30|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Stop Right There}}|2}}
+{{patchnote|Id| |303|3}}
+{{patchnote|Description| |Immobilizes monsters within a { pixel radius of you for } seconds.|3}}
+{{patchnote|Bonus| |+{ pixels & +} sec|3}}
+{{patchnote|First| |150 base, plus 1.5 per level (bigBase)|3}}
+{{patchnote|Second| |4, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |60|4}}
+{{patchnote|Cast time| |1.5|4}}
+{{patchnote|Mana cost| |40|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Have Another... Again!}}|2}}
+{{patchnote|Id| |304|3}}
+{{patchnote|Description| |Basic Attacks have a {% chance to fire 1 more arrow. Stacks with 'Have Another!'|3}}
+{{patchnote|Bonus| |+{% Chance|3}}
+{{patchnote|First| |approaches 120, half of it at level 40 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Looty Mc Shooty}}|2}}
+{{patchnote|Id| |305|3}}
+{{patchnote|Description| |+{% Damage for every 50 items you've ever found on any of your players.|3}}
+{{patchnote|Bonus| |+{% damage|3}}
+{{patchnote|First| |approaches 36, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Shoeful Of Obol}}|2}}
+{{patchnote|Id| |291|3}}
+{{patchnote|Description| |Obols give +{% more AGI than what is listed|3}}
+{{patchnote|Bonus| |+{% more AGI|3}}
+{{patchnote|First| |approaches 135, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Straightshot Statues}}|2}}
+{{patchnote|Id| |307|3}}
+{{patchnote|Description| |'Speed', 'Anvil', and 'Bullseye' statues give +{% more bonus|3}}
+{{patchnote|Bonus| |+{% higher bonuses|3}}
+{{patchnote|First| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Agi Again}}|2}}
+{{patchnote|Id| |293|3}}
+{{patchnote|Description| |+{ Max Talent Level for 'Quickness Boots'|3}}
+{{patchnote|Bonus| |+{ Max Lv|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Visibility Vessels}}|2}}
+{{patchnote|Id| |309|3}}
+{{patchnote|Description| |Each Lv of 'Archer or Bust' Bubble raises max Lv of 'I See You', up to +{|3}}
+{{patchnote|Bonus| |+{ Max LV for ICU|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Eagle Eye}}|2}}
+{{patchnote|Id| |310|3}}
+{{patchnote|Description| |Collect & set all traps, but only get {% critters. }% Exp is given to each player.|3}}
+{{patchnote|Bonus| |+{% Critters & +}% XP|3}}
+{{patchnote|First| |50 base, plus 0.25 per level (bigBase)|3}}
+{{patchnote|Second| |40 base, plus 0.2 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |6|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |2|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Invasive Species}}|2}}
+{{patchnote|Id| |311|3}}
+{{patchnote|Description| |+{% Trapping Efficiency per power of 10 Froge Critters in Storage|3}}
+{{patchnote|Bonus| |+{% Trap Efficiency|3}}
+{{patchnote|First| |approaches 30, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Shroom Bait}}|2}}
+{{patchnote|Id| |312|3}}
+{{patchnote|Description| |+{% Trapping Exp Gain. Doesn't affect EXP given to other players when in Eagle Eye.|3}}
+{{patchnote|Bonus| |+{% Trapping EXP|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Reflective Eyesight}}|2}}
+{{patchnote|Id| |313|3}}
+{{patchnote|Description| |{x Shiny Critter chance. Triggers again every 10 Trapping LVs|3}}
+{{patchnote|Bonus| |+{x Shiny Chance|3}}
+{{patchnote|First| |multiplier approaching 3x, half of it at level 100 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Previous Points}}|2}}
+{{patchnote|Id| |299|3}}
+{{patchnote|Description| |+{ Talent Points for the 'Archer' talent tab. But,what's wrong with these talents?|3}}
+{{patchnote|Bonus| |+1 Talent Pt|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|SIEGE BREAKER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Cannonball}}|2}}
+{{patchnote|Id| |360|3}}
+{{patchnote|Description| |Fire a large cannonball forward, dealing {% damage. It also explodes for 100% dmg|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |600 base, plus 6 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.5|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |4|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |30|4}}
+{{patchnote|Afk range| |350|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Suppressing Fire}}|2}}
+{{patchnote|Id| |316|3}}
+{{patchnote|Description| |Fire off a spread of } mini cannonballs that deal {% Damage each.|3}}
+{{patchnote|Bonus| |+{% dmg & +} balls fired|3}}
+{{patchnote|First| |20 base, plus 1 per level (bigBase)|3}}
+{{patchnote|Second| |4, plus 1 every 33 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.3|4}}
+{{patchnote|D| |1.2|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |6|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |35|4}}
+{{patchnote|Afk range| |400|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Firebomb}}|2}}
+{{patchnote|Id| |317|3}}
+{{patchnote|Description| |Recklessly throw bombs around you, which explode and hit up to } mobs for {% dmg|3}}
+{{patchnote|Bonus| |+{% dmg & +} mobs hit|3}}
+{{patchnote|First| |200 base, plus 2 per level (bigBase)|3}}
+{{patchnote|Second| |5, plus 1 every 50 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.4|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |38|4}}
+{{patchnote|Cast time| |1.1|4}}
+{{patchnote|Mana cost| |45|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Pirate Flag}}|2}}
+{{patchnote|Id| |318|3}}
+{{patchnote|Description| |Kills can spawn Plunderous mobs, with x{ HP and +}% EXP and Drop reward|3}}
+{{patchnote|Bonus| |+{% active EXP and Drop Rate|3}}
+{{patchnote|First| |10, plus 1 every 5 levels (intervalAdd)|3}}
+{{patchnote|Second| |800 base, plus 20 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |490|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Enhancement| |Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins.|3}}
+{{patchnote/bold|{{TalentDisplay|Plunder Ye Deceased}}|2}}
+{{patchnote|Id| |319|3}}
+{{patchnote|Description| |Kill Plunderous mob to enable Coin drops for { sec, which respawn mobs and auto loot|3}}
+{{patchnote|Bonus| |+1 sec every 8 lvs|3}}
+{{patchnote|First| |20, plus 1 every 7 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Crew Rowing Strength}}|2}}
+{{patchnote|Id| |320|3}}
+{{patchnote|Description| |+{ Weapon Power for every 10 Sailing Lvs of this character.|3}}
+{{patchnote|Bonus| |+{ Wep Power per 10 Lv|3}}
+{{patchnote|First| |approaches 7, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Stacked Skulls}}|2}}
+{{patchnote|Id| |366|3}}
+{{patchnote|Description| |+{% Kill per Kill per 1000 AGI. Each kill is worth more for opening portals and Deathnote!|3}}
+{{patchnote|Bonus| |+{% Kill Per Kill Per 1000|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Skill Ambidexterity}}|2}}
+{{patchnote|Id| |367|3}}
+{{patchnote|Description| |AGI has a {% larger impact on Skill Efficiency. Also, +} AGI.|3}}
+{{patchnote|Bonus| |+{% impact & } AGI|3}}
+{{patchnote|First| |approaches 60, half of it at level 80 (decay)|3}}
+{{patchnote|Second| |1, plus 1 every 2 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Adaptation Revelation}}|2}}
+{{patchnote|Id| |368|3}}
+{{patchnote|Description| |+{% AGI, and +} Max Talent Lv for 'Quickness Boots'|3}}
+{{patchnote|Bonus| |+{% AGI & +} Max LV|3}}
+{{patchnote|First| |approaches 15, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote|Id| |144|3}}
+{{patchnote|Description| |+{% larger Family Bonuses than what is displayed from bonuses given by this player|3}}
+{{patchnote|Bonus| |+{% Bonus|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Unending Loot Search}}|2}}
+{{patchnote|Id| |325|3}}
+{{patchnote|Description| |When Loot Pile is almost full, ships can upgrade previous chests instead of filling Pile.|3}}
+{{patchnote|Bonus| |+{% chest loot (passive)|3}}
+{{patchnote|First| |approaches 85, half of it at level 150 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Expertly Sailed}}|2}}
+{{patchnote|Id| |326|3}}
+{{patchnote|Description| |+{% Sailing EXP gain for all characters!|3}}
+{{patchnote|Bonus| |+{% Sailing EXP|3}}
+{{patchnote|First| |approaches 60, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Captain Peptalk}}|2}}
+{{patchnote|Id| |327|3}}
+{{patchnote|Description| |All captains gain +{% more exp from their awesome sailing adventures!|3}}
+{{patchnote|Bonus| |+{% Captain EXP|3}}
+{{patchnote|First| |approaches 80, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Archlord Of The Pirates}}|2}}
+{{patchnote|Id| |328|3}}
+{{patchnote|Description| |+{% EXP and Drop Rate per POW 10 kills of Plunderous Mobs. Applies to all characters!|3}}
+{{patchnote|Bonus| |+{% EXP and Drop Rate|3}}
+{{patchnote|First| |approaches 6, half of it at level 150 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~g}}|2}}
+{{patchnote|Id| |374|3}}
+{{patchnote|Description| |+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs|3}}
+{{patchnote|Bonus| |+1 all LVs every 20 LVs|3}}
+{{patchnote|First| |1, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|BEAST MASTER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Ballista}}|2}}
+{{patchnote|Id| |315|3}}
+{{patchnote|Description| |Summons a giant ballista, which fires arrows dealing {% dmg to up to } mobs|3}}
+{{patchnote|Bonus| |+{% Dmg & +} Mobs|3}}
+{{patchnote|First| |75 base, plus 1.25 per level (bigBase)|3}}
+{{patchnote|Second| |4, plus 1 every 30 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.3|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |15|4}}
+{{patchnote|Cast time| |0.45|4}}
+{{patchnote|Mana cost| |150|4}}
+{{patchnote|Afk range| |250|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Boar Rush}}|2}}
+{{patchnote|Id| |361|3}}
+{{patchnote|Description| |Summons a boar to run wildly on your platform. Has { HP and deals }% DMG|3}}
+{{patchnote|Bonus| |+{ HP & +}% DMG|3}}
+{{patchnote|First| |6, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote|Second| |75 base, plus 1.5 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.2|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |25|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |100|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Whale Wallop}}|2}}
+{{patchnote|Id| |362|3}}
+{{patchnote|Description| |Summon up to { whales on nearby monsters, who mega splash for }% Dmg|3}}
+{{patchnote|Bonus| |+{ Mobs & +}% DMG|3}}
+{{patchnote|First| |7, plus 1 every 17 levels (intervalAdd)|3}}
+{{patchnote|Second| |30 base, plus 1 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.1|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |45|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |250|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Enhancement| |+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec.|3}}
+{{patchnote/bold|{{TalentDisplay|Nacho Party}}|2}}
+{{patchnote|Id| |363|3}}
+{{patchnote|Description| |Summon a nacho box, who launches { cheesy chips per minute, dealing }% Dmg|3}}
+{{patchnote|Bonus| |+{ CPM & +}% Dmg|3}}
+{{patchnote|First| |15, plus 1 every 13 levels (intervalAdd)|3}}
+{{patchnote|Second| |50 base, plus 1 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.1|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |30|4}}
+{{patchnote|Cast time| |0.7|4}}
+{{patchnote|Mana cost| |125|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Have Yet Anotha One}}|2}}
+{{patchnote|Id| |364|3}}
+{{patchnote|Description| |Basic Attacks have a {% chance to fire 1 more arrow. Stacks with others.|3}}
+{{patchnote|Bonus| |+{% Chance|3}}
+{{patchnote|First| |approaches 120, half of it at level 40 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Animalistic Ferocity}}|2}}
+{{patchnote|Id| |365|3}}
+{{patchnote|Description| |+{ Weapon Power per power of 10 Mob Power of mob in 1st slot of Stored Mobs.|3}}
+{{patchnote|Bonus| |+{ Wep Pow Based on Mob Pow|3}}
+{{patchnote|First| |approaches 8, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Stacked Skulls}}|2}}
+{{patchnote|Id| |366|3}}
+{{patchnote|Description| |+{% Kill per Kill per 1000 AGI. Each kill is worth more for opening portals and Deathnote!|3}}
+{{patchnote|Bonus| |+{% Kill Per Kill Per 1000|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Skill Ambidexterity}}|2}}
+{{patchnote|Id| |367|3}}
+{{patchnote|Description| |AGI has a {% larger impact on Skill Efficiency. Also, +} AGI.|3}}
+{{patchnote|Bonus| |+{% impact & } AGI|3}}
+{{patchnote|First| |approaches 60, half of it at level 80 (decay)|3}}
+{{patchnote|Second| |1, plus 1 every 2 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Adaptation Revelation}}|2}}
+{{patchnote|Id| |368|3}}
+{{patchnote|Description| |+{% AGI, and +} Max Talent Lv for 'Quickness Boots'|3}}
+{{patchnote|Bonus| |+{% AGI & +} Max LV|3}}
+{{patchnote|First| |approaches 15, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote|Id| |144|3}}
+{{patchnote|Description| |+{% larger Family Bonuses than what is displayed from bonuses given by this player|3}}
+{{patchnote|Bonus| |+{% Bonus|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Arena Spirit}}|2}}
+{{patchnote|Id| |370|3}}
+{{patchnote|Description| |Get unlimited entries to the Mob Arena for { mins. PASSIVE: +}% Mob DMG|3}}
+{{patchnote|Bonus| |+{ Min & +}% Dmg|3}}
+{{patchnote|First| |5, plus 1 every 17 levels (intervalAdd)|3}}
+{{patchnote|Second| |approaches 30, half of it at level 100 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.1|4}}
+{{patchnote|S| |1.2|4}}
+{{patchnote|Cooldown| |86400|4}}
+{{patchnote|Cast time| |0.7|4}}
+{{patchnote|Mana cost| |20|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|I Dream Of Peace And Egg}}|2}}
+{{patchnote|Id| |371|3}}
+{{patchnote|Description| |{% Chance to get 3 eggs per 10 hrs of AFK claims, up to 100 hrs. Candy wont work here.|3}}
+{{patchnote|Bonus| |+{% Chance for Egg|3}}
+{{patchnote|First| |approaches 100, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Shining Beacon Of Egg}}|2}}
+{{patchnote|Id| |372|3}}
+{{patchnote|Description| |+{% Breeding EXP gain, no matter which player you hatch eggs on!|3}}
+{{patchnote|Bonus| |+{% Breeding EXP|3}}
+{{patchnote|First| |approaches 100, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Curviture Of The Paw}}|2}}
+{{patchnote|Id| |373|3}}
+{{patchnote|Description| |{x Higher Mob Power, no matter which player you hatch eggs on!|3}}
+{{patchnote|Bonus| |+{x Mob Power when hatched|3}}
+{{patchnote|First| |multiplier approaching 2.2x, half of it at level 100 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~g}}|2}}
+{{patchnote|Id| |374|3}}
+{{patchnote|Description| |+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs|3}}
+{{patchnote|Bonus| |+1 all LVs every 20 LVs|3}}
+{{patchnote|First| |1, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|WIND WALKER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Tempest Form}}|2}}
+{{patchnote|Id| |420|3}}
+{{patchnote|Description| |Enter/Exit Tempest Form to defeat abominations, while coping with new combat stats. Also gives +{% Tempest DMG|3}}
+{{patchnote|Bonus| |+{% Tempest Form DMG|3}}
+{{patchnote|First| |approaches 250, half of it at level 250 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |10|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Compass}}|2}}
+{{patchnote|Id| |421|3}}
+{{patchnote|Description| |Opens the Compass, which upgrades Tempest Form and much more. Also gives a passive +{% boost to Dust found.|3}}
+{{patchnote|Bonus| |+{% Dust Found|3}}
+{{patchnote|First| |approaches 150, half of it at level 300 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |3|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Spirit Ballista}}|2}}
+{{patchnote|Id| |422|3}}
+{{patchnote|Description| |Ballista now shoots 3 arrows, and has a {% faster cooldown. You also shoot a ballista arrow every basic attack!|3}}
+{{patchnote|Bonus| |+{% Faster CD|3}}
+{{patchnote|First| |approaches 175, half of it at level 300 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Eternal Hunt}}|2}}
+{{patchnote|Id| |423|3}}
+{{patchnote|Description| |Spawns a Spirit Reindeer, whose death brings life and temporarily boosts dust found by +{% per reindeer kill|3}}
+{{patchnote|Bonus| |+{% Dust|3}}
+{{patchnote|First| |approaches 3, half of it at level 200 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |310|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Some Commandments}}|2}}
+{{patchnote|Id| |424|3}}
+{{patchnote|Description| |Uwu Rawrrr lasts {% longer, }% chance to double summon boars & nachos, and }% faster Whale cooldown|3}}
+{{patchnote|Bonus| |+{% UWU, +}% double|3}}
+{{patchnote|First| |approaches 600, half of it at level 200 (decay)|3}}
+{{patchnote|Second| |approaches 250, half of it at level 500 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Windborne}}|2}}
+{{patchnote|Id| |425|3}}
+{{patchnote|Description| |+{% Tempest Defence and Accuracy per 100 Compass Upgrades total|3}}
+{{patchnote|Bonus| |+{% DEF & Acc|3}}
+{{patchnote|First| |approaches 40, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Elemental Mayhem}}|2}}
+{{patchnote|Id| |426|3}}
+{{patchnote|Description| |+{% Tempest Elemental Damage & +}% MultiShoot Chance per 100 Compass Upgrades total|3}}
+{{patchnote|Bonus| |+{% Dmg & +}% MS|3}}
+{{patchnote|First| |approaches 10, half of it at level 250 (decay)|3}}
+{{patchnote|Second| |approaches 10, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Pumpin' Power}}|2}}
+{{patchnote|Id| |427|3}}
+{{patchnote|Description| |+{% Tempest Critical Hit chance per 25 Breedability LVs across all Breeding Mobs|3}}
+{{patchnote|Bonus| |+{% Crit chance|3}}
+{{patchnote|First| |approaches 2, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Unreal Agility}}|2}}
+{{patchnote|Id| |428|3}}
+{{patchnote|Description| |+{ base AGI|3}}
+{{patchnote|Bonus| |+{ AGI|3}}
+{{patchnote|First| |5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Shiny Medallions}}|2}}
+{{patchnote|Id| |429|3}}
+{{patchnote|Description| |Mobs now give {x Class EXP for ALL characters if you own their medallion! Use this talent to view collection!|3}}
+{{patchnote|Bonus| |+{x EXP|3}}
+{{patchnote|First| |multiplier approaching 3.5x, half of it at level 200 (decayMulti)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |5|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Price Recession}}|2}}
+{{patchnote|Id| |430|3}}
+{{patchnote|Description| |All Ninja Knowledge Upgrades are {% cheaper per 10 total upgrades you have!|3}}
+{{patchnote|Bonus| |+{% cheapness|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Sneaky Skilling}}|2}}
+{{patchnote|Id| |431|3}}
+{{patchnote|Description| |For all ninjas, +{% Sneaking EXP! Oh, additive not good enough? Fine, also }x Sneaking EXP!|3}}
+{{patchnote|Bonus| |+{% and }x EXP|3}}
+{{patchnote|First| |1.1 for the first level, then 0.1 more each level (add)|3}}
+{{patchnote|Second| |multiplier approaching 11x, half of it at level 400 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Generational Gemstones}}|2}}
+{{patchnote|Id| |432|3}}
+{{patchnote|Description| |Adds 2 new Sneaking gemstones to find, and boosts all gemstone bonuses by {x|3}}
+{{patchnote|Bonus| |+{x bonuses|3}}
+{{patchnote|First| |multiplier approaching 4x, half of it at level 300 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Dustwalker}}|2}}
+{{patchnote|Id| |433|3}}
+{{patchnote|Description| |+{% Coins dropped by mobs for every POW 10 dust ever collected, for all characters!|3}}
+{{patchnote|Bonus| |+{% Coins|3}}
+{{patchnote|First| |approaches 30, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Slayer Abominator}}|2}}
+{{patchnote|Id| |434|3}}
+{{patchnote|Description| |For every abomination you kill, all characters get a {x Class EXP bonus... this will get MASSIVE...|3}}
+{{patchnote|Bonus| |+{x EXP|3}}
+{{patchnote|First| |multiplier approaching 1.05x, half of it at level 250 (decayMulti)|3}}
+{{patchnote/bold|SAVVY BASICS|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Health Booster}}|2}}
+{{patchnote|Description| |Increases Max HP by {|3}}
+{{patchnote|Bonus| |+{ HP|3}}
+{{patchnote|First| |1.15 for the first level, then 0.15 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Mana Booster}}|2}}
+{{patchnote|Id| |1|3}}
+{{patchnote|Description| |Increases Max MP by {, which is used to cast Class Attacks|3}}
+{{patchnote|Bonus| |+{ MP|3}}
+{{patchnote|First| |1.1 for the first level, then 0.1 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Star Player}}|2}}
+{{patchnote|Id| |8|3}}
+{{patchnote|Description| |Gives { Star Talent Points. Star Talents are found later in the game|3}}
+{{patchnote|Bonus| |+1 Star Talent Point|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Bucklered Up}}|2}}
+{{patchnote|Id| |9|3}}
+{{patchnote|Description| |Increases Total Defense by +{%|3}}
+{{patchnote|Bonus| |+{% Total DEF|3}}
+{{patchnote|First| |approaches 40, half of it at level 60 (decay)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Sharpened Axe}}|2}}
+{{patchnote|Id| |5|3}}
+{{patchnote|Description| |Increases Base Weapon Power by {. This increases damage!!|3}}
+{{patchnote|Bonus| |+{ Base Weapon Power|3}}
+{{patchnote|First| |0.4 per level (add)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Fist of Rage}}|2}}
+{{patchnote|Id| |10|3}}
+{{patchnote|Description| |Increases your Base STR by {|3}}
+{{patchnote|Bonus| |+{ STR|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Quickness Boots}}|2}}
+{{patchnote|Id| |11|3}}
+{{patchnote|Description| |Increases your Base AGI by {|3}}
+{{patchnote|Bonus| |+{ AGI|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Book of the Wise}}|2}}
+{{patchnote|Id| |12|3}}
+{{patchnote|Description| |Increases your Base WIS by {|3}}
+{{patchnote|Bonus| |+{ WIS|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Lucky Clover}}|2}}
+{{patchnote|Id| |13|3}}
+{{patchnote|Description| |Increases your Base LUK by {|3}}
+{{patchnote|Bonus| |+{ LUK|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Gilded Sword}}|2}}
+{{patchnote|Id| |6|3}}
+{{patchnote|Description| |Boosts Damage dealt to all monsters by {%|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote|Second| |_(0, 0)|3}}
+{{patchnote/bold|{{TalentDisplay|Smart Efficiency}}|2}}
+{{patchnote|Id| |445|3}}
+{{patchnote|Description| |Increases the total efficiency of all specialized skills by {%|3}}
+{{patchnote|Bonus| |+{% Efficiency|3}}
+{{patchnote|First| |1.02 for the first level, then 0.02 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Overclocked Energy}}|2}}
+{{patchnote|Id| |446|3}}
+{{patchnote|Description| |Damage dealt is increased by {% for every power of 10 Max MP you have|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |approaches 150, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Farsight}}|2}}
+{{patchnote|Id| |447|3}}
+{{patchnote|Description| |Increases Crit Chance by {% and Crit Dmg by }%|3}}
+{{patchnote|Bonus| |+{% Chance, +}% DMG|3}}
+{{patchnote|First| |approaches 17, half of it at level 45 (decay)|3}}
+{{patchnote|Second| |approaches 33, half of it at level 45 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Idle Casting}}|2}}
+{{patchnote|Id| |448|3}}
+{{patchnote|Description| |AFK Gains Rate for Fighting is increased by {%|3}}
+{{patchnote|Bonus| |+{% AFK Gains Rate|3}}
+{{patchnote|First| |approaches 20, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Active Afk'Er}}|2}}
+{{patchnote|Id| |449|3}}
+{{patchnote|Description| |AFK Gains Rate for all Specialized Skills is increased by {%|3}}
+{{patchnote|Bonus| |+{% AFK Gains Rate|3}}
+{{patchnote|First| |approaches 20, half of it at level 40 (decay)|3}}
+{{patchnote/bold|MAGE|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Energy Bolt}}|2}}
+{{patchnote|Id| |450|3}}
+{{patchnote|Description| |Your next basic attack strikes the Targeted Enemy for {% Damage. You MUST have a wand equipped to cast.|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |200 base, plus 3.5 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.21|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Input req| |2|4}}
+{{patchnote|Cooldown| |8|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |4|4}}
+{{patchnote|Afk range| |200|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Mini Fireball}}|2}}
+{{patchnote|Id| |451|3}}
+{{patchnote|Description| |Shoots a fireball that explodes on impact, dealing {% damage|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |130 base, plus 1.5 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.05|4}}
+{{patchnote|D| |1.2|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |6|4}}
+{{patchnote|Cast time| |0.85|4}}
+{{patchnote|Mana cost| |6|4}}
+{{patchnote|Afk range| |270|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Mana Overdrive}}|2}}
+{{patchnote|Id| |452|3}}
+{{patchnote|Description| |Increase max MP by {%|3}}
+{{patchnote|Bonus| |+{% MP|3}}
+{{patchnote|First| |0.52 for the first level, then 0.02 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Teleport}}|2}}
+{{patchnote|Id| |453|3}}
+{{patchnote|Description| |Move forward instantly by a distance of { Pixels|3}}
+{{patchnote|Bonus| |+1 Pixel Moved|3}}
+{{patchnote|First| |25 base, plus 1 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1.3|4}}
+{{patchnote|Cooldown| |1|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |2|4}}
+{{patchnote|Afk range| |480|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|You're Next}}|2}}
+{{patchnote|Id| |454|3}}
+{{patchnote|Description| |Basic attacks have a {% chance to Mark enemies, who then take }% more damage|3}}
+{{patchnote|Bonus| |+{% chance & +}% dmg|3}}
+{{patchnote|First| |approaches 110, half of it at level 25 (decay)|3}}
+{{patchnote|Second| |35 base, plus 1 per level (bigBase)|3}}
+{{patchnote/bold|{{TalentDisplay|Knowledge Is Power}}|2}}
+{{patchnote|Id| |455|3}}
+{{patchnote|Description| |The effect your WIS stat has on Damage is increased by {%|3}}
+{{patchnote|Bonus| |+{% Effect|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Unt'wis'ted Robes}}|2}}
+{{patchnote|Id| |456|3}}
+{{patchnote|Description| |All Equipment gives {% more WIS than what's listed|3}}
+{{patchnote|Bonus| |+{% more WIS from equips|3}}
+{{patchnote|First| |1.5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Power Overwhelming}}|2}}
+{{patchnote|Id| |457|3}}
+{{patchnote|Description| |The effect Weapon Power has on Damage Dealt is increased by {%|3}}
+{{patchnote|Bonus| |+{% Weapon Power Effect|3}}
+{{patchnote|First| |1.2 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Free Meal}}|2}}
+{{patchnote|Id| |458|3}}
+{{patchnote|Description| |{% Chance for food to not be consumed when it otherwise would be|3}}
+{{patchnote|Bonus| |+{% Non-Consume Chance|3}}
+{{patchnote|First| |approaches 53, half of it at level 40 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Individual Insight}}|2}}
+{{patchnote|Id| |459|3}}
+{{patchnote|Description| |+{ base WIS|3}}
+{{patchnote|Bonus| |+{ WIS|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Log On Logs}}|2}}
+{{patchnote|Id| |460|3}}
+{{patchnote|Description| |For { Minutes, trees drop }% more Logs than normal|3}}
+{{patchnote|Bonus| |+{ Mins & +}% more Logs|3}}
+{{patchnote|First| |2, plus 1 every 10 levels (intervalAdd)|3}}
+{{patchnote|Second| |14 base, plus 1.86 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |30|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |5|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |3|4}}
+{{patchnote/bold|{{TalentDisplay|Leaf Thief}}|2}}
+{{patchnote|Id| |461|3}}
+{{patchnote|Description| |{% Choppin Efficiency per power of 10 Grass Leaves in your Storage Chest.|3}}
+{{patchnote|Bonus| |+{% efficiency|3}}
+{{patchnote|First| |approaches 25, half of it at level 70 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Deforesting All Doubt}}|2}}
+{{patchnote|Id| |462|3}}
+{{patchnote|Description| |The effect your WIS stat has on Choppin Efficiency is increased by {%|3}}
+{{patchnote|Bonus| |+{% Effect|3}}
+{{patchnote|First| |0.75 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Inner Peace}}|2}}
+{{patchnote|Id| |464|3}}
+{{patchnote|Description| |Increases Exp Gain for all Specialized Skills by {%|3}}
+{{patchnote|Bonus| |+{% Exp Gain|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Choppin It Up Ez}}|2}}
+{{patchnote|Id| |463|3}}
+{{patchnote|Description| |+{% Minigame Rewards, and +}% Dmg per 25 Pts of your Minigame Highscore|3}}
+{{patchnote|Bonus| |+{% Rewards & +}% Dmg|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote|Second| |approaches 5.7, half of it at level 50 (decay)|3}}
+{{patchnote/bold|WIZARD|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Ice Shards}}|2}}
+{{patchnote|Id| |465|3}}
+{{patchnote|Description| |Your next basic attack deals {% dmg 3 times, and freezes all nearby mobs|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |70 base, plus 1 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.3|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Input req| |2|4}}
+{{patchnote|Cooldown| |10|4}}
+{{patchnote|Cast time| |1.2|4}}
+{{patchnote|Mana cost| |12|4}}
+{{patchnote|Afk range| |200|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Floor Is Lava}}|2}}
+{{patchnote|Id| |466|3}}
+{{patchnote|Description| |Summon {x2 volcanos which erupt around you, dealing }% dmg|3}}
+{{patchnote|Bonus| |+{ Volcano & +}% Dmg|3}}
+{{patchnote|First| |1, plus 1 every 40 levels (intervalAdd)|3}}
+{{patchnote|Second| |120 base, plus 1 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.3|4}}
+{{patchnote|S| |1.02|4}}
+{{patchnote|Cooldown| |11|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |25|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Tornado}}|2}}
+{{patchnote|Id| |467|3}}
+{{patchnote|Description| |Summon a tornado, which deals {% dmg and disappears after } seconds|3}}
+{{patchnote|Bonus| |+{% Dmg & +} sec|3}}
+{{patchnote|First| |20 base, plus 0.3 per level (bigBase)|3}}
+{{patchnote|Second| |4, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.3|4}}
+{{patchnote|S| |1.02|4}}
+{{patchnote|Cooldown| |20|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |30|4}}
+{{patchnote|Afk range| |150|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Speedy Book}}|2}}
+{{patchnote|Id| |468|3}}
+{{patchnote|Description| |Getting 4@kills in 4@sec activates 'Speedy Book' boosting attack rate by {% for } sec|3}}
+{{patchnote|Bonus| |+{% rate & } sec|3}}
+{{patchnote|First| |10 base, plus 0.2 per level (bigBase)|3}}
+{{patchnote|Second| |3, plus 1 every 15 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1.05|4}}
+{{patchnote|Cooldown| |2|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |10|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Mana Is Life}}|2}}
+{{patchnote|Id| |469|3}}
+{{patchnote|Description| |{% dmg taken is dealt to MP. Also, +}% Multikill per Damage Tier (World 3 feature)|3}}
+{{patchnote|Bonus| |+{% dmg & }% MK per Tier|3}}
+{{patchnote|First| |25 base, plus 0.35 per level (bigBase)|3}}
+{{patchnote|Second| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |60|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |12|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Paperwork, Great...}}|2}}
+{{patchnote|Id| |470|3}}
+{{patchnote|Description| |+{% Damage for every 10 Stamps in your collection. Oink Oink!|3}}
+{{patchnote|Bonus| |+{% damage|3}}
+{{patchnote|First| |approaches 70, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Occult Obols}}|2}}
+{{patchnote|Id| |486|3}}
+{{patchnote|Description| |Obols give +{% more WIS than what is listed|3}}
+{{patchnote|Bonus| |+{% more WIS|3}}
+{{patchnote|First| |approaches 135, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Staring Statues}}|2}}
+{{patchnote|Id| |472|3}}
+{{patchnote|Description| |'Exp', 'Lumberbob', and 'Beholder' statues give +{% more bonus|3}}
+{{patchnote|Bonus| |+{% higher bonuses|3}}
+{{patchnote|First| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Wis Wumbo}}|2}}
+{{patchnote|Id| |488|3}}
+{{patchnote|Description| |+{ Max Talent Level for 'Book of the Wise'|3}}
+{{patchnote|Bonus| |+{ Max Lv|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Fuscia Flasks}}|2}}
+{{patchnote|Id| |474|3}}
+{{patchnote|Description| |Each Lv of 'Mage is Best' Bubble raises max Lv of 'Overclocked Energy', up to +{|3}}
+{{patchnote|Bonus| |+{ Max LV cap|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Charge Syphon}}|2}}
+{{patchnote|Id| |475|3}}
+{{patchnote|Description| |Steal charge from all your players, giving you {% of it. +}% Max Charge for 1 Min|3}}
+{{patchnote|Bonus| |+{% Steal, +}% Temp Max|3}}
+{{patchnote|First| |35 base, plus 0.3 per level (bigBase)|3}}
+{{patchnote|Second| |4000 base, plus 1000 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |3600|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |10|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Sooouls}}|2}}
+{{patchnote|Id| |476|3}}
+{{patchnote|Description| |+{% Worship Efficiency per power of 10 Forest Souls in your Storage Chest|3}}
+{{patchnote|Bonus| |+{% Worship Eff.|3}}
+{{patchnote|First| |approaches 25, half of it at level 70 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Bless Up}}|2}}
+{{patchnote|Id| |477|3}}
+{{patchnote|Description| |+{% Worship EXP gain. Access the other totems faster!|3}}
+{{patchnote|Bonus| |+{% Worship EXP|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Nearby Outlet}}|2}}
+{{patchnote|Id| |478|3}}
+{{patchnote|Description| |{x Charge rate. You know, for Worship... No, not for your phone.|3}}
+{{patchnote|Bonus| |+{x Charge Rate|3}}
+{{patchnote|First| |multiplier approaching 2x, half of it at level 100 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Earlier Education}}|2}}
+{{patchnote|Id| |494|3}}
+{{patchnote|Description| |+{ Talent Points for the 'Mage' talent tab. What, these talent's aint good 'nuff for ya?|3}}
+{{patchnote|Bonus| |+1 Talent Pt|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|SHAMAN|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Crazy Concoctions}}|2}}
+{{patchnote|Id| |480|3}}
+{{patchnote|Description| |Throws 1 of 4 potions, with a potency of {%|3}}
+{{patchnote|Bonus| |+{% Potency|3}}
+{{patchnote|First| |17 base, plus 3 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.1|4}}
+{{patchnote|D| |1.3|4}}
+{{patchnote|S| |1.02|4}}
+{{patchnote|Input req| |1|4}}
+{{patchnote|Cooldown| |25|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |15|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Auspicious Aura}}|2}}
+{{patchnote|Id| |481|3}}
+{{patchnote|Description| |Casts } aura which heals you and damages monsters. The aura deals {% DMG|3}}
+{{patchnote|Bonus| |+{% Strength & +} Auras|3}}
+{{patchnote|First| |10 base, plus 0.6 per level (bigBase)|3}}
+{{patchnote|Second| |1, plus 1 every 35 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.05|4}}
+{{patchnote|D| |1.21|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |40|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |40|4}}
+{{patchnote|Afk range| |80|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Sizzling Skull}}|2}}
+{{patchnote|Id| |482|3}}
+{{patchnote|Description| |Fire a skull which bounces around dealing {% dmg to up to } monsters|3}}
+{{patchnote|Bonus| |+{% dmg & +} more mobs|3}}
+{{patchnote|First| |125 base, plus 1 per level (bigBase)|3}}
+{{patchnote|Second| |3, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.05|4}}
+{{patchnote|D| |1.21|4}}
+{{patchnote|S| |1.1|4}}
+{{patchnote|Cooldown| |18|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |20|4}}
+{{patchnote|Afk range| |130|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Tenteyecle}}|2}}
+{{patchnote|Id| |483|3}}
+{{patchnote|Description| |Killing a monster has a {% chance to reduce attack cooldowns by } seconds|3}}
+{{patchnote|Bonus| |+{% chance|3}}
+{{patchnote|First| |approaches 100, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |2, plus 1 every 200 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Instant Invincibility}}|2}}
+{{patchnote|Id| |484|3}}
+{{patchnote|Description| |When damaged, you will stay invincible for an additional +{ more seconds|3}}
+{{patchnote|Bonus| |+{ More Seconds|3}}
+{{patchnote|First| |approaches 5, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Virile Vials}}|2}}
+{{patchnote|Id| |485|3}}
+{{patchnote|Description| |+{% damage dealt for every alchemy vial upgraded to at least Green LV|3}}
+{{patchnote|Bonus| |+{% Damage|3}}
+{{patchnote|First| |approaches 12, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Occult Obols}}|2}}
+{{patchnote|Id| |486|3}}
+{{patchnote|Description| |Obols give +{% more WIS than what is listed|3}}
+{{patchnote|Bonus| |+{% more WIS|3}}
+{{patchnote|First| |approaches 135, half of it at level 80 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Stupendous Statues}}|2}}
+{{patchnote|Id| |487|3}}
+{{patchnote|Description| |'Exp', 'Lumberbob', and 'Cauldron' statues give +{% more bonus|3}}
+{{patchnote|Bonus| |+{% higher bonuses|3}}
+{{patchnote|First| |approaches 100, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Wis Wumbo}}|2}}
+{{patchnote|Id| |488|3}}
+{{patchnote|Description| |+{ Max Talent Level for 'Book of the Wise'|3}}
+{{patchnote|Bonus| |+{ Max Lv|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Fantasia Flasks}}|2}}
+{{patchnote|Id| |489|3}}
+{{patchnote|Description| |Each Lv of 'Mage is Best' Bubble raises max Lv of 'Farsight', up to +{|3}}
+{{patchnote|Bonus| |+{ Max LV cap|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Cranium Cooking}}|2}}
+{{patchnote|Id| |490|3}}
+{{patchnote|Description| |Killing a monster gives { seconds of instant alchemy progress. Lasts for } seconds|3}}
+{{patchnote|Bonus| |+{ progress & +} time|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |10, plus 1 every 2 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |80000|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |100|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote/bold|{{TalentDisplay|Busy Brewin'}}|2}}
+{{patchnote|Id| |491|3}}
+{{patchnote|Description| |Boosts brew speed by +{% for this character.|3}}
+{{patchnote|Bonus| |+{% brew effect|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Bubble Breakthrough}}|2}}
+{{patchnote|Id| |492|3}}
+{{patchnote|Description| |+{% Alchemy EXP. Also, +}% odds of New Bubble when brewing on this player|3}}
+{{patchnote|Bonus| |+{% EXP & +}% chance|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote|Second| |1.02 for the first level, then 0.02 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Sharing Some Smarts}}|2}}
+{{patchnote|Id| |493|3}}
+{{patchnote|Description| |All characters in the same cauldron as this one gain +{% more Alch EXP.|3}}
+{{patchnote|Bonus| |+{% Alch Exp|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Earlier Education}}|2}}
+{{patchnote|Id| |494|3}}
+{{patchnote|Description| |+{ Talent Points for the 'Mage' talent tab. What, these talent's aint good 'nuff for ya?|3}}
+{{patchnote|Bonus| |+1 Talent Pt|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|ELEMENTAL SORCERER|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Meteor Shower}}|2}}
+{{patchnote|Id| |495|3}}
+{{patchnote|Description| |Rains down } meteors onto nearby platforms, which deal {% damage|3}}
+{{patchnote|Bonus| |+{% dmg & +} meteors|3}}
+{{patchnote|First| |200 base, plus 2.5 per level (bigBase)|3}}
+{{patchnote|Second| |10, plus 1 every 7 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.2|4}}
+{{patchnote|D| |1.2|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |12|4}}
+{{patchnote|Cast time| |0.8|4}}
+{{patchnote|Mana cost| |90|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Lightning Barrage}}|2}}
+{{patchnote|Id| |496|3}}
+{{patchnote|Description| |Your next attack casts a lightning strike, dealing {% dmg to up to } mobs. You MUST have a wand equipped to cast.|3}}
+{{patchnote|Bonus| |+{% dmg & +} mobs|3}}
+{{patchnote|First| |700 base, plus 8 per level (bigBase)|3}}
+{{patchnote|Second| |2, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.3|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Input req| |2|4}}
+{{patchnote|Cooldown| |4|4}}
+{{patchnote|Cast time| |0.55|4}}
+{{patchnote|Mana cost| |40|4}}
+{{patchnote|Afk range| |200|4}}
+{{patchnote|Afk type| |line|4}}
+{{patchnote/bold|{{TalentDisplay|Radiant Chainbolt}}|2}}
+{{patchnote|Id| |497|3}}
+{{patchnote|Description| |Cast a bolt with {% dmg and bounces up to } times, losing dmg each time|3}}
+{{patchnote|Bonus| |+{% dmg|3}}
+{{patchnote|First| |50 base, plus 4 per level (bigBase)|3}}
+{{patchnote|Second| |3, plus 1 every 10 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1.3|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |8|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |50|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote|Enhancement| |Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce.|3}}
+{{patchnote/bold|{{TalentDisplay|Dimensional Wormhole}}|2}}
+{{patchnote|Id| |498|3}}
+{{patchnote|Description| |Spawns Wormhole Mobs which give +{% XP & Drop per Wormhole kill. Also makes normal mobs respawn faster.|3}}
+{{patchnote|Bonus| |+{% Reward & +} sec|3}}
+{{patchnote|First| |approaches 17, half of it at level 70 (decay)|3}}
+{{patchnote|Second| |43 base, plus 0.2 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1.3|4}}
+{{patchnote|Cooldown| |120|4}}
+{{patchnote|Cast time| |0.95|4}}
+{{patchnote|Mana cost| |100|4}}
+{{patchnote|Afk range| |50|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Chaotic Force}}|2}}
+{{patchnote|Id| |499|3}}
+{{patchnote|Description| |Basic attacks have a {% chance to create either a Fireball, Tornado, or Volcano.|3}}
+{{patchnote|Bonus| |+{% Chance|3}}
+{{patchnote|First| |approaches 75, half of it at level 110 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Believer Strength}}|2}}
+{{patchnote|Id| |500|3}}
+{{patchnote|Description| |+{ Weapon Power for every 10 Divinity Lvs of this character.|3}}
+{{patchnote|Bonus| |+{ Wep Power per 10 Lv|3}}
+{{patchnote|First| |approaches 7, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Memorial Skulls}}|2}}
+{{patchnote|Id| |531|3}}
+{{patchnote|Description| |+{% Kill per Kill per 1000 WIS. Each kill is worth more for opening portals and Deathnote!|3}}
+{{patchnote|Bonus| |+{% Kill Per Kill Per 1000|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Skill Wiz}}|2}}
+{{patchnote|Id| |532|3}}
+{{patchnote|Description| |WIS has a {% larger impact on Skill Efficiency. Also, +} WIS.|3}}
+{{patchnote|Bonus| |+{% impact & +} WIS|3}}
+{{patchnote|First| |approaches 60, half of it at level 80 (decay)|3}}
+{{patchnote|Second| |1, plus 1 every 2 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Utmost Intellect}}|2}}
+{{patchnote|Id| |533|3}}
+{{patchnote|Description| |+{% WIS, and +} Max Talent Lv for 'Book of the Wise'|3}}
+{{patchnote|Bonus| |+{% WIS & +} Max LV|3}}
+{{patchnote|First| |approaches 15, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote|Id| |144|3}}
+{{patchnote|Description| |+{% larger Family Bonuses than what is displayed from bonuses given by this player|3}}
+{{patchnote|Bonus| |+{% Bonus|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Polytheism}}|2}}
+{{patchnote|Id| |505|3}}
+{{patchnote|Description| |Get power of a 2nd God! It's based on Talent LV. Stand under Omniphau God to De-Level.|3}}
+{{patchnote|Bonus| |+{% Div Pts Passive Bonus|3}}
+{{patchnote|First| |approaches 70, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Shared Beliefs}}|2}}
+{{patchnote|Id| |506|3}}
+{{patchnote|Description| |+{% Divinity EXP Gain for all characters. Multiplicative too, divinilicious!|3}}
+{{patchnote|Bonus| |+{% Exp Gain for all|3}}
+{{patchnote|First| |approaches 100, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Gods Chosen Children}}|2}}
+{{patchnote|Id| |507|3}}
+{{patchnote|Description| |+{% DMG for all chars per GOD Rank. Reach all 10 Gods first...|3}}
+{{patchnote|Bonus| |+{% DMG per GOD Rank|3}}
+{{patchnote|First| |approaches 10, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Wormhole Emperor}}|2}}
+{{patchnote|Id| |508|3}}
+{{patchnote|Description| |+{% DMG per POW 10 kills of Wormhole Mobs. Applies to all characters!|3}}
+{{patchnote|Bonus| |+{% DMG per Power of 10 Kills|3}}
+{{patchnote|First| |approaches 1.5, half of it at level 150 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~p}}|2}}
+{{patchnote|Id| |539|3}}
+{{patchnote|Description| |+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs|3}}
+{{patchnote|Bonus| |+1 all LVs every 20 LVs|3}}
+{{patchnote|First| |1, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|SPIRITUAL MONK|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|C}}|2}}
+{{patchnote|Id| |510|3}}
+{{patchnote|2 → Id| |511|2}}
+{{patchnote|3 → Id| |512|2}}
+{{patchnote|4 → Id| |513|2}}
+{{patchnote|5 → Id| |514|2}}
+{{patchnote|6 → Id| |515|2}}
+{{patchnote|7 → Id| |516|2}}
+{{patchnote|8 → Id| |517|2}}
+{{patchnote|9 → Id| |518|2}}
+{{patchnote|10 → Id| |519|2}}
+{{patchnote|11 → Id| |520|2}}
+{{patchnote|12 → Id| |521|2}}
+{{patchnote|13 → Id| |522|2}}
+{{patchnote|14 → Id| |523|2}}
+{{patchnote|15 → Id| |524|2}}
+{{patchnote/bold|BUBONIC CONJUROR|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Chemical Warfare}}|2}}
+{{patchnote|Id| |525|3}}
+{{patchnote|Description| |Drop poison canisters around you for { sec. Poison does }% Dmg.|3}}
+{{patchnote|Bonus| |+{ cans & +}% DMG|3}}
+{{patchnote|First| |8, plus 1 every 17 levels (intervalAdd)|3}}
+{{patchnote|Second| |5 base, plus 0.05 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.21|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |32|4}}
+{{patchnote|Cast time| |1.1|4}}
+{{patchnote|Mana cost| |110|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Flatulent Spirit}}|2}}
+{{patchnote|Id| |526|3}}
+{{patchnote|Description| |Summons a fart cloud for { sec, who farts and does }% dmg to poisoned mobs|3}}
+{{patchnote|Bonus| |+{ sec & +}% dmg|3}}
+{{patchnote|First| |8, plus 1 every 5 levels (intervalAdd)|3}}
+{{patchnote|Second| |approaches 200, half of it at level 1 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.21|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |38|4}}
+{{patchnote|Cast time| |1.1|4}}
+{{patchnote|Mana cost| |90|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Tampered Injection}}|2}}
+{{patchnote|Id| |527|3}}
+{{patchnote|Description| |Deals {% Dmg several times, the number of times increasing from poisoning monsters.|3}}
+{{patchnote|Bonus| |+{% Dmg per Line|3}}
+{{patchnote|First| |120 base, plus 1.8 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.21|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Input req| |2|4}}
+{{patchnote|Cooldown| |28|4}}
+{{patchnote|Cast time| |1.1|4}}
+{{patchnote|Mana cost| |20|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Plague Stricken}}|2}}
+{{patchnote|Id| |528|3}}
+{{patchnote|Description| |Basic attacks have a {% chance to hit multiple times|3}}
+{{patchnote|Bonus| |+{% chance|3}}
+{{patchnote|First| |approaches 280, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Raise Dead}}|2}}
+{{patchnote|Id| |529|3}}
+{{patchnote|Description| |Respawns all dead 'real' monsters within a {px radius of you|3}}
+{{patchnote|Bonus| |+{px radius|3}}
+{{patchnote|First| |150 base, plus 3 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1.21|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |37|4}}
+{{patchnote|Cast time| |1.1|4}}
+{{patchnote|Mana cost| |80|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |auto|4}}
+{{patchnote/bold|{{TalentDisplay|Wired In Power}}|2}}
+{{patchnote|Id| |530|3}}
+{{patchnote|Description| |+{ Weapon Power for every 10 Lab Lvs of this character|3}}
+{{patchnote|Bonus| |+{ Wep Power per 10 Lv|3}}
+{{patchnote|First| |approaches 7, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Memorial Skulls}}|2}}
+{{patchnote|Id| |531|3}}
+{{patchnote|Description| |+{% Kill per Kill per 1000 WIS. Each kill is worth more for opening portals and Deathnote!|3}}
+{{patchnote|Bonus| |+{% Kill Per Kill Per 1000|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Skill Wiz}}|2}}
+{{patchnote|Id| |532|3}}
+{{patchnote|Description| |WIS has a {% larger impact on Skill Efficiency. Also, +} WIS.|3}}
+{{patchnote|Bonus| |+{% impact & +} WIS|3}}
+{{patchnote|First| |approaches 60, half of it at level 80 (decay)|3}}
+{{patchnote|Second| |1, plus 1 every 2 levels (intervalAdd)|3}}
+{{patchnote/bold|{{TalentDisplay|Utmost Intellect}}|2}}
+{{patchnote|Id| |533|3}}
+{{patchnote|Description| |+{% WIS, and +} Max Talent Lv for 'Book of the Wise'|3}}
+{{patchnote|Bonus| |+{% WIS & +} Max LV|3}}
+{{patchnote|First| |approaches 15, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|The Family Guy}}|2}}
+{{patchnote|Id| |144|3}}
+{{patchnote|Description| |+{% larger Family Bonuses than what is displayed from bonuses given by this player|3}}
+{{patchnote|Bonus| |+{% Bonus|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Purple Tube}}|2}}
+{{patchnote|Id| |535|3}}
+{{patchnote|Description| |Players to the right of you in Lab get +{% Line Width, including you.|3}}
+{{patchnote|Bonus| |+{% Width for Righties|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Green Tube}}|2}}
+{{patchnote|Id| |536|3}}
+{{patchnote|Description| |Players to the left of you in Lab get +{% Lab EXP, including you.|3}}
+{{patchnote|Bonus| |+{% EXP for Lefties|3}}
+{{patchnote|First| |approaches 60, half of it at level 100 (decay)|3}}
+{{patchnote|Enhancement| |Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left.|3}}
+{{patchnote/bold|{{TalentDisplay|Essence Transferral}}|2}}
+{{patchnote|Id| |537|3}}
+{{patchnote|Description| |{% of Lab EXP earned by this character is also given to your lowest Lab Lv player|3}}
+{{patchnote|Bonus| |+{% more exp funneled|3}}
+{{patchnote|First| |approaches 70, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Upload Squared}}|2}}
+{{patchnote|Id| |538|3}}
+{{patchnote|Description| |+{% Lab EXP and Efficiency for this character only|3}}
+{{patchnote|Bonus| |+{% XP and Eff|3}}
+{{patchnote|First| |approaches 80, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Symbols Of Beyond ~p}}|2}}
+{{patchnote|Id| |539|3}}
+{{patchnote|Description| |+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs|3}}
+{{patchnote|Bonus| |+1 all LVs every 20 LVs|3}}
+{{patchnote|First| |1, plus 1 every 20 levels (intervalAdd)|3}}
+{{patchnote/bold|ARCANE CULTIST|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Arcanist Form}}|2}}
+{{patchnote|Id| |585|3}}
+{{patchnote|Description| |Enter/Exit Arcanist Form to collect Tachyons, while coping with new combat stats. Also gives +{% Arcanist DMG|3}}
+{{patchnote|Bonus| |+{% Arcanist Form DMG|3}}
+{{patchnote|First| |approaches 200, half of it at level 300 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |5|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Tesseract}}|2}}
+{{patchnote|Id| |586|3}}
+{{patchnote|Description| |Opens the Tesseract, which upgrades Arcanist Form and more. Also gives a +{% boost to Tachyons found.|3}}
+{{patchnote|Bonus| |+{% Tachyons Found|3}}
+{{patchnote|First| |approaches 150, half of it at level 300 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |3|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Arcane Skulls}}|2}}
+{{patchnote|Id| |587|3}}
+{{patchnote|Description| |Sizzling skulls are now Arcane, can hit Arcane mobs, and last {% longer. You also cast skulls every basic attack.|3}}
+{{patchnote|Bonus| |+{% Skull duration|3}}
+{{patchnote|First| |approaches 300, half of it at level 300 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Arcane Crystals}}|2}}
+{{patchnote|Id| |588|3}}
+{{patchnote|Description| |When fully charged by normal kills, spawns { Arcane mobs immune to non-arcane dmg. Use again to change colour!|3}}
+{{patchnote|Bonus| |+{ arcane mobs spawned|3}}
+{{patchnote|First| |3, plus 1 every 50 levels (intervalAdd)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |2|4}}
+{{patchnote|Cast time| |1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |230|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Overwhelming Energy}}|2}}
+{{patchnote|Id| |589|3}}
+{{patchnote|Description| |During Arcanist Form, defeating arcane mobs perma-buffs DR, XP, or AFK for the current map up to {x, shown in AFK Info|3}}
+{{patchnote|Bonus| |+{x max bonus|3}}
+{{patchnote|First| |multiplier approaching 2x, half of it at level 500 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Ghastly Power}}|2}}
+{{patchnote|Id| |590|3}}
+{{patchnote|Description| |+{% Arcanist DMG and +}% Attack Speed per 100 Tesseract Upgrades total|3}}
+{{patchnote|Bonus| |+{% DMG & +}% Aspd|3}}
+{{patchnote|First| |approaches 40, half of it at level 250 (decay)|3}}
+{{patchnote|Second| |approaches 3, half of it at level 300 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Ghoulish Power}}|2}}
+{{patchnote|Id| |591|3}}
+{{patchnote|Description| |+{% Arcanist Accuracy and Defence per 100 Tesseract Upgrades total|3}}
+{{patchnote|Bonus| |+{% ACC and DEF|3}}
+{{patchnote|First| |approaches 10, half of it at level 250 (decay)|3}}
+{{patchnote|Second| |approaches 10, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Labotomizer}}|2}}
+{{patchnote|Id| |592|3}}
+{{patchnote|Description| |+{% Arcanist Critical Hit chance per 10 Laboratory LV|3}}
+{{patchnote|Bonus| |+{% Crit chance|3}}
+{{patchnote|First| |approaches 1.5, half of it at level 200 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Individuality}}|2}}
+{{patchnote|Id| |593|3}}
+{{patchnote|Description| |+{ base WIS|3}}
+{{patchnote|Bonus| |+{ WIS|3}}
+{{patchnote|First| |5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Primo Prisma}}|2}}
+{{patchnote|Id| |594|3}}
+{{patchnote|Description| |Arcane mobs have a {x higher chance of dropping Prisma bubbles.|3}}
+{{patchnote|Bonus| |+{x higher chance|3}}
+{{patchnote|First| |multiplier approaching 7x, half of it at level 250 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Essential Essence}}|2}}
+{{patchnote|Id| |595|3}}
+{{patchnote|Description| |All Summoning Upgrades are {% cheaper per 100 total upgrades you have!|3}}
+{{patchnote|Bonus| |+{% cheapness|3}}
+{{patchnote|First| |approaches 500, half of it at level 220 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Passion Of The Summon}}|2}}
+{{patchnote|Id| |596|3}}
+{{patchnote|Description| |{x Summoning EXP gain, and }% chance to get a DOUBLE Summoning Familiar! Works on all players.|3}}
+{{patchnote|Bonus| |{x EXP, +}% 2x odds|3}}
+{{patchnote|First| |multiplier approaching 7x, half of it at level 300 (decayMulti)|3}}
+{{patchnote|Second| |approaches 100, half of it at level 150 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Absolute Stardom}}|2}}
+{{patchnote|Id| |597|3}}
+{{patchnote|Description| |Summoning Doublers from Gambit Cavern give the upgrade +{% multi, instead of just +100% multi.|3}}
+{{patchnote|Bonus| |+{% better Doublers|3}}
+{{patchnote|First| |100 base, plus 0.15 per level (bigBase)|3}}
+{{patchnote/bold|{{TalentDisplay|Tachyon Truth}}|2}}
+{{patchnote|Id| |598|3}}
+{{patchnote|Description| |No Bubble Left Behind has a +{% chance to give +3 LV per POW 10 Tachyons collected|3}}
+{{patchnote|Bonus| |+{% chance|3}}
+{{patchnote|First| |approaches 12, half of it at level 250 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Backup Energy}}|2}}
+{{patchnote|Id| |599|3}}
+{{patchnote|Description| |Backup needed? How about {x Tachyon Gain and } less kills needed to charge Arcane Crystals|3}}
+{{patchnote|Bonus| |{x Tachyon & -} charge|3}}
+{{patchnote|First| |multiplier approaching 1.5x, half of it at level 250 (decayMulti)|3}}
+{{patchnote|Second| |0, plus 1 every 50 levels (intervalAdd)|3}}
+{{patchnote/bold|Special Talent 1|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Cash Money}}|2}}
+{{patchnote|Id| |657|3}}
+{{patchnote|Description| |All monsters drop +{% more coins. Use these coins to buy all sorts of things!|3}}
+{{patchnote|Bonus| |+{% Coins|3}}
+{{patchnote|First| |approaches 70, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Quest KAPOW!}}|2}}
+{{patchnote|Id| |658|3}}
+{{patchnote|Description| |Each Completed Quest on any character gives +1% Damage, up to a total of +{% Damage|3}}
+{{patchnote|Bonus| |+{% Damage cap|3}}
+{{patchnote|First| |5 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Studious Quester}}|2}}
+{{patchnote|Id| |617|3}}
+{{patchnote|Description| |Each Completed Quest on any character gives +0.10% All Skill efficiency. Total bonus caps at +{%|3}}
+{{patchnote|Bonus| |+{% Skill Eff|3}}
+{{patchnote|First| |0.4 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Quest Chungus}}|2}}
+{{patchnote|Id| |618|3}}
+{{patchnote|Description| |Each Completed Quest on any character gives +1 LUK. Total bonus caps at +{ LUK|3}}
+{{patchnote|Bonus| |+{ LUK Cap|3}}
+{{patchnote|First| |4 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Crystals 4 Dayys}}|2}}
+{{patchnote|Id| |619|3}}
+{{patchnote|Description| |Crystal Monsters have a +{% chance to spawn|3}}
+{{patchnote|Bonus| |+{% Spawn Rate|3}}
+{{patchnote|First| |approaches 174, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Will Of The Eldest}}|2}}
+{{patchnote|Id| |620|3}}
+{{patchnote|Description| |+1 All Stats for every 10 Levels of your highest leveled character. Caps at +{.|3}}
+{{patchnote|Bonus| |+{ All Stat Cap|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Tick Tock}}|2}}
+{{patchnote|Id| |621|3}}
+{{patchnote|Description| |+{% AFK Gains Rate for both Fighting and Skills|3}}
+{{patchnote|Bonus| |+{% Away Gain Rate|3}}
+{{patchnote|First| |approaches 8, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Stonks!}}|2}}
+{{patchnote|Id| |622|3}}
+{{patchnote|Description| |Gives { Special Talent Points.|3}}
+{{patchnote|Bonus| |Even Stonkier!|3}}
+{{patchnote|First| |approaches 130, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Roll Da Dice}}|2}}
+{{patchnote|Id| |623|3}}
+{{patchnote|Description| |Rolls a { sided dice. If it lands on a 1, you win a special Trophy!|3}}
+{{patchnote|Bonus| |Dice only has { sides|3}}
+{{patchnote|First| |10000, reduced by 25 per level (reduce)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |200|4}}
+{{patchnote|Cast time| |0.5|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-1|4}}
+{{patchnote/bold|{{TalentDisplay|Attacks On Simmer}}|2}}
+{{patchnote|Id| |624|3}}
+{{patchnote|Description| |Attack moves boost your AFK gains +{% more than they normally do|3}}
+{{patchnote|Bonus| |+{% attack AFK effect|3}}
+{{patchnote|First| |approaches 40, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Beginner Best Class}}|2}}
+{{patchnote|Id| |616|3}}
+{{patchnote|Description| |+1 Base Weapon Power every 10 Lvs of your best Beginner. Caps at +{.|3}}
+{{patchnote|Bonus| |+{ Weapon Pow Cap|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Exp Converter}}|2}}
+{{patchnote|Id| |626|3}}
+{{patchnote|Description| |{% of EXP earned in chosen Skill is turned to Class EXP. Assign to Attack to choose.|3}}
+{{patchnote|Bonus| |+{% Exp Converted|3}}
+{{patchnote|First| |approaches 150, half of it at level 200 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |3|4}}
+{{patchnote|Cast time| |0.1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Goblet Of Hemoglobin}}|2}}
+{{patchnote|Id| |627|3}}
+{{patchnote|Description| |Killing a monster heals you by {%. This also counts for AFK, helping Survivability!|3}}
+{{patchnote|Bonus| |+{% HP regen per kill|3}}
+{{patchnote|First| |approaches 6, half of it at level 66 (decay)|3}}
+{{patchnote/bold|Special Talent 2|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Just Exp}}|2}}
+{{patchnote|Id| |632|3}}
+{{patchnote|Description| |+{% Class EXP|3}}
+{{patchnote|Bonus| |+{% Class Exp|3}}
+{{patchnote|First| |approaches 30, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Frothy Malk}}|2}}
+{{patchnote|Id| |631|3}}
+{{patchnote|Description| |Boost foods, like potions, give +{% higher bonuses than normal.|3}}
+{{patchnote|Bonus| |+{% Boost Food Effect|3}}
+{{patchnote|First| |approaches 50, half of it at level 50 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Convert Better, Darnit!}}|2}}
+{{patchnote|Id| |630|3}}
+{{patchnote|Description| |EXP Converter Talent gives {x more Class EXP every 5 LV of chosen skill|3}}
+{{patchnote|Bonus| |+{x more Class Exp|3}}
+{{patchnote|First| |multiplier approaching 2.7x, half of it at level 100 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Pulsation}}|2}}
+{{patchnote|Id| |629|3}}
+{{patchnote|Description| |The rate at which you gain mana used to cast Attacks is boosted by +{%|3}}
+{{patchnote|Bonus| |+{% Mana Regen rate|3}}
+{{patchnote|First| |approaches 75, half of it at level 60 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Cardiovascular!}}|2}}
+{{patchnote|Id| |628|3}}
+{{patchnote|Description| |+{% additional card drop chance. It's multiplicative, so it always helps!|3}}
+{{patchnote|Bonus| |+{% card drop chance|3}}
+{{patchnote|First| |approaches 60, half of it at level 60 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Milkyway Candies}}|2}}
+{{patchnote|Id| |633|3}}
+{{patchnote|Description| |{% chance to get a Time Candy if AFK 30+ hrs. Longer AFK boosts candy quality|3}}
+{{patchnote|Bonus| |+{% Candy drop|3}}
+{{patchnote|First| |approaches 200, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Telekinetic Storage}}|2}}
+{{patchnote|Id| |634|3}}
+{{patchnote|Description| |Deposits your items to storage, and destroys items on ground. PASSIVE: +{% Carry Cap|3}}
+{{patchnote|Bonus| |+{% Carry Cap|3}}
+{{patchnote|First| |approaches 30, half of it at level 60 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |1800|4}}
+{{patchnote|Cast time| |0.1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Printer Sampling}}|2}}
+{{patchnote|Id| |635|3}}
+{{patchnote|Description| |Use from the Attack Bar to sample {% of the resource you're AFKing, produced at the 3d Printer!|3}}
+{{patchnote|Bonus| |+{% AFK gains sampled|3}}
+{{patchnote|First| |10 base, plus 0.075 per level (bigBase)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |2|4}}
+{{patchnote|Cast time| |0.1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Supersource}}|2}}
+{{patchnote|Id| |636|3}}
+{{patchnote|Description| |+{ Base Efficiency for Mining, Choppin, Fishing, and Catching!|3}}
+{{patchnote|Bonus| |+{ Base Efficiency|3}}
+{{patchnote|First| |approaches 250, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Action Frenzy}}|2}}
+{{patchnote|Id| |637|3}}
+{{patchnote|Description| |+{% Speed for all Skills. Zoom zoom! Isn't that what you zoomers are all about?|3}}
+{{patchnote|Bonus| |+{% Skilling Speed|3}}
+{{patchnote|First| |approaches 60, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Dungeonic Damage}}|2}}
+{{patchnote|Id| |638|3}}
+{{patchnote|Description| |+{% damage for every power of 10 Dungeon Credits you've earned|3}}
+{{patchnote|Bonus| |+{% dmg per POW 10 Creds|3}}
+{{patchnote|First| |approaches 15, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Shrine Architect}}|2}}
+{{patchnote|Id| |639|3}}
+{{patchnote|Description| |Cast this talent to place shrines. You also charge them +{% faster|3}}
+{{patchnote|Bonus| |+{% Charge Rate|3}}
+{{patchnote|First| |approaches 50, half of it at level 50 (decay)|3}}
+{{patchnote/bold|Active|3}}
+{{patchnote|K| |1|4}}
+{{patchnote|D| |1|4}}
+{{patchnote|S| |1|4}}
+{{patchnote|Cooldown| |6|4}}
+{{patchnote|Cast time| |0.1|4}}
+{{patchnote|Mana cost| |1|4}}
+{{patchnote|Afk range| |1|4}}
+{{patchnote|Afk type| |buff|4}}
+{{patchnote|Afk activity| |-2|4}}
+{{patchnote/bold|{{TalentDisplay|Mega Crit}}|2}}
+{{patchnote|Id| |640|3}}
+{{patchnote|Description| |+{% Crit chance. If over 100% crit chance, can Mega Crit for +}% more dmg.|3}}
+{{patchnote|Bonus| |+{% chance &+}% Dmg|3}}
+{{patchnote|First| |approaches 20, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |200 base, plus 2 per level (bigBase)|3}}
+{{patchnote/bold|Special Talent 3|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Tiptoe Quickness}}|2}}
+{{patchnote|Id| |641|3}}
+{{patchnote|Description| |+{% Movement Speed, if you're under 200% Speed. Otherwise, +}% Accuracy.|3}}
+{{patchnote|Bonus| |+{% Spd or +}% Acc|3}}
+{{patchnote|First| |approaches 25, half of it at level 100 (decay)|3}}
+{{patchnote|Second| |approaches 30, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Ubercharged Health}}|2}}
+{{patchnote|Id| |642|3}}
+{{patchnote|Description| |Increases base HP by +{. Cardiovascularly impressive!|3}}
+{{patchnote|Bonus| |+{ Base HP|3}}
+{{patchnote|First| |2.2 for the first level, then 0.2 more each level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Coins For Charon}}|2}}
+{{patchnote|Id| |643|3}}
+{{patchnote|Description| |+{% cash per Multikill Damage Tier, as shown by the purple multiplier in AFK Info|3}}
+{{patchnote|Bonus| |+{% Cash per tier|3}}
+{{patchnote|First| |approaches 25, half of it at level 75 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|American Tipper}}|2}}
+{{patchnote|Id| |644|3}}
+{{patchnote|Description| |+{% Cash per 10 Levels of your Cooking Skill.|3}}
+{{patchnote|Bonus| |+{% Cash|3}}
+{{patchnote|First| |approaches 80, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Overaccurate Crit}}|2}}
+{{patchnote|Id| |645|3}}
+{{patchnote|Description| |+{% Crit Chance for every Power of 10 accuracy above 100% Hit Chance.|3}}
+{{patchnote|Bonus| |+{% Crit Chance|3}}
+{{patchnote|First| |approaches 8, half of it at level 70 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Ancient Multitool}}|2}}
+{{patchnote|Id| |646|3}}
+{{patchnote|Description| |+{% Efficiency for all Skills|3}}
+{{patchnote|Bonus| |+{% Efficiency|3}}
+{{patchnote|First| |approaches 50, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Statue Metallurgy}}|2}}
+{{patchnote|Id| |647|3}}
+{{patchnote|Description| |Monsters have a +{% chance of dropping twice as many Statues as normal|3}}
+{{patchnote|Bonus| |+{% 2x Statue chance|3}}
+{{patchnote|First| |approaches 15, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Toilet Paper Postage}}|2}}
+{{patchnote|Id| |625|3}}
+{{patchnote|Description| |Stamps giving Skill Efficiency will give {x higher bonuses.|3}}
+{{patchnote|Bonus| |+{x higher bonus|3}}
+{{patchnote|First| |multiplier approaching 1.7x, half of it at level 100 (decayMulti)|3}}
+{{patchnote/bold|{{TalentDisplay|Filthy Damage}}|2}}
+{{patchnote|Id| |649|3}}
+{{patchnote|Description| |+{% damage for every power of 10 Garbage you have|3}}
+{{patchnote|Bonus| |+{% dmg per POW 10 Garbo|3}}
+{{patchnote|First| |approaches 20, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Rando Event Looty}}|2}}
+{{patchnote|Id| |650|3}}
+{{patchnote|Description| |+{% AFK Gains Rate per Random Event Rare Item found|3}}
+{{patchnote|Bonus| |+{% AFK per rare|3}}
+{{patchnote|First| |approaches 0.75, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Spice Spillage}}|2}}
+{{patchnote|Id| |651|3}}
+{{patchnote|Description| |+{% chance to claim all Mob spices when claiming 1hr+ AFK gains.|3}}
+{{patchnote|Bonus| |+{% Chance|3}}
+{{patchnote|First| |approaches 200, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Stat Overload}}|2}}
+{{patchnote|Id| |652|3}}
+{{patchnote|Description| |+{ total STR, AGI, WIS, and LUK. Total means this bonus is not affected by +% ALL STAT.|3}}
+{{patchnote|Bonus| |+{ All Stat|3}}
+{{patchnote|First| |1 per level (add)|3}}
+{{patchnote/bold|{{TalentDisplay|Dummy Thicc Stats}}|2}}
+{{patchnote|Id| |653|3}}
+{{patchnote|Description| |+{% All Stat per POW 10 best DPS ever on the Target Dummy|3}}
+{{patchnote|Bonus| |+{% All Stat|3}}
+{{patchnote|First| |approaches 0.35, half of it at level 50 (decay)|3}}
+{{patchnote/bold|Special Talent 4|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Monolithialism}}|2}}
+{{patchnote|Id| |654|3}}
+{{patchnote|Description| |+{% MultiKill per unique Onyx Statue you have|3}}
+{{patchnote|Bonus| |+{% Multikill per Onyx|3}}
+{{patchnote|First| |approaches 30, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Boss Battle Spillover}}|2}}
+{{patchnote|Id| |655|3}}
+{{patchnote|Description| |+{% Drop Rate for each difficulty of weekly boss battle defeated this week.|3}}
+{{patchnote|Bonus| |+{% Drop Rate per diff|3}}
+{{patchnote|First| |approaches 25, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Dreamer Damage}}|2}}
+{{patchnote|Id| |656|3}}
+{{patchnote|Description| |+{% Damage per Equinox Dream cloud completed|3}}
+{{patchnote|Bonus| |+{% DMG per dream complete|3}}
+{{patchnote|First| |approaches 5, half of it at level 100 (decay)|3}}
+{{patchnote/bold|{{TalentDisplay|Bored To Death}}|2}}
+{{patchnote|Id| |615|3}}
+{{patchnote|Description| |Reduces the Respawn Timer to { sec. This will boost AFK Survival Percent!|3}}
+{{patchnote|Bonus| |{ sec Respawn|3}}
+{{patchnote|First| |600, reduced by 2 per level (reduce)|3}}
+{{patchnote|5 → Id| |648|2}}
+{{patchnote|6 → Id| |659|2}}
+{{patchnote|7 → Id| |660|2}}
+{{patchnote|8 → Id| |661|2}}
+{{patchnote|9 → Id| |662|2}}
+{{patchnote|10 → Id| |663|2}}
+{{patchnote|11 → Id| |664|2}}
+{{patchnote|12 → Id| |665|2}}
+{{patchnote|13 → Id| |666|2}}
+{{patchnote/bold|Special Talent 5|0}}
+{{patchnote/bold|Talents|1}}
+{{patchnote/bold|{{TalentDisplay|Special53}}|2}}
+{{patchnote|Id| |667|3}}
+{{patchnote|2 → Id| |668|2}}
+{{patchnote|3 → Id| |669|2}}
+{{patchnote|4 → Id| |670|2}}
+{{patchnote|5 → Id| |671|2}}
+{{patchnote|6 → Id| |672|2}}
+{{patchnote|7 → Id| |673|2}}
+{{patchnote|8 → Id| |674|2}}
+{{patchnote|9 → Id| |675|2}}
+{{patchnote|10 → Id| |676|2}}
+{{patchnote|11 → Id| |677|2}}
+{{patchnote|12 → Id| |678|2}}
+{{patchnote|13 → Id| |679|2}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

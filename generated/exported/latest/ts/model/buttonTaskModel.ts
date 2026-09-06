@@ -1,8 +1,10 @@
+import { GameText } from './gameText';
+
 export interface ButtonTaskModel {
     index: number,
-    description: string,
+    description: GameText,
     target: number,
-    scaling: string,
+    scaling: GameText,
     scalingRate: number,
     x1: number,
     cycles?: number[]

@@ -6,7 +6,7 @@
     "x2": 8,
     "efficiencyForBonus": 35,
     "baseExp": 2,
-    "baseShinyRate": 5,
+    "baseShinyRate": 0.05,
     "displayName": "Froge"
   },
   "Critter2": {
@@ -16,7 +16,7 @@
     "x2": 8,
     "efficiencyForBonus": 400,
     "baseExp": 8,
-    "baseShinyRate": 3,
+    "baseShinyRate": 0.03,
     "displayName": "Crabbo"
   },
   "Critter3": {
@@ -26,7 +26,7 @@
     "x2": 7,
     "efficiencyForBonus": 1500,
     "baseExp": 25,
-    "baseShinyRate": 2,
+    "baseShinyRate": 0.02,
     "displayName": "Scorpie"
   },
   "Critter4": {
@@ -36,7 +36,7 @@
     "x2": 10,
     "efficiencyForBonus": 3500,
     "baseExp": 50,
-    "baseShinyRate": 1,
+    "baseShinyRate": 0.01,
     "displayName": "Mousey"
   },
   "Critter5": {
@@ -46,7 +46,7 @@
     "x2": 9,
     "efficiencyForBonus": 8000,
     "baseExp": 80,
-    "baseShinyRate": 0.6,
+    "baseShinyRate": 0.006,
     "displayName": "Owlio"
   },
   "Critter6": {
@@ -56,7 +56,7 @@
     "x2": 8,
     "efficiencyForBonus": 15000,
     "baseExp": 125,
-    "baseShinyRate": 0.3,
+    "baseShinyRate": 0.003,
     "displayName": "Pingy"
   },
   "Critter7": {
@@ -66,7 +66,7 @@
     "x2": 10,
     "efficiencyForBonus": 45000,
     "baseExp": 160,
-    "baseShinyRate": 0.15,
+    "baseShinyRate": 0.0015,
     "displayName": "Bunny"
   },
   "Critter8": {
@@ -76,7 +76,7 @@
     "x2": 6,
     "efficiencyForBonus": 100000,
     "baseExp": 200,
-    "baseShinyRate": 0.06,
+    "baseShinyRate": 0.0006,
     "displayName": "Dung Beat"
   },
   "Critter9": {
@@ -86,7 +86,7 @@
     "x2": 10,
     "efficiencyForBonus": 200000,
     "baseExp": 260,
-    "baseShinyRate": 0.02,
+    "baseShinyRate": 0.0002,
     "displayName": "Honker"
   },
   "Critter10": {
@@ -96,7 +96,7 @@
     "x2": 8,
     "efficiencyForBonus": 500000,
     "baseExp": 350,
-    "baseShinyRate": 0.003,
+    "baseShinyRate": 3e-05,
     "displayName": "Blobfish"
   },
   "Critter11": {
@@ -106,7 +106,7 @@
     "x2": 8,
     "efficiencyForBonus": 10000000,
     "baseExp": 900,
-    "baseShinyRate": 0.001,
+    "baseShinyRate": 1e-05,
     "displayName": "Tuttle"
   }
 }

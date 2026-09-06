@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface CustomRequirementModel {
-    description: string,
-    target: string,
+    description: GameText,
+    target: GameText,
     comparison: string,
-    start: string
+    start: GameText
 }

@@ -1,3 +1,5 @@
+import { GameText } from './gameText';
+
 export interface EquipmentSetModel {
     name: string,
     displayOrder?: number,
@@ -7,6 +9,6 @@ export interface EquipmentSetModel {
     toolsRequired?: number,
     weaponsRequired?: number,
     bonusValue?: number,
-    description?: string,
-    descriptionWide?: string
+    description?: GameText,
+    descriptionWide?: GameText
 }

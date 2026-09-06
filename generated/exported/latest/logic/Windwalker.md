@@ -1,11 +1,12 @@
 # Windwalker
 
-42 rules, rewritten from the game bundle.
+44 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
+- [CanWeEnterPortal](#canweenterportal)
 - [Compass_ACC](#compass_acc)
 - [Compass_AttackSpdPCT](#compass_attackspdpct)
 - [Compass_CRITDMG](#compass_critdmg)
@@ -44,12 +45,38 @@
 - [TempestWeaponXtraPowerChance](#tempestweaponxtrapowerchance)
 - [TempestWepDrop](#tempestwepdrop)
 - [TempestWepDropChance](#tempestwepdropchance)
+- [TitanKillReqTown](#titankillreqtown)
 - [TitanWeakness](#titanweakness)
 - [TotalTitanKills](#totaltitankills)
 - [TotalTitansKilled](#totaltitanskilled)
 - [TotBreedzWWz](#totbreedzwwz)
 
 ---
+
+### CanWeEnterPortal
+
+**Inputs:** `t`, `i`
+
+```python
+if Windwalker("CompassTempest", 0, 0) == 1 then if t % 50 == 0 then if i == 0
+    then if Windwalker("TotalTitansKilled", 0, 0) >= Windwalker("TitanKillReqTown", t, 0)
+    and (
+        save.OptionsListAccount[387] != 1
+        or save.KillsLeft2Advance[floor(t)][floor(max(0, i))] < 1
+    ) then 1 else 0 else 1
+    else if t + ("temp" + i) in save.Compass[2] or i < 0 then 1 else 0
+    else if ArcaneType("TesseractArcanist", 0, 0) == 1
+    then if t + ("temp" + i) in save.Tess[0] or i < 0 then 1 else if t % 50 == 0 then if i == 0
+    then if t + ("temp" + i) in save.Tess[0] then 1 else 0 else 1 else 0
+    else if save.KillsLeft2Advance[floor(t)][floor(max(0, i))] < 1
+    then if save.PixelHelperActor[0].ActorEvents_29._ItemsOwnedMap.Quest105 >= 1
+    then if save.PixelHelperActor[26].ActorEvents_713._GenINFO[140] == 1 then 1 else 0 else 1 else 0
+```
+
+**Uses:** `ArcaneType`, `Windwalker`  
+**Reads:** `Compass`, `KillsLeft2Advance`, `OptionsListAccount`, `PixelHelperActor`, `Tess`  
+
+**Engine residue:** `engine-behavior`
 
 ### Compass_ACC
 
@@ -731,6 +758,8 @@ if save.OptionsListAccount[365] > 0 then 200
 **Uses:** `TotalStats`, `Windwalker`  
 **Reads:** `OptionsListAccount`  
 
+**Follows on to:** [Drop_Rarity](TotalStats.md#drop_rarity)
+
 ### TempestMedallionDropChance
 
 ```python
@@ -869,6 +898,14 @@ else:
 ```
 
 **Uses:** `Windwalker`  
+
+### TitanKillReqTown
+
+**Inputs:** `t`
+
+```python
+if t == 0 then 3 else if t == 50 then 8 else if t == 100 then 17 else if t == 150 then 25 else if t == 200 then 30 else 999
+```
 
 ### TitanWeakness
 

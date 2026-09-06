@@ -1,5 +1,6 @@
 import { BossAttackModel } from '../model/bossAttackModel';
 import { BossDetailsModel } from '../model/bossDetailsModel';
+import { GameText } from '../model/gameText';
 
 export class BossDetailsBase { constructor(public index: number, public data: BossDetailsModel) { } }
 
@@ -50,7 +51,7 @@ export const initBossDetailRepo = () => {
                     "name": "Rocketfist"
                 }
             ],
-            "displayName": "Amarok"
+            "displayName": new GameText("Amarok")
         }),
         new BossDetailsBase(1, <BossDetailsModel>{
             "internalName": "wolfB",
@@ -95,7 +96,7 @@ export const initBossDetailRepo = () => {
                     "name": "Rocketfist"
                 }
             ],
-            "displayName": "Chaotic Amarok"
+            "displayName": new GameText("Chaotic_Amarok")
         }),
         new BossDetailsBase(2, <BossDetailsModel>{
             "internalName": "wolfC",
@@ -140,7 +141,7 @@ export const initBossDetailRepo = () => {
                     "name": "Rocketfist"
                 }
             ],
-            "displayName": "Radiant Amarok"
+            "displayName": new GameText("Radiant_Amarok")
         }),
         new BossDetailsBase(3, <BossDetailsModel>{
             "internalName": "Boss2A",
@@ -185,7 +186,7 @@ export const initBossDetailRepo = () => {
                     "name": "Blue Psionic Hoops"
                 }
             ],
-            "displayName": "Efaunt"
+            "displayName": new GameText("Efaunt")
         }),
         new BossDetailsBase(4, <BossDetailsModel>{
             "internalName": "Boss2B",
@@ -230,7 +231,7 @@ export const initBossDetailRepo = () => {
                     "name": "Blue Psionic Hoops"
                 }
             ],
-            "displayName": "Chaotic Efaunt"
+            "displayName": new GameText("Chaotic_Efaunt")
         }),
         new BossDetailsBase(5, <BossDetailsModel>{
             "internalName": "Boss2C",
@@ -275,7 +276,7 @@ export const initBossDetailRepo = () => {
                     "name": "Blue Psionic Hoops"
                 }
             ],
-            "displayName": "Gilded Efaunt"
+            "displayName": new GameText("Gilded_Efaunt")
         }),
         new BossDetailsBase(6, <BossDetailsModel>{
             "internalName": "Boss3A",
@@ -310,7 +311,7 @@ export const initBossDetailRepo = () => {
                     "name": "Tusk Swipe"
                 }
             ],
-            "displayName": "Chizoar"
+            "displayName": new GameText("Chizoar")
         }),
         new BossDetailsBase(7, <BossDetailsModel>{
             "internalName": "Boss3B",
@@ -345,7 +346,7 @@ export const initBossDetailRepo = () => {
                     "name": "Tusk Swipe"
                 }
             ],
-            "displayName": "Chaotic Chizoar"
+            "displayName": new GameText("Chaotic_Chizoar")
         }),
         new BossDetailsBase(8, <BossDetailsModel>{
             "internalName": "Boss3C",
@@ -390,7 +391,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Blighted Chizoar"
+            "displayName": new GameText("Blighted_Chizoar")
         }),
         new BossDetailsBase(9, <BossDetailsModel>{
             "internalName": "Boss4A",
@@ -435,7 +436,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Massive Troll"
+            "displayName": new GameText("Massive_Troll")
         }),
         new BossDetailsBase(10, <BossDetailsModel>{
             "internalName": "Boss4B",
@@ -480,7 +481,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Chaotic Troll"
+            "displayName": new GameText("Chaotic_Troll")
         }),
         new BossDetailsBase(11, <BossDetailsModel>{
             "internalName": "Boss4C",
@@ -525,7 +526,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Blitzkrieg Troll"
+            "displayName": new GameText("Blitzkrieg_Troll")
         }),
         new BossDetailsBase(12, <BossDetailsModel>{
             "internalName": "Boss5A",
@@ -570,7 +571,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Kattlekruk"
+            "displayName": new GameText("Kattlekruk")
         }),
         new BossDetailsBase(13, <BossDetailsModel>{
             "internalName": "Boss5B",
@@ -615,7 +616,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Chaotic Kattlekruk"
+            "displayName": new GameText("Chaotic_Kattlekruk")
         }),
         new BossDetailsBase(14, <BossDetailsModel>{
             "internalName": "Boss5C",
@@ -660,7 +661,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Sacrilegious Kattlekruk"
+            "displayName": new GameText("Sacrilegious_Kattlekruk")
         }),
         new BossDetailsBase(15, <BossDetailsModel>{
             "internalName": "Boss6A",
@@ -705,7 +706,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Emperor"
+            "displayName": new GameText("Emperor")
         }),
         new BossDetailsBase(16, <BossDetailsModel>{
             "internalName": "Boss6B",
@@ -750,7 +751,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Chaotic Emperor"
+            "displayName": new GameText("Chaotic_Emperor")
         }),
         new BossDetailsBase(17, <BossDetailsModel>{
             "internalName": "Boss6C",
@@ -795,7 +796,7 @@ export const initBossDetailRepo = () => {
                     "name": undefined
                 }
             ],
-            "displayName": "Sovereign Emperor"
+            "displayName": new GameText("Sovereign_Emperor")
         })    
 ]
 }

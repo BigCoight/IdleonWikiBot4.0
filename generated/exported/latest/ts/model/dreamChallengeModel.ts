@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface DreamChallengeModel {
-    challenge: string,
+    challenge: GameText,
     req: number,
-    reward: string,
-    filler: string
+    reward: GameText,
+    filler: GameText
 }

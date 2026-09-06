@@ -1,9 +1,11 @@
+import { GameText } from './gameText';
+
 export interface SushiStationUpgradeModel {
-    name: string,
-    baseCost: number,
-    costScaling: number,
+    name: GameText,
     maxLevel: number,
-    x1: number,
-    description: string,
+    costExponent: number,
+    bonusPerLevel: number,
+    costMultiplier: number,
+    description: GameText,
     displayOrder?: number
 }

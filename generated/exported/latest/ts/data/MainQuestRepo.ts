@@ -599,6 +599,20 @@ export const initMainQuestRepo = () => {
             ]
         }),
         new MainQuestLineBase(39, <MainQuestLineModel>{
+            "npc": "Wavey_Wayne",
+            "x1": [
+                -6,
+                20
+            ],
+            "x2": [
+                -7,
+                -5
+            ],
+            "x3": [
+                99999
+            ]
+        }),
+        new MainQuestLineBase(40, <MainQuestLineModel>{
             "npc": "Coral_Kid",
             "x1": [
                 0,
@@ -612,7 +626,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(40, <MainQuestLineModel>{
+        new MainQuestLineBase(41, <MainQuestLineModel>{
             "npc": "Musselini",
             "x1": [
                 0,
@@ -626,7 +640,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(41, <MainQuestLineModel>{
+        new MainQuestLineBase(42, <MainQuestLineModel>{
             "npc": "Forest_Soul",
             "x1": [
                 0,
@@ -640,7 +654,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(42, <MainQuestLineModel>{
+        new MainQuestLineBase(43, <MainQuestLineModel>{
             "npc": "Dune_Soul",
             "x1": [
                 0,
@@ -654,7 +668,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(43, <MainQuestLineModel>{
+        new MainQuestLineBase(44, <MainQuestLineModel>{
             "npc": "Root_Soul",
             "x1": [
                 0,
@@ -668,7 +682,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(44, <MainQuestLineModel>{
+        new MainQuestLineBase(45, <MainQuestLineModel>{
             "npc": "Frigid_Soul",
             "x1": [
                 0,
@@ -682,7 +696,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(45, <MainQuestLineModel>{
+        new MainQuestLineBase(46, <MainQuestLineModel>{
             "npc": "Squish_Soul",
             "x1": [
                 0,
@@ -696,7 +710,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(46, <MainQuestLineModel>{
+        new MainQuestLineBase(47, <MainQuestLineModel>{
             "npc": "Oozie_Soul",
             "x1": [
                 0,
@@ -710,7 +724,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(47, <MainQuestLineModel>{
+        new MainQuestLineBase(48, <MainQuestLineModel>{
             "npc": "Brezy_Soul",
             "x1": [
                 0,
@@ -724,7 +738,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(48, <MainQuestLineModel>{
+        new MainQuestLineBase(49, <MainQuestLineModel>{
             "npc": "Deeps_Soul",
             "x1": [
                 0,
@@ -738,7 +752,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(49, <MainQuestLineModel>{
+        new MainQuestLineBase(50, <MainQuestLineModel>{
             "npc": "Keymaster",
             "x1": [
                 0,
@@ -752,7 +766,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(50, <MainQuestLineModel>{
+        new MainQuestLineBase(51, <MainQuestLineModel>{
             "npc": "Pet_Dog",
             "x1": [
                 0,
@@ -766,7 +780,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(51, <MainQuestLineModel>{
+        new MainQuestLineBase(52, <MainQuestLineModel>{
             "npc": "Minehead",
             "x1": [
                 0,
@@ -780,7 +794,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(52, <MainQuestLineModel>{
+        new MainQuestLineBase(53, <MainQuestLineModel>{
             "npc": "D._Coral",
             "x1": [
                 0,
@@ -794,7 +808,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(53, <MainQuestLineModel>{
+        new MainQuestLineBase(54, <MainQuestLineModel>{
             "npc": "Glimbo",
             "x1": [
                 0,
@@ -808,7 +822,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(54, <MainQuestLineModel>{
+        new MainQuestLineBase(55, <MainQuestLineModel>{
             "npc": "Sushi_Station",
             "x1": [
                 0,
@@ -822,7 +836,7 @@ export const initMainQuestRepo = () => {
                 99999
             ]
         }),
-        new MainQuestLineBase(55, <MainQuestLineModel>{
+        new MainQuestLineBase(56, <MainQuestLineModel>{
             "npc": "The_Button",
             "x1": [
                 0,

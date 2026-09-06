@@ -1,4 +1,5 @@
 import { SourceKindEnum } from '../enum/sourceKindEnum';
+import { SourceNamedByEnum } from '../enum/sourceNamedByEnum';
 
 export interface SourceModel {
     kind: SourceKindEnum,
@@ -6,5 +7,8 @@ export interface SourceModel {
     name?: string,
     page?: string,
     quantity?: number,
-    chance?: number
+    chance?: number,
+    origin?: string,
+    namedBy?: SourceNamedByEnum,
+    runtime?: boolean
 }

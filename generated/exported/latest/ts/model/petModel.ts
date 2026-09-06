@@ -4,5 +4,7 @@ export interface PetModel {
     petId: string,
     unlockOrder: number,
     geneIndex?: number,
-    shinyBonus?: ShinyBonusModel
+    shinyBonus?: ShinyBonusModel,
+    world?: number,
+    displayName?: string
 }

@@ -1,6 +1,6 @@
 # RunCodeOfType
 
-16 rules, rewritten from the game bundle.
+18 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -8,6 +8,7 @@
 
 - [AllowUI](#allowui)
 - [Bravery_EnemyName](#bravery_enemyname)
+- [CanWeSpawnMobs](#canwespawnmobs)
 - [COMP_foodCost](#comp_foodcost)
 - [COMP_foodtypeOdds](#comp_foodtypeodds)
 - [Costs2TypeAnvilPA](#costs2typeanvilpa)
@@ -18,6 +19,7 @@
 - [Event_InProgSentence](#event_inprogsentence)
 - [Event_SpectacularPetCost](#event_spectacularpetcost)
 - [Event_SpectacularPetType](#event_spectacularpettype)
+- [FILLER](#filler)
 - [Justice_EnemyName](#justice_enemyname)
 - [KillTempMonsters](#killtempmonsters)
 - [StampNames](#stampnames)
@@ -59,6 +61,31 @@ if save.PixelHelperActor[25].ActorEvents_670._GenINFO[76] < len(CustomLists.Hole
 ```
 
 **Reads:** `CustomLists`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
+
+### CanWeSpawnMobs
+
+```python
+if "SewerD" not in getCurrentSceneName()
+    and "uAquaA6" not in getCurrentSceneName()
+    and "wLavaAhole" not in getCurrentSceneName()
+    and "Colosseum" not in getCurrentSceneName()
+    and "zDesertMummy" not in getCurrentSceneName()
+    and "boss" not in getCurrentSceneName().toLowerCase()
+    and "BOSS" not in getCurrentSceneName()
+    and "Town" not in getCurrentSceneName()
+    and "Dungeon" not in getCurrentSceneName()
+    and "ySnowD3" not in getCurrentSceneName()
+    then (
+        if "Monster" == save.MonsterDefinitionsGET[str(CustomLists.MapAFKtarget[floor(save.CurrentMap)])].Type
+        and save.NONdummies[46] == 0
+        and save.PixelHelperActor[7].ActorEvents_340._GenINFO[8] == -1 then "YES" else "NO"
+    ) else "NO"
+```
+
+**Uses:** `toLowerCase`  
+**Reads:** `CurrentMap`, `CustomLists`, `MonsterDefinitionsGET`, `NONdummies`, `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`
 
@@ -221,6 +248,12 @@ else:
 
 ```python
 "174"
+```
+
+### FILLER
+
+```python
+"NONE"
 ```
 
 ### Justice_EnemyName

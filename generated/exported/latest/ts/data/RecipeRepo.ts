@@ -1,6 +1,7 @@
 import { ComponentKindEnum } from '../enum/componentKindEnum';
 import { ComponentModel } from '../model/componentModel';
 import { DetailedRecipeModel } from '../model/detailedRecipeModel';
+import { GameText } from '../model/gameText';
 import { RecipeModel } from '../model/recipeModel';
 
 export class RecipeBase { constructor(public id: string, public data: RecipeModel) { } }
@@ -23,7 +24,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Boxing Gloves",
+            "displayName": new GameText("Boxing_Gloves"),
             "levelReqToCraft": 1,
             "expGiven": 3,
             "craftNumber": 1,
@@ -65,7 +66,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Wooden Spear",
+            "displayName": new GameText("Wooden_Spear"),
             "levelReqToCraft": 1,
             "expGiven": 10,
             "craftNumber": 2,
@@ -97,7 +98,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Wooden Bow",
+            "displayName": new GameText("Wooden_Bow"),
             "levelReqToCraft": 1,
             "expGiven": 10,
             "craftNumber": 3,
@@ -129,7 +130,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gnarled Wand",
+            "displayName": new GameText("Gnarled_Wand"),
             "levelReqToCraft": 1,
             "expGiven": 12,
             "craftNumber": 4,
@@ -161,7 +162,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Farmer Brim",
+            "displayName": new GameText("Farmer_Brim"),
             "levelReqToCraft": 1,
             "expGiven": 6,
             "craftNumber": 5,
@@ -193,7 +194,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Orange Tee",
+            "displayName": new GameText("Orange_Tee"),
             "levelReqToCraft": 1,
             "expGiven": 8,
             "craftNumber": 6,
@@ -225,7 +226,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Torn Jeans",
+            "displayName": new GameText("Torn_Jeans"),
             "levelReqToCraft": 2,
             "expGiven": 14,
             "craftNumber": 7,
@@ -262,7 +263,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Flip Flops",
+            "displayName": new GameText("Flip_Flops"),
             "levelReqToCraft": 6,
             "expGiven": 16,
             "craftNumber": 8,
@@ -304,7 +305,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Pickaxe",
+            "displayName": new GameText("Copper_Pickaxe"),
             "levelReqToCraft": 3,
             "expGiven": 13,
             "craftNumber": 9,
@@ -336,7 +337,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cramped Mining Pouch",
+            "displayName": new GameText("Cramped_Mining|Pouch"),
             "levelReqToCraft": 3,
             "expGiven": 18,
             "craftNumber": 10,
@@ -368,7 +369,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Chopper",
+            "displayName": new GameText("Copper_Chopper"),
             "levelReqToCraft": 3,
             "expGiven": 13,
             "craftNumber": 11,
@@ -400,7 +401,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cramped Choppin Pouch",
+            "displayName": new GameText("Cramped|Choppin_Pouch"),
             "levelReqToCraft": 3,
             "expGiven": 18,
             "craftNumber": 12,
@@ -432,7 +433,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Leather Cap",
+            "displayName": new GameText("Leather_Cap"),
             "levelReqToCraft": 4,
             "expGiven": 15,
             "craftNumber": 13,
@@ -469,7 +470,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "The Stingers",
+            "displayName": new GameText("The_Stingers"),
             "levelReqToCraft": 4,
             "expGiven": 19,
             "craftNumber": 14,
@@ -521,7 +522,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cramped Food Pouch",
+            "displayName": new GameText("Cramped_Food|Pouch"),
             "levelReqToCraft": 5,
             "expGiven": 22,
             "craftNumber": 15,
@@ -578,7 +579,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cramped Material Pouch",
+            "displayName": new GameText("Cramped_Material|Pouch"),
             "levelReqToCraft": 6,
             "expGiven": 25,
             "craftNumber": 16,
@@ -625,7 +626,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Helmet",
+            "displayName": new GameText("Copper_Helmet"),
             "levelReqToCraft": 6,
             "expGiven": 35,
             "craftNumber": 17,
@@ -672,7 +673,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Platebody",
+            "displayName": new GameText("Copper_Platebody"),
             "levelReqToCraft": 7,
             "expGiven": 55,
             "craftNumber": 18,
@@ -719,7 +720,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Platelegs",
+            "displayName": new GameText("Copper_Platelegs"),
             "levelReqToCraft": 8,
             "expGiven": 75,
             "craftNumber": 19,
@@ -761,7 +762,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Boots",
+            "displayName": new GameText("Copper_Boots"),
             "levelReqToCraft": 10,
             "expGiven": 110,
             "craftNumber": 20,
@@ -803,7 +804,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Militia Helm",
+            "displayName": new GameText("Militia_Helm"),
             "levelReqToCraft": 10,
             "expGiven": 300,
             "craftNumber": 21,
@@ -875,7 +876,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Thief Hood",
+            "displayName": new GameText("Thief_Hood"),
             "levelReqToCraft": 10,
             "expGiven": 300,
             "craftNumber": 22,
@@ -952,7 +953,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Top Hat",
+            "displayName": new GameText("Top_Hat"),
             "levelReqToCraft": 10,
             "expGiven": 300,
             "craftNumber": 23,
@@ -1024,7 +1025,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Birthday Hat",
+            "displayName": new GameText("Birthday_Hat"),
             "levelReqToCraft": 12,
             "expGiven": 50,
             "craftNumber": 24,
@@ -1086,7 +1087,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Steel Axe",
+            "displayName": new GameText("Steel_Axe"),
             "levelReqToCraft": 12,
             "expGiven": 270,
             "craftNumber": 25,
@@ -1133,7 +1134,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Birch Longbow",
+            "displayName": new GameText("Birch_Longbow"),
             "levelReqToCraft": 12,
             "expGiven": 270,
             "craftNumber": 26,
@@ -1180,7 +1181,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Quarterstaff",
+            "displayName": new GameText("Quarterstaff"),
             "levelReqToCraft": 12,
             "expGiven": 270,
             "craftNumber": 27,
@@ -1222,7 +1223,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Band",
+            "displayName": new GameText("Copper_Band"),
             "levelReqToCraft": 11,
             "expGiven": 330,
             "craftNumber": 28,
@@ -1254,7 +1255,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Iron Pickaxe",
+            "displayName": new GameText("Iron_Pickaxe"),
             "levelReqToCraft": 13,
             "expGiven": 500,
             "craftNumber": 29,
@@ -1286,7 +1287,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Small Mining Pouch",
+            "displayName": new GameText("Small_Mining|Pouch"),
             "levelReqToCraft": 14,
             "expGiven": 600,
             "craftNumber": 30,
@@ -1318,7 +1319,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Iron Hatchet",
+            "displayName": new GameText("Iron_Hatchet"),
             "levelReqToCraft": 14,
             "expGiven": 680,
             "craftNumber": 31,
@@ -1350,7 +1351,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Small Choppin Pouch",
+            "displayName": new GameText("Small_Choppin|Pouch"),
             "levelReqToCraft": 15,
             "expGiven": 680,
             "craftNumber": 32,
@@ -1387,7 +1388,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Iron Helmet",
+            "displayName": new GameText("Iron_Helmet"),
             "levelReqToCraft": 12,
             "expGiven": 520,
             "craftNumber": 33,
@@ -1434,7 +1435,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Iron Platebody",
+            "displayName": new GameText("Iron_Platebody"),
             "levelReqToCraft": 13,
             "expGiven": 600,
             "craftNumber": 34,
@@ -1481,7 +1482,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Iron Platelegs",
+            "displayName": new GameText("Iron_Platelegs"),
             "levelReqToCraft": 14,
             "expGiven": 750,
             "craftNumber": 35,
@@ -1538,7 +1539,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Anvil Tab 2",
+            "displayName": new GameText("Anvil_Tab_2"),
             "levelReqToCraft": 15,
             "expGiven": 1500,
             "craftNumber": 36,
@@ -1610,7 +1611,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Blue Tee",
+            "displayName": new GameText("Blue_Tee"),
             "levelReqToCraft": 3,
             "expGiven": 15,
             "craftNumber": 37,
@@ -1682,7 +1683,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sleek Shank",
+            "displayName": new GameText("Sleek_Shank"),
             "levelReqToCraft": 10,
             "expGiven": 350,
             "craftNumber": 38,
@@ -1759,7 +1760,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Iron Boots",
+            "displayName": new GameText("Iron_Boots"),
             "levelReqToCraft": 13,
             "expGiven": 600,
             "craftNumber": 39,
@@ -1816,7 +1817,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Steel Band",
+            "displayName": new GameText("Steel_Band"),
             "levelReqToCraft": 13,
             "expGiven": 700,
             "craftNumber": 40,
@@ -1858,7 +1859,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Purple Tupacband",
+            "displayName": new GameText("Purple_Tupacband"),
             "levelReqToCraft": 5,
             "expGiven": 20,
             "craftNumber": 41,
@@ -1915,7 +1916,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Icing Ironbite",
+            "displayName": new GameText("Icing_Ironbite"),
             "levelReqToCraft": 2,
             "expGiven": 5,
             "craftNumber": 42,
@@ -1962,7 +1963,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Saucy Logfries",
+            "displayName": new GameText("Saucy_Logfries"),
             "levelReqToCraft": 1,
             "expGiven": 5,
             "craftNumber": 43,
@@ -2014,7 +2015,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Goo Galoshes",
+            "displayName": new GameText("Goo_Galoshes"),
             "levelReqToCraft": 11,
             "expGiven": 300,
             "craftNumber": 44,
@@ -2076,7 +2077,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Fur Shirt",
+            "displayName": new GameText("Fur_Shirt"),
             "levelReqToCraft": 14,
             "expGiven": 800,
             "craftNumber": 45,
@@ -2128,7 +2129,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Hide Shirt",
+            "displayName": new GameText("Hide_Shirt"),
             "levelReqToCraft": 14,
             "expGiven": 600,
             "craftNumber": 46,
@@ -2210,7 +2211,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Eco Friendly Oil",
+            "displayName": new GameText("Eco_Friendly_Oil"),
             "levelReqToCraft": 4,
             "expGiven": 3,
             "craftNumber": 47,
@@ -2262,7 +2263,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dooble Goopi",
+            "displayName": new GameText("Dooble_Goopi"),
             "levelReqToCraft": 16,
             "expGiven": 800,
             "craftNumber": 48,
@@ -2334,7 +2335,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Bleached Designer Wode Patch Pants",
+            "displayName": new GameText("Bleached_Designer|Wode_Patch_Pants"),
             "levelReqToCraft": 12,
             "expGiven": 400,
             "craftNumber": 49,
@@ -2396,7 +2397,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dirty Coal Miner Baggy Soot Pants",
+            "displayName": new GameText("Dirty_Coal_Miner|Baggy_Soot_Pants"),
             "levelReqToCraft": 12,
             "expGiven": 400,
             "craftNumber": 50,
@@ -2453,7 +2454,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Peanut",
+            "displayName": new GameText("Peanut"),
             "levelReqToCraft": 5,
             "expGiven": 2,
             "craftNumber": 51,
@@ -2510,7 +2511,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Golden Peanut",
+            "displayName": new GameText("Golden_Peanut"),
             "levelReqToCraft": 18,
             "expGiven": 200,
             "craftNumber": 52,
@@ -2587,7 +2588,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Blunderbag",
+            "displayName": new GameText("Blunderbag"),
             "levelReqToCraft": 8,
             "expGiven": 60,
             "craftNumber": 53,
@@ -2649,7 +2650,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Purple Tee",
+            "displayName": new GameText("Purple_Tee"),
             "levelReqToCraft": 5,
             "expGiven": 30,
             "craftNumber": 54,
@@ -2716,7 +2717,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Green Tee",
+            "displayName": new GameText("Green_Tee"),
             "levelReqToCraft": 7,
             "expGiven": 60,
             "craftNumber": 55,
@@ -2783,7 +2784,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Black Tee",
+            "displayName": new GameText("Black_Tee"),
             "levelReqToCraft": 9,
             "expGiven": 120,
             "craftNumber": 56,
@@ -2930,7 +2931,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Blunderhills NPC Completion Token",
+            "displayName": new GameText("Blunderhills_NPC|Completion_Token"),
             "levelReqToCraft": 1,
             "expGiven": 2,
             "craftNumber": 57,
@@ -3097,7 +3098,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Blunder Skills Completion Token",
+            "displayName": new GameText("Blunder_Skills|Completion_Token"),
             "levelReqToCraft": 40,
             "expGiven": 250000,
             "craftNumber": 58,
@@ -3189,7 +3190,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Blunderhills Misc Completion Token",
+            "displayName": new GameText("Blunderhills_Misc|Completion_Token"),
             "levelReqToCraft": 1,
             "expGiven": 2,
             "craftNumber": 59,
@@ -3296,7 +3297,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Acorn Topper",
+            "displayName": new GameText("Acorn_Topper"),
             "levelReqToCraft": 10,
             "expGiven": 100,
             "craftNumber": 60,
@@ -3353,7 +3354,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Easy Blunderhills NPC Token",
+            "displayName": new GameText("Easy_Blunderhills|NPC_Token"),
             "levelReqToCraft": 1,
             "expGiven": 2,
             "craftNumber": 61,
@@ -3430,7 +3431,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Med Blunderhills NPC Token",
+            "displayName": new GameText("Med_Blunderhills|NPC_Token"),
             "levelReqToCraft": 1,
             "expGiven": 5,
             "craftNumber": 62,
@@ -3507,7 +3508,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Hard Blunderhills NPC Token",
+            "displayName": new GameText("Hard_Blunderhills|NPC_Token"),
             "levelReqToCraft": 1,
             "expGiven": 2,
             "craftNumber": 63,
@@ -3574,7 +3575,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Serrated Rex Ring",
+            "displayName": new GameText("Serrated_Rex|Ring"),
             "levelReqToCraft": 20,
             "expGiven": 5,
             "craftNumber": 64,
@@ -3626,7 +3627,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Amarok Helmet",
+            "displayName": new GameText("Amarok_Helmet"),
             "levelReqToCraft": 23,
             "expGiven": 6000,
             "craftNumber": 65,
@@ -3688,7 +3689,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Amarok Bodyplate",
+            "displayName": new GameText("Amarok_Bodyplate"),
             "levelReqToCraft": 21,
             "expGiven": 3000,
             "craftNumber": 66,
@@ -3750,7 +3751,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Amarok Hinds",
+            "displayName": new GameText("Amarok_Hinds"),
             "levelReqToCraft": 17,
             "expGiven": 1500,
             "craftNumber": 67,
@@ -3812,7 +3813,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Amarok Paws",
+            "displayName": new GameText("Amarok_Paws"),
             "levelReqToCraft": 14,
             "expGiven": 700,
             "craftNumber": 68,
@@ -3899,7 +3900,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Fishing Overalls",
+            "displayName": new GameText("Fishing_Overalls"),
             "levelReqToCraft": 14,
             "expGiven": 1,
             "craftNumber": 69,
@@ -3976,7 +3977,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Bandito Pantaloon",
+            "displayName": new GameText("Bandito_Pantaloon"),
             "levelReqToCraft": 14,
             "expGiven": 1,
             "craftNumber": 70,
@@ -4043,7 +4044,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Charred Pendant",
+            "displayName": new GameText("Charred_Pendant"),
             "levelReqToCraft": 1,
             "expGiven": 1,
             "craftNumber": 71,
@@ -4095,7 +4096,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Chaotic Amarok Pendant",
+            "displayName": new GameText("Chaotic_Amarok|Pendant"),
             "levelReqToCraft": 25,
             "expGiven": 15000,
             "craftNumber": 72,
@@ -4152,7 +4153,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Fish Rod",
+            "displayName": new GameText("Copper_Fish_Rod"),
             "levelReqToCraft": 10,
             "expGiven": 200,
             "craftNumber": 73,
@@ -4194,7 +4195,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cramped Fish Pouch",
+            "displayName": new GameText("Cramped_Fish|Pouch"),
             "levelReqToCraft": 9,
             "expGiven": 125,
             "craftNumber": 74,
@@ -4231,7 +4232,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Copper Netted Net",
+            "displayName": new GameText("Copper_Netted_Net"),
             "levelReqToCraft": 10,
             "expGiven": 200,
             "craftNumber": 75,
@@ -4273,7 +4274,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cramped Bug Pouch",
+            "displayName": new GameText("Cramped_Bug|Pouch"),
             "levelReqToCraft": 9,
             "expGiven": 125,
             "craftNumber": 76,
@@ -4315,7 +4316,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Iron Fishing Rod",
+            "displayName": new GameText("Iron_Fishing_Rod"),
             "levelReqToCraft": 16,
             "expGiven": 750,
             "craftNumber": 77,
@@ -4372,7 +4373,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Small Fish Pouch",
+            "displayName": new GameText("Small_Fish|Pouch"),
             "levelReqToCraft": 15,
             "expGiven": 450,
             "craftNumber": 78,
@@ -4424,7 +4425,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Reinforced Net",
+            "displayName": new GameText("Reinforced_Net"),
             "levelReqToCraft": 16,
             "expGiven": 750,
             "craftNumber": 79,
@@ -4481,7 +4482,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Small Bug Pouch",
+            "displayName": new GameText("Small_Bug|Pouch"),
             "levelReqToCraft": 15,
             "expGiven": 450,
             "craftNumber": 80,
@@ -4528,7 +4529,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Silkskin Traps",
+            "displayName": new GameText("Silkskin_Traps"),
             "levelReqToCraft": 16,
             "expGiven": 750,
             "craftNumber": 81,
@@ -4575,7 +4576,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Small Critter Pouch",
+            "displayName": new GameText("Small_Critter|Pouch"),
             "levelReqToCraft": 15,
             "expGiven": 450,
             "craftNumber": 82,
@@ -4622,7 +4623,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Ceramic Skull",
+            "displayName": new GameText("Ceramic_Skull"),
             "levelReqToCraft": 16,
             "expGiven": 750,
             "craftNumber": 83,
@@ -4669,7 +4670,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Small Soul Pouch",
+            "displayName": new GameText("Small_Soul|Pouch"),
             "levelReqToCraft": 15,
             "expGiven": 450,
             "craftNumber": 84,
@@ -4721,7 +4722,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gold Helmet",
+            "displayName": new GameText("Gold_Helmet"),
             "levelReqToCraft": 15,
             "expGiven": 900,
             "craftNumber": 1,
@@ -4798,7 +4799,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gold Platebody",
+            "displayName": new GameText("Gold_Platebody"),
             "levelReqToCraft": 16,
             "expGiven": 1400,
             "craftNumber": 2,
@@ -4875,7 +4876,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gold Platelegs",
+            "displayName": new GameText("Gold_Platelegs"),
             "levelReqToCraft": 18,
             "expGiven": 2500,
             "craftNumber": 3,
@@ -4952,7 +4953,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gold Boots",
+            "displayName": new GameText("Gold_Boots"),
             "levelReqToCraft": 20,
             "expGiven": 4200,
             "craftNumber": 4,
@@ -5044,7 +5045,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Bandage Wraps",
+            "displayName": new GameText("Bandage_Wraps"),
             "levelReqToCraft": 18,
             "expGiven": 3300,
             "craftNumber": 5,
@@ -5121,7 +5122,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Royal Bayonet",
+            "displayName": new GameText("Royal_Bayonet"),
             "levelReqToCraft": 17,
             "expGiven": 1900,
             "craftNumber": 6,
@@ -5198,7 +5199,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Spiked Menace",
+            "displayName": new GameText("Spiked_Menace"),
             "levelReqToCraft": 17,
             "expGiven": 1900,
             "craftNumber": 7,
@@ -5275,7 +5276,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Starlight",
+            "displayName": new GameText("Starlight"),
             "levelReqToCraft": 17,
             "expGiven": 1900,
             "craftNumber": 8,
@@ -5352,7 +5353,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gold Pickaxe",
+            "displayName": new GameText("Gold_Pickaxe"),
             "levelReqToCraft": 20,
             "expGiven": 4400,
             "craftNumber": 9,
@@ -5409,7 +5410,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Average Mining Pouch",
+            "displayName": new GameText("Average_Mining|Pouch"),
             "levelReqToCraft": 15,
             "expGiven": 1200,
             "craftNumber": 10,
@@ -5451,7 +5452,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Golden Axe",
+            "displayName": new GameText("Golden_Axe"),
             "levelReqToCraft": 20,
             "expGiven": 4400,
             "craftNumber": 11,
@@ -5508,7 +5509,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Average Choppin Pouch",
+            "displayName": new GameText("Average_Choppin|Pouch"),
             "levelReqToCraft": 15,
             "expGiven": 1200,
             "craftNumber": 12,
@@ -5550,7 +5551,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gold Fishing Rod",
+            "displayName": new GameText("Gold_Fishing_Rod"),
             "levelReqToCraft": 22,
             "expGiven": 5500,
             "craftNumber": 13,
@@ -5622,7 +5623,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Average Fish Pouch",
+            "displayName": new GameText("Average_Fish|Pouch"),
             "levelReqToCraft": 17,
             "expGiven": 1850,
             "craftNumber": 14,
@@ -5664,7 +5665,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Golden Net",
+            "displayName": new GameText("Golden_Net"),
             "levelReqToCraft": 22,
             "expGiven": 5500,
             "craftNumber": 15,
@@ -5736,7 +5737,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Average Bug Pouch",
+            "displayName": new GameText("Average_Bug|Pouch"),
             "levelReqToCraft": 17,
             "expGiven": 1850,
             "craftNumber": 16,
@@ -5778,7 +5779,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Defenders Dignity",
+            "displayName": new GameText("Defenders_Dignity"),
             "levelReqToCraft": 23,
             "expGiven": 10000,
             "craftNumber": 17,
@@ -5840,7 +5841,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Strung Bludgeon",
+            "displayName": new GameText("Strung_Bludgeon"),
             "levelReqToCraft": 28,
             "expGiven": 28000,
             "craftNumber": 18,
@@ -5942,7 +5943,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Average Food Pouch",
+            "displayName": new GameText("Average_Food|Pouch"),
             "levelReqToCraft": 18,
             "expGiven": 2400,
             "craftNumber": 19,
@@ -6029,7 +6030,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Average Material Pouch",
+            "displayName": new GameText("Average_Material|Pouch"),
             "levelReqToCraft": 18,
             "expGiven": 2400,
             "craftNumber": 20,
@@ -6081,7 +6082,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Platinum Helmet",
+            "displayName": new GameText("Platinum_Helmet"),
             "levelReqToCraft": 29,
             "expGiven": 20000,
             "craftNumber": 21,
@@ -6158,7 +6159,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Platinum Platbody",
+            "displayName": new GameText("Platinum_Platbody"),
             "levelReqToCraft": 30,
             "expGiven": 36000,
             "craftNumber": 22,
@@ -6235,7 +6236,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Platinum Shins",
+            "displayName": new GameText("Platinum_Shins"),
             "levelReqToCraft": 31,
             "expGiven": 50000,
             "craftNumber": 23,
@@ -6312,7 +6313,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Platinum Boots",
+            "displayName": new GameText("Platinum_Boots"),
             "levelReqToCraft": 32,
             "expGiven": 55000,
             "craftNumber": 24,
@@ -6424,7 +6425,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Polished Bludgeon",
+            "displayName": new GameText("Polished_Bludgeon"),
             "levelReqToCraft": 25,
             "expGiven": 10000,
             "craftNumber": 25,
@@ -6536,7 +6537,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enforced Slasher",
+            "displayName": new GameText("Enforced_Slasher"),
             "levelReqToCraft": 23,
             "expGiven": 10000,
             "craftNumber": 26,
@@ -6638,7 +6639,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Pharaoh Bow",
+            "displayName": new GameText("Pharaoh_Bow"),
             "levelReqToCraft": 23,
             "expGiven": 10000,
             "craftNumber": 27,
@@ -6740,7 +6741,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Crows Nest",
+            "displayName": new GameText("Crows_Nest"),
             "levelReqToCraft": 23,
             "expGiven": 10000,
             "craftNumber": 28,
@@ -6842,7 +6843,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Platinum Pickaxe",
+            "displayName": new GameText("Platinum_Pickaxe"),
             "levelReqToCraft": 26,
             "expGiven": 16000,
             "craftNumber": 29,
@@ -6924,7 +6925,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sizable Mining Pouch",
+            "displayName": new GameText("Sizable_Mining|Pouch"),
             "levelReqToCraft": 24,
             "expGiven": 9000,
             "craftNumber": 30,
@@ -6966,7 +6967,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Plat Hatchet",
+            "displayName": new GameText("Plat_Hatchet"),
             "levelReqToCraft": 26,
             "expGiven": 16000,
             "craftNumber": 31,
@@ -7048,7 +7049,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sizable Choppin Pouch",
+            "displayName": new GameText("Sizable_Choppin|Pouch"),
             "levelReqToCraft": 24,
             "expGiven": 9000,
             "craftNumber": 32,
@@ -7090,7 +7091,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Plat Fishing Rod",
+            "displayName": new GameText("Plat_Fishing_Rod"),
             "levelReqToCraft": 29,
             "expGiven": 29000,
             "craftNumber": 33,
@@ -7192,7 +7193,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sizable Fish Pouch",
+            "displayName": new GameText("Sizable_Fish|Pouch"),
             "levelReqToCraft": 27,
             "expGiven": 17000,
             "craftNumber": 34,
@@ -7244,7 +7245,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Platinet",
+            "displayName": new GameText("Platinet"),
             "levelReqToCraft": 29,
             "expGiven": 29000,
             "craftNumber": 35,
@@ -7341,7 +7342,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sizable Bug Pouch",
+            "displayName": new GameText("Sizable_Bug|Pouch"),
             "levelReqToCraft": 27,
             "expGiven": 17000,
             "craftNumber": 36,
@@ -7378,7 +7379,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sizable Food Pouch",
+            "displayName": new GameText("Sizable_Food|Pouch"),
             "levelReqToCraft": 28,
             "expGiven": 28000,
             "craftNumber": 37,
@@ -7425,7 +7426,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sizable Materials Pouch",
+            "displayName": new GameText("Sizable_Materials|Pouch"),
             "levelReqToCraft": 30,
             "expGiven": 41000,
             "craftNumber": 38,
@@ -7477,7 +7478,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cauldrunners",
+            "displayName": new GameText("Cauldrunners"),
             "levelReqToCraft": 25,
             "expGiven": 16000,
             "craftNumber": 39,
@@ -7574,7 +7575,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Anvil Tab 3",
+            "displayName": new GameText("Anvil_Tab_3"),
             "levelReqToCraft": 35,
             "expGiven": 135000,
             "craftNumber": 40,
@@ -7646,7 +7647,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Empty Box",
+            "displayName": new GameText("Empty_Box"),
             "levelReqToCraft": 18,
             "expGiven": 1500,
             "craftNumber": 41,
@@ -7708,7 +7709,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Googley Eyes",
+            "displayName": new GameText("Googley_Eyes"),
             "levelReqToCraft": 17,
             "expGiven": 900,
             "craftNumber": 42,
@@ -7765,7 +7766,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Bullet",
+            "displayName": new GameText("Bullet"),
             "levelReqToCraft": 16,
             "expGiven": 1,
             "craftNumber": 43,
@@ -7812,7 +7813,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "FMJ Bullet",
+            "displayName": new GameText("FMJ_Bullet"),
             "levelReqToCraft": 20,
             "expGiven": 1,
             "craftNumber": 44,
@@ -7879,7 +7880,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Nuget Cake Fedora",
+            "displayName": new GameText("Nuget_Cake_Fedora"),
             "levelReqToCraft": 19,
             "expGiven": 2000,
             "craftNumber": 45,
@@ -7961,7 +7962,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Viking Cap",
+            "displayName": new GameText("Viking_Cap"),
             "levelReqToCraft": 24,
             "expGiven": 7450,
             "craftNumber": 46,
@@ -8058,7 +8059,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sleek Coif",
+            "displayName": new GameText("Sleek_Coif"),
             "levelReqToCraft": 24,
             "expGiven": 7450,
             "craftNumber": 47,
@@ -8160,7 +8161,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Witch Hat",
+            "displayName": new GameText("Witch_Hat"),
             "levelReqToCraft": 24,
             "expGiven": 7450,
             "craftNumber": 48,
@@ -8262,7 +8263,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Mining Overalls",
+            "displayName": new GameText("Mining_Overalls"),
             "levelReqToCraft": 20,
             "expGiven": 1000,
             "craftNumber": 49,
@@ -8329,7 +8330,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Studded Hide",
+            "displayName": new GameText("Studded_Hide"),
             "levelReqToCraft": 26,
             "expGiven": 14700,
             "craftNumber": 50,
@@ -8441,7 +8442,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Feral Leathering",
+            "displayName": new GameText("Feral_Leathering"),
             "levelReqToCraft": 26,
             "expGiven": 19000,
             "craftNumber": 51,
@@ -8518,7 +8519,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Furled Robes",
+            "displayName": new GameText("Furled_Robes"),
             "levelReqToCraft": 26,
             "expGiven": 14700,
             "craftNumber": 52,
@@ -8585,7 +8586,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cavern Trekkers",
+            "displayName": new GameText("Cavern_Trekkers"),
             "levelReqToCraft": 22,
             "expGiven": 5500,
             "craftNumber": 53,
@@ -8712,7 +8713,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Angler Boots",
+            "displayName": new GameText("Angler_Boots"),
             "levelReqToCraft": 24,
             "expGiven": 6500,
             "craftNumber": 54,
@@ -8839,7 +8840,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Bandito Boots",
+            "displayName": new GameText("Bandito_Boots"),
             "levelReqToCraft": 22,
             "expGiven": 5000,
             "craftNumber": 55,
@@ -8966,7 +8967,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Logger Heels",
+            "displayName": new GameText("Logger_Heels"),
             "levelReqToCraft": 24,
             "expGiven": 6500,
             "craftNumber": 56,
@@ -9083,7 +9084,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Slurpin Herm",
+            "displayName": new GameText("Slurpin_Herm"),
             "levelReqToCraft": 24,
             "expGiven": 15,
             "craftNumber": 57,
@@ -9130,7 +9131,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Buttered Toasted Butter",
+            "displayName": new GameText("Buttered_Toasted|Butter"),
             "levelReqToCraft": 24,
             "expGiven": 15,
             "craftNumber": 58,
@@ -9182,7 +9183,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dootjat Eye",
+            "displayName": new GameText("Dootjat_Eye"),
             "levelReqToCraft": 21,
             "expGiven": 2500,
             "craftNumber": 59,
@@ -9244,7 +9245,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sandy Satchel",
+            "displayName": new GameText("Sandy_Satchel"),
             "levelReqToCraft": 18,
             "expGiven": 1200,
             "craftNumber": 60,
@@ -9311,7 +9312,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Efaunt Helmet",
+            "displayName": new GameText("Efaunt_Helmet"),
             "levelReqToCraft": 43,
             "expGiven": 250000,
             "craftNumber": 61,
@@ -9408,7 +9409,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Efaunt Ribcage",
+            "displayName": new GameText("Efaunt_Ribcage"),
             "levelReqToCraft": 39,
             "expGiven": 50000,
             "craftNumber": 62,
@@ -9470,7 +9471,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Efaunt Hipilium",
+            "displayName": new GameText("Efaunt_Hipilium"),
             "levelReqToCraft": 37,
             "expGiven": 40000,
             "craftNumber": 63,
@@ -9532,7 +9533,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Efaunts Broken Ankles",
+            "displayName": new GameText("Efaunts_Broken|Ankles"),
             "levelReqToCraft": 32,
             "expGiven": 25000,
             "craftNumber": 64,
@@ -9679,7 +9680,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Efaunt Trunculus",
+            "displayName": new GameText("Efaunt_Trunculus"),
             "levelReqToCraft": 45,
             "expGiven": 500000,
             "craftNumber": 65,
@@ -9856,7 +9857,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Protectors Pride",
+            "displayName": new GameText("Protectors_Pride"),
             "levelReqToCraft": 38,
             "expGiven": 15,
             "craftNumber": 66,
@@ -9933,7 +9934,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Skullfish Pendant",
+            "displayName": new GameText("Skullfish_Pendant"),
             "levelReqToCraft": 38,
             "expGiven": 2500,
             "craftNumber": 67,
@@ -9980,7 +9981,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Butterfly Pendant",
+            "displayName": new GameText("Butterfly_Pendant"),
             "levelReqToCraft": 18,
             "expGiven": 1200,
             "craftNumber": 68,
@@ -10027,7 +10028,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Wooden Traps",
+            "displayName": new GameText("Wooden_Traps"),
             "levelReqToCraft": 29,
             "expGiven": 4000,
             "craftNumber": 69,
@@ -10074,7 +10075,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sizable Critter Pouch",
+            "displayName": new GameText("Sizable_Critter|Pouch"),
             "levelReqToCraft": 28,
             "expGiven": 4000,
             "craftNumber": 70,
@@ -10121,7 +10122,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Horned Skull",
+            "displayName": new GameText("Horned_Skull"),
             "levelReqToCraft": 29,
             "expGiven": 4000,
             "craftNumber": 71,
@@ -10168,7 +10169,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sizable Soul Pouch",
+            "displayName": new GameText("Sizable_Soul|Pouch"),
             "levelReqToCraft": 28,
             "expGiven": 4000,
             "craftNumber": 72,
@@ -10220,7 +10221,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Yumyum Desert NPC Completion Token",
+            "displayName": new GameText("Yumyum_Desert_NPC|Completion_Token"),
             "levelReqToCraft": 30,
             "expGiven": 4000,
             "craftNumber": 73,
@@ -10387,7 +10388,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Yumyum Skills Completion Token",
+            "displayName": new GameText("Yumyum_Skills|Completion_Token"),
             "levelReqToCraft": 30,
             "expGiven": 4000,
             "craftNumber": 74,
@@ -10454,7 +10455,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Yumyum Misc Completion Token",
+            "displayName": new GameText("Yumyum_Misc|Completion_Token"),
             "levelReqToCraft": 30,
             "expGiven": 4000,
             "craftNumber": 75,
@@ -10576,7 +10577,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Star Talent Reset Potion",
+            "displayName": new GameText("Star_Talent|Reset_Potion"),
             "levelReqToCraft": 28,
             "expGiven": 4000,
             "craftNumber": 76,
@@ -10633,7 +10634,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Easy Yumyum Dez NPC Token",
+            "displayName": new GameText("Easy_Yumyum_Dez|NPC_Token"),
             "levelReqToCraft": 30,
             "expGiven": 4000,
             "craftNumber": 77,
@@ -10710,7 +10711,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Med Yumyum Dez NPC Token",
+            "displayName": new GameText("Med_Yumyum_Dez|NPC_Token"),
             "levelReqToCraft": 30,
             "expGiven": 4000,
             "craftNumber": 78,
@@ -10787,7 +10788,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Hard Yumyum Dez NPC Token",
+            "displayName": new GameText("Hard_Yumyum_Dez|NPC_Token"),
             "levelReqToCraft": 30,
             "expGiven": 4000,
             "craftNumber": 79,
@@ -10864,7 +10865,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Starstrut Ring",
+            "displayName": new GameText("Starstrut_Ring"),
             "levelReqToCraft": 28,
             "expGiven": 4000,
             "craftNumber": 80,
@@ -10931,7 +10932,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dementia Helmet",
+            "displayName": new GameText("Dementia_Helmet"),
             "levelReqToCraft": 36,
             "expGiven": 100000,
             "craftNumber": 1,
@@ -10978,7 +10979,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dementia Body",
+            "displayName": new GameText("Dementia_Body"),
             "levelReqToCraft": 37,
             "expGiven": 120000,
             "craftNumber": 2,
@@ -11025,7 +11026,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dementia Shins",
+            "displayName": new GameText("Dementia_Shins"),
             "levelReqToCraft": 38,
             "expGiven": 150000,
             "craftNumber": 3,
@@ -11072,7 +11073,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dementia Boots",
+            "displayName": new GameText("Dementia_Boots"),
             "levelReqToCraft": 39,
             "expGiven": 200000,
             "craftNumber": 4,
@@ -11119,7 +11120,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Uninflated Glove",
+            "displayName": new GameText("Uninflated_Glove"),
             "levelReqToCraft": 40,
             "expGiven": 3,
             "craftNumber": 5,
@@ -11211,7 +11212,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "The Ice Breaker",
+            "displayName": new GameText("The_Ice_Breaker"),
             "levelReqToCraft": 39,
             "expGiven": 200000,
             "craftNumber": 6,
@@ -11338,7 +11339,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Blizzard Bow",
+            "displayName": new GameText("Blizzard_Bow"),
             "levelReqToCraft": 39,
             "expGiven": 200000,
             "craftNumber": 7,
@@ -11465,7 +11466,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Spriggly Storm",
+            "displayName": new GameText("Spriggly_Storm"),
             "levelReqToCraft": 39,
             "expGiven": 200000,
             "craftNumber": 8,
@@ -11592,7 +11593,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dementia Pickaxe",
+            "displayName": new GameText("Dementia_Pickaxe"),
             "levelReqToCraft": 38,
             "expGiven": 150000,
             "craftNumber": 9,
@@ -11699,7 +11700,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Big Mining Pouch",
+            "displayName": new GameText("Big_Mining|Pouch"),
             "levelReqToCraft": 35,
             "expGiven": 65000,
             "craftNumber": 10,
@@ -11741,7 +11742,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dementia Dicer",
+            "displayName": new GameText("Dementia_Dicer"),
             "levelReqToCraft": 38,
             "expGiven": 150000,
             "craftNumber": 11,
@@ -11848,7 +11849,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Big Choppin Pouch",
+            "displayName": new GameText("Big_Choppin|Pouch"),
             "levelReqToCraft": 35,
             "expGiven": 65000,
             "craftNumber": 12,
@@ -11890,7 +11891,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dementia Rod for Fishing",
+            "displayName": new GameText("Dementia_Rod|for_Fishing"),
             "levelReqToCraft": 38,
             "expGiven": 150000,
             "craftNumber": 13,
@@ -12017,7 +12018,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Big Fish Pouch",
+            "displayName": new GameText("Big_Fish|Pouch"),
             "levelReqToCraft": 35,
             "expGiven": 65000,
             "craftNumber": 14,
@@ -12069,7 +12070,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dementia Net",
+            "displayName": new GameText("Dementia_Net"),
             "levelReqToCraft": 38,
             "expGiven": 150000,
             "craftNumber": 15,
@@ -12191,7 +12192,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Big Bug Pouch",
+            "displayName": new GameText("Big_Bug|Pouch"),
             "levelReqToCraft": 35,
             "expGiven": 65000,
             "craftNumber": 16,
@@ -12233,7 +12234,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Natural Traps",
+            "displayName": new GameText("Natural_Traps"),
             "levelReqToCraft": 40,
             "expGiven": 225000,
             "craftNumber": 17,
@@ -12295,7 +12296,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Big Critter Pouch",
+            "displayName": new GameText("Big_Critter|Pouch"),
             "levelReqToCraft": 37,
             "expGiven": 80000,
             "craftNumber": 18,
@@ -12337,7 +12338,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prickle Skull",
+            "displayName": new GameText("Prickle_Skull"),
             "levelReqToCraft": 40,
             "expGiven": 225000,
             "craftNumber": 19,
@@ -12399,7 +12400,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Big Soul Pouch",
+            "displayName": new GameText("Big_Soul|Pouch"),
             "levelReqToCraft": 37,
             "expGiven": 80000,
             "craftNumber": 20,
@@ -12446,7 +12447,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Midnight Stopwatch",
+            "displayName": new GameText("Midnight|Stopwatch"),
             "levelReqToCraft": 45,
             "expGiven": 1,
             "craftNumber": 21,
@@ -12523,7 +12524,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dawn Stopwatch",
+            "displayName": new GameText("Dawn_Stopwatch"),
             "levelReqToCraft": 45,
             "expGiven": 1,
             "craftNumber": 22,
@@ -12595,7 +12596,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Big Food Pouch",
+            "displayName": new GameText("Big_Food|Pouch"),
             "levelReqToCraft": 39,
             "expGiven": 100000,
             "craftNumber": 23,
@@ -12682,7 +12683,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Big Materials Pouch",
+            "displayName": new GameText("Big_Materials|Pouch"),
             "levelReqToCraft": 39,
             "expGiven": 100000,
             "craftNumber": 24,
@@ -12739,7 +12740,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Void Imperium Helmet",
+            "displayName": new GameText("Void_Imperium|Helmet"),
             "levelReqToCraft": 43,
             "expGiven": 275000,
             "craftNumber": 25,
@@ -12831,7 +12832,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Void Imperium Platebody",
+            "displayName": new GameText("Void_Imperium|Platebody"),
             "levelReqToCraft": 44,
             "expGiven": 300000,
             "craftNumber": 26,
@@ -12923,7 +12924,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Void Imperium Shardshins",
+            "displayName": new GameText("Void_Imperium|Shardshins"),
             "levelReqToCraft": 45,
             "expGiven": 370000,
             "craftNumber": 27,
@@ -13015,7 +13016,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Void Imperium Kicks",
+            "displayName": new GameText("Void_Imperium|Kicks"),
             "levelReqToCraft": 46,
             "expGiven": 500000,
             "craftNumber": 28,
@@ -13107,7 +13108,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Eclectic Ordeal",
+            "displayName": new GameText("Eclectic_Ordeal"),
             "levelReqToCraft": 45,
             "expGiven": 500000,
             "craftNumber": 29,
@@ -13209,7 +13210,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Deuscythe",
+            "displayName": new GameText("Deuscythe"),
             "levelReqToCraft": 45,
             "expGiven": 450000,
             "craftNumber": 30,
@@ -13376,7 +13377,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Blackhole Bow",
+            "displayName": new GameText("Blackhole_Bow"),
             "levelReqToCraft": 45,
             "expGiven": 450000,
             "craftNumber": 31,
@@ -13543,7 +13544,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Grey Gatsby",
+            "displayName": new GameText("Grey_Gatsby"),
             "levelReqToCraft": 45,
             "expGiven": 450000,
             "craftNumber": 32,
@@ -13705,7 +13706,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Void Imperium Pik",
+            "displayName": new GameText("Void_Imperium_Pik"),
             "levelReqToCraft": 45,
             "expGiven": 400000,
             "craftNumber": 33,
@@ -13837,7 +13838,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Large Mining Pouch",
+            "displayName": new GameText("Large_Mining|Pouch"),
             "levelReqToCraft": 43,
             "expGiven": 200000,
             "craftNumber": 34,
@@ -13879,7 +13880,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Void Imperium Axe",
+            "displayName": new GameText("Void_Imperium_Axe"),
             "levelReqToCraft": 45,
             "expGiven": 400000,
             "craftNumber": 35,
@@ -14011,7 +14012,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Large Choppin Pouch",
+            "displayName": new GameText("Large_Choppin|Pouch"),
             "levelReqToCraft": 43,
             "expGiven": 200000,
             "craftNumber": 36,
@@ -14058,7 +14059,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Void Imperium Rod",
+            "displayName": new GameText("Void_Imperium_Rod"),
             "levelReqToCraft": 45,
             "expGiven": 400000,
             "craftNumber": 37,
@@ -14215,7 +14216,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Large Fish Pouch",
+            "displayName": new GameText("Large_Fish|Pouch"),
             "levelReqToCraft": 43,
             "expGiven": 200000,
             "craftNumber": 38,
@@ -14257,7 +14258,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Void Imperium Net",
+            "displayName": new GameText("Void_Imperium_Net"),
             "levelReqToCraft": 45,
             "expGiven": 400000,
             "craftNumber": 39,
@@ -14404,7 +14405,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Large Bug Pouch",
+            "displayName": new GameText("Large_Bug|Pouch"),
             "levelReqToCraft": 43,
             "expGiven": 200000,
             "craftNumber": 40,
@@ -14446,7 +14447,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Steel Traps",
+            "displayName": new GameText("Steel_Traps"),
             "levelReqToCraft": 46,
             "expGiven": 500000,
             "craftNumber": 41,
@@ -14533,7 +14534,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Large Critter Pouch",
+            "displayName": new GameText("Large_Critter|Pouch"),
             "levelReqToCraft": 44,
             "expGiven": 250000,
             "craftNumber": 42,
@@ -14575,7 +14576,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Manifested Skull",
+            "displayName": new GameText("Manifested_Skull"),
             "levelReqToCraft": 46,
             "expGiven": 500000,
             "craftNumber": 43,
@@ -14662,7 +14663,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Large Soul Pouch",
+            "displayName": new GameText("Large_Soul|Pouch"),
             "levelReqToCraft": 44,
             "expGiven": 250000,
             "craftNumber": 44,
@@ -14704,7 +14705,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Large Food Pouch",
+            "displayName": new GameText("Large_Food|Pouch"),
             "levelReqToCraft": 44,
             "expGiven": 250000,
             "craftNumber": 45,
@@ -14786,7 +14787,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Large Materials Pouch",
+            "displayName": new GameText("Large_Materials|Pouch"),
             "levelReqToCraft": 44,
             "expGiven": 250000,
             "craftNumber": 46,
@@ -14828,7 +14829,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Luckier Lad",
+            "displayName": new GameText("Luckier_Lad"),
             "levelReqToCraft": 45,
             "expGiven": 500000,
             "craftNumber": 47,
@@ -14875,7 +14876,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Anvil Tab 4",
+            "displayName": new GameText("Anvil_Tab_4"),
             "levelReqToCraft": 50,
             "expGiven": 1500000,
             "craftNumber": 48,
@@ -14947,7 +14948,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Mark of Member",
+            "displayName": new GameText("Mark_of_Member"),
             "levelReqToCraft": 49,
             "expGiven": 1000000,
             "craftNumber": 49,
@@ -15054,7 +15055,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Murmillo Helm",
+            "displayName": new GameText("Murmillo_Helm"),
             "levelReqToCraft": 48,
             "expGiven": 750000,
             "craftNumber": 50,
@@ -15151,7 +15152,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Conquistador Plume",
+            "displayName": new GameText("Conquistador|Plume"),
             "levelReqToCraft": 48,
             "expGiven": 750000,
             "craftNumber": 51,
@@ -15248,7 +15249,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Adornment of the High Priest",
+            "displayName": new GameText("Adornment_of_the|High_Priest"),
             "levelReqToCraft": 48,
             "expGiven": 750000,
             "craftNumber": 52,
@@ -15350,7 +15351,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Member Hoodie",
+            "displayName": new GameText("Member_Hoodie"),
             "levelReqToCraft": 50,
             "expGiven": 1200000,
             "craftNumber": 53,
@@ -15512,7 +15513,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Damascus Plates",
+            "displayName": new GameText("Damascus_Plates"),
             "levelReqToCraft": 49,
             "expGiven": 1000000,
             "craftNumber": 54,
@@ -15609,7 +15610,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Evergreen Wraps",
+            "displayName": new GameText("Evergreen_Wraps"),
             "levelReqToCraft": 49,
             "expGiven": 1000000,
             "craftNumber": 55,
@@ -15706,7 +15707,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Elegantine Robes",
+            "displayName": new GameText("Elegantine_Robes"),
             "levelReqToCraft": 49,
             "expGiven": 1000000,
             "craftNumber": 56,
@@ -15803,7 +15804,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Critter Numnums",
+            "displayName": new GameText("Critter_Numnums"),
             "levelReqToCraft": 36,
             "expGiven": 10000,
             "craftNumber": 57,
@@ -15850,7 +15851,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Soulble Gum",
+            "displayName": new GameText("Soulble_Gum"),
             "levelReqToCraft": 36,
             "expGiven": 10000,
             "craftNumber": 58,
@@ -15902,7 +15903,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Shivering Sack",
+            "displayName": new GameText("Shivering_Sack"),
             "levelReqToCraft": 35,
             "expGiven": 5000,
             "craftNumber": 59,
@@ -15964,7 +15965,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Honker Hat",
+            "displayName": new GameText("Honker_Hat"),
             "levelReqToCraft": 40,
             "expGiven": 500000,
             "craftNumber": 60,
@@ -16026,7 +16027,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Tundra NPC Completion Token",
+            "displayName": new GameText("Tundra_NPC|Completion_Token"),
             "levelReqToCraft": 1,
             "expGiven": 2,
             "craftNumber": 61,
@@ -16153,7 +16154,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Tundra Skills Completion Token",
+            "displayName": new GameText("Tundra_Skills|Completion_Token"),
             "levelReqToCraft": 2,
             "expGiven": 5,
             "craftNumber": 62,
@@ -16220,7 +16221,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Tundra Misc Completion Token",
+            "displayName": new GameText("Tundra_Misc|Completion_Token"),
             "levelReqToCraft": 1,
             "expGiven": 2,
             "craftNumber": 63,
@@ -16377,7 +16378,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Bucket of Slush",
+            "displayName": new GameText("Bucket_of_Slush"),
             "levelReqToCraft": 38,
             "expGiven": 5,
             "craftNumber": 64,
@@ -16439,7 +16440,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Easy FB Tundra NPC Token",
+            "displayName": new GameText("Easy_FB_Tundra|NPC_Token"),
             "levelReqToCraft": 1,
             "expGiven": 2,
             "craftNumber": 65,
@@ -16501,7 +16502,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Med FB Tundra NPC Token",
+            "displayName": new GameText("Med_FB_Tundra|NPC_Token"),
             "levelReqToCraft": 2,
             "expGiven": 5,
             "craftNumber": 66,
@@ -16558,7 +16559,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Hard FB Tundra NPC Token",
+            "displayName": new GameText("Hard_FB_Tundra|NPC_Token"),
             "levelReqToCraft": 1,
             "expGiven": 2,
             "craftNumber": 67,
@@ -16610,7 +16611,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Chizoars Caustic Scarf",
+            "displayName": new GameText("Chizoars_Caustic|Scarf"),
             "levelReqToCraft": 52,
             "expGiven": 5,
             "craftNumber": 68,
@@ -16677,7 +16678,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Chizoar Helmet",
+            "displayName": new GameText("Chizoar_Helmet"),
             "levelReqToCraft": 50,
             "expGiven": 2,
             "craftNumber": 69,
@@ -16804,7 +16805,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Chizoar Bodyplate",
+            "displayName": new GameText("Chizoar_Bodyplate"),
             "levelReqToCraft": 49,
             "expGiven": 5,
             "craftNumber": 70,
@@ -16931,7 +16932,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Chizoar Scaled Leggings",
+            "displayName": new GameText("Chizoar_Scaled|Leggings"),
             "levelReqToCraft": 48,
             "expGiven": 2,
             "craftNumber": 71,
@@ -17058,7 +17059,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Chizoar Walkers",
+            "displayName": new GameText("Chizoar|Walkers"),
             "levelReqToCraft": 47,
             "expGiven": 5,
             "craftNumber": 72,
@@ -17180,7 +17181,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Lustre Veil",
+            "displayName": new GameText("Lustre_Veil"),
             "levelReqToCraft": 50,
             "expGiven": 1000000,
             "craftNumber": 1,
@@ -17292,7 +17293,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Lustre Chestplate",
+            "displayName": new GameText("Lustre_Chestplate"),
             "levelReqToCraft": 51,
             "expGiven": 1000000,
             "craftNumber": 2,
@@ -17404,7 +17405,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Lustre Scales",
+            "displayName": new GameText("Lustre_Scales"),
             "levelReqToCraft": 52,
             "expGiven": 1000000,
             "craftNumber": 3,
@@ -17516,7 +17517,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Lustre Shieldshoe",
+            "displayName": new GameText("Lustre_Shieldshoe"),
             "levelReqToCraft": 53,
             "expGiven": 1000000,
             "craftNumber": 4,
@@ -17628,7 +17629,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Knuckle Sabers",
+            "displayName": new GameText("Knuckle_Sabers"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 5,
@@ -17750,7 +17751,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Slimsharp Fin",
+            "displayName": new GameText("Slimsharp_Fin"),
             "levelReqToCraft": 52,
             "expGiven": 1000000,
             "craftNumber": 6,
@@ -17937,7 +17938,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Shardsure Leif",
+            "displayName": new GameText("Shardsure_Leif"),
             "levelReqToCraft": 52,
             "expGiven": 1000000,
             "craftNumber": 7,
@@ -18124,7 +18125,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Skullslip Hallow",
+            "displayName": new GameText("Skullslip_Hallow"),
             "levelReqToCraft": 52,
             "expGiven": 1000000,
             "craftNumber": 8,
@@ -18311,7 +18312,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Lustre Pickaxe",
+            "displayName": new GameText("Lustre_Pickaxe"),
             "levelReqToCraft": 52,
             "expGiven": 1000000,
             "craftNumber": 9,
@@ -18473,7 +18474,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Mining Pouch",
+            "displayName": new GameText("Massive_Mining|Pouch"),
             "levelReqToCraft": 53,
             "expGiven": 1000000,
             "craftNumber": 10,
@@ -18525,7 +18526,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Lustre Logger",
+            "displayName": new GameText("Lustre_Logger"),
             "levelReqToCraft": 52,
             "expGiven": 1000000,
             "craftNumber": 11,
@@ -18687,7 +18688,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Choppin Pouch",
+            "displayName": new GameText("Massive_Choppin|Pouch"),
             "levelReqToCraft": 53,
             "expGiven": 1000000,
             "craftNumber": 12,
@@ -18739,7 +18740,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Lustre Rod",
+            "displayName": new GameText("Lustre_Rod"),
             "levelReqToCraft": 53,
             "expGiven": 1000000,
             "craftNumber": 13,
@@ -18926,7 +18927,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Fish Pouch",
+            "displayName": new GameText("Massive_Fish|Pouch"),
             "levelReqToCraft": 54,
             "expGiven": 1000000,
             "craftNumber": 14,
@@ -18978,7 +18979,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Lustre Netting",
+            "displayName": new GameText("Lustre_Netting"),
             "levelReqToCraft": 53,
             "expGiven": 1000000,
             "craftNumber": 15,
@@ -19155,7 +19156,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Bug Pouch",
+            "displayName": new GameText("Massive_Bug|Pouch"),
             "levelReqToCraft": 54,
             "expGiven": 1000000,
             "craftNumber": 16,
@@ -19207,7 +19208,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Meaty Traps",
+            "displayName": new GameText("Meaty_Traps"),
             "levelReqToCraft": 54,
             "expGiven": 1000000,
             "craftNumber": 17,
@@ -19324,7 +19325,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Critter Pouch",
+            "displayName": new GameText("Massive_Critter|Pouch"),
             "levelReqToCraft": 55,
             "expGiven": 1000000,
             "craftNumber": 18,
@@ -19376,7 +19377,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Glauss Skull",
+            "displayName": new GameText("Glauss_Skull"),
             "levelReqToCraft": 54,
             "expGiven": 1000000,
             "craftNumber": 19,
@@ -19488,7 +19489,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Soul Pouch",
+            "displayName": new GameText("Massive_Soul|Pouch"),
             "levelReqToCraft": 55,
             "expGiven": 1000000,
             "craftNumber": 20,
@@ -19540,7 +19541,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Rough Rockers",
+            "displayName": new GameText("Rough_Rockers"),
             "levelReqToCraft": 56,
             "expGiven": 1000000,
             "craftNumber": 21,
@@ -19757,7 +19758,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Fiberous Footings",
+            "displayName": new GameText("Fiberous_Footings"),
             "levelReqToCraft": 56,
             "expGiven": 1000000,
             "craftNumber": 22,
@@ -19979,7 +19980,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Deep Sea Galoshes",
+            "displayName": new GameText("Deep_Sea_Galoshes"),
             "levelReqToCraft": 56,
             "expGiven": 1000000,
             "craftNumber": 23,
@@ -20196,7 +20197,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Spaggy Westerados",
+            "displayName": new GameText("Spaggy_Westerados"),
             "levelReqToCraft": 56,
             "expGiven": 1000000,
             "craftNumber": 24,
@@ -20408,7 +20409,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Chef Hat Shoes",
+            "displayName": new GameText("Chef_Hat|Shoes"),
             "levelReqToCraft": 55,
             "expGiven": 1000000,
             "craftNumber": 25,
@@ -20530,7 +20531,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sheek Scrubs",
+            "displayName": new GameText("Sheek_Scrubs"),
             "levelReqToCraft": 55,
             "expGiven": 1000000,
             "craftNumber": 26,
@@ -20662,7 +20663,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Food Pouch",
+            "displayName": new GameText("Massive_Food|Pouch"),
             "levelReqToCraft": 58,
             "expGiven": 1000000,
             "craftNumber": 27,
@@ -20734,7 +20735,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Materials Pouch",
+            "displayName": new GameText("Massive_Materials|Pouch"),
             "levelReqToCraft": 58,
             "expGiven": 1000000,
             "craftNumber": 28,
@@ -20801,7 +20802,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Diabolical Headcase",
+            "displayName": new GameText("Diabolical|Headcase"),
             "levelReqToCraft": 56,
             "expGiven": 1000000,
             "craftNumber": 29,
@@ -20953,7 +20954,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Diabolical Abdomen",
+            "displayName": new GameText("Diabolical|Abdomen"),
             "levelReqToCraft": 57,
             "expGiven": 1000000,
             "craftNumber": 30,
@@ -21105,7 +21106,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Diabolical Trimed Leg Guards",
+            "displayName": new GameText("Diabolical_Trimed|Leg_Guards"),
             "levelReqToCraft": 58,
             "expGiven": 1000000,
             "craftNumber": 31,
@@ -21257,7 +21258,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Diabolical Toe Tips",
+            "displayName": new GameText("Diabolical_Toe|Tips"),
             "levelReqToCraft": 59,
             "expGiven": 1000000,
             "craftNumber": 32,
@@ -21404,7 +21405,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Diabolical Gauntlet",
+            "displayName": new GameText("Diabolical|Gauntlet"),
             "levelReqToCraft": 65,
             "expGiven": 1000000,
             "craftNumber": 33,
@@ -21556,7 +21557,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Diabolical Flesh Ripper",
+            "displayName": new GameText("Diabolical|Flesh_Ripper"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 34,
@@ -21783,7 +21784,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Diabolical Continuit",
+            "displayName": new GameText("Diabolical|Continuit"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 35,
@@ -22010,7 +22011,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Diabolical Opticule",
+            "displayName": new GameText("Diabolical|Opticule"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 36,
@@ -22232,7 +22233,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Starfire Pickaxe",
+            "displayName": new GameText("Starfire_Pickaxe"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 37,
@@ -22424,7 +22425,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Volumetric Mining Pouch",
+            "displayName": new GameText("Volumetric_Mining|Pouch"),
             "levelReqToCraft": 62,
             "expGiven": 1000000,
             "craftNumber": 38,
@@ -22486,7 +22487,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Starfire Hatchet",
+            "displayName": new GameText("Starfire_Hatchet"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 39,
@@ -22678,7 +22679,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Volumetric Chopping Pouch",
+            "displayName": new GameText("Volumetric_Chopping|Pouch"),
             "levelReqToCraft": 62,
             "expGiven": 1000000,
             "craftNumber": 40,
@@ -22740,7 +22741,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Starfire Rod",
+            "displayName": new GameText("Starfire_Rod"),
             "levelReqToCraft": 61,
             "expGiven": 1000000,
             "craftNumber": 41,
@@ -22952,7 +22953,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Volumetric Fish Pouch",
+            "displayName": new GameText("Volumetric_Fish|Pouch"),
             "levelReqToCraft": 63,
             "expGiven": 1000000,
             "craftNumber": 42,
@@ -23004,7 +23005,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Starfire Trim Netting",
+            "displayName": new GameText("Starfire_Trim|Netting"),
             "levelReqToCraft": 61,
             "expGiven": 1000000,
             "craftNumber": 43,
@@ -23206,7 +23207,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Volumetric Bug Pouch",
+            "displayName": new GameText("Volumetric_Bug|Pouch"),
             "levelReqToCraft": 63,
             "expGiven": 1000000,
             "craftNumber": 44,
@@ -23253,7 +23254,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Royal Traps",
+            "displayName": new GameText("Royal_Traps"),
             "levelReqToCraft": 62,
             "expGiven": 1000000,
             "craftNumber": 45,
@@ -23385,7 +23386,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Volumetric Critta Pouch",
+            "displayName": new GameText("Volumetric_Critta|Pouch"),
             "levelReqToCraft": 64,
             "expGiven": 1000000,
             "craftNumber": 46,
@@ -23432,7 +23433,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Luciferian Skull",
+            "displayName": new GameText("Luciferian_Skull"),
             "levelReqToCraft": 62,
             "expGiven": 1000000,
             "craftNumber": 47,
@@ -23559,7 +23560,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Volumetric Soul Pouch",
+            "displayName": new GameText("Volumetric_Soul|Pouch"),
             "levelReqToCraft": 64,
             "expGiven": 1000000,
             "craftNumber": 48,
@@ -23611,7 +23612,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Volumetric Food Pouch",
+            "displayName": new GameText("Volumetric_Food|Pouch"),
             "levelReqToCraft": 64,
             "expGiven": 1000000,
             "craftNumber": 49,
@@ -23673,7 +23674,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Volumetric Matty Pouch",
+            "displayName": new GameText("Volumetric_Matty|Pouch"),
             "levelReqToCraft": 64,
             "expGiven": 1000000,
             "craftNumber": 50,
@@ -23735,7 +23736,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Souped Lab Ring",
+            "displayName": new GameText("Souped_Lab_Ring"),
             "levelReqToCraft": 65,
             "expGiven": 1000000,
             "craftNumber": 51,
@@ -23802,7 +23803,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Anvil Tab 5",
+            "displayName": new GameText("Anvil_Tab_5"),
             "levelReqToCraft": 65,
             "expGiven": 1000000,
             "craftNumber": 52,
@@ -23879,7 +23880,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Peeper Pouch",
+            "displayName": new GameText("Peeper_Pouch"),
             "levelReqToCraft": 53,
             "expGiven": 1000000,
             "craftNumber": 53,
@@ -23946,7 +23947,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Bolstered DNA Splicer",
+            "displayName": new GameText("Bolstered_DNA|Splicer"),
             "levelReqToCraft": 55,
             "expGiven": 1000000,
             "craftNumber": 54,
@@ -23993,7 +23994,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Double Barreled DNA Splicer",
+            "displayName": new GameText("Double_Barreled|DNA_Splicer"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 55,
@@ -24055,7 +24056,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Ergonomic DNA Splicer",
+            "displayName": new GameText("Ergonomic_DNA|Splicer"),
             "levelReqToCraft": 65,
             "expGiven": 1000000,
             "craftNumber": 56,
@@ -24127,7 +24128,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "2 HR Time Candy",
+            "displayName": new GameText("2_HR_Time_Candy"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 57,
@@ -24159,7 +24160,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "4 HR Time Candy",
+            "displayName": new GameText("4_HR_Time_Candy"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 58,
@@ -24196,7 +24197,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "12 HR Time Candy",
+            "displayName": new GameText("12_HR_Time_Candy"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 59,
@@ -24238,7 +24239,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "24 HR Time Candy",
+            "displayName": new GameText("24_HR_Time_Candy"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 60,
@@ -24300,7 +24301,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Thin Veil of The Troll",
+            "displayName": new GameText("Thin_Veil_of|The_Troll"),
             "levelReqToCraft": 62,
             "expGiven": 1000000,
             "craftNumber": 61,
@@ -24377,7 +24378,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Trollish Garb",
+            "displayName": new GameText("Trollish_Garb"),
             "levelReqToCraft": 61,
             "expGiven": 1000000,
             "craftNumber": 62,
@@ -24454,7 +24455,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Twisted Scales",
+            "displayName": new GameText("Twisted_Scales"),
             "levelReqToCraft": 60,
             "expGiven": 1000000,
             "craftNumber": 63,
@@ -24531,7 +24532,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Soles of the Troll",
+            "displayName": new GameText("Soles_of|the_Troll"),
             "levelReqToCraft": 59,
             "expGiven": 1000000,
             "craftNumber": 64,
@@ -24603,7 +24604,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Magma Core Headdress",
+            "displayName": new GameText("Magma_Core|Headdress"),
             "levelReqToCraft": 65,
             "expGiven": 1000000,
             "craftNumber": 1,
@@ -24700,7 +24701,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Magma Core Wavemaille",
+            "displayName": new GameText("Magma_Core|Wavemaille"),
             "levelReqToCraft": 66,
             "expGiven": 1000000,
             "craftNumber": 2,
@@ -24797,7 +24798,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Magma Core Battleskirt",
+            "displayName": new GameText("Magma_Core|Battleskirt"),
             "levelReqToCraft": 67,
             "expGiven": 1000000,
             "craftNumber": 3,
@@ -24894,7 +24895,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Magma Core Lavarunners",
+            "displayName": new GameText("Magma_Core|Lavarunners"),
             "levelReqToCraft": 68,
             "expGiven": 1000000,
             "craftNumber": 4,
@@ -24991,7 +24992,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Molten Core Knucklers",
+            "displayName": new GameText("Molten_Core|Knucklers"),
             "levelReqToCraft": 70,
             "expGiven": 1000000,
             "craftNumber": 5,
@@ -25163,7 +25164,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Magma Maul",
+            "displayName": new GameText("Magma_Maul"),
             "levelReqToCraft": 67,
             "expGiven": 1000000,
             "craftNumber": 6,
@@ -25410,7 +25411,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sediment Core Grunkler",
+            "displayName": new GameText("Sediment_Core|Grunkler"),
             "levelReqToCraft": 67,
             "expGiven": 1000000,
             "craftNumber": 7,
@@ -25657,7 +25658,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cattle Core Soothsayer Staff",
+            "displayName": new GameText("Cattle_Core|Soothsayer_Staff"),
             "levelReqToCraft": 67,
             "expGiven": 1000000,
             "craftNumber": 8,
@@ -25899,7 +25900,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dreadlo Pickolo",
+            "displayName": new GameText("Dreadlo_Pickolo"),
             "levelReqToCraft": 70,
             "expGiven": 1000000,
             "craftNumber": 9,
@@ -26096,7 +26097,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Colossal Mining Pouch",
+            "displayName": new GameText("Colossal_Mining|Pouch"),
             "levelReqToCraft": 67,
             "expGiven": 1000000,
             "craftNumber": 10,
@@ -26133,7 +26134,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dreadlo Hatchet",
+            "displayName": new GameText("Dreadlo_Hatchet"),
             "levelReqToCraft": 70,
             "expGiven": 1000000,
             "craftNumber": 11,
@@ -26330,7 +26331,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Colossal Chopping Pouch",
+            "displayName": new GameText("Colossal_Chopping|Pouch"),
             "levelReqToCraft": 67,
             "expGiven": 1000000,
             "craftNumber": 12,
@@ -26367,7 +26368,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dreadlo Rod",
+            "displayName": new GameText("Dreadlo_Rod"),
             "levelReqToCraft": 71,
             "expGiven": 1000000,
             "craftNumber": 13,
@@ -26589,7 +26590,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Colossal Fish Pouch",
+            "displayName": new GameText("Colossal_Fish|Pouch"),
             "levelReqToCraft": 68,
             "expGiven": 1000000,
             "craftNumber": 14,
@@ -26626,7 +26627,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dreadlo Matted Netting",
+            "displayName": new GameText("Dreadlo_Matted|Netting"),
             "levelReqToCraft": 71,
             "expGiven": 1000000,
             "craftNumber": 15,
@@ -26838,7 +26839,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Colossal Bug Pouch",
+            "displayName": new GameText("Colossal_Bug|Pouch"),
             "levelReqToCraft": 68,
             "expGiven": 1000000,
             "craftNumber": 16,
@@ -26880,7 +26881,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Egalitarian Traps",
+            "displayName": new GameText("Egalitarian_Traps"),
             "levelReqToCraft": 73,
             "expGiven": 1000000,
             "craftNumber": 17,
@@ -27037,7 +27038,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Colossal Critta Pouch",
+            "displayName": new GameText("Colossal_Critta|Pouch"),
             "levelReqToCraft": 69,
             "expGiven": 1000000,
             "craftNumber": 18,
@@ -27094,7 +27095,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Dreadnaught Skull",
+            "displayName": new GameText("Dreadnaught_Skull"),
             "levelReqToCraft": 73,
             "expGiven": 1000000,
             "craftNumber": 19,
@@ -27256,7 +27257,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Colossal Soul Pouch",
+            "displayName": new GameText("Colossal_Soul|Pouch"),
             "levelReqToCraft": 69,
             "expGiven": 1000000,
             "craftNumber": 20,
@@ -27308,7 +27309,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Colossal Food Pouch",
+            "displayName": new GameText("Colossal_Food|Pouch"),
             "levelReqToCraft": 68,
             "expGiven": 1000000,
             "craftNumber": 21,
@@ -27370,7 +27371,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Colossal Matty Pouch",
+            "displayName": new GameText("Colossal_Matty|Pouch"),
             "levelReqToCraft": 69,
             "expGiven": 1000000,
             "craftNumber": 22,
@@ -27432,7 +27433,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Coldseeker Bullet",
+            "displayName": new GameText("Coldseeker_Bullet"),
             "levelReqToCraft": 71,
             "expGiven": 1000000,
             "craftNumber": 23,
@@ -27499,7 +27500,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Anvil Tab 6",
+            "displayName": new GameText("Anvil_Tab_6"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 24,
@@ -27571,7 +27572,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Skulled Helmet of the Divine",
+            "displayName": new GameText("Skulled_Helmet|of_the_Divine"),
             "levelReqToCraft": 75,
             "expGiven": 1000000,
             "craftNumber": 25,
@@ -27688,7 +27689,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Serrated Chest of the Divine",
+            "displayName": new GameText("Serrated_Chest|of_the_Divine"),
             "levelReqToCraft": 74,
             "expGiven": 1000000,
             "craftNumber": 26,
@@ -27795,7 +27796,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Spiked Leggings of the Divine",
+            "displayName": new GameText("Spiked_Leggings|of_the_Divine"),
             "levelReqToCraft": 73,
             "expGiven": 1000000,
             "craftNumber": 27,
@@ -27902,7 +27903,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Devious Slippers of the Divine",
+            "displayName": new GameText("Devious_Slippers|of_the_Divine"),
             "levelReqToCraft": 72,
             "expGiven": 1000000,
             "craftNumber": 28,
@@ -28019,7 +28020,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Crackled Skull Destroyer",
+            "displayName": new GameText("Crackled_Skull|Destroyer"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 29,
@@ -28231,7 +28232,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Skull Lance",
+            "displayName": new GameText("Skull_Lance"),
             "levelReqToCraft": 78,
             "expGiven": 1000000,
             "craftNumber": 30,
@@ -28518,7 +28519,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Spine Tingler Sniper",
+            "displayName": new GameText("Spine_Tingler|Sniper"),
             "levelReqToCraft": 78,
             "expGiven": 1000000,
             "craftNumber": 31,
@@ -28805,7 +28806,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Staff of the Undead Plague",
+            "displayName": new GameText("Staff_of_the|Undead_Plague"),
             "levelReqToCraft": 78,
             "expGiven": 1000000,
             "craftNumber": 32,
@@ -29092,7 +29093,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "The Divine Scarf",
+            "displayName": new GameText("The_Divine|Scarf"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 33,
@@ -29189,7 +29190,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Shiny Bored Beanie",
+            "displayName": new GameText("Shiny_Bored|Beanie"),
             "levelReqToCraft": 75,
             "expGiven": 1000000,
             "craftNumber": 34,
@@ -29251,7 +29252,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Divvy Slippers",
+            "displayName": new GameText("Divvy_Slippers"),
             "levelReqToCraft": 75,
             "expGiven": 1000000,
             "craftNumber": 35,
@@ -29463,7 +29464,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Zero Point Stopwatch",
+            "displayName": new GameText("Zero_Point|Stopwatch"),
             "levelReqToCraft": 75,
             "expGiven": 1000000,
             "craftNumber": 36,
@@ -29590,7 +29591,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Marbiglass Headdress",
+            "displayName": new GameText("Marbiglass|Headdress"),
             "levelReqToCraft": 70,
             "expGiven": 1000000,
             "craftNumber": 1,
@@ -29737,7 +29738,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Marbiglass Tunic",
+            "displayName": new GameText("Marbiglass_Tunic"),
             "levelReqToCraft": 71,
             "expGiven": 1000000,
             "craftNumber": 2,
@@ -29874,7 +29875,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Marbiglass Legplates",
+            "displayName": new GameText("Marbiglass_Legplates"),
             "levelReqToCraft": 72,
             "expGiven": 1000000,
             "craftNumber": 3,
@@ -30011,7 +30012,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Marbiglass Soles",
+            "displayName": new GameText("Marbiglass_Soles"),
             "levelReqToCraft": 73,
             "expGiven": 1000000,
             "craftNumber": 4,
@@ -30148,7 +30149,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Pentastud Slapper",
+            "displayName": new GameText("Pentastud_Slapper"),
             "levelReqToCraft": 75,
             "expGiven": 1000000,
             "craftNumber": 5,
@@ -30380,7 +30381,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Elegant Spear",
+            "displayName": new GameText("Elegant_Spear"),
             "levelReqToCraft": 72,
             "expGiven": 1000000,
             "craftNumber": 6,
@@ -30687,7 +30688,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Pristine Longbow",
+            "displayName": new GameText("Pristine_Longbow"),
             "levelReqToCraft": 72,
             "expGiven": 1000000,
             "craftNumber": 7,
@@ -30994,7 +30995,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sparky Marble Staff",
+            "displayName": new GameText("Sparky_Marble|Staff"),
             "levelReqToCraft": 72,
             "expGiven": 1000000,
             "craftNumber": 8,
@@ -31296,7 +31297,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Marbiglass Pickaxe",
+            "displayName": new GameText("Marbiglass|Pickaxe"),
             "levelReqToCraft": 75,
             "expGiven": 1000000,
             "craftNumber": 9,
@@ -31508,7 +31509,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gargantuan Mining Pouch",
+            "displayName": new GameText("Gargantuan_Mining|Pouch"),
             "levelReqToCraft": 72,
             "expGiven": 1000000,
             "craftNumber": 10,
@@ -31545,7 +31546,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Marbiglass Hatchet",
+            "displayName": new GameText("Marbiglass|Hatchet"),
             "levelReqToCraft": 75,
             "expGiven": 1000000,
             "craftNumber": 11,
@@ -31757,7 +31758,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gargantuan Chopping Pouch",
+            "displayName": new GameText("Gargantuan_Chopping|Pouch"),
             "levelReqToCraft": 72,
             "expGiven": 1000000,
             "craftNumber": 12,
@@ -31794,7 +31795,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Marbiglass Rod",
+            "displayName": new GameText("Marbiglass_Rod"),
             "levelReqToCraft": 76,
             "expGiven": 1000000,
             "craftNumber": 13,
@@ -32031,7 +32032,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gargantuan Fish Pouch",
+            "displayName": new GameText("Gargantuan_Fish|Pouch"),
             "levelReqToCraft": 73,
             "expGiven": 1000000,
             "craftNumber": 14,
@@ -32068,7 +32069,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Marbiglass Netting",
+            "displayName": new GameText("Marbiglass|Netting"),
             "levelReqToCraft": 76,
             "expGiven": 1000000,
             "craftNumber": 15,
@@ -32295,7 +32296,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gargantuan Bug Pouch",
+            "displayName": new GameText("Gargantuan_Bug|Pouch"),
             "levelReqToCraft": 73,
             "expGiven": 1000000,
             "craftNumber": 16,
@@ -32337,7 +32338,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Forbidden Traps",
+            "displayName": new GameText("Forbidden_Traps"),
             "levelReqToCraft": 78,
             "expGiven": 1000000,
             "craftNumber": 17,
@@ -32519,7 +32520,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gargantuan Critta Pouch",
+            "displayName": new GameText("Gargantuan_Critta|Pouch"),
             "levelReqToCraft": 74,
             "expGiven": 1000000,
             "craftNumber": 18,
@@ -32571,7 +32572,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Cultist Skull",
+            "displayName": new GameText("Cultist_Skull"),
             "levelReqToCraft": 78,
             "expGiven": 1000000,
             "craftNumber": 19,
@@ -32753,7 +32754,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gargantuan Soul Pouch",
+            "displayName": new GameText("Gargantuan_Soul|Pouch"),
             "levelReqToCraft": 74,
             "expGiven": 1000000,
             "craftNumber": 20,
@@ -32800,7 +32801,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gargantuan Food Pouch",
+            "displayName": new GameText("Gargantuan_Food|Pouch"),
             "levelReqToCraft": 73,
             "expGiven": 1000000,
             "craftNumber": 21,
@@ -32852,7 +32853,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Gargantuan Matty Pouch",
+            "displayName": new GameText("Gargantuan_Matty|Pouch"),
             "levelReqToCraft": 74,
             "expGiven": 1000000,
             "craftNumber": 22,
@@ -32909,7 +32910,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Demented Emperor Opal",
+            "displayName": new GameText("Demented_Emperor|Opal"),
             "levelReqToCraft": 76,
             "expGiven": 1000000,
             "craftNumber": 23,
@@ -32966,7 +32967,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Bramble of the Emperor",
+            "displayName": new GameText("Bramble_of_the|Emperor"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 24,
@@ -33043,7 +33044,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Crown of the Gods",
+            "displayName": new GameText("Crown_of_the_Gods"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 25,
@@ -33230,7 +33231,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Robe of the Gods",
+            "displayName": new GameText("Robe_of_the_Gods"),
             "levelReqToCraft": 79,
             "expGiven": 1000000,
             "craftNumber": 26,
@@ -33407,7 +33408,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Tatters of the Gods",
+            "displayName": new GameText("Tatters_of_the_Gods"),
             "levelReqToCraft": 78,
             "expGiven": 1000000,
             "craftNumber": 27,
@@ -33584,7 +33585,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Drip of the Gods",
+            "displayName": new GameText("Drip_of_the_Gods"),
             "levelReqToCraft": 77,
             "expGiven": 1000000,
             "craftNumber": 28,
@@ -33761,7 +33762,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Mittens of the Gods",
+            "displayName": new GameText("Mittens_of_the|Gods"),
             "levelReqToCraft": 85,
             "expGiven": 1000000,
             "craftNumber": 29,
@@ -34028,7 +34029,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Massive Godbreaker",
+            "displayName": new GameText("Massive|Godbreaker"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 30,
@@ -34360,7 +34361,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Doublestring Godshooter",
+            "displayName": new GameText("Doublestring|Godshooter"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 31,
@@ -34692,7 +34693,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Magnifique Godcaster",
+            "displayName": new GameText("Magnifique|Godcaster"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 32,
@@ -35024,7 +35025,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Destroyer of the Mollo Gomme",
+            "displayName": new GameText("Destroyer_of_the|Mollo_Gomme"),
             "levelReqToCraft": 82,
             "expGiven": 1000000,
             "craftNumber": 33,
@@ -35261,7 +35262,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Herculean Mining Pouch",
+            "displayName": new GameText("Herculean_Mining|Pouch"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 34,
@@ -35308,7 +35309,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Annihilator of the Yggdrasil",
+            "displayName": new GameText("Annihilator_of|the_Yggdrasil"),
             "levelReqToCraft": 82,
             "expGiven": 1000000,
             "craftNumber": 35,
@@ -35555,7 +35556,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Herculean Chopping Pouch",
+            "displayName": new GameText("Herculean_Chopping|Pouch"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 36,
@@ -35597,7 +35598,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Angler of the Iliunne",
+            "displayName": new GameText("Angler_of_the|Iliunne"),
             "levelReqToCraft": 82,
             "expGiven": 1000000,
             "craftNumber": 37,
@@ -35859,7 +35860,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Herculean Fish Pouch",
+            "displayName": new GameText("Herculean_Fish|Pouch"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 38,
@@ -35901,7 +35902,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Wrangler of the Qoxzul",
+            "displayName": new GameText("Wrangler_of_the|Qoxzul"),
             "levelReqToCraft": 82,
             "expGiven": 1000000,
             "craftNumber": 39,
@@ -36153,7 +36154,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Herculean Bug Pouch",
+            "displayName": new GameText("Herculean_Bug|Pouch"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 40,
@@ -36195,7 +36196,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Containment of the Zrgyios",
+            "displayName": new GameText("Containment_of|the_Zrgyios"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 41,
@@ -36392,7 +36393,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Herculean Critta Pouch",
+            "displayName": new GameText("Herculean_Critta|Pouch"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 42,
@@ -36434,7 +36435,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Crystal Skull of Esquire Vnoze",
+            "displayName": new GameText("Crystal_Skull_of|Esquire_Vnoze"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 43,
@@ -36636,7 +36637,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Herculean Soul Pouch",
+            "displayName": new GameText("Herculean_Soul|Pouch"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 44,
@@ -36673,7 +36674,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Herculean Food Pouch",
+            "displayName": new GameText("Herculean_Food|Pouch"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 45,
@@ -36725,7 +36726,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Herculean Matty Pouch",
+            "displayName": new GameText("Herculean_Matty|Pouch"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 46,
@@ -36792,7 +36793,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Golden Cake",
+            "displayName": new GameText("Golden_Cake"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 47,
@@ -36869,7 +36870,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Anvil Tab 7",
+            "displayName": new GameText("Anvil_Tab_7"),
             "levelReqToCraft": 80,
             "expGiven": 1000000,
             "craftNumber": 48,
@@ -36936,7 +36937,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Emperor Kabuto",
+            "displayName": new GameText("Emperor_Kabuto"),
             "levelReqToCraft": 85,
             "expGiven": 1000000,
             "craftNumber": 49,
@@ -37128,7 +37129,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Emperor Sokutai Ho",
+            "displayName": new GameText("Emperor|Sokutai_Ho"),
             "levelReqToCraft": 84,
             "expGiven": 1000000,
             "craftNumber": 50,
@@ -37310,7 +37311,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Emperor Zubon",
+            "displayName": new GameText("Emperor_Zubon"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 51,
@@ -37492,7 +37493,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Emperor Geta",
+            "displayName": new GameText("Emperor_Geta"),
             "levelReqToCraft": 82,
             "expGiven": 1000000,
             "craftNumber": 52,
@@ -37674,7 +37675,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Battlehair",
+            "displayName": new GameText("Prehistoric|Battlehair"),
             "levelReqToCraft": 81,
             "expGiven": 1000000,
             "craftNumber": 1,
@@ -37886,7 +37887,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Parka",
+            "displayName": new GameText("Prehistoric|Parka"),
             "levelReqToCraft": 82,
             "expGiven": 1000000,
             "craftNumber": 2,
@@ -38098,7 +38099,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Pantaloons",
+            "displayName": new GameText("Prehistoric|Pantaloons"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 3,
@@ -38310,7 +38311,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Bracers",
+            "displayName": new GameText("Prehistoric|Bracers"),
             "levelReqToCraft": 84,
             "expGiven": 1000000,
             "craftNumber": 4,
@@ -38517,7 +38518,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Talon of the Hawk",
+            "displayName": new GameText("Talon_of_the|Hawk"),
             "levelReqToCraft": 86,
             "expGiven": 1000000,
             "craftNumber": 5,
@@ -38799,7 +38800,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Sabertoothed Gorehacker",
+            "displayName": new GameText("Sabertoothed|Gorehacker"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 6,
@@ -39156,7 +39157,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Raptor Shardslinger",
+            "displayName": new GameText("Raptor|Shardslinger"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 7,
@@ -39513,7 +39514,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Beastly Orblauncher",
+            "displayName": new GameText("Beastly|Orblauncher"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 8,
@@ -39865,7 +39866,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Pickaxe",
+            "displayName": new GameText("Prehistoric|Pickaxe"),
             "levelReqToCraft": 85,
             "expGiven": 1000000,
             "craftNumber": 9,
@@ -40117,7 +40118,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enormous Mining Pouch",
+            "displayName": new GameText("Enormous_Mining|Pouch"),
             "levelReqToCraft": 82,
             "expGiven": 1000000,
             "craftNumber": 10,
@@ -40154,7 +40155,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Choppah",
+            "displayName": new GameText("Prehistoric|Choppah"),
             "levelReqToCraft": 85,
             "expGiven": 1000000,
             "craftNumber": 11,
@@ -40416,7 +40417,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enormous Chopping Pouch",
+            "displayName": new GameText("Enormous_Chopping|Pouch"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 12,
@@ -40453,7 +40454,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Rod",
+            "displayName": new GameText("Prehistoric|Rod"),
             "levelReqToCraft": 86,
             "expGiven": 1000000,
             "craftNumber": 13,
@@ -40730,7 +40731,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enormous Fish Pouch",
+            "displayName": new GameText("Enormous_Fish|Pouch"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 14,
@@ -40767,7 +40768,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Netting",
+            "displayName": new GameText("Prehistoric|Netting"),
             "levelReqToCraft": 86,
             "expGiven": 1000000,
             "craftNumber": 15,
@@ -41034,7 +41035,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enormous Bug Pouch",
+            "displayName": new GameText("Enormous_Bug|Pouch"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 16,
@@ -41076,7 +41077,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Traps",
+            "displayName": new GameText("Prehistoric|Traps"),
             "levelReqToCraft": 88,
             "expGiven": 1000000,
             "craftNumber": 17,
@@ -41298,7 +41299,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enormous Critta Pouch",
+            "displayName": new GameText("Enormous_Critta|Pouch"),
             "levelReqToCraft": 84,
             "expGiven": 1000000,
             "craftNumber": 18,
@@ -41350,7 +41351,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Prehistoric Skull",
+            "displayName": new GameText("Prehistoric|Skull"),
             "levelReqToCraft": 88,
             "expGiven": 1000000,
             "craftNumber": 19,
@@ -41577,7 +41578,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enormous Soul Pouch",
+            "displayName": new GameText("Enormous_Soul|Pouch"),
             "levelReqToCraft": 84,
             "expGiven": 1000000,
             "craftNumber": 20,
@@ -41624,7 +41625,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enormous Food Pouch",
+            "displayName": new GameText("Enormous_Food|Pouch"),
             "levelReqToCraft": 83,
             "expGiven": 1000000,
             "craftNumber": 21,
@@ -41676,7 +41677,7 @@ export const initRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": "Enormous Matty Pouch",
+            "displayName": new GameText("Enormous_Matty|Pouch"),
             "levelReqToCraft": 84,
             "expGiven": 1000000,
             "craftNumber": 22,

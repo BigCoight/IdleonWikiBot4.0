@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { RiftTaskModel } from '../model/riftTaskModel';
 
 export class RiftTaskBase { constructor(public index: number, public data: RiftTaskModel) { } }
@@ -8,7 +9,7 @@ export const initRiftTaskRepo = () => {
     return [    
         new RiftTaskBase(0, <RiftTaskModel>{
             "id": 0,
-            "description": "DEFEAT 500 MONSTERS WITHIN 5 MIN. @ YOU'VE DEFEATED { SO FAR...",
+            "description": new GameText("DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR..."),
             "requirement": 500,
             "levels": [
                 0,
@@ -46,7 +47,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(1, <RiftTaskModel>{
             "id": 1,
-            "description": "KILL 200000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+            "description": new GameText("KILL_200000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR..."),
             "requirement": 200000,
             "levels": [
                 9,
@@ -55,7 +56,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(2, <RiftTaskModel>{
             "id": 2,
-            "description": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE { SO FAR...",
+            "description": new GameText("COLLECT_3_RIFT_TEAR_DROPS_FROM_MOBS_WITHIN_60_MINUTES._YOU_HAVE_{_SO_FAR..."),
             "requirement": 3,
             "levels": [
                 1,
@@ -67,7 +68,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(3, <RiftTaskModel>{
             "id": 3,
-            "description": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+            "description": new GameText("DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR..."),
             "requirement": 4,
             "levels": [
                 4,
@@ -81,7 +82,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(4, <RiftTaskModel>{
             "id": 4,
-            "description": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
+            "description": new GameText("DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_3_CHARACTERS._YOU'VE_DONE_{_SO_FAR..."),
             "requirement": 3,
             "levels": [
                 2,
@@ -93,13 +94,13 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(5, <RiftTaskModel>{
             "id": 5,
-            "description": "KILL A LAVA SKULL MONSTER ON 2 CHARS. SKULLS SPREAD HALF THE TIME. YOU HAVE { SO FAR...",
+            "description": new GameText("KILL_A_LAVA_SKULL_MONSTER_ON_2_CHARS._SKULLS_SPREAD_HALF_THE_TIME._YOU_HAVE_{_SO_FAR..."),
             "requirement": 2,
             "levels": []
         }),
         new RiftTaskBase(6, <RiftTaskModel>{
             "id": 6,
-            "description": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR...",
+            "description": new GameText("GET_AN_ORB_SCORE_OF_180_ON_YOUR_DIVINE_KNIGHT._YOUR_BEST_IS_{_SO_FAR..."),
             "requirement": 180,
             "levels": [
                 7,
@@ -110,7 +111,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(7, <RiftTaskModel>{
             "id": 7,
-            "description": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS { SO FAR...",
+            "description": new GameText("GET_A_PIRATE_FLAG_SCORE_OF_75_ON_YOUR_SIEGE_BREAKER._YOUR_BEST_IS_{_SO_FAR..."),
             "requirement": 75,
             "levels": [
                 15,
@@ -121,7 +122,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(8, <RiftTaskModel>{
             "id": 8,
-            "description": "GET A WORMHOLE SCORE OF 60 ON YOUR ELEMENTAL SORCERER. YOUR BEST IS { SO FAR...",
+            "description": new GameText("GET_A_WORMHOLE_SCORE_OF_60_ON_YOUR_ELEMENTAL_SORCERER._YOUR_BEST_IS_{_SO_FAR..."),
             "requirement": 60,
             "levels": [
                 8,
@@ -131,7 +132,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(9, <RiftTaskModel>{
             "id": 9,
-            "description": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE...",
+            "description": new GameText("YOU_CANNOT_PROGRESS_FURTHER._BUT_THERE_WILL_BE_MORE..."),
             "requirement": 1,
             "levels": [
                 65,
@@ -148,7 +149,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(10, <RiftTaskModel>{
             "id": 10,
-            "description": "KILL 1000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+            "description": new GameText("KILL_1000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR..."),
             "requirement": 1000000,
             "levels": [
                 14,
@@ -158,7 +159,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(11, <RiftTaskModel>{
             "id": 11,
-            "description": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+            "description": new GameText("KILL_5000000_MONSTERS_WHILE_AFK._YOU'VE_KILLED_{_SO_FAR..."),
             "requirement": 5000000,
             "levels": [
                 24,
@@ -182,7 +183,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(12, <RiftTaskModel>{
             "id": 12,
-            "description": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+            "description": new GameText("GET_5000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR..."),
             "requirement": 5000,
             "levels": [
                 11,
@@ -194,7 +195,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(13, <RiftTaskModel>{
             "id": 13,
-            "description": "GET 1000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+            "description": new GameText("GET_1000_SKULL_POINTS._BETTER_SKULLS_ARE_WORTH_MORE._YOU_HAVE_{_SO_FAR..."),
             "requirement": 1000,
             "levels": [
                 5,
@@ -203,7 +204,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(14, <RiftTaskModel>{
             "id": 14,
-            "description": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE { SO FAR...",
+            "description": new GameText("DEFEAT_ANY_MONSTER_HERE_ON_11_CHARS._YOU'VE_DONE_{_SO_FAR..."),
             "requirement": 11,
             "levels": [
                 59,
@@ -212,7 +213,7 @@ export const initRiftTaskRepo = () => {
         }),
         new RiftTaskBase(15, <RiftTaskModel>{
             "id": 15,
-            "description": "DEFEAT ANY MONSTER HERE ON 12 CHARS. YOU'VE DONE { SO FAR...",
+            "description": new GameText("DEFEAT_ANY_MONSTER_HERE_ON_12_CHARS._YOU'VE_DONE_{_SO_FAR..."),
             "requirement": 12,
             "levels": []
         })    

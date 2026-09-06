@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { TitanModel } from '../model/titanModel';
 
 export class TitanBase { constructor(public index: number, public data: TitanModel) { } }
@@ -7,7 +8,7 @@ export class TitanBase { constructor(public index: number, public data: TitanMod
 export const initTitanRepo = () => {
     return [    
         new TitanBase(0, <TitanModel>{
-            "monster": "Mushgloom",
+            "monster": new GameText("Mushgloom"),
             "x1": 100,
             "x2": 1,
             "x3": 3,
@@ -22,7 +23,7 @@ export const initTitanRepo = () => {
             "x12": 17
         }),
         new TitanBase(1, <TitanModel>{
-            "monster": "Bean of Eternal Boredom",
+            "monster": new GameText("Bean_of_Eternal_Boredom"),
             "x1": 100,
             "x2": 14,
             "x3": 3,
@@ -37,7 +38,7 @@ export const initTitanRepo = () => {
             "x12": 0
         }),
         new TitanBase(2, <TitanModel>{
-            "monster": "Caroot the Sorrowful",
+            "monster": new GameText("Caroot_the_Sorrowful"),
             "x1": 100,
             "x2": 24,
             "x3": 1,
@@ -52,7 +53,7 @@ export const initTitanRepo = () => {
             "x12": 11
         }),
         new TitanBase(3, <TitanModel>{
-            "monster": "Croakmaw",
+            "monster": new GameText("Croakmaw"),
             "x1": 100,
             "x2": 28,
             "x3": 2,
@@ -67,7 +68,7 @@ export const initTitanRepo = () => {
             "x12": 1
         }),
         new TitanBase(4, <TitanModel>{
-            "monster": "Oakguard the Large",
+            "monster": new GameText("Oakguard_the_Large"),
             "x1": 100,
             "x2": 30,
             "x3": 3,
@@ -82,7 +83,7 @@ export const initTitanRepo = () => {
             "x12": 54
         }),
         new TitanBase(5, <TitanModel>{
-            "monster": "Coilfur the Malformed",
+            "monster": new GameText("Coilfur_the_Malformed"),
             "x1": 100,
             "x2": 15,
             "x3": 7,
@@ -97,7 +98,7 @@ export const initTitanRepo = () => {
             "x12": 7
         }),
         new TitanBase(6, <TitanModel>{
-            "monster": "Puttputt the Ashen",
+            "monster": new GameText("Puttputt_the_Ashen"),
             "x1": 100,
             "x2": 51,
             "x3": 0,
@@ -112,7 +113,7 @@ export const initTitanRepo = () => {
             "x12": 0
         }),
         new TitanBase(7, <TitanModel>{
-            "monster": "The Baker",
+            "monster": new GameText("The_Baker"),
             "x1": 100,
             "x2": 53,
             "x3": 6,
@@ -127,7 +128,7 @@ export const initTitanRepo = () => {
             "x12": 47
         }),
         new TitanBase(8, <TitanModel>{
-            "monster": "Dunecastle Duo",
+            "monster": new GameText("Dunecastle_Duo"),
             "x1": 100,
             "x2": 58,
             "x3": 3,
@@ -142,7 +143,7 @@ export const initTitanRepo = () => {
             "x12": 72
         }),
         new TitanBase(9, <TitanModel>{
-            "monster": "Dreadlord Pringle",
+            "monster": new GameText("Dreadlord_Pringle"),
             "x1": 100,
             "x2": 60,
             "x3": 3,
@@ -157,7 +158,7 @@ export const initTitanRepo = () => {
             "x12": 50
         }),
         new TitanBase(10, <TitanModel>{
-            "monster": "Astralis the Forsaken",
+            "monster": new GameText("Astralis_the_Forsaken"),
             "x1": 100,
             "x2": 63,
             "x3": 5,
@@ -172,7 +173,7 @@ export const initTitanRepo = () => {
             "x12": 10
         }),
         new TitanBase(11, <TitanModel>{
-            "monster": "The Trapped Dozen",
+            "monster": new GameText("The_Trapped_Dozen"),
             "x1": 100,
             "x2": 61,
             "x3": 0,
@@ -187,7 +188,7 @@ export const initTitanRepo = () => {
             "x12": 2
         }),
         new TitanBase(12, <TitanModel>{
-            "monster": "Grand Old Snelbie",
+            "monster": new GameText("Grand_Old_Snelbie"),
             "x1": 100,
             "x2": 65,
             "x3": 4,
@@ -202,7 +203,7 @@ export const initTitanRepo = () => {
             "x12": 26
         }),
         new TitanBase(13, <TitanModel>{
-            "monster": "Frostmire the Jagged",
+            "monster": new GameText("Frostmire_the_Jagged"),
             "x1": 100,
             "x2": 103,
             "x3": 2,
@@ -217,7 +218,7 @@ export const initTitanRepo = () => {
             "x12": 40
         }),
         new TitanBase(14, <TitanModel>{
-            "monster": "Baloqui the Melted",
+            "monster": new GameText("Baloqui_the_Melted"),
             "x1": 100,
             "x2": 105,
             "x3": 7,
@@ -232,7 +233,7 @@ export const initTitanRepo = () => {
             "x12": 61
         }),
         new TitanBase(15, <TitanModel>{
-            "monster": "The Snowmatron",
+            "monster": new GameText("The_Snowmatron"),
             "x1": 100,
             "x2": 107,
             "x3": 3,
@@ -247,7 +248,7 @@ export const initTitanRepo = () => {
             "x12": 29
         }),
         new TitanBase(16, <TitanModel>{
-            "monster": "Bobo the Fractured",
+            "monster": new GameText("Bobo_the_Fractured"),
             "x1": 100,
             "x2": 110,
             "x3": 4,
@@ -262,7 +263,7 @@ export const initTitanRepo = () => {
             "x12": 66
         }),
         new TitanBase(17, <TitanModel>{
-            "monster": "Overlord Oculon",
+            "monster": new GameText("Overlord_Oculon"),
             "x1": 100,
             "x2": 113,
             "x3": 4,
@@ -277,7 +278,7 @@ export const initTitanRepo = () => {
             "x12": 34
         }),
         new TitanBase(18, <TitanModel>{
-            "monster": "Bloodbane the Conglomerate",
+            "monster": new GameText("Bloodbane_the_Conglomerate"),
             "x1": 100,
             "x2": 117,
             "x3": 0,
@@ -292,7 +293,7 @@ export const initTitanRepo = () => {
             "x12": 24
         }),
         new TitanBase(19, <TitanModel>{
-            "monster": "Blightcap",
+            "monster": new GameText("Blightcap"),
             "x1": 100,
             "x2": 151,
             "x3": 3,
@@ -307,7 +308,7 @@ export const initTitanRepo = () => {
             "x12": 33
         }),
         new TitanBase(20, <TitanModel>{
-            "monster": "Doughdough the Tired",
+            "monster": new GameText("Doughdough_the_Tired"),
             "x1": 100,
             "x2": 153,
             "x3": 1,
@@ -322,7 +323,7 @@ export const initTitanRepo = () => {
             "x12": 0
         }),
         new TitanBase(21, <TitanModel>{
-            "monster": "Purple Flurp",
+            "monster": new GameText("Purple_Flurp"),
             "x1": 100,
             "x2": 155,
             "x3": 10,
@@ -337,7 +338,7 @@ export const initTitanRepo = () => {
             "x12": 24
         }),
         new TitanBase(22, <TitanModel>{
-            "monster": "Goregloop",
+            "monster": new GameText("Goregloop"),
             "x1": 100,
             "x2": 157,
             "x3": 5,
@@ -352,7 +353,7 @@ export const initTitanRepo = () => {
             "x12": 21
         }),
         new TitanBase(23, <TitanModel>{
-            "monster": "The Watchful Spire",
+            "monster": new GameText("The_Watchful_Spire"),
             "x1": 100,
             "x2": 159,
             "x3": 11,
@@ -367,7 +368,7 @@ export const initTitanRepo = () => {
             "x12": 11
         }),
         new TitanBase(24, <TitanModel>{
-            "monster": "The Unblinking Eye",
+            "monster": new GameText("The_Unblinking_Eye"),
             "x1": 100,
             "x2": 163,
             "x3": 7,
@@ -382,7 +383,7 @@ export const initTitanRepo = () => {
             "x12": 7
         }),
         new TitanBase(25, <TitanModel>{
-            "monster": "Cheezer Deluxe",
+            "monster": new GameText("Cheezer_Deluxe"),
             "x1": 100,
             "x2": 202,
             "x3": 2,
@@ -397,7 +398,7 @@ export const initTitanRepo = () => {
             "x12": 5
         }),
         new TitanBase(26, <TitanModel>{
-            "monster": "Bignose the Fallen",
+            "monster": new GameText("Bignose_the_Fallen"),
             "x1": 100,
             "x2": 205,
             "x3": 9,
@@ -412,7 +413,7 @@ export const initTitanRepo = () => {
             "x12": 4
         }),
         new TitanBase(27, <TitanModel>{
-            "monster": "Moltix and Cragg",
+            "monster": new GameText("Moltix_and_Cragg"),
             "x1": 100,
             "x2": 207,
             "x3": 7,
@@ -427,7 +428,7 @@ export const initTitanRepo = () => {
             "x12": 15
         }),
         new TitanBase(28, <TitanModel>{
-            "monster": "Lyvii the Broken",
+            "monster": new GameText("Lyvii_the_Broken"),
             "x1": 100,
             "x2": 209,
             "x3": 4,
@@ -442,7 +443,7 @@ export const initTitanRepo = () => {
             "x12": 1
         }),
         new TitanBase(29, <TitanModel>{
-            "monster": "Ouroboros the Consumer",
+            "monster": new GameText("Ouroboros_the_Consumer"),
             "x1": 100,
             "x2": 213,
             "x3": 7,
@@ -457,7 +458,7 @@ export const initTitanRepo = () => {
             "x12": 5
         }),
         new TitanBase(30, <TitanModel>{
-            "monster": "Gigadew of the Valley",
+            "monster": new GameText("Gigadew_of_the_Valley"),
             "x1": 100,
             "x2": 251,
             "x3": 2,
@@ -472,7 +473,7 @@ export const initTitanRepo = () => {
             "x12": 35
         }),
         new TitanBase(31, <TitanModel>{
-            "monster": "Splinteroot",
+            "monster": new GameText("Splinteroot"),
             "x1": 100,
             "x2": 255,
             "x3": 4,
@@ -487,7 +488,7 @@ export const initTitanRepo = () => {
             "x12": 19
         }),
         new TitanBase(32, <TitanModel>{
-            "monster": "Glanceron the Illuminator",
+            "monster": new GameText("Glanceron_the_Illuminator"),
             "x1": 100,
             "x2": 257,
             "x3": 4,
@@ -502,7 +503,7 @@ export const initTitanRepo = () => {
             "x12": 26
         }),
         new TitanBase(33, <TitanModel>{
-            "monster": "Wisperius the Forgotten",
+            "monster": new GameText("Wisperius_the_Forgotten"),
             "x1": 100,
             "x2": 260,
             "x3": 4,
@@ -517,7 +518,7 @@ export const initTitanRepo = () => {
             "x12": 0
         }),
         new TitanBase(34, <TitanModel>{
-            "monster": "Pyol the Estranged",
+            "monster": new GameText("Pyol_the_Estranged"),
             "x1": 100,
             "x2": 262,
             "x3": 15,

@@ -1,3 +1,5 @@
+import { GameText } from './gameText';
+
 export interface IslandInfoModel {
     name: string,
     distance: number,
@@ -5,8 +7,8 @@ export interface IslandInfoModel {
     relic2: number,
     relic3: number,
     unlockQuantity: number,
-    x1: string,
-    position: string,
+    x1: GameText,
+    position: GameText,
     expPerTrip: number,
     artifacts?: number
 }

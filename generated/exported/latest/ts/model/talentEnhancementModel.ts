@@ -1,4 +1,6 @@
+import { GameText } from './gameText';
+
 export interface TalentEnhancementModel {
     talent: number,
-    description: string
+    description: GameText
 }

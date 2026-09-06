@@ -1,6 +1,6 @@
 # SkillStats
 
-5 rules, rewritten from the game bundle.
+28 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -10,6 +10,29 @@
 - [AllEfficiencies](#allefficiencies)
 - [AllSkillxpMULTI](#allskillxpmulti)
 - [AllSkillxpz](#allskillxpz)
+- [CatchingEfficiency](#catchingefficiency)
+- [CatchingEXPmulti](#catchingexpmulti)
+- [CatchingMaxOre](#catchingmaxore)
+- [CatchingMinigame](#catchingminigame)
+- [CatchingMultiOre](#catchingmultiore)
+- [CatchingNestTime](#catchingnesttime)
+- [CatchingOreValue](#catchingorevalue)
+- [CatchingSpeed](#catchingspeed)
+- [ChoppinEXPmulti](#choppinexpmulti)
+- [ChoppinMaxOre](#choppinmaxore)
+- [ChoppinMinigame](#choppinminigame)
+- [ChoppinMultiOre](#choppinmultiore)
+- [ChoppinOreValue](#choppinorevalue)
+- [ChoppinSpeed](#choppinspeed)
+- [FishingEXPmulti](#fishingexpmulti)
+- [FishingMaxOre](#fishingmaxore)
+- [FishingMinigame](#fishingminigame)
+- [FishingMultiOre](#fishingmultiore)
+- [FishingOreValue](#fishingorevalue)
+- [FishingSpeed](#fishingspeed)
+- [SmithingEfficiency](#smithingefficiency)
+- [SmithingEXPmulti](#smithingexpmulti)
+- [SmithingSpecCraftPCT](#smithingspeccraftpct)
 - [TownProdSpeedPCT](#townprodspeedpct)
 
 ---
@@ -93,6 +116,8 @@ Breeding("ShinyBonusS", "Nah", 22, -1)
 **Uses:** `ArbitraryCode`, `CardBonus`, `CardSetBonuses`, `Companions`, `Dreamstuff`, `EtcBonus`, `GamingStatType`, `GetBuffBonuses`, `GuildBonuses`, `Holes`, `MealBonus`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Summoning`, `Talent`, `Thingies`, `chipBonuses`, `prayersReal`  
 **Reads:** `DNSM`, `OptionsListAccount`  
 
+**Follows on to:** [TotalQuestsComplete](ArbitraryCode.md#totalquestscomplete)
+
 ### AllSkillxpMULTI
 
 ```python
@@ -155,6 +180,588 @@ cache.DNSM.StarSigns.SkillEXP + (
 **Reads:** `DNSM`, `GetPlayersUsernames`, `UserInfo`  
 
 **Engine residue:** `index-search`
+
+### CatchingEfficiency
+
+```python
+(
+    i = (
+        pow(cache.DNSM.SkillStatsDN, 1.3)
+        + pow(TotalStats("AGI") * (1 + Talent(1, 296 = BRIAR PATCH RUNNER) / 100), 0.6)
+          * (1 + Talent(1, 367 = SKILL AMBIDEXTERITY) / 100)
+        + StampBonus("BaseCatchEff")
+        + SkillStats("AllBaseSkillEff")
+    )
+    * (1 + save.Lv0[6] / 200)
+    * (
+        1
+        + pow(
+            TotalStats("AGI")
+            * (1 + Talent(1, 296 = BRIAR PATCH RUNNER) / 100) / 100, 0.35
+        )
+        * (1 + Talent(1, 367 = SKILL AMBIDEXTERITY) / 100)
+    )
+    * (
+        1
+        + (
+            CardBonus(32 = +{% Total Catching Efficiency)
+            + (
+                cache.DNSM.AlchVials.CatchEff
+                + Holes("MonumentROGbonuses", 1, 0)
+                + 10 * RiftStuff("RiftSkillBonus,5", 1)
+                + Summoning("VotingBonusz", 10, 0)
+                + GetSetBonus("PLATINUM_SET", "Bonus", 0, 0)
+            )
+            + EtcBonus("18" = % CATCH EFFICINCY)
+            + 10 * AchieveStatus(351 = Scorin' the Ladies)
+        ) / 100
+    )
+    * (
+        1
+        + (
+            cache.DNSM.BoxRewards.CatchEffPct
+            + cache.DNSM.CalcTalentMAP[43][5]
+            + cache.DNSM.StarSigns.CatchingEff
+        ) / 100
+    )
+    * (
+        1
+        + Talent(1, 295 = TELEKI'NET'IC LOGS)
+        * (
+            AtomCollider("AtomBonuses", 1, 0)
+            + getLOG(save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED.OakTree)
+        ) / 100
+    )
+    * (
+        1
+        + (
+            cache.DNSM.SkillStatsDN
+            + min(5, 5 * AchieveStatus(74 = Golden Fly))
+        ) / 100
+    )
+    * SkillStats("AllEfficiencies")
+    * (1 + Talent(1, 263 = ELUSIVE EFFICIENCY) / 100),
+    cache.DNSM.TotStatSkMAP[e] = i,
+    cache.DNSM.TotStatSkMAP[e]
+)
+```
+
+**Uses:** `AchieveStatus`, `AtomCollider`, `CardBonus`, `EtcBonus`, `GetSetBonus`, `Holes`, `RiftStuff`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`, `TotalStats`, `getLOG`  
+**Reads:** `DNSM`, `DummyNumbersStatManager`, `Lv0`, `PixelHelperActor`  
+
+**Follows on to:** [AGI](TotalStats.md#agi), [AllBaseSkillEff](#allbaseskilleff), [AllEfficiencies](#allefficiencies)
+
+**Engine residue:** `engine-behavior`
+
+### CatchingEXPmulti
+
+```python
+i = i, cache.DNSM.TotStatSkMAP[e]
+max(0.1, SkillStats("AllSkillxpMULTI")
+  * (1 + (Talent(1, 265 = FOCUSED SOUL)
+  + (Talent(1, 297 = BUG ENTHUSIAST) + (CardBonus(40 = +{% Catching EXP) + (StampBonus("CatchExp") + Talent(1, 75 = HAPPY DUDE) + (ArcadeBonus(9 = +{% Catching EXP gain) + (AchieveStatus(107 = Threadin' the Needle) + (25 * RiftStuff("RiftSkillBonus,5", 0) + (Summoning("VotingBonusz", 10, 0) + Summoning("VaultUpgBonus", 29, 0)))))))))
+  / 100 + (SkillStats("AllSkillxpz")
+  + cache.DNSM.CalcTalentMAP[42][5])
+  / 100)), cache.DNSM.TotStatSkMAP[e] = i, cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `AchieveStatus`, `ArcadeBonus`, `CardBonus`, `RiftStuff`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`  
+**Reads:** `DNSM`  
+
+**Follows on to:** [AllSkillxpMULTI](#allskillxpmulti), [AllSkillxpz](#allskillxpz)
+
+### CatchingMaxOre
+
+```python
+8
+```
+
+### CatchingMinigame
+
+```python
+(
+    i = 1
+    + (
+        cache.DNSM.StarSigns.Minigame
+        + prayersReal(10, 0)
+    ) / 100,
+    cache.DNSM.TotStatSkMAP[e] = i,
+    cache.DNSM.TotStatSkMAP[e]
+)
+```
+
+**Uses:** `prayersReal`  
+**Reads:** `DNSM`  
+
+### CatchingMultiOre
+
+```python
+(
+    i = StampBonus("DoubleCatch")
+    + 100 * (
+        pow(cache.DNSM.SkillStatsDN, 0.5)
+        / (4 * pow(cache.DNSM.SkillStatsDN, 0.5) + 50) + 0.15
+        * save.Lv0[6]
+        / (save.Lv0[6] + 40)
+    )
+    + (cache.DNSM.AlchBubbles.CatchingACTIVE
+      + cache.DNSM.StarSigns.MultiBug), cache.DNSM.SkillageDN = i, if cache.DNSM.AlchBubbles.CatchingACTIVE < 20
+    then min(
+        100
+        + Holes("CosmoBonusQTY", 2, 2),
+        cache.DNSM.SkillageDN
+    )
+    else min(
+        300
+        + Holes("CosmoBonusQTY", 2, 2),
+        cache.DNSM.SkillageDN
+    )
+)
+```
+
+**Uses:** `Holes`, `StampBonus`  
+**Reads:** `DNSM`, `DummyNumbersStatManager`, `Lv0`  
+
+### CatchingNestTime
+
+```python
+5
+```
+
+### CatchingOreValue
+
+```python
+(
+    t = save.MonsterDefinitionsGET,
+    r = save.AFKtarget,
+    if "CATCHING" == t[r].AFKtype then t = cache.DNSM.TotStatSkMAP,
+    i = SkillStats("CatchingEfficiency"),
+    r = save.AFKtarget,
+    i = floor(max(pow(i / (10 * save.MonsterDefinitionsGET[r].Defence), 0.25
+      + ArbitraryCode("CatchProwess")), 1)), t[e] = i,
+    cache.DNSM.TotStatSkMAP[e] else 1
+)
+```
+
+**Uses:** `ArbitraryCode`, `SkillStats`  
+**Reads:** `AFKtarget`, `DNSM`, `MonsterDefinitionsGET`  
+
+**Follows on to:** [CatchProwess](ArbitraryCode.md#catchprowess), [CatchingEfficiency](#catchingefficiency)
+
+### CatchingSpeed
+
+```python
+(
+    t = save.ItemDefinitionsGET,
+    r = str(save.EquipmentOrder[1][3]),
+    if t[r].Speed < 3 then (t = cache.DNSM.TotStatSkMAP, s = save.ItemDefinitionsGET, r = str(save.EquipmentOrder[1][3]), i = max(5.7
+      + pow(4 - s[r].Speed, 2.2) - (0.9
+      * pow(save.Lv0[6], 0.5) / (pow(save.Lv0[6], 0.5) + 250)
+      + 0.6 * save.Lv0[6] / (save.Lv0[6] + 40)), 0.57)
+      * (2 / (1 + (TotalFoodBonuses("CatchingSpeedBoosts") + (CardBonus(75 = +{% Catching Speed) + (Talent(1, 637 = ACTION FRENZY) + (min(5, 5 * AchieveStatus(113 = Fruit Salad)) + (EtcBonus("61" = % ALL SKILL SPEED) + round(MainframeBonus(112) / 20))))))
+      / 100))) else (t = cache.DNSM.TotStatSkMAP, s = save.ItemDefinitionsGET, r = str(save.EquipmentOrder[1][3]), i = max(5.7
+      - (0.2 * pow(s[r].Speed, 1.3)
+      + (0.9 * pow(save.Lv0[6], 0.5) / (pow(save.Lv0[6], 0.5) + 250) + 0.6 * save.Lv0[6] / (save.Lv0[6] + 40))), 0.57)
+      * (2 / (1 + (TotalFoodBonuses("CatchingSpeedBoosts") + (CardBonus(75 = +{% Catching Speed) + (Talent(1, 637 = ACTION FRENZY) + (EtcBonus("61" = % ALL SKILL SPEED) + round(MainframeBonus(112) / 20)))))
+      / 100))), t[e] = i,
+    cache.DNSM.TotStatSkMAP[e]
+)
+```
+
+**Uses:** `AchieveStatus`, `CardBonus`, `EtcBonus`, `MainframeBonus`, `Talent`, `TotalFoodBonuses`  
+**Reads:** `DNSM`, `EquipmentOrder`, `ItemDefinitionsGET`, `Lv0`  
+
+### ChoppinEXPmulti
+
+```python
+cache.DNSM.TotStatSkMAP[e] = SkillStats("AllSkillxpMULTI")
+    * (
+        1
+        + (
+            Talent(1, 464 = INNER PEACE)
+            + StampBonus("ChopExp")
+            + cache.DNSM.AlchBubbles.ChopAlchEXP
+            + CardBonus(28 = +{% Choppin EXP)
+            + Talent(1, 75 = HAPPY DUDE)
+            + AchieveStatus(4 = Hitting the Mark)
+            + 25 * RiftStuff("RiftSkillBonus,2", 0)
+            + Summoning("VotingBonusz", 9, 0)
+        ) / 100
+        + (
+            SkillStats("AllSkillxpz")
+            + cache.DNSM.CalcTalentMAP[42][2]
+        ) / 100
+    )
+return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `AchieveStatus`, `CardBonus`, `RiftStuff`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`  
+**Reads:** `DNSM`  
+
+**Follows on to:** [AllSkillxpMULTI](#allskillxpmulti), [AllSkillxpz](#allskillxpz)
+
+### ChoppinMaxOre
+
+```python
+8
+```
+
+### ChoppinMinigame
+
+```python
+cache.DNSM.TotStatSkMAP[e] = 1
+  + (cache.DNSM.StarSigns.Minigame + prayersReal(10, 0))
+  / 100
+return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `prayersReal`  
+**Reads:** `DNSM`  
+
+### ChoppinMultiOre
+
+```python
+if "Tutorial" in getCurrentSceneName():
+    return 100
+else:
+    t = cache.DNSM
+    i = StampBonus("DoubleChop") + EtcBonus("6" = % MULTI-LOG CHANCE) + 100
+        * (pow(cache.DNSM.SkillStatsDN, 0.5)
+          / (4 * pow(cache.DNSM.SkillStatsDN, 0.5) + 50)
+          + 0.15 * save.Lv0[3] / (save.Lv0[3] + 40))
+          + (cache.DNSM.AlchBubbles.MultiLogACTIVE
+          + cache.DNSM.StarSigns.MultiLog)
+    t.SkillageDN = i
+    if cache.DNSM.AlchBubbles.MultiLogACTIVE < 20:
+        t = cache.DNSM.TotStatSkMAP
+        i = min(
+            100
+            + Holes("CosmoBonusQTY", 2, 2),
+            cache.DNSM.SkillageDN
+        )
+    else:
+        t = cache.DNSM.TotStatSkMAP
+        i = min(
+            300
+            + Holes("CosmoBonusQTY", 2, 2),
+            cache.DNSM.SkillageDN
+        )
+    t[e] = i
+    return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `EtcBonus`, `Holes`, `StampBonus`  
+**Reads:** `DNSM`, `DummyNumbersStatManager`, `Lv0`  
+
+### ChoppinOreValue
+
+```python
+t = save.MonsterDefinitionsGET
+if "CHOPPIN" == t[save.AFKtarget].AFKtype:
+    t = cache.DNSM.TotStatSkMAP
+    i = SkillStats("ChoppinEfficiency")
+    t[e] = floor(max(pow(i / (10 * save.MonsterDefinitionsGET[save.AFKtarget].Defence), 0.25
+      + ArbitraryCode("ChopProwess")), 1)
+      * (1 + GetBuffBonuses(460, 2)
+      / 100))
+    return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `ArbitraryCode`, `GetBuffBonuses`, `SkillStats`  
+**Reads:** `AFKtarget`, `DNSM`, `MonsterDefinitionsGET`  
+
+**Follows on to:** [ChopProwess](ArbitraryCode.md#chopprowess)
+
+### ChoppinSpeed
+
+```python
+t = save.ItemDefinitionsGET
+if t[str(save.EquipmentOrder[1][1])].Speed < 3:
+    t = cache.DNSM.TotStatSkMAP
+    i = max(
+        (
+            5.7
+            + pow(
+                4
+                - save.ItemDefinitionsGET[str(save.EquipmentOrder[1][1])].Speed, 2.2
+            )
+            - (
+                0.9
+                * pow(save.Lv0[3], 0.5)
+                / (pow(save.Lv0[3], 0.5) + 250) + 0.6
+                * save.Lv0[3]
+                / (save.Lv0[3] + 40)
+            )
+        )
+        / (
+            1
+            + (
+                TotalFoodBonuses("ChoppinSpeedBoosts")
+                + CardBonus(37 = +{% Choppin Speed)
+                + Talent(1, 637 = ACTION FRENZY)
+                + EtcBonus("61" = % ALL SKILL SPEED)
+                + round(MainframeBonus(112) / 20)
+            ) / 100
+        ), 0.57
+    )
+else:
+    t = cache.DNSM.TotStatSkMAP
+    i = max(
+        (
+            5.7
+            - (
+                0.2 * pow(
+                    save.ItemDefinitionsGET[str(save.EquipmentOrder[1][1])].Speed, 1.3
+                )
+                + 0.9 * pow(save.Lv0[3], 0.5) / (pow(save.Lv0[3], 0.5) + 250)
+                + 0.6 * save.Lv0[3] / (save.Lv0[3] + 40)
+            )
+        )
+        / (
+            1
+            + (
+                TotalFoodBonuses("ChoppinSpeedBoosts")
+                + CardBonus(37 = +{% Choppin Speed)
+                + Talent(1, 637 = ACTION FRENZY)
+                + EtcBonus("61" = % ALL SKILL SPEED)
+                + round(MainframeBonus(112) / 20)
+            ) / 100
+        ), 0.57
+    )
+t[e] = i
+return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `CardBonus`, `EtcBonus`, `MainframeBonus`, `Talent`, `TotalFoodBonuses`  
+**Reads:** `DNSM`, `EquipmentOrder`, `ItemDefinitionsGET`, `Lv0`  
+
+### FishingEXPmulti
+
+```python
+cache.DNSM.SkillageDN = 0
+if save.Lv0[4] < save.Lv0[1]:
+    t = cache.DNSM
+    i = cache.DNSM.SkillageDN + 2
+        * cache.DNSM.AlchBubbles.MinFishEXP
+else:
+    t = cache.DNSM
+    i = cache.DNSM.SkillageDN + cache.DNSM.AlchBubbles.MinFishEXP
+t.SkillageDN = i
+t = cache.DNSM.TotStatSkMAP
+t[e] = max(0.1, SkillStats("AllSkillxpMULTI")
+  * (1 + (FishingToolkit("EXP") + (Talent(1, 117 = ALL FISH DIET) + (Talent(1, 104 = TEMPESTUOUS EMOTIONS) + (cache.DNSM.SkillageDN + (CardBonus(31 = +{% Fishing EXP) + (StampBonus("FishExp") + (Talent(1, 75 = HAPPY DUDE) + (ArcadeBonus(4 = +{% Fishing EXP gain) + (AchieveStatus(117 = Fish Aint Biting) + (EtcBonus("49" = % FISHING XP GAIN) + (25 * RiftStuff("RiftSkillBonus,3", 0) + (25 * GetBribeBonus("29" = Fishermaster) + (Summoning("RooBonuses", 2, 0) + (Summoning("VotingBonusz", 8, 0) + Summoning("VaultUpgBonus", 30, 0)))))))))))))))
+  / 100 + (SkillStats("AllSkillxpz") + cache.DNSM.CalcTalentMAP[42][3])
+  / 100))
+return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `AchieveStatus`, `ArcadeBonus`, `CardBonus`, `EtcBonus`, `FishingToolkit`, `GetBribeBonus`, `RiftStuff`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`  
+**Reads:** `DNSM`, `Lv0`  
+
+**Follows on to:** [AllSkillxpMULTI](#allskillxpmulti), [AllSkillxpz](#allskillxpz), [EXP](FishingToolkit.md#exp)
+
+### FishingMaxOre
+
+```python
+8
+```
+
+### FishingMinigame
+
+```python
+cache.DNSM.TotStatSkMAP[e] = 1
+  + (Talent(1, 116 = BOBBIN' BOBBERS)
+  + (cache.DNSM.StarSigns.Minigame + prayersReal(10, 0)))
+  / 100
+return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `Talent`, `prayersReal`  
+**Reads:** `DNSM`  
+
+### FishingMultiOre
+
+```python
+t = cache.DNSM
+i = StampBonus("DoubleFish") + 100
+    * (pow(cache.DNSM.SkillStatsDN, 0.5)
+      / (4 * pow(cache.DNSM.SkillStatsDN, 0.5) + 50)
+      + 0.15 * save.Lv0[4] / (save.Lv0[4] + 40))
+      + (cache.DNSM.AlchBubbles.FishingACTIVE
+      + cache.DNSM.StarSigns.MultiFish)
+t.SkillageDN = i
+if cache.DNSM.AlchBubbles.FishingACTIVE < 20:
+    t = cache.DNSM.TotStatSkMAP
+    i = min(
+        100
+        + Holes("CosmoBonusQTY", 2, 2),
+        cache.DNSM.SkillageDN
+    )
+else:
+    t = cache.DNSM.TotStatSkMAP
+    i = min(
+        300
+        + Holes("CosmoBonusQTY", 2, 2),
+        cache.DNSM.SkillageDN
+    )
+t[e] = i
+return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `Holes`, `StampBonus`  
+**Reads:** `DNSM`, `DummyNumbersStatManager`, `Lv0`  
+
+### FishingOreValue
+
+```python
+t = save.MonsterDefinitionsGET
+if "FISHING" == t[save.AFKtarget].AFKtype:
+    t = cache.DNSM.TotStatSkMAP
+    i = SkillStats("FishingEfficiency")
+    t[e] = floor(max(pow(i / CustomMaps.FishPools[save.AFKtarget][3][2], 0.25
+      + ArbitraryCode("FishProwess")), 1))
+    return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `ArbitraryCode`, `SkillStats`  
+**Reads:** `AFKtarget`, `CustomMaps`, `DNSM`, `MonsterDefinitionsGET`  
+
+**Follows on to:** [FishProwess](ArbitraryCode.md#fishprowess)
+
+### FishingSpeed
+
+```python
+t = save.ItemDefinitionsGET
+if t[str(save.EquipmentOrder[1][2])].Speed < 3:
+    t = cache.DNSM.TotStatSkMAP
+    i = 5.7 - (
+        min(
+            SkillStats("FishingEfficiency")
+            / (SkillStats("FishingEfficiency") + 300) * 1.7, 0.8
+        )
+        + min(
+            SkillStats("FishingEfficiency")
+            / (SkillStats("FishingEfficiency") + 1000) * 2, 1.7
+        )
+    )
+    i = max(
+        i
+        + pow(
+            4
+            - save.ItemDefinitionsGET[str(save.EquipmentOrder[1][2])].Speed, 2.2
+        )
+        - (
+            0.9
+            * pow(save.Lv0[4], 0.5)
+            / (pow(save.Lv0[4], 0.5) + 250) + 0.6
+            * save.Lv0[4]
+            / (save.Lv0[4] + 40)
+        ), 0.57
+    )
+        * (
+            15
+            / (
+                1
+                + (
+                    TotalFoodBonuses("FishingSpeedBoosts")
+                    + FishingToolkit("SPEED")
+                    + CardBonus(45 = +{% Fishing Speed)
+                    + Talent(1, 637 = ACTION FRENZY)
+                    + EtcBonus("61" = % ALL SKILL SPEED)
+                    + round(MainframeBonus(112) / 20)
+                ) / 100
+            )
+        )
+    t[e] = i
+    if Dungon() == 2:
+        t = cache.DNSM.TotStatSkMAP
+        t[e] = cache.DNSM.TotStatSkMAP[e]
+            / max(10 - DungeonStat("PartySize"), 2)
+    elif Dungon() == 3:
+        t = cache.DNSM.TotStatSkMAP
+        t[e] = cache.DNSM.TotStatSkMAP[e] / 7
+else:
+    t = cache.DNSM.TotStatSkMAP
+    i = 5.7 - (
+        min(
+            SkillStats("FishingEfficiency")
+            / (SkillStats("FishingEfficiency") + 300) * 1.7, 0.8
+        )
+        + min(
+            SkillStats("FishingEfficiency")
+            / (SkillStats("FishingEfficiency") + 1000) * 2, 1.7
+        )
+    )
+    i = max(
+        i
+        - (
+            0.2 * pow(
+                save.ItemDefinitionsGET[str(save.EquipmentOrder[1][2])].Speed, 1.3
+            )
+            + 0.9 * pow(save.Lv0[4], 0.5) / (pow(save.Lv0[4], 0.5) + 250)
+            + 0.6 * save.Lv0[4] / (save.Lv0[4] + 40)
+        ), 0.57
+    )
+        * (
+            15
+            / (
+                1
+                + (
+                    TotalFoodBonuses("FishingSpeedBoosts")
+                    + FishingToolkit("SPEED")
+                    + CardBonus(45 = +{% Fishing Speed)
+                    + Talent(1, 637 = ACTION FRENZY)
+                    + EtcBonus("61" = % ALL SKILL SPEED)
+                    + round(MainframeBonus(112) / 20)
+                ) / 100
+            )
+        )
+    t[e] = i
+    if Dungon() == 2:
+        t = cache.DNSM.TotStatSkMAP
+        t[e] = cache.DNSM.TotStatSkMAP[e]
+            / max(10 - DungeonStat("PartySize"), 2)
+return cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `CardBonus`, `DungeonStat`, `Dungon`, `EtcBonus`, `FishingToolkit`, `MainframeBonus`, `SkillStats`, `Talent`, `TotalFoodBonuses`  
+**Reads:** `DNSM`, `EquipmentOrder`, `ItemDefinitionsGET`, `Lv0`  
+
+**Follows on to:** [PartySize](DungeonStat.md#partysize), [SPEED](FishingToolkit.md#speed)
+
+### SmithingEfficiency
+
+```python
+1
+```
+
+### SmithingEXPmulti
+
+```python
+i = i, cache.DNSM.TotStatSkMAP[e]
+max(0.1, (1 + (Talent(1, 265 = FOCUSED SOUL)
+  + (StampBonus("SmithExp") + (Talent(1, 75 = HAPPY DUDE) + 25 * RiftStuff("RiftSkillBonus,1", 0))))
+  / 100) * (1 + (4 * RunCodeOfTypeXforThingY("CardLv", "ForgeA")
+  + 7 * RunCodeOfTypeXforThingY("CardLv", "ForgeB"))
+  / 100) * (1 + cache.DNSM.BoxRewards.SmithExp
+  / 100) + (SkillStats("AllSkillxpz")
+  + cache.DNSM.CalcTalentMAP[42][1])
+  / 100), cache.DNSM.TotStatSkMAP[e] = i, cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `RiftStuff`, `RunCodeOfTypeXforThingY`, `SkillStats`, `StampBonus`, `Talent`  
+**Reads:** `DNSM`  
+
+**Follows on to:** [AllSkillxpz](#allskillxpz)
+
+### SmithingSpecCraftPCT
+
+```python
+cache.DNSM.TotStatSkMAP[e] = Talent(1, 283 = GODLY CREATION), cache.DNSM.TotStatSkMAP[e]
+```
+
+**Uses:** `Talent`  
+**Reads:** `DNSM`  
 
 ### TownProdSpeedPCT
 

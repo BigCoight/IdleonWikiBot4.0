@@ -1,7 +1,9 @@
+import { GameText } from './gameText';
+
 export interface AchievementModel {
-    name: string,
+    name: GameText,
     quantity: number,
-    description: string,
-    rewards: string,
+    description: GameText,
+    rewards: GameText,
     world: string
 }

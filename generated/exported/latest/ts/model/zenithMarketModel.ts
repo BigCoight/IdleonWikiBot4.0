@@ -1,9 +1,11 @@
+import { GameText } from './gameText';
+
 export interface ZenithMarketModel {
-    name: string,
+    name: GameText,
     unlockCost: number,
     costExponent: number,
     maxLevel: number,
     bonusPerLevel: number,
     x1: number,
-    description: string
+    description: GameText
 }

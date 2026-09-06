@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { GuildTaskModel } from '../model/guildTaskModel';
 
 export class GuildTaskBase { constructor(public index: number, public data: GuildTaskModel) { } }
@@ -7,132 +8,132 @@ export class GuildTaskBase { constructor(public index: number, public data: Guil
 export const initGuildTaskRepo = () => {
     return [    
         new GuildTaskBase(0, <GuildTaskModel>{
-            "name": "Defeat Monsters",
+            "name": new GameText("Defeat_Monsters"),
             "quantity": 300,
             "guildPoints": 10
         }),
         new GuildTaskBase(1, <GuildTaskModel>{
-            "name": "W1 Daily Task",
+            "name": new GameText("W1_Daily_Task"),
             "quantity": 1,
             "guildPoints": 10
         }),
         new GuildTaskBase(2, <GuildTaskModel>{
-            "name": "W2 Daily Task",
+            "name": new GameText("W2_Daily_Task"),
             "quantity": 1,
             "guildPoints": 10
         }),
         new GuildTaskBase(3, <GuildTaskModel>{
-            "name": "Defeat any Boss",
+            "name": new GameText("Defeat_any_Boss"),
             "quantity": 20,
             "guildPoints": 30
         }),
         new GuildTaskBase(4, <GuildTaskModel>{
-            "name": "Claim 5+ Hour AFK gain",
+            "name": new GameText("Claim_5+_Hour_AFK_gain"),
             "quantity": 35,
             "guildPoints": 30
         }),
         new GuildTaskBase(5, <GuildTaskModel>{
-            "name": "Claim Guild Points",
+            "name": new GameText("Claim_Guild_Points"),
             "quantity": 250,
             "guildPoints": 30
         }),
         new GuildTaskBase(6, <GuildTaskModel>{
-            "name": "Choppin Minigame Score",
+            "name": new GameText("Choppin_Minigame_Score"),
             "quantity": 20,
             "guildPoints": 10
         }),
         new GuildTaskBase(7, <GuildTaskModel>{
-            "name": "Pick up Item Drops",
+            "name": new GameText("Pick_up_Item_Drops"),
             "quantity": 300,
             "guildPoints": 10
         }),
         new GuildTaskBase(8, <GuildTaskModel>{
-            "name": "Play W1 Colosseum",
+            "name": new GameText("Play_W1_Colosseum"),
             "quantity": 1,
             "guildPoints": 10
         }),
         new GuildTaskBase(9, <GuildTaskModel>{
-            "name": "Play W2 Colosseum",
+            "name": new GameText("Play_W2_Colosseum"),
             "quantity": 1,
             "guildPoints": 10
         }),
         new GuildTaskBase(10, <GuildTaskModel>{
-            "name": "Defeat a World Boss",
+            "name": new GameText("Defeat_a_World_Boss"),
             "quantity": 1,
             "guildPoints": 10
         }),
         new GuildTaskBase(11, <GuildTaskModel>{
-            "name": "Fishing Minigame Score",
+            "name": new GameText("Fishing_Minigame_Score"),
             "quantity": 4,
             "guildPoints": 10
         }),
         new GuildTaskBase(12, <GuildTaskModel>{
-            "name": "Sign Post Office Order",
+            "name": new GameText("Sign_Post_Office_Order"),
             "quantity": 1,
             "guildPoints": 10
         }),
         new GuildTaskBase(13, <GuildTaskModel>{
-            "name": "Catching Minigame Score",
+            "name": new GameText("Catching_Minigame_Score"),
             "quantity": 11,
             "guildPoints": 10
         }),
         new GuildTaskBase(14, <GuildTaskModel>{
-            "name": "Mining Minigame Score",
+            "name": new GameText("Mining_Minigame_Score"),
             "quantity": 5,
             "guildPoints": 10
         }),
         new GuildTaskBase(15, <GuildTaskModel>{
-            "name": "Play Party Dungeon",
+            "name": new GameText("Play_Party_Dungeon"),
             "quantity": 1,
             "guildPoints": 10
         }),
         new GuildTaskBase(16, <GuildTaskModel>{
-            "name": "Filler",
+            "name": new GameText("Filler"),
             "quantity": 15,
             "guildPoints": 10
         }),
         new GuildTaskBase(17, <GuildTaskModel>{
-            "name": "Filler",
+            "name": new GameText("Filler"),
             "quantity": 15,
             "guildPoints": 10
         }),
         new GuildTaskBase(18, <GuildTaskModel>{
-            "name": "Filler",
+            "name": new GameText("Filler"),
             "quantity": 15,
             "guildPoints": 10
         }),
         new GuildTaskBase(19, <GuildTaskModel>{
-            "name": "Filler",
+            "name": new GameText("Filler"),
             "quantity": 15,
             "guildPoints": 10
         }),
         new GuildTaskBase(20, <GuildTaskModel>{
-            "name": "Filler",
+            "name": new GameText("Filler"),
             "quantity": 15,
             "guildPoints": 10
         }),
         new GuildTaskBase(21, <GuildTaskModel>{
-            "name": "Collect Cards",
+            "name": new GameText("Collect_Cards"),
             "quantity": 25,
             "guildPoints": 30
         }),
         new GuildTaskBase(22, <GuildTaskModel>{
-            "name": "Defeat Crystal Mobs",
+            "name": new GameText("Defeat_Crystal_Mobs"),
             "quantity": 5,
             "guildPoints": 30
         }),
         new GuildTaskBase(23, <GuildTaskModel>{
-            "name": "Defeat a Chaotic Boss",
+            "name": new GameText("Defeat_a_Chaotic_Boss"),
             "quantity": 1,
             "guildPoints": 30
         }),
         new GuildTaskBase(24, <GuildTaskModel>{
-            "name": "Play Party Dungeons",
+            "name": new GameText("Play_Party_Dungeons"),
             "quantity": 4,
             "guildPoints": 30
         }),
         new GuildTaskBase(25, <GuildTaskModel>{
-            "name": "Filler",
+            "name": new GameText("Filler"),
             "quantity": 17,
             "guildPoints": 30
         })    

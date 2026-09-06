@@ -1,9 +1,11 @@
+import { GameText } from './gameText';
+
 export interface SushiModel {
     index: number,
-    name: string,
-    unlockDescription: string,
+    name: GameText,
+    unlockDescription: GameText,
     unlockBonus: number,
     knowledgeCategory?: number,
-    knowledgeLabel?: string,
+    knowledgeLabel?: GameText,
     knowledgeBase?: number
 }

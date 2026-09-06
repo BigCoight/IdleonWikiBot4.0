@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { KeychainBonusModel } from '../model/keychainBonusModel';
 import { KeychainBonusesModel } from '../model/keychainBonusesModel';
 
@@ -17,7 +18,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 5
                 }
             ],
-            "displayName": "Simple Key Chain"
+            "displayName": new GameText("Simple_Key_Chain")
         }),
         new KeychainBonusesBase(1, <KeychainBonusesModel>{
             "name": "EquipmentKeychain1",
@@ -29,7 +30,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 5
                 }
             ],
-            "displayName": "Leafy Chain"
+            "displayName": new GameText("Leafy_Chain")
         }),
         new KeychainBonusesBase(2, <KeychainBonusesModel>{
             "name": "EquipmentKeychain2",
@@ -41,7 +42,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 2
                 }
             ],
-            "displayName": "Red Sneaker Chain"
+            "displayName": new GameText("Red_Sneaker_Chain")
         }),
         new KeychainBonusesBase(3, <KeychainBonusesModel>{
             "name": "EquipmentKeychain3",
@@ -53,7 +54,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 20
                 }
             ],
-            "displayName": "Wartooth Chain"
+            "displayName": new GameText("Wartooth_Chain")
         }),
         new KeychainBonusesBase(4, <KeychainBonusesModel>{
             "name": "EquipmentKeychain4",
@@ -65,7 +66,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 10
                 }
             ],
-            "displayName": "8 Ball Chain"
+            "displayName": new GameText("8_Ball_Chain")
         }),
         new KeychainBonusesBase(5, <KeychainBonusesModel>{
             "name": "EquipmentKeychain5",
@@ -77,7 +78,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 10
                 }
             ],
-            "displayName": "Piggy Chain"
+            "displayName": new GameText("Piggy_Chain")
         }),
         new KeychainBonusesBase(6, <KeychainBonusesModel>{
             "name": "EquipmentKeychain6",
@@ -95,7 +96,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 6
                 }
             ],
-            "displayName": "Dumbphone Chain"
+            "displayName": new GameText("Dumbphone_Chain")
         }),
         new KeychainBonusesBase(7, <KeychainBonusesModel>{
             "name": "EquipmentKeychain7",
@@ -113,7 +114,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 6
                 }
             ],
-            "displayName": "Horn Chain"
+            "displayName": new GameText("Horn_Chain")
         }),
         new KeychainBonusesBase(8, <KeychainBonusesModel>{
             "name": "EquipmentKeychain8",
@@ -125,7 +126,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 4
                 }
             ],
-            "displayName": "Rustic Key Chain"
+            "displayName": new GameText("Rustic_Key_Chain")
         }),
         new KeychainBonusesBase(9, <KeychainBonusesModel>{
             "name": "EquipmentKeychain9",
@@ -137,7 +138,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 20
                 }
             ],
-            "displayName": "Taco Chain"
+            "displayName": new GameText("Taco_Chain")
         }),
         new KeychainBonusesBase(10, <KeychainBonusesModel>{
             "name": "EquipmentKeychain10",
@@ -149,7 +150,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 3
                 }
             ],
-            "displayName": "Cactus Chain"
+            "displayName": new GameText("Cactus_Chain")
         }),
         new KeychainBonusesBase(11, <KeychainBonusesModel>{
             "name": "EquipmentKeychain11",
@@ -161,7 +162,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 8
                 }
             ],
-            "displayName": "Relic Chain"
+            "displayName": new GameText("Relic_Chain")
         }),
         new KeychainBonusesBase(12, <KeychainBonusesModel>{
             "name": "EquipmentKeychain12",
@@ -173,7 +174,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 6
                 }
             ],
-            "displayName": "Balloon Dog Chain"
+            "displayName": new GameText("Balloon_Dog_Chain")
         }),
         new KeychainBonusesBase(13, <KeychainBonusesModel>{
             "name": "EquipmentKeychain13",
@@ -185,7 +186,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 3
                 }
             ],
-            "displayName": "Frozen Tart Chain"
+            "displayName": new GameText("Frozen_Tart_Chain")
         }),
         new KeychainBonusesBase(14, <KeychainBonusesModel>{
             "name": "EquipmentKeychain14",
@@ -197,7 +198,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 20
                 }
             ],
-            "displayName": "Whatamelon Chain"
+            "displayName": new GameText("Whatamelon_Chain")
         }),
         new KeychainBonusesBase(15, <KeychainBonusesModel>{
             "name": "EquipmentKeychain15",
@@ -209,7 +210,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 10
                 }
             ],
-            "displayName": "9 Ball Chain"
+            "displayName": new GameText("9_Ball_Chain")
         }),
         new KeychainBonusesBase(16, <KeychainBonusesModel>{
             "name": "EquipmentKeychain16",
@@ -221,7 +222,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 12
                 }
             ],
-            "displayName": "Pincer Hand Chain"
+            "displayName": new GameText("Pincer_Hand_Chain")
         }),
         new KeychainBonusesBase(17, <KeychainBonusesModel>{
             "name": "EquipmentKeychain17",
@@ -233,7 +234,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 8
                 }
             ],
-            "displayName": "Gilded Key Chain"
+            "displayName": new GameText("Gilded_Key_Chain")
         }),
         new KeychainBonusesBase(18, <KeychainBonusesModel>{
             "name": "EquipmentKeychain18",
@@ -251,7 +252,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 6
                 }
             ],
-            "displayName": "Sushi Chain"
+            "displayName": new GameText("Sushi_Chain")
         }),
         new KeychainBonusesBase(19, <KeychainBonusesModel>{
             "name": "EquipmentKeychain19",
@@ -263,7 +264,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 5
                 }
             ],
-            "displayName": "Time Candy Chain"
+            "displayName": new GameText("Time_Candy_Chain")
         }),
         new KeychainBonusesBase(20, <KeychainBonusesModel>{
             "name": "EquipmentKeychain20",
@@ -275,7 +276,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 7
                 }
             ],
-            "displayName": "Star Blobulyte Galaxy Chain"
+            "displayName": new GameText("Star_Blobulyte|Galaxy_Chain")
         }),
         new KeychainBonusesBase(21, <KeychainBonusesModel>{
             "name": "EquipmentKeychain21",
@@ -293,7 +294,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 6
                 }
             ],
-            "displayName": "Mmm Donut Chain"
+            "displayName": new GameText("Mmm_Donut_Chain")
         }),
         new KeychainBonusesBase(22, <KeychainBonusesModel>{
             "name": "EquipmentKeychain22",
@@ -305,7 +306,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 6
                 }
             ],
-            "displayName": "Negative 7 Chain"
+            "displayName": new GameText("Negative_7_Chain")
         }),
         new KeychainBonusesBase(23, <KeychainBonusesModel>{
             "name": "EquipmentKeychain23",
@@ -317,7 +318,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 2
                 }
             ],
-            "displayName": "Diamond Honker Chain"
+            "displayName": new GameText("Diamond_Honker|Chain")
         }),
         new KeychainBonusesBase(24, <KeychainBonusesModel>{
             "name": "EquipmentKeychain24",
@@ -329,7 +330,7 @@ export const initKeychainBonusRepo = () => {
                     "lvl3": 4
                 }
             ],
-            "displayName": "BobGoldPickle Chain"
+            "displayName": new GameText("BobGoldPickle|Chain")
         })    
 ]
 }

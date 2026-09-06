@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface RiftTaskModel {
     id: number,
-    description: string,
+    description: GameText,
     requirement: number,
     levels: number[]
 }

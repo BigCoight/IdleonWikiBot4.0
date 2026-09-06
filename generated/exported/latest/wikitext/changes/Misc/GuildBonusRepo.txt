@@ -1,0 +1,98 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Guild Bonus}}
+{{patchnote/bold|Guild Gifts|0}}
+{{patchnote|Scaling| |approaches 700, half of it at level 100 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|700|(no such field)|1}}
+{{patchnote|x2|100|(no such field)|1}}
+{{patchnote/bold|Stat Runes|0}}
+{{patchnote|Scaling| |approaches 40, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|40|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Rucksack|0}}
+{{patchnote|Scaling| |approaches 70, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|70|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Power of Pow|0}}
+{{patchnote|Scaling| |approaches 10, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|10|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|REM Fighting|0}}
+{{patchnote|Scaling| |approaches 10, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|10|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Make or Break|0}}
+{{patchnote|Scaling| |approaches 30, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|30|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Multi Tool|0}}
+{{patchnote|Scaling| |approaches 30, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|30|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Sleepy Skiller|0}}
+{{patchnote|Scaling| |approaches 10, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|10|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Coin Supercharger|0}}
+{{patchnote|Scaling| |approaches 20, half of it at level 20 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|20|(no such field)|1}}
+{{patchnote|x2|20|(no such field)|1}}
+{{patchnote/bold|Bonus GP for small guilds|0}}
+{{patchnote|Scaling| |approaches 200, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|200|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Gold Charm|0}}
+{{patchnote|Scaling| |approaches 40, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|40|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Star Dazzle|0}}
+{{patchnote|Scaling| |approaches 120, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|120|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|C2 Card Spotter|0}}
+{{patchnote|Scaling| |approaches 60, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|60|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Bestone|0}}
+{{patchnote|Scaling| |approaches 16, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|16|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Skilley Skillet|0}}
+{{patchnote|Scaling| |approaches 30, half of it at level 120 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|30|(no such field)|1}}
+{{patchnote|x2|120|(no such field)|1}}
+{{patchnote/bold|Craps|0}}
+{{patchnote|Scaling| |approaches 28, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|28|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Anotha One|0}}
+{{patchnote|Scaling| |approaches 26, half of it at level 50 (decay)|1}}
+{{patchnote|Func|decay|(no such field)|1}}
+{{patchnote|x1|26|(no such field)|1}}
+{{patchnote|x2|50|(no such field)|1}}
+{{patchnote/bold|Wait A Minute|0}}
+{{patchnote|Scaling| |1 per level (add)|1}}
+{{patchnote|Func|add|(no such field)|1}}
+{{patchnote|x1|1|(no such field)|1}}
+{{patchnote|x2|0|(no such field)|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

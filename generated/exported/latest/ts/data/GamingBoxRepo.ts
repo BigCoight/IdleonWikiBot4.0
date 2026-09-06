@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { GamingBoxModel } from '../model/gamingBoxModel';
 
 export class GamingBoxBase { constructor(public index: number, public data: GamingBoxModel) { } }
@@ -7,7 +8,7 @@ export class GamingBoxBase { constructor(public index: number, public data: Gami
 export const initGamingBoxRepo = () => {
     return [    
         new GamingBoxBase(0, <GamingBoxModel>{
-            "name": "Half Opened Box",
+            "name": new GameText("Half_Opened_Box"),
             "costA": 2,
             "costB": 5,
             "drawX": 43,
@@ -16,14 +17,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 78,
             "clipboardWidth": 222,
             "clipboardHeight": 88,
-            "desc": "Contains a metal item that has a tendency to sprinkle water",
+            "desc": new GameText("Contains_a_metal_item_that_has_a_tendency_to_sprinkle_water"),
             "itemX": 43,
             "itemY": 137,
             "backgroundX": 171,
             "backgroundY": 68
         }),
         new GamingBoxBase(1, <GamingBoxModel>{
-            "name": "Spaded Box",
+            "name": new GameText("Spaded_Box"),
             "costA": 3,
             "costB": 6,
             "drawX": 247,
@@ -32,14 +33,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 53,
             "clipboardWidth": 211,
             "clipboardHeight": 122,
-            "desc": "Contains an item capable of creating absolutely nothing",
+            "desc": new GameText("Contains_an_item_capable_of_creating_absolutely_nothing"),
             "itemX": 282,
             "itemY": 254,
             "backgroundX": 49,
             "backgroundY": 70
         }),
         new GamingBoxBase(2, <GamingBoxModel>{
-            "name": "Animal Box",
+            "name": new GameText("Animal_Box"),
             "costA": 5,
             "costB": 8,
             "drawX": 506,
@@ -48,14 +49,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 56,
             "clipboardWidth": 212,
             "clipboardHeight": 225,
-            "desc": "Contains the only animal who will be attending Saw Con 2027",
+            "desc": new GameText("Contains_the_only_animal_who_will_be_attending_Saw_Con_2027"),
             "itemX": 524,
             "itemY": 305,
             "backgroundX": 355,
             "backgroundY": 92
         }),
         new GamingBoxBase(3, <GamingBoxModel>{
-            "name": "Oceanside Package",
+            "name": new GameText("Oceanside_Package"),
             "costA": 1,
             "costB": 12,
             "drawX": 585,
@@ -64,14 +65,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 77,
             "clipboardWidth": 290,
             "clipboardHeight": 67,
-            "desc": "Contains something that makes a WoOOoosh noise when held to your ear",
+            "desc": new GameText("Contains_something_that_makes_a_WoOOoosh_noise_when_held_to_your_ear"),
             "itemX": 600,
             "itemY": 63,
             "backgroundX": 241,
             "backgroundY": 21
         }),
         new GamingBoxBase(4, <GamingBoxModel>{
-            "name": "Kitsune Container",
+            "name": new GameText("Kitsune_Container"),
             "costA": 15,
             "costB": 14,
             "drawX": 45,
@@ -80,14 +81,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 78,
             "clipboardWidth": 101,
             "clipboardHeight": 123,
-            "desc": "Contains a cat, or a hat, or a bat, or a rat, but yeah most likely a cat",
+            "desc": new GameText("Contains_a_cat,_or_a_hat,_or_a_bat,_or_a_rat,_but_yeah_most_likely_a_cat"),
             "itemX": 61,
             "itemY": 269,
             "backgroundX": 163,
             "backgroundY": 178
         }),
         new GamingBoxBase(5, <GamingBoxModel>{
-            "name": "Organic Box",
+            "name": new GameText("Organic_Box"),
             "costA": 80,
             "costB": 17,
             "drawX": 149,
@@ -96,14 +97,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 75,
             "clipboardWidth": 295,
             "clipboardHeight": 223,
-            "desc": "Contains a living piece of history that dates back generations",
+            "desc": new GameText("Contains_a_living_piece_of_history_that_dates_back_generations"),
             "itemX": 165,
             "itemY": 314,
             "backgroundX": 282,
             "backgroundY": 180
         }),
         new GamingBoxBase(6, <GamingBoxModel>{
-            "name": "Console Box",
+            "name": new GameText("Console_Box"),
             "costA": 375,
             "costB": 21,
             "drawX": 582,
@@ -112,14 +113,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 85,
             "clipboardWidth": 284,
             "clipboardHeight": 165,
-            "desc": "Contains the true game within the game within the game",
+            "desc": new GameText("Contains_the_true_game_within_the_game_within_the_game"),
             "itemX": 617,
             "itemY": 258,
             "backgroundX": 254,
             "backgroundY": 178
         }),
         new GamingBoxBase(7, <GamingBoxModel>{
-            "name": "Tall Slimy Package",
+            "name": new GameText("Tall_Slimy_Package"),
             "costA": 611,
             "costB": 27,
             "drawX": 274,
@@ -128,14 +129,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 120,
             "clipboardWidth": 350,
             "clipboardHeight": 74,
-            "desc": "Contains a most vile, slimy, infuriatingly random creature...",
+            "desc": new GameText("Contains_a_most_vile,_slimy,_infuriatingly_random_creature..."),
             "itemX": 285,
             "itemY": 128,
             "backgroundX": 292,
             "backgroundY": 174
         }),
         new GamingBoxBase(8, <GamingBoxModel>{
-            "name": "Royalty Box",
+            "name": new GameText("Royalty_Box"),
             "costA": 1,
             "costB": 50,
             "drawX": 409,
@@ -144,14 +145,14 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 58,
             "clipboardWidth": 114,
             "clipboardHeight": 243,
-            "desc": "Contains the one and only rodent to rule them all.",
+            "desc": new GameText("Contains_the_one_and_only_rodent_to_rule_them_all."),
             "itemX": 409,
             "itemY": 290,
             "backgroundX": 280,
             "backgroundY": 70
         }),
         new GamingBoxBase(9, <GamingBoxModel>{
-            "name": "Empty Box",
+            "name": new GameText("Empty_Box"),
             "costA": 99,
             "costB": 60,
             "drawX": 421,
@@ -160,7 +161,7 @@ export const initGamingBoxRepo = () => {
             "clickHeight": 90,
             "clipboardWidth": 124,
             "clipboardHeight": 93,
-            "desc": "Contains something invisible with no weight... Yea there's nothing in here.",
+            "desc": new GameText("Contains_something_invisible_with_no_weight..._Yea_there's_nothing_in_here."),
             "itemX": 20,
             "itemY": 1,
             "backgroundX": 198,

@@ -1,4 +1,5 @@
 import { CaptainBonusModel } from '../model/captainBonusModel';
+import { GameText } from '../model/gameText';
 
 export class CaptainBonusBase { constructor(public index: number, public data: CaptainBonusModel) { } }
 
@@ -10,31 +11,31 @@ export const initCaptainBonusRepo = () => {
             "min": 10,
             "max": 60,
             "filler": 0,
-            "bonus": "+{% Boat Speed"
+            "bonus": new GameText("+{%_Boat_Speed")
         }),
         new CaptainBonusBase(1, <CaptainBonusModel>{
             "min": 30,
             "max": 100,
             "filler": 0,
-            "bonus": "+{% Loot Value"
+            "bonus": new GameText("+{%_Loot_Value")
         }),
         new CaptainBonusBase(2, <CaptainBonusModel>{
             "min": 30,
             "max": 100,
             "filler": 0,
-            "bonus": "+{% Cloud Discover Rate"
+            "bonus": new GameText("+{%_Cloud_Discover_Rate")
         }),
         new CaptainBonusBase(3, <CaptainBonusModel>{
             "min": 10,
             "max": 50,
             "filler": 0,
-            "bonus": "+{% Artifact Find Chance"
+            "bonus": new GameText("+{%_Artifact_Find_Chance")
         }),
         new CaptainBonusBase(4, <CaptainBonusModel>{
             "min": 10,
             "max": 40,
             "filler": 0,
-            "bonus": "+{% Rare Chest Chance"
+            "bonus": new GameText("+{%_Rare_Chest_Chance")
         })    
 ]
 }

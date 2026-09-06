@@ -1,4 +1,5 @@
 import { EmperorBonusModel } from '../model/emperorBonusModel';
+import { GameText } from '../model/gameText';
 
 export class EmperorBonusBase { constructor(public index: number, public data: EmperorBonusModel) { } }
 
@@ -8,7 +9,7 @@ export const initEmperorBonusRepo = () => {
     return [    
         new EmperorBonusBase(0, <EmperorBonusModel>{
             "id": 0,
-            "bonus": "}x Ninja Stealth",
+            "bonus": new GameText("}x_Ninja_Stealth"),
             "value": 30,
             "awardedAt": [
                 0,
@@ -24,7 +25,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(1, <EmperorBonusModel>{
             "id": 1,
-            "bonus": "}x Deathbringer Extra Bones",
+            "bonus": new GameText("}x_Deathbringer_Extra_Bones"),
             "value": 5,
             "awardedAt": [
                 1,
@@ -38,7 +39,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(2, <EmperorBonusModel>{
             "id": 2,
-            "bonus": "$% cheaper Farming Upgrades",
+            "bonus": new GameText("$%_cheaper_Farming_Upgrades"),
             "value": 20,
             "awardedAt": [
                 3,
@@ -52,7 +53,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(3, <EmperorBonusModel>{
             "id": 3,
-            "bonus": "+{ Opals",
+            "bonus": new GameText("+{_Opals"),
             "value": 1,
             "awardedAt": [
                 9,
@@ -61,7 +62,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(4, <EmperorBonusModel>{
             "id": 4,
-            "bonus": "}x Windwalker Extra Dust",
+            "bonus": new GameText("}x_Windwalker_Extra_Dust"),
             "value": 5,
             "awardedAt": [
                 5,
@@ -75,7 +76,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(5, <EmperorBonusModel>{
             "id": 5,
-            "bonus": "+{% Equinox Bar Fill Rate",
+            "bonus": new GameText("+{%_Equinox_Bar_Fill_Rate"),
             "value": 15,
             "awardedAt": [
                 14,
@@ -86,7 +87,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(6, <EmperorBonusModel>{
             "id": 6,
-            "bonus": "}x Arcane Cultist Extra Tachyons",
+            "bonus": new GameText("}x_Arcane_Cultist_Extra_Tachyons"),
             "value": 5,
             "awardedAt": [
                 20,
@@ -96,7 +97,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(7, <EmperorBonusModel>{
             "id": 7,
-            "bonus": "}x Gaming Bit gain",
+            "bonus": new GameText("}x_Gaming_Bit_gain"),
             "value": 50,
             "awardedAt": [
                 24,
@@ -107,7 +108,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(8, <EmperorBonusModel>{
             "id": 8,
-            "bonus": "}x Summoning Winner Bonuses",
+            "bonus": new GameText("}x_Summoning_Winner_Bonuses"),
             "value": 1,
             "awardedAt": [
                 31
@@ -115,7 +116,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(9, <EmperorBonusModel>{
             "id": 9,
-            "bonus": "+{% something World 7ish",
+            "bonus": new GameText("+{%_something_World_7ish"),
             "value": 5,
             "awardedAt": [
                 35
@@ -123,7 +124,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(10, <EmperorBonusModel>{
             "id": 10,
-            "bonus": "+{% something World 7ish",
+            "bonus": new GameText("+{%_something_World_7ish"),
             "value": 5,
             "awardedAt": [
                 39
@@ -131,7 +132,7 @@ export const initEmperorBonusRepo = () => {
         }),
         new EmperorBonusBase(11, <EmperorBonusModel>{
             "id": 11,
-            "bonus": "+{% Drop Rate",
+            "bonus": new GameText("+{%_Drop_Rate"),
             "value": 10,
             "awardedAt": [
                 30,

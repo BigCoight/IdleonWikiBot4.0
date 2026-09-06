@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface MarketInfoModel {
-    name: string,
-    bonus: string,
+    name: GameText,
+    bonus: GameText,
     cropId: number,
     cropIdIncrement: number,
     cost: number,

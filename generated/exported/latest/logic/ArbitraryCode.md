@@ -1,6 +1,6 @@
 # ArbitraryCode
 
-24 rules, rewritten from the game bundle.
+31 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -8,13 +8,18 @@
 
 - [AddChatMessage](#addchatmessage)
 - [AddNewPlayer](#addnewplayer)
+- [AllStat](#allstat)
+- [AllStatPCT](#allstatpct)
 - [AtkCooldownDEC](#atkcooldowndec)
 - [CardChanceDaily](#cardchancedaily)
 - [CardChanceMulti](#cardchancemulti)
+- [CatchProwess](#catchprowess)
 - [ChangeExistingPlayer](#changeexistingplayer)
+- [ChopProwess](#chopprowess)
 - [CrystalEmbiggener](#crystalembiggener)
 - [CrystalSpawn](#crystalspawn)
 - [CrystalSpawnCAP](#crystalspawncap)
+- [FishProwess](#fishprowess)
 - [FoodNOTconsume](#foodnotconsume)
 - [GiantMob](#giantmob)
 - [HitChancePCT](#hitchancepct)
@@ -22,6 +27,7 @@
 - [KillPerKill](#killperkill)
 - [LevelReqPortals](#levelreqportals)
 - [MakeNewPlayerMap](#makenewplayermap)
+- [MiningProwess](#miningprowess)
 - [MonsterCash](#monstercash)
 - [PctMPperSec](#pctmppersec)
 - [PlayerMoveMapsYOU](#playermovemapsyou)
@@ -30,6 +36,7 @@
 - [ShowOffscreenPortals](#showoffscreenportals)
 - [StatueOnyxOwned](#statueonyxowned)
 - [StatueZenithOwned](#statuezenithowned)
+- [TotalQuestsComplete](#totalquestscomplete)
 
 ---
 
@@ -410,6 +417,53 @@ return 1
 
 **Reads:** `DummyList`, `DummyText`, `NodeLength`, `NodeNeighbors`, `NodeX`, `NodeY`, `OtherPlayers`, `PlayerMoveMaps`, `UserInfo`, `dummyMonsterNODE`  
 
+### AllStat
+
+```python
+floor(
+    cache.DNSM.BoxRewards["20a"]
+    + MealBonus("Stat")
+    + GuildBonuses(1 = Stat Runes)
+)
+```
+
+**Uses:** `GuildBonuses`, `MealBonus`  
+**Reads:** `DNSM`  
+
+### AllStatPCT
+
+```python
+0.1
+    * floor(
+        10
+        * (
+            cache.DNSM.AlchVials.AllStatPCT
+            + 15 * Companions(0 = King Doot) * Holes("CosmoBonusQTY", 2, 0)
+            + MainframeBonus(104)
+            + StampBonus("AllStatPct")
+            + CardBonus(82 = +{% All Stat)
+            + Summoning("WinBonus", 18, 0)
+            + cache.DNSM.FamBonusQTYs[72]
+            + Sailing("ArtifactBonus", 28, 0)
+            + GoldFoodBonuses("AllStatz")
+            + AchieveStatus(309 = Seaworthy Captain)
+            + min(
+                15,
+                getLOG(save.OptionsListAccount[172])
+                * Talent(1, 653 = DUMMY THICC STATS)
+            )
+            + AchieveStatus(362 = Science Post Doc)
+            + 10 * floor((98 + save.OptionsListAccount[232]) / 100)
+            + FarmingStuffs("LankRankUpgBonus", 19, 0)
+            + Summoning("VotingBonusz", 2, 0)
+            + GetSetBonus("MARBIGLASS_SET", "Bonus", 0, 0)
+        )
+    )
+```
+
+**Uses:** `AchieveStatus`, `CardBonus`, `Companions`, `FarmingStuffs`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `MainframeBonus`, `Sailing`, `StampBonus`, `Summoning`, `Talent`, `getLOG`  
+**Reads:** `DNSM`, `OptionsListAccount`  
+
 ### AtkCooldownDEC
 
 ```python
@@ -468,6 +522,17 @@ return cache.DNSM.CCdal3DN
 ```
 
 **Uses:** `CardBonus`, `EtcBonus`, `GetBribeBonus`, `GuildBonuses`, `StampBonus`, `Talent`  
+**Reads:** `DNSM`  
+
+### CatchProwess
+
+```python
+cache.DNSM.BoxRewards.CatchProw / 100 * 0.1
+    / (
+        cache.DNSM.BoxRewards.CatchProw / 100 + 10
+    ) + cache.DNSM.ProwessALL
+```
+
 **Reads:** `DNSM`  
 
 ### ChangeExistingPlayer
@@ -535,6 +600,17 @@ return 1
 **Uses:** `push`  
 **Reads:** `CustomLists`, `DummyList`, `DummyNumber`, `ItemDefinitionsGET`, `NodeLength`, `NodeNeighbors`, `NodeX`, `OtherPlayers`, `PlayerMoveMaps`, `UserInfo`, `dummyMonsterNODE`  
 
+### ChopProwess
+
+```python
+cache.DNSM.BoxRewards.ChopProw / 100 * 0.1
+    / (
+        cache.DNSM.BoxRewards.ChopProw / 100 + 10
+    ) + cache.DNSM.ProwessALL
+```
+
+**Reads:** `DNSM`  
+
 ### CrystalEmbiggener
 
 ```python
@@ -578,6 +654,17 @@ max(
 ```python
 0.1
 ```
+
+### FishProwess
+
+```python
+cache.DNSM.BoxRewards.FishProw / 100 * 0.1
+    / (
+        cache.DNSM.BoxRewards.FishProw / 100 + 10
+    ) + cache.DNSM.ProwessALL
+```
+
+**Reads:** `DNSM`  
 
 ### FoodNOTconsume
 
@@ -796,6 +883,8 @@ return if RunCodeOfTypeXforThingY("OverkillStuffs", "3") == 1
 **Uses:** `Bubbastuff`, `Companions`, `Divinity`, `EtcBonus`, `FarmingStuffs`, `MainframeBonus`, `Ninja`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Spelunk`, `Summoning`, `Talent`, `Thingies`, `TotalStats`, `WorkbenchStuff`, `indexOf`, `prayersReal`  
 **Reads:** `CurrentMap`, `DNSM`, `GetPlayersUsernames`, `UserInfo`  
 
+**Follows on to:** [AGI](TotalStats.md#agi), [STR](TotalStats.md#str), [WIS](TotalStats.md#wis)
+
 **Engine residue:** `index-search`
 
 ### LevelReqPortals
@@ -820,6 +909,17 @@ return 1
 Engine.engine.gameAttributes.OtherPlayers = new StringMap()
 return 1
 ```
+
+### MiningProwess
+
+```python
+cache.DNSM.BoxRewards.MinProw / 100 * 0.1
+    / (
+        cache.DNSM.BoxRewards.MinProw / 100 + 10
+    ) + cache.DNSM.ProwessALL
+```
+
+**Reads:** `DNSM`  
 
 ### MonsterCash
 
@@ -930,6 +1030,8 @@ return 1
 
 **Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `Breeding`, `CardBonus`, `Companions`, `Divinity`, `EtcBonus`, `FarmingStuffs`, `FlurboShop`, `GetSetBonus`, `GoldFoodBonuses`, `GuildBonuses`, `Holes`, `MainframeBonus`, `MealBonus`, `Ninja`, `ResearchStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Stuff2`, `Summoning`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `getLOG`, `getbonus2`, `prayersReal`  
 **Reads:** `BundlesReceived`, `CurrentMap`, `DNSM`, `OptionsListAccount`  
+
+**Follows on to:** [AGI](TotalStats.md#agi), [STR](TotalStats.md#str), [WIS](TotalStats.md#wis)
 
 ### PctMPperSec
 
@@ -1088,3 +1190,13 @@ return cache.DNSM.StatueZenithOwned
 ```
 
 **Reads:** `DNSM`, `OptionsListAccount`, `StatueG`  
+
+### TotalQuestsComplete
+
+```python
+(if cache.DNSM.TomeQTY is set then cache.DNSM.TomeQTY[4] else if null != save.PixelHelperActor[1].ActorEvents_116._GeneralINFO then len(save.PixelHelperActor[1].ActorEvents_116._GeneralINFO[12]) else 0)
+```
+
+**Reads:** `DNSM`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`

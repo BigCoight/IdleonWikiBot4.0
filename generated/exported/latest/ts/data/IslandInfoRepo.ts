@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { IslandInfoModel } from '../model/islandInfoModel';
 
 export class IslandInfoBase { constructor(public index: number, public data: IslandInfoModel) { } }
@@ -13,8 +14,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 10,
-            "x1": "1.2",
-            "position": "0,0",
+            "x1": new GameText("1.2"),
+            "position": new GameText("0,0"),
             "expPerTrip": 2,
             "artifacts": 4
         }),
@@ -25,8 +26,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 200,
-            "x1": "3.5",
-            "position": "43,304",
+            "x1": new GameText("3.5"),
+            "position": new GameText("43,304"),
             "expPerTrip": 6,
             "artifacts": 3
         }),
@@ -37,8 +38,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 800,
-            "x1": "4.6.3",
-            "position": "398,206",
+            "x1": new GameText("4.6.3"),
+            "position": new GameText("398,206"),
             "expPerTrip": 10,
             "artifacts": 2
         }),
@@ -49,8 +50,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 6000,
-            "x1": "5",
-            "position": "271,340",
+            "x1": new GameText("5"),
+            "position": new GameText("271,340"),
             "expPerTrip": 20,
             "artifacts": 3
         }),
@@ -61,8 +62,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 30000,
-            "x1": "1",
-            "position": "426,69",
+            "x1": new GameText("1"),
+            "position": new GameText("426,69"),
             "expPerTrip": 30,
             "artifacts": 3
         }),
@@ -73,8 +74,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 120000,
-            "x1": "7",
-            "position": "190,426",
+            "x1": new GameText("7"),
+            "position": new GameText("190,426"),
             "expPerTrip": 55,
             "artifacts": 2
         }),
@@ -85,8 +86,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 400000,
-            "x1": "7.8",
-            "position": "479,309",
+            "x1": new GameText("7.8"),
+            "position": new GameText("479,309"),
             "expPerTrip": 85,
             "artifacts": 2
         }),
@@ -97,8 +98,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 2000000,
-            "x1": "10",
-            "position": "379,404",
+            "x1": new GameText("10"),
+            "position": new GameText("379,404"),
             "expPerTrip": 150,
             "artifacts": 2
         }),
@@ -109,8 +110,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 8000000,
-            "x1": "9.11",
-            "position": "625,219",
+            "x1": new GameText("9.11"),
+            "position": new GameText("625,219"),
             "expPerTrip": 300,
             "artifacts": 1
         }),
@@ -121,8 +122,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 30000000,
-            "x1": "12",
-            "position": "635,113",
+            "x1": new GameText("12"),
+            "position": new GameText("635,113"),
             "expPerTrip": 600,
             "artifacts": 2
         }),
@@ -133,8 +134,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 60000000,
-            "x1": "1",
-            "position": "542,426",
+            "x1": new GameText("1"),
+            "position": new GameText("542,426"),
             "expPerTrip": 900,
             "artifacts": 1
         }),
@@ -145,8 +146,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 120000000,
-            "x1": "1",
-            "position": "645,354",
+            "x1": new GameText("1"),
+            "position": new GameText("645,354"),
             "expPerTrip": 1500,
             "artifacts": 1
         }),
@@ -157,8 +158,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 400000000,
-            "x1": "13",
-            "position": "826,74",
+            "x1": new GameText("13"),
+            "position": new GameText("826,74"),
             "expPerTrip": 3000,
             "artifacts": 1
         }),
@@ -169,8 +170,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 1200000000,
-            "x1": "14",
-            "position": "840,243",
+            "x1": new GameText("14"),
+            "position": new GameText("840,243"),
             "expPerTrip": 5000,
             "artifacts": 2
         }),
@@ -181,8 +182,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 2000000000,
-            "x1": "1",
-            "position": "764,426",
+            "x1": new GameText("1"),
+            "position": new GameText("764,426"),
             "expPerTrip": 10000,
             "artifacts": 1
         }),
@@ -193,8 +194,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 2000000000,
-            "x1": "1",
-            "position": "764,426",
+            "x1": new GameText("1"),
+            "position": new GameText("764,426"),
             "expPerTrip": 100000,
             "artifacts": 4
         }),
@@ -205,8 +206,8 @@ export const initIslandInfoRepo = () => {
             "relic2": -1,
             "relic3": -1,
             "unlockQuantity": 2000000000,
-            "x1": "1",
-            "position": "764,426",
+            "x1": new GameText("1"),
+            "position": new GameText("764,426"),
             "expPerTrip": 250000,
             "artifacts": 4
         })    

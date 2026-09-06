@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface DungeonEnhancementModel {
-    effect: string,
+    effect: GameText,
     minimum: number,
     maximum: number,
     tier?: number

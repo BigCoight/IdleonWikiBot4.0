@@ -1,4 +1,6 @@
+import { GameText } from './gameText';
+
 export interface BonusMapModel {
     id: number,
-    bonus: string
+    bonus: GameText
 }

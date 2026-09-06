@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { MonsterModel } from '../model/monsterModel';
 
 export class MonsterBase { constructor(public index: number, public data: MonsterModel) { } }
@@ -8,7 +9,7 @@ export const initMonsterRepo = () => {
     return [    
         new MonsterBase(0, <MonsterModel>{
             "internalName": "ForgeA",
-            "name": "Fire Forge",
+            "name": new GameText("Fire_Forge"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -32,7 +33,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(1, <MonsterModel>{
             "internalName": "ForgeB",
-            "name": "Cinder Forge",
+            "name": new GameText("Cinder_Forge"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -56,7 +57,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(2, <MonsterModel>{
             "internalName": "Bandit_Bob",
-            "name": "Bandit Bob",
+            "name": new GameText("Bandit_Bob"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -80,7 +81,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(3, <MonsterModel>{
             "internalName": "SoulCard1",
-            "name": "Forest Soul",
+            "name": new GameText("Forest_Soul"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -104,7 +105,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(4, <MonsterModel>{
             "internalName": "SoulCard2",
-            "name": "Dune Soul",
+            "name": new GameText("Dune_Soul"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -128,7 +129,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(5, <MonsterModel>{
             "internalName": "SoulCard3",
-            "name": "Rooted Soul",
+            "name": new GameText("Rooted_Soul"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -152,7 +153,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(6, <MonsterModel>{
             "internalName": "SoulCard4",
-            "name": "Frigid Soul",
+            "name": new GameText("Frigid_Soul"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -176,7 +177,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(7, <MonsterModel>{
             "internalName": "SoulCard5",
-            "name": "Squishy Soul",
+            "name": new GameText("Squishy_Soul"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -200,7 +201,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(8, <MonsterModel>{
             "internalName": "SoulCard6",
-            "name": "Oozie Soul",
+            "name": new GameText("Oozie_Soul"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -224,7 +225,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(9, <MonsterModel>{
             "internalName": "SoulCard7",
-            "name": "Breezy Soul",
+            "name": new GameText("Breezy_Soul"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -248,7 +249,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(10, <MonsterModel>{
             "internalName": "SoulCard8",
-            "name": "Deepsea Soul",
+            "name": new GameText("Deepsea_Soul"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -272,7 +273,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(11, <MonsterModel>{
             "internalName": "CritterCard1",
-            "name": "Froge",
+            "name": new GameText("Froge"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -296,7 +297,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(12, <MonsterModel>{
             "internalName": "CritterCard2",
-            "name": "Crabbo",
+            "name": new GameText("Crabbo"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -320,7 +321,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(13, <MonsterModel>{
             "internalName": "CritterCard3",
-            "name": "Scorpie",
+            "name": new GameText("Scorpie"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -344,7 +345,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(14, <MonsterModel>{
             "internalName": "CritterCard4",
-            "name": "Mousey",
+            "name": new GameText("Mousey"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -368,7 +369,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(15, <MonsterModel>{
             "internalName": "CritterCard5",
-            "name": "Owlio",
+            "name": new GameText("Owlio"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -392,7 +393,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(16, <MonsterModel>{
             "internalName": "CritterCard6",
-            "name": "Pingy",
+            "name": new GameText("Pingy"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -416,7 +417,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(17, <MonsterModel>{
             "internalName": "CritterCard7",
-            "name": "Bunny",
+            "name": new GameText("Bunny"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -440,7 +441,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(18, <MonsterModel>{
             "internalName": "CritterCard8",
-            "name": "Dung Beat",
+            "name": new GameText("Dung_Beat"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -464,7 +465,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(19, <MonsterModel>{
             "internalName": "CritterCard9",
-            "name": "Honker",
+            "name": new GameText("Honker"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -488,7 +489,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(20, <MonsterModel>{
             "internalName": "CritterCard10",
-            "name": "Blobfish",
+            "name": new GameText("Blobfish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -512,7 +513,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(21, <MonsterModel>{
             "internalName": "CritterCard11",
-            "name": "Tuttle",
+            "name": new GameText("Tuttle"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -536,7 +537,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(22, <MonsterModel>{
             "internalName": "Cooking",
-            "name": "Cooking",
+            "name": new GameText("Cooking"),
             "afkType": "COOKING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -560,7 +561,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(23, <MonsterModel>{
             "internalName": "Laboratory",
-            "name": "Laboratory",
+            "name": new GameText("Laboratory"),
             "afkType": "LABORATORY",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -584,7 +585,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(24, <MonsterModel>{
             "internalName": "Divinity",
-            "name": "Divinity",
+            "name": new GameText("Divinity"),
             "afkType": "DIVINITY",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -608,7 +609,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(25, <MonsterModel>{
             "internalName": "riftAll",
-            "name": "The Rift",
+            "name": new GameText("The_Rift"),
             "afkType": "FIGHTING",
             "monsterFace": 75,
             "monsterOffsetX": 38,
@@ -632,7 +633,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(26, <MonsterModel>{
             "internalName": "rift1",
-            "name": "Rift Spooker",
+            "name": new GameText("Rift_Spooker"),
             "afkType": "FIGHTING",
             "monsterFace": 14,
             "monsterOffsetX": 38,
@@ -656,7 +657,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(27, <MonsterModel>{
             "internalName": "rift2",
-            "name": "Rift Slug",
+            "name": new GameText("Rift_Slug"),
             "afkType": "FIGHTING",
             "monsterFace": 14,
             "monsterOffsetX": 38,
@@ -680,7 +681,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(28, <MonsterModel>{
             "internalName": "rift3",
-            "name": "Rift Jocund",
+            "name": new GameText("Rift_Jocund"),
             "afkType": "FIGHTING",
             "monsterFace": 14,
             "monsterOffsetX": 38,
@@ -704,7 +705,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(29, <MonsterModel>{
             "internalName": "rift4",
-            "name": "Rift Hivemind",
+            "name": new GameText("Rift_Hivemind"),
             "afkType": "FIGHTING",
             "monsterFace": 14,
             "monsterOffsetX": 38,
@@ -728,7 +729,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(30, <MonsterModel>{
             "internalName": "rift5",
-            "name": "Rift Stalker",
+            "name": new GameText("Rift_Stalker"),
             "afkType": "FIGHTING",
             "monsterFace": 14,
             "monsterOffsetX": 38,
@@ -752,7 +753,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(31, <MonsterModel>{
             "internalName": "frogP",
-            "name": "Poisonic Frog",
+            "name": new GameText("Poisonic_Frog"),
             "afkType": "FIGHTING",
             "monsterFace": 14,
             "monsterOffsetX": 38,
@@ -776,7 +777,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(32, <MonsterModel>{
             "internalName": "frogNest",
-            "name": "Frog Nest",
+            "name": new GameText("Frog_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 13,
             "monsterOffsetX": 42,
@@ -800,7 +801,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(33, <MonsterModel>{
             "internalName": "frogD",
-            "name": "Globohopper",
+            "name": new GameText("Globohopper"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -824,7 +825,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(34, <MonsterModel>{
             "internalName": "frogY",
-            "name": "King Frog",
+            "name": new GameText("King_Frog"),
             "afkType": "FIGHTING",
             "monsterFace": 13,
             "monsterOffsetX": 42,
@@ -848,7 +849,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(35, <MonsterModel>{
             "internalName": "frogR",
-            "name": "Lava Slimer",
+            "name": new GameText("Lava_Slimer"),
             "afkType": "FIGHTING",
             "monsterFace": 13,
             "monsterOffsetX": 42,
@@ -872,7 +873,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(36, <MonsterModel>{
             "internalName": "frogW",
-            "name": "Chromatium Frog",
+            "name": new GameText("Chromatium_Frog"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -896,7 +897,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(37, <MonsterModel>{
             "internalName": "frogGG",
-            "name": "Eldritch Croaker",
+            "name": new GameText("Eldritch_Croaker"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -920,7 +921,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(38, <MonsterModel>{
             "internalName": "frogGR",
-            "name": "Grandfrogger",
+            "name": new GameText("Grandfrogger"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -944,7 +945,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(39, <MonsterModel>{
             "internalName": "frogGR2",
-            "name": "Rotting Grandfrogger",
+            "name": new GameText("Rotting_Grandfrogger"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -968,7 +969,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(40, <MonsterModel>{
             "internalName": "frogGR3",
-            "name": "Forlorn Grandfrogger",
+            "name": new GameText("Forlorn_Grandfrogger"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -992,7 +993,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(41, <MonsterModel>{
             "internalName": "frogGR4",
-            "name": "Vengeful Grandfrogger",
+            "name": new GameText("Vengeful_Grandfrogger"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -1016,7 +1017,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(42, <MonsterModel>{
             "internalName": "Meteor",
-            "name": "Fallen Meteor",
+            "name": new GameText("Fallen_Meteor"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -1040,7 +1041,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(43, <MonsterModel>{
             "internalName": "rocky",
-            "name": "Grumblo",
+            "name": new GameText("Grumblo"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -1064,7 +1065,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(44, <MonsterModel>{
             "internalName": "cactus",
-            "name": "Cactopunk",
+            "name": new GameText("Cactopunk"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -1088,7 +1089,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(45, <MonsterModel>{
             "internalName": "totem",
-            "name": "Lazlo",
+            "name": new GameText("Lazlo"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -1112,7 +1113,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(46, <MonsterModel>{
             "internalName": "target",
-            "name": "Target",
+            "name": new GameText("Target"),
             "afkType": "FIGHTING",
             "monsterFace": 21,
             "monsterOffsetX": 50,
@@ -1136,7 +1137,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(47, <MonsterModel>{
             "internalName": "steakR",
-            "name": "Beefie",
+            "name": new GameText("Beefie"),
             "afkType": "FIGHTING",
             "monsterFace": 31,
             "monsterOffsetX": 50,
@@ -1160,7 +1161,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(48, <MonsterModel>{
             "internalName": "potatoB",
-            "name": "Crescent Spud",
+            "name": new GameText("Crescent_Spud"),
             "afkType": "FIGHTING",
             "monsterFace": 21,
             "monsterOffsetX": 50,
@@ -1184,7 +1185,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(49, <MonsterModel>{
             "internalName": "snakeZ",
-            "name": "Snakenhotep",
+            "name": new GameText("Snakenhotep"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -1208,7 +1209,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(50, <MonsterModel>{
             "internalName": "snakeZ2",
-            "name": "Enraged Snakenhotep",
+            "name": new GameText("Enraged_Snakenhotep"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -1232,7 +1233,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(51, <MonsterModel>{
             "internalName": "snakeZ3",
-            "name": "Inevitable Snakenhotep",
+            "name": new GameText("Inevitable_Snakenhotep"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -1256,7 +1257,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(52, <MonsterModel>{
             "internalName": "iceknight",
-            "name": "Ice Guard",
+            "name": new GameText("Ice_Guard"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -1280,7 +1281,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(53, <MonsterModel>{
             "internalName": "iceBossZ",
-            "name": "Glaciaxus",
+            "name": new GameText("Glaciaxus"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -1304,7 +1305,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(54, <MonsterModel>{
             "internalName": "iceBossZ2",
-            "name": "Golden Glaciaxus",
+            "name": new GameText("Golden_Glaciaxus"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -1328,7 +1329,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(55, <MonsterModel>{
             "internalName": "iceBossZ3",
-            "name": "Caustic Glaciaxus",
+            "name": new GameText("Caustic_Glaciaxus"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -1352,7 +1353,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(56, <MonsterModel>{
             "internalName": "Crystal0",
-            "name": "Crystal Carrot",
+            "name": new GameText("Crystal_Carrot"),
             "afkType": "FIGHTING",
             "monsterFace": 1,
             "monsterOffsetX": 23,
@@ -1376,7 +1377,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(57, <MonsterModel>{
             "internalName": "Crystal1",
-            "name": "Crystal Crabal",
+            "name": new GameText("Crystal_Crabal"),
             "afkType": "FIGHTING",
             "monsterFace": 11,
             "monsterOffsetX": 38,
@@ -1400,7 +1401,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(58, <MonsterModel>{
             "internalName": "Crystal2",
-            "name": "Crystal Cattle",
+            "name": new GameText("Crystal_Cattle"),
             "afkType": "FIGHTING",
             "monsterFace": 47,
             "monsterOffsetX": 38,
@@ -1424,7 +1425,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(59, <MonsterModel>{
             "internalName": "Crystal3",
-            "name": "Crystal Custard",
+            "name": new GameText("Crystal_Custard"),
             "afkType": "FIGHTING",
             "monsterFace": 47,
             "monsterOffsetX": 38,
@@ -1448,7 +1449,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(60, <MonsterModel>{
             "internalName": "Crystal4",
-            "name": "Crystal Capybara",
+            "name": new GameText("Crystal_Capybara"),
             "afkType": "FIGHTING",
             "monsterFace": 47,
             "monsterOffsetX": 38,
@@ -1472,7 +1473,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(61, <MonsterModel>{
             "internalName": "Crystal5",
-            "name": "Crystal Candalight",
+            "name": new GameText("Crystal_Candalight"),
             "afkType": "FIGHTING",
             "monsterFace": 47,
             "monsterOffsetX": 38,
@@ -1496,7 +1497,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(62, <MonsterModel>{
             "internalName": "Crystal6",
-            "name": "Crystal Cuttlefish",
+            "name": new GameText("Crystal_Cuttlefish"),
             "afkType": "FIGHTING",
             "monsterFace": 47,
             "monsterOffsetX": 34,
@@ -1520,7 +1521,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(63, <MonsterModel>{
             "internalName": "mushG",
-            "name": "Green Mushroom",
+            "name": new GameText("Green_Mushroom"),
             "afkType": "FIGHTING",
             "monsterFace": 1,
             "monsterOffsetX": 23,
@@ -1544,7 +1545,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(64, <MonsterModel>{
             "internalName": "frogG",
-            "name": "Frog",
+            "name": new GameText("Frog"),
             "afkType": "FIGHTING",
             "monsterFace": 14,
             "monsterOffsetX": 38,
@@ -1568,7 +1569,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(65, <MonsterModel>{
             "internalName": "beanG",
-            "name": "Bored Bean",
+            "name": new GameText("Bored_Bean"),
             "afkType": "FIGHTING",
             "monsterFace": 7,
             "monsterOffsetX": 38,
@@ -1592,7 +1593,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(66, <MonsterModel>{
             "internalName": "slimeG",
-            "name": "Slime",
+            "name": new GameText("Slime"),
             "afkType": "FIGHTING",
             "monsterFace": 24,
             "monsterOffsetX": 22,
@@ -1616,7 +1617,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(67, <MonsterModel>{
             "internalName": "snakeG",
-            "name": "Baby Boa",
+            "name": new GameText("Baby_Boa"),
             "afkType": "FIGHTING",
             "monsterFace": 25,
             "monsterOffsetX": 38,
@@ -1640,7 +1641,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(68, <MonsterModel>{
             "internalName": "carrotO",
-            "name": "Carrotman",
+            "name": new GameText("Carrotman"),
             "afkType": "FIGHTING",
             "monsterFace": 9,
             "monsterOffsetX": 38,
@@ -1664,7 +1665,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(69, <MonsterModel>{
             "internalName": "goblinG",
-            "name": "Glublin",
+            "name": new GameText("Glublin"),
             "afkType": "FIGHTING",
             "monsterFace": 15,
             "monsterOffsetX": 38,
@@ -1688,7 +1689,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(70, <MonsterModel>{
             "internalName": "plank",
-            "name": "Wode Board",
+            "name": new GameText("Wode_Board"),
             "afkType": "FIGHTING",
             "monsterFace": 3,
             "monsterOffsetX": 38,
@@ -1712,7 +1713,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(71, <MonsterModel>{
             "internalName": "frogBIG",
-            "name": "Gigafrog",
+            "name": new GameText("Gigafrog"),
             "afkType": "FIGHTING",
             "monsterFace": 13,
             "monsterOffsetX": 42,
@@ -1736,7 +1737,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(72, <MonsterModel>{
             "internalName": "branch",
-            "name": "Walking Stick",
+            "name": new GameText("Walking_Stick"),
             "afkType": "FIGHTING",
             "monsterFace": 8,
             "monsterOffsetX": 32,
@@ -1760,7 +1761,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(73, <MonsterModel>{
             "internalName": "acorn",
-            "name": "Nutto",
+            "name": new GameText("Nutto"),
             "afkType": "FIGHTING",
             "monsterFace": 5,
             "monsterOffsetX": 38,
@@ -1784,7 +1785,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(74, <MonsterModel>{
             "internalName": "mushW",
-            "name": "Wood Mushroom",
+            "name": new GameText("Wood_Mushroom"),
             "afkType": "FIGHTING",
             "monsterFace": 34,
             "monsterOffsetX": 23,
@@ -1808,7 +1809,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(75, <MonsterModel>{
             "internalName": "poopSmall",
-            "name": "Poop",
+            "name": new GameText("Poop"),
             "afkType": "FIGHTING",
             "monsterFace": 20,
             "monsterOffsetX": 22,
@@ -1832,7 +1833,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(76, <MonsterModel>{
             "internalName": "ratB",
-            "name": "Rat",
+            "name": new GameText("Rat"),
             "afkType": "FIGHTING",
             "monsterFace": 22,
             "monsterOffsetX": 38,
@@ -1856,7 +1857,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(77, <MonsterModel>{
             "internalName": "poopD",
-            "name": "Boop",
+            "name": new GameText("Boop"),
             "afkType": "FIGHTING",
             "monsterFace": 33,
             "monsterOffsetX": 22,
@@ -1880,7 +1881,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(78, <MonsterModel>{
             "internalName": "rockG",
-            "name": "Healing Rune",
+            "name": new GameText("Healing_Rune"),
             "afkType": "FIGHTING",
             "monsterFace": 13,
             "monsterOffsetX": 42,
@@ -1904,7 +1905,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(79, <MonsterModel>{
             "internalName": "rockB",
-            "name": "Shielding Rune",
+            "name": new GameText("Shielding_Rune"),
             "afkType": "FIGHTING",
             "monsterFace": 13,
             "monsterOffsetX": 42,
@@ -1928,7 +1929,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(80, <MonsterModel>{
             "internalName": "rockS",
-            "name": "Skeleton Rune",
+            "name": new GameText("Skeleton_Rune"),
             "afkType": "FIGHTING",
             "monsterFace": 13,
             "monsterOffsetX": 42,
@@ -1952,7 +1953,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(81, <MonsterModel>{
             "internalName": "jarSand",
-            "name": "Sandy Pot",
+            "name": new GameText("Sandy_Pot"),
             "afkType": "FIGHTING",
             "monsterFace": 16,
             "monsterOffsetX": 38,
@@ -1976,7 +1977,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(82, <MonsterModel>{
             "internalName": "mimicA",
-            "name": "Mimic",
+            "name": new GameText("Mimic"),
             "afkType": "FIGHTING",
             "monsterFace": 17,
             "monsterOffsetX": 38,
@@ -2000,7 +2001,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(83, <MonsterModel>{
             "internalName": "crabcake",
-            "name": "Crabcake",
+            "name": new GameText("Crabcake"),
             "afkType": "FIGHTING",
             "monsterFace": 11,
             "monsterOffsetX": 38,
@@ -2024,7 +2025,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(84, <MonsterModel>{
             "internalName": "coconut",
-            "name": "Mafioso",
+            "name": new GameText("Mafioso"),
             "afkType": "FIGHTING",
             "monsterFace": 10,
             "monsterOffsetX": 38,
@@ -2048,7 +2049,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(85, <MonsterModel>{
             "internalName": "sandcastle",
-            "name": "Sand Castle",
+            "name": new GameText("Sand_Castle"),
             "afkType": "FIGHTING",
             "monsterFace": 28,
             "monsterOffsetX": 50,
@@ -2072,7 +2073,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(86, <MonsterModel>{
             "internalName": "pincermin",
-            "name": "Pincermin",
+            "name": new GameText("Pincermin"),
             "afkType": "FIGHTING",
             "monsterFace": 2,
             "monsterOffsetX": 22,
@@ -2096,7 +2097,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(87, <MonsterModel>{
             "internalName": "potato",
-            "name": "Mashed Potato",
+            "name": new GameText("Mashed_Potato"),
             "afkType": "FIGHTING",
             "monsterFace": 21,
             "monsterOffsetX": 50,
@@ -2120,7 +2121,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(88, <MonsterModel>{
             "internalName": "steak",
-            "name": "Tyson",
+            "name": new GameText("Tyson"),
             "afkType": "FIGHTING",
             "monsterFace": 31,
             "monsterOffsetX": 50,
@@ -2144,7 +2145,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(89, <MonsterModel>{
             "internalName": "moonman",
-            "name": "Moonmoon",
+            "name": new GameText("Moonmoon"),
             "afkType": "FIGHTING",
             "monsterFace": 30,
             "monsterOffsetX": 50,
@@ -2168,7 +2169,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(90, <MonsterModel>{
             "internalName": "sandgiant",
-            "name": "Sand Giant",
+            "name": new GameText("Sand_Giant"),
             "afkType": "FIGHTING",
             "monsterFace": 29,
             "monsterOffsetX": 50,
@@ -2192,7 +2193,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(91, <MonsterModel>{
             "internalName": "snailZ",
-            "name": "Snelbie",
+            "name": new GameText("Snelbie"),
             "afkType": "FIGHTING",
             "monsterFace": 27,
             "monsterOffsetX": 50,
@@ -2216,7 +2217,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(92, <MonsterModel>{
             "internalName": "sheep",
-            "name": "Sheepie",
+            "name": new GameText("Sheepie"),
             "afkType": "FIGHTING",
             "monsterFace": 35,
             "monsterOffsetX": 38,
@@ -2240,7 +2241,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(93, <MonsterModel>{
             "internalName": "flake",
-            "name": "Frost Flake",
+            "name": new GameText("Frost_Flake"),
             "afkType": "FIGHTING",
             "monsterFace": 36,
             "monsterOffsetX": 38,
@@ -2264,7 +2265,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(94, <MonsterModel>{
             "internalName": "stache",
-            "name": "Sir Stache",
+            "name": new GameText("Sir_Stache"),
             "afkType": "FIGHTING",
             "monsterFace": 37,
             "monsterOffsetX": 38,
@@ -2288,7 +2289,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(95, <MonsterModel>{
             "internalName": "ram",
-            "name": "Dedotated Ram",
+            "name": new GameText("Dedotated_Ram"),
             "afkType": "FIGHTING",
             "monsterFace": 46,
             "monsterOffsetX": 38,
@@ -2312,7 +2313,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(96, <MonsterModel>{
             "internalName": "bloque",
-            "name": "Bloque",
+            "name": new GameText("Bloque"),
             "afkType": "FIGHTING",
             "monsterFace": 32,
             "monsterOffsetX": 38,
@@ -2336,7 +2337,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(97, <MonsterModel>{
             "internalName": "mamoth",
-            "name": "Mamooth",
+            "name": new GameText("Mamooth"),
             "afkType": "FIGHTING",
             "monsterFace": 38,
             "monsterOffsetX": 38,
@@ -2360,7 +2361,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(98, <MonsterModel>{
             "internalName": "snowball",
-            "name": "Snowman",
+            "name": new GameText("Snowman"),
             "afkType": "FIGHTING",
             "monsterFace": 39,
             "monsterOffsetX": 38,
@@ -2384,7 +2385,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(99, <MonsterModel>{
             "internalName": "penguin",
-            "name": "Penguin",
+            "name": new GameText("Penguin"),
             "afkType": "FIGHTING",
             "monsterFace": 40,
             "monsterOffsetX": 38,
@@ -2408,7 +2409,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(100, <MonsterModel>{
             "internalName": "thermostat",
-            "name": "Thermister",
+            "name": new GameText("Thermister"),
             "afkType": "FIGHTING",
             "monsterFace": 41,
             "monsterOffsetX": 38,
@@ -2432,7 +2433,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(101, <MonsterModel>{
             "internalName": "glass",
-            "name": "Quenchie",
+            "name": new GameText("Quenchie"),
             "afkType": "FIGHTING",
             "monsterFace": 42,
             "monsterOffsetX": 38,
@@ -2456,7 +2457,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(102, <MonsterModel>{
             "internalName": "snakeB",
-            "name": "Cryosnake",
+            "name": new GameText("Cryosnake"),
             "afkType": "FIGHTING",
             "monsterFace": 43,
             "monsterOffsetX": 38,
@@ -2480,7 +2481,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(103, <MonsterModel>{
             "internalName": "speaker",
-            "name": "Bop Box",
+            "name": new GameText("Bop_Box"),
             "afkType": "FIGHTING",
             "monsterFace": 44,
             "monsterOffsetX": 38,
@@ -2504,7 +2505,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(104, <MonsterModel>{
             "internalName": "eye",
-            "name": "Neyeptune",
+            "name": new GameText("Neyeptune"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -2528,7 +2529,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(105, <MonsterModel>{
             "internalName": "Iceball",
-            "name": "Ice Ball",
+            "name": new GameText("Ice_Ball"),
             "afkType": "FIGHTING",
             "monsterFace": 45,
             "monsterOffsetX": 38,
@@ -2552,7 +2553,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(106, <MonsterModel>{
             "internalName": "mushP",
-            "name": "Purp Mushroom",
+            "name": new GameText("Purp_Mushroom"),
             "afkType": "FIGHTING",
             "monsterFace": 49,
             "monsterOffsetX": 34,
@@ -2576,7 +2577,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(107, <MonsterModel>{
             "internalName": "w4a2",
-            "name": "TV",
+            "name": new GameText("TV"),
             "afkType": "FIGHTING",
             "monsterFace": 50,
             "monsterOffsetX": 38,
@@ -2600,7 +2601,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(108, <MonsterModel>{
             "internalName": "w4a3",
-            "name": "Donut",
+            "name": new GameText("Donut"),
             "afkType": "FIGHTING",
             "monsterFace": 51,
             "monsterOffsetX": 38,
@@ -2624,7 +2625,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(109, <MonsterModel>{
             "internalName": "demonP",
-            "name": "Demon Genie",
+            "name": new GameText("Demon_Genie"),
             "afkType": "FIGHTING",
             "monsterFace": 52,
             "monsterOffsetX": 50,
@@ -2648,7 +2649,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(110, <MonsterModel>{
             "internalName": "w4b2",
-            "name": "Soda Can",
+            "name": new GameText("Soda_Can"),
             "afkType": "FIGHTING",
             "monsterFace": 54,
             "monsterOffsetX": 38,
@@ -2672,7 +2673,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(111, <MonsterModel>{
             "internalName": "w4b1",
-            "name": "Flying Worm",
+            "name": new GameText("Flying_Worm"),
             "afkType": "FIGHTING",
             "monsterFace": 53,
             "monsterOffsetX": 38,
@@ -2696,7 +2697,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(112, <MonsterModel>{
             "internalName": "w4b3",
-            "name": "Gelatinous Cuboid",
+            "name": new GameText("Gelatinous_Cuboid"),
             "afkType": "FIGHTING",
             "monsterFace": 55,
             "monsterOffsetX": 38,
@@ -2720,7 +2721,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(113, <MonsterModel>{
             "internalName": "w4b4",
-            "name": "Choccie",
+            "name": new GameText("Choccie"),
             "afkType": "FIGHTING",
             "monsterFace": 56,
             "monsterOffsetX": 38,
@@ -2744,7 +2745,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(114, <MonsterModel>{
             "internalName": "w4b5",
-            "name": "Biggole Wurm",
+            "name": new GameText("Biggole_Wurm"),
             "afkType": "FIGHTING",
             "monsterFace": 57,
             "monsterOffsetX": 38,
@@ -2768,7 +2769,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(115, <MonsterModel>{
             "internalName": "w4c1",
-            "name": "Clammie",
+            "name": new GameText("Clammie"),
             "afkType": "FIGHTING",
             "monsterFace": 58,
             "monsterOffsetX": 38,
@@ -2792,7 +2793,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(116, <MonsterModel>{
             "internalName": "w4c2",
-            "name": "Octodar",
+            "name": new GameText("Octodar"),
             "afkType": "FIGHTING",
             "monsterFace": 59,
             "monsterOffsetX": 38,
@@ -2816,7 +2817,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(117, <MonsterModel>{
             "internalName": "w4c3",
-            "name": "Flombeige",
+            "name": new GameText("Flombeige"),
             "afkType": "FIGHTING",
             "monsterFace": 60,
             "monsterOffsetX": 38,
@@ -2840,7 +2841,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(118, <MonsterModel>{
             "internalName": "w4c4",
-            "name": "Stilted Seeker",
+            "name": new GameText("Stilted_Seeker"),
             "afkType": "FIGHTING",
             "monsterFace": 61,
             "monsterOffsetX": 38,
@@ -2864,7 +2865,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(119, <MonsterModel>{
             "internalName": "w5a1",
-            "name": "Suggma",
+            "name": new GameText("Suggma"),
             "afkType": "FIGHTING",
             "monsterFace": 62,
             "monsterOffsetX": 34,
@@ -2888,7 +2889,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(120, <MonsterModel>{
             "internalName": "w5a2",
-            "name": "Maccie",
+            "name": new GameText("Maccie"),
             "afkType": "FIGHTING",
             "monsterFace": 63,
             "monsterOffsetX": 34,
@@ -2912,7 +2913,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(121, <MonsterModel>{
             "internalName": "w5a3",
-            "name": "Mister Brightside",
+            "name": new GameText("Mister_Brightside"),
             "afkType": "FIGHTING",
             "monsterFace": 64,
             "monsterOffsetX": 34,
@@ -2936,7 +2937,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(122, <MonsterModel>{
             "internalName": "w5a4",
-            "name": "Cheese Nub",
+            "name": new GameText("Cheese_Nub"),
             "afkType": "FIGHTING",
             "monsterFace": 65,
             "monsterOffsetX": 34,
@@ -2960,7 +2961,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(123, <MonsterModel>{
             "internalName": "w5a5",
-            "name": "Stiltmole",
+            "name": new GameText("Stiltmole"),
             "afkType": "FIGHTING",
             "monsterFace": 66,
             "monsterOffsetX": 34,
@@ -2984,7 +2985,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(124, <MonsterModel>{
             "internalName": "w5b1",
-            "name": "Molti",
+            "name": new GameText("Molti"),
             "afkType": "FIGHTING",
             "monsterFace": 67,
             "monsterOffsetX": 34,
@@ -3008,7 +3009,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(125, <MonsterModel>{
             "internalName": "w5b2",
-            "name": "Purgatory Stalker",
+            "name": new GameText("Purgatory_Stalker"),
             "afkType": "FIGHTING",
             "monsterFace": 68,
             "monsterOffsetX": 34,
@@ -3032,7 +3033,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(126, <MonsterModel>{
             "internalName": "w5b3",
-            "name": "Citringe",
+            "name": new GameText("Citringe"),
             "afkType": "FIGHTING",
             "monsterFace": 69,
             "monsterOffsetX": 34,
@@ -3056,7 +3057,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(127, <MonsterModel>{
             "internalName": "w5b4",
-            "name": "Lampar",
+            "name": new GameText("Lampar"),
             "afkType": "FIGHTING",
             "monsterFace": 70,
             "monsterOffsetX": 34,
@@ -3080,7 +3081,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(128, <MonsterModel>{
             "internalName": "w5b5",
-            "name": "Fire Spirit",
+            "name": new GameText("Fire_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 71,
             "monsterOffsetX": 34,
@@ -3104,7 +3105,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(129, <MonsterModel>{
             "internalName": "w5b6",
-            "name": "Biggole Mole",
+            "name": new GameText("Biggole_Mole"),
             "afkType": "FIGHTING",
             "monsterFace": 72,
             "monsterOffsetX": 34,
@@ -3128,7 +3129,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(130, <MonsterModel>{
             "internalName": "w5c1",
-            "name": "Crawler",
+            "name": new GameText("Crawler"),
             "afkType": "FIGHTING",
             "monsterFace": 73,
             "monsterOffsetX": 34,
@@ -3152,7 +3153,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(131, <MonsterModel>{
             "internalName": "w5c2",
-            "name": "Tremor Wurm",
+            "name": new GameText("Tremor_Wurm"),
             "afkType": "FIGHTING",
             "monsterFace": 74,
             "monsterOffsetX": 34,
@@ -3176,7 +3177,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(132, <MonsterModel>{
             "internalName": "w6a1",
-            "name": "Sprout Spirit",
+            "name": new GameText("Sprout_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 76,
             "monsterOffsetX": 34,
@@ -3200,7 +3201,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(133, <MonsterModel>{
             "internalName": "w6a2",
-            "name": "Ricecake",
+            "name": new GameText("Ricecake"),
             "afkType": "FIGHTING",
             "monsterFace": 77,
             "monsterOffsetX": 34,
@@ -3224,7 +3225,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(134, <MonsterModel>{
             "internalName": "w6a3",
-            "name": "River Spirit",
+            "name": new GameText("River_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 78,
             "monsterOffsetX": 34,
@@ -3248,7 +3249,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(135, <MonsterModel>{
             "internalName": "w6a4",
-            "name": "Baby Troll",
+            "name": new GameText("Baby_Troll"),
             "afkType": "FIGHTING",
             "monsterFace": 79,
             "monsterOffsetX": 34,
@@ -3272,7 +3273,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(136, <MonsterModel>{
             "internalName": "w6a5",
-            "name": "Woodlin Spirit",
+            "name": new GameText("Woodlin_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 80,
             "monsterOffsetX": 34,
@@ -3296,7 +3297,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(137, <MonsterModel>{
             "internalName": "w6b1",
-            "name": "Bamboo Spirit",
+            "name": new GameText("Bamboo_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 81,
             "monsterOffsetX": 34,
@@ -3320,7 +3321,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(138, <MonsterModel>{
             "internalName": "w6b2",
-            "name": "Lantern Spirit",
+            "name": new GameText("Lantern_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 82,
             "monsterOffsetX": 34,
@@ -3344,7 +3345,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(139, <MonsterModel>{
             "internalName": "w6b3",
-            "name": "Mama Troll",
+            "name": new GameText("Mama_Troll"),
             "afkType": "FIGHTING",
             "monsterFace": 83,
             "monsterOffsetX": 34,
@@ -3368,7 +3369,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(140, <MonsterModel>{
             "internalName": "w6b4",
-            "name": "Leek Spirit",
+            "name": new GameText("Leek_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 84,
             "monsterOffsetX": 34,
@@ -3392,7 +3393,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(141, <MonsterModel>{
             "internalName": "w6c1",
-            "name": "Ceramic Spirit",
+            "name": new GameText("Ceramic_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 85,
             "monsterOffsetX": 34,
@@ -3416,7 +3417,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(142, <MonsterModel>{
             "internalName": "w6c2",
-            "name": "Skydoggie Spirit",
+            "name": new GameText("Skydoggie_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 86,
             "monsterOffsetX": 34,
@@ -3440,7 +3441,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(143, <MonsterModel>{
             "internalName": "w6d1",
-            "name": "Royal Egg",
+            "name": new GameText("Royal_Egg"),
             "afkType": "FIGHTING",
             "monsterFace": 87,
             "monsterOffsetX": 34,
@@ -3464,7 +3465,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(144, <MonsterModel>{
             "internalName": "w6d2",
-            "name": "Minichief Spirit",
+            "name": new GameText("Minichief_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 88,
             "monsterOffsetX": 34,
@@ -3488,7 +3489,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(145, <MonsterModel>{
             "internalName": "w6d3",
-            "name": "Samurai Guardian",
+            "name": new GameText("Samurai_Guardian"),
             "afkType": "FIGHTING",
             "monsterFace": 89,
             "monsterOffsetX": 34,
@@ -3512,7 +3513,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(146, <MonsterModel>{
             "internalName": "caveA",
-            "name": "Demon Hound",
+            "name": new GameText("Demon_Hound"),
             "afkType": "FIGHTING",
             "monsterFace": 89,
             "monsterOffsetX": 34,
@@ -3536,7 +3537,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(147, <MonsterModel>{
             "internalName": "caveB",
-            "name": "Gloomie Mushroom",
+            "name": new GameText("Gloomie_Mushroom"),
             "afkType": "FIGHTING",
             "monsterFace": 90,
             "monsterOffsetX": 34,
@@ -3560,7 +3561,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(148, <MonsterModel>{
             "internalName": "caveC",
-            "name": "Ancient Golem",
+            "name": new GameText("Ancient_Golem"),
             "afkType": "FIGHTING",
             "monsterFace": 91,
             "monsterOffsetX": 34,
@@ -3584,7 +3585,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(149, <MonsterModel>{
             "internalName": "caveD",
-            "name": "Crystal Glunko",
+            "name": new GameText("Crystal_Glunko"),
             "afkType": "FIGHTING",
             "monsterFace": 116,
             "monsterOffsetX": 34,
@@ -3608,7 +3609,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(150, <MonsterModel>{
             "internalName": "reindeer",
-            "name": "Spirit Reindeer",
+            "name": new GameText("Spirit_Reindeer"),
             "afkType": "FIGHTING",
             "monsterFace": 89,
             "monsterOffsetX": 34,
@@ -3632,7 +3633,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(151, <MonsterModel>{
             "internalName": "w7a1",
-            "name": "Equinox Broadbass",
+            "name": new GameText("Equinox_Broadbass"),
             "afkType": "FIGHTING",
             "monsterFace": 92,
             "monsterOffsetX": 34,
@@ -3656,7 +3657,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(152, <MonsterModel>{
             "internalName": "w7a2",
-            "name": "Doodlefish",
+            "name": new GameText("Doodlefish"),
             "afkType": "FIGHTING",
             "monsterFace": 93,
             "monsterOffsetX": 34,
@@ -3680,7 +3681,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(153, <MonsterModel>{
             "internalName": "w7a3",
-            "name": "Eamsy Earl",
+            "name": new GameText("Eamsy_Earl"),
             "afkType": "FIGHTING",
             "monsterFace": 94,
             "monsterOffsetX": 34,
@@ -3704,7 +3705,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(154, <MonsterModel>{
             "internalName": "w7a4",
-            "name": "Shellslug",
+            "name": new GameText("Shellslug"),
             "afkType": "FIGHTING",
             "monsterFace": 95,
             "monsterOffsetX": 34,
@@ -3728,7 +3729,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(155, <MonsterModel>{
             "internalName": "w7a5",
-            "name": "Balloonfish",
+            "name": new GameText("Balloonfish"),
             "afkType": "FIGHTING",
             "monsterFace": 96,
             "monsterOffsetX": 34,
@@ -3752,7 +3753,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(156, <MonsterModel>{
             "internalName": "w7a6",
-            "name": "Noble Clam",
+            "name": new GameText("Noble_Clam"),
             "afkType": "FIGHTING",
             "monsterFace": 97,
             "monsterOffsetX": 34,
@@ -3776,7 +3777,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(157, <MonsterModel>{
             "internalName": "w7a7",
-            "name": "Litterfish",
+            "name": new GameText("Litterfish"),
             "afkType": "FIGHTING",
             "monsterFace": 98,
             "monsterOffsetX": 34,
@@ -3800,7 +3801,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(158, <MonsterModel>{
             "internalName": "w7a8",
-            "name": "Pufferblob",
+            "name": new GameText("Pufferblob"),
             "afkType": "FIGHTING",
             "monsterFace": 99,
             "monsterOffsetX": 34,
@@ -3824,7 +3825,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(159, <MonsterModel>{
             "internalName": "w7a10",
-            "name": "Spearfish",
+            "name": new GameText("Spearfish"),
             "afkType": "FIGHTING",
             "monsterFace": 101,
             "monsterOffsetX": 34,
@@ -3848,7 +3849,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(160, <MonsterModel>{
             "internalName": "w7a9",
-            "name": "Demonblub",
+            "name": new GameText("Demonblub"),
             "afkType": "FIGHTING",
             "monsterFace": 100,
             "monsterOffsetX": 34,
@@ -3872,7 +3873,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(161, <MonsterModel>{
             "internalName": "w7a11",
-            "name": "Coralcave Crab",
+            "name": new GameText("Coralcave_Crab"),
             "afkType": "FIGHTING",
             "monsterFace": 102,
             "monsterOffsetX": 34,
@@ -3896,7 +3897,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(162, <MonsterModel>{
             "internalName": "w7a12",
-            "name": "Coralcave Guardian",
+            "name": new GameText("Coralcave_Guardian"),
             "afkType": "FIGHTING",
             "monsterFace": 103,
             "monsterOffsetX": 34,
@@ -3920,7 +3921,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(163, <MonsterModel>{
             "internalName": "w7b1",
-            "name": "Trench Fish",
+            "name": new GameText("Trench_Fish"),
             "afkType": "FIGHTING",
             "monsterFace": 104,
             "monsterOffsetX": 34,
@@ -3944,7 +3945,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(164, <MonsterModel>{
             "internalName": "w7b2",
-            "name": "Boomy Mine",
+            "name": new GameText("Boomy_Mine"),
             "afkType": "FIGHTING",
             "monsterFace": 105,
             "monsterOffsetX": 34,
@@ -3968,7 +3969,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(165, <MonsterModel>{
             "internalName": "w7b3",
-            "name": "Pirate Underling",
+            "name": new GameText("Pirate_Underling"),
             "afkType": "FIGHTING",
             "monsterFace": 106,
             "monsterOffsetX": 34,
@@ -3992,7 +3993,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(166, <MonsterModel>{
             "internalName": "w7b4",
-            "name": "Eggroll",
+            "name": new GameText("Eggroll"),
             "afkType": "FIGHTING",
             "monsterFace": 107,
             "monsterOffsetX": 34,
@@ -4016,7 +4017,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(167, <MonsterModel>{
             "internalName": "w7b5",
-            "name": "Jellofish",
+            "name": new GameText("Jellofish"),
             "afkType": "FIGHTING",
             "monsterFace": 108,
             "monsterOffsetX": 34,
@@ -4040,7 +4041,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(168, <MonsterModel>{
             "internalName": "w7b6",
-            "name": "Kelpfish",
+            "name": new GameText("Kelpfish"),
             "afkType": "FIGHTING",
             "monsterFace": 109,
             "monsterOffsetX": 34,
@@ -4064,7 +4065,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(169, <MonsterModel>{
             "internalName": "w7b7",
-            "name": "Mantaray",
+            "name": new GameText("Mantaray"),
             "afkType": "FIGHTING",
             "monsterFace": 110,
             "monsterOffsetX": 34,
@@ -4088,7 +4089,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(170, <MonsterModel>{
             "internalName": "w7b8",
-            "name": "Glowfish",
+            "name": new GameText("Glowfish"),
             "afkType": "FIGHTING",
             "monsterFace": 111,
             "monsterOffsetX": 34,
@@ -4112,7 +4113,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(171, <MonsterModel>{
             "internalName": "w7b9",
-            "name": "Ancientfish",
+            "name": new GameText("Ancientfish"),
             "afkType": "FIGHTING",
             "monsterFace": 112,
             "monsterOffsetX": 34,
@@ -4136,7 +4137,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(172, <MonsterModel>{
             "internalName": "w7b10",
-            "name": "Magni Pufferfin",
+            "name": new GameText("Magni_Pufferfin"),
             "afkType": "FIGHTING",
             "monsterFace": 113,
             "monsterOffsetX": 34,
@@ -4160,7 +4161,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(173, <MonsterModel>{
             "internalName": "w7b11",
-            "name": "Pirate Deckhand",
+            "name": new GameText("Pirate_Deckhand"),
             "afkType": "FIGHTING",
             "monsterFace": 114,
             "monsterOffsetX": 34,
@@ -4184,7 +4185,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(174, <MonsterModel>{
             "internalName": "w7b12",
-            "name": "Dreadnaught Captain",
+            "name": new GameText("Dreadnaught_Captain"),
             "afkType": "FIGHTING",
             "monsterFace": 115,
             "monsterOffsetX": 34,
@@ -4208,7 +4209,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(175, <MonsterModel>{
             "internalName": "w7e1",
-            "name": "Whallamus",
+            "name": new GameText("Whallamus"),
             "afkType": "FIGHTING",
             "monsterFace": 24,
             "monsterOffsetX": 22,
@@ -4232,7 +4233,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(176, <MonsterModel>{
             "internalName": "w7d1",
-            "name": "RIP Tide",
+            "name": new GameText("RIP_Tide"),
             "afkType": "FIGHTING",
             "monsterFace": 89,
             "monsterOffsetX": 34,
@@ -4256,7 +4257,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(177, <MonsterModel>{
             "internalName": "mushR",
-            "name": "Red Mushroom",
+            "name": new GameText("Red_Mushroom"),
             "afkType": "FIGHTING",
             "monsterFace": 19,
             "monsterOffsetX": 23,
@@ -4280,7 +4281,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(178, <MonsterModel>{
             "internalName": "shovelR",
-            "name": "Dig Doug",
+            "name": new GameText("Dig_Doug"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -4304,7 +4305,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(179, <MonsterModel>{
             "internalName": "skele",
-            "name": "Xylobone",
+            "name": new GameText("Xylobone"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -4328,7 +4329,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(180, <MonsterModel>{
             "internalName": "skele2",
-            "name": "Bloodbone",
+            "name": new GameText("Bloodbone"),
             "afkType": "FIGHTING",
             "monsterFace": 48,
             "monsterOffsetX": 38,
@@ -4352,7 +4353,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(181, <MonsterModel>{
             "internalName": "wolfA",
-            "name": "Amarok",
+            "name": new GameText("Amarok"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4376,7 +4377,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(182, <MonsterModel>{
             "internalName": "wolfB",
-            "name": "Chaotic Amarok",
+            "name": new GameText("Chaotic_Amarok"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4400,7 +4401,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(183, <MonsterModel>{
             "internalName": "wolfC",
-            "name": "Radiant Amarok",
+            "name": new GameText("Radiant_Amarok"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4424,7 +4425,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(184, <MonsterModel>{
             "internalName": "Boss2A",
-            "name": "Efaunt",
+            "name": new GameText("Efaunt"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4448,7 +4449,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(185, <MonsterModel>{
             "internalName": "Boss2B",
-            "name": "Chaotic Efaunt",
+            "name": new GameText("Chaotic_Efaunt"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4472,7 +4473,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(186, <MonsterModel>{
             "internalName": "Boss2C",
-            "name": "Gilded Efaunt",
+            "name": new GameText("Gilded_Efaunt"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4496,7 +4497,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(187, <MonsterModel>{
             "internalName": "Boss3A",
-            "name": "Chizoar",
+            "name": new GameText("Chizoar"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4520,7 +4521,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(188, <MonsterModel>{
             "internalName": "Boss3B",
-            "name": "Chaotic Chizoar",
+            "name": new GameText("Chaotic_Chizoar"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4544,7 +4545,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(189, <MonsterModel>{
             "internalName": "Boss3C",
-            "name": "Blighted Chizoar",
+            "name": new GameText("Blighted_Chizoar"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4568,7 +4569,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(190, <MonsterModel>{
             "internalName": "Boss4A",
-            "name": "Massive Troll",
+            "name": new GameText("Massive_Troll"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4592,7 +4593,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(191, <MonsterModel>{
             "internalName": "Boss4B",
-            "name": "Chaotic Troll",
+            "name": new GameText("Chaotic_Troll"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4616,7 +4617,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(192, <MonsterModel>{
             "internalName": "Boss4C",
-            "name": "Blitzkrieg Troll",
+            "name": new GameText("Blitzkrieg_Troll"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4640,7 +4641,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(193, <MonsterModel>{
             "internalName": "Boss5A",
-            "name": "Kattlekruk",
+            "name": new GameText("Kattlekruk"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4664,7 +4665,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(194, <MonsterModel>{
             "internalName": "Boss5B",
-            "name": "Chaotic Kattlekruk",
+            "name": new GameText("Chaotic_Kattlekruk"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4688,7 +4689,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(195, <MonsterModel>{
             "internalName": "Boss5C",
-            "name": "Sacrilegious Kattlekruk",
+            "name": new GameText("Sacrilegious_Kattlekruk"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4712,7 +4713,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(196, <MonsterModel>{
             "internalName": "Boss6A",
-            "name": "Emperor",
+            "name": new GameText("Emperor"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4736,7 +4737,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(197, <MonsterModel>{
             "internalName": "Boss6B",
-            "name": "Chaotic Emperor",
+            "name": new GameText("Chaotic_Emperor"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4760,7 +4761,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(198, <MonsterModel>{
             "internalName": "Boss6C",
-            "name": "Sovereign Emperor",
+            "name": new GameText("Sovereign_Emperor"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4784,7 +4785,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(199, <MonsterModel>{
             "internalName": "poopBig",
-            "name": "Dr Defecaus",
+            "name": new GameText("Dr_Defecaus"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -4808,7 +4809,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(200, <MonsterModel>{
             "internalName": "babayaga",
-            "name": "Baba Yaga",
+            "name": new GameText("Baba_Yaga"),
             "afkType": "FIGHTING",
             "monsterFace": 6,
             "monsterOffsetX": 42,
@@ -4832,7 +4833,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(201, <MonsterModel>{
             "internalName": "slimeB",
-            "name": "Glunko The Massive",
+            "name": new GameText("Glunko_The_Massive"),
             "afkType": "FIGHTING",
             "monsterFace": 24,
             "monsterOffsetX": 22,
@@ -4856,7 +4857,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(202, <MonsterModel>{
             "internalName": "slimeBz",
-            "name": "Glunko Supreme",
+            "name": new GameText("Glunko_Supreme"),
             "afkType": "FIGHTING",
             "monsterFace": 24,
             "monsterOffsetX": 22,
@@ -4880,7 +4881,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(203, <MonsterModel>{
             "internalName": "babaHour",
-            "name": "Biggie Hours",
+            "name": new GameText("Biggie_Hours"),
             "afkType": "FIGHTING",
             "monsterFace": 6,
             "monsterOffsetX": 42,
@@ -4904,7 +4905,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(204, <MonsterModel>{
             "internalName": "babaMummy",
-            "name": "King Doot",
+            "name": new GameText("King_Doot"),
             "afkType": "FIGHTING",
             "monsterFace": 6,
             "monsterOffsetX": 42,
@@ -4928,7 +4929,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(205, <MonsterModel>{
             "internalName": "mini3a",
-            "name": "Dilapidated Slush",
+            "name": new GameText("Dilapidated_Slush"),
             "afkType": "FIGHTING",
             "monsterFace": 6,
             "monsterOffsetX": 42,
@@ -4952,7 +4953,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(206, <MonsterModel>{
             "internalName": "mini4a",
-            "name": "Mutated Mush",
+            "name": new GameText("Mutated_Mush"),
             "afkType": "FIGHTING",
             "monsterFace": 6,
             "monsterOffsetX": 42,
@@ -4976,7 +4977,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(207, <MonsterModel>{
             "internalName": "mini5a",
-            "name": "Domeo Magmus",
+            "name": new GameText("Domeo_Magmus"),
             "afkType": "FIGHTING",
             "monsterFace": 6,
             "monsterOffsetX": 42,
@@ -5000,7 +5001,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(208, <MonsterModel>{
             "internalName": "mini6a",
-            "name": "Demented Spiritlord",
+            "name": new GameText("Demented_Spiritlord"),
             "afkType": "FIGHTING",
             "monsterFace": 6,
             "monsterOffsetX": 42,
@@ -5024,7 +5025,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(209, <MonsterModel>{
             "internalName": "xmasEvent",
-            "name": "Giftmas Blobulyte",
+            "name": new GameText("Giftmas_Blobulyte"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5048,7 +5049,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(210, <MonsterModel>{
             "internalName": "xmasEvent2",
-            "name": "Meaning of Giftmas",
+            "name": new GameText("Meaning_of_Giftmas"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5072,7 +5073,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(211, <MonsterModel>{
             "internalName": "xmasEvent3",
-            "name": "Golden Giftmas Box",
+            "name": new GameText("Golden_Giftmas_Box"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5096,7 +5097,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(212, <MonsterModel>{
             "internalName": "xmasEvent4",
-            "name": "Big Ol Giftmas Box",
+            "name": new GameText("Big_Ol_Giftmas_Box"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5120,7 +5121,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(213, <MonsterModel>{
             "internalName": "loveEvent",
-            "name": "Loveulyte",
+            "name": new GameText("Loveulyte"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5144,7 +5145,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(214, <MonsterModel>{
             "internalName": "loveEvent2",
-            "name": "Chocco Box",
+            "name": new GameText("Chocco_Box"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5168,7 +5169,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(215, <MonsterModel>{
             "internalName": "loveEvent3",
-            "name": "Giant Rose",
+            "name": new GameText("Giant_Rose"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5192,7 +5193,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(216, <MonsterModel>{
             "internalName": "EasterEvent1",
-            "name": "Egggulyte",
+            "name": new GameText("Egggulyte"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5216,7 +5217,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(217, <MonsterModel>{
             "internalName": "EasterEvent2",
-            "name": "Egg Capsule",
+            "name": new GameText("Egg_Capsule"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5240,7 +5241,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(218, <MonsterModel>{
             "internalName": "SummerEvent1",
-            "name": "Coastiolyte",
+            "name": new GameText("Coastiolyte"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5264,7 +5265,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(219, <MonsterModel>{
             "internalName": "SummerEvent2",
-            "name": "Summer Spirit",
+            "name": new GameText("Summer_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5288,7 +5289,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(220, <MonsterModel>{
             "internalName": "springEvent1",
-            "name": "Bubbulyte",
+            "name": new GameText("Bubbulyte"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5312,7 +5313,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(221, <MonsterModel>{
             "internalName": "springEvent2",
-            "name": "Spring Splendor",
+            "name": new GameText("Spring_Splendor"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5336,7 +5337,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(222, <MonsterModel>{
             "internalName": "fallEvent1",
-            "name": "Falloween Pumpkin",
+            "name": new GameText("Falloween_Pumpkin"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5360,7 +5361,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(223, <MonsterModel>{
             "internalName": "anni4Event1",
-            "name": "IdleOn 4th Anniversary",
+            "name": new GameText("IdleOn_4th_Anniversary"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5384,7 +5385,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(224, <MonsterModel>{
             "internalName": "cropfallEvent1",
-            "name": "Bort The Cornhusk",
+            "name": new GameText("Bort_The_Cornhusk"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5408,7 +5409,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(225, <MonsterModel>{
             "internalName": "luckEvent1",
-            "name": "Luckulyte",
+            "name": new GameText("Luckulyte"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5432,7 +5433,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(226, <MonsterModel>{
             "internalName": "luckEvent2",
-            "name": "Potluck",
+            "name": new GameText("Potluck"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5456,7 +5457,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(227, <MonsterModel>{
             "internalName": "anni5Event1",
-            "name": "IdleOn 5th Anniversary",
+            "name": new GameText("IdleOn_5th_Anniversary"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5480,7 +5481,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(228, <MonsterModel>{
             "internalName": "Blank0ramaFiller",
-            "name": "Nightmare Amarok",
+            "name": new GameText("Nightmare_Amarok"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -5504,7 +5505,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(229, <MonsterModel>{
             "internalName": "ghost",
-            "name": "Ghost",
+            "name": new GameText("Ghost"),
             "afkType": "FIGHTING",
             "monsterFace": 6,
             "monsterOffsetX": 42,
@@ -5528,7 +5529,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(230, <MonsterModel>{
             "internalName": "slimeR",
-            "name": "Valenslime",
+            "name": new GameText("Valenslime"),
             "afkType": "FIGHTING",
             "monsterFace": 24,
             "monsterOffsetX": 22,
@@ -5552,7 +5553,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(231, <MonsterModel>{
             "internalName": "sheepB",
-            "name": "Floofie",
+            "name": new GameText("Floofie"),
             "afkType": "FIGHTING",
             "monsterFace": 35,
             "monsterOffsetX": 38,
@@ -5576,7 +5577,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(232, <MonsterModel>{
             "internalName": "snakeY",
-            "name": "Shell Snake",
+            "name": new GameText("Shell_Snake"),
             "afkType": "FIGHTING",
             "monsterFace": 25,
             "monsterOffsetX": 38,
@@ -5600,7 +5601,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(233, <MonsterModel>{
             "internalName": "snakeR",
-            "name": "Santa Snake",
+            "name": new GameText("Santa_Snake"),
             "afkType": "FIGHTING",
             "monsterFace": 25,
             "monsterOffsetX": 38,
@@ -5624,7 +5625,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(234, <MonsterModel>{
             "internalName": "w6c2b",
-            "name": "Santas Little Helper",
+            "name": new GameText("Santas_Little_Helper"),
             "afkType": "FIGHTING",
             "monsterFace": 86,
             "monsterOffsetX": 34,
@@ -5648,7 +5649,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(235, <MonsterModel>{
             "internalName": "w4b4b",
-            "name": "Vanillie",
+            "name": new GameText("Vanillie"),
             "afkType": "FIGHTING",
             "monsterFace": 56,
             "monsterOffsetX": 38,
@@ -5672,7 +5673,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(236, <MonsterModel>{
             "internalName": "w6b2b",
-            "name": "Wickerlight Spirit",
+            "name": new GameText("Wickerlight_Spirit"),
             "afkType": "FIGHTING",
             "monsterFace": 82,
             "monsterOffsetX": 34,
@@ -5696,7 +5697,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(237, <MonsterModel>{
             "internalName": "w5b5b",
-            "name": "Smoke Devil",
+            "name": new GameText("Smoke_Devil"),
             "afkType": "FIGHTING",
             "monsterFace": 71,
             "monsterOffsetX": 34,
@@ -5720,7 +5721,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(238, <MonsterModel>{
             "internalName": "w7b1b",
-            "name": "Koi Fish",
+            "name": new GameText("Koi_Fish"),
             "afkType": "FIGHTING",
             "monsterFace": 104,
             "monsterOffsetX": 34,
@@ -5744,7 +5745,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(239, <MonsterModel>{
             "internalName": "w7b6b",
-            "name": "Neonscale",
+            "name": new GameText("Neonscale"),
             "afkType": "FIGHTING",
             "monsterFace": 109,
             "monsterOffsetX": 34,
@@ -5768,7 +5769,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(240, <MonsterModel>{
             "internalName": "w7b3b",
-            "name": "Glimbo",
+            "name": new GameText("Glimbo"),
             "afkType": "FIGHTING",
             "monsterFace": 106,
             "monsterOffsetX": 34,
@@ -5792,7 +5793,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(241, <MonsterModel>{
             "internalName": "slugG",
-            "name": "Lucky Slug",
+            "name": new GameText("Lucky_Slug"),
             "afkType": "FIGHTING",
             "monsterFace": 106,
             "monsterOffsetX": 34,
@@ -5816,7 +5817,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(242, <MonsterModel>{
             "internalName": "PotG",
-            "name": "Potluck",
+            "name": new GameText("Potluck"),
             "afkType": "FIGHTING",
             "monsterFace": 106,
             "monsterOffsetX": 34,
@@ -5840,7 +5841,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(243, <MonsterModel>{
             "internalName": "crabcakeB",
-            "name": "Mr Blueberry",
+            "name": new GameText("Mr_Blueberry"),
             "afkType": "FIGHTING",
             "monsterFace": 11,
             "monsterOffsetX": 38,
@@ -5864,7 +5865,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(244, <MonsterModel>{
             "internalName": "shovelY",
-            "name": "Plasti Doug",
+            "name": new GameText("Plasti_Doug"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -5888,7 +5889,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(245, <MonsterModel>{
             "internalName": "pghost",
-            "name": "Ghost",
+            "name": new GameText("Ghost"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -5912,7 +5913,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(246, <MonsterModel>{
             "internalName": "Pet0",
-            "name": "Squirrel",
+            "name": new GameText("Squirrel"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -5936,7 +5937,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(247, <MonsterModel>{
             "internalName": "Pet1",
-            "name": "Mr Pig",
+            "name": new GameText("Mr_Pig"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -5960,7 +5961,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(248, <MonsterModel>{
             "internalName": "Pet2",
-            "name": "Wild Boar",
+            "name": new GameText("Wild_Boar"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -5984,7 +5985,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(249, <MonsterModel>{
             "internalName": "Pet3",
-            "name": "Mallay",
+            "name": new GameText("Mallay"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6008,7 +6009,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(250, <MonsterModel>{
             "internalName": "Pet4",
-            "name": "Whale",
+            "name": new GameText("Whale"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6032,7 +6033,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(251, <MonsterModel>{
             "internalName": "Pet5",
-            "name": "Chippy",
+            "name": new GameText("Chippy"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6056,7 +6057,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(252, <MonsterModel>{
             "internalName": "Pet6",
-            "name": "Bunny",
+            "name": new GameText("Bunny"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6080,7 +6081,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(253, <MonsterModel>{
             "internalName": "Pet7",
-            "name": "Mechanical Mouse",
+            "name": new GameText("Mechanical_Mouse"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6104,7 +6105,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(254, <MonsterModel>{
             "internalName": "Pet8",
-            "name": "Panda",
+            "name": new GameText("Panda"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6128,7 +6129,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(255, <MonsterModel>{
             "internalName": "Pet9",
-            "name": "Dog",
+            "name": new GameText("Dog"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6152,7 +6153,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(256, <MonsterModel>{
             "internalName": "Pet10",
-            "name": "Cool Bird",
+            "name": new GameText("Cool_Bird"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6176,7 +6177,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(257, <MonsterModel>{
             "internalName": "Pet11",
-            "name": "Hedgehog",
+            "name": new GameText("Hedgehog"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6200,7 +6201,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(258, <MonsterModel>{
             "internalName": "Pet12",
-            "name": "Axolotl",
+            "name": new GameText("Axolotl"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6224,7 +6225,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(259, <MonsterModel>{
             "internalName": "bubba",
-            "name": "Bubba the Seal",
+            "name": new GameText("Bubba_the_Seal"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6248,7 +6249,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(260, <MonsterModel>{
             "internalName": "bubbab",
-            "name": "Bubba Supreme",
+            "name": new GameText("Bubba_Supreme"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6272,7 +6273,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(261, <MonsterModel>{
             "internalName": "poppy",
-            "name": "Poppy",
+            "name": new GameText("Poppy"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6296,7 +6297,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(262, <MonsterModel>{
             "internalName": "fm_frog",
-            "name": "Abacus Frog",
+            "name": new GameText("Abacus_Frog"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6320,7 +6321,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(263, <MonsterModel>{
             "internalName": "fm_goose",
-            "name": "Bin Goosey",
+            "name": new GameText("Bin_Goosey"),
             "afkType": "FIGHTING",
             "monsterFace": 23,
             "monsterOffsetX": 38,
@@ -6344,7 +6345,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(264, <MonsterModel>{
             "internalName": "fm_rat",
-            "name": "Verminous",
+            "name": new GameText("Verminous"),
             "afkType": "FIGHTING",
             "monsterFace": 117,
             "monsterOffsetX": 38,
@@ -6368,7 +6369,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(265, <MonsterModel>{
             "internalName": "T1a",
-            "name": "Bronze Champion Ram",
+            "name": new GameText("Bronze_Champion_Ram"),
             "afkType": "FIGHTING",
             "monsterFace": 46,
             "monsterOffsetX": 38,
@@ -6392,7 +6393,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(266, <MonsterModel>{
             "internalName": "T1b",
-            "name": "Silver Champion Ram",
+            "name": new GameText("Silver_Champion_Ram"),
             "afkType": "FIGHTING",
             "monsterFace": 46,
             "monsterOffsetX": 38,
@@ -6416,7 +6417,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(267, <MonsterModel>{
             "internalName": "T1c",
-            "name": "Gold Champion Ram",
+            "name": new GameText("Gold_Champion_Ram"),
             "afkType": "FIGHTING",
             "monsterFace": 46,
             "monsterOffsetX": 38,
@@ -6440,7 +6441,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(268, <MonsterModel>{
             "internalName": "T2a",
-            "name": "Bronze Champion Troll",
+            "name": new GameText("Bronze_Champion_Troll"),
             "afkType": "FIGHTING",
             "monsterFace": 79,
             "monsterOffsetX": 34,
@@ -6464,7 +6465,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(269, <MonsterModel>{
             "internalName": "T2b",
-            "name": "Silver Champion Troll",
+            "name": new GameText("Silver_Champion_Troll"),
             "afkType": "FIGHTING",
             "monsterFace": 79,
             "monsterOffsetX": 34,
@@ -6488,7 +6489,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(270, <MonsterModel>{
             "internalName": "T2c",
-            "name": "Gold Champion Troll",
+            "name": new GameText("Gold_Champion_Troll"),
             "afkType": "FIGHTING",
             "monsterFace": 79,
             "monsterOffsetX": 34,
@@ -6512,7 +6513,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(271, <MonsterModel>{
             "internalName": "r0a",
-            "name": "Magician Grub",
+            "name": new GameText("Magician_Grub"),
             "afkType": "FIGHTING",
             "monsterFace": 79,
             "monsterOffsetX": 34,
@@ -6536,7 +6537,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(272, <MonsterModel>{
             "internalName": "r0b",
-            "name": "Armadillo",
+            "name": new GameText("Armadillo"),
             "afkType": "FIGHTING",
             "monsterFace": 79,
             "monsterOffsetX": 34,
@@ -6560,7 +6561,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(273, <MonsterModel>{
             "internalName": "r0c",
-            "name": "Imperial Ogre",
+            "name": new GameText("Imperial_Ogre"),
             "afkType": "FIGHTING",
             "monsterFace": 79,
             "monsterOffsetX": 34,
@@ -6584,7 +6585,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(274, <MonsterModel>{
             "internalName": "r0d",
-            "name": "Pipsqueak",
+            "name": new GameText("Pipsqueak"),
             "afkType": "FIGHTING",
             "monsterFace": 79,
             "monsterOffsetX": 34,
@@ -6608,7 +6609,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(275, <MonsterModel>{
             "internalName": "Copper",
-            "name": "Copper",
+            "name": new GameText("Copper"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6632,7 +6633,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(276, <MonsterModel>{
             "internalName": "Iron",
-            "name": "Iron",
+            "name": new GameText("Iron"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6656,7 +6657,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(277, <MonsterModel>{
             "internalName": "Gold",
-            "name": "Gold",
+            "name": new GameText("Gold"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6680,7 +6681,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(278, <MonsterModel>{
             "internalName": "Plat",
-            "name": "Plat",
+            "name": new GameText("Plat"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6704,7 +6705,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(279, <MonsterModel>{
             "internalName": "Dementia",
-            "name": "Dementia",
+            "name": new GameText("Dementia"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6728,7 +6729,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(280, <MonsterModel>{
             "internalName": "Void",
-            "name": "Void",
+            "name": new GameText("Void"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6752,7 +6753,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(281, <MonsterModel>{
             "internalName": "Lustre",
-            "name": "Lustre",
+            "name": new GameText("Lustre"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6776,7 +6777,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(282, <MonsterModel>{
             "internalName": "Starfire",
-            "name": "Starfire",
+            "name": new GameText("Starfire"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6800,7 +6801,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(283, <MonsterModel>{
             "internalName": "Dreadlo",
-            "name": "Dreadlo",
+            "name": new GameText("Dreadlo"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6824,7 +6825,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(284, <MonsterModel>{
             "internalName": "Godshard",
-            "name": "Godshard",
+            "name": new GameText("Godshard"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6848,7 +6849,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(285, <MonsterModel>{
             "internalName": "Prehistrium",
-            "name": "Prehistrium",
+            "name": new GameText("Prehistrium"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6872,7 +6873,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(286, <MonsterModel>{
             "internalName": "Marble",
-            "name": "Marble",
+            "name": new GameText("Marble"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6896,7 +6897,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(287, <MonsterModel>{
             "internalName": "Motherlode",
-            "name": "Motherlode",
+            "name": new GameText("Motherlode"),
             "afkType": "MINING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -6920,7 +6921,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(288, <MonsterModel>{
             "internalName": "OakTree",
-            "name": "Oak Tree",
+            "name": new GameText("Oak_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -6944,7 +6945,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(289, <MonsterModel>{
             "internalName": "BirchTree",
-            "name": "Birch Tree",
+            "name": new GameText("Birch_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -6968,7 +6969,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(290, <MonsterModel>{
             "internalName": "JungleTree",
-            "name": "Jungle Tree",
+            "name": new GameText("Jungle_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -6992,7 +6993,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(291, <MonsterModel>{
             "internalName": "ForestTree",
-            "name": "Forest Tree",
+            "name": new GameText("Forest_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7016,7 +7017,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(292, <MonsterModel>{
             "internalName": "PalmTree",
-            "name": "Palm Tree",
+            "name": new GameText("Palm_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7040,7 +7041,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(293, <MonsterModel>{
             "internalName": "ToiletTree",
-            "name": "Toilet Tree",
+            "name": new GameText("Toilet_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7064,7 +7065,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(294, <MonsterModel>{
             "internalName": "StumpTree",
-            "name": "Stump Tree",
+            "name": new GameText("Stump_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7088,7 +7089,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(295, <MonsterModel>{
             "internalName": "SaharanFoal",
-            "name": "Saharan Foal",
+            "name": new GameText("Saharan_Foal"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7112,7 +7113,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(296, <MonsterModel>{
             "internalName": "Tree7",
-            "name": "Wispy Tree",
+            "name": new GameText("Wispy_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7136,7 +7137,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(297, <MonsterModel>{
             "internalName": "AlienTree",
-            "name": "Alien Tree",
+            "name": new GameText("Alien_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7160,7 +7161,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(298, <MonsterModel>{
             "internalName": "Tree8",
-            "name": "Cubed Tree",
+            "name": new GameText("Cubed_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7184,7 +7185,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(299, <MonsterModel>{
             "internalName": "Tree9",
-            "name": "Maple Tree",
+            "name": new GameText("Maple_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7208,7 +7209,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(300, <MonsterModel>{
             "internalName": "Tree10",
-            "name": "Dandelioli Tree",
+            "name": new GameText("Dandelioli_Tree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7232,7 +7233,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(301, <MonsterModel>{
             "internalName": "Tree11",
-            "name": "Equinox Willow",
+            "name": new GameText("Equinox_Willow"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7256,7 +7257,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(302, <MonsterModel>{
             "internalName": "Tree12",
-            "name": "Bamboo",
+            "name": new GameText("Bamboo"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7280,7 +7281,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(303, <MonsterModel>{
             "internalName": "Tree13",
-            "name": "Effervescent Eucalyptus",
+            "name": new GameText("Effervescent_Eucalyptus"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7304,7 +7305,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(304, <MonsterModel>{
             "internalName": "Tree14",
-            "name": "Ancient Seaweed",
+            "name": new GameText("Ancient_Seaweed"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7328,7 +7329,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(305, <MonsterModel>{
             "internalName": "MotherlodeTREE",
-            "name": "Evertree",
+            "name": new GameText("Evertree"),
             "afkType": "CHOPPIN",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7352,7 +7353,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(306, <MonsterModel>{
             "internalName": "FishSmall",
-            "name": "Small Fish",
+            "name": new GameText("Small_Fish"),
             "afkType": "FISHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7376,7 +7377,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(307, <MonsterModel>{
             "internalName": "FishMed",
-            "name": "Medium Fish",
+            "name": new GameText("Medium_Fish"),
             "afkType": "FISHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7400,7 +7401,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(308, <MonsterModel>{
             "internalName": "FishBig",
-            "name": "Large Fish",
+            "name": new GameText("Large_Fish"),
             "afkType": "FISHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7424,7 +7425,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(309, <MonsterModel>{
             "internalName": "FishEquinox",
-            "name": "Equinox Fish",
+            "name": new GameText("Equinox_Fish"),
             "afkType": "FISHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7448,7 +7449,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(310, <MonsterModel>{
             "internalName": "MotherlodeFISH",
-            "name": "Trench Fish",
+            "name": new GameText("Trench_Fish"),
             "afkType": "FISHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7472,7 +7473,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(311, <MonsterModel>{
             "internalName": "Fish1",
-            "name": "Goldfish",
+            "name": new GameText("Goldfish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7496,7 +7497,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(312, <MonsterModel>{
             "internalName": "Fish2",
-            "name": "Hermit Can",
+            "name": new GameText("Hermit_Can"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7520,7 +7521,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(313, <MonsterModel>{
             "internalName": "Fish3",
-            "name": "Jellyfish",
+            "name": new GameText("Jellyfish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7544,7 +7545,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(314, <MonsterModel>{
             "internalName": "Fish4",
-            "name": "Bloach",
+            "name": new GameText("Bloach"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7568,7 +7569,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(315, <MonsterModel>{
             "internalName": "Fish5",
-            "name": "Skelefish",
+            "name": new GameText("Skelefish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7592,7 +7593,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(316, <MonsterModel>{
             "internalName": "Fish6",
-            "name": "Shark",
+            "name": new GameText("Shark"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7616,7 +7617,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(317, <MonsterModel>{
             "internalName": "Fish7",
-            "name": "Manta Ray",
+            "name": new GameText("Manta_Ray"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7640,7 +7641,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(318, <MonsterModel>{
             "internalName": "Fish8",
-            "name": "Kraken",
+            "name": new GameText("Kraken"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7664,7 +7665,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(319, <MonsterModel>{
             "internalName": "Fish9",
-            "name": "Icefish",
+            "name": new GameText("Icefish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7688,7 +7689,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(320, <MonsterModel>{
             "internalName": "Fish10",
-            "name": "Shellfish",
+            "name": new GameText("Shellfish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7712,7 +7713,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(321, <MonsterModel>{
             "internalName": "Fish11",
-            "name": "Jumbo Shrimp",
+            "name": new GameText("Jumbo_Shrimp"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7736,7 +7737,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(322, <MonsterModel>{
             "internalName": "Fish12",
-            "name": "Caulifish",
+            "name": new GameText("Caulifish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7760,7 +7761,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(323, <MonsterModel>{
             "internalName": "Fish13",
-            "name": "Equinox Fish",
+            "name": new GameText("Equinox_Fish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7784,7 +7785,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(324, <MonsterModel>{
             "internalName": "Fish14",
-            "name": "Trench Fish",
+            "name": new GameText("Trench_Fish"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -7808,7 +7809,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(325, <MonsterModel>{
             "internalName": "BugNest1",
-            "name": "Fly Nest",
+            "name": new GameText("Fly_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7832,7 +7833,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(326, <MonsterModel>{
             "internalName": "BugNest2",
-            "name": "Butterfly Bar",
+            "name": new GameText("Butterfly_Bar"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7856,7 +7857,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(327, <MonsterModel>{
             "internalName": "BugNest3",
-            "name": "Sentient Bowl",
+            "name": new GameText("Sentient_Bowl"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7880,7 +7881,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(328, <MonsterModel>{
             "internalName": "BugNest4",
-            "name": "Grocery Bag",
+            "name": new GameText("Grocery_Bag"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7904,7 +7905,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(329, <MonsterModel>{
             "internalName": "BugNest5",
-            "name": "Snowden",
+            "name": new GameText("Snowden"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7928,7 +7929,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(330, <MonsterModel>{
             "internalName": "BugNest6",
-            "name": "Icicle Nest",
+            "name": new GameText("Icicle_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7952,7 +7953,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(331, <MonsterModel>{
             "internalName": "BugNest7",
-            "name": "Bee Hive",
+            "name": new GameText("Bee_Hive"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -7976,7 +7977,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(332, <MonsterModel>{
             "internalName": "BugNest8",
-            "name": "Fairy Hovel",
+            "name": new GameText("Fairy_Hovel"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8000,7 +8001,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(333, <MonsterModel>{
             "internalName": "BugNest9",
-            "name": "Scarab Nest",
+            "name": new GameText("Scarab_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8024,7 +8025,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(334, <MonsterModel>{
             "internalName": "BugNest10",
-            "name": "Mote Hovel",
+            "name": new GameText("Mote_Hovel"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8048,7 +8049,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(335, <MonsterModel>{
             "internalName": "BugNest11",
-            "name": "Equinox Nest",
+            "name": new GameText("Equinox_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8072,7 +8073,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(336, <MonsterModel>{
             "internalName": "BugNest12",
-            "name": "Ladybug Nest",
+            "name": new GameText("Ladybug_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8096,7 +8097,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(337, <MonsterModel>{
             "internalName": "BugNest13",
-            "name": "Firefly Nest",
+            "name": new GameText("Firefly_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8120,7 +8121,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(338, <MonsterModel>{
             "internalName": "BugNest14",
-            "name": "Fractal Nest",
+            "name": new GameText("Fractal_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8144,7 +8145,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(339, <MonsterModel>{
             "internalName": "BugNest15",
-            "name": "Litter Nest",
+            "name": new GameText("Litter_Nest"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8168,7 +8169,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(340, <MonsterModel>{
             "internalName": "Bug1",
-            "name": "Flies",
+            "name": new GameText("Flies"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8192,7 +8193,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(341, <MonsterModel>{
             "internalName": "Bug2",
-            "name": "Butterflies",
+            "name": new GameText("Butterflies"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8216,7 +8217,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(342, <MonsterModel>{
             "internalName": "Bug3",
-            "name": "Sentient Cereal",
+            "name": new GameText("Sentient_Cereal"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8240,7 +8241,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(343, <MonsterModel>{
             "internalName": "Bug4",
-            "name": "Fruitflies",
+            "name": new GameText("Fruitflies"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8264,7 +8265,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(344, <MonsterModel>{
             "internalName": "Bug5",
-            "name": "Mosquisnow",
+            "name": new GameText("Mosquisnow"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8288,7 +8289,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(345, <MonsterModel>{
             "internalName": "Bug6",
-            "name": "Flycicle",
+            "name": new GameText("Flycicle"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8312,7 +8313,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(346, <MonsterModel>{
             "internalName": "Bug7",
-            "name": "Bumble Bee",
+            "name": new GameText("Bumble_Bee"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8336,7 +8337,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(347, <MonsterModel>{
             "internalName": "Bug8",
-            "name": "Fairy",
+            "name": new GameText("Fairy"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8360,7 +8361,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(348, <MonsterModel>{
             "internalName": "Bug9",
-            "name": "Scarab",
+            "name": new GameText("Scarab"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8384,7 +8385,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(349, <MonsterModel>{
             "internalName": "Bug10",
-            "name": "Dust Mote",
+            "name": new GameText("Dust_Mote"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8408,7 +8409,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(350, <MonsterModel>{
             "internalName": "Bug11",
-            "name": "Dream Particulate",
+            "name": new GameText("Dream_Particulate"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8432,7 +8433,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(351, <MonsterModel>{
             "internalName": "Bug12",
-            "name": "Ladybug",
+            "name": new GameText("Ladybug"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8456,7 +8457,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(352, <MonsterModel>{
             "internalName": "Bug13",
-            "name": "Firefly",
+            "name": new GameText("Firefly"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8480,7 +8481,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(353, <MonsterModel>{
             "internalName": "Bug15",
-            "name": "Litterbug",
+            "name": new GameText("Litterbug"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8504,7 +8505,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(354, <MonsterModel>{
             "internalName": "Bug14",
-            "name": "Fractalfly",
+            "name": new GameText("Fractalfly"),
             "afkType": "CATCHING",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -8528,7 +8529,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(355, <MonsterModel>{
             "internalName": "BossPart",
-            "name": "Error",
+            "name": new GameText("Error"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -8552,7 +8553,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(356, <MonsterModel>{
             "internalName": "EfauntArm",
-            "name": "Error",
+            "name": new GameText("Error"),
             "afkType": "FIGHTING",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -8576,7 +8577,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(357, <MonsterModel>{
             "internalName": "Spelunking0",
-            "name": "Fearful Tunnel",
+            "name": new GameText("Fearful_Tunnel"),
             "afkType": "SPELUNKING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -8600,7 +8601,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(358, <MonsterModel>{
             "internalName": "Spelunking1",
-            "name": "Decaying Crevasse",
+            "name": new GameText("Decaying_Crevasse"),
             "afkType": "SPELUNKING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -8624,7 +8625,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(359, <MonsterModel>{
             "internalName": "Spelunking2",
-            "name": "Buried Church",
+            "name": new GameText("Buried_Church"),
             "afkType": "SPELUNKING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -8648,7 +8649,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(360, <MonsterModel>{
             "internalName": "Spelunking3",
-            "name": "One Way Opening",
+            "name": new GameText("One_Way_Opening"),
             "afkType": "SPELUNKING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -8672,7 +8673,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(361, <MonsterModel>{
             "internalName": "Spelunking4",
-            "name": "Plunder Cranny",
+            "name": new GameText("Plunder_Cranny"),
             "afkType": "SPELUNKING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -8696,7 +8697,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(362, <MonsterModel>{
             "internalName": "Spelunking5",
-            "name": "Kelp Forest",
+            "name": new GameText("Kelp_Forest"),
             "afkType": "SPELUNKING",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -8720,7 +8721,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(363, <MonsterModel>{
             "internalName": "SpelunkingCard0",
-            "name": "Fearful Tunnel",
+            "name": new GameText("Fearful_Tunnel"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -8744,7 +8745,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(364, <MonsterModel>{
             "internalName": "SpelunkingCard1",
-            "name": "Decaying Crevasse",
+            "name": new GameText("Decaying_Crevasse"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -8768,7 +8769,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(365, <MonsterModel>{
             "internalName": "SpelunkingCard2",
-            "name": "Buried Church",
+            "name": new GameText("Buried_Church"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -8792,7 +8793,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(366, <MonsterModel>{
             "internalName": "SpelunkingCard3",
-            "name": "One Way Opening",
+            "name": new GameText("One_Way_Opening"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -8816,7 +8817,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(367, <MonsterModel>{
             "internalName": "SpelunkingCard4",
-            "name": "Plunder Cranny",
+            "name": new GameText("Plunder_Cranny"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -8840,7 +8841,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(368, <MonsterModel>{
             "internalName": "SpelunkingCard5",
-            "name": "Kelp Forest",
+            "name": new GameText("Kelp_Forest"),
             "afkType": "FIGHTING",
             "monsterFace": 4,
             "monsterOffsetX": 42,
@@ -8864,7 +8865,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(369, <MonsterModel>{
             "internalName": "ChestA1",
-            "name": "Bronze Chest(W1)",
+            "name": new GameText("Bronze_Chest(W1)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -8888,7 +8889,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(370, <MonsterModel>{
             "internalName": "ChestB1",
-            "name": "Silver Chest(W1)",
+            "name": new GameText("Silver_Chest(W1)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -8912,7 +8913,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(371, <MonsterModel>{
             "internalName": "ChestC1",
-            "name": "Golden Chest(W1)",
+            "name": new GameText("Golden_Chest(W1)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -8936,7 +8937,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(372, <MonsterModel>{
             "internalName": "ChestD1",
-            "name": "Legendary Chest",
+            "name": new GameText("Legendary_Chest"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -8960,7 +8961,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(373, <MonsterModel>{
             "internalName": "ChestA2",
-            "name": "Bronze Chest(W2)",
+            "name": new GameText("Bronze_Chest(W2)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -8984,7 +8985,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(374, <MonsterModel>{
             "internalName": "ChestB2",
-            "name": "Silver Chest(W2)",
+            "name": new GameText("Silver_Chest(W2)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9008,7 +9009,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(375, <MonsterModel>{
             "internalName": "ChestC2",
-            "name": "Golden Chest(W2)",
+            "name": new GameText("Golden_Chest(W2)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9032,7 +9033,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(376, <MonsterModel>{
             "internalName": "ChestD2",
-            "name": "Legendary Chest",
+            "name": new GameText("Legendary_Chest"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9056,7 +9057,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(377, <MonsterModel>{
             "internalName": "ChestA3",
-            "name": "Bronze Chest(W3)",
+            "name": new GameText("Bronze_Chest(W3)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9080,7 +9081,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(378, <MonsterModel>{
             "internalName": "ChestB3",
-            "name": "Silver Chest(W3)",
+            "name": new GameText("Silver_Chest(W3)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9104,7 +9105,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(379, <MonsterModel>{
             "internalName": "ChestC3",
-            "name": "Golden Chest(W3)",
+            "name": new GameText("Golden_Chest(W3)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9128,7 +9129,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(380, <MonsterModel>{
             "internalName": "ChestD3",
-            "name": "Legendary Chest",
+            "name": new GameText("Legendary_Chest"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9152,7 +9153,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(381, <MonsterModel>{
             "internalName": "ChestA4",
-            "name": "Bronze Chest(W4)",
+            "name": new GameText("Bronze_Chest(W4)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9176,7 +9177,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(382, <MonsterModel>{
             "internalName": "ChestB4",
-            "name": "Silver Chest(W4)",
+            "name": new GameText("Silver_Chest(W4)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9200,7 +9201,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(383, <MonsterModel>{
             "internalName": "ChestC4",
-            "name": "Golden Chest(W4)",
+            "name": new GameText("Golden_Chest(W4)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9224,7 +9225,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(384, <MonsterModel>{
             "internalName": "ChestD4",
-            "name": "Legendary Chest",
+            "name": new GameText("Legendary_Chest"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9248,7 +9249,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(385, <MonsterModel>{
             "internalName": "ChestA5",
-            "name": "Bronze Chest(W5)",
+            "name": new GameText("Bronze_Chest(W5)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9272,7 +9273,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(386, <MonsterModel>{
             "internalName": "ChestB5",
-            "name": "Silver Chest(W5)",
+            "name": new GameText("Silver_Chest(W5)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9296,7 +9297,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(387, <MonsterModel>{
             "internalName": "ChestC5",
-            "name": "Golden Chest(W5)",
+            "name": new GameText("Golden_Chest(W5)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9320,7 +9321,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(388, <MonsterModel>{
             "internalName": "ChestD5",
-            "name": "Legendary Chest",
+            "name": new GameText("Legendary_Chest"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9344,7 +9345,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(389, <MonsterModel>{
             "internalName": "ChestA6",
-            "name": "Bronze Chest(W6)",
+            "name": new GameText("Bronze_Chest(W6)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9368,7 +9369,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(390, <MonsterModel>{
             "internalName": "ChestB6",
-            "name": "Silver Chest(W6)",
+            "name": new GameText("Silver_Chest(W6)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9392,7 +9393,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(391, <MonsterModel>{
             "internalName": "ChestC6",
-            "name": "Golden Chest(W6)",
+            "name": new GameText("Golden_Chest(W6)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9416,7 +9417,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(392, <MonsterModel>{
             "internalName": "ChestD6",
-            "name": "Legendary Chest",
+            "name": new GameText("Legendary_Chest"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9440,7 +9441,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(393, <MonsterModel>{
             "internalName": "ChestA7",
-            "name": "Bronze Chest(W7)",
+            "name": new GameText("Bronze_Chest(W7)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9464,7 +9465,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(394, <MonsterModel>{
             "internalName": "ChestB7",
-            "name": "Silver Chest(W7)",
+            "name": new GameText("Silver_Chest(W7)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9488,7 +9489,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(395, <MonsterModel>{
             "internalName": "ChestC7",
-            "name": "Golden Chest(W7)",
+            "name": new GameText("Golden_Chest(W7)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9512,7 +9513,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(396, <MonsterModel>{
             "internalName": "ChestD7",
-            "name": "Legendary Chest",
+            "name": new GameText("Legendary_Chest"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9536,7 +9537,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(397, <MonsterModel>{
             "internalName": "ChestA8",
-            "name": "Bronze Chest(W8)",
+            "name": new GameText("Bronze_Chest(W8)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9560,7 +9561,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(398, <MonsterModel>{
             "internalName": "ChestB8",
-            "name": "Silver Chest(W8)",
+            "name": new GameText("Silver_Chest(W8)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9584,7 +9585,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(399, <MonsterModel>{
             "internalName": "ChestC8",
-            "name": "Golden Chest(W8)",
+            "name": new GameText("Golden_Chest(W8)"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9608,7 +9609,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(400, <MonsterModel>{
             "internalName": "ChestD8",
-            "name": "Legendary Chest",
+            "name": new GameText("Legendary_Chest"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9632,7 +9633,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(401, <MonsterModel>{
             "internalName": "mushPtutorial",
-            "name": "Error",
+            "name": new GameText("Error"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 34,
@@ -9656,7 +9657,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(402, <MonsterModel>{
             "internalName": "demonPtutorial",
-            "name": "Error",
+            "name": new GameText("Error"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 50,
@@ -9680,7 +9681,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(403, <MonsterModel>{
             "internalName": "AlienTreetutorial",
-            "name": "Error",
+            "name": new GameText("Error"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 32,
@@ -9704,7 +9705,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(404, <MonsterModel>{
             "internalName": "Starlight",
-            "name": "Error",
+            "name": new GameText("Error"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -9728,7 +9729,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(405, <MonsterModel>{
             "internalName": "behemoth",
-            "name": "Error",
+            "name": new GameText("Error"),
             "afkType": "error",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -9752,7 +9753,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(406, <MonsterModel>{
             "internalName": "Nothing",
-            "name": "",
+            "name": new GameText("_"),
             "afkType": "Nothing",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -9776,7 +9777,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(407, <MonsterModel>{
             "internalName": "Bravery_Monument",
-            "name": "Bravery",
+            "name": new GameText("Bravery"),
             "afkType": "Paying_Respect",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -9800,7 +9801,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(408, <MonsterModel>{
             "internalName": "Justice_Monument",
-            "name": "Justice",
+            "name": new GameText("Justice"),
             "afkType": "Paying_Respect",
             "monsterFace": 0,
             "monsterOffsetX": 22,
@@ -9824,7 +9825,7 @@ export const initMonsterRepo = () => {
         }),
         new MonsterBase(409, <MonsterModel>{
             "internalName": "Wisdom_Monument",
-            "name": "Wisdom",
+            "name": new GameText("Wisdom"),
             "afkType": "Paying_Respect",
             "monsterFace": 0,
             "monsterOffsetX": 22,

@@ -1,4 +1,5 @@
 import { EnemyNavModel } from '../model/enemyNavModel';
+import { GameText } from '../model/gameText';
 
 export class EnemyNavBase { constructor(public id: string, public data: EnemyNavModel) { } }
 
@@ -13,7 +14,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Green Mushroom"
+            "displayName": new GameText("Green_Mushroom")
         }),
         new EnemyNavBase("mushR", <EnemyNavModel>{
             "internalName": "mushR",
@@ -22,7 +23,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Red Mushroom"
+            "displayName": new GameText("Red_Mushroom")
         }),
         new EnemyNavBase("frogG", <EnemyNavModel>{
             "internalName": "frogG",
@@ -31,7 +32,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Frog"
+            "displayName": new GameText("Frog")
         }),
         new EnemyNavBase("beanG", <EnemyNavModel>{
             "internalName": "beanG",
@@ -40,7 +41,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Bored Bean"
+            "displayName": new GameText("Bored_Bean")
         }),
         new EnemyNavBase("slimeG", <EnemyNavModel>{
             "internalName": "slimeG",
@@ -49,7 +50,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Slime"
+            "displayName": new GameText("Slime")
         }),
         new EnemyNavBase("snakeG", <EnemyNavModel>{
             "internalName": "snakeG",
@@ -58,7 +59,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Baby Boa"
+            "displayName": new GameText("Baby_Boa")
         }),
         new EnemyNavBase("carrotO", <EnemyNavModel>{
             "internalName": "carrotO",
@@ -67,7 +68,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Carrotman"
+            "displayName": new GameText("Carrotman")
         }),
         new EnemyNavBase("goblinG", <EnemyNavModel>{
             "internalName": "goblinG",
@@ -76,7 +77,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Glublin"
+            "displayName": new GameText("Glublin")
         }),
         new EnemyNavBase("plank", <EnemyNavModel>{
             "internalName": "plank",
@@ -85,7 +86,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Wode Board"
+            "displayName": new GameText("Wode_Board")
         }),
         new EnemyNavBase("frogBIG", <EnemyNavModel>{
             "internalName": "frogBIG",
@@ -94,7 +95,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Gigafrog"
+            "displayName": new GameText("Gigafrog")
         }),
         new EnemyNavBase("poopSmall", <EnemyNavModel>{
             "internalName": "poopSmall",
@@ -103,7 +104,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Poop"
+            "displayName": new GameText("Poop")
         }),
         new EnemyNavBase("ratB", <EnemyNavModel>{
             "internalName": "ratB",
@@ -112,7 +113,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Rat"
+            "displayName": new GameText("Rat")
         }),
         new EnemyNavBase("branch", <EnemyNavModel>{
             "internalName": "branch",
@@ -121,7 +122,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Walking Stick"
+            "displayName": new GameText("Walking_Stick")
         }),
         new EnemyNavBase("acorn", <EnemyNavModel>{
             "internalName": "acorn",
@@ -130,7 +131,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Nutto"
+            "displayName": new GameText("Nutto")
         }),
         new EnemyNavBase("Crystal0", <EnemyNavModel>{
             "internalName": "Crystal0",
@@ -139,7 +140,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": false,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Crystal Carrot"
+            "displayName": new GameText("Crystal_Carrot")
         }),
         new EnemyNavBase("mushW", <EnemyNavModel>{
             "internalName": "mushW",
@@ -148,7 +149,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal0",
             "hasCard": true,
-            "displayName": "Wood Mushroom"
+            "displayName": new GameText("Wood_Mushroom")
         }),
         new EnemyNavBase("jarSand", <EnemyNavModel>{
             "internalName": "jarSand",
@@ -157,7 +158,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Sandy Pot"
+            "displayName": new GameText("Sandy_Pot")
         }),
         new EnemyNavBase("mimicA", <EnemyNavModel>{
             "internalName": "mimicA",
@@ -166,7 +167,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Mimic"
+            "displayName": new GameText("Mimic")
         }),
         new EnemyNavBase("crabcake", <EnemyNavModel>{
             "internalName": "crabcake",
@@ -175,7 +176,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Crabcake"
+            "displayName": new GameText("Crabcake")
         }),
         new EnemyNavBase("coconut", <EnemyNavModel>{
             "internalName": "coconut",
@@ -184,7 +185,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Mafioso"
+            "displayName": new GameText("Mafioso")
         }),
         new EnemyNavBase("sandcastle", <EnemyNavModel>{
             "internalName": "sandcastle",
@@ -193,7 +194,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Sand Castle"
+            "displayName": new GameText("Sand_Castle")
         }),
         new EnemyNavBase("pincermin", <EnemyNavModel>{
             "internalName": "pincermin",
@@ -202,7 +203,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Pincermin"
+            "displayName": new GameText("Pincermin")
         }),
         new EnemyNavBase("potato", <EnemyNavModel>{
             "internalName": "potato",
@@ -211,7 +212,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Mashed Potato"
+            "displayName": new GameText("Mashed_Potato")
         }),
         new EnemyNavBase("steak", <EnemyNavModel>{
             "internalName": "steak",
@@ -220,7 +221,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Tyson"
+            "displayName": new GameText("Tyson")
         }),
         new EnemyNavBase("moonman", <EnemyNavModel>{
             "internalName": "moonman",
@@ -229,7 +230,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Moonmoon"
+            "displayName": new GameText("Moonmoon")
         }),
         new EnemyNavBase("sandgiant", <EnemyNavModel>{
             "internalName": "sandgiant",
@@ -238,7 +239,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Sand Giant"
+            "displayName": new GameText("Sand_Giant")
         }),
         new EnemyNavBase("snailZ", <EnemyNavModel>{
             "internalName": "snailZ",
@@ -247,7 +248,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Snelbie"
+            "displayName": new GameText("Snelbie")
         }),
         new EnemyNavBase("shovelR", <EnemyNavModel>{
             "internalName": "shovelR",
@@ -256,7 +257,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Dig Doug"
+            "displayName": new GameText("Dig_Doug")
         }),
         new EnemyNavBase("Crystal1", <EnemyNavModel>{
             "internalName": "Crystal1",
@@ -265,7 +266,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": false,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Crystal Crabal"
+            "displayName": new GameText("Crystal_Crabal")
         }),
         new EnemyNavBase("Bandit_Bob", <EnemyNavModel>{
             "internalName": "Bandit_Bob",
@@ -274,7 +275,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal1",
             "hasCard": true,
-            "displayName": "Bandit Bob"
+            "displayName": new GameText("Bandit_Bob")
         }),
         new EnemyNavBase("sheep", <EnemyNavModel>{
             "internalName": "sheep",
@@ -283,7 +284,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Sheepie"
+            "displayName": new GameText("Sheepie")
         }),
         new EnemyNavBase("flake", <EnemyNavModel>{
             "internalName": "flake",
@@ -292,7 +293,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Frost Flake"
+            "displayName": new GameText("Frost_Flake")
         }),
         new EnemyNavBase("stache", <EnemyNavModel>{
             "internalName": "stache",
@@ -301,7 +302,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Sir Stache"
+            "displayName": new GameText("Sir_Stache")
         }),
         new EnemyNavBase("bloque", <EnemyNavModel>{
             "internalName": "bloque",
@@ -310,7 +311,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Bloque"
+            "displayName": new GameText("Bloque")
         }),
         new EnemyNavBase("mamoth", <EnemyNavModel>{
             "internalName": "mamoth",
@@ -319,7 +320,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Mamooth"
+            "displayName": new GameText("Mamooth")
         }),
         new EnemyNavBase("snowball", <EnemyNavModel>{
             "internalName": "snowball",
@@ -328,7 +329,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Snowman"
+            "displayName": new GameText("Snowman")
         }),
         new EnemyNavBase("penguin", <EnemyNavModel>{
             "internalName": "penguin",
@@ -337,7 +338,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Penguin"
+            "displayName": new GameText("Penguin")
         }),
         new EnemyNavBase("thermostat", <EnemyNavModel>{
             "internalName": "thermostat",
@@ -346,7 +347,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Thermister"
+            "displayName": new GameText("Thermister")
         }),
         new EnemyNavBase("glass", <EnemyNavModel>{
             "internalName": "glass",
@@ -355,7 +356,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Quenchie"
+            "displayName": new GameText("Quenchie")
         }),
         new EnemyNavBase("snakeB", <EnemyNavModel>{
             "internalName": "snakeB",
@@ -364,7 +365,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Cryosnake"
+            "displayName": new GameText("Cryosnake")
         }),
         new EnemyNavBase("speaker", <EnemyNavModel>{
             "internalName": "speaker",
@@ -373,7 +374,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Bop Box"
+            "displayName": new GameText("Bop_Box")
         }),
         new EnemyNavBase("eye", <EnemyNavModel>{
             "internalName": "eye",
@@ -382,7 +383,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Neyeptune"
+            "displayName": new GameText("Neyeptune")
         }),
         new EnemyNavBase("ram", <EnemyNavModel>{
             "internalName": "ram",
@@ -391,7 +392,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Dedotated Ram"
+            "displayName": new GameText("Dedotated_Ram")
         }),
         new EnemyNavBase("skele", <EnemyNavModel>{
             "internalName": "skele",
@@ -400,7 +401,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Xylobone"
+            "displayName": new GameText("Xylobone")
         }),
         new EnemyNavBase("skele2", <EnemyNavModel>{
             "internalName": "skele2",
@@ -409,7 +410,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Bloodbone"
+            "displayName": new GameText("Bloodbone")
         }),
         new EnemyNavBase("Crystal2", <EnemyNavModel>{
             "internalName": "Crystal2",
@@ -418,7 +419,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": false,
             "crystalName": "Crystal2",
             "hasCard": true,
-            "displayName": "Crystal Cattle"
+            "displayName": new GameText("Crystal_Cattle")
         }),
         new EnemyNavBase("mushP", <EnemyNavModel>{
             "internalName": "mushP",
@@ -427,7 +428,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Purp Mushroom"
+            "displayName": new GameText("Purp_Mushroom")
         }),
         new EnemyNavBase("w4a2", <EnemyNavModel>{
             "internalName": "w4a2",
@@ -436,7 +437,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "TV"
+            "displayName": new GameText("TV")
         }),
         new EnemyNavBase("w4a3", <EnemyNavModel>{
             "internalName": "w4a3",
@@ -445,7 +446,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Donut"
+            "displayName": new GameText("Donut")
         }),
         new EnemyNavBase("demonP", <EnemyNavModel>{
             "internalName": "demonP",
@@ -454,7 +455,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Demon Genie"
+            "displayName": new GameText("Demon_Genie")
         }),
         new EnemyNavBase("w4b2", <EnemyNavModel>{
             "internalName": "w4b2",
@@ -463,7 +464,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Soda Can"
+            "displayName": new GameText("Soda_Can")
         }),
         new EnemyNavBase("w4b1", <EnemyNavModel>{
             "internalName": "w4b1",
@@ -472,7 +473,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Flying Worm"
+            "displayName": new GameText("Flying_Worm")
         }),
         new EnemyNavBase("w4b3", <EnemyNavModel>{
             "internalName": "w4b3",
@@ -481,7 +482,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Gelatinous Cuboid"
+            "displayName": new GameText("Gelatinous_Cuboid")
         }),
         new EnemyNavBase("w4b4", <EnemyNavModel>{
             "internalName": "w4b4",
@@ -490,7 +491,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Choccie"
+            "displayName": new GameText("Choccie")
         }),
         new EnemyNavBase("w4b5", <EnemyNavModel>{
             "internalName": "w4b5",
@@ -499,7 +500,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Biggole Wurm"
+            "displayName": new GameText("Biggole_Wurm")
         }),
         new EnemyNavBase("w4c1", <EnemyNavModel>{
             "internalName": "w4c1",
@@ -508,7 +509,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Clammie"
+            "displayName": new GameText("Clammie")
         }),
         new EnemyNavBase("w4c2", <EnemyNavModel>{
             "internalName": "w4c2",
@@ -517,7 +518,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Octodar"
+            "displayName": new GameText("Octodar")
         }),
         new EnemyNavBase("w4c3", <EnemyNavModel>{
             "internalName": "w4c3",
@@ -526,7 +527,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Flombeige"
+            "displayName": new GameText("Flombeige")
         }),
         new EnemyNavBase("w4c4", <EnemyNavModel>{
             "internalName": "w4c4",
@@ -535,7 +536,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Stilted Seeker"
+            "displayName": new GameText("Stilted_Seeker")
         }),
         new EnemyNavBase("Crystal3", <EnemyNavModel>{
             "internalName": "Crystal3",
@@ -544,7 +545,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": false,
             "crystalName": "Crystal3",
             "hasCard": true,
-            "displayName": "Crystal Custard"
+            "displayName": new GameText("Crystal_Custard")
         }),
         new EnemyNavBase("w5a1", <EnemyNavModel>{
             "internalName": "w5a1",
@@ -553,7 +554,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Suggma"
+            "displayName": new GameText("Suggma")
         }),
         new EnemyNavBase("w5a2", <EnemyNavModel>{
             "internalName": "w5a2",
@@ -562,7 +563,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Maccie"
+            "displayName": new GameText("Maccie")
         }),
         new EnemyNavBase("w5a3", <EnemyNavModel>{
             "internalName": "w5a3",
@@ -571,7 +572,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Mister Brightside"
+            "displayName": new GameText("Mister_Brightside")
         }),
         new EnemyNavBase("w5a4", <EnemyNavModel>{
             "internalName": "w5a4",
@@ -580,7 +581,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Cheese Nub"
+            "displayName": new GameText("Cheese_Nub")
         }),
         new EnemyNavBase("w5a5", <EnemyNavModel>{
             "internalName": "w5a5",
@@ -589,7 +590,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Stiltmole"
+            "displayName": new GameText("Stiltmole")
         }),
         new EnemyNavBase("w5b1", <EnemyNavModel>{
             "internalName": "w5b1",
@@ -598,7 +599,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Molti"
+            "displayName": new GameText("Molti")
         }),
         new EnemyNavBase("w5b2", <EnemyNavModel>{
             "internalName": "w5b2",
@@ -607,7 +608,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Purgatory Stalker"
+            "displayName": new GameText("Purgatory_Stalker")
         }),
         new EnemyNavBase("w5b3", <EnemyNavModel>{
             "internalName": "w5b3",
@@ -616,7 +617,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Citringe"
+            "displayName": new GameText("Citringe")
         }),
         new EnemyNavBase("w5b4", <EnemyNavModel>{
             "internalName": "w5b4",
@@ -625,7 +626,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Lampar"
+            "displayName": new GameText("Lampar")
         }),
         new EnemyNavBase("w5b5", <EnemyNavModel>{
             "internalName": "w5b5",
@@ -634,7 +635,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Fire Spirit"
+            "displayName": new GameText("Fire_Spirit")
         }),
         new EnemyNavBase("w5b6", <EnemyNavModel>{
             "internalName": "w5b6",
@@ -643,7 +644,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Biggole Mole"
+            "displayName": new GameText("Biggole_Mole")
         }),
         new EnemyNavBase("w5c1", <EnemyNavModel>{
             "internalName": "w5c1",
@@ -652,7 +653,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Crawler"
+            "displayName": new GameText("Crawler")
         }),
         new EnemyNavBase("w5c2", <EnemyNavModel>{
             "internalName": "w5c2",
@@ -661,7 +662,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Tremor Wurm"
+            "displayName": new GameText("Tremor_Wurm")
         }),
         new EnemyNavBase("caveB", <EnemyNavModel>{
             "internalName": "caveB",
@@ -670,7 +671,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Gloomie Mushroom"
+            "displayName": new GameText("Gloomie_Mushroom")
         }),
         new EnemyNavBase("caveC", <EnemyNavModel>{
             "internalName": "caveC",
@@ -679,7 +680,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Ancient Golem"
+            "displayName": new GameText("Ancient_Golem")
         }),
         new EnemyNavBase("caveD", <EnemyNavModel>{
             "internalName": "caveD",
@@ -688,7 +689,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Crystal Glunko"
+            "displayName": new GameText("Crystal_Glunko")
         }),
         new EnemyNavBase("Crystal4", <EnemyNavModel>{
             "internalName": "Crystal4",
@@ -697,7 +698,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": false,
             "crystalName": "Crystal4",
             "hasCard": true,
-            "displayName": "Crystal Capybara"
+            "displayName": new GameText("Crystal_Capybara")
         }),
         new EnemyNavBase("w6a1", <EnemyNavModel>{
             "internalName": "w6a1",
@@ -706,7 +707,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Sprout Spirit"
+            "displayName": new GameText("Sprout_Spirit")
         }),
         new EnemyNavBase("w6a2", <EnemyNavModel>{
             "internalName": "w6a2",
@@ -715,7 +716,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Ricecake"
+            "displayName": new GameText("Ricecake")
         }),
         new EnemyNavBase("w6a3", <EnemyNavModel>{
             "internalName": "w6a3",
@@ -724,7 +725,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "River Spirit"
+            "displayName": new GameText("River_Spirit")
         }),
         new EnemyNavBase("w6a4", <EnemyNavModel>{
             "internalName": "w6a4",
@@ -733,7 +734,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Baby Troll"
+            "displayName": new GameText("Baby_Troll")
         }),
         new EnemyNavBase("w6a5", <EnemyNavModel>{
             "internalName": "w6a5",
@@ -742,7 +743,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Woodlin Spirit"
+            "displayName": new GameText("Woodlin_Spirit")
         }),
         new EnemyNavBase("w6b1", <EnemyNavModel>{
             "internalName": "w6b1",
@@ -751,7 +752,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Bamboo Spirit"
+            "displayName": new GameText("Bamboo_Spirit")
         }),
         new EnemyNavBase("w6b2", <EnemyNavModel>{
             "internalName": "w6b2",
@@ -760,7 +761,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Lantern Spirit"
+            "displayName": new GameText("Lantern_Spirit")
         }),
         new EnemyNavBase("w6b3", <EnemyNavModel>{
             "internalName": "w6b3",
@@ -769,7 +770,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Mama Troll"
+            "displayName": new GameText("Mama_Troll")
         }),
         new EnemyNavBase("w6b4", <EnemyNavModel>{
             "internalName": "w6b4",
@@ -778,7 +779,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Leek Spirit"
+            "displayName": new GameText("Leek_Spirit")
         }),
         new EnemyNavBase("w6c1", <EnemyNavModel>{
             "internalName": "w6c1",
@@ -787,7 +788,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Ceramic Spirit"
+            "displayName": new GameText("Ceramic_Spirit")
         }),
         new EnemyNavBase("w6c2", <EnemyNavModel>{
             "internalName": "w6c2",
@@ -796,7 +797,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Skydoggie Spirit"
+            "displayName": new GameText("Skydoggie_Spirit")
         }),
         new EnemyNavBase("w6d1", <EnemyNavModel>{
             "internalName": "w6d1",
@@ -805,7 +806,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Royal Egg"
+            "displayName": new GameText("Royal_Egg")
         }),
         new EnemyNavBase("w6d2", <EnemyNavModel>{
             "internalName": "w6d2",
@@ -814,7 +815,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Minichief Spirit"
+            "displayName": new GameText("Minichief_Spirit")
         }),
         new EnemyNavBase("w6d3", <EnemyNavModel>{
             "internalName": "w6d3",
@@ -823,7 +824,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Samurai Guardian"
+            "displayName": new GameText("Samurai_Guardian")
         }),
         new EnemyNavBase("Crystal5", <EnemyNavModel>{
             "internalName": "Crystal5",
@@ -832,7 +833,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": false,
             "crystalName": "Crystal5",
             "hasCard": true,
-            "displayName": "Crystal Candalight"
+            "displayName": new GameText("Crystal_Candalight")
         }),
         new EnemyNavBase("w7a1", <EnemyNavModel>{
             "internalName": "w7a1",
@@ -841,7 +842,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Equinox Broadbass"
+            "displayName": new GameText("Equinox_Broadbass")
         }),
         new EnemyNavBase("w7a2", <EnemyNavModel>{
             "internalName": "w7a2",
@@ -850,7 +851,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Doodlefish"
+            "displayName": new GameText("Doodlefish")
         }),
         new EnemyNavBase("w7a3", <EnemyNavModel>{
             "internalName": "w7a3",
@@ -859,7 +860,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Eamsy Earl"
+            "displayName": new GameText("Eamsy_Earl")
         }),
         new EnemyNavBase("w7a4", <EnemyNavModel>{
             "internalName": "w7a4",
@@ -868,7 +869,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Shellslug"
+            "displayName": new GameText("Shellslug")
         }),
         new EnemyNavBase("w7a5", <EnemyNavModel>{
             "internalName": "w7a5",
@@ -877,7 +878,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Balloonfish"
+            "displayName": new GameText("Balloonfish")
         }),
         new EnemyNavBase("w7a6", <EnemyNavModel>{
             "internalName": "w7a6",
@@ -886,7 +887,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Noble Clam"
+            "displayName": new GameText("Noble_Clam")
         }),
         new EnemyNavBase("w7a7", <EnemyNavModel>{
             "internalName": "w7a7",
@@ -895,7 +896,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Litterfish"
+            "displayName": new GameText("Litterfish")
         }),
         new EnemyNavBase("w7a8", <EnemyNavModel>{
             "internalName": "w7a8",
@@ -904,7 +905,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Pufferblob"
+            "displayName": new GameText("Pufferblob")
         }),
         new EnemyNavBase("w7a9", <EnemyNavModel>{
             "internalName": "w7a9",
@@ -913,7 +914,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Demonblub"
+            "displayName": new GameText("Demonblub")
         }),
         new EnemyNavBase("w7a10", <EnemyNavModel>{
             "internalName": "w7a10",
@@ -922,7 +923,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Spearfish"
+            "displayName": new GameText("Spearfish")
         }),
         new EnemyNavBase("w7a11", <EnemyNavModel>{
             "internalName": "w7a11",
@@ -931,7 +932,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Coralcave Crab"
+            "displayName": new GameText("Coralcave_Crab")
         }),
         new EnemyNavBase("w7a12", <EnemyNavModel>{
             "internalName": "w7a12",
@@ -940,7 +941,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Coralcave Guardian"
+            "displayName": new GameText("Coralcave_Guardian")
         }),
         new EnemyNavBase("w7b1", <EnemyNavModel>{
             "internalName": "w7b1",
@@ -949,7 +950,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Trench Fish"
+            "displayName": new GameText("Trench_Fish")
         }),
         new EnemyNavBase("w7b2", <EnemyNavModel>{
             "internalName": "w7b2",
@@ -958,7 +959,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Boomy Mine"
+            "displayName": new GameText("Boomy_Mine")
         }),
         new EnemyNavBase("w7b3", <EnemyNavModel>{
             "internalName": "w7b3",
@@ -967,7 +968,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Pirate Underling"
+            "displayName": new GameText("Pirate_Underling")
         }),
         new EnemyNavBase("w7b4", <EnemyNavModel>{
             "internalName": "w7b4",
@@ -976,7 +977,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Eggroll"
+            "displayName": new GameText("Eggroll")
         }),
         new EnemyNavBase("w7b5", <EnemyNavModel>{
             "internalName": "w7b5",
@@ -985,7 +986,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Jellofish"
+            "displayName": new GameText("Jellofish")
         }),
         new EnemyNavBase("w7b6", <EnemyNavModel>{
             "internalName": "w7b6",
@@ -994,7 +995,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Kelpfish"
+            "displayName": new GameText("Kelpfish")
         }),
         new EnemyNavBase("w7b7", <EnemyNavModel>{
             "internalName": "w7b7",
@@ -1003,7 +1004,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Mantaray"
+            "displayName": new GameText("Mantaray")
         }),
         new EnemyNavBase("w7b8", <EnemyNavModel>{
             "internalName": "w7b8",
@@ -1012,7 +1013,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Glowfish"
+            "displayName": new GameText("Glowfish")
         }),
         new EnemyNavBase("w7b9", <EnemyNavModel>{
             "internalName": "w7b9",
@@ -1021,7 +1022,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Ancientfish"
+            "displayName": new GameText("Ancientfish")
         }),
         new EnemyNavBase("w7b10", <EnemyNavModel>{
             "internalName": "w7b10",
@@ -1030,7 +1031,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Magni Pufferfin"
+            "displayName": new GameText("Magni_Pufferfin")
         }),
         new EnemyNavBase("w7b11", <EnemyNavModel>{
             "internalName": "w7b11",
@@ -1039,7 +1040,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Pirate Deckhand"
+            "displayName": new GameText("Pirate_Deckhand")
         }),
         new EnemyNavBase("w7b12", <EnemyNavModel>{
             "internalName": "w7b12",
@@ -1048,7 +1049,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Dreadnaught Captain"
+            "displayName": new GameText("Dreadnaught_Captain")
         }),
         new EnemyNavBase("Crystal6", <EnemyNavModel>{
             "internalName": "Crystal6",
@@ -1057,7 +1058,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": false,
             "crystalName": "Crystal6",
             "hasCard": true,
-            "displayName": "Crystal Cuttlefish"
+            "displayName": new GameText("Crystal_Cuttlefish")
         }),
         new EnemyNavBase("slimeB", <EnemyNavModel>{
             "internalName": "slimeB",
@@ -1066,7 +1067,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Glunko The Massive"
+            "displayName": new GameText("Glunko_The_Massive")
         }),
         new EnemyNavBase("babayaga", <EnemyNavModel>{
             "internalName": "babayaga",
@@ -1075,7 +1076,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Baba Yaga"
+            "displayName": new GameText("Baba_Yaga")
         }),
         new EnemyNavBase("poopBig", <EnemyNavModel>{
             "internalName": "poopBig",
@@ -1084,7 +1085,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Dr Defecaus"
+            "displayName": new GameText("Dr_Defecaus")
         }),
         new EnemyNavBase("poopD", <EnemyNavModel>{
             "internalName": "poopD",
@@ -1093,7 +1094,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Boop"
+            "displayName": new GameText("Boop")
         }),
         new EnemyNavBase("wolfA", <EnemyNavModel>{
             "internalName": "wolfA",
@@ -1102,7 +1103,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Amarok"
+            "displayName": new GameText("Amarok")
         }),
         new EnemyNavBase("wolfB", <EnemyNavModel>{
             "internalName": "wolfB",
@@ -1111,7 +1112,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Chaotic Amarok"
+            "displayName": new GameText("Chaotic_Amarok")
         }),
         new EnemyNavBase("wolfC", <EnemyNavModel>{
             "internalName": "wolfC",
@@ -1120,7 +1121,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Radiant Amarok"
+            "displayName": new GameText("Radiant_Amarok")
         }),
         new EnemyNavBase("babaHour", <EnemyNavModel>{
             "internalName": "babaHour",
@@ -1129,7 +1130,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Biggie Hours"
+            "displayName": new GameText("Biggie_Hours")
         }),
         new EnemyNavBase("babaMummy", <EnemyNavModel>{
             "internalName": "babaMummy",
@@ -1138,7 +1139,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "King Doot"
+            "displayName": new GameText("King_Doot")
         }),
         new EnemyNavBase("Boss2A", <EnemyNavModel>{
             "internalName": "Boss2A",
@@ -1147,7 +1148,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Efaunt"
+            "displayName": new GameText("Efaunt")
         }),
         new EnemyNavBase("Boss2B", <EnemyNavModel>{
             "internalName": "Boss2B",
@@ -1156,7 +1157,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Chaotic Efaunt"
+            "displayName": new GameText("Chaotic_Efaunt")
         }),
         new EnemyNavBase("Boss2C", <EnemyNavModel>{
             "internalName": "Boss2C",
@@ -1165,7 +1166,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Gilded Efaunt"
+            "displayName": new GameText("Gilded_Efaunt")
         }),
         new EnemyNavBase("mini3a", <EnemyNavModel>{
             "internalName": "mini3a",
@@ -1174,7 +1175,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Dilapidated Slush"
+            "displayName": new GameText("Dilapidated_Slush")
         }),
         new EnemyNavBase("Boss3A", <EnemyNavModel>{
             "internalName": "Boss3A",
@@ -1183,7 +1184,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Chizoar"
+            "displayName": new GameText("Chizoar")
         }),
         new EnemyNavBase("Boss3B", <EnemyNavModel>{
             "internalName": "Boss3B",
@@ -1192,7 +1193,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Chaotic Chizoar"
+            "displayName": new GameText("Chaotic_Chizoar")
         }),
         new EnemyNavBase("Boss3C", <EnemyNavModel>{
             "internalName": "Boss3C",
@@ -1201,7 +1202,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Blighted Chizoar"
+            "displayName": new GameText("Blighted_Chizoar")
         }),
         new EnemyNavBase("mini4a", <EnemyNavModel>{
             "internalName": "mini4a",
@@ -1210,7 +1211,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Mutated Mush"
+            "displayName": new GameText("Mutated_Mush")
         }),
         new EnemyNavBase("Boss4A", <EnemyNavModel>{
             "internalName": "Boss4A",
@@ -1219,7 +1220,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Massive Troll"
+            "displayName": new GameText("Massive_Troll")
         }),
         new EnemyNavBase("Boss4B", <EnemyNavModel>{
             "internalName": "Boss4B",
@@ -1228,7 +1229,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Chaotic Troll"
+            "displayName": new GameText("Chaotic_Troll")
         }),
         new EnemyNavBase("Boss4C", <EnemyNavModel>{
             "internalName": "Boss4C",
@@ -1237,7 +1238,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Blitzkrieg Troll"
+            "displayName": new GameText("Blitzkrieg_Troll")
         }),
         new EnemyNavBase("mini5a", <EnemyNavModel>{
             "internalName": "mini5a",
@@ -1246,7 +1247,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Domeo Magmus"
+            "displayName": new GameText("Domeo_Magmus")
         }),
         new EnemyNavBase("Boss5A", <EnemyNavModel>{
             "internalName": "Boss5A",
@@ -1255,7 +1256,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Kattlekruk"
+            "displayName": new GameText("Kattlekruk")
         }),
         new EnemyNavBase("Boss5B", <EnemyNavModel>{
             "internalName": "Boss5B",
@@ -1264,7 +1265,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Chaotic Kattlekruk"
+            "displayName": new GameText("Chaotic_Kattlekruk")
         }),
         new EnemyNavBase("Boss5C", <EnemyNavModel>{
             "internalName": "Boss5C",
@@ -1273,7 +1274,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Sacrilegious Kattlekruk"
+            "displayName": new GameText("Sacrilegious_Kattlekruk")
         }),
         new EnemyNavBase("mini6a", <EnemyNavModel>{
             "internalName": "mini6a",
@@ -1282,7 +1283,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Demented Spiritlord"
+            "displayName": new GameText("Demented_Spiritlord")
         }),
         new EnemyNavBase("Boss6A", <EnemyNavModel>{
             "internalName": "Boss6A",
@@ -1291,7 +1292,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Emperor"
+            "displayName": new GameText("Emperor")
         }),
         new EnemyNavBase("Boss6B", <EnemyNavModel>{
             "internalName": "Boss6B",
@@ -1300,7 +1301,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Chaotic Emperor"
+            "displayName": new GameText("Chaotic_Emperor")
         }),
         new EnemyNavBase("Boss6C", <EnemyNavModel>{
             "internalName": "Boss6C",
@@ -1309,7 +1310,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Sovereign Emperor"
+            "displayName": new GameText("Sovereign_Emperor")
         }),
         new EnemyNavBase("fm_rat", <EnemyNavModel>{
             "internalName": "fm_rat",
@@ -1318,7 +1319,7 @@ export const initEnemyNavRepo = () => {
             "hasCrystal": true,
             "crystalName": undefined,
             "hasCard": true,
-            "displayName": "Verminous"
+            "displayName": new GameText("Verminous")
         })    
 ]
 }

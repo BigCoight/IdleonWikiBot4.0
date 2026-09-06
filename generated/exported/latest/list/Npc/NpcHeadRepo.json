@@ -3,37 +3,33 @@
     "world": "Yum-Yum Desert",
     "location": "Bandit Bob's Hideout",
     "kind": "",
-    "birthWeight": 5.09,
-    "starSign": "Aries",
-    "mothersMaidenName": "Sanchez",
-    "rolled": false
+    "birthWeight": 9.91,
+    "starSign": "Leo",
+    "mothersMaidenName": "Ingram"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Crystal Basecamp",
     "kind": "",
-    "birthWeight": 1.06,
-    "starSign": "Leo",
-    "mothersMaidenName": "Lawless",
-    "rolled": false
+    "birthWeight": 6.19,
+    "starSign": "Capricorn",
+    "mothersMaidenName": "Hylan"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Overpass of Sound",
     "kind": "",
-    "birthWeight": 2.05,
-    "starSign": "Capricorn",
-    "mothersMaidenName": "Upson",
-    "rolled": false
+    "birthWeight": 7.49,
+    "starSign": "Scorpio",
+    "mothersMaidenName": "Aikin"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Cocoa Tunnel",
     "kind": "",
-    "birthWeight": 2.28,
+    "birthWeight": 9.12,
     "starSign": "Pisces",
-    "mothersMaidenName": "Resnick",
-    "rolled": false
+    "mothersMaidenName": "Weinstein"
   },
   {
     "world": "Shimmerfin Deep",
@@ -41,395 +37,327 @@
     "kind": "",
     "birthWeight": 5.01,
     "starSign": "Pisces",
-    "mothersMaidenName": "Davis",
-    "rolled": true
+    "mothersMaidenName": "Davis"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "Event",
-    "birthWeight": 3.29,
-    "starSign": "Pisces",
-    "mothersMaidenName": "Trussel",
-    "rolled": false
+    "birthWeight": 9.88,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "Haworth"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "",
-    "birthWeight": 8.43,
-    "starSign": "Aries",
-    "mothersMaidenName": "Wilson",
-    "rolled": false
+    "birthWeight": 3.23,
+    "starSign": "Sagittarius",
+    "mothersMaidenName": "Ziegler"
   },
   {
     "world": "Blunder Hills",
     "location": "Vegetable Patch",
     "kind": "Secret",
-    "birthWeight": 6.97,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Rodriguez",
-    "rolled": false
+    "birthWeight": 1.34,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "Olson"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Djonnuttown",
     "kind": "Secret",
-    "birthWeight": 2.88,
-    "starSign": "Sagittarius",
-    "mothersMaidenName": "Hancock",
-    "rolled": false
+    "birthWeight": 8.09,
+    "starSign": "Virgo",
+    "mothersMaidenName": "Jones"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Jelly Cube Bridge",
     "kind": "",
-    "birthWeight": 5.74,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Lewis",
-    "rolled": false
+    "birthWeight": 4.73,
+    "starSign": "Pisces",
+    "mothersMaidenName": "Keller"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Frostbite Towndra",
     "kind": "",
-    "birthWeight": 5.57,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Uflann",
-    "rolled": false
+    "birthWeight": 2.63,
+    "starSign": "Virgo",
+    "mothersMaidenName": "Eastman"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Slamabam Straightaway",
     "kind": "",
-    "birthWeight": 1.2,
-    "starSign": "Libra",
-    "mothersMaidenName": "Ramirez",
-    "rolled": false
+    "birthWeight": 4.92,
+    "starSign": "Leo",
+    "mothersMaidenName": "Johnson"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "The Mimic Hole",
     "kind": "",
-    "birthWeight": 3.06,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Garcia",
-    "rolled": false
+    "birthWeight": 7.23,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Rice"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "YumYum Grotto",
     "kind": "PC",
-    "birthWeight": 9.36,
-    "starSign": "Scorpio",
-    "mothersMaidenName": "Fletcher",
-    "rolled": false
+    "birthWeight": 6.18,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Haworth"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "Event",
-    "birthWeight": 6.99,
-    "starSign": "Pisces",
-    "mothersMaidenName": "Bateman",
-    "rolled": false
+    "birthWeight": 1.89,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "Severson"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "YumYum Grotto",
     "kind": "",
-    "birthWeight": -1,
+    "birthWeight": 9.42,
     "starSign": "Aries",
-    "mothersMaidenName": "Zeaser",
-    "rolled": true
+    "mothersMaidenName": "Zeaser"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "YumYum Grotto",
     "kind": "",
-    "birthWeight": 7.79,
-    "starSign": "Libra",
-    "mothersMaidenName": "Severson",
-    "rolled": true
+    "birthWeight": 1.16,
+    "starSign": "Pisces",
+    "mothersMaidenName": "Severson"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Cryo Catacombs",
     "kind": "",
-    "birthWeight": 8.75,
+    "birthWeight": 1.85,
     "starSign": "Leo",
-    "mothersMaidenName": "Vogal",
-    "rolled": false
+    "mothersMaidenName": "Reyes"
   },
   {
     "world": "Blunder Hills",
     "location": "Hollowed Trunk",
     "kind": "",
-    "birthWeight": 12,
-    "starSign": "Aquarius",
-    "mothersMaidenName": "Constantinople",
-    "rolled": false
+    "birthWeight": 5.75,
+    "starSign": "Leo",
+    "mothersMaidenName": "Keller"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "YumYum Grotto",
     "kind": "",
-    "birthWeight": 9.09,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Harris",
-    "rolled": false
+    "birthWeight": 5.29,
+    "starSign": "Aries",
+    "mothersMaidenName": "Schuster"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Djonnuttown",
     "kind": "",
-    "birthWeight": 2.62,
-    "starSign": "Capricorn",
-    "mothersMaidenName": "Perez",
-    "rolled": false
+    "birthWeight": 8.88,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Schiebel"
   },
   {
     "world": "Blunder Hills",
-    "location": "",
+    "location": "Encroaching Forest Villas",
     "kind": "",
     "birthWeight": 9.61,
     "starSign": "Capricorn",
-    "mothersMaidenName": "Fietzer",
-    "rolled": true
-  },
-  {
-    "world": "",
-    "location": "Encroaching Forest Villas",
-    "kind": "",
-    "birthWeight": 4.83,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Hernandez",
-    "rolled": false
+    "mothersMaidenName": "Fietzer"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "Event",
-    "birthWeight": 5.65,
-    "starSign": "Pisces",
-    "mothersMaidenName": "Sanchez",
-    "rolled": false
+    "birthWeight": 8.49,
+    "starSign": "Scorpio",
+    "mothersMaidenName": "Tapia"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Outskirts of Fallstar Isle",
     "kind": "",
-    "birthWeight": 4.46,
-    "starSign": "Libra",
-    "mothersMaidenName": "Darnell",
-    "rolled": false
+    "birthWeight": 1.13,
+    "starSign": "Aries",
+    "mothersMaidenName": "Bateman"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "Event",
-    "birthWeight": 4.14,
-    "starSign": "Pisces",
-    "mothersMaidenName": "Wagner",
-    "rolled": false
-  },
-  {
-    "world": "",
-    "location": "",
-    "kind": "",
-    "birthWeight": 2.72,
-    "starSign": "Scorpio",
-    "mothersMaidenName": "Schickowski",
-    "rolled": false
+    "birthWeight": 1.78,
+    "starSign": "Capricorn",
+    "mothersMaidenName": "Pettigrew"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Faraway Piers",
     "kind": "",
-    "birthWeight": 6.75,
-    "starSign": "Pisces",
-    "mothersMaidenName": "Hoffman",
-    "rolled": true
+    "birthWeight": 4.77,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Hoffman"
   },
   {
     "world": "Blunder Hills",
     "location": "Winding Willows",
     "kind": "",
-    "birthWeight": 7.6,
-    "starSign": "Sagittarius",
-    "mothersMaidenName": "Taylor",
-    "rolled": false
-  },
-  {
-    "world": "",
-    "location": "",
-    "kind": "",
-    "birthWeight": 1.01,
-    "starSign": "Aries",
-    "mothersMaidenName": "Vanderpoel",
-    "rolled": false
+    "birthWeight": 1.71,
+    "starSign": "Leo",
+    "mothersMaidenName": "Darnell"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Heaty Hole",
     "kind": "",
-    "birthWeight": 5.49,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Darnell",
-    "rolled": false
+    "birthWeight": 3.3,
+    "starSign": "Leo",
+    "mothersMaidenName": "Dewalt"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "Event",
-    "birthWeight": 2.4,
-    "starSign": "Capricorn",
-    "mothersMaidenName": "Taylor",
-    "rolled": false
+    "birthWeight": 3.01,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Jagtap"
   },
   {
     "world": "Blunder Hills",
     "location": "Tunnels Entrance",
     "kind": "",
-    "birthWeight": 6.45,
-    "starSign": "Gemini",
-    "mothersMaidenName": "Thomas",
-    "rolled": false
+    "birthWeight": 8.8,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "Wagle"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Outer World Town",
     "kind": "",
-    "birthWeight": 4.26,
-    "starSign": "Pisces",
-    "mothersMaidenName": "Ramachandrann",
-    "rolled": false
+    "birthWeight": 4.25,
+    "starSign": "Leo",
+    "mothersMaidenName": "Valente"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Shifty Sandbox",
     "kind": "",
-    "birthWeight": 3.11,
-    "starSign": "Libra",
-    "mothersMaidenName": "Anderson",
-    "rolled": false
+    "birthWeight": 8.5,
+    "starSign": "Cancer",
+    "mothersMaidenName": "DeLorenzo"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "",
-    "birthWeight": 1.56,
-    "starSign": "Capricorn",
-    "mothersMaidenName": "Woo",
-    "rolled": false
+    "birthWeight": 9.6,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Hesch"
   },
   {
     "world": "Blunder Hills",
     "location": "Froggy Fields",
     "kind": "",
-    "birthWeight": 6.82,
-    "starSign": "Leo",
-    "mothersMaidenName": "Johnson",
-    "rolled": false
+    "birthWeight": 5.02,
+    "starSign": "Libra",
+    "mothersMaidenName": "Irwin"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Frostbite Towndra",
     "kind": "",
-    "birthWeight": 3.42,
-    "starSign": "Sagittarius",
-    "mothersMaidenName": "Jenson",
-    "rolled": false
+    "birthWeight": 1.54,
+    "starSign": "Gemini",
+    "mothersMaidenName": "Casal"
   },
   {
     "world": "Spirited Valley",
     "location": "Picnic Bridgeways",
     "kind": "",
-    "birthWeight": 5.55,
-    "starSign": "Sagittarius",
-    "mothersMaidenName": "Ashwoon",
-    "rolled": false
+    "birthWeight": 5.34,
+    "starSign": "Leo",
+    "mothersMaidenName": "Norquist"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Frostbite Towndra",
     "kind": "",
-    "birthWeight": 3.35,
-    "starSign": "Virgo",
-    "mothersMaidenName": "Cast",
-    "rolled": false
+    "birthWeight": 7.44,
+    "starSign": "Pisces",
+    "mothersMaidenName": "Kalleg"
   },
   {
     "world": "Blunder Hills",
     "location": "Freefall Caverns",
     "kind": "",
-    "birthWeight": 9.31,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Thomas",
-    "rolled": false
+    "birthWeight": 1.41,
+    "starSign": "Leo",
+    "mothersMaidenName": "Mills"
   },
   {
     "world": "Spirited Valley",
     "location": "Spirit Village",
     "kind": "",
-    "birthWeight": 8.71,
-    "starSign": "Libra",
-    "mothersMaidenName": "Illingsworth",
-    "rolled": false
+    "birthWeight": 9.92,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Sonderling"
   },
   {
     "world": "Smolderin' Plateau",
     "location": "Magma Rivertown",
     "kind": "",
-    "birthWeight": 4.98,
-    "starSign": "Scorpio",
-    "mothersMaidenName": "Tapia",
-    "rolled": false
+    "birthWeight": 6.97,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Ostrander"
   },
   {
     "world": "Spirited Valley",
     "location": "Troll Broodnest",
     "kind": "",
-    "birthWeight": 8.61,
-    "starSign": "Scorpio",
-    "mothersMaidenName": "Tiernan",
-    "rolled": false
+    "birthWeight": 3.32,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "DeLorenzo"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Snowfield Outskirts",
     "kind": "",
-    "birthWeight": 7.48,
-    "starSign": "Gemini",
-    "mothersMaidenName": "Ziegler",
-    "rolled": false
+    "birthWeight": 6.38,
+    "starSign": "Virgo",
+    "mothersMaidenName": "Kassing"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Up Up Down Down",
     "kind": "",
-    "birthWeight": 3.03,
-    "starSign": "Libra",
-    "mothersMaidenName": "Thomas",
-    "rolled": false
+    "birthWeight": 4.9,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Ferro"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Trappers Folly",
     "kind": "",
-    "birthWeight": 5.64,
-    "starSign": "Leo",
-    "mothersMaidenName": "Aikin",
-    "rolled": false
+    "birthWeight": 5.88,
+    "starSign": "Capricorn",
+    "mothersMaidenName": "Frick"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "Event",
-    "birthWeight": 9.37,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Williams",
-    "rolled": false
+    "birthWeight": 6.3,
+    "starSign": "Scorpio",
+    "mothersMaidenName": "Caswell"
   },
   {
     "world": "Spirited Valley",
@@ -437,188 +365,167 @@
     "kind": "",
     "birthWeight": 2.04,
     "starSign": "Cancer",
-    "mothersMaidenName": "Lewis",
-    "rolled": true
+    "mothersMaidenName": "Lewis"
   },
   {
     "world": "Blunder Hills",
     "location": "Secret",
     "kind": "Secret",
-    "birthWeight": 7.2,
-    "starSign": "Aries",
-    "mothersMaidenName": "Rodriguez",
-    "rolled": false
+    "birthWeight": 1.56,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Weiss"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Flamboyant Bayou",
     "kind": "",
-    "birthWeight": 2.77,
-    "starSign": "Aquarius",
-    "mothersMaidenName": "Sawyer",
-    "rolled": false
+    "birthWeight": 4.26,
+    "starSign": "Libra",
+    "mothersMaidenName": "Caswell"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "",
-    "birthWeight": 1.09,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Jackson",
-    "rolled": false
+    "birthWeight": 8.75,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "Jones"
   },
   {
     "world": "Smolderin' Plateau",
     "location": "Magma Rivertown",
     "kind": "",
-    "birthWeight": 6.29,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Hancock",
-    "rolled": false
+    "birthWeight": 5.48,
+    "starSign": "Capricorn",
+    "mothersMaidenName": "Johnson"
   },
   {
     "world": "Blunder Hills",
     "location": "Freefall Caverns",
     "kind": "",
-    "birthWeight": 7.84,
-    "starSign": "Virgo",
-    "mothersMaidenName": "Martinez",
-    "rolled": false
+    "birthWeight": 5.76,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Lewis"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Outer World Town",
     "kind": "",
-    "birthWeight": 2.73,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Schiebel",
-    "rolled": false
+    "birthWeight": 7.44,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Ziegler"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Outer World Town",
     "kind": "Secret",
-    "birthWeight": 8.72,
-    "starSign": "Scorpio",
-    "mothersMaidenName": "Root",
-    "rolled": false
+    "birthWeight": 5.5,
+    "starSign": "Aries",
+    "mothersMaidenName": "Schwager"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Encroaching Forest Villas, YumYum Grotto",
     "kind": "",
-    "birthWeight": 9.07,
+    "birthWeight": 8.54,
     "starSign": "Gemini",
-    "mothersMaidenName": "Bauer",
-    "rolled": true
+    "mothersMaidenName": "Bauer"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Donut Drive-In",
     "kind": "",
-    "birthWeight": 1.83,
-    "starSign": "Aquarius",
-    "mothersMaidenName": "Reardon",
-    "rolled": false
+    "birthWeight": 5.1,
+    "starSign": "Virgo",
+    "mothersMaidenName": "Darnell"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Deepwater Docks",
     "kind": "",
-    "birthWeight": 7.66,
-    "starSign": "Gemini",
-    "mothersMaidenName": "Duffman",
-    "rolled": false
+    "birthWeight": 4.37,
+    "starSign": "Pisces",
+    "mothersMaidenName": "Davis"
   },
   {
     "world": "Blunder Hills",
     "location": "Tucked Away",
     "kind": "",
-    "birthWeight": 3.74,
-    "starSign": "Gemini",
-    "mothersMaidenName": "Stahl",
-    "rolled": true
+    "birthWeight": 7.37,
+    "starSign": "Leo",
+    "mothersMaidenName": "Stahl"
   },
   {
     "world": "Blunder Hills",
     "location": "Froggy Fields",
     "kind": "",
-    "birthWeight": 3.7,
-    "starSign": "Libra",
-    "mothersMaidenName": "Jones",
-    "rolled": false
+    "birthWeight": 6.5,
+    "starSign": "Aries",
+    "mothersMaidenName": "Resnick"
   },
   {
     "world": "Smolderin' Plateau",
     "location": "Cracker Jack Lake",
     "kind": "",
-    "birthWeight": 6.77,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Leisinger",
-    "rolled": false
+    "birthWeight": 8.1,
+    "starSign": "Leo",
+    "mothersMaidenName": "Ventotla"
   },
   {
     "world": "Smolderin' Plateau",
     "location": "Lampar Lake",
     "kind": "",
-    "birthWeight": 4.32,
-    "starSign": "Virgo",
-    "mothersMaidenName": "Irwin",
-    "rolled": false
+    "birthWeight": 4.59,
+    "starSign": "Libra",
+    "mothersMaidenName": "Ashwoon"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "YumYum Grotto",
     "kind": "",
-    "birthWeight": 1.2,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Clark",
-    "rolled": false
+    "birthWeight": 8.58,
+    "starSign": "Capricorn",
+    "mothersMaidenName": "Ory"
   },
   {
     "world": "Spirited Valley",
     "location": "Sleepy Skyline",
     "kind": "",
-    "birthWeight": 6.14,
-    "starSign": "Leo",
-    "mothersMaidenName": "Dugelman",
-    "rolled": false
+    "birthWeight": 5.96,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Vader"
   },
   {
     "world": "Blunder Hills",
     "location": "Valley Of The Beans",
     "kind": "",
-    "birthWeight": 2.29,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Lopez",
-    "rolled": false
+    "birthWeight": 1.41,
+    "starSign": "Pisces",
+    "mothersMaidenName": "Woo"
   },
   {
     "world": "Hyperion Nebula",
     "location": "The Untraveled Octopath",
     "kind": "",
-    "birthWeight": 6.87,
-    "starSign": "Capricorn",
-    "mothersMaidenName": "Ashwoon",
-    "rolled": false
+    "birthWeight": 2.63,
+    "starSign": "Scorpio",
+    "mothersMaidenName": "Tandy"
   },
   {
     "world": "Blunder Hills",
     "location": "Froggy Fields",
     "kind": "Secret",
-    "birthWeight": 3.32,
-    "starSign": "Aquarius",
-    "mothersMaidenName": "Ramirez",
-    "rolled": false
+    "birthWeight": 7.25,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Cannon"
   },
   {
     "world": "Hyperion Nebula",
     "location": "Wurm Highway",
     "kind": "",
-    "birthWeight": 1.1,
-    "starSign": "Scorpio",
-    "mothersMaidenName": "Mills",
-    "rolled": false
+    "birthWeight": 9.73,
+    "starSign": "Virgo",
+    "mothersMaidenName": "Ventotla"
   },
   {
     "world": "Shimmerfin Deep",
@@ -626,62 +533,55 @@
     "kind": "",
     "birthWeight": 5.05,
     "starSign": "Gemini",
-    "mothersMaidenName": "Davidson",
-    "rolled": true
+    "mothersMaidenName": "Davidson"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "",
-    "birthWeight": 1.54,
-    "starSign": "Pisces",
-    "mothersMaidenName": "Garcia",
-    "rolled": false
+    "birthWeight": 7.05,
+    "starSign": "Libra",
+    "mothersMaidenName": "Rice"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Faraway Piers",
     "kind": "",
-    "birthWeight": 1.67,
-    "starSign": "Sagittarius",
-    "mothersMaidenName": "Taylor",
-    "rolled": false
+    "birthWeight": 6.85,
+    "starSign": "Capricorn",
+    "mothersMaidenName": "Kassing"
   },
   {
     "world": "",
     "location": "Tutorial",
     "kind": "Secret",
-    "birthWeight": 1.57,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Rodriguez",
-    "rolled": false
+    "birthWeight": 9.93,
+    "starSign": "Libra",
+    "mothersMaidenName": "Sweeney"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Mamooooth Mountain",
     "kind": "",
-    "birthWeight": 6.48,
-    "starSign": "Leo",
-    "mothersMaidenName": "Chambers",
-    "rolled": false
+    "birthWeight": 2.45,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "Caswell"
   },
   {
     "world": "Smolderin' Plateau",
     "location": "Naut Sake Perimeter",
     "kind": "",
-    "birthWeight": 7.11,
-    "starSign": "Capricorn",
-    "mothersMaidenName": "Moody",
-    "rolled": false
+    "birthWeight": 4.76,
+    "starSign": "Aries",
+    "mothersMaidenName": "Leisinger"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "The Mimic Hole",
     "kind": "",
-    "birthWeight": 4.16,
-    "starSign": "Aries",
-    "mothersMaidenName": "Jones",
-    "rolled": false
+    "birthWeight": 3.78,
+    "starSign": "Virgo",
+    "mothersMaidenName": "Severson"
   },
   {
     "world": "Shimmerfin Deep",
@@ -689,107 +589,95 @@
     "kind": "",
     "birthWeight": 1.09,
     "starSign": "Taurus",
-    "mothersMaidenName": "Dugelman",
-    "rolled": true
+    "mothersMaidenName": "Dugelman"
   },
   {
     "world": "Frostbite Tundra",
     "location": "The Stache Split",
     "kind": "",
     "birthWeight": 5.93,
-    "starSign": "Libra",
-    "mothersMaidenName": "Vanderpoel",
-    "rolled": false
+    "starSign": "Capricorn",
+    "mothersMaidenName": "Linde"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Dessert Dunes",
     "kind": "",
-    "birthWeight": 5.14,
-    "starSign": "Gemini",
-    "mothersMaidenName": "Williams",
-    "rolled": false
+    "birthWeight": 4.57,
+    "starSign": "Scorpio",
+    "mothersMaidenName": "Jurgenson"
   },
   {
     "world": "Spirited Valley",
     "location": "Spirit Village",
     "kind": "",
-    "birthWeight": 1.01,
-    "starSign": "Scorpio",
-    "mothersMaidenName": "Sawyer",
-    "rolled": false
+    "birthWeight": 6.86,
+    "starSign": "Virgo",
+    "mothersMaidenName": "Nuttle"
   },
   {
     "world": "Blunder Hills",
     "location": "The Base Of The Bark",
     "kind": "",
-    "birthWeight": 4.51,
-    "starSign": "Virgo",
-    "mothersMaidenName": "Gonzalez",
-    "rolled": false
+    "birthWeight": 4.37,
+    "starSign": "Pisces",
+    "mothersMaidenName": "Rogers"
   },
   {
     "world": "Blunder Hills",
     "location": "Jungle Perimeter",
     "kind": "",
-    "birthWeight": 2.73,
-    "starSign": "Capricorn",
-    "mothersMaidenName": "Wilson",
-    "rolled": false
+    "birthWeight": 1.8,
+    "starSign": "Gemini",
+    "mothersMaidenName": "Moore"
   },
   {
     "world": "Spirited Valley",
     "location": "Above the Clouds",
     "kind": "",
-    "birthWeight": 6.52,
-    "starSign": "Gemini",
-    "mothersMaidenName": "Soloman",
-    "rolled": false
+    "birthWeight": 7.48,
+    "starSign": "Leo",
+    "mothersMaidenName": "Anderson"
   },
   {
     "world": "Blunder Hills",
     "location": "Rats Nest",
     "kind": "",
-    "birthWeight": 1.31,
-    "starSign": "Leo",
-    "mothersMaidenName": "Perez",
-    "rolled": false
+    "birthWeight": 6.67,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Linde"
   },
   {
     "world": "Blunder Hills",
     "location": "Where The Branches End",
     "kind": "",
-    "birthWeight": 8.82,
-    "starSign": "Sagittarius",
-    "mothersMaidenName": "Harris",
-    "rolled": false
+    "birthWeight": 6.72,
+    "starSign": "Libra",
+    "mothersMaidenName": "Woo"
   },
   {
     "world": "Blunder Hills",
     "location": "Encroaching Forest Villas",
     "kind": "",
-    "birthWeight": 6.35,
-    "starSign": "Scorpio",
-    "mothersMaidenName": "Taylor",
-    "rolled": false
+    "birthWeight": 9.8,
+    "starSign": "Sagittarius",
+    "mothersMaidenName": "Johnsen"
   },
   {
     "world": "Smolderin' Plateau",
     "location": "Miner Mole Outskirts",
     "kind": "",
-    "birthWeight": 3.91,
-    "starSign": "Capricorn",
-    "mothersMaidenName": "Kalleg",
-    "rolled": false
+    "birthWeight": 9.78,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Zeller"
   },
   {
     "world": "Blunder Hills",
     "location": "Grandfrog's Backyard",
     "kind": "",
-    "birthWeight": 6.71,
-    "starSign": "Sagittarius",
-    "mothersMaidenName": "Soukup",
-    "rolled": false
+    "birthWeight": 3.56,
+    "starSign": "Leo",
+    "mothersMaidenName": "Ziegler"
   },
   {
     "world": "Shimmerfin Deep",
@@ -797,116 +685,103 @@
     "kind": "",
     "birthWeight": 9.49,
     "starSign": "Aries",
-    "mothersMaidenName": "McCormack",
-    "rolled": true
+    "mothersMaidenName": "McCormack"
   },
   {
     "world": "Blunder Hills",
     "location": "Blunder Hills",
     "kind": "",
-    "birthWeight": 7.1,
+    "birthWeight": 4.82,
     "starSign": "Taurus",
-    "mothersMaidenName": "Wilson",
-    "rolled": false
+    "mothersMaidenName": "Christensen"
   },
   {
     "world": "Spirited Valley",
     "location": "Bamboo Laboredge",
     "kind": "",
-    "birthWeight": 2.54,
-    "starSign": "Virgo",
-    "mothersMaidenName": "Soukup",
-    "rolled": false
+    "birthWeight": 6.27,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "Hoffman"
   },
   {
     "world": "Blunder Hills",
     "location": "Froggy Fields",
     "kind": "",
-    "birthWeight": 5.01,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Williams",
-    "rolled": false
-  },
-  {
-    "world": "",
-    "location": "",
-    "kind": "",
-    "birthWeight": 1.37,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Reardon",
-    "rolled": false
+    "birthWeight": 6.14,
+    "starSign": "Gemini",
+    "mothersMaidenName": "Hylan"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "YumYum Grotto",
     "kind": "",
-    "birthWeight": 1.74,
-    "starSign": "Cancer",
-    "mothersMaidenName": "Ingram",
-    "rolled": false
+    "birthWeight": 1.43,
+    "starSign": "Capricorn",
+    "mothersMaidenName": "Fletcher"
+  },
+  {
+    "world": "Shimmerfin Deep",
+    "location": "",
+    "kind": "",
+    "birthWeight": 5.04,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Ortiz"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Sands of Time",
     "kind": "",
-    "birthWeight": 1.69,
-    "starSign": "Taurus",
-    "mothersMaidenName": "Brown",
-    "rolled": false
+    "birthWeight": 2.16,
+    "starSign": "Aquarius",
+    "mothersMaidenName": "Sweeney"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "Salty Shores",
     "kind": "",
-    "birthWeight": 8.71,
-    "starSign": "Aquarius",
-    "mothersMaidenName": "Gonzalez",
-    "rolled": false
+    "birthWeight": 4.89,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Moore"
   },
   {
     "world": "Spirited Valley",
     "location": "Edge of the Valley",
     "kind": "",
-    "birthWeight": 2.81,
+    "birthWeight": 6.44,
     "starSign": "Taurus",
-    "mothersMaidenName": "Hancock",
-    "rolled": false
+    "mothersMaidenName": "Miller"
   },
   {
     "world": "Blunder Hills",
     "location": "Spore Meadows",
     "kind": "",
-    "birthWeight": 9.32,
-    "starSign": "Leo",
-    "mothersMaidenName": "Thompson",
-    "rolled": false
+    "birthWeight": 4.59,
+    "starSign": "Pisces",
+    "mothersMaidenName": "Sweeney"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Inside the Igloo",
     "kind": "",
-    "birthWeight": 3.97,
-    "starSign": "Virgo",
-    "mothersMaidenName": "Rice",
-    "rolled": false
+    "birthWeight": 3.35,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Tandy"
   },
   {
     "world": "Yum-Yum Desert",
     "location": "The Grandioso Canyon",
     "kind": "",
-    "birthWeight": 5.3,
-    "starSign": "Libra",
-    "mothersMaidenName": "Johnson",
-    "rolled": false
+    "birthWeight": 4.33,
+    "starSign": "Cancer",
+    "mothersMaidenName": "Doran"
   },
   {
     "world": "Frostbite Tundra",
     "location": "Signature Slopes",
     "kind": "",
-    "birthWeight": 5.03,
-    "starSign": "Sagittarius",
-    "mothersMaidenName": "Napier",
-    "rolled": false
+    "birthWeight": 4.32,
+    "starSign": "Taurus",
+    "mothersMaidenName": "Sagar"
   },
   {
     "world": "Shimmerfin Deep",
@@ -914,7 +789,6 @@
     "kind": "",
     "birthWeight": 9.12,
     "starSign": "Gemini",
-    "mothersMaidenName": "Darnell",
-    "rolled": true
+    "mothersMaidenName": "Darnell"
   }
 ]

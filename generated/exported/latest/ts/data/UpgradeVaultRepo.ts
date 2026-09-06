@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { TieredUpgradeModel } from '../model/tieredUpgradeModel';
 import { VaultUpgradeModel } from '../model/vaultUpgradeModel';
 
@@ -8,7 +9,7 @@ export class TieredUpgradeBase { constructor(public index: number, public data: 
 export const initUpgradeVaultRepo = () => {
     return [    
         new TieredUpgradeBase(0, <VaultUpgradeModel>{
-            "name": "Bigger Damage",
+            "name": new GameText("Bigger_Damage"),
             "baseCost": 8,
             "costScaling": 1.025,
             "x1": 0,
@@ -17,12 +18,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 0,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Damage. Monsters hate this upgrade!",
+            "description": new GameText("+{_Damage._Monsters_hate_this_upgrade!"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(1, <VaultUpgradeModel>{
-            "name": "Natural Talent",
+            "name": new GameText("Natural_Talent"),
             "baseCost": 14,
             "costScaling": 1.15,
             "x1": 0,
@@ -31,12 +32,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 7,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent Points. Go spend them!",
+            "description": new GameText("+{_Talent_Points._Go_spend_them!"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(2, <VaultUpgradeModel>{
-            "name": "Monster Tax",
+            "name": new GameText("Monster_Tax"),
             "baseCost": 10,
             "costScaling": 1.05,
             "x1": 0,
@@ -45,12 +46,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 13,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Coins dropped by Monsters.",
+            "description": new GameText("+{%_Coins_dropped_by_Monsters."),
             "hasTooltip": false,
-            "description2": "Total Coin Bonus from@all@sources;~x"
+            "description2": new GameText("Total_Coin_Bonus_from@all@sources;~x")
         }),
         new TieredUpgradeBase(3, <VaultUpgradeModel>{
-            "name": "Wicked Smart",
+            "name": new GameText("Wicked_Smart"),
             "baseCost": 15,
             "costScaling": 1.2,
             "x1": 0,
@@ -59,12 +60,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 42,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Class EXP Gain.",
+            "description": new GameText("+{%_Class_EXP_Gain."),
             "hasTooltip": false,
-            "description2": "Leveling up gives you Talent Pts!"
+            "description2": new GameText("Leveling_up_gives_you_Talent_Pts!")
         }),
         new TieredUpgradeBase(4, <VaultUpgradeModel>{
-            "name": "Bullseye",
+            "name": new GameText("Bullseye"),
             "baseCost": 25,
             "costScaling": 1.15,
             "x1": 0,
@@ -73,12 +74,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 49,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Accuracy. Useful when you start missing!",
+            "description": new GameText("+{_Accuracy._Useful_when_you_start_missing!"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(5, <VaultUpgradeModel>{
-            "name": "Steel Guard",
+            "name": new GameText("Steel_Guard"),
             "baseCost": 40,
             "costScaling": 1.3,
             "x1": 0,
@@ -87,12 +88,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 80,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Defence. Useful when monsters start hurting!",
+            "description": new GameText("+{_Defence._Useful_when_monsters_start_hurting!"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(6, <VaultUpgradeModel>{
-            "name": "Evolving Talent",
+            "name": new GameText("Evolving_Talent"),
             "baseCost": 90,
             "costScaling": 1.18,
             "x1": 0,
@@ -101,12 +102,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 75,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent Points for Warrior, Archer, and Mage!",
+            "description": new GameText("+{_Talent_Points_for_Warrior,_Archer,_and_Mage!"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(7, <VaultUpgradeModel>{
-            "name": "Massive Whirl",
+            "name": new GameText("Massive_Whirl"),
             "baseCost": 777,
             "costScaling": 1.1,
             "x1": 0,
@@ -115,12 +116,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 95,
             "x2": 0,
             "x3": 0,
-            "description": "Whirl is 2x as big and can hit +{ more monsters!",
+            "description": new GameText("Whirl_is_2x_as_big_and_can_hit_+{_more_monsters!"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(8, <VaultUpgradeModel>{
-            "name": "Rapid Arrows",
+            "name": new GameText("Rapid_Arrows"),
             "baseCost": 777,
             "costScaling": 1.1,
             "x1": 0,
@@ -129,12 +130,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 97,
             "x2": 0,
             "x3": 0,
-            "description": "Piercing Arrow fires double arrows!",
+            "description": new GameText("Piercing_Arrow_fires_double_arrows!"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(9, <VaultUpgradeModel>{
-            "name": "Dual Fireballs",
+            "name": new GameText("Dual_Fireballs"),
             "baseCost": 777,
             "costScaling": 1.1,
             "x1": 0,
@@ -143,12 +144,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 99,
             "x2": 0,
             "x3": 0,
-            "description": "Fireball casts in both directions at the same time!",
+            "description": new GameText("Fireball_casts_in_both_directions_at_the_same_time!"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(10, <VaultUpgradeModel>{
-            "name": "Weapon Craft",
+            "name": new GameText("Weapon_Craft"),
             "baseCost": 170,
             "costScaling": 7.5,
             "x1": 0,
@@ -157,12 +158,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 115,
             "x2": 0,
             "x3": 0,
-            "description": "All crafted weapons give +{% more damage.",
+            "description": new GameText("All_crafted_weapons_give_+{%_more_damage."),
             "hasTooltip": true,
-            "description2": "Go craft a new weapon at the Anvil in Codex"
+            "description2": new GameText("Go_craft_a_new_weapon_at_the_Anvil_in_Codex")
         }),
         new TieredUpgradeBase(11, <VaultUpgradeModel>{
-            "name": "Carry Capacity",
+            "name": new GameText("Carry_Capacity"),
             "baseCost": 200,
             "costScaling": 1.35,
             "x1": 0,
@@ -171,12 +172,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 130,
             "x2": 0,
             "x3": 0,
-            "description": "Can carry +{ more resources per slot!",
+            "description": new GameText("Can_carry_+{_more_resources_per_slot!"),
             "hasTooltip": true,
-            "description2": "Craft Bags at the anvil to boost this way more!"
+            "description2": new GameText("Craft_Bags_at_the_anvil_to_boost_this_way_more!")
         }),
         new TieredUpgradeBase(12, <VaultUpgradeModel>{
-            "name": "Baby on Board",
+            "name": new GameText("Baby_on_Board"),
             "baseCost": 250,
             "costScaling": 1.08,
             "x1": 0,
@@ -185,12 +186,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 180,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Class EXP Gain for your Lowest LV Player",
+            "description": new GameText("+{%_Class_EXP_Gain_for_your_Lowest_LV_Player"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(13, <VaultUpgradeModel>{
-            "name": "Major Discount",
+            "name": new GameText("Major_Discount"),
             "baseCost": 300,
             "costScaling": 1.3,
             "x1": 0,
@@ -199,12 +200,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 240,
             "x2": 0,
             "x3": 0,
-            "description": "All upgrades in the Vault are $% cheaper",
+            "description": new GameText("All_upgrades_in_the_Vault_are_$%_cheaper"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(14, <VaultUpgradeModel>{
-            "name": "Bored to Death",
+            "name": new GameText("Bored_to_Death"),
             "baseCost": 300,
             "costScaling": 4.5,
             "x1": 0,
@@ -213,12 +214,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 280,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Coins from Monsters per POW 10 Bean Kills.",
+            "description": new GameText("+{%_Coins_from_Monsters_per_POW_10_Bean_Kills."),
             "hasTooltip": true,
-            "description2": "$% Coins"
+            "description2": new GameText("$%_Coins")
         }),
         new TieredUpgradeBase(15, <VaultUpgradeModel>{
-            "name": "Knockout!",
+            "name": new GameText("Knockout!"),
             "baseCost": 1000,
             "costScaling": 6,
             "x1": 0,
@@ -227,12 +228,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 330,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage per Knockout!",
+            "description": new GameText("+{%_Total_Damage_per_Knockout!"),
             "hasTooltip": true,
-            "description2": "Current Target:&    Total:+$% DMG"
+            "description2": new GameText("Current_Target:&____Total:+$%_DMG")
         }),
         new TieredUpgradeBase(16, <VaultUpgradeModel>{
-            "name": "Stamp Bonanza",
+            "name": new GameText("Stamp_Bonanza"),
             "baseCost": 500,
             "costScaling": 1.2,
             "x1": 0,
@@ -241,12 +242,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 370,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from Sword, Heart,",
+            "description": new GameText("}x_higher_bonuses_from_Sword,_Heart,"),
             "hasTooltip": false,
-            "description2": "Target, and Shield Stamps"
+            "description2": new GameText("Target,_and_Shield_Stamps")
         }),
         new TieredUpgradeBase(17, <VaultUpgradeModel>{
-            "name": "Mining Payday$",
+            "name": new GameText("Mining_Payday$"),
             "baseCost": 650,
             "costScaling": 1.28,
             "x1": 0,
@@ -255,12 +256,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 410,
             "x2": 0,
             "x3": 0,
-            "description": "Boosts Coins based on total ores mined (Total:+^%)",
+            "description": new GameText("Boosts_Coins_based_on_total_ores_mined_(Total:+^%)"),
             "hasTooltip": true,
-            "description2": "Go do the mining on your 2nd player!"
+            "description2": new GameText("Go_do_the_mining_on_your_2nd_player!")
         }),
         new TieredUpgradeBase(18, <VaultUpgradeModel>{
-            "name": "Drops for Days",
+            "name": new GameText("Drops_for_Days"),
             "baseCost": 700,
             "costScaling": 1.17,
             "x1": 0,
@@ -269,12 +270,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 450,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Drop Rate, also known by the",
+            "description": new GameText("+{%_Drop_Rate,_also_known_by_the"),
             "hasTooltip": false,
-            "description2": "IdleOn community as DR"
+            "description2": new GameText("IdleOn_community_as_DR")
         }),
         new TieredUpgradeBase(19, <VaultUpgradeModel>{
-            "name": "Happy Doggy",
+            "name": new GameText("Happy_Doggy"),
             "baseCost": 800,
             "costScaling": 1.25,
             "x1": 0,
@@ -283,12 +284,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 480,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Dog",
+            "description": new GameText("+{%_Dog"),
             "hasTooltip": true,
-            "description2": "Happiness"
+            "description2": new GameText("Happiness")
         }),
         new TieredUpgradeBase(20, <VaultUpgradeModel>{
-            "name": "Slice N Dice",
+            "name": new GameText("Slice_N_Dice"),
             "baseCost": 900,
             "costScaling": 1.1,
             "x1": 0,
@@ -297,12 +298,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 550,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Base Damage per POW 10 Carrot Kills.",
+            "description": new GameText("+{_Base_Damage_per_POW_10_Carrot_Kills."),
             "hasTooltip": true,
-            "description2": "$ Dmg"
+            "description2": new GameText("$_Dmg")
         }),
         new TieredUpgradeBase(21, <VaultUpgradeModel>{
-            "name": "Go Go Secret Owl",
+            "name": new GameText("Go_Go_Secret_Owl"),
             "baseCost": 400,
             "costScaling": 1.1,
             "x1": 0,
@@ -311,12 +312,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 600,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Feathers/sec for Orion the Horned Owl",
+            "description": new GameText("+{%_Feathers/sec_for_Orion_the_Horned_Owl"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(22, <VaultUpgradeModel>{
-            "name": "Boss Decimation",
+            "name": new GameText("Boss_Decimation"),
             "baseCost": 1150,
             "costScaling": 1.12,
             "x1": 0,
@@ -325,12 +326,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 630,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Boss Damage",
+            "description": new GameText("+{%_Boss_Damage"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(23, <VaultUpgradeModel>{
-            "name": "Sleepy Time",
+            "name": new GameText("Sleepy_Time"),
             "baseCost": 1200,
             "costScaling": 1.55,
             "x1": 0,
@@ -339,12 +340,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 680,
             "x2": 0,
             "x3": 0,
-            "description": "+{% AFK Gains for Fighting and Skilling",
+            "description": new GameText("+{%_AFK_Gains_for_Fighting_and_Skilling"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(24, <VaultUpgradeModel>{
-            "name": "Production Revolution",
+            "name": new GameText("Production_Revolution"),
             "baseCost": 1300,
             "costScaling": 1.15,
             "x1": 0,
@@ -353,12 +354,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 750,
             "x2": 0,
             "x3": 0,
-            "description": "+{% faster Anvil Production",
+            "description": new GameText("+{%_faster_Anvil_Production"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(25, <VaultUpgradeModel>{
-            "name": "Statue Bonanza",
+            "name": new GameText("Statue_Bonanza"),
             "baseCost": 1500,
             "costScaling": 1.28,
             "x1": 0,
@@ -367,12 +368,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 810,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from Power, Speed,",
+            "description": new GameText("}x_higher_bonuses_from_Power,_Speed,"),
             "hasTooltip": false,
-            "description2": "Mining, and Lumberbob Statues"
+            "description2": new GameText("Mining,_and_Lumberbob_Statues")
         }),
         new TieredUpgradeBase(26, <VaultUpgradeModel>{
-            "name": "Beeg Forge",
+            "name": new GameText("Beeg_Forge"),
             "baseCost": 1600,
             "costScaling": 1.15,
             "x1": 0,
@@ -381,12 +382,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 860,
             "x2": 0,
             "x3": 0,
-            "description": "+{% higher Forge Capacity",
+            "description": new GameText("+{%_higher_Forge_Capacity"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(27, <VaultUpgradeModel>{
-            "name": "Stick Snapping",
+            "name": new GameText("Stick_Snapping"),
             "baseCost": 1800,
             "costScaling": 1.13,
             "x1": 0,
@@ -395,12 +396,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 900,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage per POW 10 Branch Kills.",
+            "description": new GameText("+{%_Total_Damage_per_POW_10_Branch_Kills."),
             "hasTooltip": true,
-            "description2": "$% DMG"
+            "description2": new GameText("$%_DMG")
         }),
         new TieredUpgradeBase(28, <VaultUpgradeModel>{
-            "name": "Liquid Knowledge",
+            "name": new GameText("Liquid_Knowledge"),
             "baseCost": 2000,
             "costScaling": 1.06,
             "x1": 0,
@@ -409,12 +410,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 930,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Alchemy EXP Gain",
+            "description": new GameText("+{%_Alchemy_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(29, <VaultUpgradeModel>{
-            "name": "Bug Knowledge",
+            "name": new GameText("Bug_Knowledge"),
             "baseCost": 2100,
             "costScaling": 1.06,
             "x1": 0,
@@ -423,12 +424,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 950,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Catching EXP Gain",
+            "description": new GameText("+{%_Catching_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(30, <VaultUpgradeModel>{
-            "name": "Fish Knowledge",
+            "name": new GameText("Fish_Knowledge"),
             "baseCost": 2200,
             "costScaling": 1.06,
             "x1": 0,
@@ -437,12 +438,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 980,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Fishing EXP Gain",
+            "description": new GameText("+{%_Fishing_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(31, <VaultUpgradeModel>{
-            "name": "Dirty Money",
+            "name": new GameText("Dirty_Money"),
             "baseCost": 3000,
             "costScaling": 1.1,
             "x1": 0,
@@ -451,12 +452,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1000,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Coins from Monsters per POW 10 Poop Kills",
+            "description": new GameText("+{%_Coins_from_Monsters_per_POW_10_Poop_Kills"),
             "hasTooltip": true,
-            "description2": "$% Coins"
+            "description2": new GameText("$%_Coins")
         }),
         new TieredUpgradeBase(32, <VaultUpgradeModel>{
-            "name": "Vault Mastery",
+            "name": new GameText("Vault_Mastery"),
             "baseCost": 10000,
             "costScaling": 1.65,
             "x1": 0,
@@ -465,12 +466,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1050,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from all the Vault Upgrades",
+            "description": new GameText("}x_higher_bonuses_from_all_the_Vault_Upgrades"),
             "hasTooltip": false,
-            "description2": "above with the Blue Highlight!!!"
+            "description2": new GameText("above_with_the_Blue_Highlight!!!")
         }),
         new TieredUpgradeBase(33, <VaultUpgradeModel>{
-            "name": "Storage Slots",
+            "name": new GameText("Storage Slots"),
             "baseCost": 5000,
             "costScaling": 4,
             "x1": 0,
@@ -479,12 +480,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1100,
             "x2": 0,
             "x3": 0,
-            "description": "+{ more slots in your Storage Chest!",
+            "description": new GameText("+{_more_slots_in_your_Storage_Chest!"),
             "hasTooltip": false,
-            "description2": "Great for moving items between players!"
+            "description2": new GameText("Great_for_moving_items_between_players!")
         }),
         new TieredUpgradeBase(34, <VaultUpgradeModel>{
-            "name": "Recipe for Profit",
+            "name": new GameText("Recipe_for_Profit"),
             "baseCost": 8000,
             "costScaling": 1.35,
             "x1": 0,
@@ -493,12 +494,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1140,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Coins per recipe unlocked from Taskboard!",
+            "description": new GameText("+{%_Coins_per_recipe_unlocked_from_Taskboard!"),
             "hasTooltip": true,
-            "description2": "Total bonus:+$% Coins"
+            "description2": new GameText("Total_bonus:+$%_Coins")
         }),
         new TieredUpgradeBase(35, <VaultUpgradeModel>{
-            "name": "Schoolin' the Fish$",
+            "name": new GameText("Schoolin'_the_Fish$"),
             "baseCost": 15000,
             "costScaling": 1.5,
             "x1": 0,
@@ -507,12 +508,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1210,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Class EXP per POW 10 fish caught.",
+            "description": new GameText("+{%_Class_EXP_per_POW_10_fish_caught."),
             "hasTooltip": true,
-            "description2": "Total Bonus:+$% Class EXP"
+            "description2": new GameText("Total_Bonus:+$%_Class_EXP")
         }),
         new TieredUpgradeBase(36, <VaultUpgradeModel>{
-            "name": "Straight to Storage",
+            "name": new GameText("Straight_to_Storage"),
             "baseCost": 3000000,
             "costScaling": 1.85,
             "x1": 0,
@@ -521,12 +522,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1260,
             "x2": 0,
             "x3": 0,
-            "description": "You can now deposit resources from AFK straight to",
+            "description": new GameText("You_can_now_deposit_resources_from_AFK_straight_to"),
             "hasTooltip": false,
-            "description2": "storage. Other items will still drop on the ground."
+            "description2": new GameText("storage._Other_items_will_still_drop_on_the_ground.")
         }),
         new TieredUpgradeBase(37, <VaultUpgradeModel>{
-            "name": "Bubble Money",
+            "name": new GameText("Bubble_Money"),
             "baseCost": 36000,
             "costScaling": 1.7,
             "x1": 0,
@@ -535,12 +536,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1320,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Coins from Mobs for each time you upgrade",
+            "description": new GameText("+{%_Coins_from_Mobs_for_each_time_you_upgrade"),
             "hasTooltip": true,
-            "description2": "an Alchemy Bubble. Total Bonus:+$% Coins"
+            "description2": new GameText("an_Alchemy_Bubble._Total_Bonus:+$%_Coins")
         }),
         new TieredUpgradeBase(38, <VaultUpgradeModel>{
-            "name": "Drip Drip Drip",
+            "name": new GameText("Drip_Drip_Drip"),
             "baseCost": 55000,
             "costScaling": 1.35,
             "x1": 0,
@@ -549,12 +550,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1400,
             "x2": 0,
             "x3": 0,
-            "description": "+{% faster Liquid Generation for Alchemy.",
+            "description": new GameText("+{%_faster_Liquid_Generation_for_Alchemy."),
             "hasTooltip": false,
-            "description2": "This is one of the costs to upgrade bubbles!"
+            "description2": new GameText("This_is_one_of_the_costs_to_upgrade_bubbles!")
         }),
         new TieredUpgradeBase(39, <VaultUpgradeModel>{
-            "name": "Active Learning",
+            "name": new GameText("Active_Learning"),
             "baseCost": 85000,
             "costScaling": 1.1,
             "x1": 0,
@@ -563,12 +564,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1470,
             "x2": 0,
             "x3": 0,
-            "description": "}x more Class EXP gained from defeating monsters",
+            "description": new GameText("}x_more_Class_EXP_gained_from_defeating_monsters"),
             "hasTooltip": false,
-            "description2": "while the game is open."
+            "description2": new GameText("while_the_game_is_open.")
         }),
         new TieredUpgradeBase(40, <VaultUpgradeModel>{
-            "name": "Stunning Talent",
+            "name": new GameText("Stunning_Talent"),
             "baseCost": 120000,
             "costScaling": 1.14,
             "x1": 0,
@@ -577,12 +578,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1540,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent Points for your Subclass. Talk to",
+            "description": new GameText("+{_Talent_Points_for_your_Subclass._Talk_to"),
             "hasTooltip": false,
-            "description2": "Specius in World 2 Map 3 to get your subclass!!!"
+            "description2": new GameText("Specius_in_World_2_Map_3_to_get_your_subclass!!!")
         }),
         new TieredUpgradeBase(41, <VaultUpgradeModel>{
-            "name": "Bug Power En Masse$",
+            "name": new GameText("Bug_Power_En_Masse$"),
             "baseCost": 170000,
             "costScaling": 1.5,
             "x1": 0,
@@ -591,12 +592,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1620,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Total Damage per POW 10 bugs caught.",
+            "description": new GameText("+{%_Total_Damage_per_POW_10_bugs_caught."),
             "hasTooltip": false,
-            "description2": "Total Bonus:+$% DMG"
+            "description2": new GameText("Total_Bonus:+$%_DMG")
         }),
         new TieredUpgradeBase(42, <VaultUpgradeModel>{
-            "name": "Vial Overtune",
+            "name": new GameText("Vial_Overtune"),
             "baseCost": 245000,
             "costScaling": 25,
             "x1": 0,
@@ -605,12 +606,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1700,
             "x2": 0,
             "x3": 0,
-            "description": "All vials give }x higher bonuses.",
+            "description": new GameText("All_vials_give_}x_higher_bonuses."),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(43, <VaultUpgradeModel>{
-            "name": "Active Murdering",
+            "name": new GameText("Active_Murdering"),
             "baseCost": 400000,
             "costScaling": 1.35,
             "x1": 0,
@@ -619,12 +620,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1780,
             "x2": 0,
             "x3": 0,
-            "description": "Killing monsters open portals }x faster while",
+            "description": new GameText("Killing_monsters_open_portals_}x_faster_while"),
             "hasTooltip": false,
-            "description2": "the game is open."
+            "description2": new GameText("the_game_is_open.")
         }),
         new TieredUpgradeBase(44, <VaultUpgradeModel>{
-            "name": "Card Retirement",
+            "name": new GameText("Card_Retirement"),
             "baseCost": 50000000,
             "costScaling": 1,
             "x1": 0,
@@ -633,12 +634,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1850,
             "x2": 0,
             "x3": 0,
-            "description": "Cards that give Card Drop Rate bonuses become",
+            "description": new GameText("Cards_that_give_Card_Drop_Rate_bonuses_become"),
             "hasTooltip": true,
-            "description2": "PASSIVE, so you never need to equip them again!"
+            "description2": new GameText("PASSIVE,_so_you_never_need_to_equip_them_again!")
         }),
         new TieredUpgradeBase(45, <VaultUpgradeModel>{
-            "name": "Go Go Secret Kangaroo Mouse",
+            "name": new GameText("Go_Go_Secret_Kangaroo_Mouse"),
             "baseCost": 580000,
             "costScaling": 1.1,
             "x1": 0,
@@ -647,12 +648,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 1920,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Bluefish for Poppy the Kangaroo Mouse!",
+            "description": new GameText("+{%_Bluefish_for_Poppy_the_Kangaroo_Mouse!"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(46, <VaultUpgradeModel>{
-            "name": "All Armoured Up",
+            "name": new GameText("All_Armoured_Up"),
             "baseCost": 700000,
             "costScaling": 1.15,
             "x1": 0,
@@ -661,12 +662,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2000,
             "x2": 0,
             "x3": 0,
-            "description": "All equipment gives }x more DEF stat.",
+            "description": new GameText("All_equipment_gives_}x_more_DEF_stat."),
             "hasTooltip": false,
-            "description2": "You'll need this to not die from monsters!"
+            "description2": new GameText("You'll_need_this_to_not_die_from_monsters!")
         }),
         new TieredUpgradeBase(47, <VaultUpgradeModel>{
-            "name": "Daily Mailbox",
+            "name": new GameText("Daily_Mailbox"),
             "baseCost": 1100000,
             "costScaling": 2.5,
             "x1": 0,
@@ -675,12 +676,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2080,
             "x2": 0,
             "x3": 0,
-            "description": "Get { Post Office boxes every day you open",
+            "description": new GameText("Get_{_Post_Office_boxes_every_day_you_open"),
             "hasTooltip": false,
-            "description2": "up IdleOn and play it!"
+            "description2": new GameText("up_IdleOn_and_play_it!")
         }),
         new TieredUpgradeBase(48, <VaultUpgradeModel>{
-            "name": "Buildie Sheepie",
+            "name": new GameText("Buildie_Sheepie"),
             "baseCost": 1500000,
             "costScaling": 1.65,
             "x1": 0,
@@ -689,12 +690,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2160,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Construction SPD per POW 10 Sheepie Kills.",
+            "description": new GameText("+{%_Construction_SPD_per_POW_10_Sheepie_Kills."),
             "hasTooltip": true,
-            "description2": "$% Build SPD"
+            "description2": new GameText("$%_Build_SPD")
         }),
         new TieredUpgradeBase(49, <VaultUpgradeModel>{
-            "name": "Quest KAPOW!",
+            "name": new GameText("Quest_KAPOW!"),
             "baseCost": 2200000,
             "costScaling": 1.08,
             "x1": 0,
@@ -703,12 +704,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2240,
             "x2": 0,
             "x3": 0,
-            "description": "Raises the max LV of the star talent to {",
+            "description": new GameText("Raises_the_max_LV_of_the_star_talent_to_{"),
             "hasTooltip": true,
-            "description2": "You'll see this star talent on Page 1."
+            "description2": new GameText("You'll_see_this_star_talent_on_Page_1.")
         }),
         new TieredUpgradeBase(50, <VaultUpgradeModel>{
-            "name": "Critters 'n Souls",
+            "name": new GameText("Critters_'n_Souls"),
             "baseCost": 3500000,
             "costScaling": 1.06,
             "x1": 0,
@@ -717,12 +718,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2320,
             "x2": 0,
             "x3": 0,
-            "description": "+{% more Critters and Souls from all sources!",
+            "description": new GameText("+{%_more_Critters_and_Souls_from_all_sources!"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(51, <VaultUpgradeModel>{
-            "name": "Slight Do-Over",
+            "name": new GameText("Slight_Do-Over"),
             "baseCost": 5500000,
             "costScaling": 2.1,
             "x1": 0,
@@ -731,12 +732,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2400,
             "x2": 0,
             "x3": 0,
-            "description": "Hold down on a Talent to refund, doable { times",
+            "description": new GameText("Hold_down_on_a_Talent_to_refund,_doable_{_times"),
             "hasTooltip": false,
-            "description2": "every day. This will refund the points!"
+            "description2": new GameText("every_day._This_will_refund_the_points!")
         }),
         new TieredUpgradeBase(52, <VaultUpgradeModel>{
-            "name": "Duplicate Entries",
+            "name": new GameText("Duplicate_Entries"),
             "baseCost": 100000000,
             "costScaling": 1,
             "x1": 0,
@@ -745,12 +746,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2470,
             "x2": 0,
             "x3": 0,
-            "description": "Whenever you get new colosseum tickets, you get",
+            "description": new GameText("Whenever_you_get_new_colosseum_tickets,_you_get"),
             "hasTooltip": false,
-            "description2": "DOUBLE the amount!"
+            "description2": new GameText("DOUBLE_the_amount!")
         }),
         new TieredUpgradeBase(53, <VaultUpgradeModel>{
-            "name": "Special Talent",
+            "name": new GameText("Special_Talent"),
             "baseCost": 15000000,
             "costScaling": 1.08,
             "x1": 0,
@@ -759,12 +760,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2530,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Star Talent Points",
+            "description": new GameText("+{_Star_Talent_Points"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(54, <VaultUpgradeModel>{
-            "name": "Kitchen Dream-mare",
+            "name": new GameText("Kitchen_Dream-mare"),
             "baseCost": 25000000,
             "costScaling": 1.2,
             "x1": 0,
@@ -773,12 +774,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2600,
             "x2": 0,
             "x3": 0,
-            "description": "}x meal cooking speed",
+            "description": new GameText("}x_meal_cooking_speed"),
             "hasTooltip": false,
-            "description2": "Go on lad, turn that kitchen around!"
+            "description2": new GameText("Go_on_lad,_turn_that_kitchen_around!")
         }),
         new TieredUpgradeBase(55, <VaultUpgradeModel>{
-            "name": "Lab Knowledge",
+            "name": new GameText("Lab_Knowledge"),
             "baseCost": 40000000,
             "costScaling": 1.1,
             "x1": 0,
@@ -787,12 +788,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2700,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Lab EXP Gain for all players",
+            "description": new GameText("+{%_Lab_EXP_Gain_for_all_players"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(56, <VaultUpgradeModel>{
-            "name": "Foraging Forever",
+            "name": new GameText("Foraging_Forever"),
             "baseCost": 70000000,
             "costScaling": 1.15,
             "x1": 0,
@@ -801,12 +802,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 2850,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Foraging Speed for all Mobs, so you can gather",
+            "description": new GameText("+{%_Foraging_Speed_for_all_Mobs,_so_you_can_gather"),
             "hasTooltip": false,
-            "description2": "spices so much faster!"
+            "description2": new GameText("spices_so_much_faster!")
         }),
         new TieredUpgradeBase(57, <VaultUpgradeModel>{
-            "name": "Teh TOM",
+            "name": new GameText("Teh_TOM"),
             "baseCost": 112000000,
             "costScaling": 1.25,
             "x1": 0,
@@ -815,12 +816,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 3000,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Tome Score. Maybe this will get you into the",
+            "description": new GameText("+{_Tome_Score._Maybe_this_will_get_you_into_the"),
             "hasTooltip": false,
-            "description2": "Top 1% Score of all IdleOn players?"
+            "description2": new GameText("Top_1%_Score_of_all_IdleOn_players?")
         }),
         new TieredUpgradeBase(58, <VaultUpgradeModel>{
-            "name": "Pet Punchies",
+            "name": new GameText("Pet_Punchies"),
             "baseCost": 175000000,
             "costScaling": 1.13,
             "x1": 0,
@@ -829,12 +830,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 3100,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Mob Damage for all Mobs, so you can win Mob",
+            "description": new GameText("+{%_Mob_Damage_for_all_Mobs,_so_you_can_win_Mob"),
             "hasTooltip": false,
-            "description2": "battles easier and collect new spices!"
+            "description2": new GameText("battles_easier_and_collect_new_spices!")
         }),
         new TieredUpgradeBase(59, <VaultUpgradeModel>{
-            "name": "Breeding Knowledge",
+            "name": new GameText("Breeding_Knowledge"),
             "baseCost": 300000000,
             "costScaling": 1.1,
             "x1": 0,
@@ -843,12 +844,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 3200,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Breeding EXP Gain.",
+            "description": new GameText("+{%_Breeding_EXP_Gain."),
             "hasTooltip": false,
-            "description2": "Also, rare eggs now have a HUGE exp multi!"
+            "description2": new GameText("Also,_rare_eggs_now_have_a_HUGE_exp_multi!")
         }),
         new TieredUpgradeBase(60, <VaultUpgradeModel>{
-            "name": "Cooking Knowledge",
+            "name": new GameText("Cooking_Knowledge"),
             "baseCost": 600000000,
             "costScaling": 1.14,
             "x1": 0,
@@ -857,12 +858,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 3300,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Cooking EXP Gain. This bonus is weird, it",
+            "description": new GameText("+{%_Cooking_EXP_Gain._This_bonus_is_weird,_it"),
             "hasTooltip": false,
-            "description2": "actually goes up faster the more you level it!"
+            "description2": new GameText("actually_goes_up_faster_the_more_you_level_it!")
         }),
         new TieredUpgradeBase(61, <VaultUpgradeModel>{
-            "name": "Vault Mastery II",
+            "name": new GameText("Vault_Mastery_II"),
             "baseCost": 1500000000,
             "costScaling": 2,
             "x1": 0,
@@ -871,12 +872,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 3400,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from all the Vault Upgrades",
+            "description": new GameText("}x_higher_bonuses_from_all_the_Vault_Upgrades"),
             "hasTooltip": false,
-            "description2": "above with the Green Highlight!!!"
+            "description2": new GameText("above_with_the_Green_Highlight!!!")
         }),
         new TieredUpgradeBase(62, <VaultUpgradeModel>{
-            "name": "Speedy Sailing",
+            "name": new GameText("Speedy_Sailing"),
             "baseCost": 10000000000,
             "costScaling": 1.33,
             "x1": 0,
@@ -885,12 +886,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 3800,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Faster Sailing speed for all boats!",
+            "description": new GameText("+{%_Faster_Sailing_speed_for_all_boats!"),
             "hasTooltip": false,
-            "description2": "Faster trips mean more CHESTS!"
+            "description2": new GameText("Faster_trips_mean_more_CHESTS!")
         }),
         new TieredUpgradeBase(63, <VaultUpgradeModel>{
-            "name": "Artifact Find Chance",
+            "name": new GameText("Artifact_Find_Chance"),
             "baseCost": 25000000000,
             "costScaling": 1.2,
             "x1": 0,
@@ -899,12 +900,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 3900,
             "x2": 0,
             "x3": 0,
-            "description": "+{% higher chance of finding Artifacts, which",
+            "description": new GameText("+{%_higher_chance_of_finding_Artifacts,_which"),
             "hasTooltip": false,
-            "description2": "is the entire point of Sailing!"
+            "description2": new GameText("is_the_entire_point_of_Sailing!")
         }),
         new TieredUpgradeBase(64, <VaultUpgradeModel>{
-            "name": "Skulltrick",
+            "name": new GameText("Skulltrick"),
             "baseCost": 45000000000,
             "costScaling": 1.33,
             "x1": 0,
@@ -913,12 +914,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4050,
             "x2": 0,
             "x3": 0,
-            "description": "All monster kills count for +{% more for",
+            "description": new GameText("All_monster_kills_count_for_+{%_more_for"),
             "hasTooltip": false,
-            "description2": "opening Portals to the next map!"
+            "description2": new GameText("opening_Portals_to_the_next_map!")
         }),
         new TieredUpgradeBase(65, <VaultUpgradeModel>{
-            "name": "Go Go Bubba the Seal",
+            "name": new GameText("Go_Go_Bubba_the_Seal"),
             "baseCost": 90000000000,
             "costScaling": 1.23,
             "x1": 0,
@@ -927,12 +928,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4100,
             "x2": 0,
             "x3": 0,
-            "description": "}x Meat Slices for Bubba the Seal!",
+            "description": new GameText("}x_Meat_Slices_for_Bubba_the_Seal!"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(66, <VaultUpgradeModel>{
-            "name": "Ocean Knowledge",
+            "name": new GameText("Ocean_Knowledge"),
             "baseCost": 150000000000,
             "costScaling": 1.33,
             "x1": 0,
@@ -941,12 +942,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4300,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Sailing EXP Gain",
+            "description": new GameText("+{%_Sailing_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(67, <VaultUpgradeModel>{
-            "name": "Sailing Loot",
+            "name": new GameText("Sailing_Loot"),
             "baseCost": 300000000000,
             "costScaling": 1.25,
             "x1": 0,
@@ -955,12 +956,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4400,
             "x2": 0,
             "x3": 0,
-            "description": "Find +{% more treasure when opening Chests!",
+            "description": new GameText("Find_+{%_more_treasure_when_opening_Chests!"),
             "hasTooltip": false,
-            "description2": "This loot is spent upgrading Sailing Boats."
+            "description2": new GameText("This_loot_is_spent_upgrading_Sailing_Boats.")
         }),
         new TieredUpgradeBase(68, <VaultUpgradeModel>{
-            "name": "Mega Bits",
+            "name": new GameText("Mega_Bits"),
             "baseCost": 550000000000,
             "costScaling": 1.22,
             "x1": 0,
@@ -969,12 +970,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4500,
             "x2": 0,
             "x3": 0,
-            "description": "Gain }x more Bits! This is the currency you",
+            "description": new GameText("Gain_}x_more_Bits!_This_is_the_currency_you"),
             "hasTooltip": false,
-            "description2": "use for all upgrades within Gaming."
+            "description2": new GameText("use_for_all_upgrades_within_Gaming.")
         }),
         new TieredUpgradeBase(69, <VaultUpgradeModel>{
-            "name": "Gamer Knowledge",
+            "name": new GameText("Gamer_Knowledge"),
             "baseCost": 850000000000,
             "costScaling": 1.33,
             "x1": 0,
@@ -983,12 +984,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4650,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Gaming EXP Gain",
+            "description": new GameText("+{%_Gaming_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(70, <VaultUpgradeModel>{
-            "name": "Collection Cashout",
+            "name": new GameText("Collection_Cashout"),
             "baseCost": 1200000000000,
             "costScaling": 4,
             "x1": 0,
@@ -997,12 +998,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4750,
             "x2": 0,
             "x3": 0,
-            "description": "Monsters drop +{% more coins for every card",
+            "description": new GameText("Monsters_drop_+{%_more_coins_for_every_card"),
             "hasTooltip": false,
-            "description2": "You've found. Total Bonus:+$% Coins"
+            "description2": new GameText("You've_found._Total_Bonus:+$%_Coins")
         }),
         new TieredUpgradeBase(71, <VaultUpgradeModel>{
-            "name": "Divinity Points",
+            "name": new GameText("Divinity_Points"),
             "baseCost": 4600000000000,
             "costScaling": 1.33,
             "x1": 0,
@@ -1011,12 +1012,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4800,
             "x2": 0,
             "x3": 0,
-            "description": "Gain +{% more Points in Divinity, used to",
+            "description": new GameText("Gain_+{%_more_Points_in_Divinity,_used_to_"),
             "hasTooltip": false,
-            "description2": "unlock new Divine gods to link to!"
+            "description2": new GameText("unlock_new_Divine_gods_to_link_to!")
         }),
         new TieredUpgradeBase(72, <VaultUpgradeModel>{
-            "name": "Divine Knowledge",
+            "name": new GameText("Divine_Knowledge"),
             "baseCost": 7500000000000,
             "costScaling": 1.35,
             "x1": 0,
@@ -1025,12 +1026,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 4900,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Divinity EXP Gain",
+            "description": new GameText("+{%_Divinity_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(73, <VaultUpgradeModel>{
-            "name": "Smarter Villagers",
+            "name": new GameText("Smarter_Villagers"),
             "baseCost": 9000000000000,
             "costScaling": 3.15,
             "x1": 0,
@@ -1039,12 +1040,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 5000,
             "x2": 0,
             "x3": 0,
-            "description": "+{% EXP gain for",
+            "description": new GameText("+{%_EXP_gain_for"),
             "hasTooltip": false,
-            "description2": "all Villagers!"
+            "description2": new GameText("all_Villagers!")
         }),
         new TieredUpgradeBase(74, <VaultUpgradeModel>{
-            "name": "Super Slab",
+            "name": new GameText("Super_Slab"),
             "baseCost": 15000000000000,
             "costScaling": 15,
             "x1": 0,
@@ -1053,12 +1054,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 5100,
             "x2": 0,
             "x3": 0,
-            "description": "All Slab bonuses are }x larger. You can see",
+            "description": new GameText("All_Slab_bonuses_are_}x_larger._You_can_see"),
             "hasTooltip": false,
-            "description2": "these at the top of your Slab in W5 town."
+            "description2": new GameText("these_at_the_top_of_your_Slab_in_W5_town.")
         }),
         new TieredUpgradeBase(75, <VaultUpgradeModel>{
-            "name": "Better Captains",
+            "name": new GameText("Better_Captains"),
             "baseCost": 25000000000000,
             "costScaling": 1.35,
             "x1": 0,
@@ -1067,12 +1068,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 5200,
             "x2": 0,
             "x3": 0,
-            "description": "You Sailing Captains gain +{% more EXP from",
+            "description": new GameText("You_Sailing_Captains_gain_+{%_more_EXP_from"),
             "hasTooltip": true,
-            "description2": "each trip they make!"
+            "description2": new GameText("each_trip_they_make!")
         }),
         new TieredUpgradeBase(76, <VaultUpgradeModel>{
-            "name": "Big Blessings",
+            "name": new GameText("Big_Blessings"),
             "baseCost": 45000000000000,
             "costScaling": 3.5,
             "x1": 0,
@@ -1081,12 +1082,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 5300,
             "x2": 0,
             "x3": 0,
-            "description": "All Divinity Blessings have a +{ higher",
+            "description": new GameText("All_Divinity_Blessings_have_a_+{_higher"),
             "hasTooltip": true,
-            "description2": "Max LV!"
+            "description2": new GameText("Max_LV!")
         }),
         new TieredUpgradeBase(77, <VaultUpgradeModel>{
-            "name": "Farming Knowledge",
+            "name": new GameText("Farming_Knowledge"),
             "baseCost": 100000000000000,
             "costScaling": 1.33,
             "x1": 0,
@@ -1095,12 +1096,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 5700,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Farming EXP Gain",
+            "description": new GameText("+{%_Farming_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(78, <VaultUpgradeModel>{
-            "name": "Croppius Evolvius",
+            "name": new GameText("Croppius_Evolvius"),
             "baseCost": 220000000000000,
             "costScaling": 1.23,
             "x1": 0,
@@ -1109,12 +1110,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 5800,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher Evo Chance for all Farming crops!",
+            "description": new GameText("}x_higher_Evo_Chance_for_all_Farming_crops!"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(79, <VaultUpgradeModel>{
-            "name": "Properly Funded Research",
+            "name": new GameText("Properly_Funded_Research"),
             "baseCost": 450000000000000,
             "costScaling": 40,
             "x1": 0,
@@ -1123,12 +1124,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 5900,
             "x2": 0,
             "x3": 0,
-            "description": "All Crop Depot bonuses are +{% higher!",
+            "description": new GameText("All_Crop_Depot_bonuses_are_+{%_higher!"),
             "hasTooltip": true,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(80, <VaultUpgradeModel>{
-            "name": "Raw Damage",
+            "name": new GameText("Raw_Damage"),
             "baseCost": 2000000000000000,
             "costScaling": 1.5,
             "x1": 0,
@@ -1137,12 +1138,12 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 6000,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Damage for all players.",
+            "description": new GameText("+{%_Damage_for_all_players."),
             "hasTooltip": false,
-            "description2": "This is indeed additive, don't get too excited."
+            "description2": new GameText("This_is_indeed_additive,_don't_get_too_excited.")
         }),
         new TieredUpgradeBase(81, <VaultUpgradeModel>{
-            "name": "Finders Keepers",
+            "name": new GameText("Finders_Keepers"),
             "baseCost": 6500000000000000,
             "costScaling": 1.22,
             "x1": 0,
@@ -1151,13 +1152,13 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 6200,
             "x2": 0,
             "x3": 0,
-            "description": "+{% more Jade gained from Sneaking!",
+            "description": new GameText("+{%_more_Jade_gained_from_Sneaking!"),
             "hasTooltip": false,
-            "description2": "Use these to upgrade your Ninja Twins!"
+            "description2": new GameText("Use_these_to_upgrade_your_Ninja_Twins!")
         }),
         new TieredUpgradeBase(82, <VaultUpgradeModel>{
-            "name": "Sneaking Knowledge",
-            "baseCost": 15000000000000000,
+            "name": new GameText("Sneaking_Knowledge"),
+            "baseCost": 1.5e+16,
             "costScaling": 1.3,
             "x1": 0,
             "maxLevel": 100,
@@ -1165,13 +1166,13 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 6400,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Seanking EXP Gain",
+            "description": new GameText("+{%_Seanking_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(83, <VaultUpgradeModel>{
-            "name": "White Essentials",
-            "baseCost": 65000000000000000,
+            "name": new GameText("White_Essentials"),
+            "baseCost": 6.5e+16,
             "costScaling": 1.2,
             "x1": 0,
             "maxLevel": 200,
@@ -1179,13 +1180,13 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 6500,
             "x2": 0,
             "x3": 0,
-            "description": "Generate +{% more White Essence per hour",
+            "description": new GameText("Generate_+{%_more_White_Essence_per_hour"),
             "hasTooltip": true,
-            "description2": "to spend on Summoning upgrades!"
+            "description2": new GameText("to_spend_on_Summoning_upgrades!")
         }),
         new TieredUpgradeBase(84, <VaultUpgradeModel>{
-            "name": "Summoning Knowledge",
-            "baseCost": 300000000000000000,
+            "name": new GameText("Summoning_Knowledge"),
+            "baseCost": 3e+17,
             "costScaling": 1.3,
             "x1": 0,
             "maxLevel": 100,
@@ -1193,13 +1194,13 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 6750,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Summoning EXP Gain",
+            "description": new GameText("+{%_Summoning_EXP_Gain"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(85, <VaultUpgradeModel>{
-            "name": "Bigger Better Beans",
-            "baseCost": 2500000000000000000,
+            "name": new GameText("Bigger_Better_Beans"),
+            "baseCost": 2.5e+18,
             "costScaling": 2.5,
             "x1": 0,
             "maxLevel": 50,
@@ -1207,13 +1208,13 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 6900,
             "x2": 0,
             "x3": 0,
-            "description": "Get +{% more Magic Beans to spend at the",
+            "description": new GameText("Get_+{%_more_Magic_Beans_to_spend_at_the"),
             "hasTooltip": true,
-            "description2": "Night Market!"
+            "description2": new GameText("Night_Market!")
         }),
         new TieredUpgradeBase(86, <VaultUpgradeModel>{
-            "name": "24 Karat Foods",
-            "baseCost": 40000000000000000000,
+            "name": new GameText("24_Karat_Foods"),
+            "baseCost": 4e+19,
             "costScaling": 4,
             "x1": 0,
             "maxLevel": 50,
@@ -1221,13 +1222,13 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 7000,
             "x2": 0,
             "x3": 0,
-            "description": "Golden Food bonuses are +{% bigger. This is",
+            "description": new GameText("Golden_Food_bonuses_are_+{%_bigger._This_is"),
             "hasTooltip": false,
-            "description2": "extra powerful thanks to the Beanstalk!"
+            "description2": new GameText("extra_powerful_thanks_to_the_Beanstalk!")
         }),
         new TieredUpgradeBase(87, <VaultUpgradeModel>{
-            "name": "Rest of the Essentials",
-            "baseCost": 200000000000000000000,
+            "name": new GameText("Rest_of_the_Essentials"),
+            "baseCost": 2e+20,
             "costScaling": 1.2,
             "x1": 0,
             "maxLevel": 200,
@@ -1235,13 +1236,13 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 7100,
             "x2": 0,
             "x3": 0,
-            "description": "Generate +{% more of the other Essence!",
+            "description": new GameText("Generate_+{%_more_of_the_other_Essence!"),
             "hasTooltip": false,
-            "description2": ""
+            "description2": new GameText("_")
         }),
         new TieredUpgradeBase(88, <VaultUpgradeModel>{
-            "name": "Topheavy Charms",
-            "baseCost": 5000000000000000000000,
+            "name": new GameText("Topheavy_Charms"),
+            "baseCost": 5e+21,
             "costScaling": 1.3,
             "x1": 0,
             "maxLevel": 100,
@@ -1249,13 +1250,13 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 7300,
             "x2": 0,
             "x3": 0,
-            "description": "Boost the max possible LV by +{ for all",
+            "description": new GameText("Boost_the_max_possible_LV_by_+{_for_all"),
             "hasTooltip": false,
-            "description2": "Sneaking Charms you find!"
+            "description2": new GameText("Sneaking_Charms_you_find!")
         }),
         new TieredUpgradeBase(89, <VaultUpgradeModel>{
-            "name": "Vault Mastery III",
-            "baseCost": 15000000000000000000000,
+            "name": new GameText("Vault_Mastery_III"),
+            "baseCost": 1.5e+22,
             "costScaling": 3.25,
             "x1": 0,
             "maxLevel": 50,
@@ -1263,9 +1264,9 @@ export const initUpgradeVaultRepo = () => {
             "unlockRequirement": 7500,
             "x2": 0,
             "x3": 0,
-            "description": "}x higher bonuses from all the Vault Upgrades",
+            "description": new GameText("}x_higher_bonuses_from_all_the_Vault_Upgrades"),
             "hasTooltip": false,
-            "description2": "above with the Red Highlight!!!"
+            "description2": new GameText("above_with_the_Red_Highlight!!!")
         })    
 ]
 }

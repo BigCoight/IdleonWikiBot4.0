@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { SpelunkingTunnelModel } from '../model/spelunkingTunnelModel';
 
 export class SpelunkingTunnelBase { constructor(public index: number, public data: SpelunkingTunnelModel) { } }
@@ -8,9 +9,9 @@ export const initTunnelRepo = () => {
     return [    
         new SpelunkingTunnelBase(0, <SpelunkingTunnelModel>{
             "index": 0,
-            "name": "Pebble Cove",
+            "name": new GameText("Pebble_Cove"),
             "bossDepth": 6,
-            "loreBonus": "World's End island & Omnipotent Artifact tier unlocked in Sailing!",
+            "loreBonus": new GameText("World's_End_island_&_Omnipotent_Artifact_tier_unlocked_in_Sailing!"),
             "discoveries": [
                 "Smol Pebbles",
                 "Smooth Rocks",
@@ -23,9 +24,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(1, <SpelunkingTunnelModel>{
             "index": 1,
-            "name": "Sedimeadow",
+            "name": new GameText("Sedimeadow"),
             "bossDepth": 10,
-            "loreBonus": "Superbits in Gaming now has a 2nd page full of new upgrades!",
+            "loreBonus": new GameText("Superbits_in_Gaming_now_has_a_2nd_page_full_of_new_upgrades!"),
             "discoveries": [
                 "Stubby Coral",
                 "Fuzzy Fungi",
@@ -39,9 +40,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(2, <SpelunkingTunnelModel>{
             "index": 2,
-            "name": "Rustbelt 03",
+            "name": new GameText("Rustbelt_03"),
             "bossDepth": 19,
-            "loreBonus": "Cards can now be upgraded to 6-Star Majestic quality!",
+            "loreBonus": new GameText("Cards_can_now_be_upgraded_to_6-Star_Majestic_quality!"),
             "discoveries": [
                 "Sheet Metal",
                 "CTR Television",
@@ -56,9 +57,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(3, <SpelunkingTunnelModel>{
             "index": 3,
-            "name": "Blushpit",
+            "name": new GameText("Blushpit"),
             "bossDepth": 29,
-            "loreBonus": "Unlocks the Exotic Market tab & Medal seed type in Farming!",
+            "loreBonus": new GameText("Unlocks_the_Exotic_Market_tab_&_Medal_seed_type_in_Farming!"),
             "discoveries": [
                 "Lil Shroomie",
                 "Fly Amanita",
@@ -74,9 +75,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(4, <SpelunkingTunnelModel>{
             "index": 4,
-            "name": "Chucklemire",
+            "name": new GameText("Chucklemire"),
             "bossDepth": 39,
-            "loreBonus": "Teal Summoning is now available, with new upgrades and opponents!",
+            "loreBonus": new GameText("Teal_Summoning_is_now_available,_with_new_upgrades_and_opponents!"),
             "discoveries": [
                 "Cotton Candy",
                 "Tiny Teddy",
@@ -93,9 +94,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(5, <SpelunkingTunnelModel>{
             "index": 5,
-            "name": "Lunarheim",
+            "name": new GameText("Lunarheim"),
             "bossDepth": 49,
-            "loreBonus": "+30 Max LV for Cooking Meals! @ +1 Super Talent PTS! @ +2 Gallery Slots!",
+            "loreBonus": new GameText("+30_Max_LV_for_Cooking_Meals!_@_+1_Super_Talent_PTS!_@_+2_Gallery_Slots!"),
             "discoveries": [
                 "Skull Pile",
                 "Stuck Sword",
@@ -113,9 +114,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(6, <SpelunkingTunnelModel>{
             "index": 6,
-            "name": "Bizarrio",
+            "name": new GameText("Bizarrio"),
             "bossDepth": 69,
-            "loreBonus": "Sigils can be upgraded a 4th time to Ethereal! @ Each one also gives +0.2% Prisma Bubble Multi!",
+            "loreBonus": new GameText("Sigils_can_be_upgraded_a_4th_time_to_Ethereal!_@_Each_one_also_gives_+0.2%_Prisma_Bubble_Multi!"),
             "discoveries": [
                 "Lil Peeper",
                 "Snoozebox",
@@ -134,9 +135,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(7, <SpelunkingTunnelModel>{
             "index": 7,
-            "name": "Glitter End",
+            "name": new GameText("Glitter_End"),
             "bossDepth": 99,
-            "loreBonus": "Get a brand new Shape for your Research Grid!",
+            "loreBonus": new GameText("Get_a_brand_new_Shape_for_your_Research_Grid!"),
             "discoveries": [
                 "Opie",
                 "Bloo",
@@ -156,9 +157,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(8, <SpelunkingTunnelModel>{
             "index": 8,
-            "name": "Scoutpost",
+            "name": new GameText("Scoutpost"),
             "bossDepth": 114,
-            "loreBonus": "Palette Colours now give 1.50x bonuses, and Palette Luck is +4% higher per Gaming LV",
+            "loreBonus": new GameText("Palette_Colours_now_give_1.50x_bonuses,_and_Palette_Luck_is_+4%_higher_per_Gaming_LV"),
             "discoveries": [
                 "Snow",
                 "Keep Out",
@@ -179,9 +180,9 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(9, <SpelunkingTunnelModel>{
             "index": 9,
-            "name": "Exiled Throne",
+            "name": new GameText("Exiled_Throne"),
             "bossDepth": 129,
-            "loreBonus": "1.50x chance for Marble Drops on Royal Guardians, and +50 Royal Guardian Talent PTS!",
+            "loreBonus": new GameText("1.50x_chance_for_Marble_Drops_on_Royal_Guardians,_and_+50_Royal_Guardian_Talent_PTS!"),
             "discoveries": [
                 "Candles",
                 "Lil Jar",
@@ -203,37 +204,37 @@ export const initTunnelRepo = () => {
         }),
         new SpelunkingTunnelBase(10, <SpelunkingTunnelModel>{
             "index": 10,
-            "name": "Name11",
+            "name": new GameText("Name11"),
             "bossDepth": 64,
-            "loreBonus": "10",
+            "loreBonus": new GameText("10"),
             "discoveries": []
         }),
         new SpelunkingTunnelBase(11, <SpelunkingTunnelModel>{
             "index": 11,
-            "name": "Name12",
+            "name": new GameText("Name12"),
             "bossDepth": 69,
-            "loreBonus": "11",
+            "loreBonus": new GameText("11"),
             "discoveries": []
         }),
         new SpelunkingTunnelBase(12, <SpelunkingTunnelModel>{
             "index": 12,
-            "name": "Name13",
+            "name": new GameText("Name13"),
             "bossDepth": 79,
-            "loreBonus": "12",
+            "loreBonus": new GameText("12"),
             "discoveries": []
         }),
         new SpelunkingTunnelBase(13, <SpelunkingTunnelModel>{
             "index": 13,
-            "name": "Name14",
+            "name": new GameText("Name14"),
             "bossDepth": 100,
-            "loreBonus": "13",
+            "loreBonus": new GameText("13"),
             "discoveries": []
         }),
         new SpelunkingTunnelBase(14, <SpelunkingTunnelModel>{
             "index": 14,
-            "name": "Name15",
+            "name": new GameText("Name15"),
             "bossDepth": 120,
-            "loreBonus": "14",
+            "loreBonus": new GameText("14"),
             "discoveries": []
         })    
 ]

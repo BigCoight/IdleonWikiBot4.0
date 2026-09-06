@@ -1,7 +1,8 @@
+import { GameText } from './gameText';
 import { PostOfficeUpgradeModel } from './postOfficeUpgradeModel';
 
 export interface PostOfficeBoxModel {
-    name: string,
+    name: GameText,
     bonuses?: PostOfficeUpgradeModel[],
     maxLevel: number
 }

@@ -1,6 +1,6 @@
 # MaxCapacity
 
-11 rules, rewritten from the game bundle.
+12 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -16,6 +16,7 @@
 - [dFish](#dfish)
 - [dSouls](#dsouls)
 - [dStatueStone](#dstatuestone)
+- [fillerz](#fillerz)
 - [HardCappy](#hardcappy)
 
 ---
@@ -171,6 +172,14 @@ floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE") + save.MaxCarryCa
 ```python
 999999999
 ```
+
+### fillerz
+
+```python
+save.MaxCarryCap.fillerz
+```
+
+**Reads:** `MaxCarryCap`  
 
 ### HardCappy
 

@@ -1,21 +1,30 @@
 # Breeding
 
-18 rules, rewritten from the game bundle.
+27 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
+- [1stMulti](#1stmulti)
+- [2ndMulti](#2ndmulti)
+- [3rdMulti](#3rdmulti)
+- [4thMulti](#4thmulti)
+- [5thMulti](#5thmulti)
 - [BaseBreedChance](#basebreedchance)
 - [BREED_RIG](#breed_rig)
 - [BreedabilitySpdMulti](#breedabilityspdmulti)
 - [crystalmob_DropMulti](#crystalmob_dropmulti)
 - [FenceYardSlots](#fenceyardslots)
 - [GeneticCost](#geneticcost)
+- [GeneticsPerTrashPet](#geneticspertrashpet)
 - [maxTerritoryScroll](#maxterritoryscroll)
 - [PetArenaBonus](#petarenabonus)
 - [PetBattleSlots](#petbattleslots)
 - [PetQTYonBreed](#petqtyonbreed)
+- [PetUpgBONUS](#petupgbonus)
+- [PetUpgCostREAL](#petupgcostreal)
+- [PetUpgMaxLV](#petupgmaxlv)
 - [ShinyBonusS](#shinybonuss)
 - [ShinySpdMulti](#shinyspdmulti)
 - [SpecialPassives](#specialpassives)
@@ -26,6 +35,79 @@
 - [TotPetsFound](#totpetsfound)
 
 ---
+
+### 1stMulti
+
+**Inputs:** `i`, `s`
+
+```python
+1 + ceil(100 * pow(save.Breeding[floor(4 + i)][floor(s)] / 10, 1.9)) / 100
+```
+
+**Reads:** `Breeding`  
+
+### 2ndMulti
+
+**Inputs:** `i`, `s`
+
+```python
+if save.PixelHelperActor[22].ActorEvents_548._GenINFO[53][0] == 1
+    then 1 + log(max(1, pow(save.Breeding[floor(i + 13)][floor(s)] + 1, 0.725))) else 1
+```
+
+**Reads:** `Breeding`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
+
+### 3rdMulti
+
+```python
+if save.PixelHelperActor[22].ActorEvents_548._GenINFO[53][1] == 1
+    then 1 + (
+        0.25
+        * pow(save.Breeding[0][0], 1.4)
+        + pow(save.Breeding[0][0] / 3, 6)
+    ) else 1
+```
+
+**Reads:** `Breeding`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
+
+### 4thMulti
+
+```python
+if save.PixelHelperActor[22].ActorEvents_548._GenINFO[53][2] == 1
+    then if save.PixelHelperActor[22].ActorEvents_548._GenINFO[44] == 0 then 1 else 1
+      + 0.1
+    * save.PixelHelperActor[22].ActorEvents_548._GenINFO[44]
+      + max(1, min(3, 1 + 0.15 * save.Breeding[2][7]))
+    * pow(
+        save.Breeding[1][floor(save.PixelHelperActor[22].ActorEvents_548._GenINFO[44]
+          - 1)]
+        / (
+            len(CustomLists.PetStats[floor(save.PixelHelperActor[22].ActorEvents_548._GenINFO[44]
+              - 1)])
+            - len(CustomLists.PetStats[floor(save.PixelHelperActor[22].ActorEvents_548._GenINFO[44]
+              - 1)]) / 2
+        ), 3
+    ) else 1
+```
+
+**Reads:** `Breeding`, `CustomLists`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
+
+### 5thMulti
+
+```python
+if save.PixelHelperActor[22].ActorEvents_548._GenINFO[53][3] == 1
+    then max(1, pow(save.OptionsListAccount[86] + 1, 0.3)) else 1
+```
+
+**Reads:** `OptionsListAccount`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
 
 ### BaseBreedChance
 
@@ -128,6 +210,14 @@ return (10 + (5 + s + Breeding_entry) + pow(max(s - 3, 1), 1.7))
 **Uses:** `Breeding`  
 **Reads:** `Breeding`  
 
+### GeneticsPerTrashPet
+
+```python
+floor(randomInt(3, 5) + (randomFloat() + Holes("B_UPG", 52, 0) / 100))
+```
+
+**Uses:** `Holes`  
+
 ### maxTerritoryScroll
 
 ```python
@@ -184,6 +274,57 @@ return cache.DNSM.PetszzBrDN1
 
 **Uses:** `getbonus2`  
 **Reads:** `DNSM`, `Lv0`  
+
+### PetUpgBONUS
+
+**Inputs:** `i`
+
+```python
+Breeding_entry = save.Breeding[2][floor(i)]
+return if i == 0 then Breeding_entry else if i == 1 then 4
+  * Breeding_entry else if i == 2 then Breeding_entry else if i == 3 then 25
+  * Breeding_entry else if i == 4 then Breeding_entry else if i == 5 then (1
+  + 0.25 * Breeding_entry) * min(2, max(1, 1
+  + 0.1 * AchieveStatus(221 = Gilded Shells))) else if i == 6 then 6
+  * Breeding_entry else if i == 7 then 1
+  + 0.15 * Breeding_entry else if i == 8 then 1
+  + 2 * Breeding_entry else if i == 9 then 1
+  + 0.02 * Breeding_entry else if i == 10 then 10
+  * Breeding_entry else if i == 11 then ceil(12
+  * pow(Breeding_entry, 0.698)) else if i == 12 then 5
+  * Breeding_entry else 0
+```
+
+**Uses:** `AchieveStatus`  
+**Reads:** `Breeding`  
+
+### PetUpgCostREAL
+
+**Inputs:** `i`, `s`
+
+```python
+CustomLists.PetUpgradeINFO[floor(i)][floor(4 + 2 * s)]
+    * (1 + save.Breeding[2][floor(i)])
+    * pow(
+        CustomLists.PetUpgradeINFO[floor(i)][floor(2 * s + 5)],
+        save.Breeding[2][floor(i)]
+    )
+```
+
+**Reads:** `Breeding`, `CustomLists`  
+
+### PetUpgMaxLV
+
+**Inputs:** `i`
+
+```python
+if i == 6
+    then Minehead("BonusQTY", 3, 0) + CustomLists.PetUpgradeINFO[floor(i)][8]
+    else CustomLists.PetUpgradeINFO[floor(i)][8]
+```
+
+**Uses:** `Minehead`  
+**Reads:** `CustomLists`  
 
 ### ShinyBonusS
 

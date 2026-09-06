@@ -1,6 +1,6 @@
 # Spelunk
 
-82 rules, rewritten from the game bundle.
+83 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -18,6 +18,7 @@
 - [BestToolUnlocked](#besttoolunlocked)
 - [BigFishBonuses](#bigfishbonuses)
 - [BigFishCost](#bigfishcost)
+- [BigFishUpgLVREQ](#bigfishupglvreq)
 - [BiggestHaulUnlocked](#biggesthaulunlocked)
 - [blingbagDropChance](#blingbagdropchance)
 - [BonusDMG](#bonusdmg)
@@ -136,7 +137,7 @@ else:
 ```python
 min(
     0.8, 1
-    / (1 + 19 * Spelunk("ShopUpgBonus", 67, 0))
+    / (1 + 9 * Spelunk("ShopUpgBonus", 67, 0))
     * (
         (
             Spelunk("ShopUpgBonus", 7, 0)
@@ -182,7 +183,7 @@ if save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][12] > 0.5:
       * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][12]
 return (1 + cache.DNSM.SpelunkyDNamb / 100)
     * (1 + cache.DNSM.SpelunkyDNamb2 / 100)
-    * (1 + 24 * Spelunk("ShopUpgBonus", 67, 0))
+    * (1 + 14 * Spelunk("ShopUpgBonus", 67, 0))
     * (1 + ArcadeBonus(55 = +{% Spelunking Amber) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 28, 0) / 100)
     * (
@@ -319,6 +320,14 @@ pow(1.15, save.Spelunk[11][floor(t)])
 
 **Uses:** `split`  
 **Reads:** `CustomLists`, `Spelunk`  
+
+### BigFishUpgLVREQ
+
+**Inputs:** `t`
+
+```python
+4000 + (300 + 50 * max(0, t - 2)) * t
+```
 
 ### BiggestHaulUnlocked
 
@@ -819,6 +828,7 @@ return if save.OptionsListAccount[478] < 8 then 2
 (1 + Summoning("WinBonus", 27, 0) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 20, 0) / 100)
     * (1 + Minehead("Button_Bonuses", 6, 0) / 100)
+    * (1 + 15 * save.Tasks[2][6][0] / 100)
     * max(1, pow(2, save.GemItemsPurchased[43]))
     * (
         max(1, Spelunk("ChapterBonus", 1, 2))
@@ -865,7 +875,7 @@ return if save.OptionsListAccount[478] < 8 then 2
 ```
 
 **Uses:** `Companions`, `FarmingStuffs`, `GamingStatType`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`  
-**Reads:** `DNSM`, `GemItemsPurchased`, `OptionsListAccount`, `PixelHelperActor`  
+**Reads:** `DNSM`, `GemItemsPurchased`, `OptionsListAccount`, `PixelHelperActor`, `Tasks`  
 
 **Engine residue:** `engine-behavior`
 
@@ -1317,21 +1327,22 @@ else:
 return floor(
     Spelunk("ShopUpgBonus", 61, 0)
     + (
-        14
-        + cache.DNSM.SpelunkyDN
-        + Spelunk("ShopUpgBonus", 4, 0) * floor(cache.DNSM.SpelunkyDN / 10)
-        + Spelunk("ChapterBonus", 2, 0)
-        + 15 * RiftStuff("RiftSkillBonus,18", 3)
-        + Spelunk("ShopUpgBonus", 5, 0)
-        + Spelunk("ChapterBonus", 3, 0)
-        + getbonus2(1, 236, -1)
+        20
+        * save.Tasks[2][6][2] + 10
+        * Companions(148 = Glowfish)
     )
-    * (1 + Spelunk("BigFishBonuses", 1, 0) / 100)
+    + (14 + (cache.DNSM.SpelunkyDN
+      + (Spelunk("ShopUpgBonus", 4, 0)
+      * floor(cache.DNSM.SpelunkyDN / 10)
+      + (Spelunk("ChapterBonus", 2, 0) + (15 * RiftStuff("RiftSkillBonus,18", 3) + (Spelunk("ShopUpgBonus", 5, 0) + (Spelunk("ChapterBonus", 3, 0) + getbonus2(1, 236, -1))))))))
+      * (1 + Spelunk("BigFishBonuses", 1, 0)
+      / 100) * (1 + Companions(148 = Glowfish)
+      / 100)
 )
 ```
 
-**Uses:** `RiftStuff`, `Spelunk`, `getbonus2`  
-**Reads:** `DNSM`, `GetPlayersUsernames`, `Lv0`, `PlayerDATABASE`, `UserInfo`  
+**Uses:** `Companions`, `RiftStuff`, `Spelunk`, `getbonus2`  
+**Reads:** `DNSM`, `GetPlayersUsernames`, `Lv0`, `PlayerDATABASE`, `Tasks`, `UserInfo`  
 
 ### StaminaRegenRate
 

@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface SaltLickModel {
-    item: string,
-    desc: string,
+    item: GameText,
+    desc: GameText,
     baseCost: number,
     baseBonus: number,
     maxLevel: number,

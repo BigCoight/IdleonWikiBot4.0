@@ -1,4 +1,5 @@
 import { TypeGenEnum } from '../enum/typeGenEnum';
+import { GameText } from '../model/gameText';
 import { ItemDetailModel } from '../model/itemDetailModel';
 
 export class ItemDetailBase { constructor(public id: string, public data: ItemDetailModel) { } }
@@ -9,7 +10,7 @@ export const initItemDetailRepo = () => {
     return [    
         new ItemDetailBase("LockedInvSpace", <ItemDetailModel>{
             "internalName": "LockedInvSpace",
-            "displayName": "ERROR",
+            "displayName": new GameText("ERROR"),
             "sellPrice": 0,
             "typeGen": TypeGenEnum.NothingERROR,
             "ID": 0,
@@ -20,7 +21,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("COIN", <ItemDetailModel>{
             "internalName": "COIN",
-            "displayName": "Coins",
+            "displayName": new GameText("Coins"),
             "sellPrice": 0,
             "typeGen": TypeGenEnum.NothingERROR,
             "ID": 0,
@@ -31,7 +32,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EXP", <ItemDetailModel>{
             "internalName": "EXP",
-            "displayName": "Exp",
+            "displayName": new GameText("Exp"),
             "sellPrice": 0,
             "typeGen": TypeGenEnum.NothingERROR,
             "ID": 0,
@@ -42,7 +43,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Copper", <ItemDetailModel>{
             "internalName": "Copper",
-            "displayName": "Copper Ore",
+            "displayName": new GameText("Copper_Ore"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.bOre,
             "ID": 0,
@@ -53,7 +54,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Iron", <ItemDetailModel>{
             "internalName": "Iron",
-            "displayName": "Iron Ore",
+            "displayName": new GameText("Iron_Ore"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.bOre,
             "ID": 1,
@@ -64,7 +65,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Gold", <ItemDetailModel>{
             "internalName": "Gold",
-            "displayName": "Gold Ore",
+            "displayName": new GameText("Gold_Ore"),
             "sellPrice": 13,
             "typeGen": TypeGenEnum.bOre,
             "ID": 2,
@@ -75,7 +76,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Plat", <ItemDetailModel>{
             "internalName": "Plat",
-            "displayName": "Platinum Ore",
+            "displayName": new GameText("Platinum_Ore"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.bOre,
             "ID": 3,
@@ -86,7 +87,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Dementia", <ItemDetailModel>{
             "internalName": "Dementia",
-            "displayName": "Dementia Ore",
+            "displayName": new GameText("Dementia_Ore"),
             "sellPrice": 35,
             "typeGen": TypeGenEnum.bOre,
             "ID": 4,
@@ -97,7 +98,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Void", <ItemDetailModel>{
             "internalName": "Void",
-            "displayName": "Void Ore",
+            "displayName": new GameText("Void_Ore"),
             "sellPrice": 48,
             "typeGen": TypeGenEnum.bOre,
             "ID": 5,
@@ -108,7 +109,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Lustre", <ItemDetailModel>{
             "internalName": "Lustre",
-            "displayName": "Lustre Ore",
+            "displayName": new GameText("Lustre_Ore"),
             "sellPrice": 60,
             "typeGen": TypeGenEnum.bOre,
             "ID": 6,
@@ -119,7 +120,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Starfire", <ItemDetailModel>{
             "internalName": "Starfire",
-            "displayName": "Starfire Ore",
+            "displayName": new GameText("Starfire_Ore"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bOre,
             "ID": 7,
@@ -130,7 +131,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Dreadlo", <ItemDetailModel>{
             "internalName": "Dreadlo",
-            "displayName": "Dreadlo Ore",
+            "displayName": new GameText("Dreadlo_Ore"),
             "sellPrice": 130,
             "typeGen": TypeGenEnum.bOre,
             "ID": 8,
@@ -141,7 +142,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Marble", <ItemDetailModel>{
             "internalName": "Marble",
-            "displayName": "Marble Ore",
+            "displayName": new GameText("Marble_Ore"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.bOre,
             "ID": 10,
@@ -152,7 +153,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Godshard", <ItemDetailModel>{
             "internalName": "Godshard",
-            "displayName": "Godshard Ore",
+            "displayName": new GameText("Godshard_Ore"),
             "sellPrice": 250,
             "typeGen": TypeGenEnum.bOre,
             "ID": 9,
@@ -163,7 +164,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Prehistrium", <ItemDetailModel>{
             "internalName": "Prehistrium",
-            "displayName": "Prehistrium Ore",
+            "displayName": new GameText("Prehistrium_Ore"),
             "sellPrice": 250,
             "typeGen": TypeGenEnum.bOre,
             "ID": 9,
@@ -174,7 +175,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Motherlode", <ItemDetailModel>{
             "internalName": "Motherlode",
-            "displayName": "Motherlode Ore",
+            "displayName": new GameText("Motherlode_Ore"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -185,7 +186,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug14", <ItemDetailModel>{
             "internalName": "Bug14",
-            "displayName": "Fractal Fly",
+            "displayName": new GameText("Fractal_Fly"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -196,7 +197,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MotherlodeTREE", <ItemDetailModel>{
             "internalName": "MotherlodeTREE",
-            "displayName": "Everlog",
+            "displayName": new GameText("Everlog"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -207,7 +208,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish14", <ItemDetailModel>{
             "internalName": "Fish14",
-            "displayName": "Trench fish",
+            "displayName": new GameText("Trench_fish"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -218,7 +219,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CopperBar", <ItemDetailModel>{
             "internalName": "CopperBar",
-            "displayName": "Copper Bar",
+            "displayName": new GameText("Copper_Bar"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.bBar,
             "ID": 0,
@@ -229,7 +230,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("IronBar", <ItemDetailModel>{
             "internalName": "IronBar",
-            "displayName": "Iron Bar",
+            "displayName": new GameText("Iron_Bar"),
             "sellPrice": 32,
             "typeGen": TypeGenEnum.bBar,
             "ID": 1,
@@ -240,7 +241,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GoldBar", <ItemDetailModel>{
             "internalName": "GoldBar",
-            "displayName": "Gold Bar",
+            "displayName": new GameText("Gold_Bar"),
             "sellPrice": 115,
             "typeGen": TypeGenEnum.bBar,
             "ID": 2,
@@ -251,7 +252,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PlatBar", <ItemDetailModel>{
             "internalName": "PlatBar",
-            "displayName": "Platinum Bar",
+            "displayName": new GameText("Platinum_Bar"),
             "sellPrice": 460,
             "typeGen": TypeGenEnum.bBar,
             "ID": 3,
@@ -262,7 +263,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DementiaBar", <ItemDetailModel>{
             "internalName": "DementiaBar",
-            "displayName": "Dementia Bar",
+            "displayName": new GameText("Dementia_Bar"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.bBar,
             "ID": 4,
@@ -273,7 +274,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("VoidBar", <ItemDetailModel>{
             "internalName": "VoidBar",
-            "displayName": "Void Bar",
+            "displayName": new GameText("Void_Bar"),
             "sellPrice": 6200,
             "typeGen": TypeGenEnum.bBar,
             "ID": 5,
@@ -284,7 +285,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LustreBar", <ItemDetailModel>{
             "internalName": "LustreBar",
-            "displayName": "Lustre Bar",
+            "displayName": new GameText("Lustre_Bar"),
             "sellPrice": 12500,
             "typeGen": TypeGenEnum.bBar,
             "ID": 6,
@@ -295,7 +296,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StarfireBar", <ItemDetailModel>{
             "internalName": "StarfireBar",
-            "displayName": "Starfire Bar",
+            "displayName": new GameText("Starfire_Bar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bBar,
             "ID": 7,
@@ -306,7 +307,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DreadloBar", <ItemDetailModel>{
             "internalName": "DreadloBar",
-            "displayName": "Dreadlo Bar",
+            "displayName": new GameText("Dreadlo_Bar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bBar,
             "ID": 8,
@@ -317,7 +318,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GodshardBar", <ItemDetailModel>{
             "internalName": "GodshardBar",
-            "displayName": "Godshard Bar",
+            "displayName": new GameText("Godshard_Bar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bBar,
             "ID": 9,
@@ -328,7 +329,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PrehistriumBar", <ItemDetailModel>{
             "internalName": "PrehistriumBar",
-            "displayName": "Prehistrium Bar",
+            "displayName": new GameText("Prehistrium_Bar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bBar,
             "ID": 11,
@@ -339,7 +340,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MarbleBar", <ItemDetailModel>{
             "internalName": "MarbleBar",
-            "displayName": "Marble Bar",
+            "displayName": new GameText("Marble_Bar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bBar,
             "ID": 10,
@@ -350,7 +351,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("OilBarrel1", <ItemDetailModel>{
             "internalName": "OilBarrel1",
-            "displayName": "Crude Oil",
+            "displayName": new GameText("Crude_Oil"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.cOil,
             "ID": 0,
@@ -361,7 +362,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("OilBarrel2", <ItemDetailModel>{
             "internalName": "OilBarrel2",
-            "displayName": "Toxic Sludge",
+            "displayName": new GameText("Toxic_Sludge"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.cOil,
             "ID": 0,
@@ -372,7 +373,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("OilBarrel3", <ItemDetailModel>{
             "internalName": "OilBarrel3",
-            "displayName": "Radioactive Waste",
+            "displayName": new GameText("Radioactive_Waste"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.cOil,
             "ID": 0,
@@ -383,7 +384,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("OilBarrel4", <ItemDetailModel>{
             "internalName": "OilBarrel4",
-            "displayName": "Glumlee's Special Tutorial Oil",
+            "displayName": new GameText("Glumlee's_Special|Tutorial_Oil"),
             "sellPrice": 350,
             "typeGen": TypeGenEnum.cOil,
             "ID": 0,
@@ -394,7 +395,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("OilBarrel5", <ItemDetailModel>{
             "internalName": "OilBarrel5",
-            "displayName": "Eco Friendly Oil",
+            "displayName": new GameText("Eco_Friendly_Oil"),
             "sellPrice": 350,
             "typeGen": TypeGenEnum.cOil,
             "ID": 0,
@@ -405,7 +406,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("OilBarrel6", <ItemDetailModel>{
             "internalName": "OilBarrel6",
-            "displayName": "Magma Barrel",
+            "displayName": new GameText("Magma_Barrel"),
             "sellPrice": 3000000,
             "typeGen": TypeGenEnum.cOil,
             "ID": 0,
@@ -416,7 +417,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("OilBarrel7", <ItemDetailModel>{
             "internalName": "OilBarrel7",
-            "displayName": "Plasma Barrel",
+            "displayName": new GameText("Plasma_Barrel"),
             "sellPrice": 2000000000,
             "typeGen": TypeGenEnum.cOil,
             "ID": 0,
@@ -427,7 +428,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("OakTree", <ItemDetailModel>{
             "internalName": "OakTree",
-            "displayName": "Oak Logs",
+            "displayName": new GameText("Oak_Logs"),
             "sellPrice": 2,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -438,7 +439,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BirchTree", <ItemDetailModel>{
             "internalName": "BirchTree",
-            "displayName": "Bleach Logs",
+            "displayName": new GameText("Bleach_Logs"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -449,7 +450,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("JungleTree", <ItemDetailModel>{
             "internalName": "JungleTree",
-            "displayName": "Jungle Logs",
+            "displayName": new GameText("Jungle_Logs"),
             "sellPrice": 6,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -460,7 +461,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ForestTree", <ItemDetailModel>{
             "internalName": "ForestTree",
-            "displayName": "Forest Fibres",
+            "displayName": new GameText("Forest_Fibres"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -471,7 +472,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ToiletTree", <ItemDetailModel>{
             "internalName": "ToiletTree",
-            "displayName": "Potty Rolls",
+            "displayName": new GameText("Potty_Rolls"),
             "sellPrice": 15,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -482,7 +483,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PalmTree", <ItemDetailModel>{
             "internalName": "PalmTree",
-            "displayName": "Tropilogs",
+            "displayName": new GameText("Tropilogs"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -493,7 +494,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StumpTree", <ItemDetailModel>{
             "internalName": "StumpTree",
-            "displayName": "Veiny Logs",
+            "displayName": new GameText("Veiny_Logs"),
             "sellPrice": 25,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -504,7 +505,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SaharanFoal", <ItemDetailModel>{
             "internalName": "SaharanFoal",
-            "displayName": "Tundra Logs",
+            "displayName": new GameText("Tundra_Logs"),
             "sellPrice": 30,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -515,7 +516,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree7", <ItemDetailModel>{
             "internalName": "Tree7",
-            "displayName": "Wispy Lumber",
+            "displayName": new GameText("Wispy_Lumber"),
             "sellPrice": 40,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -526,7 +527,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("AlienTree", <ItemDetailModel>{
             "internalName": "AlienTree",
-            "displayName": "Alien Hive Chunk",
+            "displayName": new GameText("Alien_Hive_Chunk"),
             "sellPrice": 55,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -537,7 +538,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree8", <ItemDetailModel>{
             "internalName": "Tree8",
-            "displayName": "Cubed Logs",
+            "displayName": new GameText("Cubed_Logs"),
             "sellPrice": 80,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -548,7 +549,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree9", <ItemDetailModel>{
             "internalName": "Tree9",
-            "displayName": "Maple Logs",
+            "displayName": new GameText("Maple_Logs"),
             "sellPrice": 150,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -559,7 +560,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree10", <ItemDetailModel>{
             "internalName": "Tree10",
-            "displayName": "Dandielogs",
+            "displayName": new GameText("Dandielogs"),
             "sellPrice": 250,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -570,7 +571,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree11", <ItemDetailModel>{
             "internalName": "Tree11",
-            "displayName": "Willow Logs",
+            "displayName": new GameText("Willow_Logs"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -581,7 +582,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree12", <ItemDetailModel>{
             "internalName": "Tree12",
-            "displayName": "Bamboo Logs",
+            "displayName": new GameText("Bamboo_Logs"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -592,7 +593,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree13", <ItemDetailModel>{
             "internalName": "Tree13",
-            "displayName": "Effervescent Logs",
+            "displayName": new GameText("Effervescent_Logs"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -603,7 +604,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree14", <ItemDetailModel>{
             "internalName": "Tree14",
-            "displayName": "Seaweed Logs",
+            "displayName": new GameText("Seaweed_Logs"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -614,7 +615,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Leaf1", <ItemDetailModel>{
             "internalName": "Leaf1",
-            "displayName": "Grass Leaf",
+            "displayName": new GameText("Grass_Leaf"),
             "sellPrice": 4,
             "typeGen": TypeGenEnum.bLeaf,
             "ID": 0,
@@ -625,7 +626,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Leaf2", <ItemDetailModel>{
             "internalName": "Leaf2",
-            "displayName": "Twisty Leaf",
+            "displayName": new GameText("Twisty_Leaf"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.bLeaf,
             "ID": 0,
@@ -636,7 +637,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Leaf3", <ItemDetailModel>{
             "internalName": "Leaf3",
-            "displayName": "Arctic Leaf",
+            "displayName": new GameText("Arctic_Leaf"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bLeaf,
             "ID": 0,
@@ -647,7 +648,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Leaf4", <ItemDetailModel>{
             "internalName": "Leaf4",
-            "displayName": "Galactic Leaf",
+            "displayName": new GameText("Galactic_Leaf"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bLeaf,
             "ID": 0,
@@ -658,7 +659,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Leaf5", <ItemDetailModel>{
             "internalName": "Leaf5",
-            "displayName": "Magma Leaf",
+            "displayName": new GameText("Magma_Leaf"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bLeaf,
             "ID": 0,
@@ -669,7 +670,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Leaf6", <ItemDetailModel>{
             "internalName": "Leaf6",
-            "displayName": "Spirit Leaf",
+            "displayName": new GameText("Spirit_Leaf"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bLeaf,
             "ID": 0,
@@ -680,7 +681,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FillerMaterial", <ItemDetailModel>{
             "internalName": "FillerMaterial",
-            "displayName": "Not Yet",
+            "displayName": new GameText("Not_Yet"),
             "sellPrice": 4,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -691,7 +692,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish1", <ItemDetailModel>{
             "internalName": "Fish1",
-            "displayName": "Goldfish",
+            "displayName": new GameText("Goldfish"),
             "sellPrice": 4,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -702,7 +703,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish2", <ItemDetailModel>{
             "internalName": "Fish2",
-            "displayName": "Hermit Can",
+            "displayName": new GameText("Hermit_Can"),
             "sellPrice": 11,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -713,7 +714,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish3", <ItemDetailModel>{
             "internalName": "Fish3",
-            "displayName": "Jellyfish",
+            "displayName": new GameText("Jellyfish"),
             "sellPrice": 14,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -724,7 +725,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish4", <ItemDetailModel>{
             "internalName": "Fish4",
-            "displayName": "Bloach",
+            "displayName": new GameText("Bloach"),
             "sellPrice": 18,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -735,7 +736,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish5", <ItemDetailModel>{
             "internalName": "Fish5",
-            "displayName": "Skelefish",
+            "displayName": new GameText("Skelefish"),
             "sellPrice": 25,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -746,7 +747,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish6", <ItemDetailModel>{
             "internalName": "Fish6",
-            "displayName": "Sand Shark",
+            "displayName": new GameText("Sand_Shark"),
             "sellPrice": 35,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -757,7 +758,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish7", <ItemDetailModel>{
             "internalName": "Fish7",
-            "displayName": "Manta Ray",
+            "displayName": new GameText("Manta_Ray"),
             "sellPrice": 45,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -768,7 +769,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish8", <ItemDetailModel>{
             "internalName": "Fish8",
-            "displayName": "Kraken",
+            "displayName": new GameText("Kraken"),
             "sellPrice": 65,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -779,7 +780,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish9", <ItemDetailModel>{
             "internalName": "Fish9",
-            "displayName": "Icefish",
+            "displayName": new GameText("Icefish"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -790,7 +791,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish10", <ItemDetailModel>{
             "internalName": "Fish10",
-            "displayName": "Shellfish",
+            "displayName": new GameText("Shellfish"),
             "sellPrice": 205,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -801,7 +802,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish11", <ItemDetailModel>{
             "internalName": "Fish11",
-            "displayName": "Jumbo Shrimp",
+            "displayName": new GameText("Jumbo_Shrimp"),
             "sellPrice": 555,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -812,7 +813,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish12", <ItemDetailModel>{
             "internalName": "Fish12",
-            "displayName": "Caulifish",
+            "displayName": new GameText("Caulifish"),
             "sellPrice": 1255,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -823,7 +824,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish13", <ItemDetailModel>{
             "internalName": "Fish13",
-            "displayName": "Equinox Fish",
+            "displayName": new GameText("Equinox_Fish"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.dFish,
             "ID": 0,
@@ -834,7 +835,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug1", <ItemDetailModel>{
             "internalName": "Bug1",
-            "displayName": "Fly",
+            "displayName": new GameText("Fly"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -845,7 +846,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug2", <ItemDetailModel>{
             "internalName": "Bug2",
-            "displayName": "Butterfly",
+            "displayName": new GameText("Butterfly"),
             "sellPrice": 9,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -856,7 +857,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug3", <ItemDetailModel>{
             "internalName": "Bug3",
-            "displayName": "Sentient Cereal",
+            "displayName": new GameText("Sentient_Cereal"),
             "sellPrice": 15,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -867,7 +868,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug4", <ItemDetailModel>{
             "internalName": "Bug4",
-            "displayName": "Fruitfly",
+            "displayName": new GameText("Fruitfly"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -878,7 +879,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug5", <ItemDetailModel>{
             "internalName": "Bug5",
-            "displayName": "Mosquisnow",
+            "displayName": new GameText("Mosquisnow"),
             "sellPrice": 32,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -889,7 +890,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug6", <ItemDetailModel>{
             "internalName": "Bug6",
-            "displayName": "Flycicle",
+            "displayName": new GameText("Flycicle"),
             "sellPrice": 40,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -900,7 +901,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug7", <ItemDetailModel>{
             "internalName": "Bug7",
-            "displayName": "Worker Bee",
+            "displayName": new GameText("Worker_Bee"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -911,7 +912,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug8", <ItemDetailModel>{
             "internalName": "Bug8",
-            "displayName": "Fairy",
+            "displayName": new GameText("Fairy"),
             "sellPrice": 120,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -922,7 +923,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug9", <ItemDetailModel>{
             "internalName": "Bug9",
-            "displayName": "Scarab",
+            "displayName": new GameText("Scarab"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -933,7 +934,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug10", <ItemDetailModel>{
             "internalName": "Bug10",
-            "displayName": "Dust Mote",
+            "displayName": new GameText("Dust_Mote"),
             "sellPrice": 320,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -944,7 +945,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug11", <ItemDetailModel>{
             "internalName": "Bug11",
-            "displayName": "Dream Particulate",
+            "displayName": new GameText("Dream_Particulate"),
             "sellPrice": 320,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -955,7 +956,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug12", <ItemDetailModel>{
             "internalName": "Bug12",
-            "displayName": "Ladybug",
+            "displayName": new GameText("Ladybug"),
             "sellPrice": 320,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -966,7 +967,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug13", <ItemDetailModel>{
             "internalName": "Bug13",
-            "displayName": "Firefly",
+            "displayName": new GameText("Firefly"),
             "sellPrice": 320,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -977,7 +978,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bug15", <ItemDetailModel>{
             "internalName": "Bug15",
-            "displayName": "Litterbug",
+            "displayName": new GameText("Litterbug"),
             "sellPrice": 320,
             "typeGen": TypeGenEnum.dBugs,
             "ID": 0,
@@ -988,7 +989,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter1", <ItemDetailModel>{
             "internalName": "Critter1",
-            "displayName": "Froge",
+            "displayName": new GameText("Froge"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -999,7 +1000,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter1A", <ItemDetailModel>{
             "internalName": "Critter1A",
-            "displayName": "Poison Froge",
+            "displayName": new GameText("Poison_Froge"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1010,7 +1011,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter2", <ItemDetailModel>{
             "internalName": "Critter2",
-            "displayName": "Crabbo",
+            "displayName": new GameText("Crabbo"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1021,7 +1022,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter2A", <ItemDetailModel>{
             "internalName": "Critter2A",
-            "displayName": "Mutant Crabbo",
+            "displayName": new GameText("Mutant_Crabbo"),
             "sellPrice": 2000,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1032,7 +1033,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter3", <ItemDetailModel>{
             "internalName": "Critter3",
-            "displayName": "Scorpie",
+            "displayName": new GameText("Scorpie"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1043,7 +1044,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter3A", <ItemDetailModel>{
             "internalName": "Critter3A",
-            "displayName": "Crescent Scorpie",
+            "displayName": new GameText("Crescent_Scorpie"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1054,7 +1055,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter4", <ItemDetailModel>{
             "internalName": "Critter4",
-            "displayName": "Mousey",
+            "displayName": new GameText("Mousey"),
             "sellPrice": 15,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1065,7 +1066,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter4A", <ItemDetailModel>{
             "internalName": "Critter4A",
-            "displayName": "Nakeo Moleo",
+            "displayName": new GameText("Nakeo_Moleo"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1076,7 +1077,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter5", <ItemDetailModel>{
             "internalName": "Critter5",
-            "displayName": "Owlio",
+            "displayName": new GameText("Owlio"),
             "sellPrice": 23,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1087,7 +1088,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter5A", <ItemDetailModel>{
             "internalName": "Critter5A",
-            "displayName": "Minervowl",
+            "displayName": new GameText("Minervowl"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1098,7 +1099,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter6", <ItemDetailModel>{
             "internalName": "Critter6",
-            "displayName": "Pingy",
+            "displayName": new GameText("Pingy"),
             "sellPrice": 35,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1109,7 +1110,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter6A", <ItemDetailModel>{
             "internalName": "Critter6A",
-            "displayName": "Eternal Lord of The Undying Ember",
+            "displayName": new GameText("Eternal_Lord_of|The_Undying_Ember"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1120,7 +1121,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter7", <ItemDetailModel>{
             "internalName": "Critter7",
-            "displayName": "Bunny",
+            "displayName": new GameText("Bunny"),
             "sellPrice": 47,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1131,7 +1132,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter7A", <ItemDetailModel>{
             "internalName": "Critter7A",
-            "displayName": "Purbunni",
+            "displayName": new GameText("Purbunni"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1142,7 +1143,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter8", <ItemDetailModel>{
             "internalName": "Critter8",
-            "displayName": "Dung Beat",
+            "displayName": new GameText("Dung_Beat"),
             "sellPrice": 55,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1153,7 +1154,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter8A", <ItemDetailModel>{
             "internalName": "Critter8A",
-            "displayName": "Jade Scarab",
+            "displayName": new GameText("Jade_Scarab"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1164,7 +1165,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter9", <ItemDetailModel>{
             "internalName": "Critter9",
-            "displayName": "Honker",
+            "displayName": new GameText("Honker"),
             "sellPrice": 80,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1175,7 +1176,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter9A", <ItemDetailModel>{
             "internalName": "Critter9A",
-            "displayName": "Diamond Duck",
+            "displayName": new GameText("Diamond_Duck"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1186,7 +1187,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter10", <ItemDetailModel>{
             "internalName": "Critter10",
-            "displayName": "Blobfish",
+            "displayName": new GameText("Blobfish"),
             "sellPrice": 80,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1197,7 +1198,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter10A", <ItemDetailModel>{
             "internalName": "Critter10A",
-            "displayName": "Voodofish",
+            "displayName": new GameText("Voodofish"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1208,7 +1209,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter11", <ItemDetailModel>{
             "internalName": "Critter11",
-            "displayName": "Tuttle",
+            "displayName": new GameText("Tuttle"),
             "sellPrice": 80,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1219,7 +1220,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Critter11A", <ItemDetailModel>{
             "internalName": "Critter11A",
-            "displayName": "Tottoise",
+            "displayName": new GameText("Tottoise"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dCritters,
             "ID": 0,
@@ -1230,7 +1231,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Soul1", <ItemDetailModel>{
             "internalName": "Soul1",
-            "displayName": "Forest Soul",
+            "displayName": new GameText("Forest_Soul"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.dSouls,
             "ID": 0,
@@ -1241,7 +1242,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Soul2", <ItemDetailModel>{
             "internalName": "Soul2",
-            "displayName": "Dune Soul",
+            "displayName": new GameText("Dune_Soul"),
             "sellPrice": 9,
             "typeGen": TypeGenEnum.dSouls,
             "ID": 0,
@@ -1252,7 +1253,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Soul3", <ItemDetailModel>{
             "internalName": "Soul3",
-            "displayName": "Rooted Soul",
+            "displayName": new GameText("Rooted_Soul"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.dSouls,
             "ID": 0,
@@ -1263,7 +1264,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Soul4", <ItemDetailModel>{
             "internalName": "Soul4",
-            "displayName": "Frigid Soul",
+            "displayName": new GameText("Frigid_Soul"),
             "sellPrice": 35,
             "typeGen": TypeGenEnum.dSouls,
             "ID": 0,
@@ -1274,7 +1275,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Soul5", <ItemDetailModel>{
             "internalName": "Soul5",
-            "displayName": "Squishy Soul",
+            "displayName": new GameText("Squishy_Soul"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dSouls,
             "ID": 0,
@@ -1285,7 +1286,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Soul6", <ItemDetailModel>{
             "internalName": "Soul6",
-            "displayName": "Oozie Soul",
+            "displayName": new GameText("Oozie_Soul"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.dSouls,
             "ID": 0,
@@ -1296,7 +1297,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Soul7", <ItemDetailModel>{
             "internalName": "Soul7",
-            "displayName": "Breezy Soul",
+            "displayName": new GameText("Breezy_Soul"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.dSouls,
             "ID": 0,
@@ -1307,7 +1308,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Soul8", <ItemDetailModel>{
             "internalName": "Soul8",
-            "displayName": "Deepsea Soul",
+            "displayName": new GameText("Deepsea_Soul"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.dSouls,
             "ID": 0,
@@ -1318,7 +1319,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spelunking0", <ItemDetailModel>{
             "internalName": "Spelunking0",
-            "displayName": "Chapter One 'The Fear Within'",
+            "displayName": new GameText("Chapter_One|'The_Fear_Within'"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -1329,7 +1330,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spelunking1", <ItemDetailModel>{
             "internalName": "Spelunking1",
-            "displayName": "Chapter Two 'Decay Surrounds'",
+            "displayName": new GameText("Chapter_Two|'Decay_Surrounds'"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 1,
@@ -1340,7 +1341,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spelunking2", <ItemDetailModel>{
             "internalName": "Spelunking2",
-            "displayName": "Chapter Three 'This is Gospel'",
+            "displayName": new GameText("Chapter_Three|'This_is_Gospel'"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 2,
@@ -1351,7 +1352,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spelunking3", <ItemDetailModel>{
             "internalName": "Spelunking3",
-            "displayName": "Chapter Four 'No Escape'",
+            "displayName": new GameText("Chapter_Four|'No_Escape'"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 3,
@@ -1362,7 +1363,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spelunking4", <ItemDetailModel>{
             "internalName": "Spelunking4",
-            "displayName": "Chapter Five 'Sunken Plunder'",
+            "displayName": new GameText("Chapter_Five|'Sunken_Plunder'"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 4,
@@ -1373,7 +1374,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spelunking5", <ItemDetailModel>{
             "internalName": "Spelunking5",
-            "displayName": "Chapter Six 'Kelp Primeval'",
+            "displayName": new GameText("Chapter_Six|'Kelp_Primeval'"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 5,
@@ -1384,7 +1385,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spelunking6", <ItemDetailModel>{
             "internalName": "Spelunking6",
-            "displayName": "Chapter Seven 'FILLER'",
+            "displayName": new GameText("Chapter_Seven|'FILLER'"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 6,
@@ -1395,7 +1396,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats1", <ItemDetailModel>{
             "internalName": "EquipmentHats1",
-            "displayName": "Farmer Brim",
+            "displayName": new GameText("Farmer_Brim"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 4,
@@ -1406,7 +1407,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj15", <ItemDetailModel>{
             "internalName": "TestObj15",
-            "displayName": "Slime Cap",
+            "displayName": new GameText("Slime_Cap"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 2,
@@ -1417,7 +1418,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHatsBeg1", <ItemDetailModel>{
             "internalName": "EquipmentHatsBeg1",
-            "displayName": "Ice Cream Sundae",
+            "displayName": new GameText("Ice_Cream_Sundae"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 24,
@@ -1428,7 +1429,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats61", <ItemDetailModel>{
             "internalName": "EquipmentHats61",
-            "displayName": "Mark of Member",
+            "displayName": new GameText("Mark_of_Member"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 64,
@@ -1439,7 +1440,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats15", <ItemDetailModel>{
             "internalName": "EquipmentHats15",
-            "displayName": "Leather Cap",
+            "displayName": new GameText("Leather_Cap"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 18,
@@ -1450,7 +1451,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats5", <ItemDetailModel>{
             "internalName": "EquipmentHats5",
-            "displayName": "White Headband",
+            "displayName": new GameText("White_Headband"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 8,
@@ -1461,7 +1462,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats6", <ItemDetailModel>{
             "internalName": "EquipmentHats6",
-            "displayName": "Green Headband",
+            "displayName": new GameText("Green_Headband"),
             "sellPrice": 150,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 9,
@@ -1472,7 +1473,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats7", <ItemDetailModel>{
             "internalName": "EquipmentHats7",
-            "displayName": "Red Headband",
+            "displayName": new GameText("Red_Headband"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 10,
@@ -1483,7 +1484,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats8", <ItemDetailModel>{
             "internalName": "EquipmentHats8",
-            "displayName": "Purple Tupacband",
+            "displayName": new GameText("Purple_Tupacband"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 11,
@@ -1494,7 +1495,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats9", <ItemDetailModel>{
             "internalName": "EquipmentHats9",
-            "displayName": "Yellow Headband",
+            "displayName": new GameText("Yellow_Headband"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 12,
@@ -1505,7 +1506,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats10", <ItemDetailModel>{
             "internalName": "EquipmentHats10",
-            "displayName": "Pink Headband",
+            "displayName": new GameText("Pink_Headband"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 13,
@@ -1516,7 +1517,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats11", <ItemDetailModel>{
             "internalName": "EquipmentHats11",
-            "displayName": "Grey Beret",
+            "displayName": new GameText("Grey_Beret"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 14,
@@ -1527,7 +1528,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats12", <ItemDetailModel>{
             "internalName": "EquipmentHats12",
-            "displayName": "Traffic Cone",
+            "displayName": new GameText("Traffic_Cone"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 15,
@@ -1538,7 +1539,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats13", <ItemDetailModel>{
             "internalName": "EquipmentHats13",
-            "displayName": "Propeller Cap",
+            "displayName": new GameText("Propeller_Cap"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 16,
@@ -1549,7 +1550,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats14", <ItemDetailModel>{
             "internalName": "EquipmentHats14",
-            "displayName": "Baseball Hat",
+            "displayName": new GameText("Baseball_Hat"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 17,
@@ -1560,7 +1561,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj14", <ItemDetailModel>{
             "internalName": "TestObj14",
-            "displayName": "Trojan Helmet",
+            "displayName": new GameText("Trojan_Helmet"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 1,
@@ -1571,7 +1572,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj16", <ItemDetailModel>{
             "internalName": "TestObj16",
-            "displayName": "Demon Horns",
+            "displayName": new GameText("Demon_Horns"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 3,
@@ -1582,7 +1583,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats4Choppin", <ItemDetailModel>{
             "internalName": "EquipmentHats4Choppin",
-            "displayName": "Stump Prop",
+            "displayName": new GameText("Stump_Prop"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 7,
@@ -1593,7 +1594,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats17", <ItemDetailModel>{
             "internalName": "EquipmentHats17",
-            "displayName": "Copper Helmet",
+            "displayName": new GameText("Copper_Helmet"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 20,
@@ -1604,7 +1605,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats18", <ItemDetailModel>{
             "internalName": "EquipmentHats18",
-            "displayName": "Iron Helmet",
+            "displayName": new GameText("Iron_Helmet"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 21,
@@ -1615,7 +1616,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats28", <ItemDetailModel>{
             "internalName": "EquipmentHats28",
-            "displayName": "Gold Helmet",
+            "displayName": new GameText("Gold_Helmet"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 32,
@@ -1626,7 +1627,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats22", <ItemDetailModel>{
             "internalName": "EquipmentHats22",
-            "displayName": "Amarok Helmet",
+            "displayName": new GameText("Amarok_Helmet"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 26,
@@ -1637,7 +1638,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats19", <ItemDetailModel>{
             "internalName": "EquipmentHats19",
-            "displayName": "Platinum Helmet",
+            "displayName": new GameText("Platinum_Helmet"),
             "sellPrice": 40000,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 22,
@@ -1648,7 +1649,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats53", <ItemDetailModel>{
             "internalName": "EquipmentHats53",
-            "displayName": "Dementia Helmet",
+            "displayName": new GameText("Dementia_Helmet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 56,
@@ -1659,7 +1660,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats52", <ItemDetailModel>{
             "internalName": "EquipmentHats52",
-            "displayName": "Efaunt Helmet",
+            "displayName": new GameText("Efaunt_Helmet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 55,
@@ -1670,7 +1671,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats54", <ItemDetailModel>{
             "internalName": "EquipmentHats54",
-            "displayName": "Void Imperium Helmet",
+            "displayName": new GameText("Void_Imperium|Helmet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 57,
@@ -1681,7 +1682,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats68", <ItemDetailModel>{
             "internalName": "EquipmentHats68",
-            "displayName": "Chizoar Helmet",
+            "displayName": new GameText("Chizoar_Helmet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 76,
@@ -1692,7 +1693,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats70", <ItemDetailModel>{
             "internalName": "EquipmentHats70",
-            "displayName": "Lustre Veil",
+            "displayName": new GameText("Lustre_Veil"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 78,
@@ -1703,7 +1704,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats71", <ItemDetailModel>{
             "internalName": "EquipmentHats71",
-            "displayName": "Diabolical Headcase",
+            "displayName": new GameText("Diabolical|Headcase"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 79,
@@ -1714,7 +1715,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats74", <ItemDetailModel>{
             "internalName": "EquipmentHats74",
-            "displayName": "Thin Veil of The Troll",
+            "displayName": new GameText("Thin_Veil_of|The_Troll"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 82,
@@ -1725,7 +1726,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats77", <ItemDetailModel>{
             "internalName": "EquipmentHats77",
-            "displayName": "Magma Core Headdress",
+            "displayName": new GameText("Magma_Core|Headdress"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 85,
@@ -1736,7 +1737,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats83", <ItemDetailModel>{
             "internalName": "EquipmentHats83",
-            "displayName": "Skulled Helmet of the Divine",
+            "displayName": new GameText("Skulled_Helmet|of_the_Divine"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 91,
@@ -1747,7 +1748,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats105", <ItemDetailModel>{
             "internalName": "EquipmentHats105",
-            "displayName": "Marbiglass Headdress",
+            "displayName": new GameText("Marbiglass|Headdress"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 97,
@@ -1758,7 +1759,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats106", <ItemDetailModel>{
             "internalName": "EquipmentHats106",
-            "displayName": "Crown of the Gods",
+            "displayName": new GameText("Crown_of_the_Gods"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 98,
@@ -1769,7 +1770,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats119", <ItemDetailModel>{
             "internalName": "EquipmentHats119",
-            "displayName": "Emperor Kabuto",
+            "displayName": new GameText("Emperor_Kabuto"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 126,
@@ -1780,7 +1781,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats123", <ItemDetailModel>{
             "internalName": "EquipmentHats123",
-            "displayName": "Prehistoric Battlehair",
+            "displayName": new GameText("Prehistoric|Battlehair"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 130,
@@ -1791,7 +1792,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats84", <ItemDetailModel>{
             "internalName": "EquipmentHats84",
-            "displayName": "The Crow Perch",
+            "displayName": new GameText("The_Crow_Perch"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 71,
@@ -1802,7 +1803,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats21", <ItemDetailModel>{
             "internalName": "EquipmentHats21",
-            "displayName": "Birthday Hat",
+            "displayName": new GameText("Birthday_Hat"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 25,
@@ -1813,7 +1814,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats23", <ItemDetailModel>{
             "internalName": "EquipmentHats23",
-            "displayName": "Farmer Brimer",
+            "displayName": new GameText("Farmer_Brimer"),
             "sellPrice": 150,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 27,
@@ -1824,7 +1825,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats24", <ItemDetailModel>{
             "internalName": "EquipmentHats24",
-            "displayName": "Farmer Brimest",
+            "displayName": new GameText("Farmer_Brimest"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 28,
@@ -1835,7 +1836,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats25", <ItemDetailModel>{
             "internalName": "EquipmentHats25",
-            "displayName": "Bored Beanie",
+            "displayName": new GameText("Bored_Beanie"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 29,
@@ -1846,7 +1847,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats107", <ItemDetailModel>{
             "internalName": "EquipmentHats107",
-            "displayName": "Shiny Bored Beanie",
+            "displayName": new GameText("Shiny_Bored|Beanie"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 114,
@@ -1857,7 +1858,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats2", <ItemDetailModel>{
             "internalName": "EquipmentHats2",
-            "displayName": "Royal Turban",
+            "displayName": new GameText("Royal_Turban"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 5,
@@ -1868,7 +1869,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats27", <ItemDetailModel>{
             "internalName": "EquipmentHats27",
-            "displayName": "Paper Boat",
+            "displayName": new GameText("Paper_Boat"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 31,
@@ -1879,7 +1880,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats29", <ItemDetailModel>{
             "internalName": "EquipmentHats29",
-            "displayName": "Alien Headband",
+            "displayName": new GameText("Alien_Headband"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 33,
@@ -1890,7 +1891,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats30", <ItemDetailModel>{
             "internalName": "EquipmentHats30",
-            "displayName": "Cowbo Galloneer",
+            "displayName": new GameText("Cowbo_Galloneer"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 34,
@@ -1901,7 +1902,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats39", <ItemDetailModel>{
             "internalName": "EquipmentHats39",
-            "displayName": "Grandma Disguise",
+            "displayName": new GameText("Grandma_Disguise"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 42,
@@ -1912,7 +1913,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats42", <ItemDetailModel>{
             "internalName": "EquipmentHats42",
-            "displayName": "Santa Hat",
+            "displayName": new GameText("Santa_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 45,
@@ -1923,7 +1924,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats111", <ItemDetailModel>{
             "internalName": "EquipmentHats111",
-            "displayName": "Epic Santa Hat",
+            "displayName": new GameText("Epic_Santa_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 118,
@@ -1934,7 +1935,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats44", <ItemDetailModel>{
             "internalName": "EquipmentHats44",
-            "displayName": "Jar",
+            "displayName": new GameText("Jar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 47,
@@ -1945,7 +1946,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats51", <ItemDetailModel>{
             "internalName": "EquipmentHats51",
-            "displayName": "Big Pretty Bow",
+            "displayName": new GameText("Big_Pretty_Bow"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 54,
@@ -1956,7 +1957,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats55", <ItemDetailModel>{
             "internalName": "EquipmentHats55",
-            "displayName": "Steam Cap",
+            "displayName": new GameText("Steam_Cap"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 58,
@@ -1967,7 +1968,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats108", <ItemDetailModel>{
             "internalName": "EquipmentHats108",
-            "displayName": "3rd Anniversary Ice Cream Topper",
+            "displayName": new GameText("3rd_Anniversary|Ice_Cream_Topper"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 115,
@@ -1978,7 +1979,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats56", <ItemDetailModel>{
             "internalName": "EquipmentHats56",
-            "displayName": "Bunny Ears",
+            "displayName": new GameText("Bunny_Ears"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 59,
@@ -1989,7 +1990,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats63", <ItemDetailModel>{
             "internalName": "EquipmentHats63",
-            "displayName": "Summer Shell",
+            "displayName": new GameText("Summer_Shell"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 66,
@@ -2000,7 +2001,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats64", <ItemDetailModel>{
             "internalName": "EquipmentHats64",
-            "displayName": "Nuget Cake Fedora",
+            "displayName": new GameText("Nuget_Cake_Fedora"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 72,
@@ -2011,7 +2012,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats66", <ItemDetailModel>{
             "internalName": "EquipmentHats66",
-            "displayName": "Honker Hat",
+            "displayName": new GameText("Honker_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 74,
@@ -2022,7 +2023,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats67", <ItemDetailModel>{
             "internalName": "EquipmentHats67",
-            "displayName": "Acorn Topper",
+            "displayName": new GameText("Acorn_Topper"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 75,
@@ -2033,7 +2034,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats72", <ItemDetailModel>{
             "internalName": "EquipmentHats72",
-            "displayName": "Nondescript Game Show Host Hair",
+            "displayName": new GameText("Nondescript_Game|Show_Host_Hair"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 80,
@@ -2044,7 +2045,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats73", <ItemDetailModel>{
             "internalName": "EquipmentHats73",
-            "displayName": "Real Civil Engineer Helmet",
+            "displayName": new GameText("Real_Civil|Engineer_Helmet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 81,
@@ -2055,7 +2056,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats75", <ItemDetailModel>{
             "internalName": "EquipmentHats75",
-            "displayName": "Apple Launch Hat",
+            "displayName": new GameText("Apple_Launch_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 83,
@@ -2066,7 +2067,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats76", <ItemDetailModel>{
             "internalName": "EquipmentHats76",
-            "displayName": "Funny Hat",
+            "displayName": new GameText("Funny_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 84,
@@ -2077,7 +2078,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats78", <ItemDetailModel>{
             "internalName": "EquipmentHats78",
-            "displayName": "Meteorhead",
+            "displayName": new GameText("Meteorhead"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 86,
@@ -2088,7 +2089,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats79", <ItemDetailModel>{
             "internalName": "EquipmentHats79",
-            "displayName": "Ice Guard Helmet",
+            "displayName": new GameText("Ice_Guard_Helmet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 87,
@@ -2099,7 +2100,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats20", <ItemDetailModel>{
             "internalName": "EquipmentHats20",
-            "displayName": "Militia Helm",
+            "displayName": new GameText("Militia_Helm"),
             "sellPrice": 8500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 23,
@@ -2110,7 +2111,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj13", <ItemDetailModel>{
             "internalName": "TestObj13",
-            "displayName": "Viking Cap",
+            "displayName": new GameText("Viking_Cap"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 0,
@@ -2121,7 +2122,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats58", <ItemDetailModel>{
             "internalName": "EquipmentHats58",
-            "displayName": "Murmillo Helm",
+            "displayName": new GameText("Murmillo_Helm"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 61,
@@ -2132,7 +2133,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats3", <ItemDetailModel>{
             "internalName": "EquipmentHats3",
-            "displayName": "Thief Hood",
+            "displayName": new GameText("Thief_Hood"),
             "sellPrice": 8500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 6,
@@ -2143,7 +2144,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats41", <ItemDetailModel>{
             "internalName": "EquipmentHats41",
-            "displayName": "Sleek Coif",
+            "displayName": new GameText("Sleek_Coif"),
             "sellPrice": 8500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 44,
@@ -2154,7 +2155,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats59", <ItemDetailModel>{
             "internalName": "EquipmentHats59",
-            "displayName": "Conquistador Plume",
+            "displayName": new GameText("Conquistador|Plume"),
             "sellPrice": 8500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 62,
@@ -2165,7 +2166,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats16", <ItemDetailModel>{
             "internalName": "EquipmentHats16",
-            "displayName": "Top Hat",
+            "displayName": new GameText("Top_Hat"),
             "sellPrice": 8500,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 19,
@@ -2176,7 +2177,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats26", <ItemDetailModel>{
             "internalName": "EquipmentHats26",
-            "displayName": "Witch Hat",
+            "displayName": new GameText("Witch_Hat"),
             "sellPrice": 800,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 30,
@@ -2187,7 +2188,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats60", <ItemDetailModel>{
             "internalName": "EquipmentHats60",
-            "displayName": "Adornment of the High Priest",
+            "displayName": new GameText("Adornment_of_the|High_Priest"),
             "sellPrice": 800,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 63,
@@ -2198,7 +2199,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching1", <ItemDetailModel>{
             "internalName": "EquipmentPunching1",
-            "displayName": "Boxing Gloves",
+            "displayName": new GameText("Boxing_Gloves"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -2209,7 +2210,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching2", <ItemDetailModel>{
             "internalName": "EquipmentPunching2",
-            "displayName": "The Stingers",
+            "displayName": new GameText("The_Stingers"),
             "sellPrice": 1800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -2220,7 +2221,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching3", <ItemDetailModel>{
             "internalName": "EquipmentPunching3",
-            "displayName": "Bandage Wraps",
+            "displayName": new GameText("Bandage_Wraps"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -2231,7 +2232,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching4", <ItemDetailModel>{
             "internalName": "EquipmentPunching4",
-            "displayName": "Uninflated Glove",
+            "displayName": new GameText("Uninflated_Glove"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -2242,7 +2243,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching5", <ItemDetailModel>{
             "internalName": "EquipmentPunching5",
-            "displayName": "Eclectic Ordeal",
+            "displayName": new GameText("Eclectic_Ordeal"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -2253,7 +2254,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching6", <ItemDetailModel>{
             "internalName": "EquipmentPunching6",
-            "displayName": "Knuckle Sabers",
+            "displayName": new GameText("Knuckle_Sabers"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -2264,7 +2265,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching7", <ItemDetailModel>{
             "internalName": "EquipmentPunching7",
-            "displayName": "Diabolical Gauntlet",
+            "displayName": new GameText("Diabolical|Gauntlet"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -2275,7 +2276,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching8", <ItemDetailModel>{
             "internalName": "EquipmentPunching8",
-            "displayName": "Molten Core Knucklers",
+            "displayName": new GameText("Molten_Core|Knucklers"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -2286,7 +2287,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching9", <ItemDetailModel>{
             "internalName": "EquipmentPunching9",
-            "displayName": "Crackled Skull Destroyer",
+            "displayName": new GameText("Crackled_Skull|Destroyer"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -2297,7 +2298,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching10", <ItemDetailModel>{
             "internalName": "EquipmentPunching10",
-            "displayName": "Pentastud Slapper",
+            "displayName": new GameText("Pentastud_Slapper"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 10,
@@ -2308,7 +2309,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching11", <ItemDetailModel>{
             "internalName": "EquipmentPunching11",
-            "displayName": "Mittens of the Gods",
+            "displayName": new GameText("Mittens_of_the|Gods"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 11,
@@ -2319,7 +2320,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPunching12", <ItemDetailModel>{
             "internalName": "EquipmentPunching12",
-            "displayName": "Talon of the Hawk",
+            "displayName": new GameText("Talon_of_the|Hawk"),
             "sellPrice": 7800,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 12,
@@ -2330,7 +2331,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj1", <ItemDetailModel>{
             "internalName": "TestObj1",
-            "displayName": "Wooden Spear",
+            "displayName": new GameText("Wooden_Spear"),
             "sellPrice": 265,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -2341,7 +2342,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj7", <ItemDetailModel>{
             "internalName": "TestObj7",
-            "displayName": "Steel Axe",
+            "displayName": new GameText("Steel_Axe"),
             "sellPrice": 5500,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -2352,7 +2353,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj3", <ItemDetailModel>{
             "internalName": "TestObj3",
-            "displayName": "Royal Bayonet",
+            "displayName": new GameText("Royal_Bayonet"),
             "sellPrice": 12530,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -2363,7 +2364,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword1", <ItemDetailModel>{
             "internalName": "EquipmentSword1",
-            "displayName": "Enforced Slasher",
+            "displayName": new GameText("Enforced_Slasher"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -2374,7 +2375,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword2", <ItemDetailModel>{
             "internalName": "EquipmentSword2",
-            "displayName": "The Ice Breaker",
+            "displayName": new GameText("The_Ice_Breaker"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -2385,7 +2386,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword3", <ItemDetailModel>{
             "internalName": "EquipmentSword3",
-            "displayName": "Deuscythe",
+            "displayName": new GameText("Deuscythe"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -2396,7 +2397,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword4", <ItemDetailModel>{
             "internalName": "EquipmentSword4",
-            "displayName": "Slimsharp Fin",
+            "displayName": new GameText("Slimsharp_Fin"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 10,
@@ -2407,7 +2408,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword5", <ItemDetailModel>{
             "internalName": "EquipmentSword5",
-            "displayName": "Diabolical Flesh Ripper",
+            "displayName": new GameText("Diabolical|Flesh_Ripper"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 11,
@@ -2418,7 +2419,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword6", <ItemDetailModel>{
             "internalName": "EquipmentSword6",
-            "displayName": "Magma Maul",
+            "displayName": new GameText("Magma_Maul"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 12,
@@ -2429,7 +2430,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword7", <ItemDetailModel>{
             "internalName": "EquipmentSword7",
-            "displayName": "Skull Lance",
+            "displayName": new GameText("Skull_Lance"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 13,
@@ -2440,7 +2441,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword8", <ItemDetailModel>{
             "internalName": "EquipmentSword8",
-            "displayName": "Elegant Spear",
+            "displayName": new GameText("Elegant_Spear"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 14,
@@ -2451,7 +2452,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword9", <ItemDetailModel>{
             "internalName": "EquipmentSword9",
-            "displayName": "Massive Godbreaker",
+            "displayName": new GameText("Massive|Godbreaker"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 15,
@@ -2462,7 +2463,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSword10", <ItemDetailModel>{
             "internalName": "EquipmentSword10",
-            "displayName": "Sabertoothed Gorehacker",
+            "displayName": new GameText("Sabertoothed|Gorehacker"),
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 16,
@@ -2473,7 +2474,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj4", <ItemDetailModel>{
             "internalName": "TestObj4",
-            "displayName": "Frozen Impaler",
+            "displayName": new GameText("Frozen_Impaler"),
             "sellPrice": 120,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 99,
@@ -2484,7 +2485,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj5", <ItemDetailModel>{
             "internalName": "TestObj5",
-            "displayName": "Blood Screamer",
+            "displayName": new GameText("Blood_Screamer"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -2495,7 +2496,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj8", <ItemDetailModel>{
             "internalName": "TestObj8",
-            "displayName": "Flaming Katana",
+            "displayName": new GameText("Flaming_Katana"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 99,
@@ -2506,7 +2507,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj9", <ItemDetailModel>{
             "internalName": "TestObj9",
-            "displayName": "Emerald Eizon",
+            "displayName": new GameText("Emerald_Eizon"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 99,
@@ -2517,7 +2518,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj10", <ItemDetailModel>{
             "internalName": "TestObj10",
-            "displayName": "Stalagmite",
+            "displayName": new GameText("Stalagmite"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 99,
@@ -2528,7 +2529,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWeapons1", <ItemDetailModel>{
             "internalName": "EquipmentWeapons1",
-            "displayName": "Iron Sword",
+            "displayName": new GameText("Iron_Sword"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -2539,7 +2540,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TestObj2", <ItemDetailModel>{
             "internalName": "TestObj2",
-            "displayName": "Steel Spear",
+            "displayName": new GameText("Steel_Spear"),
             "sellPrice": 223400,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 99,
@@ -2550,7 +2551,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows1", <ItemDetailModel>{
             "internalName": "EquipmentBows1",
-            "displayName": "Wooden Bow",
+            "displayName": new GameText("Wooden_Bow"),
             "sellPrice": 275,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -2561,7 +2562,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows3", <ItemDetailModel>{
             "internalName": "EquipmentBows3",
-            "displayName": "Birch Longbow",
+            "displayName": new GameText("Birch_Longbow"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -2572,7 +2573,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows4", <ItemDetailModel>{
             "internalName": "EquipmentBows4",
-            "displayName": "Carrot Launcher",
+            "displayName": new GameText("Carrot_Launcher"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -2583,7 +2584,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows5", <ItemDetailModel>{
             "internalName": "EquipmentBows5",
-            "displayName": "Spiked Menace",
+            "displayName": new GameText("Spiked_Menace"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -2594,7 +2595,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows6", <ItemDetailModel>{
             "internalName": "EquipmentBows6",
-            "displayName": "Pharaoh Bow",
+            "displayName": new GameText("Pharaoh_Bow"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -2605,7 +2606,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows7", <ItemDetailModel>{
             "internalName": "EquipmentBows7",
-            "displayName": "Blizzard Bow",
+            "displayName": new GameText("Blizzard_Bow"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -2616,7 +2617,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows8", <ItemDetailModel>{
             "internalName": "EquipmentBows8",
-            "displayName": "Blackhole Bow",
+            "displayName": new GameText("Blackhole_Bow"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -2627,7 +2628,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows9", <ItemDetailModel>{
             "internalName": "EquipmentBows9",
-            "displayName": "Shardsure Leif",
+            "displayName": new GameText("Shardsure_Leif"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -2638,7 +2639,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows10", <ItemDetailModel>{
             "internalName": "EquipmentBows10",
-            "displayName": "Diabolical Continuit",
+            "displayName": new GameText("Diabolical|Continuit"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -2649,7 +2650,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows11", <ItemDetailModel>{
             "internalName": "EquipmentBows11",
-            "displayName": "Sediment Core Grunkler",
+            "displayName": new GameText("Sediment_Core|Grunkler"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 10,
@@ -2660,7 +2661,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows12", <ItemDetailModel>{
             "internalName": "EquipmentBows12",
-            "displayName": "Spine Tingler Sniper",
+            "displayName": new GameText("Spine_Tingler|Sniper"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 11,
@@ -2671,7 +2672,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows13", <ItemDetailModel>{
             "internalName": "EquipmentBows13",
-            "displayName": "Pristine Longbow",
+            "displayName": new GameText("Pristine_Longbow"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 12,
@@ -2682,7 +2683,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows14", <ItemDetailModel>{
             "internalName": "EquipmentBows14",
-            "displayName": "Doublestring Godshooter",
+            "displayName": new GameText("Doublestring|Godshooter"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 13,
@@ -2693,7 +2694,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBows15", <ItemDetailModel>{
             "internalName": "EquipmentBows15",
-            "displayName": "Raptor Shardslinger",
+            "displayName": new GameText("Raptor|Shardslinger"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 14,
@@ -2704,7 +2705,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands1", <ItemDetailModel>{
             "internalName": "EquipmentWands1",
-            "displayName": "Gnarled Wand",
+            "displayName": new GameText("Gnarled_Wand"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -2715,7 +2716,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands2", <ItemDetailModel>{
             "internalName": "EquipmentWands2",
-            "displayName": "Quarterstaff",
+            "displayName": new GameText("Quarterstaff"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -2726,7 +2727,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands5", <ItemDetailModel>{
             "internalName": "EquipmentWands5",
-            "displayName": "Starlight",
+            "displayName": new GameText("Starlight"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -2737,7 +2738,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands6", <ItemDetailModel>{
             "internalName": "EquipmentWands6",
-            "displayName": "Crows Nest",
+            "displayName": new GameText("Crows_Nest"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -2748,7 +2749,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands3", <ItemDetailModel>{
             "internalName": "EquipmentWands3",
-            "displayName": "Spriggly Storm",
+            "displayName": new GameText("Spriggly_Storm"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -2759,7 +2760,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands7", <ItemDetailModel>{
             "internalName": "EquipmentWands7",
-            "displayName": "Grey Gatsby",
+            "displayName": new GameText("Grey_Gatsby"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -2770,7 +2771,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands8", <ItemDetailModel>{
             "internalName": "EquipmentWands8",
-            "displayName": "Skullslip Hallow",
+            "displayName": new GameText("Skullslip_Hallow"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -2781,7 +2782,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands9", <ItemDetailModel>{
             "internalName": "EquipmentWands9",
-            "displayName": "Diabolical Opticule",
+            "displayName": new GameText("Diabolical|Opticule"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -2792,7 +2793,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands10", <ItemDetailModel>{
             "internalName": "EquipmentWands10",
-            "displayName": "Cattle Core Soothsayer Staff",
+            "displayName": new GameText("Cattle_Core|Soothsayer_Staff"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -2803,7 +2804,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands11", <ItemDetailModel>{
             "internalName": "EquipmentWands11",
-            "displayName": "Staff of the Undead Plague",
+            "displayName": new GameText("Staff_of_the|Undead_Plague"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 10,
@@ -2814,7 +2815,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands12", <ItemDetailModel>{
             "internalName": "EquipmentWands12",
-            "displayName": "Sparky Marble Staff",
+            "displayName": new GameText("Sparky_Marble|Staff"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 11,
@@ -2825,7 +2826,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands13", <ItemDetailModel>{
             "internalName": "EquipmentWands13",
-            "displayName": "Magnifique Godcaster",
+            "displayName": new GameText("Magnifique|Godcaster"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 12,
@@ -2836,7 +2837,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands14", <ItemDetailModel>{
             "internalName": "EquipmentWands14",
-            "displayName": "Beastly Orblauncher",
+            "displayName": new GameText("Beastly|Orblauncher"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 13,
@@ -2847,7 +2848,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWands4", <ItemDetailModel>{
             "internalName": "EquipmentWands4",
-            "displayName": "Microphone",
+            "displayName": new GameText("Microphone"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -2858,7 +2859,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts1", <ItemDetailModel>{
             "internalName": "EquipmentShirts1",
-            "displayName": "Orange Tee",
+            "displayName": new GameText("Orange_Tee"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2869,7 +2870,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts17", <ItemDetailModel>{
             "internalName": "EquipmentShirts17",
-            "displayName": "MCR Tshirt",
+            "displayName": new GameText("MCR_Tshirt"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2880,7 +2881,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts19", <ItemDetailModel>{
             "internalName": "EquipmentShirts19",
-            "displayName": "Planktop",
+            "displayName": new GameText("Planktop"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2891,7 +2892,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts20", <ItemDetailModel>{
             "internalName": "EquipmentShirts20",
-            "displayName": "Hide Shirt",
+            "displayName": new GameText("Hide_Shirt"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2902,7 +2903,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts24", <ItemDetailModel>{
             "internalName": "EquipmentShirts24",
-            "displayName": "Green Tee",
+            "displayName": new GameText("Green_Tee"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2913,7 +2914,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts25", <ItemDetailModel>{
             "internalName": "EquipmentShirts25",
-            "displayName": "Purple Tee",
+            "displayName": new GameText("Purple_Tee"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2924,7 +2925,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts2", <ItemDetailModel>{
             "internalName": "EquipmentShirts2",
-            "displayName": "Blue Tee",
+            "displayName": new GameText("Blue_Tee"),
             "sellPrice": 250,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2935,7 +2936,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts16", <ItemDetailModel>{
             "internalName": "EquipmentShirts16",
-            "displayName": "Spore Tee",
+            "displayName": new GameText("Spore_Tee"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2946,7 +2947,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts3", <ItemDetailModel>{
             "internalName": "EquipmentShirts3",
-            "displayName": "Black Tee",
+            "displayName": new GameText("Black_Tee"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2957,7 +2958,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts4", <ItemDetailModel>{
             "internalName": "EquipmentShirts4",
-            "displayName": "Tanned Hide",
+            "displayName": new GameText("Tanned_Hide"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2968,7 +2969,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts7", <ItemDetailModel>{
             "internalName": "EquipmentShirts7",
-            "displayName": "Molten Chest",
+            "displayName": new GameText("Molten_Chest"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2979,7 +2980,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts8", <ItemDetailModel>{
             "internalName": "EquipmentShirts8",
-            "displayName": "REPLACE ME",
+            "displayName": new GameText("REPLACE_ME"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -2990,7 +2991,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts9", <ItemDetailModel>{
             "internalName": "EquipmentShirts9",
-            "displayName": "REPLACE ME",
+            "displayName": new GameText("REPLACE_ME"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3001,7 +3002,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts21", <ItemDetailModel>{
             "internalName": "EquipmentShirts21",
-            "displayName": "Tattered Cloth",
+            "displayName": new GameText("Tattered_Cloth"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3012,7 +3013,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts10", <ItemDetailModel>{
             "internalName": "EquipmentShirts10",
-            "displayName": "Fur Shirt",
+            "displayName": new GameText("Fur_Shirt"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3023,7 +3024,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts11", <ItemDetailModel>{
             "internalName": "EquipmentShirts11",
-            "displayName": "Copper Platebody",
+            "displayName": new GameText("Copper_Platebody"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3034,7 +3035,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts12", <ItemDetailModel>{
             "internalName": "EquipmentShirts12",
-            "displayName": "Iron Platebody",
+            "displayName": new GameText("Iron_Platebody"),
             "sellPrice": 6000,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3045,7 +3046,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts13", <ItemDetailModel>{
             "internalName": "EquipmentShirts13",
-            "displayName": "Gold Platebody",
+            "displayName": new GameText("Gold_Platebody"),
             "sellPrice": 12000,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3056,7 +3057,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts18", <ItemDetailModel>{
             "internalName": "EquipmentShirts18",
-            "displayName": "Amarok Bodyplate",
+            "displayName": new GameText("Amarok_Bodyplate"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3067,7 +3068,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts14", <ItemDetailModel>{
             "internalName": "EquipmentShirts14",
-            "displayName": "Platinum Platbody",
+            "displayName": new GameText("Platinum_Platbody"),
             "sellPrice": 40000,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3078,7 +3079,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts40", <ItemDetailModel>{
             "internalName": "EquipmentShirts40",
-            "displayName": "Mining Overalls",
+            "displayName": new GameText("Mining_Overalls"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3089,7 +3090,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts5", <ItemDetailModel>{
             "internalName": "EquipmentShirts5",
-            "displayName": "Studded Hide",
+            "displayName": new GameText("Studded_Hide"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3100,7 +3101,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts23", <ItemDetailModel>{
             "internalName": "EquipmentShirts23",
-            "displayName": "Feral Leathering",
+            "displayName": new GameText("Feral_Leathering"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3111,7 +3112,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts22", <ItemDetailModel>{
             "internalName": "EquipmentShirts22",
-            "displayName": "Furled Robes",
+            "displayName": new GameText("Furled_Robes"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3122,7 +3123,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts15", <ItemDetailModel>{
             "internalName": "EquipmentShirts15",
-            "displayName": "Dementia Body",
+            "displayName": new GameText("Dementia_Body"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3133,7 +3134,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts26", <ItemDetailModel>{
             "internalName": "EquipmentShirts26",
-            "displayName": "Efaunt Ribcage",
+            "displayName": new GameText("Efaunt_Ribcage"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3144,7 +3145,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts27", <ItemDetailModel>{
             "internalName": "EquipmentShirts27",
-            "displayName": "Void Imperium Platebody",
+            "displayName": new GameText("Void_Imperium|Platebody"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3155,7 +3156,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts31", <ItemDetailModel>{
             "internalName": "EquipmentShirts31",
-            "displayName": "Member Hoodie",
+            "displayName": new GameText("Member_Hoodie"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3166,7 +3167,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts28", <ItemDetailModel>{
             "internalName": "EquipmentShirts28",
-            "displayName": "Damascus Plates",
+            "displayName": new GameText("Damascus_Plates"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3177,7 +3178,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts29", <ItemDetailModel>{
             "internalName": "EquipmentShirts29",
-            "displayName": "Evergreen Wraps",
+            "displayName": new GameText("Evergreen_Wraps"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3188,7 +3189,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts30", <ItemDetailModel>{
             "internalName": "EquipmentShirts30",
-            "displayName": "Elegantine Robes",
+            "displayName": new GameText("Elegantine_Robes"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3199,7 +3200,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts6", <ItemDetailModel>{
             "internalName": "EquipmentShirts6",
-            "displayName": "Chizoar Bodyplate",
+            "displayName": new GameText("Chizoar_Bodyplate"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3210,7 +3211,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts32", <ItemDetailModel>{
             "internalName": "EquipmentShirts32",
-            "displayName": "Lustre Chestplate",
+            "displayName": new GameText("Lustre_Chestplate"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3221,7 +3222,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts33", <ItemDetailModel>{
             "internalName": "EquipmentShirts33",
-            "displayName": "Diabolical Abdomen",
+            "displayName": new GameText("Diabolical|Abdomen"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3232,7 +3233,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts34", <ItemDetailModel>{
             "internalName": "EquipmentShirts34",
-            "displayName": "Trollish Garb",
+            "displayName": new GameText("Trollish_Garb"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3243,7 +3244,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts35", <ItemDetailModel>{
             "internalName": "EquipmentShirts35",
-            "displayName": "Magma Core Wavemaille",
+            "displayName": new GameText("Magma_Core|Wavemaille"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3254,7 +3255,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts36", <ItemDetailModel>{
             "internalName": "EquipmentShirts36",
-            "displayName": "Serrated Chest of the Divine",
+            "displayName": new GameText("Serrated_Chest|of_the_Divine"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3265,7 +3266,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts37", <ItemDetailModel>{
             "internalName": "EquipmentShirts37",
-            "displayName": "Marbiglass Tunic",
+            "displayName": new GameText("Marbiglass_Tunic"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3276,7 +3277,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts38", <ItemDetailModel>{
             "internalName": "EquipmentShirts38",
-            "displayName": "Robe of the Gods",
+            "displayName": new GameText("Robe_of_the_Gods"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3287,7 +3288,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts39", <ItemDetailModel>{
             "internalName": "EquipmentShirts39",
-            "displayName": "Emperor Sokutai Ho",
+            "displayName": new GameText("Emperor|Sokutai_Ho"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3298,7 +3299,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShirts41", <ItemDetailModel>{
             "internalName": "EquipmentShirts41",
-            "displayName": "Prehistoric Parka",
+            "displayName": new GameText("Prehistoric|Parka"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 3,
@@ -3309,7 +3310,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants1", <ItemDetailModel>{
             "internalName": "EquipmentPants1",
-            "displayName": "Torn Jeans",
+            "displayName": new GameText("Torn_Jeans"),
             "sellPrice": 650,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3320,7 +3321,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants2", <ItemDetailModel>{
             "internalName": "EquipmentPants2",
-            "displayName": "Copper Platelegs",
+            "displayName": new GameText("Copper_Platelegs"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3331,7 +3332,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants3", <ItemDetailModel>{
             "internalName": "EquipmentPants3",
-            "displayName": "Iron Platelegs",
+            "displayName": new GameText("Iron_Platelegs"),
             "sellPrice": 6000,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3342,7 +3343,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants4", <ItemDetailModel>{
             "internalName": "EquipmentPants4",
-            "displayName": "Gold Platelegs",
+            "displayName": new GameText("Gold_Platelegs"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3353,7 +3354,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants17", <ItemDetailModel>{
             "internalName": "EquipmentPants17",
-            "displayName": "Amarok Hinds",
+            "displayName": new GameText("Amarok_Hinds"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3364,7 +3365,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants5", <ItemDetailModel>{
             "internalName": "EquipmentPants5",
-            "displayName": "Platinum Shins",
+            "displayName": new GameText("Platinum_Shins"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3375,7 +3376,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants6", <ItemDetailModel>{
             "internalName": "EquipmentPants6",
-            "displayName": "Dementia Shins",
+            "displayName": new GameText("Dementia_Shins"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3386,7 +3387,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants20", <ItemDetailModel>{
             "internalName": "EquipmentPants20",
-            "displayName": "Efaunt Hipilium",
+            "displayName": new GameText("Efaunt_Hipilium"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3397,7 +3398,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants21", <ItemDetailModel>{
             "internalName": "EquipmentPants21",
-            "displayName": "Void Imperium Shardshins",
+            "displayName": new GameText("Void_Imperium|Shardshins"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3408,7 +3409,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants7", <ItemDetailModel>{
             "internalName": "EquipmentPants7",
-            "displayName": "Gilded Pilates",
+            "displayName": new GameText("Gilded_Pilates"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3419,7 +3420,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants10", <ItemDetailModel>{
             "internalName": "EquipmentPants10",
-            "displayName": "Give Up On Life Pants",
+            "displayName": new GameText("Give_Up_On_Life|Pants"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3430,7 +3431,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants11", <ItemDetailModel>{
             "internalName": "EquipmentPants11",
-            "displayName": "Yellow Belt Ninja Pants",
+            "displayName": new GameText("Yellow_Belt_Ninja|Pants"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3441,7 +3442,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants12", <ItemDetailModel>{
             "internalName": "EquipmentPants12",
-            "displayName": "Merchantile Pants",
+            "displayName": new GameText("Merchantile_Pants"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3452,7 +3453,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants13", <ItemDetailModel>{
             "internalName": "EquipmentPants13",
-            "displayName": "Ancient Leggings",
+            "displayName": new GameText("Ancient_Leggings"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3463,7 +3464,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants14", <ItemDetailModel>{
             "internalName": "EquipmentPants14",
-            "displayName": "Forensic Leggings",
+            "displayName": new GameText("Forensic_Leggings"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3474,7 +3475,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants15", <ItemDetailModel>{
             "internalName": "EquipmentPants15",
-            "displayName": "Bleached Designer Wode Patch Pants",
+            "displayName": new GameText("Bleached_Designer|Wode_Patch_Pants"),
             "sellPrice": 3500,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3485,7 +3486,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants16", <ItemDetailModel>{
             "internalName": "EquipmentPants16",
-            "displayName": "Adam's Leaf",
+            "displayName": new GameText("Adam's_Leaf"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3496,7 +3497,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants18", <ItemDetailModel>{
             "internalName": "EquipmentPants18",
-            "displayName": "Dirty Coal Miner Baggy Soot Pants",
+            "displayName": new GameText("Dirty_Coal_Miner|Baggy_Soot_Pants"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3507,7 +3508,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants19", <ItemDetailModel>{
             "internalName": "EquipmentPants19",
-            "displayName": "Trimmed Rune Platelegs",
+            "displayName": new GameText("Trimmed_Rune|Platelegs"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3518,7 +3519,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants22", <ItemDetailModel>{
             "internalName": "EquipmentPants22",
-            "displayName": "Fishing Overalls",
+            "displayName": new GameText("Fishing_Overalls"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3529,7 +3530,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants23", <ItemDetailModel>{
             "internalName": "EquipmentPants23",
-            "displayName": "Bandito Pantaloon",
+            "displayName": new GameText("Bandito_Pantaloon"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3540,7 +3541,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants9", <ItemDetailModel>{
             "internalName": "EquipmentPants9",
-            "displayName": "Chizoar Scaled Leggings",
+            "displayName": new GameText("Chizoar_Scaled|Leggings"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3551,7 +3552,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants24", <ItemDetailModel>{
             "internalName": "EquipmentPants24",
-            "displayName": "Lustre Scales",
+            "displayName": new GameText("Lustre_Scales"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3562,7 +3563,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants25", <ItemDetailModel>{
             "internalName": "EquipmentPants25",
-            "displayName": "Diabolical Trimed Leg Guards",
+            "displayName": new GameText("Diabolical_Trimed|Leg_Guards"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3573,7 +3574,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants8", <ItemDetailModel>{
             "internalName": "EquipmentPants8",
-            "displayName": "Twisted Scales",
+            "displayName": new GameText("Twisted_Scales"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3584,7 +3585,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants26", <ItemDetailModel>{
             "internalName": "EquipmentPants26",
-            "displayName": "Magma Core Battleskirt",
+            "displayName": new GameText("Magma_Core|Battleskirt"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3595,7 +3596,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants27", <ItemDetailModel>{
             "internalName": "EquipmentPants27",
-            "displayName": "Spiked Leggings of the Divine",
+            "displayName": new GameText("Spiked_Leggings|of_the_Divine"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3606,7 +3607,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants29", <ItemDetailModel>{
             "internalName": "EquipmentPants29",
-            "displayName": "Marbiglass Legplates",
+            "displayName": new GameText("Marbiglass_Legplates"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3617,7 +3618,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants30", <ItemDetailModel>{
             "internalName": "EquipmentPants30",
-            "displayName": "Tatters of the Gods",
+            "displayName": new GameText("Tatters_of_the_Gods"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3628,7 +3629,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants31", <ItemDetailModel>{
             "internalName": "EquipmentPants31",
-            "displayName": "Emperor Zubon",
+            "displayName": new GameText("Emperor_Zubon"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3639,7 +3640,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPants32", <ItemDetailModel>{
             "internalName": "EquipmentPants32",
-            "displayName": "Prehistoric Pantaloons",
+            "displayName": new GameText("Prehistoric|Pantaloons"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -3650,7 +3651,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes1", <ItemDetailModel>{
             "internalName": "EquipmentShoes1",
-            "displayName": "Copper Boots",
+            "displayName": new GameText("Copper_Boots"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3661,7 +3662,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes9", <ItemDetailModel>{
             "internalName": "EquipmentShoes9",
-            "displayName": "Flip Flops",
+            "displayName": new GameText("Flip_Flops"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3672,7 +3673,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes10", <ItemDetailModel>{
             "internalName": "EquipmentShoes10",
-            "displayName": "Flap Flops",
+            "displayName": new GameText("Flap_Flops"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3683,7 +3684,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes11", <ItemDetailModel>{
             "internalName": "EquipmentShoes11",
-            "displayName": "Floop Flops",
+            "displayName": new GameText("Floop_Flops"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3694,7 +3695,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes12", <ItemDetailModel>{
             "internalName": "EquipmentShoes12",
-            "displayName": "Flux Flops",
+            "displayName": new GameText("Flux_Flops"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3705,7 +3706,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes15", <ItemDetailModel>{
             "internalName": "EquipmentShoes15",
-            "displayName": "Iron Boots",
+            "displayName": new GameText("Iron_Boots"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3716,7 +3717,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes3", <ItemDetailModel>{
             "internalName": "EquipmentShoes3",
-            "displayName": "Gold Boots",
+            "displayName": new GameText("Gold_Boots"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3727,7 +3728,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes20", <ItemDetailModel>{
             "internalName": "EquipmentShoes20",
-            "displayName": "Amarok Paws",
+            "displayName": new GameText("Amarok_Paws"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3738,7 +3739,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes4", <ItemDetailModel>{
             "internalName": "EquipmentShoes4",
-            "displayName": "Platinum Boots",
+            "displayName": new GameText("Platinum_Boots"),
             "sellPrice": 20000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3749,7 +3750,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes5", <ItemDetailModel>{
             "internalName": "EquipmentShoes5",
-            "displayName": "Dementia Boots",
+            "displayName": new GameText("Dementia_Boots"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3760,7 +3761,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes21", <ItemDetailModel>{
             "internalName": "EquipmentShoes21",
-            "displayName": "Efaunts Broken Ankles",
+            "displayName": new GameText("Efaunts_Broken|Ankles"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3771,7 +3772,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes22", <ItemDetailModel>{
             "internalName": "EquipmentShoes22",
-            "displayName": "Void Imperium Kicks",
+            "displayName": new GameText("Void_Imperium|Kicks"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3782,7 +3783,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes6", <ItemDetailModel>{
             "internalName": "EquipmentShoes6",
-            "displayName": "Hermes Boots",
+            "displayName": new GameText("Hermes_Boots"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3793,7 +3794,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes7", <ItemDetailModel>{
             "internalName": "EquipmentShoes7",
-            "displayName": "Goo Galoshes",
+            "displayName": new GameText("Goo_Galoshes"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3804,7 +3805,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes8", <ItemDetailModel>{
             "internalName": "EquipmentShoes8",
-            "displayName": "Yeti Walkers",
+            "displayName": new GameText("Yeti_Walkers"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3815,7 +3816,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes13", <ItemDetailModel>{
             "internalName": "EquipmentShoes13",
-            "displayName": "Gaia Shoes",
+            "displayName": new GameText("Gaia_Shoes"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3826,7 +3827,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes14", <ItemDetailModel>{
             "internalName": "EquipmentShoes14",
-            "displayName": "Cauldrunners",
+            "displayName": new GameText("Cauldrunners"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3837,7 +3838,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes16", <ItemDetailModel>{
             "internalName": "EquipmentShoes16",
-            "displayName": "Cavern Trekkers",
+            "displayName": new GameText("Cavern_Trekkers"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3848,7 +3849,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes17", <ItemDetailModel>{
             "internalName": "EquipmentShoes17",
-            "displayName": "Logger Heels",
+            "displayName": new GameText("Logger_Heels"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3859,7 +3860,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes18", <ItemDetailModel>{
             "internalName": "EquipmentShoes18",
-            "displayName": "Angler Boots",
+            "displayName": new GameText("Angler_Boots"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3870,7 +3871,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes19", <ItemDetailModel>{
             "internalName": "EquipmentShoes19",
-            "displayName": "Bandito Boots",
+            "displayName": new GameText("Bandito_Boots"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3881,7 +3882,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes2", <ItemDetailModel>{
             "internalName": "EquipmentShoes2",
-            "displayName": "Eyern Boots",
+            "displayName": new GameText("Eyern_Boots"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3892,7 +3893,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes23", <ItemDetailModel>{
             "internalName": "EquipmentShoes23",
-            "displayName": "Chizoar Walkers",
+            "displayName": new GameText("Chizoar|Walkers"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3903,7 +3904,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes26", <ItemDetailModel>{
             "internalName": "EquipmentShoes26",
-            "displayName": "Rough Rockers",
+            "displayName": new GameText("Rough_Rockers"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3914,7 +3915,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes27", <ItemDetailModel>{
             "internalName": "EquipmentShoes27",
-            "displayName": "Fiberous Footings",
+            "displayName": new GameText("Fiberous_Footings"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3925,7 +3926,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes28", <ItemDetailModel>{
             "internalName": "EquipmentShoes28",
-            "displayName": "Deep Sea Galoshes",
+            "displayName": new GameText("Deep_Sea_Galoshes"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3936,7 +3937,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes29", <ItemDetailModel>{
             "internalName": "EquipmentShoes29",
-            "displayName": "Spaggy Westerados",
+            "displayName": new GameText("Spaggy_Westerados"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3947,7 +3948,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes30", <ItemDetailModel>{
             "internalName": "EquipmentShoes30",
-            "displayName": "Cooking Clogs",
+            "displayName": new GameText("Cooking_Clogs"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3958,7 +3959,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes31", <ItemDetailModel>{
             "internalName": "EquipmentShoes31",
-            "displayName": "Chef Hat Shoes",
+            "displayName": new GameText("Chef_Hat|Shoes"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3969,7 +3970,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes32", <ItemDetailModel>{
             "internalName": "EquipmentShoes32",
-            "displayName": "Laboratory Scrubs",
+            "displayName": new GameText("Laboratory_Scrubs"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3980,7 +3981,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes33", <ItemDetailModel>{
             "internalName": "EquipmentShoes33",
-            "displayName": "Sheek Scrubs",
+            "displayName": new GameText("Sheek_Scrubs"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -3991,7 +3992,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes39", <ItemDetailModel>{
             "internalName": "EquipmentShoes39",
-            "displayName": "Divvy Slippers",
+            "displayName": new GameText("Divvy_Slippers"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4002,7 +4003,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes24", <ItemDetailModel>{
             "internalName": "EquipmentShoes24",
-            "displayName": "Lustre Shieldshoe",
+            "displayName": new GameText("Lustre_Shieldshoe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4013,7 +4014,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes25", <ItemDetailModel>{
             "internalName": "EquipmentShoes25",
-            "displayName": "Diabolical Toe Tips",
+            "displayName": new GameText("Diabolical_Toe|Tips"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4024,7 +4025,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes34", <ItemDetailModel>{
             "internalName": "EquipmentShoes34",
-            "displayName": "Soles of the Troll",
+            "displayName": new GameText("Soles_of|the_Troll"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4035,7 +4036,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes35", <ItemDetailModel>{
             "internalName": "EquipmentShoes35",
-            "displayName": "Magma Core Lavarunners",
+            "displayName": new GameText("Magma_Core|Lavarunners"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4046,7 +4047,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes36", <ItemDetailModel>{
             "internalName": "EquipmentShoes36",
-            "displayName": "Devious Slippers of the Divine",
+            "displayName": new GameText("Devious_Slippers|of_the_Divine"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4057,7 +4058,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes37", <ItemDetailModel>{
             "internalName": "EquipmentShoes37",
-            "displayName": "Marbiglass Soles",
+            "displayName": new GameText("Marbiglass_Soles"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4068,7 +4069,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes38", <ItemDetailModel>{
             "internalName": "EquipmentShoes38",
-            "displayName": "Drip of the Gods",
+            "displayName": new GameText("Drip_of_the_Gods"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4079,7 +4080,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes40", <ItemDetailModel>{
             "internalName": "EquipmentShoes40",
-            "displayName": "Emperor Geta",
+            "displayName": new GameText("Emperor_Geta"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4090,7 +4091,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentShoes41", <ItemDetailModel>{
             "internalName": "EquipmentShoes41",
-            "displayName": "Prehistoric Bracers",
+            "displayName": new GameText("Prehistoric|Bracers"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -4101,7 +4102,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant1", <ItemDetailModel>{
             "internalName": "EquipmentPendant1",
-            "displayName": "Mint Icey",
+            "displayName": new GameText("Mint_Icey"),
             "sellPrice": 420,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4112,7 +4113,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant2", <ItemDetailModel>{
             "internalName": "EquipmentPendant2",
-            "displayName": "Strawbu Icey",
+            "displayName": new GameText("Strawbu_Icey"),
             "sellPrice": 420,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4123,7 +4124,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant3", <ItemDetailModel>{
             "internalName": "EquipmentPendant3",
-            "displayName": "Rok Road Icey",
+            "displayName": new GameText("Rok_Road_Icey"),
             "sellPrice": 420,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4134,7 +4135,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant4", <ItemDetailModel>{
             "internalName": "EquipmentPendant4",
-            "displayName": "Rainbo Icey",
+            "displayName": new GameText("Rainbo_Icey"),
             "sellPrice": 420,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4145,7 +4146,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant5", <ItemDetailModel>{
             "internalName": "EquipmentPendant5",
-            "displayName": "Chocotastic Icey",
+            "displayName": new GameText("Chocotastic_Icey"),
             "sellPrice": 420,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4156,7 +4157,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant6", <ItemDetailModel>{
             "internalName": "EquipmentPendant6",
-            "displayName": "Blubbery Icecream",
+            "displayName": new GameText("Blubbery_Icecream"),
             "sellPrice": 420,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4167,7 +4168,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant7", <ItemDetailModel>{
             "internalName": "EquipmentPendant7",
-            "displayName": "Lava Icey",
+            "displayName": new GameText("Lava_Icey"),
             "sellPrice": 420,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4178,7 +4179,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant8", <ItemDetailModel>{
             "internalName": "EquipmentPendant8",
-            "displayName": "Legends Icey",
+            "displayName": new GameText("Legends_Icey"),
             "sellPrice": 27,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4189,7 +4190,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant9", <ItemDetailModel>{
             "internalName": "EquipmentPendant9",
-            "displayName": "Little Wooden Katana",
+            "displayName": new GameText("Little_Wooden|Katana"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4200,7 +4201,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant10", <ItemDetailModel>{
             "internalName": "EquipmentPendant10",
-            "displayName": "Sleek Shank",
+            "displayName": new GameText("Sleek_Shank"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4211,7 +4212,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant11", <ItemDetailModel>{
             "internalName": "EquipmentPendant11",
-            "displayName": "Carrot Horror",
+            "displayName": new GameText("Carrot_Horror"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4222,7 +4223,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant12", <ItemDetailModel>{
             "internalName": "EquipmentPendant12",
-            "displayName": "Tarantulight",
+            "displayName": new GameText("Tarantulight"),
             "sellPrice": 6500,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4233,7 +4234,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant13", <ItemDetailModel>{
             "internalName": "EquipmentPendant13",
-            "displayName": "Quartz Pendant",
+            "displayName": new GameText("Quartz_Pendant"),
             "sellPrice": 6500,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4244,7 +4245,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant14", <ItemDetailModel>{
             "internalName": "EquipmentPendant14",
-            "displayName": "Fuscismatia",
+            "displayName": new GameText("Fuscismatia"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4255,7 +4256,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant15", <ItemDetailModel>{
             "internalName": "EquipmentPendant15",
-            "displayName": "Lucky Fish Head",
+            "displayName": new GameText("Lucky_Fish_Head"),
             "sellPrice": 6500,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4266,7 +4267,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant16", <ItemDetailModel>{
             "internalName": "EquipmentPendant16",
-            "displayName": "Strung Bludgeon",
+            "displayName": new GameText("Strung_Bludgeon"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4277,7 +4278,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant17", <ItemDetailModel>{
             "internalName": "EquipmentPendant17",
-            "displayName": "Chaotic Amarok Pendant",
+            "displayName": new GameText("Chaotic_Amarok|Pendant"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4288,7 +4289,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant18", <ItemDetailModel>{
             "internalName": "EquipmentPendant18",
-            "displayName": "Strung Steamy",
+            "displayName": new GameText("Strung_Steamy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4299,7 +4300,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant19", <ItemDetailModel>{
             "internalName": "EquipmentPendant19",
-            "displayName": "Cedar Pendant",
+            "displayName": new GameText("Cedar_Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4310,7 +4311,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant20", <ItemDetailModel>{
             "internalName": "EquipmentPendant20",
-            "displayName": "Fishhead Pendant",
+            "displayName": new GameText("Fishhead_Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4321,7 +4322,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant21", <ItemDetailModel>{
             "internalName": "EquipmentPendant21",
-            "displayName": "Deathly Cluster Pendant",
+            "displayName": new GameText("Deathly_Cluster|Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4332,7 +4333,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant22", <ItemDetailModel>{
             "internalName": "EquipmentPendant22",
-            "displayName": "Hallowed Tail Pendant",
+            "displayName": new GameText("Hallowed_Tail|Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4343,7 +4344,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant23", <ItemDetailModel>{
             "internalName": "EquipmentPendant23",
-            "displayName": "Persephones Bouquet",
+            "displayName": new GameText("Persephones|Bouquet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4354,7 +4355,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant24", <ItemDetailModel>{
             "internalName": "EquipmentPendant24",
-            "displayName": "Chizoars Blankie",
+            "displayName": new GameText("Chizoars_Blankie"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4365,7 +4366,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant25", <ItemDetailModel>{
             "internalName": "EquipmentPendant25",
-            "displayName": "Chizoars Caustic Scarf",
+            "displayName": new GameText("Chizoars_Caustic|Scarf"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4376,7 +4377,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant26", <ItemDetailModel>{
             "internalName": "EquipmentPendant26",
-            "displayName": "Polished Bludgeon",
+            "displayName": new GameText("Polished_Bludgeon"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4387,7 +4388,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant27", <ItemDetailModel>{
             "internalName": "EquipmentPendant27",
-            "displayName": "Skullfish Pendant",
+            "displayName": new GameText("Skullfish_Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4398,7 +4399,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant28", <ItemDetailModel>{
             "internalName": "EquipmentPendant28",
-            "displayName": "Crescent Moon Pendant",
+            "displayName": new GameText("Crescent_Moon|Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4409,7 +4410,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant29", <ItemDetailModel>{
             "internalName": "EquipmentPendant29",
-            "displayName": "Strung Tooth of the Divine",
+            "displayName": new GameText("Strung_Tooth|of_the_Divine"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4420,7 +4421,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant30", <ItemDetailModel>{
             "internalName": "EquipmentPendant30",
-            "displayName": "The Divine Scarf",
+            "displayName": new GameText("The_Divine|Scarf"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4431,7 +4432,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant31", <ItemDetailModel>{
             "internalName": "EquipmentPendant31",
-            "displayName": "Deathbloom Flower Pendant",
+            "displayName": new GameText("Deathbloom_Flower|Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4442,7 +4443,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant32", <ItemDetailModel>{
             "internalName": "EquipmentPendant32",
-            "displayName": "Slimy Necklace",
+            "displayName": new GameText("Slimy_Necklace"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4453,7 +4454,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant33", <ItemDetailModel>{
             "internalName": "EquipmentPendant33",
-            "displayName": "Emerald Bling Pendant",
+            "displayName": new GameText("Emerald_Bling|Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4464,7 +4465,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant34", <ItemDetailModel>{
             "internalName": "EquipmentPendant34",
-            "displayName": "Charred Pendant",
+            "displayName": new GameText("Charred_Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4475,7 +4476,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant35", <ItemDetailModel>{
             "internalName": "EquipmentPendant35",
-            "displayName": "Bramble of the Emperor",
+            "displayName": new GameText("Bramble_of_the|Emperor"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4486,7 +4487,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentPendant36", <ItemDetailModel>{
             "internalName": "EquipmentPendant36",
-            "displayName": "Butterfly Pendant",
+            "displayName": new GameText("Butterfly_Pendant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 3,
@@ -4497,7 +4498,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings1", <ItemDetailModel>{
             "internalName": "EquipmentRings1",
-            "displayName": "Gold Ring",
+            "displayName": new GameText("Gold_Ring"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4508,7 +4509,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings2", <ItemDetailModel>{
             "internalName": "EquipmentRings2",
-            "displayName": "Copper Band",
+            "displayName": new GameText("Copper_Band"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4519,7 +4520,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings3", <ItemDetailModel>{
             "internalName": "EquipmentRings3",
-            "displayName": "Steel Band",
+            "displayName": new GameText("Steel_Band"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4530,7 +4531,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings4", <ItemDetailModel>{
             "internalName": "EquipmentRings4",
-            "displayName": "Molden Crust",
+            "displayName": new GameText("Molden_Crust"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4541,7 +4542,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings5", <ItemDetailModel>{
             "internalName": "EquipmentRings5",
-            "displayName": "Toxic Bubbles Band",
+            "displayName": new GameText("Toxic_Bubbles|Band"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4552,7 +4553,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings6", <ItemDetailModel>{
             "internalName": "EquipmentRings6",
-            "displayName": "Death Wish",
+            "displayName": new GameText("Death_Wish"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4563,7 +4564,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings7", <ItemDetailModel>{
             "internalName": "EquipmentRings7",
-            "displayName": "Pugilist Demise",
+            "displayName": new GameText("Pugilist_Demise"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4574,7 +4575,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings8", <ItemDetailModel>{
             "internalName": "EquipmentRings8",
-            "displayName": "The Used Bandaid",
+            "displayName": new GameText("The_Used_Bandaid"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4585,7 +4586,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings9", <ItemDetailModel>{
             "internalName": "EquipmentRings9",
-            "displayName": "Chat Ring",
+            "displayName": new GameText("Chat_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4596,7 +4597,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings10", <ItemDetailModel>{
             "internalName": "EquipmentRings10",
-            "displayName": "Spikeweed Ring",
+            "displayName": new GameText("Spikeweed_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4607,7 +4608,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings11", <ItemDetailModel>{
             "internalName": "EquipmentRings11",
-            "displayName": "Defenders Dignity",
+            "displayName": new GameText("Defenders_Dignity"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4618,7 +4619,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsFishing1", <ItemDetailModel>{
             "internalName": "EquipmentRingsFishing1",
-            "displayName": "Shallow Watering",
+            "displayName": new GameText("Shallow_Watering"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4629,7 +4630,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsFishing2", <ItemDetailModel>{
             "internalName": "EquipmentRingsFishing2",
-            "displayName": "Oceanic Ring",
+            "displayName": new GameText("Oceanic_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4640,7 +4641,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsFishing3", <ItemDetailModel>{
             "internalName": "EquipmentRingsFishing3",
-            "displayName": "Deepwater Trench Ring",
+            "displayName": new GameText("Deepwater_Trench|Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4651,7 +4652,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings12", <ItemDetailModel>{
             "internalName": "EquipmentRings12",
-            "displayName": "Frisbee Ring",
+            "displayName": new GameText("Frisbee_Ring"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4662,7 +4663,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings13", <ItemDetailModel>{
             "internalName": "EquipmentRings13",
-            "displayName": "Silver Stopwatch",
+            "displayName": new GameText("Silver_Stopwatch"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4673,7 +4674,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings14", <ItemDetailModel>{
             "internalName": "EquipmentRings14",
-            "displayName": "Dooble Goopi",
+            "displayName": new GameText("Dooble_Goopi"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4684,7 +4685,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings15", <ItemDetailModel>{
             "internalName": "EquipmentRings15",
-            "displayName": "Sanic Ring",
+            "displayName": new GameText("Sanic_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4695,7 +4696,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings16", <ItemDetailModel>{
             "internalName": "EquipmentRings16",
-            "displayName": "Efaunt Trunculus",
+            "displayName": new GameText("Efaunt_Trunculus"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4706,7 +4707,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings21", <ItemDetailModel>{
             "internalName": "EquipmentRings21",
-            "displayName": "Elf Twist Ring",
+            "displayName": new GameText("Elf_Twist_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4717,7 +4718,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings20", <ItemDetailModel>{
             "internalName": "EquipmentRings20",
-            "displayName": "Rex Ring",
+            "displayName": new GameText("Rex_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4728,7 +4729,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings19", <ItemDetailModel>{
             "internalName": "EquipmentRings19",
-            "displayName": "Bejeweled Ring",
+            "displayName": new GameText("Bejeweled_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4739,7 +4740,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings22", <ItemDetailModel>{
             "internalName": "EquipmentRings22",
-            "displayName": "Tenacity Ring",
+            "displayName": new GameText("Tenacity_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4750,7 +4751,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings18", <ItemDetailModel>{
             "internalName": "EquipmentRings18",
-            "displayName": "The Emperor's Opal",
+            "displayName": new GameText("The_Emperor's_Opal"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4761,7 +4762,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings23", <ItemDetailModel>{
             "internalName": "EquipmentRings23",
-            "displayName": "Neutron Ice Ring",
+            "displayName": new GameText("Neutron_Ice_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4772,7 +4773,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings24", <ItemDetailModel>{
             "internalName": "EquipmentRings24",
-            "displayName": "Lab Ring",
+            "displayName": new GameText("Lab_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4783,7 +4784,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings25", <ItemDetailModel>{
             "internalName": "EquipmentRings25",
-            "displayName": "Chef Ring",
+            "displayName": new GameText("Chef_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4794,7 +4795,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings26", <ItemDetailModel>{
             "internalName": "EquipmentRings26",
-            "displayName": "Serrated Rex Ring",
+            "displayName": new GameText("Serrated_Rex|Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4805,7 +4806,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings27", <ItemDetailModel>{
             "internalName": "EquipmentRings27",
-            "displayName": "Protectors Pride",
+            "displayName": new GameText("Protectors_Pride"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4816,7 +4817,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings28", <ItemDetailModel>{
             "internalName": "EquipmentRings28",
-            "displayName": "Midnight Stopwatch",
+            "displayName": new GameText("Midnight|Stopwatch"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4827,7 +4828,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings29", <ItemDetailModel>{
             "internalName": "EquipmentRings29",
-            "displayName": "Dawn Stopwatch",
+            "displayName": new GameText("Dawn_Stopwatch"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4838,7 +4839,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings30", <ItemDetailModel>{
             "internalName": "EquipmentRings30",
-            "displayName": "Souped Lab Ring",
+            "displayName": new GameText("Souped_Lab_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4849,7 +4850,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings31", <ItemDetailModel>{
             "internalName": "EquipmentRings31",
-            "displayName": "Tundra Killer Ring",
+            "displayName": new GameText("Tundra_Killer|Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4860,7 +4861,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings32", <ItemDetailModel>{
             "internalName": "EquipmentRings32",
-            "displayName": "Nebula Killer Ring",
+            "displayName": new GameText("Nebula_Killer|Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4871,7 +4872,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings33", <ItemDetailModel>{
             "internalName": "EquipmentRings33",
-            "displayName": "Dune Killer Ring",
+            "displayName": new GameText("Dune_Killer|Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4882,7 +4883,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings34", <ItemDetailModel>{
             "internalName": "EquipmentRings34",
-            "displayName": "Magma Killer Ring",
+            "displayName": new GameText("Magma_Killer|Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4893,7 +4894,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings35", <ItemDetailModel>{
             "internalName": "EquipmentRings35",
-            "displayName": "Zero Point Stopwatch",
+            "displayName": new GameText("Zero_Point|Stopwatch"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4904,7 +4905,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings36", <ItemDetailModel>{
             "internalName": "EquipmentRings36",
-            "displayName": "Demented Emperor Opal",
+            "displayName": new GameText("Demented_Emperor|Opal"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4915,7 +4916,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings37", <ItemDetailModel>{
             "internalName": "EquipmentRings37",
-            "displayName": "Spirit Killer Ring",
+            "displayName": new GameText("Spirit_Killer|Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4926,7 +4927,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRings38", <ItemDetailModel>{
             "internalName": "EquipmentRings38",
-            "displayName": "Starstrut Ring",
+            "displayName": new GameText("Starstrut_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 3,
@@ -4937,7 +4938,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat1", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat1",
-            "displayName": "Love Ring",
+            "displayName": new GameText("Love_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 1,
@@ -4948,7 +4949,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat2", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat2",
-            "displayName": "Leafy Ring",
+            "displayName": new GameText("Leafy_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 2,
@@ -4959,7 +4960,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat3", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat3",
-            "displayName": "Wealth Ring",
+            "displayName": new GameText("Wealth_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 3,
@@ -4970,7 +4971,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat4", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat4",
-            "displayName": "Bob Ring",
+            "displayName": new GameText("Bob_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 4,
@@ -4981,7 +4982,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat5", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat5",
-            "displayName": "Bubble Ring",
+            "displayName": new GameText("Bubble_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 5,
@@ -4992,7 +4993,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat6", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat6",
-            "displayName": "Cthulu's Ring",
+            "displayName": new GameText("Cthulu's_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 6,
@@ -5003,7 +5004,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat8", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat8",
-            "displayName": "Lava Sez Buy More Gems",
+            "displayName": new GameText("Lava_Sez|Buy_More_Gems"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 7,
@@ -5014,7 +5015,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat9", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat9",
-            "displayName": "HONK Ring",
+            "displayName": new GameText("HONK_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 8,
@@ -5025,7 +5026,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat10", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat10",
-            "displayName": "Meteorite Ring",
+            "displayName": new GameText("Meteorite_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 9,
@@ -5036,7 +5037,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat11", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat11",
-            "displayName": "Equinox Ring",
+            "displayName": new GameText("Equinox_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 10,
@@ -5047,7 +5048,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat12", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat12",
-            "displayName": "Tournament Ring",
+            "displayName": new GameText("Tournament_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 11,
@@ -5058,7 +5059,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat13", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat13",
-            "displayName": "Bronze Div Ring",
+            "displayName": new GameText("Bronze_Div_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 12,
@@ -5069,7 +5070,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat14", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat14",
-            "displayName": "Silver Div Ring",
+            "displayName": new GameText("Silver_Div_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 13,
@@ -5080,7 +5081,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsChat15", <ItemDetailModel>{
             "internalName": "EquipmentRingsChat15",
-            "displayName": "Gold Div Ring",
+            "displayName": new GameText("Gold_Div_Ring"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aChatRingMTX,
             "ID": 14,
@@ -5091,7 +5092,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape0", <ItemDetailModel>{
             "internalName": "EquipmentCape0",
-            "displayName": "Angel Wings",
+            "displayName": new GameText("Angel_Wings"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 1,
@@ -5102,7 +5103,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape1", <ItemDetailModel>{
             "internalName": "EquipmentCape1",
-            "displayName": "Lava Wings",
+            "displayName": new GameText("Lava_Wings"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 2,
@@ -5113,7 +5114,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape2", <ItemDetailModel>{
             "internalName": "EquipmentCape2",
-            "displayName": "Easter Egg Backpack",
+            "displayName": new GameText("Easter_Egg|Backpack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 3,
@@ -5124,7 +5125,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape3", <ItemDetailModel>{
             "internalName": "EquipmentCape3",
-            "displayName": "Radiant Amarok Backstabber",
+            "displayName": new GameText("Radiant_Amarok|Backstabber"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 4,
@@ -5135,7 +5136,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape4", <ItemDetailModel>{
             "internalName": "EquipmentCape4",
-            "displayName": "Gilded Efaunt Dislodged Tusks",
+            "displayName": new GameText("Gilded_Efaunt|Dislodged_Tusks"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 5,
@@ -5146,7 +5147,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape5", <ItemDetailModel>{
             "internalName": "EquipmentCape5",
-            "displayName": "Blighted Chizoar Shard Cape",
+            "displayName": new GameText("Blighted_Chizoar|Shard_Cape"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 6,
@@ -5157,7 +5158,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape6", <ItemDetailModel>{
             "internalName": "EquipmentCape6",
-            "displayName": "Cascading Scaled Cape of Krieg",
+            "displayName": new GameText("Cascading_Scaled|Cape_of_Krieg"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 7,
@@ -5168,7 +5169,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape7", <ItemDetailModel>{
             "internalName": "EquipmentCape7",
-            "displayName": "Molten Cloak",
+            "displayName": new GameText("Molten_Cloak"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 8,
@@ -5179,7 +5180,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape8", <ItemDetailModel>{
             "internalName": "EquipmentCape8",
-            "displayName": "Giant Rose",
+            "displayName": new GameText("Giant_Rose"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 9,
@@ -5190,7 +5191,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape9", <ItemDetailModel>{
             "internalName": "EquipmentCape9",
-            "displayName": "Giant Violet",
+            "displayName": new GameText("Giant_Violet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 10,
@@ -5201,7 +5202,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape10", <ItemDetailModel>{
             "internalName": "EquipmentCape10",
-            "displayName": "Giant Starflower",
+            "displayName": new GameText("Giant_Starflower"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 11,
@@ -5212,7 +5213,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape11", <ItemDetailModel>{
             "internalName": "EquipmentCape11",
-            "displayName": "Riftwalker Wings",
+            "displayName": new GameText("Riftwalker_Wings"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 12,
@@ -5223,7 +5224,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape12", <ItemDetailModel>{
             "internalName": "EquipmentCape12",
-            "displayName": "Blooming Vine",
+            "displayName": new GameText("Blooming_Vine"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 13,
@@ -5234,7 +5235,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape13", <ItemDetailModel>{
             "internalName": "EquipmentCape13",
-            "displayName": "Eternal Flames of The Divine",
+            "displayName": new GameText("Eternal_Flames_of|The_Divine"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 14,
@@ -5245,7 +5246,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape14", <ItemDetailModel>{
             "internalName": "EquipmentCape14",
-            "displayName": "Phoenix Wings",
+            "displayName": new GameText("Phoenix_Wings"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 15,
@@ -5256,7 +5257,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape15", <ItemDetailModel>{
             "internalName": "EquipmentCape15",
-            "displayName": "Giant Nightshade",
+            "displayName": new GameText("Giant_Nightshade"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 16,
@@ -5267,7 +5268,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape16", <ItemDetailModel>{
             "internalName": "EquipmentCape16",
-            "displayName": "Timeless Watch",
+            "displayName": new GameText("Timeless|Watch"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 17,
@@ -5278,7 +5279,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape17", <ItemDetailModel>{
             "internalName": "EquipmentCape17",
-            "displayName": "Gilded Emperor Wings",
+            "displayName": new GameText("Gilded_Emperor|Wings"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 18,
@@ -5289,7 +5290,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape18", <ItemDetailModel>{
             "internalName": "EquipmentCape18",
-            "displayName": "Chains of the Gilded Vaultguard",
+            "displayName": new GameText("Chains_of_the|Gilded_Vaultguard"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 19,
@@ -5300,7 +5301,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape19", <ItemDetailModel>{
             "internalName": "EquipmentCape19",
-            "displayName": "Dragonroll Mantlepiece",
+            "displayName": new GameText("Dragonroll|Mantlepiece"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 20,
@@ -5311,7 +5312,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape20", <ItemDetailModel>{
             "internalName": "EquipmentCape20",
-            "displayName": "Beeg Egg",
+            "displayName": new GameText("Beeg_Egg"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 21,
@@ -5322,7 +5323,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape21", <ItemDetailModel>{
             "internalName": "EquipmentCape21",
-            "displayName": "Crystal Crescent",
+            "displayName": new GameText("Crystal_Crescent"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 22,
@@ -5333,7 +5334,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentCape22", <ItemDetailModel>{
             "internalName": "EquipmentCape22",
-            "displayName": "Bladed Rucksack",
+            "displayName": new GameText("Bladed_Rucksack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 23,
@@ -5344,7 +5345,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA1", <ItemDetailModel>{
             "internalName": "StampA1",
-            "displayName": "Sword Stamp",
+            "displayName": new GameText("Sword_Stamp"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 0,
@@ -5355,7 +5356,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA2", <ItemDetailModel>{
             "internalName": "StampA2",
-            "displayName": "Heart Stamp",
+            "displayName": new GameText("Heart_Stamp"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1,
@@ -5366,7 +5367,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA3", <ItemDetailModel>{
             "internalName": "StampA3",
-            "displayName": "Mana Stamp",
+            "displayName": new GameText("Mana_Stamp"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2,
@@ -5377,7 +5378,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA4", <ItemDetailModel>{
             "internalName": "StampA4",
-            "displayName": "Tomahawk Stamp",
+            "displayName": new GameText("Tomahawk_Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 3,
@@ -5388,7 +5389,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA5", <ItemDetailModel>{
             "internalName": "StampA5",
-            "displayName": "Target Stamp",
+            "displayName": new GameText("Target_Stamp"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 4,
@@ -5399,7 +5400,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA6", <ItemDetailModel>{
             "internalName": "StampA6",
-            "displayName": "Shield Stamp",
+            "displayName": new GameText("Shield_Stamp"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 5,
@@ -5410,7 +5411,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA7", <ItemDetailModel>{
             "internalName": "StampA7",
-            "displayName": "Longsword Stamp",
+            "displayName": new GameText("Longsword_Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 6,
@@ -5421,7 +5422,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA8", <ItemDetailModel>{
             "internalName": "StampA8",
-            "displayName": "Kapow Stamp",
+            "displayName": new GameText("Kapow_Stamp"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 7,
@@ -5432,7 +5433,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA9", <ItemDetailModel>{
             "internalName": "StampA9",
-            "displayName": "Fist Stamp",
+            "displayName": new GameText("Fist_Stamp"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 8,
@@ -5443,7 +5444,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA10", <ItemDetailModel>{
             "internalName": "StampA10",
-            "displayName": "Battleaxe Stamp",
+            "displayName": new GameText("Battleaxe_Stamp"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 9,
@@ -5454,7 +5455,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA11", <ItemDetailModel>{
             "internalName": "StampA11",
-            "displayName": "Agile Stamp",
+            "displayName": new GameText("Agile_Stamp"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 10,
@@ -5465,7 +5466,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA12", <ItemDetailModel>{
             "internalName": "StampA12",
-            "displayName": "Vitality Stamp",
+            "displayName": new GameText("Vitality_Stamp"),
             "sellPrice": 8000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 11,
@@ -5476,7 +5477,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA13", <ItemDetailModel>{
             "internalName": "StampA13",
-            "displayName": "Book Stamp",
+            "displayName": new GameText("Book_Stamp"),
             "sellPrice": 8000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 12,
@@ -5487,7 +5488,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA14", <ItemDetailModel>{
             "internalName": "StampA14",
-            "displayName": "Manamoar Stamp",
+            "displayName": new GameText("Manamoar_Stamp"),
             "sellPrice": 8000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 13,
@@ -5498,7 +5499,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA15", <ItemDetailModel>{
             "internalName": "StampA15",
-            "displayName": "Clover Stamp",
+            "displayName": new GameText("Clover_Stamp"),
             "sellPrice": 12000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 14,
@@ -5509,7 +5510,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA16", <ItemDetailModel>{
             "internalName": "StampA16",
-            "displayName": "Scimitar Stamp",
+            "displayName": new GameText("Scimitar_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 15,
@@ -5520,7 +5521,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA17", <ItemDetailModel>{
             "internalName": "StampA17",
-            "displayName": "Bullseye Stamp",
+            "displayName": new GameText("Bullseye_Stamp"),
             "sellPrice": 12500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 16,
@@ -5531,7 +5532,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA18", <ItemDetailModel>{
             "internalName": "StampA18",
-            "displayName": "Feather Stamp",
+            "displayName": new GameText("Feather_Stamp"),
             "sellPrice": 6000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 17,
@@ -5542,7 +5543,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA19", <ItemDetailModel>{
             "internalName": "StampA19",
-            "displayName": "Polearm Stamp",
+            "displayName": new GameText("Polearm_Stamp"),
             "sellPrice": 7500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 18,
@@ -5553,7 +5554,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA20", <ItemDetailModel>{
             "internalName": "StampA20",
-            "displayName": "Violence Stamp",
+            "displayName": new GameText("Violence_Stamp"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 19,
@@ -5564,7 +5565,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA21", <ItemDetailModel>{
             "internalName": "StampA21",
-            "displayName": "Buckler Stamp",
+            "displayName": new GameText("Buckler_Stamp"),
             "sellPrice": 12000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 20,
@@ -5575,7 +5576,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA22", <ItemDetailModel>{
             "internalName": "StampA22",
-            "displayName": "Hermes Stamp",
+            "displayName": new GameText("Hermes_Stamp"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 21,
@@ -5586,7 +5587,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA23", <ItemDetailModel>{
             "internalName": "StampA23",
-            "displayName": "Sukka Foo",
+            "displayName": new GameText("Sukka_Foo"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 22,
@@ -5597,7 +5598,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA24", <ItemDetailModel>{
             "internalName": "StampA24",
-            "displayName": "Arcane Stamp",
+            "displayName": new GameText("Arcane_Stamp"),
             "sellPrice": 6000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 23,
@@ -5608,7 +5609,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA25", <ItemDetailModel>{
             "internalName": "StampA25",
-            "displayName": "Avast Yar Stamp",
+            "displayName": new GameText("Avast_Yar_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 24,
@@ -5619,7 +5620,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA26", <ItemDetailModel>{
             "internalName": "StampA26",
-            "displayName": "Steve Sword",
+            "displayName": new GameText("Steve_Sword"),
             "sellPrice": 50000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 25,
@@ -5630,7 +5631,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA27", <ItemDetailModel>{
             "internalName": "StampA27",
-            "displayName": "Blover Stamp",
+            "displayName": new GameText("Blover_Stamp"),
             "sellPrice": 12500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 26,
@@ -5641,7 +5642,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA28", <ItemDetailModel>{
             "internalName": "StampA28",
-            "displayName": "Stat Graph Stamp",
+            "displayName": new GameText("Stat_Graph_Stamp"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 27,
@@ -5652,7 +5653,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA29", <ItemDetailModel>{
             "internalName": "StampA29",
-            "displayName": "Gilded Axe Stamp",
+            "displayName": new GameText("Gilded_Axe_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 28,
@@ -5663,7 +5664,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA30", <ItemDetailModel>{
             "internalName": "StampA30",
-            "displayName": "Diamond Axe Stamp",
+            "displayName": new GameText("Diamond_Axe_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 29,
@@ -5674,7 +5675,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA31", <ItemDetailModel>{
             "internalName": "StampA31",
-            "displayName": "Tripleshot Stamp",
+            "displayName": new GameText("Tripleshot_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 30,
@@ -5685,7 +5686,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA32", <ItemDetailModel>{
             "internalName": "StampA32",
-            "displayName": "Blackheart Stamp",
+            "displayName": new GameText("Blackheart_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 31,
@@ -5696,7 +5697,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA33", <ItemDetailModel>{
             "internalName": "StampA33",
-            "displayName": "Maxo Slappo Stamp",
+            "displayName": new GameText("Maxo_Slappo_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 32,
@@ -5707,7 +5708,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA34", <ItemDetailModel>{
             "internalName": "StampA34",
-            "displayName": "Sashe Sidestamp",
+            "displayName": new GameText("Sashe_Sidestamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 33,
@@ -5718,7 +5719,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA35", <ItemDetailModel>{
             "internalName": "StampA35",
-            "displayName": "Intellectostampo",
+            "displayName": new GameText("Intellectostampo"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 34,
@@ -5729,7 +5730,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA36", <ItemDetailModel>{
             "internalName": "StampA36",
-            "displayName": "Conjocharmo Stamp",
+            "displayName": new GameText("Conjocharmo_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 35,
@@ -5740,7 +5741,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA37", <ItemDetailModel>{
             "internalName": "StampA37",
-            "displayName": "Dementia Sword Stamp",
+            "displayName": new GameText("Dementia_Sword|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 36,
@@ -5751,7 +5752,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA38", <ItemDetailModel>{
             "internalName": "StampA38",
-            "displayName": "Golden Sixes Stamp",
+            "displayName": new GameText("Golden_Sixes|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 37,
@@ -5762,7 +5763,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA39", <ItemDetailModel>{
             "internalName": "StampA39",
-            "displayName": "Stat Wallstreet Stamp",
+            "displayName": new GameText("Stat_Wallstreet|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 38,
@@ -5773,7 +5774,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA40", <ItemDetailModel>{
             "internalName": "StampA40",
-            "displayName": "Void Sword Stamp",
+            "displayName": new GameText("Void_Sword|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 39,
@@ -5784,7 +5785,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA41", <ItemDetailModel>{
             "internalName": "StampA41",
-            "displayName": "Void Axe Stamp",
+            "displayName": new GameText("Void_Axe|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 40,
@@ -5795,7 +5796,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA42", <ItemDetailModel>{
             "internalName": "StampA42",
-            "displayName": "Captalist Stats Stamp",
+            "displayName": new GameText("Captalist_Stats|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 41,
@@ -5806,7 +5807,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA43", <ItemDetailModel>{
             "internalName": "StampA43",
-            "displayName": "Splosion Stamp",
+            "displayName": new GameText("Splosion_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 42,
@@ -5817,7 +5818,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampA44", <ItemDetailModel>{
             "internalName": "StampA44",
-            "displayName": "Gud EXP Stamp",
+            "displayName": new GameText("Gud_EXP|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 43,
@@ -5828,7 +5829,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB1", <ItemDetailModel>{
             "internalName": "StampB1",
-            "displayName": "Pickaxe Stamp",
+            "displayName": new GameText("Pickaxe_Stamp"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1000,
@@ -5839,7 +5840,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB2", <ItemDetailModel>{
             "internalName": "StampB2",
-            "displayName": "Hatchet Stamp",
+            "displayName": new GameText("Hatchet_Stamp"),
             "sellPrice": 1200,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1001,
@@ -5850,7 +5851,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB3", <ItemDetailModel>{
             "internalName": "StampB3",
-            "displayName": "Anvil Zoomer Stamp",
+            "displayName": new GameText("Anvil_Zoomer|Stamp"),
             "sellPrice": 800,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1002,
@@ -5861,7 +5862,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB4", <ItemDetailModel>{
             "internalName": "StampB4",
-            "displayName": "Lil' Mining Baggy Stamp",
+            "displayName": new GameText("Lil'_Mining_Baggy|Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1003,
@@ -5872,7 +5873,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB5", <ItemDetailModel>{
             "internalName": "StampB5",
-            "displayName": "Twin Ores Stamp",
+            "displayName": new GameText("Twin_Ores_Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1004,
@@ -5883,7 +5884,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB6", <ItemDetailModel>{
             "internalName": "StampB6",
-            "displayName": "Choppin' Bag Stamp",
+            "displayName": new GameText("Choppin'_Bag|Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1005,
@@ -5894,7 +5895,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB7", <ItemDetailModel>{
             "internalName": "StampB7",
-            "displayName": "Duplogs Stamp",
+            "displayName": new GameText("Duplogs_Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1006,
@@ -5905,7 +5906,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB8", <ItemDetailModel>{
             "internalName": "StampB8",
-            "displayName": "Matty Bag Stamp",
+            "displayName": new GameText("Matty_Bag_Stamp"),
             "sellPrice": 6700,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1007,
@@ -5916,7 +5917,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB9", <ItemDetailModel>{
             "internalName": "StampB9",
-            "displayName": "Smart Dirt Stamp",
+            "displayName": new GameText("Smart_Dirt_Stamp"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1008,
@@ -5927,7 +5928,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB10", <ItemDetailModel>{
             "internalName": "StampB10",
-            "displayName": "Cool Diggy Tool Stamp",
+            "displayName": new GameText("Cool_Diggy_Tool|Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1009,
@@ -5938,7 +5939,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB11", <ItemDetailModel>{
             "internalName": "StampB11",
-            "displayName": "High IQ Lumber Stamp",
+            "displayName": new GameText("High_IQ_Lumber|Stamp"),
             "sellPrice": 1800,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1010,
@@ -5949,7 +5950,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB12", <ItemDetailModel>{
             "internalName": "StampB12",
-            "displayName": "Swag Swingy Tool Stamp",
+            "displayName": new GameText("Swag_Swingy_Tool|Stamp"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1011,
@@ -5960,7 +5961,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB13", <ItemDetailModel>{
             "internalName": "StampB13",
-            "displayName": "Alch Go Brrr Stamp",
+            "displayName": new GameText("Alch_Go_Brrr|Stamp"),
             "sellPrice": 2000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1012,
@@ -5971,7 +5972,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB14", <ItemDetailModel>{
             "internalName": "StampB14",
-            "displayName": "Brainstew Stamps",
+            "displayName": new GameText("Brainstew_Stamps"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1013,
@@ -5982,7 +5983,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB15", <ItemDetailModel>{
             "internalName": "StampB15",
-            "displayName": "Drippy Drop Stamp",
+            "displayName": new GameText("Drippy_Drop_Stamp"),
             "sellPrice": 2000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1014,
@@ -5993,7 +5994,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB16", <ItemDetailModel>{
             "internalName": "StampB16",
-            "displayName": "Droplots Stamp",
+            "displayName": new GameText("Droplots_Stamp"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1015,
@@ -6004,7 +6005,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB17", <ItemDetailModel>{
             "internalName": "StampB17",
-            "displayName": "Fishing Rod Stamp",
+            "displayName": new GameText("Fishing_Rod_Stamp"),
             "sellPrice": 2000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1016,
@@ -6015,7 +6016,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB18", <ItemDetailModel>{
             "internalName": "StampB18",
-            "displayName": "Fishhead Stamp",
+            "displayName": new GameText("Fishhead_Stamp"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1017,
@@ -6026,7 +6027,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB19", <ItemDetailModel>{
             "internalName": "StampB19",
-            "displayName": "Catch Net Stamp",
+            "displayName": new GameText("Catch_Net_Stamp"),
             "sellPrice": 2000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1018,
@@ -6037,7 +6038,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB20", <ItemDetailModel>{
             "internalName": "StampB20",
-            "displayName": "Fly Intel Stamp",
+            "displayName": new GameText("Fly_Intel_Stamp"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1019,
@@ -6048,7 +6049,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB21", <ItemDetailModel>{
             "internalName": "StampB21",
-            "displayName": "Bag o Heads Stamp",
+            "displayName": new GameText("Bag_o_Heads_Stamp"),
             "sellPrice": 2000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1020,
@@ -6059,7 +6060,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB22", <ItemDetailModel>{
             "internalName": "StampB22",
-            "displayName": "Holy Mackerel Stamp",
+            "displayName": new GameText("Holy_Mackerel|Stamp"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1021,
@@ -6070,7 +6071,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB23", <ItemDetailModel>{
             "internalName": "StampB23",
-            "displayName": "Bugsack Stamp",
+            "displayName": new GameText("Bugsack_Stamp"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1022,
@@ -6081,7 +6082,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB24", <ItemDetailModel>{
             "internalName": "StampB24",
-            "displayName": "Buzz Buzz Stamp",
+            "displayName": new GameText("Buzz_Buzz_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1023,
@@ -6092,7 +6093,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB25", <ItemDetailModel>{
             "internalName": "StampB25",
-            "displayName": "Hidey Box Stamp",
+            "displayName": new GameText("Hidey_Box_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1024,
@@ -6103,7 +6104,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB26", <ItemDetailModel>{
             "internalName": "StampB26",
-            "displayName": "Purp Froge Stamp",
+            "displayName": new GameText("Purp_Froge_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1025,
@@ -6114,7 +6115,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB27", <ItemDetailModel>{
             "internalName": "StampB27",
-            "displayName": "Spikemouth Stamp",
+            "displayName": new GameText("Spikemouth_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1026,
@@ -6125,7 +6126,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB28", <ItemDetailModel>{
             "internalName": "StampB28",
-            "displayName": "Shiny Crab Stamp",
+            "displayName": new GameText("Shiny_Crab_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1027,
@@ -6136,7 +6137,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB29", <ItemDetailModel>{
             "internalName": "StampB29",
-            "displayName": "Gear Stamp",
+            "displayName": new GameText("Gear_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1028,
@@ -6147,7 +6148,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB30", <ItemDetailModel>{
             "internalName": "StampB30",
-            "displayName": "Stample Stamp",
+            "displayName": new GameText("Stample_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1029,
@@ -6158,7 +6159,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB31", <ItemDetailModel>{
             "internalName": "StampB31",
-            "displayName": "Saw Stamp",
+            "displayName": new GameText("Saw_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1030,
@@ -6169,7 +6170,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB32", <ItemDetailModel>{
             "internalName": "StampB32",
-            "displayName": "Amplestample Stamp",
+            "displayName": new GameText("Amplestample_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1031,
@@ -6180,7 +6181,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB33", <ItemDetailModel>{
             "internalName": "StampB33",
-            "displayName": "SpoOoky Stamp",
+            "displayName": new GameText("SpoOoky_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1032,
@@ -6191,7 +6192,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB34", <ItemDetailModel>{
             "internalName": "StampB34",
-            "displayName": "Flowin Stamp",
+            "displayName": new GameText("Flowin_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1033,
@@ -6202,7 +6203,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB35", <ItemDetailModel>{
             "internalName": "StampB35",
-            "displayName": "Prayday Stamp",
+            "displayName": new GameText("Prayday_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1034,
@@ -6213,7 +6214,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB36", <ItemDetailModel>{
             "internalName": "StampB36",
-            "displayName": "Banked Pts Stamp",
+            "displayName": new GameText("Banked_Pts_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1035,
@@ -6224,7 +6225,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB37", <ItemDetailModel>{
             "internalName": "StampB37",
-            "displayName": "Cooked Meal Stamp",
+            "displayName": new GameText("Cooked_Meal_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1036,
@@ -6235,7 +6236,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB38", <ItemDetailModel>{
             "internalName": "StampB38",
-            "displayName": "Spice Stamp",
+            "displayName": new GameText("Spice_Stamp"),
             "sellPrice": 50000000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1037,
@@ -6246,7 +6247,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB39", <ItemDetailModel>{
             "internalName": "StampB39",
-            "displayName": "Ladle Stamp",
+            "displayName": new GameText("Ladle_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1038,
@@ -6257,7 +6258,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB40", <ItemDetailModel>{
             "internalName": "StampB40",
-            "displayName": "Nest Eggs Stamp",
+            "displayName": new GameText("Nest_Eggs_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1039,
@@ -6268,7 +6269,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB41", <ItemDetailModel>{
             "internalName": "StampB41",
-            "displayName": "Egg Stamp",
+            "displayName": new GameText("Egg_Stamp"),
             "sellPrice": 10000000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1040,
@@ -6279,7 +6280,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB42", <ItemDetailModel>{
             "internalName": "StampB42",
-            "displayName": "Lab Tube Stamp",
+            "displayName": new GameText("Lab_Tube_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1041,
@@ -6290,7 +6291,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB43", <ItemDetailModel>{
             "internalName": "StampB43",
-            "displayName": "Sailboat Stamp",
+            "displayName": new GameText("Sailboat_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1042,
@@ -6301,7 +6302,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB44", <ItemDetailModel>{
             "internalName": "StampB44",
-            "displayName": "Gamejoy Stamp",
+            "displayName": new GameText("Gamejoy_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1043,
@@ -6312,7 +6313,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB45", <ItemDetailModel>{
             "internalName": "StampB45",
-            "displayName": "Divine Stamp",
+            "displayName": new GameText("Divine_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1044,
@@ -6323,7 +6324,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB46", <ItemDetailModel>{
             "internalName": "StampB46",
-            "displayName": "Multitool Stamp",
+            "displayName": new GameText("Multitool_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1045,
@@ -6334,7 +6335,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB47", <ItemDetailModel>{
             "internalName": "StampB47",
-            "displayName": "Skelefish Stamp",
+            "displayName": new GameText("Skelefish_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1046,
@@ -6345,7 +6346,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB48", <ItemDetailModel>{
             "internalName": "StampB48",
-            "displayName": "Crop Evo Stamp",
+            "displayName": new GameText("Crop_Evo_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1047,
@@ -6356,7 +6357,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB49", <ItemDetailModel>{
             "internalName": "StampB49",
-            "displayName": "Sneaky Peeky Stamp",
+            "displayName": new GameText("Sneaky_Peeky|Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1048,
@@ -6367,7 +6368,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB50", <ItemDetailModel>{
             "internalName": "StampB50",
-            "displayName": "Jade Mint Stamp",
+            "displayName": new GameText("Jade_Mint|Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1049,
@@ -6378,7 +6379,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB51", <ItemDetailModel>{
             "internalName": "StampB51",
-            "displayName": "Summoner Stone Stamp",
+            "displayName": new GameText("Summoner_Stone|Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1050,
@@ -6389,7 +6390,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB52", <ItemDetailModel>{
             "internalName": "StampB52",
-            "displayName": "White Essence Stamp",
+            "displayName": new GameText("White_Essence|Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1051,
@@ -6400,7 +6401,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB53", <ItemDetailModel>{
             "internalName": "StampB53",
-            "displayName": "Triad Essence Stamp",
+            "displayName": new GameText("Triad_Essence|Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1052,
@@ -6411,7 +6412,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB54", <ItemDetailModel>{
             "internalName": "StampB54",
-            "displayName": "Dark Triad Essence Stamp",
+            "displayName": new GameText("Dark_Triad|Essence_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1053,
@@ -6422,7 +6423,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB55", <ItemDetailModel>{
             "internalName": "StampB55",
-            "displayName": "Amber Stamp",
+            "displayName": new GameText("Amber_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1054,
@@ -6433,7 +6434,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB56", <ItemDetailModel>{
             "internalName": "StampB56",
-            "displayName": "Little Rock Stamp",
+            "displayName": new GameText("Little_Rock|Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1055,
@@ -6444,7 +6445,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampB57", <ItemDetailModel>{
             "internalName": "StampB57",
-            "displayName": "Hardhat Stamp",
+            "displayName": new GameText("Hardhat_Stamp"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 1056,
@@ -6455,7 +6456,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC1", <ItemDetailModel>{
             "internalName": "StampC1",
-            "displayName": "Questin Stamp",
+            "displayName": new GameText("Questin_Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2000,
@@ -6466,7 +6467,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC2", <ItemDetailModel>{
             "internalName": "StampC2",
-            "displayName": "Mason Jar Stamp",
+            "displayName": new GameText("Mason_Jar_Stamp"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2001,
@@ -6477,7 +6478,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC3", <ItemDetailModel>{
             "internalName": "StampC3",
-            "displayName": "Crystallin",
+            "displayName": new GameText("Crystallin"),
             "sellPrice": 2000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2002,
@@ -6488,7 +6489,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC4", <ItemDetailModel>{
             "internalName": "StampC4",
-            "displayName": "Arcade Ball Stamp",
+            "displayName": new GameText("Arcade_Ball_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2003,
@@ -6499,7 +6500,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC5", <ItemDetailModel>{
             "internalName": "StampC5",
-            "displayName": "Gold Ball Stamp",
+            "displayName": new GameText("Gold_Ball_Stamp"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2004,
@@ -6510,7 +6511,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC6", <ItemDetailModel>{
             "internalName": "StampC6",
-            "displayName": "Potion Stamp",
+            "displayName": new GameText("Potion_Stamp"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2005,
@@ -6521,7 +6522,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC7", <ItemDetailModel>{
             "internalName": "StampC7",
-            "displayName": "Golden Apple Stamp",
+            "displayName": new GameText("Golden_Apple|Stamp"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2006,
@@ -6532,7 +6533,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC8", <ItemDetailModel>{
             "internalName": "StampC8",
-            "displayName": "Ball Timer Stamp",
+            "displayName": new GameText("Ball_Timer_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2007,
@@ -6543,7 +6544,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC9", <ItemDetailModel>{
             "internalName": "StampC9",
-            "displayName": "Card Stamp",
+            "displayName": new GameText("Card_Stamp"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2008,
@@ -6554,7 +6555,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC10", <ItemDetailModel>{
             "internalName": "StampC10",
-            "displayName": "Forge Stamp",
+            "displayName": new GameText("Forge_Stamp"),
             "sellPrice": 1000000000000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2009,
@@ -6565,7 +6566,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC11", <ItemDetailModel>{
             "internalName": "StampC11",
-            "displayName": "Vendor Stamp",
+            "displayName": new GameText("Vendor_Stamp"),
             "sellPrice": 100000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2010,
@@ -6576,7 +6577,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC12", <ItemDetailModel>{
             "internalName": "StampC12",
-            "displayName": "Sigil Stamp",
+            "displayName": new GameText("Sigil_Stamp"),
             "sellPrice": 700000000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2011,
@@ -6587,7 +6588,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC13", <ItemDetailModel>{
             "internalName": "StampC13",
-            "displayName": "Talent I Stamp",
+            "displayName": new GameText("Talent_I_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2012,
@@ -6598,7 +6599,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC14", <ItemDetailModel>{
             "internalName": "StampC14",
-            "displayName": "Talent II Stamp",
+            "displayName": new GameText("Talent_II_Stamp"),
             "sellPrice": 12000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2013,
@@ -6609,7 +6610,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC15", <ItemDetailModel>{
             "internalName": "StampC15",
-            "displayName": "Talent III Stamp",
+            "displayName": new GameText("Talent_III_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2014,
@@ -6620,7 +6621,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC16", <ItemDetailModel>{
             "internalName": "StampC16",
-            "displayName": "Talent IV Stamp",
+            "displayName": new GameText("Talent_IV_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2015,
@@ -6631,7 +6632,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC17", <ItemDetailModel>{
             "internalName": "StampC17",
-            "displayName": "Talent V Stamp",
+            "displayName": new GameText("Talent_V_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2016,
@@ -6642,7 +6643,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC18", <ItemDetailModel>{
             "internalName": "StampC18",
-            "displayName": "Talent S Stamp",
+            "displayName": new GameText("Talent_S_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2017,
@@ -6653,7 +6654,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC19", <ItemDetailModel>{
             "internalName": "StampC19",
-            "displayName": "Multikill Stamp",
+            "displayName": new GameText("Multikill_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2018,
@@ -6664,7 +6665,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC20", <ItemDetailModel>{
             "internalName": "StampC20",
-            "displayName": "Biblio Stamp",
+            "displayName": new GameText("Biblio_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2019,
@@ -6675,7 +6676,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC21", <ItemDetailModel>{
             "internalName": "StampC21",
-            "displayName": "DNA Stamp",
+            "displayName": new GameText("DNA_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2020,
@@ -6686,7 +6687,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC22", <ItemDetailModel>{
             "internalName": "StampC22",
-            "displayName": "Refinery Stamp",
+            "displayName": new GameText("Refinery_Stamp"),
             "sellPrice": 30000000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2021,
@@ -6697,7 +6698,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC23", <ItemDetailModel>{
             "internalName": "StampC23",
-            "displayName": "Atomic Stamp",
+            "displayName": new GameText("Atomic_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2022,
@@ -6708,7 +6709,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC24", <ItemDetailModel>{
             "internalName": "StampC24",
-            "displayName": "Cavern Resource Stamp",
+            "displayName": new GameText("Cavern_Resource|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2023,
@@ -6719,7 +6720,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC25", <ItemDetailModel>{
             "internalName": "StampC25",
-            "displayName": "Study Hall Stamp",
+            "displayName": new GameText("Study_Hall|Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2024,
@@ -6730,7 +6731,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC26", <ItemDetailModel>{
             "internalName": "StampC26",
-            "displayName": "Kruker Stamp",
+            "displayName": new GameText("Kruker_Stamp"),
             "sellPrice": 10000000000000000000,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2025,
@@ -6741,7 +6742,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StampC27", <ItemDetailModel>{
             "internalName": "StampC27",
-            "displayName": "Corale Stamp",
+            "displayName": new GameText("Corale_Stamp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStamp,
             "ID": 2026,
@@ -6752,7 +6753,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneWe", <ItemDetailModel>{
             "internalName": "StoneWe",
-            "displayName": "Easter Weapon Stone",
+            "displayName": new GameText("Easter_Weapon|Stone"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6763,7 +6764,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneWeb", <ItemDetailModel>{
             "internalName": "StoneWeb",
-            "displayName": "Summer Weapon Stone",
+            "displayName": new GameText("Summer_Weapon|Stone"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6774,7 +6775,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW1", <ItemDetailModel>{
             "internalName": "StoneW1",
-            "displayName": "Weapon Upgrade Stone I",
+            "displayName": new GameText("Weapon_Upgrade|Stone_I"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6785,7 +6786,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW2", <ItemDetailModel>{
             "internalName": "StoneW2",
-            "displayName": "Weapon Upgrade Stone II",
+            "displayName": new GameText("Weapon_Upgrade|Stone_II"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6796,7 +6797,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW3", <ItemDetailModel>{
             "internalName": "StoneW3",
-            "displayName": "Weapon Upgrade Stone III",
+            "displayName": new GameText("Weapon_Upgrade|Stone_III"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6807,7 +6808,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW3b", <ItemDetailModel>{
             "internalName": "StoneW3b",
-            "displayName": "Weapon Upgrade Stone C",
+            "displayName": new GameText("Weapon_Upgrade|Stone_C"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6818,7 +6819,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW6", <ItemDetailModel>{
             "internalName": "StoneW6",
-            "displayName": "Warped Weapon Upgrade Stone",
+            "displayName": new GameText("Warped_Weapon|Upgrade_Stone"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6829,7 +6830,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW4", <ItemDetailModel>{
             "internalName": "StoneW4",
-            "displayName": "Weapon Upgrade Stone IV",
+            "displayName": new GameText("Weapon_Upgrade|Stone_IV"),
             "sellPrice": 600000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6840,7 +6841,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW5", <ItemDetailModel>{
             "internalName": "StoneW5",
-            "displayName": "Weapon Upgrade Stone V",
+            "displayName": new GameText("Weapon_Upgrade|Stone_V"),
             "sellPrice": 6000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6851,7 +6852,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW7", <ItemDetailModel>{
             "internalName": "StoneW7",
-            "displayName": "Weapon Upgrade Stone SK",
+            "displayName": new GameText("Weapon_Upgrade|Stone_SK"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6862,7 +6863,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW8", <ItemDetailModel>{
             "internalName": "StoneW8",
-            "displayName": "Weapon Upgrade Stone VI",
+            "displayName": new GameText("Weapon_Upgrade|Stone_VI"),
             "sellPrice": 600000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6873,7 +6874,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneW9", <ItemDetailModel>{
             "internalName": "StoneW9",
-            "displayName": "Weapon Upgrade Stone VII",
+            "displayName": new GameText("Weapon_Upgrade|Stone_VII"),
             "sellPrice": 6000000000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 0,
@@ -6884,7 +6885,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneAe", <ItemDetailModel>{
             "internalName": "StoneAe",
-            "displayName": "Easter Armor Stone",
+            "displayName": new GameText("Easter_Armor|Stone"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6895,7 +6896,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneAeB", <ItemDetailModel>{
             "internalName": "StoneAeB",
-            "displayName": "Summer Armor Stone",
+            "displayName": new GameText("Summer_Armor|Stone"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6906,7 +6907,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA1", <ItemDetailModel>{
             "internalName": "StoneA1",
-            "displayName": "Armor Upgrade Stone I",
+            "displayName": new GameText("Armor_Upgrade|Stone_I"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6917,7 +6918,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA1b", <ItemDetailModel>{
             "internalName": "StoneA1b",
-            "displayName": "Armor Upgrade Stone G",
+            "displayName": new GameText("Armor_Upgrade|Stone_G"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6928,7 +6929,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA2", <ItemDetailModel>{
             "internalName": "StoneA2",
-            "displayName": "Armor Upgrade Stone II",
+            "displayName": new GameText("Armor_Upgrade|Stone_II"),
             "sellPrice": 850,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6939,7 +6940,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA2b", <ItemDetailModel>{
             "internalName": "StoneA2b",
-            "displayName": "Armor Upgrade Stone B",
+            "displayName": new GameText("Armor_Upgrade|Stone_B"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6950,7 +6951,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA3", <ItemDetailModel>{
             "internalName": "StoneA3",
-            "displayName": "Armor Upgrade Stone III",
+            "displayName": new GameText("Armor_Upgrade|Stone_III"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6961,7 +6962,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA3b", <ItemDetailModel>{
             "internalName": "StoneA3b",
-            "displayName": "Armor Upgrade Stone C",
+            "displayName": new GameText("Armor_Upgrade|Stone_C"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6972,7 +6973,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA4", <ItemDetailModel>{
             "internalName": "StoneA4",
-            "displayName": "Armor Upgrade Stone IV",
+            "displayName": new GameText("Armor_Upgrade|Stone_IV"),
             "sellPrice": 450000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6983,7 +6984,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA5", <ItemDetailModel>{
             "internalName": "StoneA5",
-            "displayName": "Armor Upgrade Stone V",
+            "displayName": new GameText("Armor_Upgrade|Stone_V"),
             "sellPrice": 3000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -6994,7 +6995,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA6", <ItemDetailModel>{
             "internalName": "StoneA6",
-            "displayName": "Armor Upgrade Stone SK",
+            "displayName": new GameText("Armor_Upgrade|Stone_SK"),
             "sellPrice": 30000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -7005,7 +7006,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA7", <ItemDetailModel>{
             "internalName": "StoneA7",
-            "displayName": "Armor Upgrade Stone VI",
+            "displayName": new GameText("Armor_Upgrade|Stone_VI"),
             "sellPrice": 45000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -7016,7 +7017,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneA8", <ItemDetailModel>{
             "internalName": "StoneA8",
-            "displayName": "Armor Upgrade Stone VII",
+            "displayName": new GameText("Armor_Upgrade|Stone_VII"),
             "sellPrice": 6000000000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -7027,7 +7028,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneTe", <ItemDetailModel>{
             "internalName": "StoneTe",
-            "displayName": "Easter Tool Upgrade Stone",
+            "displayName": new GameText("Easter_Tool|Upgrade_Stone"),
             "sellPrice": 110,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7038,7 +7039,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT1", <ItemDetailModel>{
             "internalName": "StoneT1",
-            "displayName": "Tool Upgrade Stone I",
+            "displayName": new GameText("Tool_Upgrade|Stone_I"),
             "sellPrice": 110,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7049,7 +7050,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT1e", <ItemDetailModel>{
             "internalName": "StoneT1e",
-            "displayName": "Giftmas Tool Upgrade Stone",
+            "displayName": new GameText("Giftmas_Tool|Upgrade_Stone"),
             "sellPrice": 110,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7060,7 +7061,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT1eb", <ItemDetailModel>{
             "internalName": "StoneT1eb",
-            "displayName": "Summer Tool Upgrade Stone",
+            "displayName": new GameText("Summer_Tool|Upgrade_Stone"),
             "sellPrice": 110,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7071,7 +7072,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT2", <ItemDetailModel>{
             "internalName": "StoneT2",
-            "displayName": "Tool Upgrade Stone II",
+            "displayName": new GameText("Tool_Upgrade|Stone_II"),
             "sellPrice": 1250,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7082,7 +7083,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT3", <ItemDetailModel>{
             "internalName": "StoneT3",
-            "displayName": "Tool Upgrade Stone III",
+            "displayName": new GameText("Tool_Upgrade|Stone_III"),
             "sellPrice": 20000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7093,7 +7094,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT4", <ItemDetailModel>{
             "internalName": "StoneT4",
-            "displayName": "Tool Upgrade Stone IV",
+            "displayName": new GameText("Tool_Upgrade|Stone_IV"),
             "sellPrice": 550000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7104,7 +7105,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT5", <ItemDetailModel>{
             "internalName": "StoneT5",
-            "displayName": "Tool Upgrade Stone V",
+            "displayName": new GameText("Tool_Upgrade|Stone_V"),
             "sellPrice": 4000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7115,7 +7116,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT6", <ItemDetailModel>{
             "internalName": "StoneT6",
-            "displayName": "Tool Upgrade Stone SK",
+            "displayName": new GameText("Tool_Upgrade|Stone_SK"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7126,7 +7127,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT7", <ItemDetailModel>{
             "internalName": "StoneT7",
-            "displayName": "Tool Upgrade Stone VI",
+            "displayName": new GameText("Tool_Upgrade|Stone_VI"),
             "sellPrice": 30000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7137,7 +7138,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneT8", <ItemDetailModel>{
             "internalName": "StoneT8",
-            "displayName": "Tool Upgrade Stone VII",
+            "displayName": new GameText("Tool_Upgrade|Stone_VII"),
             "sellPrice": 6000000000000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 2,
@@ -7148,7 +7149,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneHelm1", <ItemDetailModel>{
             "internalName": "StoneHelm1",
-            "displayName": "Helmet Upgrade Stone I",
+            "displayName": new GameText("Helmet_Upgrade|Stone_I"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.dStone,
             "ID": 1,
@@ -7159,7 +7160,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneHelm6", <ItemDetailModel>{
             "internalName": "StoneHelm6",
-            "displayName": "Warped Helmet Upgrade Stone",
+            "displayName": new GameText("Warped_Helmet|Upgrade_Stone"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 4,
@@ -7170,7 +7171,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneHelm1b", <ItemDetailModel>{
             "internalName": "StoneHelm1b",
-            "displayName": "Giftmas Helmet Upgrade Stone",
+            "displayName": new GameText("Giftmas_Helmet|Upgrade_Stone"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 4,
@@ -7181,7 +7182,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneHelm7", <ItemDetailModel>{
             "internalName": "StoneHelm7",
-            "displayName": "Helmet Upgrade Stone SK",
+            "displayName": new GameText("Helmet_Upgrade|Stone_SK"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.dStone,
             "ID": 4,
@@ -7192,7 +7193,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneZ1", <ItemDetailModel>{
             "internalName": "StoneZ1",
-            "displayName": "Mystery Upgrade Stone I",
+            "displayName": new GameText("Mystery_Upgrade|Stone_I"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.dStone,
             "ID": 5,
@@ -7203,7 +7204,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneZ2", <ItemDetailModel>{
             "internalName": "StoneZ2",
-            "displayName": "Mystery Upgrade Stone II",
+            "displayName": new GameText("Mystery_Upgrade|Stone_II"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.dStone,
             "ID": 5,
@@ -7214,7 +7215,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneZ3", <ItemDetailModel>{
             "internalName": "StoneZ3",
-            "displayName": "Mystery Upgrade Stone III",
+            "displayName": new GameText("Mystery_Upgrade|Stone_III"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.dStone,
             "ID": 5,
@@ -7225,7 +7226,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneZ4", <ItemDetailModel>{
             "internalName": "StoneZ4",
-            "displayName": "Mystery Upgrade Stone IV",
+            "displayName": new GameText("Mystery_Upgrade|Stone_IV"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.dStone,
             "ID": 5,
@@ -7236,7 +7237,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StonePremSTR", <ItemDetailModel>{
             "internalName": "StonePremSTR",
-            "displayName": "Premium STR Stone",
+            "displayName": new GameText("Premium_STR|Stone"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.dStone,
             "ID": 6,
@@ -7247,7 +7248,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StonePremAGI", <ItemDetailModel>{
             "internalName": "StonePremAGI",
-            "displayName": "Premium AGI Stone",
+            "displayName": new GameText("Premium_AGI|Stone"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.dStone,
             "ID": 6,
@@ -7258,7 +7259,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StonePremWIS", <ItemDetailModel>{
             "internalName": "StonePremWIS",
-            "displayName": "Premium WIS Stone",
+            "displayName": new GameText("Premium_WIS|Stone"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.dStone,
             "ID": 6,
@@ -7269,7 +7270,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StonePremLUK", <ItemDetailModel>{
             "internalName": "StonePremLUK",
-            "displayName": "Premium LUK Stone",
+            "displayName": new GameText("Premium_LUK|Stone"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.dStone,
             "ID": 6,
@@ -7280,7 +7281,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("IceMountains2", <ItemDetailModel>{
             "internalName": "IceMountains2",
-            "displayName": "Ice A La Crem",
+            "displayName": new GameText("Ice_A_La_Crem"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -7291,7 +7292,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Hgg", <ItemDetailModel>{
             "internalName": "Hgg",
-            "displayName": "Minuteglass",
+            "displayName": new GameText("Minuteglass"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -7302,7 +7303,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Starlight", <ItemDetailModel>{
             "internalName": "Starlight",
-            "displayName": "Starlight Ore",
+            "displayName": new GameText("Starlight_Ore"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.bOre,
             "ID": 0,
@@ -7313,7 +7314,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("AlienTreetutorial", <ItemDetailModel>{
             "internalName": "AlienTreetutorial",
-            "displayName": "Alien Logs",
+            "displayName": new GameText("Alien_Logs"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.bLog,
             "ID": 0,
@@ -7324,7 +7325,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWeapons2", <ItemDetailModel>{
             "internalName": "EquipmentWeapons2",
-            "displayName": "Flesh Reaper",
+            "displayName": new GameText("Flesh_Reaper"),
             "sellPrice": 40,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -7335,7 +7336,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Secretstone", <ItemDetailModel>{
             "internalName": "Secretstone",
-            "displayName": "Secretstone",
+            "displayName": new GameText("Secretstone"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 200,
@@ -7346,7 +7347,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy1", <ItemDetailModel>{
             "internalName": "Timecandy1",
-            "displayName": "1 HR Time Candy",
+            "displayName": new GameText("1_HR_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 60,
@@ -7357,7 +7358,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy2", <ItemDetailModel>{
             "internalName": "Timecandy2",
-            "displayName": "2 HR Time Candy",
+            "displayName": new GameText("2_HR_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 120,
@@ -7368,7 +7369,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy3", <ItemDetailModel>{
             "internalName": "Timecandy3",
-            "displayName": "4 HR Time Candy",
+            "displayName": new GameText("4_HR_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 240,
@@ -7379,7 +7380,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy4", <ItemDetailModel>{
             "internalName": "Timecandy4",
-            "displayName": "12 HR Time Candy",
+            "displayName": new GameText("12_HR_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 720,
@@ -7390,7 +7391,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy5", <ItemDetailModel>{
             "internalName": "Timecandy5",
-            "displayName": "24 HR Time Candy",
+            "displayName": new GameText("24_HR_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 1440,
@@ -7401,7 +7402,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy6", <ItemDetailModel>{
             "internalName": "Timecandy6",
-            "displayName": "72 HR Time Candy",
+            "displayName": new GameText("72_HR_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 4320,
@@ -7412,7 +7413,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy7", <ItemDetailModel>{
             "internalName": "Timecandy7",
-            "displayName": "Steamy Time Candy",
+            "displayName": new GameText("Steamy_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 1,
@@ -7423,7 +7424,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy8", <ItemDetailModel>{
             "internalName": "Timecandy8",
-            "displayName": "Spooky Time Candy",
+            "displayName": new GameText("Spooky_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 2,
@@ -7434,7 +7435,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy9", <ItemDetailModel>{
             "internalName": "Timecandy9",
-            "displayName": "Cosmic Time Candy",
+            "displayName": new GameText("Cosmic_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 3,
@@ -7445,7 +7446,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Timecandy10", <ItemDetailModel>{
             "internalName": "Timecandy10",
-            "displayName": "Spirit Time Candy",
+            "displayName": new GameText("Spirit_Time_Candy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 1440,
@@ -7456,7 +7457,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag1", <ItemDetailModel>{
             "internalName": "InvBag1",
-            "displayName": "Inventory Bag A",
+            "displayName": new GameText("Inventory_Bag_A"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 0,
@@ -7467,7 +7468,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag2", <ItemDetailModel>{
             "internalName": "InvBag2",
-            "displayName": "Inventory Bag B",
+            "displayName": new GameText("Inventory_Bag_B"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 1,
@@ -7478,7 +7479,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag3", <ItemDetailModel>{
             "internalName": "InvBag3",
-            "displayName": "Inventory Bag C",
+            "displayName": new GameText("Inventory_Bag_C"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 2,
@@ -7489,7 +7490,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag4", <ItemDetailModel>{
             "internalName": "InvBag4",
-            "displayName": "Inventory Bag D",
+            "displayName": new GameText("Inventory_Bag_D"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 3,
@@ -7500,7 +7501,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag5", <ItemDetailModel>{
             "internalName": "InvBag5",
-            "displayName": "Inventory Bag E",
+            "displayName": new GameText("Inventory_Bag_E"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 4,
@@ -7511,7 +7512,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag6", <ItemDetailModel>{
             "internalName": "InvBag6",
-            "displayName": "Inventory Bag F",
+            "displayName": new GameText("Inventory_Bag_F"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 5,
@@ -7522,7 +7523,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag7", <ItemDetailModel>{
             "internalName": "InvBag7",
-            "displayName": "Inventory Bag G",
+            "displayName": new GameText("Inventory_Bag_G"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 6,
@@ -7533,7 +7534,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag8", <ItemDetailModel>{
             "internalName": "InvBag8",
-            "displayName": "Inventory Bag H",
+            "displayName": new GameText("Inventory_Bag_H"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 7,
@@ -7544,7 +7545,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag9", <ItemDetailModel>{
             "internalName": "InvBag9",
-            "displayName": "Inventory Bag I",
+            "displayName": new GameText("Inventory_Bag_I"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 8,
@@ -7555,7 +7556,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag21", <ItemDetailModel>{
             "internalName": "InvBag21",
-            "displayName": "Inventory Bag U",
+            "displayName": new GameText("Inventory_Bag_U"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 20,
@@ -7566,7 +7567,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag22", <ItemDetailModel>{
             "internalName": "InvBag22",
-            "displayName": "Inventory Bag V",
+            "displayName": new GameText("Inventory_Bag_V"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 21,
@@ -7577,7 +7578,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag23", <ItemDetailModel>{
             "internalName": "InvBag23",
-            "displayName": "Inventory Bag W",
+            "displayName": new GameText("Inventory_Bag_W"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 22,
@@ -7588,7 +7589,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag24", <ItemDetailModel>{
             "internalName": "InvBag24",
-            "displayName": "Inventory Bag X",
+            "displayName": new GameText("Inventory_Bag_X"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 23,
@@ -7599,7 +7600,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag25", <ItemDetailModel>{
             "internalName": "InvBag25",
-            "displayName": "Inventory Bag Y",
+            "displayName": new GameText("Inventory_Bag_Y"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 24,
@@ -7610,7 +7611,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag26", <ItemDetailModel>{
             "internalName": "InvBag26",
-            "displayName": "Inventory Bag Z",
+            "displayName": new GameText("Inventory_Bag_Z"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 25,
@@ -7621,7 +7622,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag100", <ItemDetailModel>{
             "internalName": "InvBag100",
-            "displayName": "Snakeskinventory Bag",
+            "displayName": new GameText("Snakeskinventory|Bag"),
             "sellPrice": 1300,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 100,
@@ -7632,7 +7633,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag101", <ItemDetailModel>{
             "internalName": "InvBag101",
-            "displayName": "Totally Normal and not fake Bag",
+            "displayName": new GameText("Totally_Normal|and_not_fake_Bag"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 101,
@@ -7643,7 +7644,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag102", <ItemDetailModel>{
             "internalName": "InvBag102",
-            "displayName": "Blunderbag",
+            "displayName": new GameText("Blunderbag"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 102,
@@ -7654,7 +7655,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag103", <ItemDetailModel>{
             "internalName": "InvBag103",
-            "displayName": "Sandy Satchel",
+            "displayName": new GameText("Sandy_Satchel"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 103,
@@ -7665,7 +7666,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag104", <ItemDetailModel>{
             "internalName": "InvBag104",
-            "displayName": "Bummo Bag",
+            "displayName": new GameText("Bummo_Bag"),
             "sellPrice": 24,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 104,
@@ -7676,7 +7677,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag105", <ItemDetailModel>{
             "internalName": "InvBag105",
-            "displayName": "Capitalist Case",
+            "displayName": new GameText("Capitalist_Case"),
             "sellPrice": 2499,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 105,
@@ -7687,7 +7688,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag106", <ItemDetailModel>{
             "internalName": "InvBag106",
-            "displayName": "Wealthy Wallet",
+            "displayName": new GameText("Wealthy_Wallet"),
             "sellPrice": 249999,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 106,
@@ -7698,7 +7699,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag107", <ItemDetailModel>{
             "internalName": "InvBag107",
-            "displayName": "Prosperous Pouch",
+            "displayName": new GameText("Prosperous_Pouch"),
             "sellPrice": 24999999,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 107,
@@ -7709,7 +7710,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag108", <ItemDetailModel>{
             "internalName": "InvBag108",
-            "displayName": "Sack of Success",
+            "displayName": new GameText("Sack_of_Success"),
             "sellPrice": 2499999999,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 108,
@@ -7720,7 +7721,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag109", <ItemDetailModel>{
             "internalName": "InvBag109",
-            "displayName": "Shivering Sack",
+            "displayName": new GameText("Shivering_Sack"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 109,
@@ -7731,7 +7732,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag110", <ItemDetailModel>{
             "internalName": "InvBag110",
-            "displayName": "Mamooth Hide Bag",
+            "displayName": new GameText("Mamooth_Hide_Bag"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 110,
@@ -7742,7 +7743,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag111", <ItemDetailModel>{
             "internalName": "InvBag111",
-            "displayName": "Peeper Pouch",
+            "displayName": new GameText("Peeper_Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 111,
@@ -7753,7 +7754,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag112", <ItemDetailModel>{
             "internalName": "InvBag112",
-            "displayName": "4th Anniversary Bag",
+            "displayName": new GameText("4th_Anniversary|Bag"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 112,
@@ -7764,7 +7765,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag113", <ItemDetailModel>{
             "internalName": "InvBag113",
-            "displayName": "Treasure Totebag",
+            "displayName": new GameText("Treasure_Totebag"),
             "sellPrice": 250000000000000000,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 113,
@@ -7775,7 +7776,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag114", <ItemDetailModel>{
             "internalName": "InvBag114",
-            "displayName": "Rucksack of Riches",
+            "displayName": new GameText("Rucksack_of|Riches"),
             "sellPrice": 25000000000000001191182336,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 114,
@@ -7786,7 +7787,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvBag115", <ItemDetailModel>{
             "internalName": "InvBag115",
-            "displayName": "Loot Luggage",
+            "displayName": new GameText("Loot_Luggage"),
             "sellPrice": 250000000000000010605159343504490496,
             "typeGen": TypeGenEnum.aInventoryBag,
             "ID": 115,
@@ -7797,7 +7798,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage1", <ItemDetailModel>{
             "internalName": "InvStorage1",
-            "displayName": "Storage Chest 1",
+            "displayName": new GameText("Storage_Chest_1"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 0,
@@ -7808,7 +7809,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage2", <ItemDetailModel>{
             "internalName": "InvStorage2",
-            "displayName": "Storage Chest 2",
+            "displayName": new GameText("Storage_Chest_2"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 1,
@@ -7819,7 +7820,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage3", <ItemDetailModel>{
             "internalName": "InvStorage3",
-            "displayName": "Storage Chest 3",
+            "displayName": new GameText("Storage_Chest_3"),
             "sellPrice": 800,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 2,
@@ -7830,7 +7831,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage4", <ItemDetailModel>{
             "internalName": "InvStorage4",
-            "displayName": "Storage Chest 4",
+            "displayName": new GameText("Storage_Chest_4"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 3,
@@ -7841,7 +7842,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage5", <ItemDetailModel>{
             "internalName": "InvStorage5",
-            "displayName": "Storage Chest 5",
+            "displayName": new GameText("Storage_Chest_5"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 4,
@@ -7852,7 +7853,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage6", <ItemDetailModel>{
             "internalName": "InvStorage6",
-            "displayName": "Storage Chest 6",
+            "displayName": new GameText("Storage_Chest_6"),
             "sellPrice": 800,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 5,
@@ -7863,7 +7864,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage7", <ItemDetailModel>{
             "internalName": "InvStorage7",
-            "displayName": "Storage Chest 7",
+            "displayName": new GameText("Storage_Chest_7"),
             "sellPrice": 3500,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 6,
@@ -7874,7 +7875,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage8", <ItemDetailModel>{
             "internalName": "InvStorage8",
-            "displayName": "Storage Chest 8",
+            "displayName": new GameText("Storage_Chest_8"),
             "sellPrice": 5500,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 7,
@@ -7885,7 +7886,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage9", <ItemDetailModel>{
             "internalName": "InvStorage9",
-            "displayName": "Storage Chest 9",
+            "displayName": new GameText("Storage_Chest_9"),
             "sellPrice": 8900,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 8,
@@ -7896,7 +7897,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage10", <ItemDetailModel>{
             "internalName": "InvStorage10",
-            "displayName": "Storage Chest 10",
+            "displayName": new GameText("Storage_Chest_10"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 9,
@@ -7907,7 +7908,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage11", <ItemDetailModel>{
             "internalName": "InvStorage11",
-            "displayName": "Storage Chest 11",
+            "displayName": new GameText("Storage_Chest_11"),
             "sellPrice": 50000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 10,
@@ -7918,7 +7919,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage12", <ItemDetailModel>{
             "internalName": "InvStorage12",
-            "displayName": "Storage Chest 12",
+            "displayName": new GameText("Storage_Chest_12"),
             "sellPrice": 7000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 11,
@@ -7929,7 +7930,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage13", <ItemDetailModel>{
             "internalName": "InvStorage13",
-            "displayName": "Storage Chest 13",
+            "displayName": new GameText("Storage_Chest_13"),
             "sellPrice": 60000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 12,
@@ -7940,7 +7941,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage14", <ItemDetailModel>{
             "internalName": "InvStorage14",
-            "displayName": "Storage Chest 14",
+            "displayName": new GameText("Storage_Chest_14"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 14,
@@ -7951,7 +7952,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage15", <ItemDetailModel>{
             "internalName": "InvStorage15",
-            "displayName": "Storage Chest 15",
+            "displayName": new GameText("Storage_Chest_15"),
             "sellPrice": 100000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 13,
@@ -7962,7 +7963,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage16", <ItemDetailModel>{
             "internalName": "InvStorage16",
-            "displayName": "Storage Chest 16",
+            "displayName": new GameText("Storage_Chest_16"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 15,
@@ -7973,7 +7974,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage17", <ItemDetailModel>{
             "internalName": "InvStorage17",
-            "displayName": "Storage Chest 17",
+            "displayName": new GameText("Storage_Chest_17"),
             "sellPrice": 200000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 16,
@@ -7984,7 +7985,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage18", <ItemDetailModel>{
             "internalName": "InvStorage18",
-            "displayName": "Storage Chest 18",
+            "displayName": new GameText("Storage_Chest_18"),
             "sellPrice": 350000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 17,
@@ -7995,7 +7996,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage19", <ItemDetailModel>{
             "internalName": "InvStorage19",
-            "displayName": "Storage Chest 19",
+            "displayName": new GameText("Storage_Chest_19"),
             "sellPrice": 500000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 18,
@@ -8006,7 +8007,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage20", <ItemDetailModel>{
             "internalName": "InvStorage20",
-            "displayName": "Storage Chest 20",
+            "displayName": new GameText("Storage_Chest_20"),
             "sellPrice": 800000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 19,
@@ -8017,7 +8018,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage21", <ItemDetailModel>{
             "internalName": "InvStorage21",
-            "displayName": "Storage Chest 21",
+            "displayName": new GameText("Storage_Chest_21"),
             "sellPrice": 1250000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 20,
@@ -8028,7 +8029,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage22", <ItemDetailModel>{
             "internalName": "InvStorage22",
-            "displayName": "Storage Chest 22",
+            "displayName": new GameText("Storage_Chest_22"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 21,
@@ -8039,7 +8040,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage23", <ItemDetailModel>{
             "internalName": "InvStorage23",
-            "displayName": "Storage Chest 23",
+            "displayName": new GameText("Storage_Chest_23"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 22,
@@ -8050,7 +8051,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage24", <ItemDetailModel>{
             "internalName": "InvStorage24",
-            "displayName": "Storage Chest 24",
+            "displayName": new GameText("Storage_Chest_24"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 23,
@@ -8061,7 +8062,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage25", <ItemDetailModel>{
             "internalName": "InvStorage25",
-            "displayName": "Storage Chest 25",
+            "displayName": new GameText("Storage_Chest_25"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 24,
@@ -8072,7 +8073,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage26", <ItemDetailModel>{
             "internalName": "InvStorage26",
-            "displayName": "Storage Chest 26",
+            "displayName": new GameText("Storage_Chest_26"),
             "sellPrice": 100000000000000000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 25,
@@ -8083,7 +8084,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage27", <ItemDetailModel>{
             "internalName": "InvStorage27",
-            "displayName": "Storage Chest 27",
+            "displayName": new GameText("Storage_Chest_27"),
             "sellPrice": 2500000000000000000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 26,
@@ -8094,7 +8095,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage28", <ItemDetailModel>{
             "internalName": "InvStorage28",
-            "displayName": "Storage Chest 28",
+            "displayName": new GameText("Storage_Chest_28"),
             "sellPrice": 7000000000000000000000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 27,
@@ -8105,7 +8106,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage29", <ItemDetailModel>{
             "internalName": "InvStorage29",
-            "displayName": "Storage Chest 29",
+            "displayName": new GameText("Storage_Chest_29"),
             "sellPrice": 699999999999999957624242044928,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 28,
@@ -8116,7 +8117,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage30", <ItemDetailModel>{
             "internalName": "InvStorage30",
-            "displayName": "Storage Chest 30",
+            "displayName": new GameText("Storage_Chest_30"),
             "sellPrice": 7000000000000000195487369212723200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 29,
@@ -8127,7 +8128,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage31", <ItemDetailModel>{
             "internalName": "InvStorage31",
-            "displayName": "Storage Chest 31",
+            "displayName": new GameText("Storage_Chest_31"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 30,
@@ -8138,7 +8139,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage32", <ItemDetailModel>{
             "internalName": "InvStorage32",
-            "displayName": "Storage Chest 32",
+            "displayName": new GameText("Storage_Chest_32"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 31,
@@ -8149,7 +8150,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage33", <ItemDetailModel>{
             "internalName": "InvStorage33",
-            "displayName": "Storage Chest 33",
+            "displayName": new GameText("Storage_Chest_33"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 32,
@@ -8160,7 +8161,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage34", <ItemDetailModel>{
             "internalName": "InvStorage34",
-            "displayName": "Storage Chest 34",
+            "displayName": new GameText("Storage_Chest_34"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 33,
@@ -8171,7 +8172,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage35", <ItemDetailModel>{
             "internalName": "InvStorage35",
-            "displayName": "Storage Chest 35",
+            "displayName": new GameText("Storage_Chest_35"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 34,
@@ -8182,7 +8183,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage36", <ItemDetailModel>{
             "internalName": "InvStorage36",
-            "displayName": "Storage Chest 36",
+            "displayName": new GameText("Storage_Chest_36"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 35,
@@ -8193,7 +8194,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage37", <ItemDetailModel>{
             "internalName": "InvStorage37",
-            "displayName": "Storage Chest 37",
+            "displayName": new GameText("Storage_Chest_37"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 36,
@@ -8204,7 +8205,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage38", <ItemDetailModel>{
             "internalName": "InvStorage38",
-            "displayName": "Storage Chest 38",
+            "displayName": new GameText("Storage_Chest_38"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 37,
@@ -8215,7 +8216,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage39", <ItemDetailModel>{
             "internalName": "InvStorage39",
-            "displayName": "Storage Chest 39",
+            "displayName": new GameText("Storage_Chest_39"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 38,
@@ -8226,7 +8227,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage40", <ItemDetailModel>{
             "internalName": "InvStorage40",
-            "displayName": "Storage Chest 40",
+            "displayName": new GameText("Storage_Chest_40"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 39,
@@ -8237,7 +8238,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage41", <ItemDetailModel>{
             "internalName": "InvStorage41",
-            "displayName": "Storage Chest 41",
+            "displayName": new GameText("Storage_Chest_41"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 40,
@@ -8248,7 +8249,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage42", <ItemDetailModel>{
             "internalName": "InvStorage42",
-            "displayName": "Storage Chest 42",
+            "displayName": new GameText("Storage_Chest_42"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 41,
@@ -8259,7 +8260,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorageF", <ItemDetailModel>{
             "internalName": "InvStorageF",
-            "displayName": "Dank Paypay Chest",
+            "displayName": new GameText("Dank_Paypay_Chest"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 100,
@@ -8270,7 +8271,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorageS", <ItemDetailModel>{
             "internalName": "InvStorageS",
-            "displayName": "Gelatinous Chest",
+            "displayName": new GameText("Gelatinous_Chest"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 101,
@@ -8281,7 +8282,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorageC", <ItemDetailModel>{
             "internalName": "InvStorageC",
-            "displayName": "Cheesy Chest",
+            "displayName": new GameText("Cheesy_Chest"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 102,
@@ -8292,7 +8293,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorageD", <ItemDetailModel>{
             "internalName": "InvStorageD",
-            "displayName": "Woodlin Chest",
+            "displayName": new GameText("Woodlin_Chest"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 103,
@@ -8303,7 +8304,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorageN", <ItemDetailModel>{
             "internalName": "InvStorageN",
-            "displayName": "Ninja Chest",
+            "displayName": new GameText("Ninja_Chest"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 104,
@@ -8314,7 +8315,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorageH", <ItemDetailModel>{
             "internalName": "InvStorageH",
-            "displayName": "Holiday Chest",
+            "displayName": new GameText("Holiday_Chest"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 105,
@@ -8325,7 +8326,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorageL", <ItemDetailModel>{
             "internalName": "InvStorageL",
-            "displayName": "Valenslime Chest",
+            "displayName": new GameText("Valenslime_Chest"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 106,
@@ -8336,7 +8337,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorageZ", <ItemDetailModel>{
             "internalName": "InvStorageZ",
-            "displayName": "Buried Treasure Chest",
+            "displayName": new GameText("Buried_Treasure|Chest"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.aStorageChest,
             "ID": 107,
@@ -8347,7 +8348,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line1", <ItemDetailModel>{
             "internalName": "Line1",
-            "displayName": "Copper Twine",
+            "displayName": new GameText("Copper_Twine"),
             "sellPrice": 3500,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 1,
@@ -8358,7 +8359,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line2", <ItemDetailModel>{
             "internalName": "Line2",
-            "displayName": "Silver Twine",
+            "displayName": new GameText("Silver_Twine"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 2,
@@ -8369,7 +8370,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line3", <ItemDetailModel>{
             "internalName": "Line3",
-            "displayName": "Gold Twine",
+            "displayName": new GameText("Gold_Twine"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 3,
@@ -8380,7 +8381,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line4", <ItemDetailModel>{
             "internalName": "Line4",
-            "displayName": "Platinum Twine",
+            "displayName": new GameText("Platinum_Twine"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 4,
@@ -8391,7 +8392,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line5", <ItemDetailModel>{
             "internalName": "Line5",
-            "displayName": "Leafy Vines",
+            "displayName": new GameText("Leafy_Vines"),
             "sellPrice": 7500,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 5,
@@ -8402,7 +8403,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line6", <ItemDetailModel>{
             "internalName": "Line6",
-            "displayName": "Fun Flags",
+            "displayName": new GameText("Fun_Flags"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 6,
@@ -8413,7 +8414,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line7", <ItemDetailModel>{
             "internalName": "Line7",
-            "displayName": "Electrical Wiring",
+            "displayName": new GameText("Electrical_Wiring"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 7,
@@ -8424,7 +8425,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line8", <ItemDetailModel>{
             "internalName": "Line8",
-            "displayName": "Wiener Links",
+            "displayName": new GameText("Wiener_Links"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 8,
@@ -8435,7 +8436,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line9", <ItemDetailModel>{
             "internalName": "Line9",
-            "displayName": "Zeus Gon Fishin",
+            "displayName": new GameText("Zeus_Gon_Fishin"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 9,
@@ -8446,7 +8447,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line10", <ItemDetailModel>{
             "internalName": "Line10",
-            "displayName": "Needledrop",
+            "displayName": new GameText("Needledrop"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 10,
@@ -8457,7 +8458,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line11", <ItemDetailModel>{
             "internalName": "Line11",
-            "displayName": "Scripticus Spoons",
+            "displayName": new GameText("Scripticus|Spoons"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 11,
@@ -8468,7 +8469,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line12", <ItemDetailModel>{
             "internalName": "Line12",
-            "displayName": "Its a Boy Celebration",
+            "displayName": new GameText("Its_a_Boy|Celebration"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 12,
@@ -8479,7 +8480,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line13", <ItemDetailModel>{
             "internalName": "Line13",
-            "displayName": "Its a Girl Celebration",
+            "displayName": new GameText("Its_a_Girl|Celebration"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 13,
@@ -8490,7 +8491,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Line14", <ItemDetailModel>{
             "internalName": "Line14",
-            "displayName": "Its Alright Celebration",
+            "displayName": new GameText("Its_Alright|Celebration"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 14,
@@ -8501,7 +8502,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight1", <ItemDetailModel>{
             "internalName": "Weight1",
-            "displayName": "Wormie Weight",
+            "displayName": new GameText("Wormie_Weight"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 1,
@@ -8512,7 +8513,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight2", <ItemDetailModel>{
             "internalName": "Weight2",
-            "displayName": "Iron Hook",
+            "displayName": new GameText("Iron_Hook"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 2,
@@ -8523,7 +8524,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight3", <ItemDetailModel>{
             "internalName": "Weight3",
-            "displayName": "Basic Bobber",
+            "displayName": new GameText("Basic_Bobber"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 3,
@@ -8534,7 +8535,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight4", <ItemDetailModel>{
             "internalName": "Weight4",
-            "displayName": "Dualhook Prongs",
+            "displayName": new GameText("Dualhook_Prongs"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 4,
@@ -8545,7 +8546,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight5", <ItemDetailModel>{
             "internalName": "Weight5",
-            "displayName": "One Pound of Steel",
+            "displayName": new GameText("One_Pound_of|Steel"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 5,
@@ -8556,7 +8557,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight6", <ItemDetailModel>{
             "internalName": "Weight6",
-            "displayName": "One Pound of Feathers",
+            "displayName": new GameText("One_Pound_of|Feathers"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 6,
@@ -8567,7 +8568,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight7", <ItemDetailModel>{
             "internalName": "Weight7",
-            "displayName": "Massless Unit for Physics Questions",
+            "displayName": new GameText("Massless_Unit_for|Physics_Questions"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 7,
@@ -8578,7 +8579,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight8", <ItemDetailModel>{
             "internalName": "Weight8",
-            "displayName": "Literal Elephant",
+            "displayName": new GameText("Literal_Elephant"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 8,
@@ -8589,7 +8590,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight9", <ItemDetailModel>{
             "internalName": "Weight9",
-            "displayName": "Valve Patented Circle Thingies",
+            "displayName": new GameText("Valve_Patented|Circle_Thingies"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 9,
@@ -8600,7 +8601,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight10", <ItemDetailModel>{
             "internalName": "Weight10",
-            "displayName": "Dynamite",
+            "displayName": new GameText("Dynamite"),
             "sellPrice": 17500,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 10,
@@ -8611,7 +8612,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight11", <ItemDetailModel>{
             "internalName": "Weight11",
-            "displayName": "Not Dynamite",
+            "displayName": new GameText("Not_Dynamite"),
             "sellPrice": 55000,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 11,
@@ -8622,7 +8623,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight12", <ItemDetailModel>{
             "internalName": "Weight12",
-            "displayName": "Triple Threat",
+            "displayName": new GameText("Triple_Threat"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 12,
@@ -8633,7 +8634,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight13", <ItemDetailModel>{
             "internalName": "Weight13",
-            "displayName": "Crash Box",
+            "displayName": new GameText("Crash_Box"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 13,
@@ -8644,7 +8645,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Weight14", <ItemDetailModel>{
             "internalName": "Weight14",
-            "displayName": "Fat Albert",
+            "displayName": new GameText("Fat_Albert"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dFishToolkit,
             "ID": 14,
@@ -8655,7 +8656,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("InvStorage99", <ItemDetailModel>{
             "internalName": "InvStorage99",
-            "displayName": "Cosmic Storage Chest",
+            "displayName": new GameText("Cosmic_Storage_Chest"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8666,7 +8667,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spice0", <ItemDetailModel>{
             "internalName": "Spice0",
-            "displayName": "Spice",
+            "displayName": new GameText("Spice"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8677,7 +8678,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spice6", <ItemDetailModel>{
             "internalName": "Spice6",
-            "displayName": "Spice",
+            "displayName": new GameText("Spice"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8688,7 +8689,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Spice9", <ItemDetailModel>{
             "internalName": "Spice9",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8699,7 +8700,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SailTr1", <ItemDetailModel>{
             "internalName": "SailTr1",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8710,7 +8711,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SailTr9", <ItemDetailModel>{
             "internalName": "SailTr9",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8721,7 +8722,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SailTr11", <ItemDetailModel>{
             "internalName": "SailTr11",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8732,7 +8733,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SailTr13", <ItemDetailModel>{
             "internalName": "SailTr13",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8743,7 +8744,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SailTr20", <ItemDetailModel>{
             "internalName": "SailTr20",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8754,7 +8755,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SailTr24", <ItemDetailModel>{
             "internalName": "SailTr24",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8765,7 +8766,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SailTr28", <ItemDetailModel>{
             "internalName": "SailTr28",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8776,7 +8777,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bits", <ItemDetailModel>{
             "internalName": "Bits",
-            "displayName": "Bits",
+            "displayName": new GameText("Bits"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8787,7 +8788,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item0", <ItemDetailModel>{
             "internalName": "W6item0",
-            "displayName": "Error Item",
+            "displayName": new GameText("Error_Item"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8798,7 +8799,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item1", <ItemDetailModel>{
             "internalName": "W6item1",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8809,7 +8810,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item2", <ItemDetailModel>{
             "internalName": "W6item2",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8820,7 +8821,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item3", <ItemDetailModel>{
             "internalName": "W6item3",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8831,7 +8832,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item4", <ItemDetailModel>{
             "internalName": "W6item4",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8842,7 +8843,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item5", <ItemDetailModel>{
             "internalName": "W6item5",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8853,7 +8854,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item6", <ItemDetailModel>{
             "internalName": "W6item6",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8864,7 +8865,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item7", <ItemDetailModel>{
             "internalName": "W6item7",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8875,7 +8876,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item8", <ItemDetailModel>{
             "internalName": "W6item8",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8886,7 +8887,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item9", <ItemDetailModel>{
             "internalName": "W6item9",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8897,7 +8898,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W6item10", <ItemDetailModel>{
             "internalName": "W6item10",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8908,7 +8909,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W7item0", <ItemDetailModel>{
             "internalName": "W7item0",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8919,7 +8920,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W7item1", <ItemDetailModel>{
             "internalName": "W7item1",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8930,7 +8931,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W7item2", <ItemDetailModel>{
             "internalName": "W7item2",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8941,7 +8942,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("W7item3", <ItemDetailModel>{
             "internalName": "W7item3",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8952,7 +8953,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Ladle", <ItemDetailModel>{
             "internalName": "Ladle",
-            "displayName": "Cooking Ladle",
+            "displayName": new GameText("Cooking_Ladle"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dTimeCandy,
             "ID": 1,
@@ -8963,7 +8964,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PetEgg", <ItemDetailModel>{
             "internalName": "PetEgg",
-            "displayName": "Mob Egg",
+            "displayName": new GameText("Mob_Egg"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8974,7 +8975,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Genetic0", <ItemDetailModel>{
             "internalName": "Genetic0",
-            "displayName": "Grassy Gene Spiral",
+            "displayName": new GameText("Grassy_Gene|Spiral"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8985,7 +8986,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Genetic1", <ItemDetailModel>{
             "internalName": "Genetic1",
-            "displayName": "YumYumy Gene Spiral",
+            "displayName": new GameText("YumYumy_Gene|Spiral"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -8996,7 +8997,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Genetic2", <ItemDetailModel>{
             "internalName": "Genetic2",
-            "displayName": "Tundric Gene Spiral",
+            "displayName": new GameText("Tundric_Gene|Spiral"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9007,7 +9008,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Genetic3", <ItemDetailModel>{
             "internalName": "Genetic3",
-            "displayName": "Nebulous Gene Spiral",
+            "displayName": new GameText("Nebulous_Gene|Spiral"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9018,7 +9019,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery1", <ItemDetailModel>{
             "internalName": "Refinery1",
-            "displayName": "Redox Salts",
+            "displayName": new GameText("Redox_Salts"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9029,7 +9030,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery2", <ItemDetailModel>{
             "internalName": "Refinery2",
-            "displayName": "Explosive Salts",
+            "displayName": new GameText("Explosive_Salts"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9040,7 +9041,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery3", <ItemDetailModel>{
             "internalName": "Refinery3",
-            "displayName": "Spontaneity Salts",
+            "displayName": new GameText("Spontaneity_Salts"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9051,7 +9052,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery4", <ItemDetailModel>{
             "internalName": "Refinery4",
-            "displayName": "Dioxide Synthesis",
+            "displayName": new GameText("Dioxide_Synthesis"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9062,7 +9063,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery5", <ItemDetailModel>{
             "internalName": "Refinery5",
-            "displayName": "Purple Salt",
+            "displayName": new GameText("Purple_Salt"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9073,7 +9074,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery6", <ItemDetailModel>{
             "internalName": "Refinery6",
-            "displayName": "Nullo Salt",
+            "displayName": new GameText("Nullo_Salt"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9084,7 +9085,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery7", <ItemDetailModel>{
             "internalName": "Refinery7",
-            "displayName": "Crosslink Salt",
+            "displayName": new GameText("Crosslink_Salt"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9095,7 +9096,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery8", <ItemDetailModel>{
             "internalName": "Refinery8",
-            "displayName": "Propagated Salt",
+            "displayName": new GameText("Propagated_Salt"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9106,7 +9107,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Refinery9", <ItemDetailModel>{
             "internalName": "Refinery9",
-            "displayName": "Anionic Salt",
+            "displayName": new GameText("Anionic_Salt"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9117,7 +9118,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat1", <ItemDetailModel>{
             "internalName": "CraftMat1",
-            "displayName": "Thread",
+            "displayName": new GameText("Thread"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9128,7 +9129,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat2", <ItemDetailModel>{
             "internalName": "CraftMat2",
-            "displayName": "Crimson String",
+            "displayName": new GameText("Crimson_String"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9139,7 +9140,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat3", <ItemDetailModel>{
             "internalName": "CraftMat3",
-            "displayName": "Cue Tape",
+            "displayName": new GameText("Cue_Tape"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9150,7 +9151,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat5", <ItemDetailModel>{
             "internalName": "CraftMat5",
-            "displayName": "Trusty Nails",
+            "displayName": new GameText("Trusty_Nails"),
             "sellPrice": 12,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9161,7 +9162,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat6", <ItemDetailModel>{
             "internalName": "CraftMat6",
-            "displayName": "Boring Brick",
+            "displayName": new GameText("Boring_Brick"),
             "sellPrice": 25,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9172,7 +9173,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat7", <ItemDetailModel>{
             "internalName": "CraftMat7",
-            "displayName": "Chain Link",
+            "displayName": new GameText("Chain_Link"),
             "sellPrice": 40,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9183,7 +9184,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat9", <ItemDetailModel>{
             "internalName": "CraftMat9",
-            "displayName": "Leather Hide",
+            "displayName": new GameText("Leather_Hide"),
             "sellPrice": 60,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9194,7 +9195,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat8", <ItemDetailModel>{
             "internalName": "CraftMat8",
-            "displayName": "Pinion Spur",
+            "displayName": new GameText("Pinion_Spur"),
             "sellPrice": 80,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9205,7 +9206,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat10", <ItemDetailModel>{
             "internalName": "CraftMat10",
-            "displayName": "Lugi Bracket",
+            "displayName": new GameText("Lugi_Bracket"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9216,7 +9217,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat11", <ItemDetailModel>{
             "internalName": "CraftMat11",
-            "displayName": "Purple Screw",
+            "displayName": new GameText("Purple_Screw"),
             "sellPrice": 120,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9227,7 +9228,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat12", <ItemDetailModel>{
             "internalName": "CraftMat12",
-            "displayName": "Thingymabob",
+            "displayName": new GameText("Thingymabob"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9238,7 +9239,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat13", <ItemDetailModel>{
             "internalName": "CraftMat13",
-            "displayName": "Tangled Cords",
+            "displayName": new GameText("Tangled_Cords"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9249,7 +9250,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat14", <ItemDetailModel>{
             "internalName": "CraftMat14",
-            "displayName": "PVC Pipe",
+            "displayName": new GameText("PVC_Pipe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9260,7 +9261,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat15", <ItemDetailModel>{
             "internalName": "CraftMat15",
-            "displayName": "Filler",
+            "displayName": new GameText("Filler"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9271,7 +9272,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat16", <ItemDetailModel>{
             "internalName": "CraftMat16",
-            "displayName": "Filler",
+            "displayName": new GameText("Filler"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9282,7 +9283,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CraftMat17", <ItemDetailModel>{
             "internalName": "CraftMat17",
-            "displayName": "Filler",
+            "displayName": new GameText("Filler"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -9293,7 +9294,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken8", <ItemDetailModel>{
             "internalName": "NPCtoken8",
-            "displayName": "FILLER",
+            "displayName": new GameText("FILLER"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 0,
@@ -9304,7 +9305,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeG1", <ItemDetailModel>{
             "internalName": "BadgeG1",
-            "displayName": "Blunderhills NPC Completion Token",
+            "displayName": new GameText("Blunderhills_NPC|Completion_Token"),
             "sellPrice": 30000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9315,7 +9316,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeG2", <ItemDetailModel>{
             "internalName": "BadgeG2",
-            "displayName": "Blunder Skills Completion Token",
+            "displayName": new GameText("Blunder_Skills|Completion_Token"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9326,7 +9327,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeG3", <ItemDetailModel>{
             "internalName": "BadgeG3",
-            "displayName": "Blunderhills Misc Completion Token",
+            "displayName": new GameText("Blunderhills_Misc|Completion_Token"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9337,7 +9338,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeD1", <ItemDetailModel>{
             "internalName": "BadgeD1",
-            "displayName": "Yumyum Desert NPC Completion Token",
+            "displayName": new GameText("Yumyum_Desert_NPC|Completion_Token"),
             "sellPrice": 30000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9348,7 +9349,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeD2", <ItemDetailModel>{
             "internalName": "BadgeD2",
-            "displayName": "Yumyum Skills Completion Token",
+            "displayName": new GameText("Yumyum_Skills|Completion_Token"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9359,7 +9360,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeD3", <ItemDetailModel>{
             "internalName": "BadgeD3",
-            "displayName": "Yumyum Misc Completion Token",
+            "displayName": new GameText("Yumyum_Misc|Completion_Token"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9370,7 +9371,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken1", <ItemDetailModel>{
             "internalName": "NPCtoken1",
-            "displayName": "Easy Blunderhills NPC Token",
+            "displayName": new GameText("Easy_Blunderhills|NPC_Token"),
             "sellPrice": 2800,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9381,7 +9382,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken2", <ItemDetailModel>{
             "internalName": "NPCtoken2",
-            "displayName": "Med Blunderhills NPC Token",
+            "displayName": new GameText("Med_Blunderhills|NPC_Token"),
             "sellPrice": 6000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9392,7 +9393,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken3", <ItemDetailModel>{
             "internalName": "NPCtoken3",
-            "displayName": "Hard Blunderhills NPC Token",
+            "displayName": new GameText("Hard_Blunderhills|NPC_Token"),
             "sellPrice": 16000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9403,7 +9404,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken5", <ItemDetailModel>{
             "internalName": "NPCtoken5",
-            "displayName": "Woodsman Token",
+            "displayName": new GameText("Woodsman_Token"),
             "sellPrice": 700,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 0,
@@ -9414,7 +9415,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken6", <ItemDetailModel>{
             "internalName": "NPCtoken6",
-            "displayName": "Glumlee Token",
+            "displayName": new GameText("Glumlee_Token"),
             "sellPrice": 700,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 1,
@@ -9425,7 +9426,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken4", <ItemDetailModel>{
             "internalName": "NPCtoken4",
-            "displayName": "Stiltzcho Token",
+            "displayName": new GameText("Stiltzcho_Token"),
             "sellPrice": 700,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 2,
@@ -9436,7 +9437,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken9", <ItemDetailModel>{
             "internalName": "NPCtoken9",
-            "displayName": "Funguy Token",
+            "displayName": new GameText("Funguy_Token"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 3,
@@ -9447,7 +9448,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken10", <ItemDetailModel>{
             "internalName": "NPCtoken10",
-            "displayName": "Krunk Token",
+            "displayName": new GameText("Krunk_Token"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 4,
@@ -9458,7 +9459,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken11", <ItemDetailModel>{
             "internalName": "NPCtoken11",
-            "displayName": "Tiki Chief Token",
+            "displayName": new GameText("Tiki_Chief_Token"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 5,
@@ -9469,7 +9470,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken13", <ItemDetailModel>{
             "internalName": "NPCtoken13",
-            "displayName": "Dog Bone Token",
+            "displayName": new GameText("Dog_Bone_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 6,
@@ -9480,7 +9481,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken7", <ItemDetailModel>{
             "internalName": "NPCtoken7",
-            "displayName": "Papua Piggea Token",
+            "displayName": new GameText("Papua_Piggea|Token"),
             "sellPrice": 700,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 7,
@@ -9491,7 +9492,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest9", <ItemDetailModel>{
             "internalName": "Quest9",
-            "displayName": "Picnic Token",
+            "displayName": new GameText("Picnic_Token"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 8,
@@ -9502,7 +9503,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken15", <ItemDetailModel>{
             "internalName": "NPCtoken15",
-            "displayName": "TP Pete Token",
+            "displayName": new GameText("TP_Pete_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 9,
@@ -9513,7 +9514,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken12", <ItemDetailModel>{
             "internalName": "NPCtoken12",
-            "displayName": "Sproutinald Token",
+            "displayName": new GameText("Sproutinald_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 10,
@@ -9524,7 +9525,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken14", <ItemDetailModel>{
             "internalName": "NPCtoken14",
-            "displayName": "Dazey Token",
+            "displayName": new GameText("Dazey_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 11,
@@ -9535,7 +9536,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken16", <ItemDetailModel>{
             "internalName": "NPCtoken16",
-            "displayName": "Bandit Bob Token",
+            "displayName": new GameText("Bandit_Bob_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 12,
@@ -9546,7 +9547,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken17", <ItemDetailModel>{
             "internalName": "NPCtoken17",
-            "displayName": "Snake Jar Token",
+            "displayName": new GameText("Snake_Jar_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 13,
@@ -9557,7 +9558,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken18", <ItemDetailModel>{
             "internalName": "NPCtoken18",
-            "displayName": "Whattso Token",
+            "displayName": new GameText("Whattso_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 14,
@@ -9568,7 +9569,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken19", <ItemDetailModel>{
             "internalName": "NPCtoken19",
-            "displayName": "Cowbo Jones Token",
+            "displayName": new GameText("Cowbo_Jones_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 15,
@@ -9579,7 +9580,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken20", <ItemDetailModel>{
             "internalName": "NPCtoken20",
-            "displayName": "Carpetiem Token",
+            "displayName": new GameText("Carpetiem_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 16,
@@ -9590,7 +9591,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken21", <ItemDetailModel>{
             "internalName": "NPCtoken21",
-            "displayName": "Goldric Token",
+            "displayName": new GameText("Goldric_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 17,
@@ -9601,7 +9602,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken27", <ItemDetailModel>{
             "internalName": "NPCtoken27",
-            "displayName": "Cattleprod Token",
+            "displayName": new GameText("Cattleprod_Token"),
             "sellPrice": 155000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 18,
@@ -9612,7 +9613,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken22", <ItemDetailModel>{
             "internalName": "NPCtoken22",
-            "displayName": "Fishpaste Token",
+            "displayName": new GameText("Fishpaste_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 19,
@@ -9623,7 +9624,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken24", <ItemDetailModel>{
             "internalName": "NPCtoken24",
-            "displayName": "Loominadi Token",
+            "displayName": new GameText("Loominadi_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 20,
@@ -9634,7 +9635,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken25", <ItemDetailModel>{
             "internalName": "NPCtoken25",
-            "displayName": "Djonnut Token",
+            "displayName": new GameText("Djonnut_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 21,
@@ -9645,7 +9646,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken26", <ItemDetailModel>{
             "internalName": "NPCtoken26",
-            "displayName": "Scubidew Token",
+            "displayName": new GameText("Scubidew_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 22,
@@ -9656,7 +9657,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken23", <ItemDetailModel>{
             "internalName": "NPCtoken23",
-            "displayName": "Wellington Token",
+            "displayName": new GameText("Wellington_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 23,
@@ -9667,7 +9668,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken28", <ItemDetailModel>{
             "internalName": "NPCtoken28",
-            "displayName": "Easy Yumyum Dez NPC Token",
+            "displayName": new GameText("Easy_Yumyum_Dez|NPC_Token"),
             "sellPrice": 2800,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9678,7 +9679,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken29", <ItemDetailModel>{
             "internalName": "NPCtoken29",
-            "displayName": "Med Yumyum Dez NPC Token",
+            "displayName": new GameText("Med_Yumyum_Dez|NPC_Token"),
             "sellPrice": 6000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9689,7 +9690,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken30", <ItemDetailModel>{
             "internalName": "NPCtoken30",
-            "displayName": "Hard Yumyum Dez NPC Token",
+            "displayName": new GameText("Hard_Yumyum_Dez|NPC_Token"),
             "sellPrice": 16000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9700,7 +9701,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken31", <ItemDetailModel>{
             "internalName": "NPCtoken31",
-            "displayName": "Lonely Hunter Token",
+            "displayName": new GameText("Lonely_Hunter|Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 25,
@@ -9711,7 +9712,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken32", <ItemDetailModel>{
             "internalName": "NPCtoken32",
-            "displayName": "Hoggi Token",
+            "displayName": new GameText("Hoggi_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 24,
@@ -9722,7 +9723,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken33", <ItemDetailModel>{
             "internalName": "NPCtoken33",
-            "displayName": "Bellows Token",
+            "displayName": new GameText("Bellows_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 30,
@@ -9733,7 +9734,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken34", <ItemDetailModel>{
             "internalName": "NPCtoken34",
-            "displayName": "Snouts Token",
+            "displayName": new GameText("Snouts_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 26,
@@ -9744,7 +9745,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken35", <ItemDetailModel>{
             "internalName": "NPCtoken35",
-            "displayName": "Shuvelle Token",
+            "displayName": new GameText("Shuvelle_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 27,
@@ -9755,7 +9756,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken36", <ItemDetailModel>{
             "internalName": "NPCtoken36",
-            "displayName": "Yondergreen Token",
+            "displayName": new GameText("Yondergreen_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 28,
@@ -9766,7 +9767,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken37", <ItemDetailModel>{
             "internalName": "NPCtoken37",
-            "displayName": "Bill Brr Token",
+            "displayName": new GameText("Bill_Brr_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 31,
@@ -9777,7 +9778,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken38", <ItemDetailModel>{
             "internalName": "NPCtoken38",
-            "displayName": "Crystalswine Token",
+            "displayName": new GameText("Crystalswine_Token"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 29,
@@ -9788,7 +9789,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken39", <ItemDetailModel>{
             "internalName": "NPCtoken39",
-            "displayName": "Easy FB Tundra NPC Token",
+            "displayName": new GameText("Easy_FB_Tundra|NPC_Token"),
             "sellPrice": 2800,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9799,7 +9800,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken40", <ItemDetailModel>{
             "internalName": "NPCtoken40",
-            "displayName": "Med FB Tundra NPC Token",
+            "displayName": new GameText("Med_FB_Tundra|NPC_Token"),
             "sellPrice": 6000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9810,7 +9811,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("NPCtoken41", <ItemDetailModel>{
             "internalName": "NPCtoken41",
-            "displayName": "Hard FB Tundra NPC Token",
+            "displayName": new GameText("Hard_FB_Tundra|NPC_Token"),
             "sellPrice": 16000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9821,7 +9822,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeI1", <ItemDetailModel>{
             "internalName": "BadgeI1",
-            "displayName": "Tundra NPC Completion Token",
+            "displayName": new GameText("Tundra_NPC|Completion_Token"),
             "sellPrice": 30000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9832,7 +9833,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeI2", <ItemDetailModel>{
             "internalName": "BadgeI2",
-            "displayName": "Tundra Skills Completion Token",
+            "displayName": new GameText("Tundra_Skills|Completion_Token"),
             "sellPrice": 25000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9843,7 +9844,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BadgeI3", <ItemDetailModel>{
             "internalName": "BadgeI3",
-            "displayName": "Tundra Misc Completion Token",
+            "displayName": new GameText("Tundra_Misc|Completion_Token"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9854,7 +9855,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardPack1", <ItemDetailModel>{
             "internalName": "CardPack1",
-            "displayName": "Newbie Card Pack",
+            "displayName": new GameText("Newbie_Card_Pack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCardPack,
             "ID": 0,
@@ -9865,7 +9866,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardPack2", <ItemDetailModel>{
             "internalName": "CardPack2",
-            "displayName": "Ancient Card Pack",
+            "displayName": new GameText("Ancient_Card_Pack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCardPack,
             "ID": 0,
@@ -9876,7 +9877,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardPack3", <ItemDetailModel>{
             "internalName": "CardPack3",
-            "displayName": "Eternal Card Pack",
+            "displayName": new GameText("Eternal_Card_Pack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCardPack,
             "ID": 0,
@@ -9887,7 +9888,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardPack4", <ItemDetailModel>{
             "internalName": "CardPack4",
-            "displayName": "Dungeon Card Pack",
+            "displayName": new GameText("Dungeon_Card_Pack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCardPack,
             "ID": 0,
@@ -9898,7 +9899,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardPack5", <ItemDetailModel>{
             "internalName": "CardPack5",
-            "displayName": "Galaxy Card Pack",
+            "displayName": new GameText("Galaxy_Card_Pack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCardPack,
             "ID": 0,
@@ -9909,7 +9910,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardPack6", <ItemDetailModel>{
             "internalName": "CardPack6",
-            "displayName": "Smolderin Card Pack",
+            "displayName": new GameText("Smolderin|Card_Pack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCardPack,
             "ID": 0,
@@ -9920,7 +9921,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardPack7", <ItemDetailModel>{
             "internalName": "CardPack7",
-            "displayName": "Spirit Card Pack",
+            "displayName": new GameText("Spirit_Card_Pack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCardPack,
             "ID": 0,
@@ -9931,7 +9932,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungCredits2", <ItemDetailModel>{
             "internalName": "DungCredits2",
-            "displayName": "Dungeon Credits Flurbo Edition",
+            "displayName": new GameText("Dungeon_Credits|Flurbo_Edition"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9942,7 +9943,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Cash", <ItemDetailModel>{
             "internalName": "Cash",
-            "displayName": "Cash",
+            "displayName": new GameText("Cash"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9953,7 +9954,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("XP", <ItemDetailModel>{
             "internalName": "XP",
-            "displayName": "Experience",
+            "displayName": new GameText("Experience"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9964,7 +9965,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("XPskill", <ItemDetailModel>{
             "internalName": "XPskill",
-            "displayName": "Skill Experience",
+            "displayName": new GameText("Skill_Experience"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9975,7 +9976,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEnhancer0", <ItemDetailModel>{
             "internalName": "DungEnhancer0",
-            "displayName": "Weapon Enhancer",
+            "displayName": new GameText("Weapon_Enhancer"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9986,7 +9987,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEnhancer1", <ItemDetailModel>{
             "internalName": "DungEnhancer1",
-            "displayName": "Armor Enhancer",
+            "displayName": new GameText("Armor_Enhancer"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -9997,7 +9998,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEnhancer2", <ItemDetailModel>{
             "internalName": "DungEnhancer2",
-            "displayName": "Jewelry Enhancer",
+            "displayName": new GameText("Jewelry_Enhancer"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10008,7 +10009,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungRNG0", <ItemDetailModel>{
             "internalName": "DungRNG0",
-            "displayName": "Common RNG Item",
+            "displayName": new GameText("Common_RNG|Item"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10019,7 +10020,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungRNG1", <ItemDetailModel>{
             "internalName": "DungRNG1",
-            "displayName": "Uncommon RNG Item",
+            "displayName": new GameText("Uncommon_RNG|Item"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10030,7 +10031,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungRNG2", <ItemDetailModel>{
             "internalName": "DungRNG2",
-            "displayName": "Rare RNG Item",
+            "displayName": new GameText("Rare_RNG|Item"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10041,7 +10042,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungRNG3", <ItemDetailModel>{
             "internalName": "DungRNG3",
-            "displayName": "Epic RNG Item",
+            "displayName": new GameText("Epic_RNG|Item"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10052,7 +10053,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungRNG4", <ItemDetailModel>{
             "internalName": "DungRNG4",
-            "displayName": "Legendary RNG Item",
+            "displayName": new GameText("Legendary_RNG|Item"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10063,7 +10064,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungeonA1", <ItemDetailModel>{
             "internalName": "DungeonA1",
-            "displayName": "Poisoned Leg",
+            "displayName": new GameText("Poisoned_Leg"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10074,7 +10075,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungeonA2", <ItemDetailModel>{
             "internalName": "DungeonA2",
-            "displayName": "Minced Bluebeef",
+            "displayName": new GameText("Minced_Bluebeef"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10085,7 +10086,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungeonA3", <ItemDetailModel>{
             "internalName": "DungeonA3",
-            "displayName": "Bloated Cyst",
+            "displayName": new GameText("Bloated_Cyst"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10096,7 +10097,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungeonA4", <ItemDetailModel>{
             "internalName": "DungeonA4",
-            "displayName": "Floppy Gizard",
+            "displayName": new GameText("Floppy_Gizard"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10107,7 +10108,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungeonA5", <ItemDetailModel>{
             "internalName": "DungeonA5",
-            "displayName": "Molted Tail",
+            "displayName": new GameText("Molted_Tail"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10118,7 +10119,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungeonA6", <ItemDetailModel>{
             "internalName": "DungeonA6",
-            "displayName": "Decomposing Skull",
+            "displayName": new GameText("Decomposing_Skull"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10129,7 +10130,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungeonA7", <ItemDetailModel>{
             "internalName": "DungeonA7",
-            "displayName": "Giant Frog Eye",
+            "displayName": new GameText("Giant_Frog_Eye"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10140,7 +10141,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungeonA8", <ItemDetailModel>{
             "internalName": "DungeonA8",
-            "displayName": "Eldritch Ripcage",
+            "displayName": new GameText("Eldritch_Ripcage"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10151,7 +10152,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Grasslands1", <ItemDetailModel>{
             "internalName": "Grasslands1",
-            "displayName": "Spore Cap",
+            "displayName": new GameText("Spore_Cap"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10162,7 +10163,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Grasslands2", <ItemDetailModel>{
             "internalName": "Grasslands2",
-            "displayName": "Frog Leg",
+            "displayName": new GameText("Frog_Leg"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10173,7 +10174,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Grasslands3", <ItemDetailModel>{
             "internalName": "Grasslands3",
-            "displayName": "Bean Slices",
+            "displayName": new GameText("Bean_Slices"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10184,7 +10185,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Grasslands4", <ItemDetailModel>{
             "internalName": "Grasslands4",
-            "displayName": "Red Spore Cap",
+            "displayName": new GameText("Red_Spore_Cap"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10195,7 +10196,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Jungle1", <ItemDetailModel>{
             "internalName": "Jungle1",
-            "displayName": "Slime Sludge",
+            "displayName": new GameText("Slime_Sludge"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10206,7 +10207,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Jungle2", <ItemDetailModel>{
             "internalName": "Jungle2",
-            "displayName": "Snake Skin",
+            "displayName": new GameText("Snake_Skin"),
             "sellPrice": 13,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10217,7 +10218,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Jungle3", <ItemDetailModel>{
             "internalName": "Jungle3",
-            "displayName": "Carrot Cube",
+            "displayName": new GameText("Carrot_Cube"),
             "sellPrice": 15,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10228,7 +10229,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Forest1", <ItemDetailModel>{
             "internalName": "Forest1",
-            "displayName": "Glublin Ear",
+            "displayName": new GameText("Glublin_Ear"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10239,7 +10240,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Forest2", <ItemDetailModel>{
             "internalName": "Forest2",
-            "displayName": "Plank",
+            "displayName": new GameText("Plank"),
             "sellPrice": 25,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10250,7 +10251,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Forest3", <ItemDetailModel>{
             "internalName": "Forest3",
-            "displayName": "Bullfrog Horn",
+            "displayName": new GameText("Bullfrog_Horn"),
             "sellPrice": 30,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10261,7 +10262,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Sewers1", <ItemDetailModel>{
             "internalName": "Sewers1",
-            "displayName": "Corn Kernels",
+            "displayName": new GameText("Corn_Kernels"),
             "sellPrice": 30,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10272,7 +10273,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Sewers1b", <ItemDetailModel>{
             "internalName": "Sewers1b",
-            "displayName": "Golden Plop",
+            "displayName": new GameText("Golden_Plop"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10283,7 +10284,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Sewers2", <ItemDetailModel>{
             "internalName": "Sewers2",
-            "displayName": "Rats Tail",
+            "displayName": new GameText("Rats_Tail"),
             "sellPrice": 90,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10294,7 +10295,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Sewers3", <ItemDetailModel>{
             "internalName": "Sewers3",
-            "displayName": "Bonemeal",
+            "displayName": new GameText("Bonemeal"),
             "sellPrice": 90,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10305,7 +10306,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TreeInterior1", <ItemDetailModel>{
             "internalName": "TreeInterior1",
-            "displayName": "Stick",
+            "displayName": new GameText("Stick"),
             "sellPrice": 90,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10316,7 +10317,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TreeInterior1b", <ItemDetailModel>{
             "internalName": "TreeInterior1b",
-            "displayName": "Woodular Circle",
+            "displayName": new GameText("Woodular_Circle"),
             "sellPrice": 90,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10327,7 +10328,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TreeInterior2", <ItemDetailModel>{
             "internalName": "TreeInterior2",
-            "displayName": "Acorn",
+            "displayName": new GameText("Acorn"),
             "sellPrice": 90,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10338,7 +10339,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BabaYagaETC", <ItemDetailModel>{
             "internalName": "BabaYagaETC",
-            "displayName": "Baba Yaga Baby Eggs",
+            "displayName": new GameText("Baba_Yaga_Baby|Eggs"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10349,7 +10350,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertA1", <ItemDetailModel>{
             "internalName": "DesertA1",
-            "displayName": "Pocket Sand",
+            "displayName": new GameText("Pocket_Sand"),
             "sellPrice": 60,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10360,7 +10361,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertA1b", <ItemDetailModel>{
             "internalName": "DesertA1b",
-            "displayName": "Glass Shard",
+            "displayName": new GameText("Glass_Shard"),
             "sellPrice": 60,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10371,7 +10372,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertA2", <ItemDetailModel>{
             "internalName": "DesertA2",
-            "displayName": "Megalodon Tooth",
+            "displayName": new GameText("Megalodon_Tooth"),
             "sellPrice": 70,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10382,7 +10383,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertA3", <ItemDetailModel>{
             "internalName": "DesertA3",
-            "displayName": "Crabby Cakey",
+            "displayName": new GameText("Crabby_Cakey"),
             "sellPrice": 80,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10393,7 +10394,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertA3b", <ItemDetailModel>{
             "internalName": "DesertA3b",
-            "displayName": "Nuget Cake",
+            "displayName": new GameText("Nuget_Cake"),
             "sellPrice": 80,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10404,7 +10405,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertB1", <ItemDetailModel>{
             "internalName": "DesertB1",
-            "displayName": "Coconotnotto",
+            "displayName": new GameText("Coconotnotto"),
             "sellPrice": 95,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10415,7 +10416,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertB2", <ItemDetailModel>{
             "internalName": "DesertB2",
-            "displayName": "Furled Flag",
+            "displayName": new GameText("Furled_Flag"),
             "sellPrice": 108,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10426,7 +10427,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertB3", <ItemDetailModel>{
             "internalName": "DesertB3",
-            "displayName": "Pincer Arm",
+            "displayName": new GameText("Pincer_Arm"),
             "sellPrice": 120,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10437,7 +10438,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertB4", <ItemDetailModel>{
             "internalName": "DesertB4",
-            "displayName": "Potato Remains",
+            "displayName": new GameText("Potato_Remains"),
             "sellPrice": 133,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10448,7 +10449,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertC1", <ItemDetailModel>{
             "internalName": "DesertC1",
-            "displayName": "High Steaks",
+            "displayName": new GameText("High_Steaks"),
             "sellPrice": 145,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10459,7 +10460,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertC2", <ItemDetailModel>{
             "internalName": "DesertC2",
-            "displayName": "Wakka Cherry",
+            "displayName": new GameText("Wakka_Cherry"),
             "sellPrice": 160,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10470,7 +10471,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertC2b", <ItemDetailModel>{
             "internalName": "DesertC2b",
-            "displayName": "Ghost",
+            "displayName": new GameText("Ghost"),
             "sellPrice": 160,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10481,7 +10482,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertC3", <ItemDetailModel>{
             "internalName": "DesertC3",
-            "displayName": "Singlecle",
+            "displayName": new GameText("Singlecle"),
             "sellPrice": 180,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10492,7 +10493,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DesertC4", <ItemDetailModel>{
             "internalName": "DesertC4",
-            "displayName": "Shrapshell",
+            "displayName": new GameText("Shrapshell"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10503,7 +10504,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowA1", <ItemDetailModel>{
             "internalName": "SnowA1",
-            "displayName": "Floof Ploof",
+            "displayName": new GameText("Floof_Ploof"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10514,7 +10515,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowA2", <ItemDetailModel>{
             "internalName": "SnowA2",
-            "displayName": "Melty Cube",
+            "displayName": new GameText("Melty_Cube"),
             "sellPrice": 215,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10525,7 +10526,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowA2a", <ItemDetailModel>{
             "internalName": "SnowA2a",
-            "displayName": "Yellow Snowflake",
+            "displayName": new GameText("Yellow_Snowflake"),
             "sellPrice": 230,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10536,7 +10537,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowA3", <ItemDetailModel>{
             "internalName": "SnowA3",
-            "displayName": "Moustache Comb",
+            "displayName": new GameText("Moustache_Comb"),
             "sellPrice": 250,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10547,7 +10548,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowA4", <ItemDetailModel>{
             "internalName": "SnowA4",
-            "displayName": "Ram Wool",
+            "displayName": new GameText("Ram_Wool"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10558,7 +10559,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowB1", <ItemDetailModel>{
             "internalName": "SnowB1",
-            "displayName": "Sticky Stick",
+            "displayName": new GameText("Sticky_Stick"),
             "sellPrice": 270,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10569,7 +10570,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowB2", <ItemDetailModel>{
             "internalName": "SnowB2",
-            "displayName": "Mamooth Tusk",
+            "displayName": new GameText("Mamooth_Tusk"),
             "sellPrice": 290,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10580,7 +10581,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowB2a", <ItemDetailModel>{
             "internalName": "SnowB2a",
-            "displayName": "Ice Age 3",
+            "displayName": new GameText("Ice_Age_3"),
             "sellPrice": 3150,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10591,7 +10592,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowB5", <ItemDetailModel>{
             "internalName": "SnowB5",
-            "displayName": "Snow Ball",
+            "displayName": new GameText("Snow_Ball"),
             "sellPrice": 315,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10602,7 +10603,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowB3", <ItemDetailModel>{
             "internalName": "SnowB3",
-            "displayName": "Pen",
+            "displayName": new GameText("Pen"),
             "sellPrice": 340,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10613,7 +10614,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowB4", <ItemDetailModel>{
             "internalName": "SnowB4",
-            "displayName": "Cracked Glass",
+            "displayName": new GameText("Cracked_Glass"),
             "sellPrice": 360,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10624,7 +10625,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowC1", <ItemDetailModel>{
             "internalName": "SnowC1",
-            "displayName": "Sippy Straw",
+            "displayName": new GameText("Sippy_Straw"),
             "sellPrice": 380,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10635,7 +10636,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowC2", <ItemDetailModel>{
             "internalName": "SnowC2",
-            "displayName": "Cryosnake Skin",
+            "displayName": new GameText("Cryosnake_Skin"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10646,7 +10647,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowC3", <ItemDetailModel>{
             "internalName": "SnowC3",
-            "displayName": "Audio Cord",
+            "displayName": new GameText("Audio_Cord"),
             "sellPrice": 425,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10657,7 +10658,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowC4", <ItemDetailModel>{
             "internalName": "SnowC4",
-            "displayName": "Contact Lense",
+            "displayName": new GameText("Contact_Lense"),
             "sellPrice": 450,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10668,7 +10669,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowC4a", <ItemDetailModel>{
             "internalName": "SnowC4a",
-            "displayName": "Black Lense",
+            "displayName": new GameText("Black_Lense"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10679,7 +10680,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SnowC5", <ItemDetailModel>{
             "internalName": "SnowC5",
-            "displayName": "Blood Bone",
+            "displayName": new GameText("Blood_Bone"),
             "sellPrice": 700,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10690,7 +10691,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyA1", <ItemDetailModel>{
             "internalName": "GalaxyA1",
-            "displayName": "Purple Mush Cap",
+            "displayName": new GameText("Purple_Mush_Cap"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10701,7 +10702,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyA2", <ItemDetailModel>{
             "internalName": "GalaxyA2",
-            "displayName": "TV Remote",
+            "displayName": new GameText("TV_Remote"),
             "sellPrice": 120,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10712,7 +10713,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyA2b", <ItemDetailModel>{
             "internalName": "GalaxyA2b",
-            "displayName": "Lost Batteries",
+            "displayName": new GameText("Lost_Batteries"),
             "sellPrice": 150,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10723,7 +10724,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyA3", <ItemDetailModel>{
             "internalName": "GalaxyA3",
-            "displayName": "Half Eaten Donut",
+            "displayName": new GameText("Half_Eaten_Donut"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10734,7 +10735,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyA4", <ItemDetailModel>{
             "internalName": "GalaxyA4",
-            "displayName": "Genie Lamp",
+            "displayName": new GameText("Genie_Lamp"),
             "sellPrice": 275,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10745,7 +10746,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyB1", <ItemDetailModel>{
             "internalName": "GalaxyB1",
-            "displayName": "Bottle Cap",
+            "displayName": new GameText("Bottle_Cap"),
             "sellPrice": 375,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10756,7 +10757,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyB2", <ItemDetailModel>{
             "internalName": "GalaxyB2",
-            "displayName": "Wurm Tail",
+            "displayName": new GameText("Wurm_Tail"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10767,7 +10768,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyB3", <ItemDetailModel>{
             "internalName": "GalaxyB3",
-            "displayName": "Tongue Bone",
+            "displayName": new GameText("Tongue_Bone"),
             "sellPrice": 700,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10778,7 +10779,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyB4", <ItemDetailModel>{
             "internalName": "GalaxyB4",
-            "displayName": "Crumpled Wrapper",
+            "displayName": new GameText("Crumpled_Wrapper"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10789,7 +10790,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyB5", <ItemDetailModel>{
             "internalName": "GalaxyB5",
-            "displayName": "Smol Worm",
+            "displayName": new GameText("Smol_Worm"),
             "sellPrice": 1250,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10800,7 +10801,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyC1", <ItemDetailModel>{
             "internalName": "GalaxyC1",
-            "displayName": "Empty Oyster Shell",
+            "displayName": new GameText("Empty_Oyster|Shell"),
             "sellPrice": 1700,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10811,7 +10812,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyC1b", <ItemDetailModel>{
             "internalName": "GalaxyC1b",
-            "displayName": "Pearler Shell",
+            "displayName": new GameText("Pearler_Shell"),
             "sellPrice": 3000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10822,7 +10823,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyC2", <ItemDetailModel>{
             "internalName": "GalaxyC2",
-            "displayName": "Wriggly Ball",
+            "displayName": new GameText("Wriggly_Ball"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10833,7 +10834,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyC3", <ItemDetailModel>{
             "internalName": "GalaxyC3",
-            "displayName": "Gel Chunk",
+            "displayName": new GameText("Gel_Chunk"),
             "sellPrice": 5500,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10844,7 +10845,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GalaxyC4", <ItemDetailModel>{
             "internalName": "GalaxyC4",
-            "displayName": "Condensed Zap",
+            "displayName": new GameText("Condensed_Zap"),
             "sellPrice": 7500,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10855,7 +10856,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest17", <ItemDetailModel>{
             "internalName": "Quest17",
-            "displayName": "Amarok Slab",
+            "displayName": new GameText("Amarok_Slab"),
             "sellPrice": 250,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10866,7 +10867,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest29", <ItemDetailModel>{
             "internalName": "Quest29",
-            "displayName": "Chaotic Amarok Slab",
+            "displayName": new GameText("Chaotic_Amarok|Slab"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -10877,7 +10878,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EfauntDrop1", <ItemDetailModel>{
             "internalName": "EfauntDrop1",
-            "displayName": "Ripped Tunic",
+            "displayName": new GameText("Ripped_Tunic"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10888,7 +10889,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EfauntDrop2", <ItemDetailModel>{
             "internalName": "EfauntDrop2",
-            "displayName": "Ribbed Tunic",
+            "displayName": new GameText("Ribbed_Tunic"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10899,7 +10900,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Chiz0", <ItemDetailModel>{
             "internalName": "Chiz0",
-            "displayName": "Chizoar Spike",
+            "displayName": new GameText("Chizoar_Spike"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10910,7 +10911,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Chiz1", <ItemDetailModel>{
             "internalName": "Chiz1",
-            "displayName": "Chizoar Stalagmite",
+            "displayName": new GameText("Chizoar_Stalagmite"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10921,7 +10922,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrollPart", <ItemDetailModel>{
             "internalName": "TrollPart",
-            "displayName": "Troll Scales",
+            "displayName": new GameText("Troll_Scales"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10932,7 +10933,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("KrukPart", <ItemDetailModel>{
             "internalName": "KrukPart",
-            "displayName": "Kruk Tooth",
+            "displayName": new GameText("Kruk_Tooth"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10943,7 +10944,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("KrukPart2", <ItemDetailModel>{
             "internalName": "KrukPart2",
-            "displayName": "Kruk Cavity Tooth",
+            "displayName": new GameText("Kruk_Cavity_Tooth"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10954,7 +10955,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EmpPart", <ItemDetailModel>{
             "internalName": "EmpPart",
-            "displayName": "Emperor Ribbon",
+            "displayName": new GameText("Emperor_Ribbon"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10965,7 +10966,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaA1", <ItemDetailModel>{
             "internalName": "LavaA1",
-            "displayName": "Suggma Ashes",
+            "displayName": new GameText("Suggma_Ashes"),
             "sellPrice": 15000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10976,7 +10977,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaA1b", <ItemDetailModel>{
             "internalName": "LavaA1b",
-            "displayName": "Royal Suggma Urn",
+            "displayName": new GameText("Royal_Suggma_Urn"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10987,7 +10988,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaA2", <ItemDetailModel>{
             "internalName": "LavaA2",
-            "displayName": "Plated Crumbs",
+            "displayName": new GameText("Plated_Crumbs"),
             "sellPrice": 18000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -10998,7 +10999,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaA3", <ItemDetailModel>{
             "internalName": "LavaA3",
-            "displayName": "Sundried Glass",
+            "displayName": new GameText("Sundried_Glass"),
             "sellPrice": 22000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11009,7 +11010,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaA4", <ItemDetailModel>{
             "internalName": "LavaA4",
-            "displayName": "Cheesy Crumbs",
+            "displayName": new GameText("Cheesy_Crumbs"),
             "sellPrice": 29000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11020,7 +11021,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaA5", <ItemDetailModel>{
             "internalName": "LavaA5",
-            "displayName": "Stilt Pole",
+            "displayName": new GameText("Stilt_Pole"),
             "sellPrice": 36000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11031,7 +11032,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaA5b", <ItemDetailModel>{
             "internalName": "LavaA5b",
-            "displayName": "Hampter",
+            "displayName": new GameText("Hampter"),
             "sellPrice": 500000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11042,7 +11043,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaB1", <ItemDetailModel>{
             "internalName": "LavaB1",
-            "displayName": "Meteorite",
+            "displayName": new GameText("Meteorite"),
             "sellPrice": 42000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11053,7 +11054,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaB2", <ItemDetailModel>{
             "internalName": "LavaB2",
-            "displayName": "Shattered Skull",
+            "displayName": new GameText("Shattered_Skull"),
             "sellPrice": 50000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11064,7 +11065,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaB3", <ItemDetailModel>{
             "internalName": "LavaB3",
-            "displayName": "Orange Slice",
+            "displayName": new GameText("Orange_Slice"),
             "sellPrice": 58000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11075,7 +11076,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaB3b", <ItemDetailModel>{
             "internalName": "LavaB3b",
-            "displayName": "OJ Juice",
+            "displayName": new GameText("OJ_Juice"),
             "sellPrice": 750000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11086,7 +11087,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaB4", <ItemDetailModel>{
             "internalName": "LavaB4",
-            "displayName": "Molten Lamp",
+            "displayName": new GameText("Molten_Lamp"),
             "sellPrice": 70000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11097,7 +11098,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaB5", <ItemDetailModel>{
             "internalName": "LavaB5",
-            "displayName": "Spitfire",
+            "displayName": new GameText("Spitfire"),
             "sellPrice": 80000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11108,7 +11109,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaB6", <ItemDetailModel>{
             "internalName": "LavaB6",
-            "displayName": "Hard Hat",
+            "displayName": new GameText("Hard_Hat"),
             "sellPrice": 90000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11119,7 +11120,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaC1", <ItemDetailModel>{
             "internalName": "LavaC1",
-            "displayName": "Wormie Slices",
+            "displayName": new GameText("Wormie_Slices"),
             "sellPrice": 110000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11130,7 +11131,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LavaC2", <ItemDetailModel>{
             "internalName": "LavaC2",
-            "displayName": "Mongo Worm Slices",
+            "displayName": new GameText("Mongo_Worm_Slices"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11141,7 +11142,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiA1", <ItemDetailModel>{
             "internalName": "SpiA1",
-            "displayName": "Leafy Droplet",
+            "displayName": new GameText("Leafy_Droplet"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11152,7 +11153,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiA2", <ItemDetailModel>{
             "internalName": "SpiA2",
-            "displayName": "Rice Cake",
+            "displayName": new GameText("Rice_Cake"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11163,7 +11164,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiA2b", <ItemDetailModel>{
             "internalName": "SpiA2b",
-            "displayName": "Stacked Rice Cake",
+            "displayName": new GameText("Stacked_Rice_Cake"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11174,7 +11175,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiA3", <ItemDetailModel>{
             "internalName": "SpiA3",
-            "displayName": "Bamboo",
+            "displayName": new GameText("Bamboo"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11185,7 +11186,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiA4", <ItemDetailModel>{
             "internalName": "SpiA4",
-            "displayName": "Leafy Horn",
+            "displayName": new GameText("Leafy_Horn"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11196,7 +11197,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiA5", <ItemDetailModel>{
             "internalName": "SpiA5",
-            "displayName": "Wooden Aortic Mass",
+            "displayName": new GameText("Wooden_Aortic|Mass"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11207,7 +11208,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiB1", <ItemDetailModel>{
             "internalName": "SpiB1",
-            "displayName": "Leafy Branch",
+            "displayName": new GameText("Leafy_Branch"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11218,7 +11219,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiB2", <ItemDetailModel>{
             "internalName": "SpiB2",
-            "displayName": "Light Lantern",
+            "displayName": new GameText("Light_Lantern"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11229,7 +11230,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiB2b", <ItemDetailModel>{
             "internalName": "SpiB2b",
-            "displayName": "Dark Lantern",
+            "displayName": new GameText("Dark_Lantern"),
             "sellPrice": 1500000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11240,7 +11241,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiB3", <ItemDetailModel>{
             "internalName": "SpiB3",
-            "displayName": "Troll Flower",
+            "displayName": new GameText("Troll_Flower"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11251,7 +11252,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiB4", <ItemDetailModel>{
             "internalName": "SpiB4",
-            "displayName": "Chopped Leek",
+            "displayName": new GameText("Chopped_Leek"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11262,7 +11263,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiC1", <ItemDetailModel>{
             "internalName": "SpiC1",
-            "displayName": "Shattered Ceramic",
+            "displayName": new GameText("Shattered_Ceramic"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11273,7 +11274,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiC2", <ItemDetailModel>{
             "internalName": "SpiC2",
-            "displayName": "Eviscerated Chunk",
+            "displayName": new GameText("Eviscerated_Chunk"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11284,7 +11285,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiD1", <ItemDetailModel>{
             "internalName": "SpiD1",
-            "displayName": "Royal Yolk",
+            "displayName": new GameText("Royal_Yolk"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11295,7 +11296,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiD2", <ItemDetailModel>{
             "internalName": "SpiD2",
-            "displayName": "Royal Fabric",
+            "displayName": new GameText("Royal_Fabric"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11306,7 +11307,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SpiD3", <ItemDetailModel>{
             "internalName": "SpiD3",
-            "displayName": "Royal Headpiece",
+            "displayName": new GameText("Royal_Headpiece"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11317,7 +11318,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A1", <ItemDetailModel>{
             "internalName": "w7A1",
-            "displayName": "Equinox Flesh",
+            "displayName": new GameText("Equinox_Flesh"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11328,7 +11329,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A2", <ItemDetailModel>{
             "internalName": "w7A2",
-            "displayName": "Doodlefins",
+            "displayName": new GameText("Doodlefins"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11339,7 +11340,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A3", <ItemDetailModel>{
             "internalName": "w7A3",
-            "displayName": "Earl Tail",
+            "displayName": new GameText("Earl_Tail"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11350,7 +11351,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A4", <ItemDetailModel>{
             "internalName": "w7A4",
-            "displayName": "Cracked Shell",
+            "displayName": new GameText("Cracked_Shell"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11361,7 +11362,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A5", <ItemDetailModel>{
             "internalName": "w7A5",
-            "displayName": "Scaled Fragment",
+            "displayName": new GameText("Scaled_Fragment"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11372,7 +11373,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A6", <ItemDetailModel>{
             "internalName": "w7A6",
-            "displayName": "Clammy Chunk",
+            "displayName": new GameText("Clammy_Chunk"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11383,7 +11384,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A7", <ItemDetailModel>{
             "internalName": "w7A7",
-            "displayName": "Plastic Litter",
+            "displayName": new GameText("Plastic_Litter"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11394,7 +11395,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A8", <ItemDetailModel>{
             "internalName": "w7A8",
-            "displayName": "Pufferflesh",
+            "displayName": new GameText("Pufferflesh"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11405,7 +11406,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A9", <ItemDetailModel>{
             "internalName": "w7A9",
-            "displayName": "Demonflesh",
+            "displayName": new GameText("Demonflesh"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11416,7 +11417,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A10", <ItemDetailModel>{
             "internalName": "w7A10",
-            "displayName": "Fishfork",
+            "displayName": new GameText("Fishfork"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11427,7 +11428,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A11", <ItemDetailModel>{
             "internalName": "w7A11",
-            "displayName": "Crabclaw",
+            "displayName": new GameText("Crabclaw"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11438,7 +11439,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7A12", <ItemDetailModel>{
             "internalName": "w7A12",
-            "displayName": "Guardian Mace",
+            "displayName": new GameText("Guardian_Mace"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11449,7 +11450,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B1", <ItemDetailModel>{
             "internalName": "w7B1",
-            "displayName": "Eye of Koi",
+            "displayName": new GameText("Eye_of_Koi"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11460,7 +11461,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B1b", <ItemDetailModel>{
             "internalName": "w7B1b",
-            "displayName": "Immaculate Eye",
+            "displayName": new GameText("Immaculate_Eye"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11471,7 +11472,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B2", <ItemDetailModel>{
             "internalName": "w7B2",
-            "displayName": "Bubble N Chains",
+            "displayName": new GameText("Bubble_N_Chains"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11482,7 +11483,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B3", <ItemDetailModel>{
             "internalName": "w7B3",
-            "displayName": "Pirate Emblem I",
+            "displayName": new GameText("Pirate_Emblem_I"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11493,7 +11494,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B4", <ItemDetailModel>{
             "internalName": "w7B4",
-            "displayName": "Caviar",
+            "displayName": new GameText("Caviar"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11504,7 +11505,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B5", <ItemDetailModel>{
             "internalName": "w7B5",
-            "displayName": "Jelly Cube",
+            "displayName": new GameText("Jelly_Cube"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11515,7 +11516,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B6", <ItemDetailModel>{
             "internalName": "w7B6",
-            "displayName": "Tuft of Kelp",
+            "displayName": new GameText("Tuft_of_Kelp"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11526,7 +11527,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B7", <ItemDetailModel>{
             "internalName": "w7B7",
-            "displayName": "Mantacakes",
+            "displayName": new GameText("Mantacakes"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11537,7 +11538,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B8", <ItemDetailModel>{
             "internalName": "w7B8",
-            "displayName": "Glowfish Tail",
+            "displayName": new GameText("Glowfish_Tail"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11548,7 +11549,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B9", <ItemDetailModel>{
             "internalName": "w7B9",
-            "displayName": "Ancient Scales",
+            "displayName": new GameText("Ancient_Scales"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11559,7 +11560,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B10", <ItemDetailModel>{
             "internalName": "w7B10",
-            "displayName": "Magmaspike",
+            "displayName": new GameText("Magmaspike"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11570,7 +11571,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B11", <ItemDetailModel>{
             "internalName": "w7B11",
-            "displayName": "Pirate Mark II",
+            "displayName": new GameText("Pirate_Mark_II"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11581,7 +11582,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B11b", <ItemDetailModel>{
             "internalName": "w7B11b",
-            "displayName": "Pirate Anchor",
+            "displayName": new GameText("Pirate_Anchor"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11592,7 +11593,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B12", <ItemDetailModel>{
             "internalName": "w7B12",
-            "displayName": "Pirate Mark III",
+            "displayName": new GameText("Pirate_Mark_III"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11603,7 +11604,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("w7B12b", <ItemDetailModel>{
             "internalName": "w7B12b",
-            "displayName": "Pirate Ship Figurine",
+            "displayName": new GameText("Pirate_Ship|Figurine"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -11614,7 +11615,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP35", <ItemDetailModel>{
             "internalName": "GemP35",
-            "displayName": "Hyper Obol Stack Square Edition",
+            "displayName": new GameText("Hyper_Obol_Stack|Square_Edition"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -11625,7 +11626,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolHyper0", <ItemDetailModel>{
             "internalName": "ObolHyper0",
-            "displayName": "Hyper Obol of Lucky Rolls",
+            "displayName": new GameText("Hyper_Obol_of|Lucky_Rolls"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 5,
@@ -11636,7 +11637,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolHyper1", <ItemDetailModel>{
             "internalName": "ObolHyper1",
-            "displayName": "Hyper Obol of Stragiwisluk",
+            "displayName": new GameText("Hyper_Obol_of|Stragiwisluk"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 5,
@@ -11647,7 +11648,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolHyper2", <ItemDetailModel>{
             "internalName": "ObolHyper2",
-            "displayName": "Hyper Obol of Supa Damagio",
+            "displayName": new GameText("Hyper_Obol_of|Supa_Damagio"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 5,
@@ -11658,7 +11659,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolHyper3", <ItemDetailModel>{
             "internalName": "ObolHyper3",
-            "displayName": "Hyper Obol of Destruction",
+            "displayName": new GameText("Hyper_Obol_of|Destruction"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 5,
@@ -11669,7 +11670,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolHyperB0", <ItemDetailModel>{
             "internalName": "ObolHyperB0",
-            "displayName": "Hyper Obol of Rare Drops",
+            "displayName": new GameText("Hyper_Obol_of|Rare_Drops"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 5,
@@ -11680,7 +11681,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolHyperB1", <ItemDetailModel>{
             "internalName": "ObolHyperB1",
-            "displayName": "Hyper Obol of All Statisticals",
+            "displayName": new GameText("Hyper_Obol_of|All_Statisticals"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 5,
@@ -11691,7 +11692,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolHyperB2", <ItemDetailModel>{
             "internalName": "ObolHyperB2",
-            "displayName": "Hyper Obol of Mega Damagio",
+            "displayName": new GameText("Hyper_Obol_of|Mega_Damagio"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 5,
@@ -11702,7 +11703,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolHyperB3", <ItemDetailModel>{
             "internalName": "ObolHyperB3",
-            "displayName": "Hyper Obol of Decimation",
+            "displayName": new GameText("Hyper_Obol_of|Decimation"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 5,
@@ -11713,7 +11714,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronze0", <ItemDetailModel>{
             "internalName": "ObolBronze0",
-            "displayName": "Bronze STR Obol",
+            "displayName": new GameText("Bronze_STR_Obol"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -11724,7 +11725,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilver0", <ItemDetailModel>{
             "internalName": "ObolSilver0",
-            "displayName": "Silver STR Obol",
+            "displayName": new GameText("Silver_STR_Obol"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -11735,7 +11736,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGold0", <ItemDetailModel>{
             "internalName": "ObolGold0",
-            "displayName": "Gold STR Obol",
+            "displayName": new GameText("Gold_STR_Obol"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 2,
@@ -11746,7 +11747,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinum0", <ItemDetailModel>{
             "internalName": "ObolPlatinum0",
-            "displayName": "Platinum STR Obol",
+            "displayName": new GameText("Platinum_STR_Obol"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 3,
@@ -11757,7 +11758,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPink0", <ItemDetailModel>{
             "internalName": "ObolPink0",
-            "displayName": "Dementia STR Obol",
+            "displayName": new GameText("Dementia_STR_Obol"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 4,
@@ -11768,7 +11769,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronze1", <ItemDetailModel>{
             "internalName": "ObolBronze1",
-            "displayName": "Bronze AGI Obol",
+            "displayName": new GameText("Bronze_AGI_Obol"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -11779,7 +11780,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilver1", <ItemDetailModel>{
             "internalName": "ObolSilver1",
-            "displayName": "Silver AGI Obol",
+            "displayName": new GameText("Silver_AGI_Obol"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -11790,7 +11791,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGold1", <ItemDetailModel>{
             "internalName": "ObolGold1",
-            "displayName": "Gold AGI Obol",
+            "displayName": new GameText("Gold_AGI_Obol"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 2,
@@ -11801,7 +11802,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinum1", <ItemDetailModel>{
             "internalName": "ObolPlatinum1",
-            "displayName": "Platinum AGI Obol",
+            "displayName": new GameText("Platinum_AGI_Obol"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 3,
@@ -11812,7 +11813,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPink1", <ItemDetailModel>{
             "internalName": "ObolPink1",
-            "displayName": "Dementia AGI Obol",
+            "displayName": new GameText("Dementia_AGI_Obol"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 4,
@@ -11823,7 +11824,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronze2", <ItemDetailModel>{
             "internalName": "ObolBronze2",
-            "displayName": "Bronze WIS Obol",
+            "displayName": new GameText("Bronze_WIS_Obol"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -11834,7 +11835,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilver2", <ItemDetailModel>{
             "internalName": "ObolSilver2",
-            "displayName": "Silver WIS Obol",
+            "displayName": new GameText("Silver_WIS_Obol"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -11845,7 +11846,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGold2", <ItemDetailModel>{
             "internalName": "ObolGold2",
-            "displayName": "Gold WIS Obol",
+            "displayName": new GameText("Gold_WIS_Obol"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 2,
@@ -11856,7 +11857,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinum2", <ItemDetailModel>{
             "internalName": "ObolPlatinum2",
-            "displayName": "Platinum WIS Obol",
+            "displayName": new GameText("Platinum_WIS_Obol"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 3,
@@ -11867,7 +11868,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPink2", <ItemDetailModel>{
             "internalName": "ObolPink2",
-            "displayName": "Dementia WIS Obol",
+            "displayName": new GameText("Dementia_WIS_Obol"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 4,
@@ -11878,7 +11879,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronze3", <ItemDetailModel>{
             "internalName": "ObolBronze3",
-            "displayName": "Bronze LUK Obol",
+            "displayName": new GameText("Bronze_LUK_Obol"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -11889,7 +11890,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilver3", <ItemDetailModel>{
             "internalName": "ObolSilver3",
-            "displayName": "Silver LUK Obol",
+            "displayName": new GameText("Silver_LUK_Obol"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -11900,7 +11901,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGold3", <ItemDetailModel>{
             "internalName": "ObolGold3",
-            "displayName": "Gold LUK Obol",
+            "displayName": new GameText("Gold_LUK_Obol"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 2,
@@ -11911,7 +11912,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinum3", <ItemDetailModel>{
             "internalName": "ObolPlatinum3",
-            "displayName": "Platinum LUK Obol",
+            "displayName": new GameText("Platinum_LUK_Obol"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 3,
@@ -11922,7 +11923,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPink3", <ItemDetailModel>{
             "internalName": "ObolPink3",
-            "displayName": "Dementia LUK Obol",
+            "displayName": new GameText("Dementia_LUK_Obol"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 4,
@@ -11933,7 +11934,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeDamage", <ItemDetailModel>{
             "internalName": "ObolBronzeDamage",
-            "displayName": "Bronze Obol of Puny Damage",
+            "displayName": new GameText("Bronze_Obol_of|Puny_Damage"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -11944,7 +11945,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverDamage", <ItemDetailModel>{
             "internalName": "ObolSilverDamage",
-            "displayName": "Silver Obol of Little Damage",
+            "displayName": new GameText("Silver_Obol_of|Little_Damage"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -11955,7 +11956,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldDamage", <ItemDetailModel>{
             "internalName": "ObolGoldDamage",
-            "displayName": "Golden Obol of Big Boy Damage",
+            "displayName": new GameText("Golden_Obol_of|Big_Boy_Damage"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 2,
@@ -11966,7 +11967,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumDamage", <ItemDetailModel>{
             "internalName": "ObolPlatinumDamage",
-            "displayName": "Platinum Obol of Lethal Damage",
+            "displayName": new GameText("Platinum_Obol_of|Lethal_Damage"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 3,
@@ -11977,7 +11978,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkDamage", <ItemDetailModel>{
             "internalName": "ObolPinkDamage",
-            "displayName": "Dementia Obol of Infinite Damage",
+            "displayName": new GameText("Dementia_Obol_of|Infinite_Damage"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 4,
@@ -11988,7 +11989,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumSpeed", <ItemDetailModel>{
             "internalName": "ObolPlatinumSpeed",
-            "displayName": "Platinum Obol of Blinding Speed",
+            "displayName": new GameText("Platinum_Obol_of|Blinding_Speed"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -11999,7 +12000,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverMoney", <ItemDetailModel>{
             "internalName": "ObolSilverMoney",
-            "displayName": "Silver Obol of Pocket Change",
+            "displayName": new GameText("Silver_Obol_of|Pocket_Change"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 1,
@@ -12010,7 +12011,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldMoney", <ItemDetailModel>{
             "internalName": "ObolGoldMoney",
-            "displayName": "Golden Obol of Plentiful Riches",
+            "displayName": new GameText("Golden_Obol_of|Plentiful_Riches"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12021,7 +12022,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeMining", <ItemDetailModel>{
             "internalName": "ObolBronzeMining",
-            "displayName": "Bronze Obol of Small Swings",
+            "displayName": new GameText("Bronze_Obol_of|Small_Swings"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12032,7 +12033,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverMining", <ItemDetailModel>{
             "internalName": "ObolSilverMining",
-            "displayName": "Silver Obol of Moderate Mining",
+            "displayName": new GameText("Silver_Obol_of|Moderate_Mining"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12043,7 +12044,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldMining", <ItemDetailModel>{
             "internalName": "ObolGoldMining",
-            "displayName": "Golden Obol of Diligent Digging",
+            "displayName": new GameText("Golden_Obol_of|Diligent_Digging"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12054,7 +12055,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumMining", <ItemDetailModel>{
             "internalName": "ObolPlatinumMining",
-            "displayName": "Platinum Obol of Dwarven Delving",
+            "displayName": new GameText("Platinum_Obol_of|Dwarven_Delving"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12065,7 +12066,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkMining", <ItemDetailModel>{
             "internalName": "ObolPinkMining",
-            "displayName": "Dementia Obol of Magisterial Metals",
+            "displayName": new GameText("Dementia_Obol_of|Magisterial_Metals"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12076,7 +12077,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeChoppin", <ItemDetailModel>{
             "internalName": "ObolBronzeChoppin",
-            "displayName": "Bronze Obol of Chippin Chops",
+            "displayName": new GameText("Bronze_Obol_of|Chippin_Chops"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12087,7 +12088,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverChoppin", <ItemDetailModel>{
             "internalName": "ObolSilverChoppin",
-            "displayName": "Silver Obol of Big Bark",
+            "displayName": new GameText("Silver_Obol_of|Big_Bark"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12098,7 +12099,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldChoppin", <ItemDetailModel>{
             "internalName": "ObolGoldChoppin",
-            "displayName": "Golden Obol of Huge Hackin",
+            "displayName": new GameText("Golden_Obol_of|Huge_Hackin"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12109,7 +12110,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumChoppin", <ItemDetailModel>{
             "internalName": "ObolPlatinumChoppin",
-            "displayName": "Platinum Obol of Lumby Loggo",
+            "displayName": new GameText("Platinum_Obol_of|Lumby_Loggo"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12120,7 +12121,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkChoppin", <ItemDetailModel>{
             "internalName": "ObolPinkChoppin",
-            "displayName": "Dementia Obol of WOWOWOWWO",
+            "displayName": new GameText("Dementia_Obol_of|WOWOWOWWO"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12131,7 +12132,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeFishing", <ItemDetailModel>{
             "internalName": "ObolBronzeFishing",
-            "displayName": "Bronze Obol of Finite Fish",
+            "displayName": new GameText("Bronze_Obol_of|Finite_Fish"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12142,7 +12143,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverFishing", <ItemDetailModel>{
             "internalName": "ObolSilverFishing",
-            "displayName": "Silver Obol of Puny Pikes",
+            "displayName": new GameText("Silver_Obol_of|Puny_Pikes"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12153,7 +12154,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldFishing", <ItemDetailModel>{
             "internalName": "ObolGoldFishing",
-            "displayName": "Golden Obol of Crazy Carp",
+            "displayName": new GameText("Golden_Obol_of|Crazy_Carp"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12164,7 +12165,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumFishing", <ItemDetailModel>{
             "internalName": "ObolPlatinumFishing",
-            "displayName": "Platinum Obol of Tremendous Trout",
+            "displayName": new GameText("Platinum_Obol_of|Tremendous_Trout"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12175,7 +12176,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkFishing", <ItemDetailModel>{
             "internalName": "ObolPinkFishing",
-            "displayName": "Dementia Obol of Monument Marlins",
+            "displayName": new GameText("Dementia_Obol_of|Monument_Marlins"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12186,7 +12187,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeCatching", <ItemDetailModel>{
             "internalName": "ObolBronzeCatching",
-            "displayName": "Bronze Obol of Few Flies",
+            "displayName": new GameText("Bronze_Obol_of|Few_Flies"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12197,7 +12198,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverCatching", <ItemDetailModel>{
             "internalName": "ObolSilverCatching",
-            "displayName": "Silver Obol of Big Bugs",
+            "displayName": new GameText("Silver_Obol_of|Big_Bugs"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12208,7 +12209,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldCatching", <ItemDetailModel>{
             "internalName": "ObolGoldCatching",
-            "displayName": "Golden Obol of Insane Insects",
+            "displayName": new GameText("Golden_Obol_of|Insane_Insects"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12219,7 +12220,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumCatching", <ItemDetailModel>{
             "internalName": "ObolPlatinumCatching",
-            "displayName": "Platinum Obol of Ample Anthropods",
+            "displayName": new GameText("Platinum_Obol_of|Ample_Anthropods"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12230,7 +12231,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkCatching", <ItemDetailModel>{
             "internalName": "ObolPinkCatching",
-            "displayName": "Dementia Obol of Colossal Crawlies",
+            "displayName": new GameText("Dementia_Obol_of|Colossal_Crawlies"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12241,7 +12242,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverLuck", <ItemDetailModel>{
             "internalName": "ObolSilverLuck",
-            "displayName": "Silver Obol of Double Sixes",
+            "displayName": new GameText("Silver_Obol_of|Double_Sixes"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 1,
@@ -12252,7 +12253,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldLuck", <ItemDetailModel>{
             "internalName": "ObolGoldLuck",
-            "displayName": "Golden Obol of Triple Sixes",
+            "displayName": new GameText("Golden_Obol_of|Triple_Sixes"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12263,7 +12264,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumLuck", <ItemDetailModel>{
             "internalName": "ObolPlatinumLuck",
-            "displayName": "Platinum Obol of Yahtzee Sixes",
+            "displayName": new GameText("Platinum_Obol_of|Yahtzee_Sixes"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12274,7 +12275,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkLuck", <ItemDetailModel>{
             "internalName": "ObolPinkLuck",
-            "displayName": "Dementia Obol of Infinisixes",
+            "displayName": new GameText("Dementia_Obol_of|Infinisixes"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12285,7 +12286,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzePop", <ItemDetailModel>{
             "internalName": "ObolBronzePop",
-            "displayName": "Bronze Obol of Pop",
+            "displayName": new GameText("Bronze_Obol_of|Pop"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12296,7 +12297,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverPop", <ItemDetailModel>{
             "internalName": "ObolSilverPop",
-            "displayName": "Silver Obol of Pop Pop",
+            "displayName": new GameText("Silver_Obol_of|Pop_Pop"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12307,7 +12308,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldPop", <ItemDetailModel>{
             "internalName": "ObolGoldPop",
-            "displayName": "Golden Obol of Poppity Pop",
+            "displayName": new GameText("Golden_Obol_of|Poppity_Pop"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12318,7 +12319,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumPop", <ItemDetailModel>{
             "internalName": "ObolPlatinumPop",
-            "displayName": "Platinum Obol of Poppity Poppy",
+            "displayName": new GameText("Platinum_Obol_of|Poppity_Poppy"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12329,7 +12330,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkPop", <ItemDetailModel>{
             "internalName": "ObolPinkPop",
-            "displayName": "Dementia Obol of Pop Pop Pop Pop",
+            "displayName": new GameText("Dementia_Obol_of|Pop_Pop_Pop_Pop"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12340,7 +12341,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeKill", <ItemDetailModel>{
             "internalName": "ObolBronzeKill",
-            "displayName": "Bronze Obol of Multikill",
+            "displayName": new GameText("Bronze_Obol_of|Multikill"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12351,7 +12352,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverKill", <ItemDetailModel>{
             "internalName": "ObolSilverKill",
-            "displayName": "Silver Obol of Megakill",
+            "displayName": new GameText("Silver_Obol_of|Megakill"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12362,7 +12363,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldKill", <ItemDetailModel>{
             "internalName": "ObolGoldKill",
-            "displayName": "Golden Obol of Ultrakill",
+            "displayName": new GameText("Golden_Obol_of|Ultrakill"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12373,7 +12374,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumKill", <ItemDetailModel>{
             "internalName": "ObolPlatinumKill",
-            "displayName": "Platinum Obol of Killimanjaro",
+            "displayName": new GameText("Platinum_Obol_of|Killimanjaro"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12384,7 +12385,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkKill", <ItemDetailModel>{
             "internalName": "ObolPinkKill",
-            "displayName": "Dementia Obol of Killionaire",
+            "displayName": new GameText("Dementia_Obol_of|Killionaire"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12395,7 +12396,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeEXP", <ItemDetailModel>{
             "internalName": "ObolBronzeEXP",
-            "displayName": "Bronze Obol of Experience",
+            "displayName": new GameText("Bronze_Obol_of|Experience"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12406,7 +12407,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverEXP", <ItemDetailModel>{
             "internalName": "ObolSilverEXP",
-            "displayName": "Silver Obol of Experience",
+            "displayName": new GameText("Silver_Obol_of|Experience"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12417,7 +12418,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldEXP", <ItemDetailModel>{
             "internalName": "ObolGoldEXP",
-            "displayName": "Golden Obol of Experience",
+            "displayName": new GameText("Golden_Obol_of|Experience"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12428,7 +12429,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumEXP", <ItemDetailModel>{
             "internalName": "ObolPlatinumEXP",
-            "displayName": "Platinum Obol of Experience",
+            "displayName": new GameText("Platinum_Obol_of|Experience"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12439,7 +12440,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkEXP", <ItemDetailModel>{
             "internalName": "ObolPinkEXP",
-            "displayName": "Dementia Obol of Experience",
+            "displayName": new GameText("Dementia_Obol_of|Experience"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12450,7 +12451,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeCard", <ItemDetailModel>{
             "internalName": "ObolBronzeCard",
-            "displayName": "Bronze Obol of Cards",
+            "displayName": new GameText("Bronze_Obol_of|Cards"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12461,7 +12462,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverCard", <ItemDetailModel>{
             "internalName": "ObolSilverCard",
-            "displayName": "Silver Obol of Cards",
+            "displayName": new GameText("Silver_Obol_of|Cards"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 1,
@@ -12472,7 +12473,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldCard", <ItemDetailModel>{
             "internalName": "ObolGoldCard",
-            "displayName": "Golden Obol of Cards",
+            "displayName": new GameText("Golden_Obol_of|Cards"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 2,
@@ -12483,7 +12484,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumCard", <ItemDetailModel>{
             "internalName": "ObolPlatinumCard",
-            "displayName": "Platinum Obol of Cards",
+            "displayName": new GameText("Platinum_Obol_of|Cards"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12494,7 +12495,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkCard", <ItemDetailModel>{
             "internalName": "ObolPinkCard",
-            "displayName": "Dementia Obol of Cards",
+            "displayName": new GameText("Dementia_Obol_of|Cards"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12505,7 +12506,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeDef", <ItemDetailModel>{
             "internalName": "ObolBronzeDef",
-            "displayName": "Bronze Obol of Defence",
+            "displayName": new GameText("Bronze_Obol_of|Defence"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12516,7 +12517,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverDef", <ItemDetailModel>{
             "internalName": "ObolSilverDef",
-            "displayName": "Silver Obol of Defence",
+            "displayName": new GameText("Silver_Obol_of|Defence"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12527,7 +12528,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldDef", <ItemDetailModel>{
             "internalName": "ObolGoldDef",
-            "displayName": "Golden Obol of Defence",
+            "displayName": new GameText("Golden_Obol_of|Defence"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12538,7 +12539,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumDef", <ItemDetailModel>{
             "internalName": "ObolPlatinumDef",
-            "displayName": "Platinum Obol of Defense with an S",
+            "displayName": new GameText("Platinum_Obol_of|Defense_with_an_S"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12549,7 +12550,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkDef", <ItemDetailModel>{
             "internalName": "ObolPinkDef",
-            "displayName": "Dementia Obol of Defence",
+            "displayName": new GameText("Dementia_Obol_of|Defence"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12560,7 +12561,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeTrapping", <ItemDetailModel>{
             "internalName": "ObolBronzeTrapping",
-            "displayName": "Bronze Obol of Trapping",
+            "displayName": new GameText("Bronze_Obol_of|Trapping"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12571,7 +12572,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverTrapping", <ItemDetailModel>{
             "internalName": "ObolSilverTrapping",
-            "displayName": "Silver Obol of Trapping",
+            "displayName": new GameText("Silver_Obol_of|Trapping"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12582,7 +12583,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldTrapping", <ItemDetailModel>{
             "internalName": "ObolGoldTrapping",
-            "displayName": "Golden Obol of Trapping",
+            "displayName": new GameText("Golden_Obol_of|Trapping"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12593,7 +12594,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumTrapping", <ItemDetailModel>{
             "internalName": "ObolPlatinumTrapping",
-            "displayName": "Platinum Obol of Trapping",
+            "displayName": new GameText("Platinum_Obol_of|Trapping"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12604,7 +12605,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkTrapping", <ItemDetailModel>{
             "internalName": "ObolPinkTrapping",
-            "displayName": "Dementia Obol of Trapping",
+            "displayName": new GameText("Dementia_Obol_of|Trapping"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12615,7 +12616,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeCons", <ItemDetailModel>{
             "internalName": "ObolBronzeCons",
-            "displayName": "Bronze Obol of Construction",
+            "displayName": new GameText("Bronze_Obol_of|Construction"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12626,7 +12627,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverCons", <ItemDetailModel>{
             "internalName": "ObolSilverCons",
-            "displayName": "Silver Obol of Construction",
+            "displayName": new GameText("Silver_Obol_of|Construction"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12637,7 +12638,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldCons", <ItemDetailModel>{
             "internalName": "ObolGoldCons",
-            "displayName": "Golden Obol of Construction",
+            "displayName": new GameText("Golden_Obol_of|Construction"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12648,7 +12649,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumCons", <ItemDetailModel>{
             "internalName": "ObolPlatinumCons",
-            "displayName": "Platinum Obol of Construction",
+            "displayName": new GameText("Platinum_Obol_of|Construction"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12659,7 +12660,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkCons", <ItemDetailModel>{
             "internalName": "ObolPinkCons",
-            "displayName": "Dementia Obol of Construction",
+            "displayName": new GameText("Dementia_Obol_of|Construction"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12670,7 +12671,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolBronzeWorship", <ItemDetailModel>{
             "internalName": "ObolBronzeWorship",
-            "displayName": "Bronze Obol of Worship",
+            "displayName": new GameText("Bronze_Obol_of|Worship"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 0,
@@ -12681,7 +12682,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSilverWorship", <ItemDetailModel>{
             "internalName": "ObolSilverWorship",
-            "displayName": "Silver Obol of Worship",
+            "displayName": new GameText("Silver_Obol_of|Worship"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aObolCircle,
             "ID": 1,
@@ -12692,7 +12693,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolGoldWorship", <ItemDetailModel>{
             "internalName": "ObolGoldWorship",
-            "displayName": "Golden Obol of Worship",
+            "displayName": new GameText("Golden_Obol_of|Worship"),
             "sellPrice": 8,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12703,7 +12704,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPlatinumWorship", <ItemDetailModel>{
             "internalName": "ObolPlatinumWorship",
-            "displayName": "Platinum Obol of Worship",
+            "displayName": new GameText("Platinum_Obol_of|Worship"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12714,7 +12715,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolPinkWorship", <ItemDetailModel>{
             "internalName": "ObolPinkWorship",
-            "displayName": "Dementia Obol of Worship",
+            "displayName": new GameText("Dementia_Obol_of|Worship"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12725,7 +12726,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolAmarokA", <ItemDetailModel>{
             "internalName": "ObolAmarokA",
-            "displayName": "Granite Obol of Amarok's Stare",
+            "displayName": new GameText("Granite_Obol_of|Amarok's_Stare"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12736,7 +12737,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolEfauntA", <ItemDetailModel>{
             "internalName": "ObolEfauntA",
-            "displayName": "Skeletal Obol of Efaunt's Gaze",
+            "displayName": new GameText("Skeletal_Obol_of|Efaunt's_Gaze"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12747,7 +12748,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolChizoarA", <ItemDetailModel>{
             "internalName": "ObolChizoarA",
-            "displayName": "Frozen Obol of Chizoar's Rage",
+            "displayName": new GameText("Frozen_Obol_of|Chizoar's_Rage"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12758,7 +12759,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolSlush", <ItemDetailModel>{
             "internalName": "ObolSlush",
-            "displayName": "Slushy Obol of Much Dilapidation",
+            "displayName": new GameText("Slushy_Obol_of|Much_Dilapidation"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12769,7 +12770,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolLava", <ItemDetailModel>{
             "internalName": "ObolLava",
-            "displayName": "Magma Obol of Big Time Domeo",
+            "displayName": new GameText("Magma_Obol_of|Big_Time_Domeo"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.aObolHexagon,
             "ID": 3,
@@ -12780,7 +12781,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolTroll", <ItemDetailModel>{
             "internalName": "ObolTroll",
-            "displayName": "Jagged Obol of Massive Trolling",
+            "displayName": new GameText("Jagged_Obol_of|Massive_Trolling"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12791,7 +12792,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolFrog", <ItemDetailModel>{
             "internalName": "ObolFrog",
-            "displayName": "Grumpy Obol of the Grandfrogger",
+            "displayName": new GameText("Grumpy_Obol_of|the_Grandfrogger"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12802,7 +12803,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolKnight", <ItemDetailModel>{
             "internalName": "ObolKnight",
-            "displayName": "Vigilant Obol of Ice Guard",
+            "displayName": new GameText("Vigilant_Obol_of|Ice_Guard"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSquare,
             "ID": 2,
@@ -12813,7 +12814,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolKruk", <ItemDetailModel>{
             "internalName": "ObolKruk",
-            "displayName": "Molten Obol of Dead Divine",
+            "displayName": new GameText("Molten_Obol_of|Dead_Divine"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12824,7 +12825,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolEmp", <ItemDetailModel>{
             "internalName": "ObolEmp",
-            "displayName": "Gilded Obol of the Emperor",
+            "displayName": new GameText("Gilded_Obol_of|the_Emperor"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aObolSparkle,
             "ID": 4,
@@ -12835,7 +12836,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT2", <ItemDetailModel>{
             "internalName": "MaxCapBagT2",
-            "displayName": "Miniature Mining Pouch",
+            "displayName": new GameText("Miniature_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 3,
@@ -12846,7 +12847,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag1", <ItemDetailModel>{
             "internalName": "MaxCapBag1",
-            "displayName": "Cramped Mining Pouch",
+            "displayName": new GameText("Cramped_Mining|Pouch"),
             "sellPrice": 900,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 10,
@@ -12857,7 +12858,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag2", <ItemDetailModel>{
             "internalName": "MaxCapBag2",
-            "displayName": "Small Mining Pouch",
+            "displayName": new GameText("Small_Mining|Pouch"),
             "sellPrice": 13000,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 20,
@@ -12868,7 +12869,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag3", <ItemDetailModel>{
             "internalName": "MaxCapBag3",
-            "displayName": "Average Mining Pouch",
+            "displayName": new GameText("Average_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 30,
@@ -12879,7 +12880,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag4", <ItemDetailModel>{
             "internalName": "MaxCapBag4",
-            "displayName": "Sizable Mining Pouch",
+            "displayName": new GameText("Sizable_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 40,
@@ -12890,7 +12891,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag5", <ItemDetailModel>{
             "internalName": "MaxCapBag5",
-            "displayName": "Big Mining Pouch",
+            "displayName": new GameText("Big_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 50,
@@ -12901,7 +12902,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagMi6", <ItemDetailModel>{
             "internalName": "MaxCapBagMi6",
-            "displayName": "Large Mining Pouch",
+            "displayName": new GameText("Large_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 70,
@@ -12912,7 +12913,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagMi7", <ItemDetailModel>{
             "internalName": "MaxCapBagMi7",
-            "displayName": "Massive Mining Pouch",
+            "displayName": new GameText("Massive_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 100,
@@ -12923,7 +12924,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagMi8", <ItemDetailModel>{
             "internalName": "MaxCapBagMi8",
-            "displayName": "Volumetric Mining Pouch",
+            "displayName": new GameText("Volumetric_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 125,
@@ -12934,7 +12935,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagMi9", <ItemDetailModel>{
             "internalName": "MaxCapBagMi9",
-            "displayName": "Colossal Mining Pouch",
+            "displayName": new GameText("Colossal_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 150,
@@ -12945,7 +12946,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagMi10", <ItemDetailModel>{
             "internalName": "MaxCapBagMi10",
-            "displayName": "Gargantuan Mining Pouch",
+            "displayName": new GameText("Gargantuan_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 350,
@@ -12956,7 +12957,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagMi11", <ItemDetailModel>{
             "internalName": "MaxCapBagMi11",
-            "displayName": "Herculean Mining Pouch",
+            "displayName": new GameText("Herculean_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 500,
@@ -12967,7 +12968,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagMi12", <ItemDetailModel>{
             "internalName": "MaxCapBagMi12",
-            "displayName": "Enormous Mining Pouch",
+            "displayName": new GameText("Enormous_Mining|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 650,
@@ -12978,7 +12979,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT1", <ItemDetailModel>{
             "internalName": "MaxCapBagT1",
-            "displayName": "Miniature Choppin Pouch",
+            "displayName": new GameText("Miniature_Choppin|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 3,
@@ -12989,7 +12990,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag7", <ItemDetailModel>{
             "internalName": "MaxCapBag7",
-            "displayName": "Cramped Choppin Pouch",
+            "displayName": new GameText("Cramped|Choppin_Pouch"),
             "sellPrice": 1400,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 10,
@@ -13000,7 +13001,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag9", <ItemDetailModel>{
             "internalName": "MaxCapBag9",
-            "displayName": "Small Choppin Pouch",
+            "displayName": new GameText("Small_Choppin|Pouch"),
             "sellPrice": 10500,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 20,
@@ -13011,7 +13012,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT3", <ItemDetailModel>{
             "internalName": "MaxCapBagT3",
-            "displayName": "Average Choppin Pouch",
+            "displayName": new GameText("Average_Choppin|Pouch"),
             "sellPrice": 10500,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 30,
@@ -13022,7 +13023,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT4", <ItemDetailModel>{
             "internalName": "MaxCapBagT4",
-            "displayName": "Sizable Choppin Pouch",
+            "displayName": new GameText("Sizable_Choppin|Pouch"),
             "sellPrice": 10500,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 40,
@@ -13033,7 +13034,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT5", <ItemDetailModel>{
             "internalName": "MaxCapBagT5",
-            "displayName": "Big Choppin Pouch",
+            "displayName": new GameText("Big_Choppin|Pouch"),
             "sellPrice": 10500,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 50,
@@ -13044,7 +13045,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT6", <ItemDetailModel>{
             "internalName": "MaxCapBagT6",
-            "displayName": "Large Choppin Pouch",
+            "displayName": new GameText("Large_Choppin|Pouch"),
             "sellPrice": 10500,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 70,
@@ -13055,7 +13056,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT7", <ItemDetailModel>{
             "internalName": "MaxCapBagT7",
-            "displayName": "Massive Choppin Pouch",
+            "displayName": new GameText("Massive_Choppin|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 100,
@@ -13066,7 +13067,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT8", <ItemDetailModel>{
             "internalName": "MaxCapBagT8",
-            "displayName": "Volumetric Chopping Pouch",
+            "displayName": new GameText("Volumetric_Chopping|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 125,
@@ -13077,7 +13078,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT9", <ItemDetailModel>{
             "internalName": "MaxCapBagT9",
-            "displayName": "Colossal Chopping Pouch",
+            "displayName": new GameText("Colossal_Chopping|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 150,
@@ -13088,7 +13089,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT10", <ItemDetailModel>{
             "internalName": "MaxCapBagT10",
-            "displayName": "Gargantuan Chopping Pouch",
+            "displayName": new GameText("Gargantuan_Chopping|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 350,
@@ -13099,7 +13100,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT11", <ItemDetailModel>{
             "internalName": "MaxCapBagT11",
-            "displayName": "Herculean Chopping Pouch",
+            "displayName": new GameText("Herculean_Chopping|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 500,
@@ -13110,7 +13111,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagT12", <ItemDetailModel>{
             "internalName": "MaxCapBagT12",
-            "displayName": "Enormous Chopping Pouch",
+            "displayName": new GameText("Enormous_Chopping|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 650,
@@ -13121,7 +13122,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag6", <ItemDetailModel>{
             "internalName": "MaxCapBag6",
-            "displayName": "Miniscule Food Pouch",
+            "displayName": new GameText("Miniscule_Food|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 5,
@@ -13132,7 +13133,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag8", <ItemDetailModel>{
             "internalName": "MaxCapBag8",
-            "displayName": "Cramped Food Pouch",
+            "displayName": new GameText("Cramped_Food|Pouch"),
             "sellPrice": 5800,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 10,
@@ -13143,7 +13144,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBag10", <ItemDetailModel>{
             "internalName": "MaxCapBag10",
-            "displayName": "Small Food Pouch",
+            "displayName": new GameText("Small_Food|Pouch"),
             "sellPrice": 5800,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 20,
@@ -13154,7 +13155,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF3", <ItemDetailModel>{
             "internalName": "MaxCapBagF3",
-            "displayName": "Average Food Pouch",
+            "displayName": new GameText("Average_Food|Pouch"),
             "sellPrice": 5800,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 30,
@@ -13165,7 +13166,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF4", <ItemDetailModel>{
             "internalName": "MaxCapBagF4",
-            "displayName": "Sizable Food Pouch",
+            "displayName": new GameText("Sizable_Food|Pouch"),
             "sellPrice": 5800,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 40,
@@ -13176,7 +13177,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF5", <ItemDetailModel>{
             "internalName": "MaxCapBagF5",
-            "displayName": "Big Food Pouch",
+            "displayName": new GameText("Big_Food|Pouch"),
             "sellPrice": 5800,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 50,
@@ -13187,7 +13188,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF6", <ItemDetailModel>{
             "internalName": "MaxCapBagF6",
-            "displayName": "Large Food Pouch",
+            "displayName": new GameText("Large_Food|Pouch"),
             "sellPrice": 5800,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 70,
@@ -13198,7 +13199,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF7", <ItemDetailModel>{
             "internalName": "MaxCapBagF7",
-            "displayName": "Massive Food Pouch",
+            "displayName": new GameText("Massive_Food|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 100,
@@ -13209,7 +13210,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF8", <ItemDetailModel>{
             "internalName": "MaxCapBagF8",
-            "displayName": "Volumetric Food Pouch",
+            "displayName": new GameText("Volumetric_Food|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 125,
@@ -13220,7 +13221,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF9", <ItemDetailModel>{
             "internalName": "MaxCapBagF9",
-            "displayName": "Colossal Food Pouch",
+            "displayName": new GameText("Colossal_Food|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 150,
@@ -13231,7 +13232,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF10", <ItemDetailModel>{
             "internalName": "MaxCapBagF10",
-            "displayName": "Gargantuan Food Pouch",
+            "displayName": new GameText("Gargantuan_Food|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 350,
@@ -13242,7 +13243,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF11", <ItemDetailModel>{
             "internalName": "MaxCapBagF11",
-            "displayName": "Herculean Food Pouch",
+            "displayName": new GameText("Herculean_Food|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 500,
@@ -13253,7 +13254,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagF12", <ItemDetailModel>{
             "internalName": "MaxCapBagF12",
-            "displayName": "Enormous Food Pouch",
+            "displayName": new GameText("Enormous_Food|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 650,
@@ -13264,7 +13265,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM1", <ItemDetailModel>{
             "internalName": "MaxCapBagM1",
-            "displayName": "Mini Materials Pouch",
+            "displayName": new GameText("Mini_Materials|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 5,
@@ -13275,7 +13276,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM2", <ItemDetailModel>{
             "internalName": "MaxCapBagM2",
-            "displayName": "Cramped Material Pouch",
+            "displayName": new GameText("Cramped_Material|Pouch"),
             "sellPrice": 4200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 5,
@@ -13286,7 +13287,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM3", <ItemDetailModel>{
             "internalName": "MaxCapBagM3",
-            "displayName": "Small Material Pouch",
+            "displayName": new GameText("Small_Material|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 7,
@@ -13297,7 +13298,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM4", <ItemDetailModel>{
             "internalName": "MaxCapBagM4",
-            "displayName": "Average Material Pouch",
+            "displayName": new GameText("Average_Material|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 20,
@@ -13308,7 +13309,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM5", <ItemDetailModel>{
             "internalName": "MaxCapBagM5",
-            "displayName": "Sizable Materials Pouch",
+            "displayName": new GameText("Sizable_Materials|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 35,
@@ -13319,7 +13320,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM6", <ItemDetailModel>{
             "internalName": "MaxCapBagM6",
-            "displayName": "Big Materials Pouch",
+            "displayName": new GameText("Big_Materials|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 50,
@@ -13330,7 +13331,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM7", <ItemDetailModel>{
             "internalName": "MaxCapBagM7",
-            "displayName": "Large Materials Pouch",
+            "displayName": new GameText("Large_Materials|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 70,
@@ -13341,7 +13342,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM8", <ItemDetailModel>{
             "internalName": "MaxCapBagM8",
-            "displayName": "Massive Materials Pouch",
+            "displayName": new GameText("Massive_Materials|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 100,
@@ -13352,7 +13353,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM9", <ItemDetailModel>{
             "internalName": "MaxCapBagM9",
-            "displayName": "Volumetric Matty Pouch",
+            "displayName": new GameText("Volumetric_Matty|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 125,
@@ -13363,7 +13364,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM10", <ItemDetailModel>{
             "internalName": "MaxCapBagM10",
-            "displayName": "Colossal Matty Pouch",
+            "displayName": new GameText("Colossal_Matty|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 150,
@@ -13374,7 +13375,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM11", <ItemDetailModel>{
             "internalName": "MaxCapBagM11",
-            "displayName": "Gargantuan Matty Pouch",
+            "displayName": new GameText("Gargantuan_Matty|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 350,
@@ -13385,7 +13386,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM12", <ItemDetailModel>{
             "internalName": "MaxCapBagM12",
-            "displayName": "Herculean Matty Pouch",
+            "displayName": new GameText("Herculean_Matty|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 500,
@@ -13396,7 +13397,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagM13", <ItemDetailModel>{
             "internalName": "MaxCapBagM13",
-            "displayName": "Enormous Matty Pouch",
+            "displayName": new GameText("Enormous_Matty|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 650,
@@ -13407,7 +13408,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi0", <ItemDetailModel>{
             "internalName": "MaxCapBagFi0",
-            "displayName": "Miniature Fish Pouch",
+            "displayName": new GameText("Miniature_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 5,
@@ -13418,7 +13419,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi1", <ItemDetailModel>{
             "internalName": "MaxCapBagFi1",
-            "displayName": "Cramped Fish Pouch",
+            "displayName": new GameText("Cramped_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 10,
@@ -13429,7 +13430,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi2", <ItemDetailModel>{
             "internalName": "MaxCapBagFi2",
-            "displayName": "Small Fish Pouch",
+            "displayName": new GameText("Small_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 20,
@@ -13440,7 +13441,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi3", <ItemDetailModel>{
             "internalName": "MaxCapBagFi3",
-            "displayName": "Average Fish Pouch",
+            "displayName": new GameText("Average_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 30,
@@ -13451,7 +13452,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi4", <ItemDetailModel>{
             "internalName": "MaxCapBagFi4",
-            "displayName": "Sizable Fish Pouch",
+            "displayName": new GameText("Sizable_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 40,
@@ -13462,7 +13463,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi5", <ItemDetailModel>{
             "internalName": "MaxCapBagFi5",
-            "displayName": "Big Fish Pouch",
+            "displayName": new GameText("Big_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 50,
@@ -13473,7 +13474,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi6", <ItemDetailModel>{
             "internalName": "MaxCapBagFi6",
-            "displayName": "Large Fish Pouch",
+            "displayName": new GameText("Large_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 70,
@@ -13484,7 +13485,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi7", <ItemDetailModel>{
             "internalName": "MaxCapBagFi7",
-            "displayName": "Massive Fish Pouch",
+            "displayName": new GameText("Massive_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 100,
@@ -13495,7 +13496,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi8", <ItemDetailModel>{
             "internalName": "MaxCapBagFi8",
-            "displayName": "Volumetric Fish Pouch",
+            "displayName": new GameText("Volumetric_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 125,
@@ -13506,7 +13507,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi9", <ItemDetailModel>{
             "internalName": "MaxCapBagFi9",
-            "displayName": "Colossal Fish Pouch",
+            "displayName": new GameText("Colossal_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 150,
@@ -13517,7 +13518,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi10", <ItemDetailModel>{
             "internalName": "MaxCapBagFi10",
-            "displayName": "Gargantuan Fish Pouch",
+            "displayName": new GameText("Gargantuan_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 350,
@@ -13528,7 +13529,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi11", <ItemDetailModel>{
             "internalName": "MaxCapBagFi11",
-            "displayName": "Herculean Fish Pouch",
+            "displayName": new GameText("Herculean_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 500,
@@ -13539,7 +13540,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagFi12", <ItemDetailModel>{
             "internalName": "MaxCapBagFi12",
-            "displayName": "Enormous Fish Pouch",
+            "displayName": new GameText("Enormous_Fish|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 650,
@@ -13550,7 +13551,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB0", <ItemDetailModel>{
             "internalName": "MaxCapBagB0",
-            "displayName": "Miniature Bug Pouch",
+            "displayName": new GameText("Miniature_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 5,
@@ -13561,7 +13562,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB1", <ItemDetailModel>{
             "internalName": "MaxCapBagB1",
-            "displayName": "Cramped Bug Pouch",
+            "displayName": new GameText("Cramped_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 10,
@@ -13572,7 +13573,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB2", <ItemDetailModel>{
             "internalName": "MaxCapBagB2",
-            "displayName": "Small Bug Pouch",
+            "displayName": new GameText("Small_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 20,
@@ -13583,7 +13584,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB3", <ItemDetailModel>{
             "internalName": "MaxCapBagB3",
-            "displayName": "Average Bug Pouch",
+            "displayName": new GameText("Average_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 30,
@@ -13594,7 +13595,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB4", <ItemDetailModel>{
             "internalName": "MaxCapBagB4",
-            "displayName": "Sizable Bug Pouch",
+            "displayName": new GameText("Sizable_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 40,
@@ -13605,7 +13606,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB5", <ItemDetailModel>{
             "internalName": "MaxCapBagB5",
-            "displayName": "Big Bug Pouch",
+            "displayName": new GameText("Big_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 50,
@@ -13616,7 +13617,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB6", <ItemDetailModel>{
             "internalName": "MaxCapBagB6",
-            "displayName": "Large Bug Pouch",
+            "displayName": new GameText("Large_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 70,
@@ -13627,7 +13628,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB7", <ItemDetailModel>{
             "internalName": "MaxCapBagB7",
-            "displayName": "Massive Bug Pouch",
+            "displayName": new GameText("Massive_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 100,
@@ -13638,7 +13639,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB8", <ItemDetailModel>{
             "internalName": "MaxCapBagB8",
-            "displayName": "Volumetric Bug Pouch",
+            "displayName": new GameText("Volumetric_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 125,
@@ -13649,7 +13650,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB9", <ItemDetailModel>{
             "internalName": "MaxCapBagB9",
-            "displayName": "Colossal Bug Pouch",
+            "displayName": new GameText("Colossal_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 150,
@@ -13660,7 +13661,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB10", <ItemDetailModel>{
             "internalName": "MaxCapBagB10",
-            "displayName": "Gargantuan Bug Pouch",
+            "displayName": new GameText("Gargantuan_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 350,
@@ -13671,7 +13672,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB11", <ItemDetailModel>{
             "internalName": "MaxCapBagB11",
-            "displayName": "Herculean Bug Pouch",
+            "displayName": new GameText("Herculean_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 500,
@@ -13682,7 +13683,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagB12", <ItemDetailModel>{
             "internalName": "MaxCapBagB12",
-            "displayName": "Enormous Bug Pouch",
+            "displayName": new GameText("Enormous_Bug|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 650,
@@ -13693,7 +13694,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr0", <ItemDetailModel>{
             "internalName": "MaxCapBagTr0",
-            "displayName": "Cramped Critter Pouch",
+            "displayName": new GameText("Cramped_Critter|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 15,
@@ -13704,7 +13705,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr1", <ItemDetailModel>{
             "internalName": "MaxCapBagTr1",
-            "displayName": "Small Critter Pouch",
+            "displayName": new GameText("Small_Critter|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 25,
@@ -13715,7 +13716,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr2", <ItemDetailModel>{
             "internalName": "MaxCapBagTr2",
-            "displayName": "Average Critter Pouch",
+            "displayName": new GameText("Average_Critter|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 35,
@@ -13726,7 +13727,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr3", <ItemDetailModel>{
             "internalName": "MaxCapBagTr3",
-            "displayName": "Sizable Critter Pouch",
+            "displayName": new GameText("Sizable_Critter|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 45,
@@ -13737,7 +13738,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr4", <ItemDetailModel>{
             "internalName": "MaxCapBagTr4",
-            "displayName": "Big Critter Pouch",
+            "displayName": new GameText("Big_Critter|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 55,
@@ -13748,7 +13749,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr5", <ItemDetailModel>{
             "internalName": "MaxCapBagTr5",
-            "displayName": "Large Critter Pouch",
+            "displayName": new GameText("Large_Critter|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 75,
@@ -13759,7 +13760,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr6", <ItemDetailModel>{
             "internalName": "MaxCapBagTr6",
-            "displayName": "Massive Critter Pouch",
+            "displayName": new GameText("Massive_Critter|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 100,
@@ -13770,7 +13771,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr7", <ItemDetailModel>{
             "internalName": "MaxCapBagTr7",
-            "displayName": "Volumetric Critta Pouch",
+            "displayName": new GameText("Volumetric_Critta|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 125,
@@ -13781,7 +13782,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr8", <ItemDetailModel>{
             "internalName": "MaxCapBagTr8",
-            "displayName": "Colossal Critta Pouch",
+            "displayName": new GameText("Colossal_Critta|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 150,
@@ -13792,7 +13793,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr9", <ItemDetailModel>{
             "internalName": "MaxCapBagTr9",
-            "displayName": "Gargantuan Critta Pouch",
+            "displayName": new GameText("Gargantuan_Critta|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 350,
@@ -13803,7 +13804,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr10", <ItemDetailModel>{
             "internalName": "MaxCapBagTr10",
-            "displayName": "Herculean Critta Pouch",
+            "displayName": new GameText("Herculean_Critta|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 500,
@@ -13814,7 +13815,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagTr11", <ItemDetailModel>{
             "internalName": "MaxCapBagTr11",
-            "displayName": "Enormous Critta Pouch",
+            "displayName": new GameText("Enormous_Critta|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 650,
@@ -13825,7 +13826,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS0", <ItemDetailModel>{
             "internalName": "MaxCapBagS0",
-            "displayName": "Cramped Soul Pouch",
+            "displayName": new GameText("Cramped_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 15,
@@ -13836,7 +13837,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS1", <ItemDetailModel>{
             "internalName": "MaxCapBagS1",
-            "displayName": "Small Soul Pouch",
+            "displayName": new GameText("Small_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 25,
@@ -13847,7 +13848,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS2", <ItemDetailModel>{
             "internalName": "MaxCapBagS2",
-            "displayName": "Average Soul Pouch",
+            "displayName": new GameText("Average_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 35,
@@ -13858,7 +13859,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS3", <ItemDetailModel>{
             "internalName": "MaxCapBagS3",
-            "displayName": "Sizable Soul Pouch",
+            "displayName": new GameText("Sizable_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 45,
@@ -13869,7 +13870,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS4", <ItemDetailModel>{
             "internalName": "MaxCapBagS4",
-            "displayName": "Big Soul Pouch",
+            "displayName": new GameText("Big_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 55,
@@ -13880,7 +13881,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS5", <ItemDetailModel>{
             "internalName": "MaxCapBagS5",
-            "displayName": "Large Soul Pouch",
+            "displayName": new GameText("Large_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 75,
@@ -13891,7 +13892,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS6", <ItemDetailModel>{
             "internalName": "MaxCapBagS6",
-            "displayName": "Massive Soul Pouch",
+            "displayName": new GameText("Massive_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 100,
@@ -13902,7 +13903,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS7", <ItemDetailModel>{
             "internalName": "MaxCapBagS7",
-            "displayName": "Volumetric Soul Pouch",
+            "displayName": new GameText("Volumetric_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 125,
@@ -13913,7 +13914,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS8", <ItemDetailModel>{
             "internalName": "MaxCapBagS8",
-            "displayName": "Colossal Soul Pouch",
+            "displayName": new GameText("Colossal_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 150,
@@ -13924,7 +13925,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS9", <ItemDetailModel>{
             "internalName": "MaxCapBagS9",
-            "displayName": "Gargantuan Soul Pouch",
+            "displayName": new GameText("Gargantuan_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 350,
@@ -13935,7 +13936,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS10", <ItemDetailModel>{
             "internalName": "MaxCapBagS10",
-            "displayName": "Herculean Soul Pouch",
+            "displayName": new GameText("Herculean_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 500,
@@ -13946,7 +13947,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MaxCapBagS11", <ItemDetailModel>{
             "internalName": "MaxCapBagS11",
-            "displayName": "Enormous Soul Pouch",
+            "displayName": new GameText("Enormous_Soul|Pouch"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aCarryBag,
             "ID": 650,
@@ -13957,7 +13958,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Key1", <ItemDetailModel>{
             "internalName": "Key1",
-            "displayName": "Forest Villa Key",
+            "displayName": new GameText("Forest_Villa_Key"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 0,
@@ -13968,7 +13969,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Key2", <ItemDetailModel>{
             "internalName": "Key2",
-            "displayName": "Efaunt's Tomb Key",
+            "displayName": new GameText("Efaunt's_Tomb_Key"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 1,
@@ -13979,7 +13980,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Key3", <ItemDetailModel>{
             "internalName": "Key3",
-            "displayName": "Chizoar's Cavern Key",
+            "displayName": new GameText("Chizoar's_Cavern|Key"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 2,
@@ -13990,7 +13991,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Key4", <ItemDetailModel>{
             "internalName": "Key4",
-            "displayName": "Troll's Enclave Key",
+            "displayName": new GameText("Troll's_Enclave|Key"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 3,
@@ -14001,7 +14002,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Key5", <ItemDetailModel>{
             "internalName": "Key5",
-            "displayName": "Kruk's Volcano Key",
+            "displayName": new GameText("Kruk's_Volcano|Key"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 4,
@@ -14012,7 +14013,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ObolFrag", <ItemDetailModel>{
             "internalName": "ObolFrag",
-            "displayName": "Obol Fragment",
+            "displayName": new GameText("Obol_Fragment"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": -1,
@@ -14023,7 +14024,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DoubleAFKtix", <ItemDetailModel>{
             "internalName": "DoubleAFKtix",
-            "displayName": "Double AFK Gain Ticket",
+            "displayName": new GameText("Double_AFK_Gain|Ticket"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": -1,
@@ -14034,7 +14035,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TixCol", <ItemDetailModel>{
             "internalName": "TixCol",
-            "displayName": "Colosseum Ticket",
+            "displayName": new GameText("Colosseum_Ticket"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": -1,
@@ -14045,7 +14046,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DeliveryBox", <ItemDetailModel>{
             "internalName": "DeliveryBox",
-            "displayName": "Delivery Box",
+            "displayName": new GameText("Delivery_Box"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": -1,
@@ -14056,7 +14057,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SilverPen", <ItemDetailModel>{
             "internalName": "SilverPen",
-            "displayName": "Silver Pen",
+            "displayName": new GameText("Silver_Pen"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": -1,
@@ -14067,7 +14068,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PremiumGem", <ItemDetailModel>{
             "internalName": "PremiumGem",
-            "displayName": "Gem",
+            "displayName": new GameText("Gem"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": -1,
@@ -14078,7 +14079,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentPoint1", <ItemDetailModel>{
             "internalName": "TalentPoint1",
-            "displayName": "Talent Point Tab 1",
+            "displayName": new GameText("Talent_Point|Tab_1"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 0,
@@ -14089,7 +14090,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentPoint2", <ItemDetailModel>{
             "internalName": "TalentPoint2",
-            "displayName": "Talent Point Tab 2",
+            "displayName": new GameText("Talent_Point|Tab_2"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 1,
@@ -14100,7 +14101,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentPoint3", <ItemDetailModel>{
             "internalName": "TalentPoint3",
-            "displayName": "Talent Point Tab 3",
+            "displayName": new GameText("Talent_Point|Tab_3"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 2,
@@ -14111,7 +14112,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentPoint4", <ItemDetailModel>{
             "internalName": "TalentPoint4",
-            "displayName": "Talent Point Tab 4",
+            "displayName": new GameText("Talent_Point|Tab_4"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 3,
@@ -14122,7 +14123,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentPoint5", <ItemDetailModel>{
             "internalName": "TalentPoint5",
-            "displayName": "Talent Point Tab 5",
+            "displayName": new GameText("Talent_Point|Tab_5"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 4,
@@ -14133,7 +14134,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentPoint6", <ItemDetailModel>{
             "internalName": "TalentPoint6",
-            "displayName": "Talent Point Special Tab",
+            "displayName": new GameText("Talent_Point|Special_Tab"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCurrency,
             "ID": 5,
@@ -14144,7 +14145,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Gfoodcoupon", <ItemDetailModel>{
             "internalName": "Gfoodcoupon",
-            "displayName": "Gold Food Coupon",
+            "displayName": new GameText("Gold_Food_Coupon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -14155,7 +14156,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GfoodcouponS", <ItemDetailModel>{
             "internalName": "GfoodcouponS",
-            "displayName": "Statue Coupon",
+            "displayName": new GameText("Statue_Coupon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -14166,7 +14167,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ItemsCoupon1", <ItemDetailModel>{
             "internalName": "ItemsCoupon1",
-            "displayName": "Resource Coupon",
+            "displayName": new GameText("Resource_Coupon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -14177,7 +14178,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ItemsCoupon2", <ItemDetailModel>{
             "internalName": "ItemsCoupon2",
-            "displayName": "Really Really Resource Coupon",
+            "displayName": new GameText("Really_Really|Resource_Coupon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -14188,7 +14189,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest14", <ItemDetailModel>{
             "internalName": "Quest14",
-            "displayName": "Employment Statistics",
+            "displayName": new GameText("Employment|Statistics"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14199,7 +14200,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest15", <ItemDetailModel>{
             "internalName": "Quest15",
-            "displayName": "Red Frisbee",
+            "displayName": new GameText("Red_Frisbee"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14210,7 +14211,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest16", <ItemDetailModel>{
             "internalName": "Quest16",
-            "displayName": "Broken Mic",
+            "displayName": new GameText("Broken_Mic"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14221,7 +14222,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest18", <ItemDetailModel>{
             "internalName": "Quest18",
-            "displayName": "Loomi's Room Key",
+            "displayName": new GameText("Loomi's_Room_Key"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14232,7 +14233,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest19", <ItemDetailModel>{
             "internalName": "Quest19",
-            "displayName": "Golden Dubloon",
+            "displayName": new GameText("Golden_Dubloon"),
             "sellPrice": 3500,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14243,7 +14244,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest20", <ItemDetailModel>{
             "internalName": "Quest20",
-            "displayName": "Signed Arrest Warrant",
+            "displayName": new GameText("Signed_Arrest|Warrant"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14254,7 +14255,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest21", <ItemDetailModel>{
             "internalName": "Quest21",
-            "displayName": "Time Thingy",
+            "displayName": new GameText("Time_Thingy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14265,7 +14266,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest22", <ItemDetailModel>{
             "internalName": "Quest22",
-            "displayName": "Corporatube Sub",
+            "displayName": new GameText("Corporatube_Sub"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14276,7 +14277,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest23", <ItemDetailModel>{
             "internalName": "Quest23",
-            "displayName": "Instablab Follower",
+            "displayName": new GameText("Instablab|Follower"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14287,7 +14288,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest24", <ItemDetailModel>{
             "internalName": "Quest24",
-            "displayName": "Cloudsound Follower",
+            "displayName": new GameText("Cloudsound|Follower"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14298,7 +14299,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest25", <ItemDetailModel>{
             "internalName": "Quest25",
-            "displayName": "Birthday Card",
+            "displayName": new GameText("Birthday_Card"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14309,7 +14310,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest26", <ItemDetailModel>{
             "internalName": "Quest26",
-            "displayName": "Pre Crime Box",
+            "displayName": new GameText("Pre_Crime_Box"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14320,7 +14321,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest27", <ItemDetailModel>{
             "internalName": "Quest27",
-            "displayName": "Bag o Nuts",
+            "displayName": new GameText("Bag_o_Nuts"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14331,7 +14332,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest28", <ItemDetailModel>{
             "internalName": "Quest28",
-            "displayName": "IOU one W7 Crystal",
+            "displayName": new GameText("IOU_one_W7|Crystal"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14342,7 +14343,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GoldricP1", <ItemDetailModel>{
             "internalName": "GoldricP1",
-            "displayName": "Casual Confidante",
+            "displayName": new GameText("Casual_Confidante"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14353,7 +14354,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("KeyFrag", <ItemDetailModel>{
             "internalName": "KeyFrag",
-            "displayName": "Keychain Fragment",
+            "displayName": new GameText("Keychain_Fragment"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14364,7 +14365,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungCredits1", <ItemDetailModel>{
             "internalName": "DungCredits1",
-            "displayName": "Dungeon Credits",
+            "displayName": new GameText("Dungeon_Credits"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14375,7 +14376,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("LootDice", <ItemDetailModel>{
             "internalName": "LootDice",
-            "displayName": "Loot Dice",
+            "displayName": new GameText("Loot_Dice"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14386,7 +14387,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tree7D", <ItemDetailModel>{
             "internalName": "Tree7D",
-            "displayName": "Wispy Tree Log",
+            "displayName": new GameText("Wispy_Tree_Log"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14397,7 +14398,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PlatD", <ItemDetailModel>{
             "internalName": "PlatD",
-            "displayName": "Platinum Ore",
+            "displayName": new GameText("Platinum_Ore"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14408,7 +14409,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish1D", <ItemDetailModel>{
             "internalName": "Fish1D",
-            "displayName": "Goldfish",
+            "displayName": new GameText("Goldfish"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14419,7 +14420,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Fish3D", <ItemDetailModel>{
             "internalName": "Fish3D",
-            "displayName": "Jellyfish",
+            "displayName": new GameText("Jellyfish"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14430,7 +14431,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Cashb", <ItemDetailModel>{
             "internalName": "Cashb",
-            "displayName": "Ice Dollar",
+            "displayName": new GameText("Ice_Dollar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14441,7 +14442,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Dung3Ice", <ItemDetailModel>{
             "internalName": "Dung3Ice",
-            "displayName": "Basement Cube",
+            "displayName": new GameText("Basement_Cube"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -14452,7 +14453,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown0", <ItemDetailModel>{
             "internalName": "EquipmentGown0",
-            "displayName": "Pyromancer Robes",
+            "displayName": new GameText("Pyromancer_Robes"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 1,
@@ -14463,7 +14464,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown1", <ItemDetailModel>{
             "internalName": "EquipmentGown1",
-            "displayName": "Cobalt Robe",
+            "displayName": new GameText("Cobalt_Robe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 2,
@@ -14474,7 +14475,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown2", <ItemDetailModel>{
             "internalName": "EquipmentGown2",
-            "displayName": "Abyssal Robe",
+            "displayName": new GameText("Abyssal_Robe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 3,
@@ -14485,7 +14486,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown3", <ItemDetailModel>{
             "internalName": "EquipmentGown3",
-            "displayName": "Evergreen Robe",
+            "displayName": new GameText("Evergreen_Robe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 4,
@@ -14496,7 +14497,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown4", <ItemDetailModel>{
             "internalName": "EquipmentGown4",
-            "displayName": "Silkshard Robe",
+            "displayName": new GameText("Silkshard_Robe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 5,
@@ -14507,7 +14508,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown5", <ItemDetailModel>{
             "internalName": "EquipmentGown5",
-            "displayName": "Corsair Uniform",
+            "displayName": new GameText("Corsair_Uniform"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 6,
@@ -14518,7 +14519,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown6", <ItemDetailModel>{
             "internalName": "EquipmentGown6",
-            "displayName": "Bulwark Armor",
+            "displayName": new GameText("Bulwark_Armor"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 7,
@@ -14529,7 +14530,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown7", <ItemDetailModel>{
             "internalName": "EquipmentGown7",
-            "displayName": "Time Traveler Outfit",
+            "displayName": new GameText("Time_Traveler|Outfit"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 8,
@@ -14540,7 +14541,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentGown8", <ItemDetailModel>{
             "internalName": "EquipmentGown8",
-            "displayName": "Arctic Furcoat",
+            "displayName": new GameText("Arctic_Furcoat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aGown,
             "ID": 9,
@@ -14551,7 +14552,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain0", <ItemDetailModel>{
             "internalName": "EquipmentKeychain0",
-            "displayName": "Simple Key Chain",
+            "displayName": new GameText("Simple_Key_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14562,7 +14563,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain1", <ItemDetailModel>{
             "internalName": "EquipmentKeychain1",
-            "displayName": "Leafy Chain",
+            "displayName": new GameText("Leafy_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14573,7 +14574,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain2", <ItemDetailModel>{
             "internalName": "EquipmentKeychain2",
-            "displayName": "Red Sneaker Chain",
+            "displayName": new GameText("Red_Sneaker_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14584,7 +14585,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain3", <ItemDetailModel>{
             "internalName": "EquipmentKeychain3",
-            "displayName": "Wartooth Chain",
+            "displayName": new GameText("Wartooth_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14595,7 +14596,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain4", <ItemDetailModel>{
             "internalName": "EquipmentKeychain4",
-            "displayName": "8 Ball Chain",
+            "displayName": new GameText("8_Ball_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14606,7 +14607,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain5", <ItemDetailModel>{
             "internalName": "EquipmentKeychain5",
-            "displayName": "Piggy Chain",
+            "displayName": new GameText("Piggy_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14617,7 +14618,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain6", <ItemDetailModel>{
             "internalName": "EquipmentKeychain6",
-            "displayName": "Dumbphone Chain",
+            "displayName": new GameText("Dumbphone_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14628,7 +14629,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain7", <ItemDetailModel>{
             "internalName": "EquipmentKeychain7",
-            "displayName": "Horn Chain",
+            "displayName": new GameText("Horn_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14639,7 +14640,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain8", <ItemDetailModel>{
             "internalName": "EquipmentKeychain8",
-            "displayName": "Rustic Key Chain",
+            "displayName": new GameText("Rustic_Key_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14650,7 +14651,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain9", <ItemDetailModel>{
             "internalName": "EquipmentKeychain9",
-            "displayName": "Taco Chain",
+            "displayName": new GameText("Taco_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14661,7 +14662,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain10", <ItemDetailModel>{
             "internalName": "EquipmentKeychain10",
-            "displayName": "Cactus Chain",
+            "displayName": new GameText("Cactus_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14672,7 +14673,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain11", <ItemDetailModel>{
             "internalName": "EquipmentKeychain11",
-            "displayName": "Relic Chain",
+            "displayName": new GameText("Relic_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14683,7 +14684,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain12", <ItemDetailModel>{
             "internalName": "EquipmentKeychain12",
-            "displayName": "Balloon Dog Chain",
+            "displayName": new GameText("Balloon_Dog_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14694,7 +14695,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain13", <ItemDetailModel>{
             "internalName": "EquipmentKeychain13",
-            "displayName": "Frozen Tart Chain",
+            "displayName": new GameText("Frozen_Tart_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14705,7 +14706,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain14", <ItemDetailModel>{
             "internalName": "EquipmentKeychain14",
-            "displayName": "Whatamelon Chain",
+            "displayName": new GameText("Whatamelon_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14716,7 +14717,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain15", <ItemDetailModel>{
             "internalName": "EquipmentKeychain15",
-            "displayName": "9 Ball Chain",
+            "displayName": new GameText("9_Ball_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14727,7 +14728,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain16", <ItemDetailModel>{
             "internalName": "EquipmentKeychain16",
-            "displayName": "Pincer Hand Chain",
+            "displayName": new GameText("Pincer_Hand_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14738,7 +14739,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain17", <ItemDetailModel>{
             "internalName": "EquipmentKeychain17",
-            "displayName": "Gilded Key Chain",
+            "displayName": new GameText("Gilded_Key_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14749,7 +14750,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain18", <ItemDetailModel>{
             "internalName": "EquipmentKeychain18",
-            "displayName": "Sushi Chain",
+            "displayName": new GameText("Sushi_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14760,7 +14761,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain19", <ItemDetailModel>{
             "internalName": "EquipmentKeychain19",
-            "displayName": "Time Candy Chain",
+            "displayName": new GameText("Time_Candy_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14771,7 +14772,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain20", <ItemDetailModel>{
             "internalName": "EquipmentKeychain20",
-            "displayName": "Star Blobulyte Galaxy Chain",
+            "displayName": new GameText("Star_Blobulyte|Galaxy_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14782,7 +14783,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain21", <ItemDetailModel>{
             "internalName": "EquipmentKeychain21",
-            "displayName": "Mmm Donut Chain",
+            "displayName": new GameText("Mmm_Donut_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14793,7 +14794,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain22", <ItemDetailModel>{
             "internalName": "EquipmentKeychain22",
-            "displayName": "Negative 7 Chain",
+            "displayName": new GameText("Negative_7_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14804,7 +14805,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain23", <ItemDetailModel>{
             "internalName": "EquipmentKeychain23",
-            "displayName": "Diamond Honker Chain",
+            "displayName": new GameText("Diamond_Honker|Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14815,7 +14816,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain24", <ItemDetailModel>{
             "internalName": "EquipmentKeychain24",
-            "displayName": "BobGoldPickle Chain",
+            "displayName": new GameText("BobGoldPickle|Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14826,7 +14827,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain25", <ItemDetailModel>{
             "internalName": "EquipmentKeychain25",
-            "displayName": "Eye Owe Ess Chain",
+            "displayName": new GameText("Eye_Owe_Ess_Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14837,7 +14838,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain26", <ItemDetailModel>{
             "internalName": "EquipmentKeychain26",
-            "displayName": "Key to Desert Chain",
+            "displayName": new GameText("Key_to_Desert|Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14848,7 +14849,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain27", <ItemDetailModel>{
             "internalName": "EquipmentKeychain27",
-            "displayName": "Key to Mountains Chain",
+            "displayName": new GameText("Key_to_Mountains|Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14859,7 +14860,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain28", <ItemDetailModel>{
             "internalName": "EquipmentKeychain28",
-            "displayName": "Key to Purgatory Chain",
+            "displayName": new GameText("Key_to_Purgatory|Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14870,7 +14871,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentKeychain29", <ItemDetailModel>{
             "internalName": "EquipmentKeychain29",
-            "displayName": "Spiritlord Horn Chain",
+            "displayName": new GameText("Spiritlord_Horn|Chain"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aKeychain,
             "ID": 0,
@@ -14881,7 +14882,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools1", <ItemDetailModel>{
             "internalName": "EquipmentTools1",
-            "displayName": "Junk Pickaxe",
+            "displayName": new GameText("Junk_Pickaxe"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aPick,
             "ID": 0,
@@ -14892,7 +14893,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools2", <ItemDetailModel>{
             "internalName": "EquipmentTools2",
-            "displayName": "Copper Pickaxe",
+            "displayName": new GameText("Copper_Pickaxe"),
             "sellPrice": 800,
             "typeGen": TypeGenEnum.aPick,
             "ID": 1,
@@ -14903,7 +14904,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools3", <ItemDetailModel>{
             "internalName": "EquipmentTools3",
-            "displayName": "Iron Pickaxe",
+            "displayName": new GameText("Iron_Pickaxe"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aPick,
             "ID": 0,
@@ -14914,7 +14915,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools5", <ItemDetailModel>{
             "internalName": "EquipmentTools5",
-            "displayName": "Gold Pickaxe",
+            "displayName": new GameText("Gold_Pickaxe"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aPick,
             "ID": 2,
@@ -14925,7 +14926,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools6", <ItemDetailModel>{
             "internalName": "EquipmentTools6",
-            "displayName": "Platinum Pickaxe",
+            "displayName": new GameText("Platinum_Pickaxe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 3,
@@ -14936,7 +14937,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools7", <ItemDetailModel>{
             "internalName": "EquipmentTools7",
-            "displayName": "Dementia Pickaxe",
+            "displayName": new GameText("Dementia_Pickaxe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 4,
@@ -14947,7 +14948,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools11", <ItemDetailModel>{
             "internalName": "EquipmentTools11",
-            "displayName": "Void Imperium Pik",
+            "displayName": new GameText("Void_Imperium_Pik"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 5,
@@ -14958,7 +14959,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools8", <ItemDetailModel>{
             "internalName": "EquipmentTools8",
-            "displayName": "Lustre Pickaxe",
+            "displayName": new GameText("Lustre_Pickaxe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 6,
@@ -14969,7 +14970,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools12", <ItemDetailModel>{
             "internalName": "EquipmentTools12",
-            "displayName": "Starfire Pickaxe",
+            "displayName": new GameText("Starfire_Pickaxe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 2,
@@ -14980,7 +14981,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools9", <ItemDetailModel>{
             "internalName": "EquipmentTools9",
-            "displayName": "Dreadlo Pickolo",
+            "displayName": new GameText("Dreadlo_Pickolo"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 7,
@@ -14991,7 +14992,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools14", <ItemDetailModel>{
             "internalName": "EquipmentTools14",
-            "displayName": "Marbiglass Pickaxe",
+            "displayName": new GameText("Marbiglass|Pickaxe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 6,
@@ -15002,7 +15003,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools15", <ItemDetailModel>{
             "internalName": "EquipmentTools15",
-            "displayName": "Destroyer of the Mollo Gomme",
+            "displayName": new GameText("Destroyer_of_the|Mollo_Gomme"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 8,
@@ -15013,7 +15014,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools16", <ItemDetailModel>{
             "internalName": "EquipmentTools16",
-            "displayName": "Prehistoric Pickaxe",
+            "displayName": new GameText("Prehistoric|Pickaxe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 9,
@@ -15024,7 +15025,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools10", <ItemDetailModel>{
             "internalName": "EquipmentTools10",
-            "displayName": "Poopy Pickaxe",
+            "displayName": new GameText("Poopy_Pickaxe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 1,
@@ -15035,7 +15036,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentTools13", <ItemDetailModel>{
             "internalName": "EquipmentTools13",
-            "displayName": "Skewered Snek",
+            "displayName": new GameText("Skewered_Snek"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPick,
             "ID": 1,
@@ -15046,7 +15047,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet0", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet0",
-            "displayName": "Old Hatchet",
+            "displayName": new GameText("Old_Hatchet"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 0,
@@ -15057,7 +15058,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet3", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet3",
-            "displayName": "Copper Chopper",
+            "displayName": new GameText("Copper_Chopper"),
             "sellPrice": 650,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 2,
@@ -15068,7 +15069,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet1", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet1",
-            "displayName": "Iron Hatchet",
+            "displayName": new GameText("Iron_Hatchet"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 0,
@@ -15079,7 +15080,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet2b", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet2b",
-            "displayName": "Stinky Axe",
+            "displayName": new GameText("Stinky_Axe"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 2,
@@ -15090,7 +15091,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet2", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet2",
-            "displayName": "Golden Axe",
+            "displayName": new GameText("Golden_Axe"),
             "sellPrice": 12000,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 1,
@@ -15101,7 +15102,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet4", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet4",
-            "displayName": "Plat Hatchet",
+            "displayName": new GameText("Plat_Hatchet"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 3,
@@ -15112,7 +15113,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet5", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet5",
-            "displayName": "Dementia Dicer",
+            "displayName": new GameText("Dementia_Dicer"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 4,
@@ -15123,7 +15124,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet7", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet7",
-            "displayName": "Void Imperium Axe",
+            "displayName": new GameText("Void_Imperium_Axe"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 6,
@@ -15134,7 +15135,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet6", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet6",
-            "displayName": "Lustre Logger",
+            "displayName": new GameText("Lustre_Logger"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 5,
@@ -15145,7 +15146,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet8", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet8",
-            "displayName": "Starfire Hatchet",
+            "displayName": new GameText("Starfire_Hatchet"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 7,
@@ -15156,7 +15157,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet9", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet9",
-            "displayName": "Dreadlo Hatchet",
+            "displayName": new GameText("Dreadlo_Hatchet"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 8,
@@ -15167,7 +15168,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet12", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet12",
-            "displayName": "Marbiglass Hatchet",
+            "displayName": new GameText("Marbiglass|Hatchet"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 5,
@@ -15178,7 +15179,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet10", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet10",
-            "displayName": "Annihilator of the Yggdrasil",
+            "displayName": new GameText("Annihilator_of|the_Yggdrasil"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 9,
@@ -15189,7 +15190,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet11", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet11",
-            "displayName": "Grumbie the Hatchet Hammer",
+            "displayName": new GameText("Grumbie_the|Hatchet_Hammer"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 2,
@@ -15200,7 +15201,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentToolsHatchet13", <ItemDetailModel>{
             "internalName": "EquipmentToolsHatchet13",
-            "displayName": "Prehistoric Choppah",
+            "displayName": new GameText("Prehistoric|Choppah"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aHatchet,
             "ID": 10,
@@ -15211,7 +15212,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod1", <ItemDetailModel>{
             "internalName": "FishingRod1",
-            "displayName": "Wood Fishing Rod",
+            "displayName": new GameText("Wood_Fishing_Rod"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 0,
@@ -15222,7 +15223,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod2", <ItemDetailModel>{
             "internalName": "FishingRod2",
-            "displayName": "Copper Fish Rod",
+            "displayName": new GameText("Copper_Fish_Rod"),
             "sellPrice": 500,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 0,
@@ -15233,7 +15234,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod3", <ItemDetailModel>{
             "internalName": "FishingRod3",
-            "displayName": "Iron Fishing Rod",
+            "displayName": new GameText("Iron_Fishing_Rod"),
             "sellPrice": 2500,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 1,
@@ -15244,7 +15245,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod4", <ItemDetailModel>{
             "internalName": "FishingRod4",
-            "displayName": "Gold Fishing Rod",
+            "displayName": new GameText("Gold_Fishing_Rod"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 2,
@@ -15255,7 +15256,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod5", <ItemDetailModel>{
             "internalName": "FishingRod5",
-            "displayName": "Plat Fishing Rod",
+            "displayName": new GameText("Plat_Fishing_Rod"),
             "sellPrice": 20000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 3,
@@ -15266,7 +15267,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod6", <ItemDetailModel>{
             "internalName": "FishingRod6",
-            "displayName": "Dementia Rod for Fishing",
+            "displayName": new GameText("Dementia_Rod|for_Fishing"),
             "sellPrice": 20000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 4,
@@ -15277,7 +15278,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod7", <ItemDetailModel>{
             "internalName": "FishingRod7",
-            "displayName": "Void Imperium Rod",
+            "displayName": new GameText("Void_Imperium_Rod"),
             "sellPrice": 20000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 5,
@@ -15288,7 +15289,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod8", <ItemDetailModel>{
             "internalName": "FishingRod8",
-            "displayName": "Lustre Rod",
+            "displayName": new GameText("Lustre_Rod"),
             "sellPrice": 20000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 6,
@@ -15299,7 +15300,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod9", <ItemDetailModel>{
             "internalName": "FishingRod9",
-            "displayName": "Starfire Rod",
+            "displayName": new GameText("Starfire_Rod"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 2,
@@ -15310,7 +15311,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod10", <ItemDetailModel>{
             "internalName": "FishingRod10",
-            "displayName": "Dreadlo Rod",
+            "displayName": new GameText("Dreadlo_Rod"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 1,
@@ -15321,7 +15322,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod11", <ItemDetailModel>{
             "internalName": "FishingRod11",
-            "displayName": "Marbiglass Rod",
+            "displayName": new GameText("Marbiglass_Rod"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 6,
@@ -15332,7 +15333,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod12", <ItemDetailModel>{
             "internalName": "FishingRod12",
-            "displayName": "Angler of the Iliunne",
+            "displayName": new GameText("Angler_of_the|Iliunne"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 7,
@@ -15343,7 +15344,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FishingRod13", <ItemDetailModel>{
             "internalName": "FishingRod13",
-            "displayName": "Prehistoric Rod",
+            "displayName": new GameText("Prehistoric|Rod"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 8,
@@ -15354,7 +15355,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet1", <ItemDetailModel>{
             "internalName": "CatchingNet1",
-            "displayName": "Bug Net",
+            "displayName": new GameText("Bug_Net"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 0,
@@ -15365,7 +15366,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet2", <ItemDetailModel>{
             "internalName": "CatchingNet2",
-            "displayName": "Copper Netted Net",
+            "displayName": new GameText("Copper_Netted_Net"),
             "sellPrice": 2000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 1,
@@ -15376,7 +15377,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet3", <ItemDetailModel>{
             "internalName": "CatchingNet3",
-            "displayName": "Reinforced Net",
+            "displayName": new GameText("Reinforced_Net"),
             "sellPrice": 7500,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 0,
@@ -15387,7 +15388,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet4", <ItemDetailModel>{
             "internalName": "CatchingNet4",
-            "displayName": "Golden Net",
+            "displayName": new GameText("Golden_Net"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 2,
@@ -15398,7 +15399,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet5", <ItemDetailModel>{
             "internalName": "CatchingNet5",
-            "displayName": "Platinet",
+            "displayName": new GameText("Platinet"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 3,
@@ -15409,7 +15410,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet6", <ItemDetailModel>{
             "internalName": "CatchingNet6",
-            "displayName": "Dementia Net",
+            "displayName": new GameText("Dementia_Net"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 5,
@@ -15420,7 +15421,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet7", <ItemDetailModel>{
             "internalName": "CatchingNet7",
-            "displayName": "Void Imperium Net",
+            "displayName": new GameText("Void_Imperium_Net"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 4,
@@ -15431,7 +15432,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet8", <ItemDetailModel>{
             "internalName": "CatchingNet8",
-            "displayName": "Lustre Netting",
+            "displayName": new GameText("Lustre_Netting"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 6,
@@ -15442,7 +15443,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet9", <ItemDetailModel>{
             "internalName": "CatchingNet9",
-            "displayName": "Starfire Trim Netting",
+            "displayName": new GameText("Starfire_Trim|Netting"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 2,
@@ -15453,7 +15454,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet10", <ItemDetailModel>{
             "internalName": "CatchingNet10",
-            "displayName": "Dreadlo Matted Netting",
+            "displayName": new GameText("Dreadlo_Matted|Netting"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 1,
@@ -15464,7 +15465,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet11", <ItemDetailModel>{
             "internalName": "CatchingNet11",
-            "displayName": "Marbiglass Netting",
+            "displayName": new GameText("Marbiglass|Netting"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 6,
@@ -15475,7 +15476,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet12", <ItemDetailModel>{
             "internalName": "CatchingNet12",
-            "displayName": "Wrangler of the Qoxzul",
+            "displayName": new GameText("Wrangler_of_the|Qoxzul"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 7,
@@ -15486,7 +15487,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CatchingNet13", <ItemDetailModel>{
             "internalName": "CatchingNet13",
-            "displayName": "Prehistoric Netting",
+            "displayName": new GameText("Prehistoric|Netting"),
             "sellPrice": 17000,
             "typeGen": TypeGenEnum.aBugNet,
             "ID": 8,
@@ -15497,7 +15498,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet1", <ItemDetailModel>{
             "internalName": "TrapBoxSet1",
-            "displayName": "Cardboard Traps",
+            "displayName": new GameText("Cardboard_Traps"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 1,
@@ -15508,7 +15509,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet2", <ItemDetailModel>{
             "internalName": "TrapBoxSet2",
-            "displayName": "Silkskin Traps",
+            "displayName": new GameText("Silkskin_Traps"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 2,
@@ -15519,7 +15520,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet3", <ItemDetailModel>{
             "internalName": "TrapBoxSet3",
-            "displayName": "Wooden Traps",
+            "displayName": new GameText("Wooden_Traps"),
             "sellPrice": 2,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 3,
@@ -15530,7 +15531,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet4", <ItemDetailModel>{
             "internalName": "TrapBoxSet4",
-            "displayName": "Natural Traps",
+            "displayName": new GameText("Natural_Traps"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 4,
@@ -15541,7 +15542,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet5", <ItemDetailModel>{
             "internalName": "TrapBoxSet5",
-            "displayName": "Steel Traps",
+            "displayName": new GameText("Steel_Traps"),
             "sellPrice": 4,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 5,
@@ -15552,7 +15553,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet6", <ItemDetailModel>{
             "internalName": "TrapBoxSet6",
-            "displayName": "Meaty Traps",
+            "displayName": new GameText("Meaty_Traps"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 6,
@@ -15563,7 +15564,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet7", <ItemDetailModel>{
             "internalName": "TrapBoxSet7",
-            "displayName": "Royal Traps",
+            "displayName": new GameText("Royal_Traps"),
             "sellPrice": 6,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 7,
@@ -15574,7 +15575,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet8", <ItemDetailModel>{
             "internalName": "TrapBoxSet8",
-            "displayName": "Egalitarian Traps",
+            "displayName": new GameText("Egalitarian_Traps"),
             "sellPrice": 6,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 7,
@@ -15585,7 +15586,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet9", <ItemDetailModel>{
             "internalName": "TrapBoxSet9",
-            "displayName": "Forbidden Traps",
+            "displayName": new GameText("Forbidden_Traps"),
             "sellPrice": 6,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 7,
@@ -15596,7 +15597,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet10", <ItemDetailModel>{
             "internalName": "TrapBoxSet10",
-            "displayName": "Containment of the Zrgyios",
+            "displayName": new GameText("Containment_of|the_Zrgyios"),
             "sellPrice": 6,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 7,
@@ -15607,7 +15608,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrapBoxSet11", <ItemDetailModel>{
             "internalName": "TrapBoxSet11",
-            "displayName": "Prehistoric Traps",
+            "displayName": new GameText("Prehistoric|Traps"),
             "sellPrice": 6,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 7,
@@ -15618,7 +15619,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull1", <ItemDetailModel>{
             "internalName": "WorshipSkull1",
-            "displayName": "Wax Skull",
+            "displayName": new GameText("Wax_Skull"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15629,7 +15630,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull2", <ItemDetailModel>{
             "internalName": "WorshipSkull2",
-            "displayName": "Ceramic Skull",
+            "displayName": new GameText("Ceramic_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15640,7 +15641,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull3", <ItemDetailModel>{
             "internalName": "WorshipSkull3",
-            "displayName": "Horned Skull",
+            "displayName": new GameText("Horned_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15651,7 +15652,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull4", <ItemDetailModel>{
             "internalName": "WorshipSkull4",
-            "displayName": "Prickle Skull",
+            "displayName": new GameText("Prickle_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15662,7 +15663,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull5", <ItemDetailModel>{
             "internalName": "WorshipSkull5",
-            "displayName": "Manifested Skull",
+            "displayName": new GameText("Manifested_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15673,7 +15674,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull6", <ItemDetailModel>{
             "internalName": "WorshipSkull6",
-            "displayName": "Glauss Skull",
+            "displayName": new GameText("Glauss_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15684,7 +15685,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull7", <ItemDetailModel>{
             "internalName": "WorshipSkull7",
-            "displayName": "Luciferian Skull",
+            "displayName": new GameText("Luciferian_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15695,7 +15696,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull8", <ItemDetailModel>{
             "internalName": "WorshipSkull8",
-            "displayName": "Slush Skull",
+            "displayName": new GameText("Slush_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15706,7 +15707,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull9", <ItemDetailModel>{
             "internalName": "WorshipSkull9",
-            "displayName": "Dreadnaught Skull",
+            "displayName": new GameText("Dreadnaught_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15717,7 +15718,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull10", <ItemDetailModel>{
             "internalName": "WorshipSkull10",
-            "displayName": "Cultist Skull",
+            "displayName": new GameText("Cultist_Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15728,7 +15729,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull11", <ItemDetailModel>{
             "internalName": "WorshipSkull11",
-            "displayName": "Crystal Skull of Esquire Vnoze",
+            "displayName": new GameText("Crystal_Skull_of|Esquire_Vnoze"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15739,7 +15740,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WorshipSkull12", <ItemDetailModel>{
             "internalName": "WorshipSkull12",
-            "displayName": "Prehistoric Skull",
+            "displayName": new GameText("Prehistoric|Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -15750,7 +15751,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DNAgun0", <ItemDetailModel>{
             "internalName": "DNAgun0",
-            "displayName": "Sappy DNA Splicer",
+            "displayName": new GameText("Sappy_DNA_Splicer"),
             "sellPrice": 6000000,
             "typeGen": TypeGenEnum.aDNAgun,
             "ID": 1,
@@ -15761,7 +15762,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DNAgun1", <ItemDetailModel>{
             "internalName": "DNAgun1",
-            "displayName": "Bolstered DNA Splicer",
+            "displayName": new GameText("Bolstered_DNA|Splicer"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aDNAgun,
             "ID": 2,
@@ -15772,7 +15773,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DNAgun2", <ItemDetailModel>{
             "internalName": "DNAgun2",
-            "displayName": "Double Barreled DNA Splicer",
+            "displayName": new GameText("Double_Barreled|DNA_Splicer"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aDNAgun,
             "ID": 3,
@@ -15783,7 +15784,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DNAgun3", <ItemDetailModel>{
             "internalName": "DNAgun3",
-            "displayName": "Ergonomic DNA Splicer",
+            "displayName": new GameText("Ergonomic_DNA|Splicer"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aDNAgun,
             "ID": 4,
@@ -15794,7 +15795,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth1", <ItemDetailModel>{
             "internalName": "FoodHealth1",
-            "displayName": "Nomwich",
+            "displayName": new GameText("Nomwich"),
             "sellPrice": 2,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15805,7 +15806,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth3", <ItemDetailModel>{
             "internalName": "FoodHealth3",
-            "displayName": "Hot Dog",
+            "displayName": new GameText("Hot_Dog"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15816,7 +15817,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth2", <ItemDetailModel>{
             "internalName": "FoodHealth2",
-            "displayName": "Cheezy Pizza",
+            "displayName": new GameText("Cheezy_Pizza"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15827,7 +15828,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Peanut", <ItemDetailModel>{
             "internalName": "Peanut",
-            "displayName": "Peanut",
+            "displayName": new GameText("Peanut"),
             "sellPrice": 12,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15838,7 +15839,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth4", <ItemDetailModel>{
             "internalName": "FoodHealth4",
-            "displayName": "Saucy Weiner",
+            "displayName": new GameText("Saucy_Weiner"),
             "sellPrice": 120,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15849,7 +15850,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth6", <ItemDetailModel>{
             "internalName": "FoodHealth6",
-            "displayName": "Kebab Sticks",
+            "displayName": new GameText("Kebab_Sticks"),
             "sellPrice": 48,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15860,7 +15861,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth7", <ItemDetailModel>{
             "internalName": "FoodHealth7",
-            "displayName": "Meat Pie",
+            "displayName": new GameText("Meat_Pie"),
             "sellPrice": 80,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15871,7 +15872,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth10", <ItemDetailModel>{
             "internalName": "FoodHealth10",
-            "displayName": "Mountain Bread",
+            "displayName": new GameText("Mountain_Bread"),
             "sellPrice": 140,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15882,7 +15883,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth9", <ItemDetailModel>{
             "internalName": "FoodHealth9",
-            "displayName": "Yeti Ham",
+            "displayName": new GameText("Yeti_Ham"),
             "sellPrice": 190,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15893,7 +15894,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth11", <ItemDetailModel>{
             "internalName": "FoodHealth11",
-            "displayName": "Sheepie Dairy",
+            "displayName": new GameText("Sheepie_Dairy"),
             "sellPrice": 310,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15904,7 +15905,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth13", <ItemDetailModel>{
             "internalName": "FoodHealth13",
-            "displayName": "Cupcake",
+            "displayName": new GameText("Cupcake"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15915,7 +15916,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth12", <ItemDetailModel>{
             "internalName": "FoodHealth12",
-            "displayName": "Spicy Space Ribs",
+            "displayName": new GameText("Spicy_Space_Ribs"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15926,7 +15927,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth14", <ItemDetailModel>{
             "internalName": "FoodHealth14",
-            "displayName": "Lemon Slice",
+            "displayName": new GameText("Lemon_Slice"),
             "sellPrice": 8000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15937,7 +15938,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth15", <ItemDetailModel>{
             "internalName": "FoodHealth15",
-            "displayName": "Grilled Cheese Nomwich",
+            "displayName": new GameText("Grilled_Cheese|Nomwich"),
             "sellPrice": 16000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15948,7 +15949,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth16", <ItemDetailModel>{
             "internalName": "FoodHealth16",
-            "displayName": "Raw Nigiri",
+            "displayName": new GameText("Raw_Nigiri"),
             "sellPrice": 70000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15959,7 +15960,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth17", <ItemDetailModel>{
             "internalName": "FoodHealth17",
-            "displayName": "Dumpling",
+            "displayName": new GameText("Dumpling"),
             "sellPrice": 500000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15970,7 +15971,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth18", <ItemDetailModel>{
             "internalName": "FoodHealth18",
-            "displayName": "Saltwater Taffy",
+            "displayName": new GameText("Saltwater_Taffy"),
             "sellPrice": 60000000000000001140850688,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15981,7 +15982,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth19", <ItemDetailModel>{
             "internalName": "FoodHealth19",
-            "displayName": "Sugar Cookie",
+            "displayName": new GameText("Sugar_Cookie"),
             "sellPrice": 30000000000000000948382466048,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -15992,7 +15993,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth5", <ItemDetailModel>{
             "internalName": "FoodHealth5",
-            "displayName": "Cranberry Jam",
+            "displayName": new GameText("Cranberry_Jam"),
             "sellPrice": 32,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16003,7 +16004,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth8", <ItemDetailModel>{
             "internalName": "FoodHealth8",
-            "displayName": "Crabby Cake Supreme",
+            "displayName": new GameText("Crabby_Cake|Supreme"),
             "sellPrice": 120,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16014,7 +16015,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodEvent8", <ItemDetailModel>{
             "internalName": "FoodEvent8",
-            "displayName": "Milk Choco",
+            "displayName": new GameText("Milk_Choco"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16025,7 +16026,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Meatloaf", <ItemDetailModel>{
             "internalName": "Meatloaf",
-            "displayName": "Magic Meatloaf",
+            "displayName": new GameText("Magic_Meatloaf"),
             "sellPrice": 300,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16036,7 +16037,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotOr1", <ItemDetailModel>{
             "internalName": "FoodPotOr1",
-            "displayName": "Small Strength Potion",
+            "displayName": new GameText("Small_Strength|Potion"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16047,7 +16048,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotOr2", <ItemDetailModel>{
             "internalName": "FoodPotOr2",
-            "displayName": "Average Strength Potion",
+            "displayName": new GameText("Average_Strength|Potion"),
             "sellPrice": 25,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16058,7 +16059,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotOr3", <ItemDetailModel>{
             "internalName": "FoodPotOr3",
-            "displayName": "Decent Strength Potion",
+            "displayName": new GameText("Decent_Strength|Potion"),
             "sellPrice": 150,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16069,7 +16070,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotOr4", <ItemDetailModel>{
             "internalName": "FoodPotOr4",
-            "displayName": "Potent Strength Potion",
+            "displayName": new GameText("Potent_Strength|Potion"),
             "sellPrice": 2700,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16080,7 +16081,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotRe1", <ItemDetailModel>{
             "internalName": "FoodPotRe1",
-            "displayName": "Small Life Potion",
+            "displayName": new GameText("Small_Life|Potion"),
             "sellPrice": 4,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16091,7 +16092,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotRe2", <ItemDetailModel>{
             "internalName": "FoodPotRe2",
-            "displayName": "Average Life Potion",
+            "displayName": new GameText("Average_Life|Potion"),
             "sellPrice": 30,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16102,7 +16103,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotRe3", <ItemDetailModel>{
             "internalName": "FoodPotRe3",
-            "displayName": "Decent Life Potion",
+            "displayName": new GameText("Decent_Life|Potion"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16113,7 +16114,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotRe4", <ItemDetailModel>{
             "internalName": "FoodPotRe4",
-            "displayName": "Potent Life Potion",
+            "displayName": new GameText("Potent_Life|Potion"),
             "sellPrice": 4000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16124,7 +16125,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotGr1", <ItemDetailModel>{
             "internalName": "FoodPotGr1",
-            "displayName": "Small Speed Potion",
+            "displayName": new GameText("Small_Speed|Potion"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16135,7 +16136,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotGr2", <ItemDetailModel>{
             "internalName": "FoodPotGr2",
-            "displayName": "Average Speed Potion",
+            "displayName": new GameText("Average_Speed|Potion"),
             "sellPrice": 60,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16146,7 +16147,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotGr3", <ItemDetailModel>{
             "internalName": "FoodPotGr3",
-            "displayName": "Decent Speed Potion",
+            "displayName": new GameText("Decent_Speed|Potion"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16157,7 +16158,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotGr4", <ItemDetailModel>{
             "internalName": "FoodPotGr4",
-            "displayName": "Potent Speed Potion",
+            "displayName": new GameText("Potent_Speed|Potion"),
             "sellPrice": 8000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16168,7 +16169,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodEvent7", <ItemDetailModel>{
             "internalName": "FoodEvent7",
-            "displayName": "Minto Choco",
+            "displayName": new GameText("Minto_Choco"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16179,7 +16180,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotMana1", <ItemDetailModel>{
             "internalName": "FoodPotMana1",
-            "displayName": "Small Mana Potion",
+            "displayName": new GameText("Small_Mana|Potion"),
             "sellPrice": 5,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16190,7 +16191,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotMana2", <ItemDetailModel>{
             "internalName": "FoodPotMana2",
-            "displayName": "Average Mana Potion",
+            "displayName": new GameText("Average_Mana|Potion"),
             "sellPrice": 25,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16201,7 +16202,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotMana3", <ItemDetailModel>{
             "internalName": "FoodPotMana3",
-            "displayName": "Decent Mana Potion",
+            "displayName": new GameText("Decent_Mana|Potion"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16212,7 +16213,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotMana4", <ItemDetailModel>{
             "internalName": "FoodPotMana4",
-            "displayName": "Potent Mana Potion",
+            "displayName": new GameText("Potent_Mana|Potion"),
             "sellPrice": 4500,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16223,7 +16224,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotYe1", <ItemDetailModel>{
             "internalName": "FoodPotYe1",
-            "displayName": "Small EXP Potion",
+            "displayName": new GameText("Small_EXP|Potion"),
             "sellPrice": 25,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16234,7 +16235,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotYe2", <ItemDetailModel>{
             "internalName": "FoodPotYe2",
-            "displayName": "Average EXP Potion",
+            "displayName": new GameText("Average_EXP|Potion"),
             "sellPrice": 250,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16245,7 +16246,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotYe3", <ItemDetailModel>{
             "internalName": "FoodPotYe3",
-            "displayName": "Decent EXP Potion",
+            "displayName": new GameText("Decent_EXP|Potion"),
             "sellPrice": 1500,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16256,7 +16257,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotYe4", <ItemDetailModel>{
             "internalName": "FoodPotYe4",
-            "displayName": "Potent EXP Potion",
+            "displayName": new GameText("Potent_EXP|Potion"),
             "sellPrice": 30000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16267,7 +16268,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodPotYe5", <ItemDetailModel>{
             "internalName": "FoodPotYe5",
-            "displayName": "Quotient EXP Potion",
+            "displayName": new GameText("Quotient_EXP|Potion"),
             "sellPrice": 150000,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16278,7 +16279,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodEvent6", <ItemDetailModel>{
             "internalName": "FoodEvent6",
-            "displayName": "Lemony Choco",
+            "displayName": new GameText("Lemony_Choco"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16289,7 +16290,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Pearl3", <ItemDetailModel>{
             "internalName": "Pearl3",
-            "displayName": "Shiny Pearl",
+            "displayName": new GameText("Shiny_Pearl"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16300,7 +16301,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodMining1", <ItemDetailModel>{
             "internalName": "FoodMining1",
-            "displayName": "Icing Ironbite",
+            "displayName": new GameText("Icing_Ironbite"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16311,7 +16312,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodEvent1", <ItemDetailModel>{
             "internalName": "FoodEvent1",
-            "displayName": "Giftybread Man",
+            "displayName": new GameText("Giftybread_Man"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16322,7 +16323,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Pearl2", <ItemDetailModel>{
             "internalName": "Pearl2",
-            "displayName": "Stained Pearl",
+            "displayName": new GameText("Stained_Pearl"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16333,7 +16334,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodChoppin1", <ItemDetailModel>{
             "internalName": "FoodChoppin1",
-            "displayName": "Saucy Logfries",
+            "displayName": new GameText("Saucy_Logfries"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16344,7 +16345,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodEvent2", <ItemDetailModel>{
             "internalName": "FoodEvent2",
-            "displayName": "Chogg Nog",
+            "displayName": new GameText("Chogg_Nog"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16355,7 +16356,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodFish1", <ItemDetailModel>{
             "internalName": "FoodFish1",
-            "displayName": "Slurpin Herm",
+            "displayName": new GameText("Slurpin_Herm"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16366,7 +16367,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodEvent3", <ItemDetailModel>{
             "internalName": "FoodEvent3",
-            "displayName": "Candy Canes",
+            "displayName": new GameText("Candy_Canes"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16377,7 +16378,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Pearl1", <ItemDetailModel>{
             "internalName": "Pearl1",
-            "displayName": "Aqua Pearl",
+            "displayName": new GameText("Aqua_Pearl"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16388,7 +16389,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodCatch1", <ItemDetailModel>{
             "internalName": "FoodCatch1",
-            "displayName": "Buttered Toasted Butter",
+            "displayName": new GameText("Buttered_Toasted|Butter"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16399,7 +16400,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodEvent4", <ItemDetailModel>{
             "internalName": "FoodEvent4",
-            "displayName": "Mistleberries",
+            "displayName": new GameText("Mistleberries"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16410,7 +16411,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodTrapping1", <ItemDetailModel>{
             "internalName": "FoodTrapping1",
-            "displayName": "Critter Numnums",
+            "displayName": new GameText("Critter_Numnums"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16421,7 +16422,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodWorship1", <ItemDetailModel>{
             "internalName": "FoodWorship1",
-            "displayName": "Soulble Gum",
+            "displayName": new GameText("Soulble_Gum"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16432,7 +16433,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bullet", <ItemDetailModel>{
             "internalName": "Bullet",
-            "displayName": "Bullet",
+            "displayName": new GameText("Bullet"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16443,7 +16444,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BulletB", <ItemDetailModel>{
             "internalName": "BulletB",
-            "displayName": "FMJ Bullet",
+            "displayName": new GameText("FMJ_Bullet"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16454,7 +16455,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bullet3", <ItemDetailModel>{
             "internalName": "Bullet3",
-            "displayName": "Coldseeker Bullet",
+            "displayName": new GameText("Coldseeker_Bullet"),
             "sellPrice": 20,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16465,7 +16466,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("MidnightCookie", <ItemDetailModel>{
             "internalName": "MidnightCookie",
-            "displayName": "Midnight Cookie",
+            "displayName": new GameText("Midnight_Cookie"),
             "sellPrice": 300,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16476,7 +16477,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodEvent5", <ItemDetailModel>{
             "internalName": "FoodEvent5",
-            "displayName": "Cherry Choco",
+            "displayName": new GameText("Cherry_Choco"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16487,7 +16488,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PeanutG", <ItemDetailModel>{
             "internalName": "PeanutG",
-            "displayName": "Golden Peanut",
+            "displayName": new GameText("Golden_Peanut"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16498,7 +16499,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG1", <ItemDetailModel>{
             "internalName": "FoodG1",
-            "displayName": "Golden Jam",
+            "displayName": new GameText("Golden_Jam"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16509,7 +16510,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG2", <ItemDetailModel>{
             "internalName": "FoodG2",
-            "displayName": "Golden Kebabs",
+            "displayName": new GameText("Golden_Kebabs"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16520,7 +16521,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG3", <ItemDetailModel>{
             "internalName": "FoodG3",
-            "displayName": "Golden Meat Pie",
+            "displayName": new GameText("Golden_Meat_Pie"),
             "sellPrice": 350,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16531,7 +16532,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG4", <ItemDetailModel>{
             "internalName": "FoodG4",
-            "displayName": "Golden Nomwich",
+            "displayName": new GameText("Golden_Nomwich"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16542,7 +16543,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG5", <ItemDetailModel>{
             "internalName": "FoodG5",
-            "displayName": "Golden Ham",
+            "displayName": new GameText("Golden_Ham"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16553,7 +16554,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG6", <ItemDetailModel>{
             "internalName": "FoodG6",
-            "displayName": "Golden Bread",
+            "displayName": new GameText("Golden_Bread"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16564,7 +16565,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG7", <ItemDetailModel>{
             "internalName": "FoodG7",
-            "displayName": "Golden Ribs",
+            "displayName": new GameText("Golden_Ribs"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16575,7 +16576,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG8", <ItemDetailModel>{
             "internalName": "FoodG8",
-            "displayName": "Golden Cheese",
+            "displayName": new GameText("Golden_Cheese"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16586,7 +16587,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG9", <ItemDetailModel>{
             "internalName": "FoodG9",
-            "displayName": "Golden Grilled Cheese Nomwich",
+            "displayName": new GameText("Golden_Grilled|Cheese_Nomwich"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16597,7 +16598,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG10", <ItemDetailModel>{
             "internalName": "FoodG10",
-            "displayName": "Golden Hampter Gummy Candy",
+            "displayName": new GameText("Golden_Hampter|Gummy_Candy"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16608,7 +16609,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG11", <ItemDetailModel>{
             "internalName": "FoodG11",
-            "displayName": "Golden Nigiri",
+            "displayName": new GameText("Golden_Nigiri"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16619,7 +16620,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG12", <ItemDetailModel>{
             "internalName": "FoodG12",
-            "displayName": "Golden Dumpling",
+            "displayName": new GameText("Golden_Dumpling"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16630,7 +16631,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG13", <ItemDetailModel>{
             "internalName": "FoodG13",
-            "displayName": "Golden Cake",
+            "displayName": new GameText("Golden_Cake"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16641,7 +16642,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG14", <ItemDetailModel>{
             "internalName": "FoodG14",
-            "displayName": "Golden Saltwater Taffy",
+            "displayName": new GameText("Golden_Saltwater|Taffy"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16652,7 +16653,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodG15", <ItemDetailModel>{
             "internalName": "FoodG15",
-            "displayName": "Golden Sugar Cookie",
+            "displayName": new GameText("Golden_Sugar|Cookie"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16663,7 +16664,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ButterBar", <ItemDetailModel>{
             "internalName": "ButterBar",
-            "displayName": "Butter Bar",
+            "displayName": new GameText("Butter_Bar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -16674,7 +16675,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("rtt0", <ItemDetailModel>{
             "internalName": "rtt0",
-            "displayName": "Bottled Town Teleport",
+            "displayName": new GameText("Bottled_Town|Teleport"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16685,7 +16686,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ResetFrag", <ItemDetailModel>{
             "internalName": "ResetFrag",
-            "displayName": "Talent Point Reset Fragment",
+            "displayName": new GameText("Talent_Point|Reset_Fragment"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16696,7 +16697,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ResetCompleted", <ItemDetailModel>{
             "internalName": "ResetCompleted",
-            "displayName": "Talent Point Reset Potion",
+            "displayName": new GameText("Talent_Point|Reset_Potion"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16707,7 +16708,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ResetCompletedS", <ItemDetailModel>{
             "internalName": "ResetCompletedS",
-            "displayName": "Star Talent Reset Potion",
+            "displayName": new GameText("Star_Talent|Reset_Potion"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16718,7 +16719,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ClassSwap", <ItemDetailModel>{
             "internalName": "ClassSwap",
-            "displayName": "Sub Class Swap Token",
+            "displayName": new GameText("Sub_Class_Swap|Token"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16729,7 +16730,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ClassSwapB", <ItemDetailModel>{
             "internalName": "ClassSwapB",
-            "displayName": "Elite Class Swap Token",
+            "displayName": new GameText("Elite_Class_Swap|Token"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16740,7 +16741,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ClassSwapC", <ItemDetailModel>{
             "internalName": "ClassSwapC",
-            "displayName": "Complete Class Redo Token",
+            "displayName": new GameText("Complete_Class|Redo_Token"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16751,7 +16752,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ResetBox", <ItemDetailModel>{
             "internalName": "ResetBox",
-            "displayName": "Post Office Box Reseto Magnifico",
+            "displayName": new GameText("Post_Office_Box|Reseto_Magnifico"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16762,7 +16763,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Ht", <ItemDetailModel>{
             "internalName": "Ht",
-            "displayName": "Hat Premiumifier",
+            "displayName": new GameText("Hat_Premiumifier"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16773,7 +16774,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StonePremRestore", <ItemDetailModel>{
             "internalName": "StonePremRestore",
-            "displayName": "Premium Stone Refunder",
+            "displayName": new GameText("Premium_Stone|Refunder"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16784,7 +16785,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StonePremStatswap", <ItemDetailModel>{
             "internalName": "StonePremStatswap",
-            "displayName": "Premium Bonus Swapper",
+            "displayName": new GameText("Premium_Bonus|Swapper"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -16795,7 +16796,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ExpBalloon1", <ItemDetailModel>{
             "internalName": "ExpBalloon1",
-            "displayName": "Small Experience Balloon",
+            "displayName": new GameText("Small_Experience|Balloon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 50,
@@ -16806,7 +16807,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ExpBalloon2", <ItemDetailModel>{
             "internalName": "ExpBalloon2",
-            "displayName": "Medium Experience Balloon",
+            "displayName": new GameText("Medium_Experience|Balloon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 120,
@@ -16817,7 +16818,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ExpBalloon3", <ItemDetailModel>{
             "internalName": "ExpBalloon3",
-            "displayName": "Large Experience Balloon",
+            "displayName": new GameText("Large_Experience|Balloon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 200,
@@ -16828,7 +16829,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("JobApplication", <ItemDetailModel>{
             "internalName": "JobApplication",
-            "displayName": "Job Application",
+            "displayName": new GameText("Job_Application"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16839,7 +16840,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingHammerChisel", <ItemDetailModel>{
             "internalName": "SmithingHammerChisel",
-            "displayName": "Sculpting Tools",
+            "displayName": new GameText("Sculpting_Tools"),
             "sellPrice": 400,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16850,7 +16851,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingHammerChisel2", <ItemDetailModel>{
             "internalName": "SmithingHammerChisel2",
-            "displayName": "Guilding Tools",
+            "displayName": new GameText("Guilding_Tools"),
             "sellPrice": 12500,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16861,7 +16862,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingHammerChisel3", <ItemDetailModel>{
             "internalName": "SmithingHammerChisel3",
-            "displayName": "Onyx Tools",
+            "displayName": new GameText("Onyx_Tools"),
             "sellPrice": 12500,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16872,7 +16873,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingHammerChisel4", <ItemDetailModel>{
             "internalName": "SmithingHammerChisel4",
-            "displayName": "Zenith Tools",
+            "displayName": new GameText("Zenith_Tools"),
             "sellPrice": 12500,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16883,7 +16884,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BobJoePickle", <ItemDetailModel>{
             "internalName": "BobJoePickle",
-            "displayName": "BobJoePickle",
+            "displayName": new GameText("BobJoePickle"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16894,7 +16895,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BallJoePickle", <ItemDetailModel>{
             "internalName": "BallJoePickle",
-            "displayName": "BallJoePickle",
+            "displayName": new GameText("BallJoePickle"),
             "sellPrice": 40000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16905,7 +16906,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("BoneJoePickle", <ItemDetailModel>{
             "internalName": "BoneJoePickle",
-            "displayName": "BoneJoePickle",
+            "displayName": new GameText("BoneJoePickle"),
             "sellPrice": 4000000000000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16916,7 +16917,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest1", <ItemDetailModel>{
             "internalName": "Quest1",
-            "displayName": "Mining Certificate",
+            "displayName": new GameText("Mining|Certificate"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16927,7 +16928,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Crystal1", <ItemDetailModel>{
             "internalName": "Crystal1",
-            "displayName": "Desert Topaz",
+            "displayName": new GameText("Desert_Topaz"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16938,7 +16939,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Crystal2", <ItemDetailModel>{
             "internalName": "Crystal2",
-            "displayName": "Glacier Quartz",
+            "displayName": new GameText("Glacier_Quartz"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16949,7 +16950,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Crystal3", <ItemDetailModel>{
             "internalName": "Crystal3",
-            "displayName": "Galaxial Amethyst",
+            "displayName": new GameText("Galaxial_Amethyst"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16960,7 +16961,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Crystal4", <ItemDetailModel>{
             "internalName": "Crystal4",
-            "displayName": "Magma Geode",
+            "displayName": new GameText("Magma_Geode"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16971,7 +16972,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Crystal5", <ItemDetailModel>{
             "internalName": "Crystal5",
-            "displayName": "Spirit Diamond",
+            "displayName": new GameText("Spirit_Diamond"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16982,7 +16983,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Crystal6", <ItemDetailModel>{
             "internalName": "Crystal6",
-            "displayName": "Gem to W7",
+            "displayName": new GameText("Gem_to_W7"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -16993,7 +16994,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PeanutS", <ItemDetailModel>{
             "internalName": "PeanutS",
-            "displayName": "Stone Peanut",
+            "displayName": new GameText("Stone_Peanut"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17004,7 +17005,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest3", <ItemDetailModel>{
             "internalName": "Quest3",
-            "displayName": "Ketchup Bottle",
+            "displayName": new GameText("Ketchup_Bottle"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17015,7 +17016,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest4", <ItemDetailModel>{
             "internalName": "Quest4",
-            "displayName": "Mustard Bottle",
+            "displayName": new GameText("Mustard_Bottle"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17026,7 +17027,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Mayo", <ItemDetailModel>{
             "internalName": "Mayo",
-            "displayName": "Mayonnaise Bottle",
+            "displayName": new GameText("Mayonnaise_Bottle"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17037,7 +17038,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trash", <ItemDetailModel>{
             "internalName": "Trash",
-            "displayName": "Broken Weapon",
+            "displayName": new GameText("Broken_Weapon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17048,7 +17049,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trash2", <ItemDetailModel>{
             "internalName": "Trash2",
-            "displayName": "Dried Paint Blob",
+            "displayName": new GameText("Dried_Paint_Blob"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17059,7 +17060,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trash3", <ItemDetailModel>{
             "internalName": "Trash3",
-            "displayName": "Engraved Bullet",
+            "displayName": new GameText("Engraved_Bullet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17070,7 +17071,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest5", <ItemDetailModel>{
             "internalName": "Quest5",
-            "displayName": "Class Certificate",
+            "displayName": new GameText("Class_Certificate"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17081,7 +17082,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest6", <ItemDetailModel>{
             "internalName": "Quest6",
-            "displayName": "Scouting Report",
+            "displayName": new GameText("Scouting_Report"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17092,7 +17093,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest7", <ItemDetailModel>{
             "internalName": "Quest7",
-            "displayName": "Strange Rock",
+            "displayName": new GameText("Strange_Rock"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17103,7 +17104,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest8", <ItemDetailModel>{
             "internalName": "Quest8",
-            "displayName": "Filler bc I messed up",
+            "displayName": new GameText("Filler_bc_I_messed_up"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17114,7 +17115,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest10", <ItemDetailModel>{
             "internalName": "Quest10",
-            "displayName": "Green Tea",
+            "displayName": new GameText("Green_Tea"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17125,7 +17126,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest11", <ItemDetailModel>{
             "internalName": "Quest11",
-            "displayName": "Forest Villas Flyer Thingy",
+            "displayName": new GameText("Forest_Villas|Flyer_Thingy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17136,7 +17137,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest12", <ItemDetailModel>{
             "internalName": "Quest12",
-            "displayName": "Wood Board Bone",
+            "displayName": new GameText("Wood_Board_Bone"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17147,7 +17148,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest13", <ItemDetailModel>{
             "internalName": "Quest13",
-            "displayName": "Empty Box",
+            "displayName": new GameText("Empty_Box"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17158,7 +17159,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GoldricP2", <ItemDetailModel>{
             "internalName": "GoldricP2",
-            "displayName": "Triumphant Treason",
+            "displayName": new GameText("Triumphant_Treason"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17169,7 +17170,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GoldricP3", <ItemDetailModel>{
             "internalName": "GoldricP3",
-            "displayName": "Claiming Cashe",
+            "displayName": new GameText("Claiming_Cashe"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17180,7 +17181,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest30", <ItemDetailModel>{
             "internalName": "Quest30",
-            "displayName": "Giftmas Box",
+            "displayName": new GameText("Giftmas_Box"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17191,7 +17192,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest31", <ItemDetailModel>{
             "internalName": "Quest31",
-            "displayName": "Gem Note",
+            "displayName": new GameText("Gem_Note"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17202,7 +17203,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Cutter", <ItemDetailModel>{
             "internalName": "Cutter",
-            "displayName": "Bolt Cutters",
+            "displayName": new GameText("Bolt_Cutters"),
             "sellPrice": 5000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17213,7 +17214,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest32", <ItemDetailModel>{
             "internalName": "Quest32",
-            "displayName": "Monster Rating",
+            "displayName": new GameText("Monster_Rating"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17224,7 +17225,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest33", <ItemDetailModel>{
             "internalName": "Quest33",
-            "displayName": "Player Rating With Letter P",
+            "displayName": new GameText("Player_Rating|With_Letter_P"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17235,7 +17236,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest34", <ItemDetailModel>{
             "internalName": "Quest34",
-            "displayName": "Player Rating With Letter S",
+            "displayName": new GameText("Player_Rating|With_Letter_S"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17246,7 +17247,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest35", <ItemDetailModel>{
             "internalName": "Quest35",
-            "displayName": "Googley Eyes",
+            "displayName": new GameText("Googley_Eyes"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17257,7 +17258,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest36", <ItemDetailModel>{
             "internalName": "Quest36",
-            "displayName": "Dootjat Eye",
+            "displayName": new GameText("Dootjat_Eye"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17268,7 +17269,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest37", <ItemDetailModel>{
             "internalName": "Quest37",
-            "displayName": "Silver Antique",
+            "displayName": new GameText("Silver_Antique"),
             "sellPrice": 20000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17279,7 +17280,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest38", <ItemDetailModel>{
             "internalName": "Quest38",
-            "displayName": "Guild Giftbox",
+            "displayName": new GameText("Guild_Giftbox"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17290,7 +17291,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest39", <ItemDetailModel>{
             "internalName": "Quest39",
-            "displayName": "Lovey Dovey Letter",
+            "displayName": new GameText("Lovey_Dovey|Letter"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17301,7 +17302,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest40", <ItemDetailModel>{
             "internalName": "Quest40",
-            "displayName": "Choco Box",
+            "displayName": new GameText("Choco_Box"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17312,7 +17313,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest41", <ItemDetailModel>{
             "internalName": "Quest41",
-            "displayName": "Flowies",
+            "displayName": new GameText("Flowies"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17323,7 +17324,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest42", <ItemDetailModel>{
             "internalName": "Quest42",
-            "displayName": "Egg Capsule",
+            "displayName": new GameText("Egg_Capsule"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17334,7 +17335,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest43", <ItemDetailModel>{
             "internalName": "Quest43",
-            "displayName": "Gummy Bunny",
+            "displayName": new GameText("Gummy_Bunny"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17345,7 +17346,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest44", <ItemDetailModel>{
             "internalName": "Quest44",
-            "displayName": "Goldegg Capsule",
+            "displayName": new GameText("Goldegg_Capsule"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17356,7 +17357,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest45", <ItemDetailModel>{
             "internalName": "Quest45",
-            "displayName": "Sesame Seed",
+            "displayName": new GameText("Sesame_Seed"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17367,7 +17368,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest46", <ItemDetailModel>{
             "internalName": "Quest46",
-            "displayName": "The Bobber Challenge Scroll",
+            "displayName": new GameText("The_Bobber|Challenge_Scroll"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17378,7 +17379,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest47", <ItemDetailModel>{
             "internalName": "Quest47",
-            "displayName": "Elderly Peanut",
+            "displayName": new GameText("Elderly_Peanut"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17389,7 +17390,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest48", <ItemDetailModel>{
             "internalName": "Quest48",
-            "displayName": "Pete the Peanut",
+            "displayName": new GameText("Pete_the_Peanut"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17400,7 +17401,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest49", <ItemDetailModel>{
             "internalName": "Quest49",
-            "displayName": "Summer Cooler",
+            "displayName": new GameText("Summer_Cooler"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17411,7 +17412,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest50", <ItemDetailModel>{
             "internalName": "Quest50",
-            "displayName": "Beach Oyster",
+            "displayName": new GameText("Beach_Oyster"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17422,7 +17423,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest88", <ItemDetailModel>{
             "internalName": "Quest88",
-            "displayName": "Golden Oyster",
+            "displayName": new GameText("Golden_Oyster"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17433,7 +17434,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest51", <ItemDetailModel>{
             "internalName": "Quest51",
-            "displayName": "Skull Coin",
+            "displayName": new GameText("Skull_Coin"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17444,7 +17445,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest52", <ItemDetailModel>{
             "internalName": "Quest52",
-            "displayName": "Coin",
+            "displayName": new GameText("Coin"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17455,7 +17456,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PalmTreeD", <ItemDetailModel>{
             "internalName": "PalmTreeD",
-            "displayName": "Palm Tree Log",
+            "displayName": new GameText("Palm_Tree_Log"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17466,7 +17467,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Pearl4", <ItemDetailModel>{
             "internalName": "Pearl4",
-            "displayName": "Black Pearl",
+            "displayName": new GameText("Black_Pearl"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17477,7 +17478,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Pearl5", <ItemDetailModel>{
             "internalName": "Pearl5",
-            "displayName": "Holy Pearl",
+            "displayName": new GameText("Holy_Pearl"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17488,7 +17489,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Pearl6", <ItemDetailModel>{
             "internalName": "Pearl6",
-            "displayName": "Divinity Pearl",
+            "displayName": new GameText("Divinity_Pearl"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17499,7 +17500,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest53", <ItemDetailModel>{
             "internalName": "Quest53",
-            "displayName": "Meat Cube",
+            "displayName": new GameText("Meat_Cube"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17510,7 +17511,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest54", <ItemDetailModel>{
             "internalName": "Quest54",
-            "displayName": "Sand Pile",
+            "displayName": new GameText("Sand_Pile"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17521,7 +17522,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest55", <ItemDetailModel>{
             "internalName": "Quest55",
-            "displayName": "Buried Treasure",
+            "displayName": new GameText("Buried_Treasure"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17532,7 +17533,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest56", <ItemDetailModel>{
             "internalName": "Quest56",
-            "displayName": "Dootophone",
+            "displayName": new GameText("Dootophone"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17543,7 +17544,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest57", <ItemDetailModel>{
             "internalName": "Quest57",
-            "displayName": "Damaged Cog",
+            "displayName": new GameText("Damaged_Cog"),
             "sellPrice": 500000000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17554,7 +17555,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest58", <ItemDetailModel>{
             "internalName": "Quest58",
-            "displayName": "Refurbished Cog",
+            "displayName": new GameText("Refurbished_Cog"),
             "sellPrice": 500000010,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17565,7 +17566,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest59", <ItemDetailModel>{
             "internalName": "Quest59",
-            "displayName": "Shuvelle's Vote",
+            "displayName": new GameText("Shuvelle's_Vote"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17576,7 +17577,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest60", <ItemDetailModel>{
             "internalName": "Quest60",
-            "displayName": "Yondergreens Vote",
+            "displayName": new GameText("Yondergreens_Vote"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17587,7 +17588,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest61", <ItemDetailModel>{
             "internalName": "Quest61",
-            "displayName": "Bill Brr's Vote",
+            "displayName": new GameText("Bill_Brr's_Vote"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17598,7 +17599,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest62", <ItemDetailModel>{
             "internalName": "Quest62",
-            "displayName": "Signed Contract",
+            "displayName": new GameText("Signed_Contract"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17609,7 +17610,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest63", <ItemDetailModel>{
             "internalName": "Quest63",
-            "displayName": "Shovel",
+            "displayName": new GameText("Shovel"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17620,7 +17621,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest64", <ItemDetailModel>{
             "internalName": "Quest64",
-            "displayName": "2021 Giftmas Box",
+            "displayName": new GameText("2021_Giftmas_Box"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17631,7 +17632,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest65", <ItemDetailModel>{
             "internalName": "Quest65",
-            "displayName": "Pile of Processor Chips",
+            "displayName": new GameText("Pile_of|Processor_Chips"),
             "sellPrice": 625000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17642,7 +17643,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest66", <ItemDetailModel>{
             "internalName": "Quest66",
-            "displayName": "Strung Jewels",
+            "displayName": new GameText("Strung_Jewels"),
             "sellPrice": 2500000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17653,7 +17654,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest67", <ItemDetailModel>{
             "internalName": "Quest67",
-            "displayName": "Bottled World Town Teleport",
+            "displayName": new GameText("Bottled_World|Town_Teleport"),
             "sellPrice": 1000000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17664,7 +17665,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Whetstone", <ItemDetailModel>{
             "internalName": "Whetstone",
-            "displayName": "Anvil Reset Whetstone",
+            "displayName": new GameText("Anvil_Reset|Whetstone"),
             "sellPrice": 300000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17675,7 +17676,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest68", <ItemDetailModel>{
             "internalName": "Quest68",
-            "displayName": "Bucket of Slush",
+            "displayName": new GameText("Bucket_of_Slush"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17686,7 +17687,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest69", <ItemDetailModel>{
             "internalName": "Quest69",
-            "displayName": "Skull",
+            "displayName": new GameText("Skull"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17697,7 +17698,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest70", <ItemDetailModel>{
             "internalName": "Quest70",
-            "displayName": "Phone Box",
+            "displayName": new GameText("Phone_Box"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17708,7 +17709,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest71", <ItemDetailModel>{
             "internalName": "Quest71",
-            "displayName": "Gem Envelope",
+            "displayName": new GameText("Gem_Envelope"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17719,7 +17720,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest72", <ItemDetailModel>{
             "internalName": "Quest72",
-            "displayName": "Bottled Wind",
+            "displayName": new GameText("Bottled_Wind"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17730,7 +17731,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest73", <ItemDetailModel>{
             "internalName": "Quest73",
-            "displayName": "Gaming Fertilizer",
+            "displayName": new GameText("Gaming_Fertilizer"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17741,7 +17742,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest74", <ItemDetailModel>{
             "internalName": "Quest74",
-            "displayName": "Rift Tear",
+            "displayName": new GameText("Rift_Tear"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17752,7 +17753,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest75", <ItemDetailModel>{
             "internalName": "Quest75",
-            "displayName": "Spring Baggie",
+            "displayName": new GameText("Spring_Baggie"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17763,7 +17764,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest76", <ItemDetailModel>{
             "internalName": "Quest76",
-            "displayName": "Silver Pocketwatch",
+            "displayName": new GameText("Silver|Pocketwatch"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17774,7 +17775,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest77", <ItemDetailModel>{
             "internalName": "Quest77",
-            "displayName": "Gold Pocketwatch",
+            "displayName": new GameText("Gold|Pocketwatch"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17785,7 +17786,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest78", <ItemDetailModel>{
             "internalName": "Quest78",
-            "displayName": "Equinox Mirror",
+            "displayName": new GameText("Equinox_Mirror"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17796,7 +17797,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest79", <ItemDetailModel>{
             "internalName": "Quest79",
-            "displayName": "Falloween Treat",
+            "displayName": new GameText("Falloween_Treat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17807,7 +17808,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest80", <ItemDetailModel>{
             "internalName": "Quest80",
-            "displayName": "Crop Transfer Ticket",
+            "displayName": new GameText("Crop_Transfer|Ticket"),
             "sellPrice": 100000000000000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17818,7 +17819,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest81", <ItemDetailModel>{
             "internalName": "Quest81",
-            "displayName": "Compost Bag",
+            "displayName": new GameText("Compost_Bag"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17829,7 +17830,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest82", <ItemDetailModel>{
             "internalName": "Quest82",
-            "displayName": "Summoner Stone",
+            "displayName": new GameText("Summoner_Stone"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17840,7 +17841,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest83", <ItemDetailModel>{
             "internalName": "Quest83",
-            "displayName": "Blue Tome Pages",
+            "displayName": new GameText("Blue_Tome_Pages"),
             "sellPrice": 100000000000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17851,7 +17852,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest84", <ItemDetailModel>{
             "internalName": "Quest84",
-            "displayName": "Red Tome Pages",
+            "displayName": new GameText("Red_Tome_Pages"),
             "sellPrice": 1000000000000000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17862,7 +17863,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest85", <ItemDetailModel>{
             "internalName": "Quest85",
-            "displayName": "Anniversary Box",
+            "displayName": new GameText("Anniversary_Box"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17873,7 +17874,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest86", <ItemDetailModel>{
             "internalName": "Quest86",
-            "displayName": "Basketball",
+            "displayName": new GameText("Basketball"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17884,7 +17885,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest87", <ItemDetailModel>{
             "internalName": "Quest87",
-            "displayName": "Secret Map",
+            "displayName": new GameText("Secret_Map"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17895,7 +17896,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest89", <ItemDetailModel>{
             "internalName": "Quest89",
-            "displayName": "Event Point",
+            "displayName": new GameText("Event_Point"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17906,7 +17907,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest90", <ItemDetailModel>{
             "internalName": "Quest90",
-            "displayName": "Blinding Lantern",
+            "displayName": new GameText("Blinding_Lantern"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17917,7 +17918,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest91", <ItemDetailModel>{
             "internalName": "Quest91",
-            "displayName": "Golden Gift",
+            "displayName": new GameText("Golden_Gift"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17928,7 +17929,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest92", <ItemDetailModel>{
             "internalName": "Quest92",
-            "displayName": "Giftmas Present",
+            "displayName": new GameText("Giftmas_Present"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17939,7 +17940,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest93", <ItemDetailModel>{
             "internalName": "Quest93",
-            "displayName": "Worship Floppy Disc",
+            "displayName": new GameText("Worship_Floppy|Disc"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17950,7 +17951,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest94", <ItemDetailModel>{
             "internalName": "Quest94",
-            "displayName": "Temple Torch",
+            "displayName": new GameText("Temple_Torch"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17961,7 +17962,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest95", <ItemDetailModel>{
             "internalName": "Quest95",
-            "displayName": "Winter Candle",
+            "displayName": new GameText("Winter_Candle"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17972,7 +17973,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest111", <ItemDetailModel>{
             "internalName": "Quest111",
-            "displayName": "Lucky Candle",
+            "displayName": new GameText("Lucky_Candle"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17983,7 +17984,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest96", <ItemDetailModel>{
             "internalName": "Quest96",
-            "displayName": "Aethermoon",
+            "displayName": new GameText("Aethermoon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -17994,7 +17995,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest97", <ItemDetailModel>{
             "internalName": "Quest97",
-            "displayName": "Charred Bone",
+            "displayName": new GameText("Charred_Bone"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18005,7 +18006,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest98", <ItemDetailModel>{
             "internalName": "Quest98",
-            "displayName": "Charred Fragment",
+            "displayName": new GameText("Charred_Fragment"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18016,7 +18017,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest99", <ItemDetailModel>{
             "internalName": "Quest99",
-            "displayName": "Prisma Bubble",
+            "displayName": new GameText("Prisma_Bubble"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18027,7 +18028,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest100", <ItemDetailModel>{
             "internalName": "Quest100",
-            "displayName": "Aether Fragment",
+            "displayName": new GameText("Aether_Fragment"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18038,7 +18039,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest101", <ItemDetailModel>{
             "internalName": "Quest101",
-            "displayName": "Arcane Rock",
+            "displayName": new GameText("Arcane_Rock"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18049,7 +18050,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest102", <ItemDetailModel>{
             "internalName": "Quest102",
-            "displayName": "Spirit Offering",
+            "displayName": new GameText("Spirit_Offering"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18060,7 +18061,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CaveGoldPiece", <ItemDetailModel>{
             "internalName": "CaveGoldPiece",
-            "displayName": "Strange Gold Piece",
+            "displayName": new GameText("Strange_Gold_Piece"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18071,7 +18072,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest103", <ItemDetailModel>{
             "internalName": "Quest103",
-            "displayName": "Fishbowl",
+            "displayName": new GameText("Fishbowl"),
             "sellPrice": 1000000000000000019884624838656,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18082,7 +18083,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest104", <ItemDetailModel>{
             "internalName": "Quest104",
-            "displayName": "Darts",
+            "displayName": new GameText("Darts"),
             "sellPrice": 1000,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18093,7 +18094,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest105", <ItemDetailModel>{
             "internalName": "Quest105",
-            "displayName": "Unstable Reliquarium",
+            "displayName": new GameText("Unstable|Reliquarium"),
             "sellPrice": 100000000000000005366162204393472,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18104,7 +18105,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest106", <ItemDetailModel>{
             "internalName": "Quest106",
-            "displayName": "Urie's Special Childhood Rock",
+            "displayName": new GameText("Urie's_Special|Childhood_Rock"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18115,7 +18116,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest107", <ItemDetailModel>{
             "internalName": "Quest107",
-            "displayName": "Arcane Fragment",
+            "displayName": new GameText("Arcane_Fragment"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18126,7 +18127,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest108", <ItemDetailModel>{
             "internalName": "Quest108",
-            "displayName": "Stamina Battery",
+            "displayName": new GameText("Stamina_Battery"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18137,7 +18138,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest109", <ItemDetailModel>{
             "internalName": "Quest109",
-            "displayName": "Cropfall Basket",
+            "displayName": new GameText("Cropfall_Basket"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18148,7 +18149,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest110", <ItemDetailModel>{
             "internalName": "Quest110",
-            "displayName": "Zenith Cluster",
+            "displayName": new GameText("Zenith_Cluster"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18159,7 +18160,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest113", <ItemDetailModel>{
             "internalName": "Quest113",
-            "displayName": "Giftmas Gift",
+            "displayName": new GameText("Giftmas_Gift"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18170,7 +18171,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest114", <ItemDetailModel>{
             "internalName": "Quest114",
-            "displayName": "Glimmerwick Candle",
+            "displayName": new GameText("Glimmerwick|Candle"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18181,7 +18182,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest115", <ItemDetailModel>{
             "internalName": "Quest115",
-            "displayName": "Half Finished Research Papers",
+            "displayName": new GameText("Half_Finished|Research_Papers"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18192,7 +18193,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest117", <ItemDetailModel>{
             "internalName": "Quest117",
-            "displayName": "Edible Coin",
+            "displayName": new GameText("Edible_Coin"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18203,7 +18204,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest119", <ItemDetailModel>{
             "internalName": "Quest119",
-            "displayName": "Pet Bonus Token",
+            "displayName": new GameText("Pet_Bonus_Token"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18214,7 +18215,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest120", <ItemDetailModel>{
             "internalName": "Quest120",
-            "displayName": "Skeleton Key",
+            "displayName": new GameText("Skeleton_Key"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18225,7 +18226,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Orblet", <ItemDetailModel>{
             "internalName": "Orblet",
-            "displayName": "Orblet",
+            "displayName": new GameText("Orblet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18236,7 +18237,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSmithingTabs2", <ItemDetailModel>{
             "internalName": "EquipmentSmithingTabs2",
-            "displayName": "Anvil Tab 2",
+            "displayName": new GameText("Anvil_Tab_2"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 2,
@@ -18247,7 +18248,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSmithingTabs3", <ItemDetailModel>{
             "internalName": "EquipmentSmithingTabs3",
-            "displayName": "Anvil Tab 3",
+            "displayName": new GameText("Anvil_Tab_3"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 3,
@@ -18258,7 +18259,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSmithingTabs4", <ItemDetailModel>{
             "internalName": "EquipmentSmithingTabs4",
-            "displayName": "Anvil Tab 4",
+            "displayName": new GameText("Anvil_Tab_4"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 4,
@@ -18269,7 +18270,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSmithingTabs5", <ItemDetailModel>{
             "internalName": "EquipmentSmithingTabs5",
-            "displayName": "Anvil Tab 5",
+            "displayName": new GameText("Anvil_Tab_5"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 5,
@@ -18280,7 +18281,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSmithingTabs6", <ItemDetailModel>{
             "internalName": "EquipmentSmithingTabs6",
-            "displayName": "Anvil Tab 6",
+            "displayName": new GameText("Anvil_Tab_6"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 6,
@@ -18291,7 +18292,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentSmithingTabs7", <ItemDetailModel>{
             "internalName": "EquipmentSmithingTabs7",
-            "displayName": "Anvil Tab 7",
+            "displayName": new GameText("Anvil_Tab_7"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 7,
@@ -18302,7 +18303,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues1", <ItemDetailModel>{
             "internalName": "EquipmentStatues1",
-            "displayName": "Power Statue",
+            "displayName": new GameText("Power_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 0,
@@ -18313,7 +18314,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues2", <ItemDetailModel>{
             "internalName": "EquipmentStatues2",
-            "displayName": "Speed Statue",
+            "displayName": new GameText("Speed_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 1,
@@ -18324,7 +18325,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues3", <ItemDetailModel>{
             "internalName": "EquipmentStatues3",
-            "displayName": "Mining Statue",
+            "displayName": new GameText("Mining_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 2,
@@ -18335,7 +18336,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues4", <ItemDetailModel>{
             "internalName": "EquipmentStatues4",
-            "displayName": "Feasty Statue",
+            "displayName": new GameText("Feasty_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 3,
@@ -18346,7 +18347,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues5", <ItemDetailModel>{
             "internalName": "EquipmentStatues5",
-            "displayName": "Health Statue",
+            "displayName": new GameText("Health_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 4,
@@ -18357,7 +18358,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues6", <ItemDetailModel>{
             "internalName": "EquipmentStatues6",
-            "displayName": "Kachow Statue",
+            "displayName": new GameText("Kachow_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 5,
@@ -18368,7 +18369,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues7", <ItemDetailModel>{
             "internalName": "EquipmentStatues7",
-            "displayName": "Lumberbob Statue",
+            "displayName": new GameText("Lumberbob_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 6,
@@ -18379,7 +18380,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues8", <ItemDetailModel>{
             "internalName": "EquipmentStatues8",
-            "displayName": "Thicc Skin Statue",
+            "displayName": new GameText("Thicc_Skin_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 7,
@@ -18390,7 +18391,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues9", <ItemDetailModel>{
             "internalName": "EquipmentStatues9",
-            "displayName": "Oceanman Statue",
+            "displayName": new GameText("Oceanman_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 8,
@@ -18401,7 +18402,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues10", <ItemDetailModel>{
             "internalName": "EquipmentStatues10",
-            "displayName": "Ol Reliable Statue",
+            "displayName": new GameText("Ol_Reliable|Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 9,
@@ -18412,7 +18413,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues11", <ItemDetailModel>{
             "internalName": "EquipmentStatues11",
-            "displayName": "Exp Book Statue",
+            "displayName": new GameText("Exp_Book_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 10,
@@ -18423,7 +18424,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues12", <ItemDetailModel>{
             "internalName": "EquipmentStatues12",
-            "displayName": "Anvil Statue",
+            "displayName": new GameText("Anvil_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 11,
@@ -18434,7 +18435,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues13", <ItemDetailModel>{
             "internalName": "EquipmentStatues13",
-            "displayName": "Cauldron Statue",
+            "displayName": new GameText("Cauldron_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 12,
@@ -18445,7 +18446,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues14", <ItemDetailModel>{
             "internalName": "EquipmentStatues14",
-            "displayName": "Beholder Statue",
+            "displayName": new GameText("Beholder_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 13,
@@ -18456,7 +18457,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues15", <ItemDetailModel>{
             "internalName": "EquipmentStatues15",
-            "displayName": "Bullseye Statue",
+            "displayName": new GameText("Bullseye_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 14,
@@ -18467,7 +18468,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues16", <ItemDetailModel>{
             "internalName": "EquipmentStatues16",
-            "displayName": "Box Statue",
+            "displayName": new GameText("Box_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 15,
@@ -18478,7 +18479,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues17", <ItemDetailModel>{
             "internalName": "EquipmentStatues17",
-            "displayName": "Twosoul Statue",
+            "displayName": new GameText("Twosoul_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 16,
@@ -18489,7 +18490,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues18", <ItemDetailModel>{
             "internalName": "EquipmentStatues18",
-            "displayName": "EhExPee Statue",
+            "displayName": new GameText("EhExPee_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 17,
@@ -18500,7 +18501,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues19", <ItemDetailModel>{
             "internalName": "EquipmentStatues19",
-            "displayName": "Seesaw Statue",
+            "displayName": new GameText("Seesaw_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 18,
@@ -18511,7 +18512,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues20", <ItemDetailModel>{
             "internalName": "EquipmentStatues20",
-            "displayName": "Pecunia Statue",
+            "displayName": new GameText("Pecunia_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 19,
@@ -18522,7 +18523,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues21", <ItemDetailModel>{
             "internalName": "EquipmentStatues21",
-            "displayName": "Mutton Statue",
+            "displayName": new GameText("Mutton_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 20,
@@ -18533,7 +18534,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues22", <ItemDetailModel>{
             "internalName": "EquipmentStatues22",
-            "displayName": "Egg Statue",
+            "displayName": new GameText("Egg_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 21,
@@ -18544,7 +18545,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues23", <ItemDetailModel>{
             "internalName": "EquipmentStatues23",
-            "displayName": "Battleaxe Statue",
+            "displayName": new GameText("Battleaxe_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 22,
@@ -18555,7 +18556,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues24", <ItemDetailModel>{
             "internalName": "EquipmentStatues24",
-            "displayName": "Spiral Statue",
+            "displayName": new GameText("Spiral_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 23,
@@ -18566,7 +18567,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues25", <ItemDetailModel>{
             "internalName": "EquipmentStatues25",
-            "displayName": "Boat Statue",
+            "displayName": new GameText("Boat_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 24,
@@ -18577,7 +18578,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues26", <ItemDetailModel>{
             "internalName": "EquipmentStatues26",
-            "displayName": "Compost Statue",
+            "displayName": new GameText("Compost_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 25,
@@ -18588,7 +18589,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues27", <ItemDetailModel>{
             "internalName": "EquipmentStatues27",
-            "displayName": "Stealth Statue",
+            "displayName": new GameText("Stealth_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 26,
@@ -18599,7 +18600,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues28", <ItemDetailModel>{
             "internalName": "EquipmentStatues28",
-            "displayName": "Essence Statue",
+            "displayName": new GameText("Essence_Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 27,
@@ -18610,7 +18611,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues29", <ItemDetailModel>{
             "internalName": "EquipmentStatues29",
-            "displayName": "Villager Statue",
+            "displayName": new GameText("Villager|Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 28,
@@ -18621,7 +18622,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues30", <ItemDetailModel>{
             "internalName": "EquipmentStatues30",
-            "displayName": "Dragon Warrior Statue",
+            "displayName": new GameText("Dragon_Warrior|Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 29,
@@ -18632,7 +18633,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues31", <ItemDetailModel>{
             "internalName": "EquipmentStatues31",
-            "displayName": "Spelunky Statue",
+            "displayName": new GameText("Spelunky|Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 30,
@@ -18643,7 +18644,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentStatues32", <ItemDetailModel>{
             "internalName": "EquipmentStatues32",
-            "displayName": "Reef Coral Statue",
+            "displayName": new GameText("Reef_Coral|Statue"),
             "sellPrice": 10,
             "typeGen": TypeGenEnum.dStatueStone,
             "ID": 31,
@@ -18654,7 +18655,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingRecipes1", <ItemDetailModel>{
             "internalName": "SmithingRecipes1",
-            "displayName": "Beginner Recipe",
+            "displayName": new GameText("Beginner_Recipe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRecipe,
             "ID": 0,
@@ -18665,7 +18666,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingRecipes2", <ItemDetailModel>{
             "internalName": "SmithingRecipes2",
-            "displayName": "Novice Recipe",
+            "displayName": new GameText("Novice_Recipe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRecipe,
             "ID": 0,
@@ -18676,7 +18677,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingRecipes3", <ItemDetailModel>{
             "internalName": "SmithingRecipes3",
-            "displayName": "Apprentice Recipe",
+            "displayName": new GameText("Apprentice_Recipe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRecipe,
             "ID": 0,
@@ -18687,7 +18688,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingRecipes4", <ItemDetailModel>{
             "internalName": "SmithingRecipes4",
-            "displayName": "Journeyman Recipe",
+            "displayName": new GameText("Journeyman_Recipe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRecipe,
             "ID": 0,
@@ -18698,7 +18699,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingRecipes5", <ItemDetailModel>{
             "internalName": "SmithingRecipes5",
-            "displayName": "Adept Recipe",
+            "displayName": new GameText("Adept_Recipe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRecipe,
             "ID": 0,
@@ -18709,7 +18710,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingRecipes6", <ItemDetailModel>{
             "internalName": "SmithingRecipes6",
-            "displayName": "Master Recipe",
+            "displayName": new GameText("Master_Recipe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRecipe,
             "ID": 0,
@@ -18720,7 +18721,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("SmithingRecipes7", <ItemDetailModel>{
             "internalName": "SmithingRecipes7",
-            "displayName": "Virtuoso Recipe",
+            "displayName": new GameText("Virtuoso_Recipe"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRecipe,
             "ID": 0,
@@ -18731,7 +18732,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentBook1", <ItemDetailModel>{
             "internalName": "TalentBook1",
-            "displayName": "Special Talent Book",
+            "displayName": new GameText("Special_Talent|Book"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aTalentBook,
             "ID": 0,
@@ -18742,7 +18743,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentBook2", <ItemDetailModel>{
             "internalName": "TalentBook2",
-            "displayName": "Beginner Talent Book",
+            "displayName": new GameText("Beginner_Talent|Book"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aTalentBook,
             "ID": 0,
@@ -18753,7 +18754,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentBook3", <ItemDetailModel>{
             "internalName": "TalentBook3",
-            "displayName": "Warrior Talent Book",
+            "displayName": new GameText("Warrior_Talent|Book"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aTalentBook,
             "ID": 0,
@@ -18764,7 +18765,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentBook4", <ItemDetailModel>{
             "internalName": "TalentBook4",
-            "displayName": "Archer Talent Book",
+            "displayName": new GameText("Archer_Talent|Book"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aTalentBook,
             "ID": 0,
@@ -18775,7 +18776,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TalentBook5", <ItemDetailModel>{
             "internalName": "TalentBook5",
-            "displayName": "Wizard Talent Book",
+            "displayName": new GameText("Wizard_Talent|Book"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aTalentBook,
             "ID": 0,
@@ -18786,7 +18787,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ExpSmith1", <ItemDetailModel>{
             "internalName": "ExpSmith1",
-            "displayName": "Smithing Exp",
+            "displayName": new GameText("Smithing_Exp"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dExpOrb,
             "ID": 1,
@@ -18797,7 +18798,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PureWater", <ItemDetailModel>{
             "internalName": "PureWater",
-            "displayName": "Distilled Water",
+            "displayName": new GameText("Distilled_Water"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -18808,7 +18809,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("PureWater2", <ItemDetailModel>{
             "internalName": "PureWater2",
-            "displayName": "Dense Water",
+            "displayName": new GameText("Dense_Water"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.bCraft,
             "ID": 0,
@@ -18819,7 +18820,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Island0", <ItemDetailModel>{
             "internalName": "Island0",
-            "displayName": "Garbage",
+            "displayName": new GameText("Garbage"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18830,7 +18831,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Island1", <ItemDetailModel>{
             "internalName": "Island1",
-            "displayName": "Bottle",
+            "displayName": new GameText("Bottle"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18841,7 +18842,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ClamPearl0", <ItemDetailModel>{
             "internalName": "ClamPearl0",
-            "displayName": "Clam Pearl",
+            "displayName": new GameText("Clam_Pearl"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18852,7 +18853,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("ClamPearl1", <ItemDetailModel>{
             "internalName": "ClamPearl1",
-            "displayName": "Pure Pearl",
+            "displayName": new GameText("Pure_Pearl"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -18863,7 +18864,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Coral1", <ItemDetailModel>{
             "internalName": "Coral1",
-            "displayName": "Vibrant Coral",
+            "displayName": new GameText("Vibrant_Coral"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18874,7 +18875,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Coral2", <ItemDetailModel>{
             "internalName": "Coral2",
-            "displayName": "Glowing Coral",
+            "displayName": new GameText("Glowing_Coral"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18885,7 +18886,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Coral3", <ItemDetailModel>{
             "internalName": "Coral3",
-            "displayName": "Char Coral",
+            "displayName": new GameText("Char_Coral"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18896,7 +18897,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Coral4", <ItemDetailModel>{
             "internalName": "Coral4",
-            "displayName": "Neon Coral",
+            "displayName": new GameText("Neon_Coral"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18907,7 +18908,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Coral5", <ItemDetailModel>{
             "internalName": "Coral5",
-            "displayName": "Aegean Coral",
+            "displayName": new GameText("Aegean_Coral"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18918,7 +18919,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Coral6", <ItemDetailModel>{
             "internalName": "Coral6",
-            "displayName": "Gilded Coral",
+            "displayName": new GameText("Gilded_Coral"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18929,7 +18930,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Coral7", <ItemDetailModel>{
             "internalName": "Coral7",
-            "displayName": "Twisted Coral",
+            "displayName": new GameText("Twisted_Coral"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18940,7 +18941,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Coral8", <ItemDetailModel>{
             "internalName": "Coral8",
-            "displayName": "Eternal Coral",
+            "displayName": new GameText("Eternal_Coral"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18951,7 +18952,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bone0", <ItemDetailModel>{
             "internalName": "Bone0",
-            "displayName": "Femur",
+            "displayName": new GameText("Femur"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18962,7 +18963,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bone1", <ItemDetailModel>{
             "internalName": "Bone1",
-            "displayName": "Ribcage",
+            "displayName": new GameText("Ribcage"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18973,7 +18974,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bone2", <ItemDetailModel>{
             "internalName": "Bone2",
-            "displayName": "Cranium",
+            "displayName": new GameText("Cranium"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18984,7 +18985,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Bone3", <ItemDetailModel>{
             "internalName": "Bone3",
-            "displayName": "Bovinae",
+            "displayName": new GameText("Bovinae"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -18995,7 +18996,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Dust0", <ItemDetailModel>{
             "internalName": "Dust0",
-            "displayName": "Stardust",
+            "displayName": new GameText("Stardust"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19006,7 +19007,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Dust1", <ItemDetailModel>{
             "internalName": "Dust1",
-            "displayName": "Moondust",
+            "displayName": new GameText("Moondust"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19017,7 +19018,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Dust2", <ItemDetailModel>{
             "internalName": "Dust2",
-            "displayName": "Solardust",
+            "displayName": new GameText("Solardust"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19028,7 +19029,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Dust3", <ItemDetailModel>{
             "internalName": "Dust3",
-            "displayName": "Cooldust",
+            "displayName": new GameText("Cooldust"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19039,7 +19040,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Dust4", <ItemDetailModel>{
             "internalName": "Dust4",
-            "displayName": "Novadust",
+            "displayName": new GameText("Novadust"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19050,7 +19051,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("WWcoin", <ItemDetailModel>{
             "internalName": "WWcoin",
-            "displayName": "Commemorative Coin",
+            "displayName": new GameText("Commemorative_Coin"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19061,7 +19062,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tach0", <ItemDetailModel>{
             "internalName": "Tach0",
-            "displayName": "Singulon",
+            "displayName": new GameText("Singulon"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19072,7 +19073,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tach1", <ItemDetailModel>{
             "internalName": "Tach1",
-            "displayName": "Doubulon",
+            "displayName": new GameText("Doubulon"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19083,7 +19084,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tach2", <ItemDetailModel>{
             "internalName": "Tach2",
-            "displayName": "Verdon",
+            "displayName": new GameText("Verdon"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19094,7 +19095,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tach3", <ItemDetailModel>{
             "internalName": "Tach3",
-            "displayName": "Bludon",
+            "displayName": new GameText("Bludon"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19105,7 +19106,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tach4", <ItemDetailModel>{
             "internalName": "Tach4",
-            "displayName": "Massivon",
+            "displayName": new GameText("Massivon"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19116,7 +19117,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Tach5", <ItemDetailModel>{
             "internalName": "Tach5",
-            "displayName": "Aurion",
+            "displayName": new GameText("Aurion"),
             "sellPrice": 50,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -19127,7 +19128,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth1d", <ItemDetailModel>{
             "internalName": "FoodHealth1d",
-            "displayName": "Nomwich",
+            "displayName": new GameText("Nomwich"),
             "sellPrice": 3,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -19138,7 +19139,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth2d", <ItemDetailModel>{
             "internalName": "FoodHealth2d",
-            "displayName": "Hotdog",
+            "displayName": new GameText("Hotdog"),
             "sellPrice": 7,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -19149,7 +19150,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("FoodHealth3d", <ItemDetailModel>{
             "internalName": "FoodHealth3d",
-            "displayName": "Big Cake",
+            "displayName": new GameText("Big_Cake"),
             "sellPrice": 15,
             "typeGen": TypeGenEnum.cFood,
             "ID": 0,
@@ -19160,7 +19161,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentWandsArc0", <ItemDetailModel>{
             "internalName": "EquipmentWandsArc0",
-            "displayName": "Arcanist Staff",
+            "displayName": new GameText("Arcanist_Staff"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 10,
@@ -19171,7 +19172,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsArc0", <ItemDetailModel>{
             "internalName": "EquipmentRingsArc0",
-            "displayName": "Cultist Ring",
+            "displayName": new GameText("Cultist_Ring"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19182,7 +19183,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBowsTempest0", <ItemDetailModel>{
             "internalName": "EquipmentBowsTempest0",
-            "displayName": "Tempest Bow of Dust",
+            "displayName": new GameText("Tempest_Bow|of_Dust"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19193,7 +19194,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBowsTempest1", <ItemDetailModel>{
             "internalName": "EquipmentBowsTempest1",
-            "displayName": "Tempest Bow of Ice",
+            "displayName": new GameText("Tempest_Bow|of_Ice"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -19204,7 +19205,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBowsTempest2", <ItemDetailModel>{
             "internalName": "EquipmentBowsTempest2",
-            "displayName": "Tempest Bow of Fire",
+            "displayName": new GameText("Tempest_Bow|of_Fire"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 10,
@@ -19215,7 +19216,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBowsTempest3", <ItemDetailModel>{
             "internalName": "EquipmentBowsTempest3",
-            "displayName": "Tempest Bow of Wind",
+            "displayName": new GameText("Tempest_Bow|of_Wind"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 12,
@@ -19226,7 +19227,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentBowsTempest4", <ItemDetailModel>{
             "internalName": "EquipmentBowsTempest4",
-            "displayName": "Tempest Bow of Grass",
+            "displayName": new GameText("Tempest_Bow|of_Grass"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -19237,7 +19238,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest0", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest0",
-            "displayName": "Tempest Ring of Leef",
+            "displayName": new GameText("Tempest_Ring|of_Leef"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19248,7 +19249,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest1", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest1",
-            "displayName": "Tempest Ring of Ice",
+            "displayName": new GameText("Tempest_Ring|of_Ice"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19259,7 +19260,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest2", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest2",
-            "displayName": "Tempest Ring of Lava",
+            "displayName": new GameText("Tempest_Ring|of_Lava"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19270,7 +19271,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest3", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest3",
-            "displayName": "Tempest Ring of Carbon",
+            "displayName": new GameText("Tempest_Ring|of_Carbon"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19281,7 +19282,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest4", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest4",
-            "displayName": "Tempest Ring of Power",
+            "displayName": new GameText("Tempest_Ring|of_Power"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19292,7 +19293,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest5", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest5",
-            "displayName": "Tempest Ring of Defense",
+            "displayName": new GameText("Tempest_Ring|of_Defense"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19303,7 +19304,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest6", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest6",
-            "displayName": "Tempest Ring of Gold",
+            "displayName": new GameText("Tempest_Ring|of_Gold"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19314,7 +19315,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest7", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest7",
-            "displayName": "Tempest Ring of Death",
+            "displayName": new GameText("Tempest_Ring|of_Death"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19325,7 +19326,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentRingsTempest8", <ItemDetailModel>{
             "internalName": "EquipmentRingsTempest8",
-            "displayName": "Tempest Ring of Punchies",
+            "displayName": new GameText("Tempest_Ring|of_Punchies"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aRing,
             "ID": 0,
@@ -19336,7 +19337,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneTempestR0", <ItemDetailModel>{
             "internalName": "StoneTempestR0",
-            "displayName": "Tempest Ring Stone 60 PCT",
+            "displayName": new GameText("Tempest_Ring|Stone_60_PCT"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 7,
@@ -19347,7 +19348,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneTempestR1", <ItemDetailModel>{
             "internalName": "StoneTempestR1",
-            "displayName": "Tempest Ring Stone 30 PCT",
+            "displayName": new GameText("Tempest_Ring|Stone_30_PCT"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 7,
@@ -19358,7 +19359,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneTempestR2", <ItemDetailModel>{
             "internalName": "StoneTempestR2",
-            "displayName": "Tempest Ring Stone 10 PCT",
+            "displayName": new GameText("Tempest_Ring|Stone_10_PCT"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 7,
@@ -19369,7 +19370,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneTempestB0", <ItemDetailModel>{
             "internalName": "StoneTempestB0",
-            "displayName": "Tempest Bow Stone 60 PCT",
+            "displayName": new GameText("Tempest_Bow|Stone_60_PCT"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 8,
@@ -19380,7 +19381,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneTempestB1", <ItemDetailModel>{
             "internalName": "StoneTempestB1",
-            "displayName": "Tempest Bow Stone 30 PCT",
+            "displayName": new GameText("Tempest_Bow|Stone_30_PCT"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 8,
@@ -19391,7 +19392,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("StoneTempestB2", <ItemDetailModel>{
             "internalName": "StoneTempestB2",
-            "displayName": "Tempest Bow Stone 10 PCT",
+            "displayName": new GameText("Tempest_Bow|Stone_10_PCT"),
             "sellPrice": 125,
             "typeGen": TypeGenEnum.dStone,
             "ID": 8,
@@ -19402,7 +19403,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchA1", <ItemDetailModel>{
             "internalName": "DungWeaponPunchA1",
-            "displayName": "Boxing Gloves I",
+            "displayName": new GameText("Boxing_Gloves_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -19413,7 +19414,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchA2", <ItemDetailModel>{
             "internalName": "DungWeaponPunchA2",
-            "displayName": "Boxing Gloves II",
+            "displayName": new GameText("Boxing_Gloves_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -19424,7 +19425,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchA3", <ItemDetailModel>{
             "internalName": "DungWeaponPunchA3",
-            "displayName": "Boxing Gloves III",
+            "displayName": new GameText("Boxing_Gloves_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -19435,7 +19436,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchA4", <ItemDetailModel>{
             "internalName": "DungWeaponPunchA4",
-            "displayName": "Boxing Gloves IV",
+            "displayName": new GameText("Boxing_Gloves_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -19446,7 +19447,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchA5", <ItemDetailModel>{
             "internalName": "DungWeaponPunchA5",
-            "displayName": "Boxing Gloves V",
+            "displayName": new GameText("Boxing_Gloves_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -19457,7 +19458,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchB1", <ItemDetailModel>{
             "internalName": "DungWeaponPunchB1",
-            "displayName": "The Stingers I",
+            "displayName": new GameText("The_Stingers_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -19468,7 +19469,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchB2", <ItemDetailModel>{
             "internalName": "DungWeaponPunchB2",
-            "displayName": "The Stingers II",
+            "displayName": new GameText("The_Stingers_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -19479,7 +19480,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchB3", <ItemDetailModel>{
             "internalName": "DungWeaponPunchB3",
-            "displayName": "The Stingers III",
+            "displayName": new GameText("The_Stingers_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -19490,7 +19491,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchB4", <ItemDetailModel>{
             "internalName": "DungWeaponPunchB4",
-            "displayName": "The Stingers IV",
+            "displayName": new GameText("The_Stingers_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -19501,7 +19502,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchB5", <ItemDetailModel>{
             "internalName": "DungWeaponPunchB5",
-            "displayName": "The Stingers V",
+            "displayName": new GameText("The_Stingers_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -19512,7 +19513,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchC1", <ItemDetailModel>{
             "internalName": "DungWeaponPunchC1",
-            "displayName": "Bandage Wraps I",
+            "displayName": new GameText("Bandage_Wraps_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19523,7 +19524,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchC2", <ItemDetailModel>{
             "internalName": "DungWeaponPunchC2",
-            "displayName": "Bandage Wraps II",
+            "displayName": new GameText("Bandage_Wraps_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19534,7 +19535,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchC3", <ItemDetailModel>{
             "internalName": "DungWeaponPunchC3",
-            "displayName": "Bandage Wraps III",
+            "displayName": new GameText("Bandage_Wraps_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19545,7 +19546,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchC4", <ItemDetailModel>{
             "internalName": "DungWeaponPunchC4",
-            "displayName": "Bandage Wraps IV",
+            "displayName": new GameText("Bandage_Wraps_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19556,7 +19557,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchC5", <ItemDetailModel>{
             "internalName": "DungWeaponPunchC5",
-            "displayName": "Bandage Wraps V",
+            "displayName": new GameText("Bandage_Wraps_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19567,7 +19568,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchD1", <ItemDetailModel>{
             "internalName": "DungWeaponPunchD1",
-            "displayName": "Uninflated Glove I",
+            "displayName": new GameText("Uninflated_Glove_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19578,7 +19579,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchD2", <ItemDetailModel>{
             "internalName": "DungWeaponPunchD2",
-            "displayName": "Uninflated Glove II",
+            "displayName": new GameText("Uninflated_Glove_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19589,7 +19590,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchD3", <ItemDetailModel>{
             "internalName": "DungWeaponPunchD3",
-            "displayName": "Uninflated Glove III",
+            "displayName": new GameText("Uninflated_Glove_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19600,7 +19601,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchD4", <ItemDetailModel>{
             "internalName": "DungWeaponPunchD4",
-            "displayName": "Uninflated Glove IV",
+            "displayName": new GameText("Uninflated_Glove_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19611,7 +19612,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchD5", <ItemDetailModel>{
             "internalName": "DungWeaponPunchD5",
-            "displayName": "Uninflated Glove V",
+            "displayName": new GameText("Uninflated_Glove_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19622,7 +19623,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchE1", <ItemDetailModel>{
             "internalName": "DungWeaponPunchE1",
-            "displayName": "Eclectic Ordeal I",
+            "displayName": new GameText("Eclectic_Ordeal_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19633,7 +19634,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchE2", <ItemDetailModel>{
             "internalName": "DungWeaponPunchE2",
-            "displayName": "Eclectic Ordeal II",
+            "displayName": new GameText("Eclectic_Ordeal_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19644,7 +19645,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchE3", <ItemDetailModel>{
             "internalName": "DungWeaponPunchE3",
-            "displayName": "Eclectic Ordeal III",
+            "displayName": new GameText("Eclectic_Ordeal_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19655,7 +19656,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchE4", <ItemDetailModel>{
             "internalName": "DungWeaponPunchE4",
-            "displayName": "Eclectic Ordeal IV",
+            "displayName": new GameText("Eclectic_Ordeal_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19666,7 +19667,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchE5", <ItemDetailModel>{
             "internalName": "DungWeaponPunchE5",
-            "displayName": "Eclectic Ordeal V",
+            "displayName": new GameText("Eclectic_Ordeal_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19677,7 +19678,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF1", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF1",
-            "displayName": "Eclectic Ordeal I",
+            "displayName": new GameText("Eclectic_Ordeal_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19688,7 +19689,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF2", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF2",
-            "displayName": "Eclectic Ordeal II",
+            "displayName": new GameText("Eclectic_Ordeal_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19699,7 +19700,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF3", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF3",
-            "displayName": "Eclectic Ordeal III",
+            "displayName": new GameText("Eclectic_Ordeal_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19710,7 +19711,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF4", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF4",
-            "displayName": "Eclectic Ordeal IV",
+            "displayName": new GameText("Eclectic_Ordeal_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19721,7 +19722,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF5", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF5",
-            "displayName": "Eclectic Ordeal V",
+            "displayName": new GameText("Eclectic_Ordeal_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -19732,7 +19733,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordA1", <ItemDetailModel>{
             "internalName": "DungWeaponSwordA1",
-            "displayName": "Wooden Spear I",
+            "displayName": new GameText("Wooden_Spear_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19743,7 +19744,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordA2", <ItemDetailModel>{
             "internalName": "DungWeaponSwordA2",
-            "displayName": "Wooden Spear II",
+            "displayName": new GameText("Wooden_Spear_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19754,7 +19755,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordA3", <ItemDetailModel>{
             "internalName": "DungWeaponSwordA3",
-            "displayName": "Wooden Spear III",
+            "displayName": new GameText("Wooden_Spear_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19765,7 +19766,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordA4", <ItemDetailModel>{
             "internalName": "DungWeaponSwordA4",
-            "displayName": "Wooden Spear IV",
+            "displayName": new GameText("Wooden_Spear_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19776,7 +19777,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordA5", <ItemDetailModel>{
             "internalName": "DungWeaponSwordA5",
-            "displayName": "Wooden Spear V",
+            "displayName": new GameText("Wooden_Spear_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -19787,7 +19788,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordB1", <ItemDetailModel>{
             "internalName": "DungWeaponSwordB1",
-            "displayName": "Steel Axe I",
+            "displayName": new GameText("Steel_Axe_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -19798,7 +19799,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordB2", <ItemDetailModel>{
             "internalName": "DungWeaponSwordB2",
-            "displayName": "Steel Axe II",
+            "displayName": new GameText("Steel_Axe_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -19809,7 +19810,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordB3", <ItemDetailModel>{
             "internalName": "DungWeaponSwordB3",
-            "displayName": "Steel Axe III",
+            "displayName": new GameText("Steel_Axe_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -19820,7 +19821,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordB4", <ItemDetailModel>{
             "internalName": "DungWeaponSwordB4",
-            "displayName": "Steel Axe IV",
+            "displayName": new GameText("Steel_Axe_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -19831,7 +19832,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordB5", <ItemDetailModel>{
             "internalName": "DungWeaponSwordB5",
-            "displayName": "Steel Axe V",
+            "displayName": new GameText("Steel_Axe_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -19842,7 +19843,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordC1", <ItemDetailModel>{
             "internalName": "DungWeaponSwordC1",
-            "displayName": "Royal Bayonet I",
+            "displayName": new GameText("Royal_Bayonet_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19853,7 +19854,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordC2", <ItemDetailModel>{
             "internalName": "DungWeaponSwordC2",
-            "displayName": "Royal Bayonet II",
+            "displayName": new GameText("Royal_Bayonet_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19864,7 +19865,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordC3", <ItemDetailModel>{
             "internalName": "DungWeaponSwordC3",
-            "displayName": "Royal Bayonet III",
+            "displayName": new GameText("Royal_Bayonet_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19875,7 +19876,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordC4", <ItemDetailModel>{
             "internalName": "DungWeaponSwordC4",
-            "displayName": "Royal Bayonet IV",
+            "displayName": new GameText("Royal_Bayonet_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19886,7 +19887,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordC5", <ItemDetailModel>{
             "internalName": "DungWeaponSwordC5",
-            "displayName": "Royal Bayonet V",
+            "displayName": new GameText("Royal_Bayonet_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -19897,7 +19898,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordD1", <ItemDetailModel>{
             "internalName": "DungWeaponSwordD1",
-            "displayName": "Enforced Slasher I",
+            "displayName": new GameText("Enforced_Slasher_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -19908,7 +19909,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordD2", <ItemDetailModel>{
             "internalName": "DungWeaponSwordD2",
-            "displayName": "Enforced Slasher II",
+            "displayName": new GameText("Enforced_Slasher_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -19919,7 +19920,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordD3", <ItemDetailModel>{
             "internalName": "DungWeaponSwordD3",
-            "displayName": "Enforced Slasher III",
+            "displayName": new GameText("Enforced_Slasher_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -19930,7 +19931,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordD4", <ItemDetailModel>{
             "internalName": "DungWeaponSwordD4",
-            "displayName": "Enforced Slasher IV",
+            "displayName": new GameText("Enforced_Slasher_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -19941,7 +19942,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordD5", <ItemDetailModel>{
             "internalName": "DungWeaponSwordD5",
-            "displayName": "Enforced Slasher V",
+            "displayName": new GameText("Enforced_Slasher_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -19952,7 +19953,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordE1", <ItemDetailModel>{
             "internalName": "DungWeaponSwordE1",
-            "displayName": "The Ice Breaker I",
+            "displayName": new GameText("The_Ice_Breaker_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -19963,7 +19964,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordE2", <ItemDetailModel>{
             "internalName": "DungWeaponSwordE2",
-            "displayName": "The Ice Breaker II",
+            "displayName": new GameText("The_Ice_Breaker_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -19974,7 +19975,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordE3", <ItemDetailModel>{
             "internalName": "DungWeaponSwordE3",
-            "displayName": "The Ice Breaker III",
+            "displayName": new GameText("The_Ice_Breaker_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -19985,7 +19986,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordE4", <ItemDetailModel>{
             "internalName": "DungWeaponSwordE4",
-            "displayName": "The Ice Breaker IV",
+            "displayName": new GameText("The_Ice_Breaker_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -19996,7 +19997,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordE5", <ItemDetailModel>{
             "internalName": "DungWeaponSwordE5",
-            "displayName": "The Ice Breaker V",
+            "displayName": new GameText("The_Ice_Breaker_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 8,
@@ -20007,7 +20008,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordF1", <ItemDetailModel>{
             "internalName": "DungWeaponSwordF1",
-            "displayName": "Deuscythe I",
+            "displayName": new GameText("Deuscythe_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -20018,7 +20019,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordF2", <ItemDetailModel>{
             "internalName": "DungWeaponSwordF2",
-            "displayName": "Deuscythe II",
+            "displayName": new GameText("Deuscythe_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -20029,7 +20030,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordF3", <ItemDetailModel>{
             "internalName": "DungWeaponSwordF3",
-            "displayName": "Deuscythe III",
+            "displayName": new GameText("Deuscythe_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -20040,7 +20041,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordF4", <ItemDetailModel>{
             "internalName": "DungWeaponSwordF4",
-            "displayName": "Deuscythe IV",
+            "displayName": new GameText("Deuscythe_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -20051,7 +20052,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSwordF5", <ItemDetailModel>{
             "internalName": "DungWeaponSwordF5",
-            "displayName": "Deuscythe V",
+            "displayName": new GameText("Deuscythe_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 9,
@@ -20062,7 +20063,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowA1", <ItemDetailModel>{
             "internalName": "DungWeaponBowA1",
-            "displayName": "Wooden Bow I",
+            "displayName": new GameText("Wooden_Bow_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20073,7 +20074,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowA2", <ItemDetailModel>{
             "internalName": "DungWeaponBowA2",
-            "displayName": "Wooden Bow II",
+            "displayName": new GameText("Wooden_Bow_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20084,7 +20085,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowA3", <ItemDetailModel>{
             "internalName": "DungWeaponBowA3",
-            "displayName": "Wooden Bow III",
+            "displayName": new GameText("Wooden_Bow_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20095,7 +20096,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowA4", <ItemDetailModel>{
             "internalName": "DungWeaponBowA4",
-            "displayName": "Wooden Bow IV",
+            "displayName": new GameText("Wooden_Bow_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20106,7 +20107,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowA5", <ItemDetailModel>{
             "internalName": "DungWeaponBowA5",
-            "displayName": "Wooden Bow V",
+            "displayName": new GameText("Wooden_Bow_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20117,7 +20118,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowB1", <ItemDetailModel>{
             "internalName": "DungWeaponBowB1",
-            "displayName": "Birch Longbow I",
+            "displayName": new GameText("Birch_Longbow_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20128,7 +20129,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowB2", <ItemDetailModel>{
             "internalName": "DungWeaponBowB2",
-            "displayName": "Birch Longbow II",
+            "displayName": new GameText("Birch_Longbow_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20139,7 +20140,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowB3", <ItemDetailModel>{
             "internalName": "DungWeaponBowB3",
-            "displayName": "Birch Longbow III",
+            "displayName": new GameText("Birch_Longbow_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20150,7 +20151,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowB4", <ItemDetailModel>{
             "internalName": "DungWeaponBowB4",
-            "displayName": "Birch Longbow IV",
+            "displayName": new GameText("Birch_Longbow_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20161,7 +20162,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowB5", <ItemDetailModel>{
             "internalName": "DungWeaponBowB5",
-            "displayName": "Birch Longbow V",
+            "displayName": new GameText("Birch_Longbow_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20172,7 +20173,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowC1", <ItemDetailModel>{
             "internalName": "DungWeaponBowC1",
-            "displayName": "Spiked Menace I",
+            "displayName": new GameText("Spiked_Menace_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20183,7 +20184,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowC2", <ItemDetailModel>{
             "internalName": "DungWeaponBowC2",
-            "displayName": "Spiked Menace II",
+            "displayName": new GameText("Spiked_Menace_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20194,7 +20195,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowC3", <ItemDetailModel>{
             "internalName": "DungWeaponBowC3",
-            "displayName": "Spiked Menace III",
+            "displayName": new GameText("Spiked_Menace_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20205,7 +20206,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowC4", <ItemDetailModel>{
             "internalName": "DungWeaponBowC4",
-            "displayName": "Spiked Menace IV",
+            "displayName": new GameText("Spiked_Menace_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20216,7 +20217,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowC5", <ItemDetailModel>{
             "internalName": "DungWeaponBowC5",
-            "displayName": "Spiked Menace V",
+            "displayName": new GameText("Spiked_Menace_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20227,7 +20228,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowD1", <ItemDetailModel>{
             "internalName": "DungWeaponBowD1",
-            "displayName": "Pharoah Bow I",
+            "displayName": new GameText("Pharoah_Bow_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20238,7 +20239,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowD2", <ItemDetailModel>{
             "internalName": "DungWeaponBowD2",
-            "displayName": "Pharoah Bow II",
+            "displayName": new GameText("Pharoah_Bow_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20249,7 +20250,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowD3", <ItemDetailModel>{
             "internalName": "DungWeaponBowD3",
-            "displayName": "Pharoah Bow III",
+            "displayName": new GameText("Pharoah_Bow_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20260,7 +20261,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowD4", <ItemDetailModel>{
             "internalName": "DungWeaponBowD4",
-            "displayName": "Pharoah Bow IV",
+            "displayName": new GameText("Pharoah_Bow_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20271,7 +20272,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowD5", <ItemDetailModel>{
             "internalName": "DungWeaponBowD5",
-            "displayName": "Pharoah Bow V",
+            "displayName": new GameText("Pharoah_Bow_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20282,7 +20283,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowE1", <ItemDetailModel>{
             "internalName": "DungWeaponBowE1",
-            "displayName": "Blizzard Bow I",
+            "displayName": new GameText("Blizzard_Bow_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -20293,7 +20294,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowE2", <ItemDetailModel>{
             "internalName": "DungWeaponBowE2",
-            "displayName": "Blizzard Bow II",
+            "displayName": new GameText("Blizzard_Bow_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -20304,7 +20305,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowE3", <ItemDetailModel>{
             "internalName": "DungWeaponBowE3",
-            "displayName": "Blizzard Bow III",
+            "displayName": new GameText("Blizzard_Bow_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -20315,7 +20316,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowE4", <ItemDetailModel>{
             "internalName": "DungWeaponBowE4",
-            "displayName": "Blizzard Bow IV",
+            "displayName": new GameText("Blizzard_Bow_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -20326,7 +20327,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowE5", <ItemDetailModel>{
             "internalName": "DungWeaponBowE5",
-            "displayName": "Blizzard Bow V",
+            "displayName": new GameText("Blizzard_Bow_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 7,
@@ -20337,7 +20338,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowF1", <ItemDetailModel>{
             "internalName": "DungWeaponBowF1",
-            "displayName": "Blackhole Bow I",
+            "displayName": new GameText("Blackhole_Bow_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20348,7 +20349,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowF2", <ItemDetailModel>{
             "internalName": "DungWeaponBowF2",
-            "displayName": "Blackhole Bow II",
+            "displayName": new GameText("Blackhole_Bow_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20359,7 +20360,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowF3", <ItemDetailModel>{
             "internalName": "DungWeaponBowF3",
-            "displayName": "Blackhole Bow III",
+            "displayName": new GameText("Blackhole_Bow_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20370,7 +20371,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowF4", <ItemDetailModel>{
             "internalName": "DungWeaponBowF4",
-            "displayName": "Blackhole Bow IV",
+            "displayName": new GameText("Blackhole_Bow_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20381,7 +20382,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBowF5", <ItemDetailModel>{
             "internalName": "DungWeaponBowF5",
-            "displayName": "Blackhole Bow V",
+            "displayName": new GameText("Blackhole_Bow_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20392,7 +20393,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandA1", <ItemDetailModel>{
             "internalName": "DungWeaponWandA1",
-            "displayName": "Gnarled Wand I",
+            "displayName": new GameText("Gnarled_Wand_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -20403,7 +20404,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandA2", <ItemDetailModel>{
             "internalName": "DungWeaponWandA2",
-            "displayName": "Gnarled Wand II",
+            "displayName": new GameText("Gnarled_Wand_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -20414,7 +20415,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandA3", <ItemDetailModel>{
             "internalName": "DungWeaponWandA3",
-            "displayName": "Gnarled Wand III",
+            "displayName": new GameText("Gnarled_Wand_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -20425,7 +20426,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandA4", <ItemDetailModel>{
             "internalName": "DungWeaponWandA4",
-            "displayName": "Gnarled Wand IV",
+            "displayName": new GameText("Gnarled_Wand_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -20436,7 +20437,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandA5", <ItemDetailModel>{
             "internalName": "DungWeaponWandA5",
-            "displayName": "Gnarled Wand V",
+            "displayName": new GameText("Gnarled_Wand_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 3,
@@ -20447,7 +20448,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandB1", <ItemDetailModel>{
             "internalName": "DungWeaponWandB1",
-            "displayName": "Quarterstaff I",
+            "displayName": new GameText("Quarterstaff_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20458,7 +20459,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandB2", <ItemDetailModel>{
             "internalName": "DungWeaponWandB2",
-            "displayName": "Quarterstaff II",
+            "displayName": new GameText("Quarterstaff_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20469,7 +20470,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandB3", <ItemDetailModel>{
             "internalName": "DungWeaponWandB3",
-            "displayName": "Quarterstaff III",
+            "displayName": new GameText("Quarterstaff_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20480,7 +20481,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandB4", <ItemDetailModel>{
             "internalName": "DungWeaponWandB4",
-            "displayName": "Quarterstaff IV",
+            "displayName": new GameText("Quarterstaff_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20491,7 +20492,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandB5", <ItemDetailModel>{
             "internalName": "DungWeaponWandB5",
-            "displayName": "Quarterstaff V",
+            "displayName": new GameText("Quarterstaff_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 1,
@@ -20502,7 +20503,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandC1", <ItemDetailModel>{
             "internalName": "DungWeaponWandC1",
-            "displayName": "Starlight I",
+            "displayName": new GameText("Starlight_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20513,7 +20514,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandC2", <ItemDetailModel>{
             "internalName": "DungWeaponWandC2",
-            "displayName": "Starlight II",
+            "displayName": new GameText("Starlight_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20524,7 +20525,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandC3", <ItemDetailModel>{
             "internalName": "DungWeaponWandC3",
-            "displayName": "Starlight III",
+            "displayName": new GameText("Starlight_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20535,7 +20536,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandC4", <ItemDetailModel>{
             "internalName": "DungWeaponWandC4",
-            "displayName": "Starlight IV",
+            "displayName": new GameText("Starlight_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20546,7 +20547,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandC5", <ItemDetailModel>{
             "internalName": "DungWeaponWandC5",
-            "displayName": "Starlight V",
+            "displayName": new GameText("Starlight_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 5,
@@ -20557,7 +20558,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandD1", <ItemDetailModel>{
             "internalName": "DungWeaponWandD1",
-            "displayName": "Crows Nest I",
+            "displayName": new GameText("Crows_Nest_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20568,7 +20569,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandD2", <ItemDetailModel>{
             "internalName": "DungWeaponWandD2",
-            "displayName": "Crows Nest II",
+            "displayName": new GameText("Crows_Nest_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20579,7 +20580,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandD3", <ItemDetailModel>{
             "internalName": "DungWeaponWandD3",
-            "displayName": "Crows Nest III",
+            "displayName": new GameText("Crows_Nest_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20590,7 +20591,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandD4", <ItemDetailModel>{
             "internalName": "DungWeaponWandD4",
-            "displayName": "Crows Nest IV",
+            "displayName": new GameText("Crows_Nest_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20601,7 +20602,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandD5", <ItemDetailModel>{
             "internalName": "DungWeaponWandD5",
-            "displayName": "Crows Nest V",
+            "displayName": new GameText("Crows_Nest_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20612,7 +20613,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandE1", <ItemDetailModel>{
             "internalName": "DungWeaponWandE1",
-            "displayName": "Spriggly Storm I",
+            "displayName": new GameText("Spriggly_Storm_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20623,7 +20624,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandE2", <ItemDetailModel>{
             "internalName": "DungWeaponWandE2",
-            "displayName": "Spriggly Storm II",
+            "displayName": new GameText("Spriggly_Storm_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20634,7 +20635,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandE3", <ItemDetailModel>{
             "internalName": "DungWeaponWandE3",
-            "displayName": "Spriggly Storm III",
+            "displayName": new GameText("Spriggly_Storm_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20645,7 +20646,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandE4", <ItemDetailModel>{
             "internalName": "DungWeaponWandE4",
-            "displayName": "Spriggly Storm IV",
+            "displayName": new GameText("Spriggly_Storm_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20656,7 +20657,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandE5", <ItemDetailModel>{
             "internalName": "DungWeaponWandE5",
-            "displayName": "Spriggly Storm V",
+            "displayName": new GameText("Spriggly_Storm_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 2,
@@ -20667,7 +20668,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandF1", <ItemDetailModel>{
             "internalName": "DungWeaponWandF1",
-            "displayName": "Grey Gatsby I",
+            "displayName": new GameText("Grey_Gatsby_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20678,7 +20679,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandF2", <ItemDetailModel>{
             "internalName": "DungWeaponWandF2",
-            "displayName": "Grey Gatsby II",
+            "displayName": new GameText("Grey_Gatsby_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20689,7 +20690,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandF3", <ItemDetailModel>{
             "internalName": "DungWeaponWandF3",
-            "displayName": "Grey Gatsby III",
+            "displayName": new GameText("Grey_Gatsby_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20700,7 +20701,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandF4", <ItemDetailModel>{
             "internalName": "DungWeaponWandF4",
-            "displayName": "Grey Gatsby IV",
+            "displayName": new GameText("Grey_Gatsby_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20711,7 +20712,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWandF5", <ItemDetailModel>{
             "internalName": "DungWeaponWandF5",
-            "displayName": "Grey Gatsby V",
+            "displayName": new GameText("Grey_Gatsby_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20722,7 +20723,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponSword1", <ItemDetailModel>{
             "internalName": "DungWeaponSword1",
-            "displayName": "Wooden Spear",
+            "displayName": new GameText("Wooden_Spear"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20733,7 +20734,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponWand1", <ItemDetailModel>{
             "internalName": "DungWeaponWand1",
-            "displayName": "Wooden Spear",
+            "displayName": new GameText("Wooden_Spear"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20744,7 +20745,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponBow1", <ItemDetailModel>{
             "internalName": "DungWeaponBow1",
-            "displayName": "Wooden Spear",
+            "displayName": new GameText("Wooden_Spear"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 4,
@@ -20755,7 +20756,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentHats0", <ItemDetailModel>{
             "internalName": "DungEquipmentHats0",
-            "displayName": "Field Brim",
+            "displayName": new GameText("Field_Brim"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 67,
@@ -20766,7 +20767,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentHats1", <ItemDetailModel>{
             "internalName": "DungEquipmentHats1",
-            "displayName": "Grassy Brim",
+            "displayName": new GameText("Grassy_Brim"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 68,
@@ -20777,7 +20778,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentHats2", <ItemDetailModel>{
             "internalName": "DungEquipmentHats2",
-            "displayName": "Winter Brim",
+            "displayName": new GameText("Winter_Brim"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 69,
@@ -20788,7 +20789,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentHats3", <ItemDetailModel>{
             "internalName": "DungEquipmentHats3",
-            "displayName": "Maize Brim",
+            "displayName": new GameText("Maize_Brim"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 70,
@@ -20799,7 +20800,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentHats4", <ItemDetailModel>{
             "internalName": "DungEquipmentHats4",
-            "displayName": "The Crow Perch",
+            "displayName": new GameText("The_Crow_Perch"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aHelmet,
             "ID": 71,
@@ -20810,7 +20811,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShirt0", <ItemDetailModel>{
             "internalName": "DungEquipmentShirt0",
-            "displayName": "White Tee",
+            "displayName": new GameText("White_Tee"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 4,
@@ -20821,7 +20822,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShirt1", <ItemDetailModel>{
             "internalName": "DungEquipmentShirt1",
-            "displayName": "Green Shirt",
+            "displayName": new GameText("Green_Shirt"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 4,
@@ -20832,7 +20833,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShirt2", <ItemDetailModel>{
             "internalName": "DungEquipmentShirt2",
-            "displayName": "Blue Stripe Tee",
+            "displayName": new GameText("Blue_Stripe_Tee"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 4,
@@ -20843,7 +20844,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShirt3", <ItemDetailModel>{
             "internalName": "DungEquipmentShirt3",
-            "displayName": "Purple Diagonal Striped Shirt",
+            "displayName": new GameText("Purple_Diagonal|Striped_Shirt"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 4,
@@ -20854,7 +20855,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShirt4", <ItemDetailModel>{
             "internalName": "DungEquipmentShirt4",
-            "displayName": "Solar Shirt",
+            "displayName": new GameText("Solar_Shirt"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShirt,
             "ID": 4,
@@ -20865,7 +20866,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPants0", <ItemDetailModel>{
             "internalName": "DungEquipmentPants0",
-            "displayName": "Boring Jeans",
+            "displayName": new GameText("Boring_Jeans"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPants,
             "ID": 4,
@@ -20876,7 +20877,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPants1", <ItemDetailModel>{
             "internalName": "DungEquipmentPants1",
-            "displayName": "Camo Jeans",
+            "displayName": new GameText("Camo_Jeans"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPants,
             "ID": 4,
@@ -20887,7 +20888,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPants2", <ItemDetailModel>{
             "internalName": "DungEquipmentPants2",
-            "displayName": "Sandblasted Jeans",
+            "displayName": new GameText("Sandblasted_Jeans"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPants,
             "ID": 4,
@@ -20898,7 +20899,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPants3", <ItemDetailModel>{
             "internalName": "DungEquipmentPants3",
-            "displayName": "Royale Jeans",
+            "displayName": new GameText("Royale_Jeans"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPants,
             "ID": 4,
@@ -20909,7 +20910,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPants4", <ItemDetailModel>{
             "internalName": "DungEquipmentPants4",
-            "displayName": "Pop Lock and Drop Jeans",
+            "displayName": new GameText("Pop_Lock_and|Drop_Jeans"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPants,
             "ID": 4,
@@ -20920,7 +20921,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShoes0", <ItemDetailModel>{
             "internalName": "DungEquipmentShoes0",
-            "displayName": "Dull Flops",
+            "displayName": new GameText("Dull_Flops"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 4,
@@ -20931,7 +20932,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShoes1", <ItemDetailModel>{
             "internalName": "DungEquipmentShoes1",
-            "displayName": "Flap Flops",
+            "displayName": new GameText("Flap_Flops"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 4,
@@ -20942,7 +20943,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShoes2", <ItemDetailModel>{
             "internalName": "DungEquipmentShoes2",
-            "displayName": "Floop Floops",
+            "displayName": new GameText("Floop_Floops"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 4,
@@ -20953,7 +20954,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShoes3", <ItemDetailModel>{
             "internalName": "DungEquipmentShoes3",
-            "displayName": "Fluppo Wuppos",
+            "displayName": new GameText("Fluppo_Wuppos"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 4,
@@ -20964,7 +20965,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentShoes4", <ItemDetailModel>{
             "internalName": "DungEquipmentShoes4",
-            "displayName": "Flipper Snapper Slipper Floppers",
+            "displayName": new GameText("Flipper_Snapper|Slipper_Floppers"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 4,
@@ -20975,7 +20976,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPendant0", <ItemDetailModel>{
             "internalName": "DungEquipmentPendant0",
-            "displayName": "Quartz Pendant",
+            "displayName": new GameText("Quartz_Pendant"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 4,
@@ -20986,7 +20987,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPendant1", <ItemDetailModel>{
             "internalName": "DungEquipmentPendant1",
-            "displayName": "Shruck Stone Pendant",
+            "displayName": new GameText("Shruck_Stone|Pendant"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 4,
@@ -20997,7 +20998,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPendant2", <ItemDetailModel>{
             "internalName": "DungEquipmentPendant2",
-            "displayName": "Skydive Pendant",
+            "displayName": new GameText("Skydive_Pendant"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 4,
@@ -21008,7 +21009,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPendant3", <ItemDetailModel>{
             "internalName": "DungEquipmentPendant3",
-            "displayName": "Maegatia Pendant",
+            "displayName": new GameText("Maegatia_Pendant"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 4,
@@ -21019,7 +21020,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentPendant4", <ItemDetailModel>{
             "internalName": "DungEquipmentPendant4",
-            "displayName": "Lava Diamond Double Pendant",
+            "displayName": new GameText("Lava_Diamond|Double_Pendant"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aPendant,
             "ID": 4,
@@ -21030,7 +21031,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentRings0", <ItemDetailModel>{
             "internalName": "DungEquipmentRings0",
-            "displayName": "Silver Ring",
+            "displayName": new GameText("Silver_Ring"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aRing,
             "ID": 4,
@@ -21041,7 +21042,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentRings1", <ItemDetailModel>{
             "internalName": "DungEquipmentRings1",
-            "displayName": "Booger Ring",
+            "displayName": new GameText("Booger_Ring"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aRing,
             "ID": 4,
@@ -21052,7 +21053,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentRings2", <ItemDetailModel>{
             "internalName": "DungEquipmentRings2",
-            "displayName": "Cold Fusion Rock Ring",
+            "displayName": new GameText("Cold_Fusion|Rock_Ring"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aRing,
             "ID": 4,
@@ -21063,7 +21064,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentRings3", <ItemDetailModel>{
             "internalName": "DungEquipmentRings3",
-            "displayName": "Creeper Peeper Ring",
+            "displayName": new GameText("Creeper_Peeper|Ring"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aRing,
             "ID": 4,
@@ -21074,7 +21075,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungEquipmentRings4", <ItemDetailModel>{
             "internalName": "DungEquipmentRings4",
-            "displayName": "Jewels of the Setting Sun",
+            "displayName": new GameText("Jewels_of_the|Setting_Sun"),
             "sellPrice": 175,
             "typeGen": TypeGenEnum.aRing,
             "ID": 4,
@@ -21085,7 +21086,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ1", <ItemDetailModel>{
             "internalName": "GemQ1",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21096,7 +21097,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ2", <ItemDetailModel>{
             "internalName": "GemQ2",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21107,7 +21108,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ3", <ItemDetailModel>{
             "internalName": "GemQ3",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21118,7 +21119,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ4", <ItemDetailModel>{
             "internalName": "GemQ4",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21129,7 +21130,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ5", <ItemDetailModel>{
             "internalName": "GemQ5",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21140,7 +21141,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ6", <ItemDetailModel>{
             "internalName": "GemQ6",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21151,7 +21152,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ7", <ItemDetailModel>{
             "internalName": "GemQ7",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21162,7 +21163,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ8", <ItemDetailModel>{
             "internalName": "GemQ8",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21173,7 +21174,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ9", <ItemDetailModel>{
             "internalName": "GemQ9",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21184,7 +21185,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ10", <ItemDetailModel>{
             "internalName": "GemQ10",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21195,7 +21196,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ11", <ItemDetailModel>{
             "internalName": "GemQ11",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21206,7 +21207,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ12", <ItemDetailModel>{
             "internalName": "GemQ12",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21217,7 +21218,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ13", <ItemDetailModel>{
             "internalName": "GemQ13",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21228,7 +21229,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ14", <ItemDetailModel>{
             "internalName": "GemQ14",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21239,7 +21240,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ15", <ItemDetailModel>{
             "internalName": "GemQ15",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21250,7 +21251,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ16", <ItemDetailModel>{
             "internalName": "GemQ16",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21261,7 +21262,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemQ17", <ItemDetailModel>{
             "internalName": "GemQ17",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21272,7 +21273,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP1", <ItemDetailModel>{
             "internalName": "GemP1",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21283,7 +21284,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP36", <ItemDetailModel>{
             "internalName": "GemP36",
-            "displayName": "Funny 2hr Fishy",
+            "displayName": new GameText("Funny_2hr_Fishy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21294,7 +21295,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP37", <ItemDetailModel>{
             "internalName": "GemP37",
-            "displayName": "Funny 2hr Feather",
+            "displayName": new GameText("Funny_2hr_Feather"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21305,7 +21306,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Quest112", <ItemDetailModel>{
             "internalName": "Quest112",
-            "displayName": "Funny 2hr Slice",
+            "displayName": new GameText("Funny_2hr_Slice"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21316,7 +21317,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP9", <ItemDetailModel>{
             "internalName": "GemP9",
-            "displayName": "Quality Obol Stack",
+            "displayName": new GameText("Quality_Obol|Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21327,7 +21328,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP10", <ItemDetailModel>{
             "internalName": "GemP10",
-            "displayName": "Marvelous Obol Stack",
+            "displayName": new GameText("Marvelous_Obol|Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21338,7 +21339,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP11", <ItemDetailModel>{
             "internalName": "GemP11",
-            "displayName": "Marvelous Obol Stack",
+            "displayName": new GameText("Marvelous_Obol|Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21349,7 +21350,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP12", <ItemDetailModel>{
             "internalName": "GemP12",
-            "displayName": "Marvelous Obol Stack",
+            "displayName": new GameText("Marvelous_Obol|Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21360,7 +21361,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP13", <ItemDetailModel>{
             "internalName": "GemP13",
-            "displayName": "Marvelous Obol Stack",
+            "displayName": new GameText("Marvelous_Obol|Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21371,7 +21372,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP14", <ItemDetailModel>{
             "internalName": "GemP14",
-            "displayName": "Marvelous Obol Stack",
+            "displayName": new GameText("Marvelous_Obol|Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21382,7 +21383,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP15", <ItemDetailModel>{
             "internalName": "GemP15",
-            "displayName": "Marvelous Obol Stack",
+            "displayName": new GameText("Marvelous_Obol|Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21393,7 +21394,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP16", <ItemDetailModel>{
             "internalName": "GemP16",
-            "displayName": "Dungeon Loot Dice",
+            "displayName": new GameText("Dungeon_Loot_Dice"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21404,7 +21405,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP19", <ItemDetailModel>{
             "internalName": "GemP19",
-            "displayName": "Bossius Obol Stack",
+            "displayName": new GameText("Bossius_Obol|Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21415,7 +21416,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP20", <ItemDetailModel>{
             "internalName": "GemP20",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21426,7 +21427,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP21", <ItemDetailModel>{
             "internalName": "GemP21",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21437,7 +21438,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP22", <ItemDetailModel>{
             "internalName": "GemP22",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21448,7 +21449,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP23", <ItemDetailModel>{
             "internalName": "GemP23",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21459,7 +21460,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP24", <ItemDetailModel>{
             "internalName": "GemP24",
-            "displayName": "Infinite Forge",
+            "displayName": new GameText("Infinite_Forge"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aError,
             "ID": 0,
@@ -21470,7 +21471,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP25", <ItemDetailModel>{
             "internalName": "GemP25",
-            "displayName": "Hyper Obol Stack",
+            "displayName": new GameText("Hyper_Obol_Stack"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21481,7 +21482,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("GemP30", <ItemDetailModel>{
             "internalName": "GemP30",
-            "displayName": "Sand of Time",
+            "displayName": new GameText("Sand_of_Time"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -21492,7 +21493,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape0", <ItemDetailModel>{
             "internalName": "HoleGshape0",
-            "displayName": "Gooey Triangle",
+            "displayName": new GameText("Gooey_Triangle"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -21503,7 +21504,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape1", <ItemDetailModel>{
             "internalName": "HoleGshape1",
-            "displayName": "Gooey Square",
+            "displayName": new GameText("Gooey_Square"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 1,
@@ -21514,7 +21515,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape2", <ItemDetailModel>{
             "internalName": "HoleGshape2",
-            "displayName": "Gooey Pentagon",
+            "displayName": new GameText("Gooey_Pentagon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 2,
@@ -21525,7 +21526,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape3", <ItemDetailModel>{
             "internalName": "HoleGshape3",
-            "displayName": "Gooey Hexagon",
+            "displayName": new GameText("Gooey_Hexagon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 3,
@@ -21536,7 +21537,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape4", <ItemDetailModel>{
             "internalName": "HoleGshape4",
-            "displayName": "Gooey Heptagon",
+            "displayName": new GameText("Gooey_Heptagon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 4,
@@ -21547,7 +21548,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape5", <ItemDetailModel>{
             "internalName": "HoleGshape5",
-            "displayName": "Gooey Nonagon",
+            "displayName": new GameText("Gooey_Nonagon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 5,
@@ -21558,7 +21559,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape6", <ItemDetailModel>{
             "internalName": "HoleGshape6",
-            "displayName": "Quartz Prismagon",
+            "displayName": new GameText("Quartz_Prismagon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 6,
@@ -21569,7 +21570,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape7", <ItemDetailModel>{
             "internalName": "HoleGshape7",
-            "displayName": "Quartz Cubigon",
+            "displayName": new GameText("Quartz_Cubigon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 7,
@@ -21580,7 +21581,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape8", <ItemDetailModel>{
             "internalName": "HoleGshape8",
-            "displayName": "Quartz Pointagon",
+            "displayName": new GameText("Quartz_Pointagon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 8,
@@ -21591,7 +21592,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape9", <ItemDetailModel>{
             "internalName": "HoleGshape9",
-            "displayName": "Quartz Octergon",
+            "displayName": new GameText("Quartz_Octergon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 9,
@@ -21602,7 +21603,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape10", <ItemDetailModel>{
             "internalName": "HoleGshape10",
-            "displayName": "Quartz Nullagon",
+            "displayName": new GameText("Quartz_Nullagon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 10,
@@ -21613,7 +21614,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("HoleGshape11", <ItemDetailModel>{
             "internalName": "HoleGshape11",
-            "displayName": "Quartz Brillagon",
+            "displayName": new GameText("Quartz_Brillagon"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 11,
@@ -21624,7 +21625,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy1", <ItemDetailModel>{
             "internalName": "Trophy1",
-            "displayName": "King of Food",
+            "displayName": new GameText("King_of_Food"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 1,
@@ -21635,7 +21636,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy2", <ItemDetailModel>{
             "internalName": "Trophy2",
-            "displayName": "Lucky Lad",
+            "displayName": new GameText("Lucky_Lad"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 2,
@@ -21646,7 +21647,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy3", <ItemDetailModel>{
             "internalName": "Trophy3",
-            "displayName": "Club Member",
+            "displayName": new GameText("Club_Member"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 3,
@@ -21657,7 +21658,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy4", <ItemDetailModel>{
             "internalName": "Trophy4",
-            "displayName": "I Made This Game",
+            "displayName": new GameText("I_Made_This_Game"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 4,
@@ -21668,7 +21669,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy5", <ItemDetailModel>{
             "internalName": "Trophy5",
-            "displayName": "Dice Dynamo",
+            "displayName": new GameText("Dice_Dynamo"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 5,
@@ -21679,7 +21680,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy6", <ItemDetailModel>{
             "internalName": "Trophy6",
-            "displayName": "Blunder Hero",
+            "displayName": new GameText("Blunder_Hero"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 6,
@@ -21690,7 +21691,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy7", <ItemDetailModel>{
             "internalName": "Trophy7",
-            "displayName": "Original Gamer",
+            "displayName": new GameText("Original_Gamer"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 7,
@@ -21701,7 +21702,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy8", <ItemDetailModel>{
             "internalName": "Trophy8",
-            "displayName": "Trailblazer",
+            "displayName": new GameText("Trailblazer"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 8,
@@ -21712,7 +21713,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy9", <ItemDetailModel>{
             "internalName": "Trophy9",
-            "displayName": "Ultra Unboxer",
+            "displayName": new GameText("Ultra_Unboxer"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 9,
@@ -21723,7 +21724,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy10", <ItemDetailModel>{
             "internalName": "Trophy10",
-            "displayName": "Critter Baron",
+            "displayName": new GameText("Critter_Baron"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 10,
@@ -21734,7 +21735,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy11", <ItemDetailModel>{
             "internalName": "Trophy11",
-            "displayName": "YumYum Sheriff",
+            "displayName": new GameText("YumYum_Sheriff"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 11,
@@ -21745,7 +21746,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy12", <ItemDetailModel>{
             "internalName": "Trophy12",
-            "displayName": "Megalodon",
+            "displayName": new GameText("Megalodon"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 12,
@@ -21756,7 +21757,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy13", <ItemDetailModel>{
             "internalName": "Trophy13",
-            "displayName": "Club Maestro",
+            "displayName": new GameText("Club_Maestro"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 13,
@@ -21767,7 +21768,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy14", <ItemDetailModel>{
             "internalName": "Trophy14",
-            "displayName": "Beach Bro",
+            "displayName": new GameText("Beach_Bro"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 14,
@@ -21778,7 +21779,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy15", <ItemDetailModel>{
             "internalName": "Trophy15",
-            "displayName": "Frost Prince",
+            "displayName": new GameText("Frost_Prince"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 15,
@@ -21789,7 +21790,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy16", <ItemDetailModel>{
             "internalName": "Trophy16",
-            "displayName": "Idle Skiller",
+            "displayName": new GameText("Idle_Skiller"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 16,
@@ -21800,7 +21801,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy17", <ItemDetailModel>{
             "internalName": "Trophy17",
-            "displayName": "One of the Divine",
+            "displayName": new GameText("One_of_the|Divine"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 17,
@@ -21811,7 +21812,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy18", <ItemDetailModel>{
             "internalName": "Trophy18",
-            "displayName": "Master of Nothing",
+            "displayName": new GameText("Master_of_Nothing"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 18,
@@ -21822,7 +21823,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy19", <ItemDetailModel>{
             "internalName": "Trophy19",
-            "displayName": "Nebula Royal",
+            "displayName": new GameText("Nebula_Royal"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 19,
@@ -21833,7 +21834,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy20", <ItemDetailModel>{
             "internalName": "Trophy20",
-            "displayName": "Luckier Lad",
+            "displayName": new GameText("Luckier_Lad"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 20,
@@ -21844,7 +21845,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy21", <ItemDetailModel>{
             "internalName": "Trophy21",
-            "displayName": "Baller",
+            "displayName": new GameText("Baller"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 21,
@@ -21855,7 +21856,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy22", <ItemDetailModel>{
             "internalName": "Trophy22",
-            "displayName": "Gladiator",
+            "displayName": new GameText("Gladiator"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 22,
@@ -21866,7 +21867,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy23", <ItemDetailModel>{
             "internalName": "Trophy23",
-            "displayName": "Heroic Spirit",
+            "displayName": new GameText("Heroic_Spirit"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 23,
@@ -21877,7 +21878,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy24", <ItemDetailModel>{
             "internalName": "Trophy24",
-            "displayName": "Nine Dart Finish",
+            "displayName": new GameText("Nine_Dart_Finish"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 24,
@@ -21888,7 +21889,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("Trophy25", <ItemDetailModel>{
             "internalName": "Trophy25",
-            "displayName": "Luckiest Lad",
+            "displayName": new GameText("Luckiest_Lad"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 25,
@@ -21899,7 +21900,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica0", <ItemDetailModel>{
             "internalName": "TrophyReplica0",
-            "displayName": "Replica Trophy",
+            "displayName": new GameText("Replica_Trophy"),
             "sellPrice": 10000000000,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 0,
@@ -21910,7 +21911,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica1", <ItemDetailModel>{
             "internalName": "TrophyReplica1",
-            "displayName": "King of Food",
+            "displayName": new GameText("King_of_Food"),
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 1,
@@ -21921,7 +21922,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica2", <ItemDetailModel>{
             "internalName": "TrophyReplica2",
-            "displayName": "Lucky Lad",
+            "displayName": new GameText("Lucky_Lad"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 2,
@@ -21932,7 +21933,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica3", <ItemDetailModel>{
             "internalName": "TrophyReplica3",
-            "displayName": "Club Member",
+            "displayName": new GameText("Club_Member"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 3,
@@ -21943,7 +21944,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica4", <ItemDetailModel>{
             "internalName": "TrophyReplica4",
-            "displayName": "I Made This Game",
+            "displayName": new GameText("I_Made_This_Game"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 4,
@@ -21954,7 +21955,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica5", <ItemDetailModel>{
             "internalName": "TrophyReplica5",
-            "displayName": "Dice Dynamo",
+            "displayName": new GameText("Dice_Dynamo"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 5,
@@ -21965,7 +21966,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica6", <ItemDetailModel>{
             "internalName": "TrophyReplica6",
-            "displayName": "Blunder Hero",
+            "displayName": new GameText("Blunder_Hero"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 6,
@@ -21976,7 +21977,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica7", <ItemDetailModel>{
             "internalName": "TrophyReplica7",
-            "displayName": "Original Gamer",
+            "displayName": new GameText("Original_Gamer"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 7,
@@ -21987,7 +21988,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica8", <ItemDetailModel>{
             "internalName": "TrophyReplica8",
-            "displayName": "Trailblazer",
+            "displayName": new GameText("Trailblazer"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 8,
@@ -21998,7 +21999,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica9", <ItemDetailModel>{
             "internalName": "TrophyReplica9",
-            "displayName": "Ultra Unboxer",
+            "displayName": new GameText("Ultra_Unboxer"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 9,
@@ -22009,7 +22010,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica10", <ItemDetailModel>{
             "internalName": "TrophyReplica10",
-            "displayName": "Critter Baron",
+            "displayName": new GameText("Critter_Baron"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 10,
@@ -22020,7 +22021,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica11", <ItemDetailModel>{
             "internalName": "TrophyReplica11",
-            "displayName": "YumYum Sheriff",
+            "displayName": new GameText("YumYum_Sheriff"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 11,
@@ -22031,7 +22032,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica12", <ItemDetailModel>{
             "internalName": "TrophyReplica12",
-            "displayName": "Megalodon",
+            "displayName": new GameText("Megalodon"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 12,
@@ -22042,7 +22043,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica13", <ItemDetailModel>{
             "internalName": "TrophyReplica13",
-            "displayName": "Club Maestro",
+            "displayName": new GameText("Club_Maestro"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 13,
@@ -22053,7 +22054,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica14", <ItemDetailModel>{
             "internalName": "TrophyReplica14",
-            "displayName": "Beach Bro",
+            "displayName": new GameText("Beach_Bro"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 14,
@@ -22064,7 +22065,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica15", <ItemDetailModel>{
             "internalName": "TrophyReplica15",
-            "displayName": "Frost Prince",
+            "displayName": new GameText("Frost_Prince"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 15,
@@ -22075,7 +22076,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica16", <ItemDetailModel>{
             "internalName": "TrophyReplica16",
-            "displayName": "Idle Skiller",
+            "displayName": new GameText("Idle_Skiller"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 16,
@@ -22086,7 +22087,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica17", <ItemDetailModel>{
             "internalName": "TrophyReplica17",
-            "displayName": "One of the Divine",
+            "displayName": new GameText("One_of_the|Divine"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 17,
@@ -22097,7 +22098,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica18", <ItemDetailModel>{
             "internalName": "TrophyReplica18",
-            "displayName": "Master of Nothing",
+            "displayName": new GameText("Master_of_Nothing"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 18,
@@ -22108,7 +22109,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica19", <ItemDetailModel>{
             "internalName": "TrophyReplica19",
-            "displayName": "Nebula Royal",
+            "displayName": new GameText("Nebula_Royal"),
             "sellPrice": 69,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 19,
@@ -22119,7 +22120,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica20", <ItemDetailModel>{
             "internalName": "TrophyReplica20",
-            "displayName": "Luckier Lad",
+            "displayName": new GameText("Luckier_Lad"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 20,
@@ -22130,7 +22131,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica21", <ItemDetailModel>{
             "internalName": "TrophyReplica21",
-            "displayName": "Baller",
+            "displayName": new GameText("Baller"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 21,
@@ -22141,7 +22142,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica22", <ItemDetailModel>{
             "internalName": "TrophyReplica22",
-            "displayName": "Gladiator",
+            "displayName": new GameText("Gladiator"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 22,
@@ -22152,7 +22153,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica23", <ItemDetailModel>{
             "internalName": "TrophyReplica23",
-            "displayName": "Heroic Spirit",
+            "displayName": new GameText("Heroic_Spirit"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 23,
@@ -22163,7 +22164,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica24", <ItemDetailModel>{
             "internalName": "TrophyReplica24",
-            "displayName": "Nine Dart Finish",
+            "displayName": new GameText("Nine_Dart_Finish"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 24,
@@ -22174,7 +22175,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("TrophyReplica25", <ItemDetailModel>{
             "internalName": "TrophyReplica25",
-            "displayName": "Nine Dart Finish",
+            "displayName": new GameText("Nine_Dart_Finish"),
             "sellPrice": 777,
             "typeGen": TypeGenEnum.aTrophy,
             "ID": 25,
@@ -22185,7 +22186,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag1", <ItemDetailModel>{
             "internalName": "EquipmentNametag1",
-            "displayName": "Riftwalker Nametag",
+            "displayName": new GameText("Riftwalker|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 1,
@@ -22196,7 +22197,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag2", <ItemDetailModel>{
             "internalName": "EquipmentNametag2",
-            "displayName": "Lava's Awesome Nametag",
+            "displayName": new GameText("Lava's_Awesome|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 2,
@@ -22207,7 +22208,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag3", <ItemDetailModel>{
             "internalName": "EquipmentNametag3",
-            "displayName": "Balling Nametag",
+            "displayName": new GameText("Balling_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 3,
@@ -22218,7 +22219,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag4", <ItemDetailModel>{
             "internalName": "EquipmentNametag4",
-            "displayName": "Vman Nametag",
+            "displayName": new GameText("Vman_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 4,
@@ -22229,7 +22230,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag5", <ItemDetailModel>{
             "internalName": "EquipmentNametag5",
-            "displayName": "Spring Flowers Nametag",
+            "displayName": new GameText("Spring_Flowers|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 5,
@@ -22240,7 +22241,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag6b", <ItemDetailModel>{
             "internalName": "EquipmentNametag6b",
-            "displayName": "Trash Tuna Nametag",
+            "displayName": new GameText("Trash_Tuna|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 6,
@@ -22251,7 +22252,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag7", <ItemDetailModel>{
             "internalName": "EquipmentNametag7",
-            "displayName": "Island Adventurer Nametag",
+            "displayName": new GameText("Island_Adventurer|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 7,
@@ -22262,7 +22263,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag8", <ItemDetailModel>{
             "internalName": "EquipmentNametag8",
-            "displayName": "Summer Shovel Nametag",
+            "displayName": new GameText("Summer_Shovel|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 8,
@@ -22273,7 +22274,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag9", <ItemDetailModel>{
             "internalName": "EquipmentNametag9",
-            "displayName": "Falloween Nametag",
+            "displayName": new GameText("Falloween|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 9,
@@ -22284,7 +22285,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag10", <ItemDetailModel>{
             "internalName": "EquipmentNametag10",
-            "displayName": "3rd Anniversary IdleOn Nametag",
+            "displayName": new GameText("3rd_Anniversary|IdleOn_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 10,
@@ -22295,7 +22296,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag11", <ItemDetailModel>{
             "internalName": "EquipmentNametag11",
-            "displayName": "Nightshade Nametag",
+            "displayName": new GameText("Nightshade|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 11,
@@ -22306,7 +22307,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag12", <ItemDetailModel>{
             "internalName": "EquipmentNametag12",
-            "displayName": "Megafeather Nametag",
+            "displayName": new GameText("Megafeather|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 12,
@@ -22317,7 +22318,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag13", <ItemDetailModel>{
             "internalName": "EquipmentNametag13",
-            "displayName": "Timeless Nametag",
+            "displayName": new GameText("Timeless|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 13,
@@ -22328,7 +22329,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag14", <ItemDetailModel>{
             "internalName": "EquipmentNametag14",
-            "displayName": "Snowflake Nametag",
+            "displayName": new GameText("Snowflake|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 14,
@@ -22339,7 +22340,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag15", <ItemDetailModel>{
             "internalName": "EquipmentNametag15",
-            "displayName": "Frostyman Nametag",
+            "displayName": new GameText("Frostyman|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 15,
@@ -22350,7 +22351,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag16", <ItemDetailModel>{
             "internalName": "EquipmentNametag16",
-            "displayName": "Lovely Day Nametag",
+            "displayName": new GameText("Lovely_Day|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 16,
@@ -22361,7 +22362,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag17", <ItemDetailModel>{
             "internalName": "EquipmentNametag17",
-            "displayName": "Spectacular 4th Year Nametag",
+            "displayName": new GameText("Spectacular_4th|Year_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 17,
@@ -22372,7 +22373,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag18", <ItemDetailModel>{
             "internalName": "EquipmentNametag18",
-            "displayName": "4th Anniversary IdleOn Nametag",
+            "displayName": new GameText("4th_Anniversary|IdleOn_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 18,
@@ -22383,7 +22384,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag19", <ItemDetailModel>{
             "internalName": "EquipmentNametag19",
-            "displayName": "Aethermoon Nametag",
+            "displayName": new GameText("Aethermoon|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 19,
@@ -22394,7 +22395,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag20", <ItemDetailModel>{
             "internalName": "EquipmentNametag20",
-            "displayName": "Deadbones Nametag",
+            "displayName": new GameText("Deadbones|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 20,
@@ -22405,7 +22406,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag21", <ItemDetailModel>{
             "internalName": "EquipmentNametag21",
-            "displayName": "Treasure Nametag",
+            "displayName": new GameText("Treasure|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 21,
@@ -22416,7 +22417,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag22", <ItemDetailModel>{
             "internalName": "EquipmentNametag22",
-            "displayName": "Tome Apprentice Nametag",
+            "displayName": new GameText("Tome_Apprentice|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 22,
@@ -22427,7 +22428,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag23", <ItemDetailModel>{
             "internalName": "EquipmentNametag23",
-            "displayName": "Tome Journeyman Nametag",
+            "displayName": new GameText("Tome_Journeyman|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 23,
@@ -22438,7 +22439,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag24", <ItemDetailModel>{
             "internalName": "EquipmentNametag24",
-            "displayName": "Tome Expert Nametag",
+            "displayName": new GameText("Tome_Expert|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 24,
@@ -22449,7 +22450,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag25", <ItemDetailModel>{
             "internalName": "EquipmentNametag25",
-            "displayName": "Tome Elite Nametag",
+            "displayName": new GameText("Tome_Elite|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 25,
@@ -22460,7 +22461,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag26", <ItemDetailModel>{
             "internalName": "EquipmentNametag26",
-            "displayName": "Tome Pro Nametag",
+            "displayName": new GameText("Tome_Pro|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 26,
@@ -22471,7 +22472,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag27", <ItemDetailModel>{
             "internalName": "EquipmentNametag27",
-            "displayName": "Tome Master Nametag",
+            "displayName": new GameText("Tome_Master|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 27,
@@ -22482,7 +22483,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag28", <ItemDetailModel>{
             "internalName": "EquipmentNametag28",
-            "displayName": "Tome Legend Nametag",
+            "displayName": new GameText("Tome_Legend|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 28,
@@ -22493,7 +22494,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag29", <ItemDetailModel>{
             "internalName": "EquipmentNametag29",
-            "displayName": "Reliquarium Nametag",
+            "displayName": new GameText("Reliquarium|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 29,
@@ -22504,7 +22505,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag30", <ItemDetailModel>{
             "internalName": "EquipmentNametag30",
-            "displayName": "Cropfall Nametag",
+            "displayName": new GameText("Cropfall|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 30,
@@ -22515,7 +22516,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag31", <ItemDetailModel>{
             "internalName": "EquipmentNametag31",
-            "displayName": "Gingerbread Nametag",
+            "displayName": new GameText("Gingerbread|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 31,
@@ -22526,7 +22527,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag32", <ItemDetailModel>{
             "internalName": "EquipmentNametag32",
-            "displayName": "Sweet Chocolate Nametag",
+            "displayName": new GameText("Sweet_Chocolate|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 32,
@@ -22537,7 +22538,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag33", <ItemDetailModel>{
             "internalName": "EquipmentNametag33",
-            "displayName": "Pot of Gold Nametag",
+            "displayName": new GameText("Pot_of_Gold|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 33,
@@ -22548,7 +22549,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag34", <ItemDetailModel>{
             "internalName": "EquipmentNametag34",
-            "displayName": "Emerald Nametag",
+            "displayName": new GameText("Emerald|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 34,
@@ -22559,7 +22560,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag35", <ItemDetailModel>{
             "internalName": "EquipmentNametag35",
-            "displayName": "5th Anniversary IdleOn Nametag",
+            "displayName": new GameText("5th_Anniversary|IdleOn_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 35,
@@ -22570,7 +22571,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag36", <ItemDetailModel>{
             "internalName": "EquipmentNametag36",
-            "displayName": "Wonderful 5th Year Nametag",
+            "displayName": new GameText("Wonderful_5th|Year_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 36,
@@ -22581,7 +22582,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag37", <ItemDetailModel>{
             "internalName": "EquipmentNametag37",
-            "displayName": "Grand Egg Nametag",
+            "displayName": new GameText("Grand_Egg|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 37,
@@ -22592,7 +22593,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag41", <ItemDetailModel>{
             "internalName": "EquipmentNametag41",
-            "displayName": "All That Glitters Nametag",
+            "displayName": new GameText("All_That_Glitters|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 41,
@@ -22603,7 +22604,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametag42", <ItemDetailModel>{
             "internalName": "EquipmentNametag42",
-            "displayName": "Singed Nametag",
+            "displayName": new GameText("Singed|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 42,
@@ -22614,7 +22615,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica0", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica0",
-            "displayName": "Replica Nametag",
+            "displayName": new GameText("Replica_Nametag"),
             "sellPrice": 500000000000,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 0,
@@ -22625,7 +22626,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica1", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica1",
-            "displayName": "Riftwalker Nametag",
+            "displayName": new GameText("Riftwalker|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 1,
@@ -22636,7 +22637,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica2", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica2",
-            "displayName": "Lava's Awesome Nametag",
+            "displayName": new GameText("Lava's_Awesome|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 2,
@@ -22647,7 +22648,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica3", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica3",
-            "displayName": "Balling Nametag",
+            "displayName": new GameText("Balling_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 3,
@@ -22658,7 +22659,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica4", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica4",
-            "displayName": "Vman Nametag",
+            "displayName": new GameText("Vman_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 4,
@@ -22669,7 +22670,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica5", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica5",
-            "displayName": "Spring Flowers Nametag",
+            "displayName": new GameText("Spring_Flowers|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 5,
@@ -22680,7 +22681,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica6", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica6",
-            "displayName": "Trash Tuna Nametag",
+            "displayName": new GameText("Trash_Tuna|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 6,
@@ -22691,7 +22692,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica7", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica7",
-            "displayName": "Island Adventurer Nametag",
+            "displayName": new GameText("Island_Adventurer|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 7,
@@ -22702,7 +22703,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica8", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica8",
-            "displayName": "Summer Shovel Nametag",
+            "displayName": new GameText("Summer_Shovel|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 8,
@@ -22713,7 +22714,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica9", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica9",
-            "displayName": "Falloween Nametag",
+            "displayName": new GameText("Falloween|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 9,
@@ -22724,7 +22725,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica10", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica10",
-            "displayName": "3rd Anniversary IdleOn Nametag",
+            "displayName": new GameText("3rd_Anniversary|IdleOn_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 10,
@@ -22735,7 +22736,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica11", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica11",
-            "displayName": "Nightshade Nametag",
+            "displayName": new GameText("Nightshade|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 11,
@@ -22746,7 +22747,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica12", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica12",
-            "displayName": "Megafeather Nametag",
+            "displayName": new GameText("Megafeather|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 12,
@@ -22757,7 +22758,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica13", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica13",
-            "displayName": "Timeless Nametag",
+            "displayName": new GameText("Timeless|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 13,
@@ -22768,7 +22769,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica14", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica14",
-            "displayName": "Snowflake Nametag",
+            "displayName": new GameText("Snowflake|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 14,
@@ -22779,7 +22780,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica15", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica15",
-            "displayName": "Frostyman Nametag",
+            "displayName": new GameText("Frostyman|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 15,
@@ -22790,7 +22791,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica16", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica16",
-            "displayName": "Lovely Day Nametag",
+            "displayName": new GameText("Lovely_Day|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 16,
@@ -22801,7 +22802,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica17", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica17",
-            "displayName": "Spectacular 4th Year Nametag",
+            "displayName": new GameText("Spectacular_4th|Year_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 17,
@@ -22812,7 +22813,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica18", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica18",
-            "displayName": "4th Anniversary IdleOn Nametag",
+            "displayName": new GameText("4th_Anniversary|IdleOn_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 18,
@@ -22823,7 +22824,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica19", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica19",
-            "displayName": "Aethermoon Nametag",
+            "displayName": new GameText("Aethermoon|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 19,
@@ -22834,7 +22835,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica20", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica20",
-            "displayName": "Deadbones Nametag",
+            "displayName": new GameText("Deadbones|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 20,
@@ -22845,7 +22846,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica21", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica21",
-            "displayName": "Treasure Nametag",
+            "displayName": new GameText("Treasure|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 21,
@@ -22856,7 +22857,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica22", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica22",
-            "displayName": "Tome Apprentice Nametag",
+            "displayName": new GameText("Tome_Apprentice|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 22,
@@ -22867,7 +22868,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica23", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica23",
-            "displayName": "Tome Journeyman Nametag",
+            "displayName": new GameText("Tome_Journeyman|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 23,
@@ -22878,7 +22879,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica24", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica24",
-            "displayName": "Tome Expert Nametag",
+            "displayName": new GameText("Tome_Expert|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 24,
@@ -22889,7 +22890,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica25", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica25",
-            "displayName": "Tome Elite Nametag",
+            "displayName": new GameText("Tome_Elite|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 25,
@@ -22900,7 +22901,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica26", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica26",
-            "displayName": "Tome Pro Nametag",
+            "displayName": new GameText("Tome_Pro|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 26,
@@ -22911,7 +22912,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica27", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica27",
-            "displayName": "Tome Master Nametag",
+            "displayName": new GameText("Tome_Master|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 27,
@@ -22922,7 +22923,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica28", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica28",
-            "displayName": "Tome Legend Nametag",
+            "displayName": new GameText("Tome_Legend|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 28,
@@ -22933,7 +22934,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica29", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica29",
-            "displayName": "Reliquarium Nametag",
+            "displayName": new GameText("Reliquarium|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 29,
@@ -22944,7 +22945,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica30", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica30",
-            "displayName": "Cropfall Nametag",
+            "displayName": new GameText("Cropfall|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 30,
@@ -22955,7 +22956,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica31", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica31",
-            "displayName": "Gingerbread Nametag",
+            "displayName": new GameText("Gingerbread|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 31,
@@ -22966,7 +22967,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica32", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica32",
-            "displayName": "Sweet Chocolate Nametag",
+            "displayName": new GameText("Sweet_Chocolate|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 32,
@@ -22977,7 +22978,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica33", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica33",
-            "displayName": "Pot of Gold Nametag",
+            "displayName": new GameText("Pot_of_Gold|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 33,
@@ -22988,7 +22989,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica34", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica34",
-            "displayName": "Emerald Nametag",
+            "displayName": new GameText("Emerald|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 34,
@@ -22999,7 +23000,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica35", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica35",
-            "displayName": "5th Anniversary IdleOn Nametag",
+            "displayName": new GameText("5th_Anniversary|IdleOn_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 35,
@@ -23010,7 +23011,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica36", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica36",
-            "displayName": "Wonderful 5th Year Nametag",
+            "displayName": new GameText("Wonderful_5th|Year_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 36,
@@ -23021,7 +23022,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica37", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica37",
-            "displayName": "Grand Egg Nametag",
+            "displayName": new GameText("Grand_Egg|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 37,
@@ -23032,7 +23033,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica38", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica38",
-            "displayName": "Bronze Tournament Border Nametag",
+            "displayName": new GameText("Bronze_Tournament|Border_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 38,
@@ -23043,7 +23044,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica39", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica39",
-            "displayName": "Silver Tournament Border Nametag",
+            "displayName": new GameText("Silver_Tournament|Border_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 39,
@@ -23054,7 +23055,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica40", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica40",
-            "displayName": "Gold Tournament Border Nametag",
+            "displayName": new GameText("Gold_Tournament|Border_Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 40,
@@ -23065,7 +23066,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica41", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica41",
-            "displayName": "All That Glitters Nametag",
+            "displayName": new GameText("All_That_Glitters|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 41,
@@ -23076,7 +23077,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentNametagReplica42", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica42",
-            "displayName": "Singed Nametag",
+            "displayName": new GameText("Singed|Nametag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 42,
@@ -23087,7 +23088,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats31", <ItemDetailModel>{
             "internalName": "EquipmentHats31",
-            "displayName": "Smitty's Bubble Blowing Hat",
+            "displayName": new GameText("Smitty's_Bubble|Blowing_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 35,
@@ -23098,7 +23099,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats32", <ItemDetailModel>{
             "internalName": "EquipmentHats32",
-            "displayName": "Bandit Bob Mask",
+            "displayName": new GameText("Bandit_Bob_Mask"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 36,
@@ -23109,7 +23110,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats33", <ItemDetailModel>{
             "internalName": "EquipmentHats33",
-            "displayName": "Paper Bag",
+            "displayName": new GameText("Paper_Bag"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 37,
@@ -23120,7 +23121,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats34", <ItemDetailModel>{
             "internalName": "EquipmentHats34",
-            "displayName": "Parasite",
+            "displayName": new GameText("Parasite"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 38,
@@ -23131,7 +23132,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats35", <ItemDetailModel>{
             "internalName": "EquipmentHats35",
-            "displayName": "Diamond Horns",
+            "displayName": new GameText("Diamond_Horns"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 39,
@@ -23142,7 +23143,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats36", <ItemDetailModel>{
             "internalName": "EquipmentHats36",
-            "displayName": "Halloween Pumpkin",
+            "displayName": new GameText("Halloween_Pumpkin"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 40,
@@ -23153,7 +23154,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats40", <ItemDetailModel>{
             "internalName": "EquipmentHats40",
-            "displayName": "Pardoned Turkey",
+            "displayName": new GameText("Pardoned_Turkey"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 43,
@@ -23164,7 +23165,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats37", <ItemDetailModel>{
             "internalName": "EquipmentHats37",
-            "displayName": "Hotdog Hero",
+            "displayName": new GameText("Hotdog_Hero"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 41,
@@ -23175,7 +23176,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats38", <ItemDetailModel>{
             "internalName": "EquipmentHats38",
-            "displayName": "Invisible Hat",
+            "displayName": new GameText("Invisible_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 1,
@@ -23186,7 +23187,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats46", <ItemDetailModel>{
             "internalName": "EquipmentHats46",
-            "displayName": "Strawbiggy",
+            "displayName": new GameText("Strawbiggy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 49,
@@ -23197,7 +23198,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats47", <ItemDetailModel>{
             "internalName": "EquipmentHats47",
-            "displayName": "Pop Cat",
+            "displayName": new GameText("Pop_Cat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 50,
@@ -23208,7 +23209,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats48", <ItemDetailModel>{
             "internalName": "EquipmentHats48",
-            "displayName": "Dairy Dunk",
+            "displayName": new GameText("Dairy_Dunk"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 51,
@@ -23219,7 +23220,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats49", <ItemDetailModel>{
             "internalName": "EquipmentHats49",
-            "displayName": "The Classic",
+            "displayName": new GameText("The_Classic"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 52,
@@ -23230,7 +23231,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats50", <ItemDetailModel>{
             "internalName": "EquipmentHats50",
-            "displayName": "Green Beanie",
+            "displayName": new GameText("Green_Beanie"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 53,
@@ -23241,7 +23242,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats43", <ItemDetailModel>{
             "internalName": "EquipmentHats43",
-            "displayName": "Snowman",
+            "displayName": new GameText("Snowman"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 46,
@@ -23252,7 +23253,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats45", <ItemDetailModel>{
             "internalName": "EquipmentHats45",
-            "displayName": "Giftmas Tree",
+            "displayName": new GameText("Giftmas_Tree"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 48,
@@ -23263,7 +23264,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats57", <ItemDetailModel>{
             "internalName": "EquipmentHats57",
-            "displayName": "Big Bunny",
+            "displayName": new GameText("Big_Bunny"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 60,
@@ -23274,7 +23275,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats62", <ItemDetailModel>{
             "internalName": "EquipmentHats62",
-            "displayName": "Fluffy Ramsy",
+            "displayName": new GameText("Fluffy_Ramsy"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 65,
@@ -23285,7 +23286,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats65", <ItemDetailModel>{
             "internalName": "EquipmentHats65",
-            "displayName": "The Red Boaty",
+            "displayName": new GameText("The_Red_Boaty"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 73,
@@ -23296,7 +23297,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats69", <ItemDetailModel>{
             "internalName": "EquipmentHats69",
-            "displayName": "Giftmas Snoozy Cap",
+            "displayName": new GameText("Giftmas_Snoozy|Cap"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 77,
@@ -23307,7 +23308,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats80", <ItemDetailModel>{
             "internalName": "EquipmentHats80",
-            "displayName": "Corgi Topper",
+            "displayName": new GameText("Corgi_Topper"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 88,
@@ -23318,7 +23319,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats109", <ItemDetailModel>{
             "internalName": "EquipmentHats109",
-            "displayName": "Husky Hat",
+            "displayName": new GameText("Husky_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 116,
@@ -23329,7 +23330,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats81", <ItemDetailModel>{
             "internalName": "EquipmentHats81",
-            "displayName": "Siege Captain Cap",
+            "displayName": new GameText("Siege_Captain_Cap"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 89,
@@ -23340,7 +23341,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats82", <ItemDetailModel>{
             "internalName": "EquipmentHats82",
-            "displayName": "Ele Sorcerer Pointed Hat",
+            "displayName": new GameText("Ele_Sorcerer|Pointed_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 90,
@@ -23351,7 +23352,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats85", <ItemDetailModel>{
             "internalName": "EquipmentHats85",
-            "displayName": "Bedsheet with Holes",
+            "displayName": new GameText("Bedsheet_with|Holes"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 92,
@@ -23362,7 +23363,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats86", <ItemDetailModel>{
             "internalName": "EquipmentHats86",
-            "displayName": "Carrotman Mask",
+            "displayName": new GameText("Carrotman_Mask"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 93,
@@ -23373,7 +23374,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats87", <ItemDetailModel>{
             "internalName": "EquipmentHats87",
-            "displayName": "Glublin Mask",
+            "displayName": new GameText("Glublin_Mask"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 94,
@@ -23384,7 +23385,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats88", <ItemDetailModel>{
             "internalName": "EquipmentHats88",
-            "displayName": "Bloque Mask",
+            "displayName": new GameText("Bloque_Mask"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 95,
@@ -23395,7 +23396,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats89", <ItemDetailModel>{
             "internalName": "EquipmentHats89",
-            "displayName": "Borzoi Topper",
+            "displayName": new GameText("Borzoi_Topper"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 96,
@@ -23406,7 +23407,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats90", <ItemDetailModel>{
             "internalName": "EquipmentHats90",
-            "displayName": "Straw Hat",
+            "displayName": new GameText("Straw_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 99,
@@ -23417,7 +23418,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats91", <ItemDetailModel>{
             "internalName": "EquipmentHats91",
-            "displayName": "Wig Bandana",
+            "displayName": new GameText("Wig_Bandana"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 100,
@@ -23428,7 +23429,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats92", <ItemDetailModel>{
             "internalName": "EquipmentHats92",
-            "displayName": "Funky Hat",
+            "displayName": new GameText("Funky_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 101,
@@ -23439,7 +23440,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats93", <ItemDetailModel>{
             "internalName": "EquipmentHats93",
-            "displayName": "Reinforced Headband",
+            "displayName": new GameText("Reinforced_Headband"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 102,
@@ -23450,7 +23451,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats94", <ItemDetailModel>{
             "internalName": "EquipmentHats94",
-            "displayName": "Shogun Helmet",
+            "displayName": new GameText("Shogun_Helmet"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 103,
@@ -23461,7 +23462,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats95", <ItemDetailModel>{
             "internalName": "EquipmentHats95",
-            "displayName": "Gilded Headband",
+            "displayName": new GameText("Gilded_Headband"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 104,
@@ -23472,7 +23473,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats96", <ItemDetailModel>{
             "internalName": "EquipmentHats96",
-            "displayName": "Bamboo Hat",
+            "displayName": new GameText("Bamboo_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 105,
@@ -23483,7 +23484,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats97", <ItemDetailModel>{
             "internalName": "EquipmentHats97",
-            "displayName": "Festive Beast Mask",
+            "displayName": new GameText("Festive_Beast_Mask"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 106,
@@ -23494,7 +23495,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats98", <ItemDetailModel>{
             "internalName": "EquipmentHats98",
-            "displayName": "Heiress Headdress",
+            "displayName": new GameText("Heiress_Headdress"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 107,
@@ -23505,7 +23506,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats99", <ItemDetailModel>{
             "internalName": "EquipmentHats99",
-            "displayName": "Spirited Mane",
+            "displayName": new GameText("Spirited_Mane"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 108,
@@ -23516,7 +23517,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats100", <ItemDetailModel>{
             "internalName": "EquipmentHats100",
-            "displayName": "Fiery Mane",
+            "displayName": new GameText("Fiery_Mane"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 109,
@@ -23527,7 +23528,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats101", <ItemDetailModel>{
             "internalName": "EquipmentHats101",
-            "displayName": "Guardian Mane",
+            "displayName": new GameText("Guardian_Mane"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 110,
@@ -23538,7 +23539,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats102", <ItemDetailModel>{
             "internalName": "EquipmentHats102",
-            "displayName": "Fanned Blossomage",
+            "displayName": new GameText("Fanned_Blossomage"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 111,
@@ -23549,7 +23550,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats103", <ItemDetailModel>{
             "internalName": "EquipmentHats103",
-            "displayName": "Dainty Brim",
+            "displayName": new GameText("Dainty_Brim"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 112,
@@ -23560,7 +23561,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats104", <ItemDetailModel>{
             "internalName": "EquipmentHats104",
-            "displayName": "Charcoal Hat",
+            "displayName": new GameText("Charcoal_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 113,
@@ -23571,7 +23572,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats110", <ItemDetailModel>{
             "internalName": "EquipmentHats110",
-            "displayName": "Yellow Beanie",
+            "displayName": new GameText("Yellow_Beanie"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 117,
@@ -23582,7 +23583,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats112", <ItemDetailModel>{
             "internalName": "EquipmentHats112",
-            "displayName": "Deathbringer Hood of Death",
+            "displayName": new GameText("Deathbringer|Hood_of_Death"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 119,
@@ -23593,7 +23594,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats113", <ItemDetailModel>{
             "internalName": "EquipmentHats113",
-            "displayName": "Pink Beanie",
+            "displayName": new GameText("Pink_Beanie"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 120,
@@ -23604,7 +23605,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats114", <ItemDetailModel>{
             "internalName": "EquipmentHats114",
-            "displayName": "True Crown",
+            "displayName": new GameText("True_Crown"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 121,
@@ -23615,7 +23616,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats115", <ItemDetailModel>{
             "internalName": "EquipmentHats115",
-            "displayName": "Celebration Mane",
+            "displayName": new GameText("Celebration_Mane"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 123,
@@ -23626,7 +23627,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats116", <ItemDetailModel>{
             "internalName": "EquipmentHats116",
-            "displayName": "Goldberry",
+            "displayName": new GameText("Goldberry"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 122,
@@ -23637,7 +23638,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats117", <ItemDetailModel>{
             "internalName": "EquipmentHats117",
-            "displayName": "Orange Beanie",
+            "displayName": new GameText("Orange_Beanie"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 124,
@@ -23648,7 +23649,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats118", <ItemDetailModel>{
             "internalName": "EquipmentHats118",
-            "displayName": "Windwalker Hood",
+            "displayName": new GameText("Windwalker_Hood"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 125,
@@ -23659,7 +23660,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats120", <ItemDetailModel>{
             "internalName": "EquipmentHats120",
-            "displayName": "Umbrella Brim",
+            "displayName": new GameText("Umbrella_Brim"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 127,
@@ -23670,7 +23671,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats121", <ItemDetailModel>{
             "internalName": "EquipmentHats121",
-            "displayName": "Bloo Creamer",
+            "displayName": new GameText("Bloo_Creamer"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 128,
@@ -23681,7 +23682,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats122", <ItemDetailModel>{
             "internalName": "EquipmentHats122",
-            "displayName": "Arcanist Crown",
+            "displayName": new GameText("Arcanist_Crown"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 129,
@@ -23692,7 +23693,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats124", <ItemDetailModel>{
             "internalName": "EquipmentHats124",
-            "displayName": "Alpine Beanie",
+            "displayName": new GameText("Alpine_Beanie"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 131,
@@ -23703,7 +23704,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats125", <ItemDetailModel>{
             "internalName": "EquipmentHats125",
-            "displayName": "Rudolph Antlers",
+            "displayName": new GameText("Rudolph_Antlers"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 132,
@@ -23714,7 +23715,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats126", <ItemDetailModel>{
             "internalName": "EquipmentHats126",
-            "displayName": "Helper Elf Hat",
+            "displayName": new GameText("Helper_Elf_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 133,
@@ -23725,7 +23726,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats127", <ItemDetailModel>{
             "internalName": "EquipmentHats127",
-            "displayName": "Seal Team Skipper Hat",
+            "displayName": new GameText("Seal_Team|Skipper_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 134,
@@ -23736,7 +23737,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats128", <ItemDetailModel>{
             "internalName": "EquipmentHats128",
-            "displayName": "Lovely Top Hat",
+            "displayName": new GameText("Lovely_Top_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 135,
@@ -23747,7 +23748,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats129", <ItemDetailModel>{
             "internalName": "EquipmentHats129",
-            "displayName": "Polkadot Beanie",
+            "displayName": new GameText("Polkadot_Beanie"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 136,
@@ -23758,7 +23759,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats130", <ItemDetailModel>{
             "internalName": "EquipmentHats130",
-            "displayName": "Leprechaun Hat",
+            "displayName": new GameText("Leprechaun_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 137,
@@ -23769,7 +23770,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats131", <ItemDetailModel>{
             "internalName": "EquipmentHats131",
-            "displayName": "Lucky Ducky Brim",
+            "displayName": new GameText("Lucky_Ducky_Brim"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 138,
@@ -23780,7 +23781,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats132", <ItemDetailModel>{
             "internalName": "EquipmentHats132",
-            "displayName": "Time Traveler Top Hat",
+            "displayName": new GameText("Time_Traveler|Top_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 139,
@@ -23791,7 +23792,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats133", <ItemDetailModel>{
             "internalName": "EquipmentHats133",
-            "displayName": "Native Headdress",
+            "displayName": new GameText("Native_Headdress"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 140,
@@ -23802,7 +23803,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats134", <ItemDetailModel>{
             "internalName": "EquipmentHats134",
-            "displayName": "Starry Hairpins",
+            "displayName": new GameText("Starry_Hairpins"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 141,
@@ -23813,7 +23814,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats135", <ItemDetailModel>{
             "internalName": "EquipmentHats135",
-            "displayName": "Blonde Hairpiece",
+            "displayName": new GameText("Blonde_Hairpiece"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 142,
@@ -23824,7 +23825,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats136", <ItemDetailModel>{
             "internalName": "EquipmentHats136",
-            "displayName": "Bronze Tournament Spike Hat",
+            "displayName": new GameText("Bronze_Tournament|Spike_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 143,
@@ -23835,7 +23836,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats137", <ItemDetailModel>{
             "internalName": "EquipmentHats137",
-            "displayName": "Silver Tournament Spike Hat",
+            "displayName": new GameText("Silver_Tournament|Spike_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 144,
@@ -23846,7 +23847,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats138", <ItemDetailModel>{
             "internalName": "EquipmentHats138",
-            "displayName": "Gold Tournament Spike Hat",
+            "displayName": new GameText("Gold_Tournament|Spike_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 145,
@@ -23857,7 +23858,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats139", <ItemDetailModel>{
             "internalName": "EquipmentHats139",
-            "displayName": "Sun Hat",
+            "displayName": new GameText("Sun_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 146,
@@ -23868,7 +23869,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats140", <ItemDetailModel>{
             "internalName": "EquipmentHats140",
-            "displayName": "Legion Commander Bicorne",
+            "displayName": new GameText("Legion_Commander|Bicorne"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 147,
@@ -23879,7 +23880,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("EquipmentHats141", <ItemDetailModel>{
             "internalName": "EquipmentHats141",
-            "displayName": "Fudd Hat",
+            "displayName": new GameText("Fudd_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 148,
@@ -23890,7 +23891,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGenh", <ItemDetailModel>{
             "internalName": "RGenh",
-            "displayName": "Parchment of Enchantment",
+            "displayName": new GameText("Parchment_of|Enchantment"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23901,7 +23902,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGenhB", <ItemDetailModel>{
             "internalName": "RGenhB",
-            "displayName": "Parchment of Cease and Desist",
+            "displayName": new GameText("Parchment_of|Cease_and_Desist"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23912,7 +23913,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGshard0", <ItemDetailModel>{
             "internalName": "RGshard0",
-            "displayName": "Leafy Marble",
+            "displayName": new GameText("Leafy_Marble"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23923,7 +23924,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGshard1", <ItemDetailModel>{
             "internalName": "RGshard1",
-            "displayName": "Sandy Marble",
+            "displayName": new GameText("Sandy_Marble"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23934,7 +23935,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGshard2", <ItemDetailModel>{
             "internalName": "RGshard2",
-            "displayName": "Frosty Marble",
+            "displayName": new GameText("Frosty_Marble"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23945,7 +23946,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGshard3", <ItemDetailModel>{
             "internalName": "RGshard3",
-            "displayName": "Sparkly Marble",
+            "displayName": new GameText("Sparkly_Marble"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23956,7 +23957,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGshard4", <ItemDetailModel>{
             "internalName": "RGshard4",
-            "displayName": "Toasty Marble",
+            "displayName": new GameText("Toasty_Marble"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23967,7 +23968,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGshard5", <ItemDetailModel>{
             "internalName": "RGshard5",
-            "displayName": "Wispy Marble",
+            "displayName": new GameText("Wispy_Marble"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23978,7 +23979,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGshard6", <ItemDetailModel>{
             "internalName": "RGshard6",
-            "displayName": "Briny Marble",
+            "displayName": new GameText("Briny_Marble"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -23989,7 +23990,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("RGshard7", <ItemDetailModel>{
             "internalName": "RGshard7",
-            "displayName": "NoNotYety Marble",
+            "displayName": new GameText("NoNotYety_Marble"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
@@ -24000,7 +24001,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA0", <ItemDetailModel>{
             "internalName": "CardsA0",
-            "displayName": "CardsA0",
+            "displayName": new GameText("CardsA0"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24011,7 +24012,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA1", <ItemDetailModel>{
             "internalName": "CardsA1",
-            "displayName": "CardsA1",
+            "displayName": new GameText("CardsA1"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24022,7 +24023,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA2", <ItemDetailModel>{
             "internalName": "CardsA2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24033,7 +24034,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA3", <ItemDetailModel>{
             "internalName": "CardsA3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24044,7 +24045,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA4", <ItemDetailModel>{
             "internalName": "CardsA4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24055,7 +24056,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA5", <ItemDetailModel>{
             "internalName": "CardsA5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24066,7 +24067,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA6", <ItemDetailModel>{
             "internalName": "CardsA6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24077,7 +24078,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA7", <ItemDetailModel>{
             "internalName": "CardsA7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24088,7 +24089,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA8", <ItemDetailModel>{
             "internalName": "CardsA8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24099,7 +24100,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA9", <ItemDetailModel>{
             "internalName": "CardsA9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24110,7 +24111,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA10", <ItemDetailModel>{
             "internalName": "CardsA10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24121,7 +24122,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA11", <ItemDetailModel>{
             "internalName": "CardsA11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24132,7 +24133,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA12", <ItemDetailModel>{
             "internalName": "CardsA12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24143,7 +24144,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA13", <ItemDetailModel>{
             "internalName": "CardsA13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24154,7 +24155,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA14", <ItemDetailModel>{
             "internalName": "CardsA14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24165,7 +24166,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA15", <ItemDetailModel>{
             "internalName": "CardsA15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24176,7 +24177,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsA16", <ItemDetailModel>{
             "internalName": "CardsA16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24187,7 +24188,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB1", <ItemDetailModel>{
             "internalName": "CardsB1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24198,7 +24199,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB2", <ItemDetailModel>{
             "internalName": "CardsB2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24209,7 +24210,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB3", <ItemDetailModel>{
             "internalName": "CardsB3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24220,7 +24221,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB4", <ItemDetailModel>{
             "internalName": "CardsB4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24231,7 +24232,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB5", <ItemDetailModel>{
             "internalName": "CardsB5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24242,7 +24243,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB6", <ItemDetailModel>{
             "internalName": "CardsB6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24253,7 +24254,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB7", <ItemDetailModel>{
             "internalName": "CardsB7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24264,7 +24265,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB8", <ItemDetailModel>{
             "internalName": "CardsB8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24275,7 +24276,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB9", <ItemDetailModel>{
             "internalName": "CardsB9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24286,7 +24287,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB10", <ItemDetailModel>{
             "internalName": "CardsB10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24297,7 +24298,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB11", <ItemDetailModel>{
             "internalName": "CardsB11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24308,7 +24309,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB12", <ItemDetailModel>{
             "internalName": "CardsB12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24319,7 +24320,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB13", <ItemDetailModel>{
             "internalName": "CardsB13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24330,7 +24331,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsB14", <ItemDetailModel>{
             "internalName": "CardsB14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24341,7 +24342,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC1", <ItemDetailModel>{
             "internalName": "CardsC1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24352,7 +24353,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC2", <ItemDetailModel>{
             "internalName": "CardsC2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24363,7 +24364,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC3", <ItemDetailModel>{
             "internalName": "CardsC3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24374,7 +24375,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC4", <ItemDetailModel>{
             "internalName": "CardsC4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24385,7 +24386,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC5", <ItemDetailModel>{
             "internalName": "CardsC5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24396,7 +24397,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC6", <ItemDetailModel>{
             "internalName": "CardsC6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24407,7 +24408,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC7", <ItemDetailModel>{
             "internalName": "CardsC7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24418,7 +24419,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC8", <ItemDetailModel>{
             "internalName": "CardsC8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24429,7 +24430,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC9", <ItemDetailModel>{
             "internalName": "CardsC9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24440,7 +24441,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC10", <ItemDetailModel>{
             "internalName": "CardsC10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24451,7 +24452,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC11", <ItemDetailModel>{
             "internalName": "CardsC11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24462,7 +24463,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC12", <ItemDetailModel>{
             "internalName": "CardsC12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24473,7 +24474,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC13", <ItemDetailModel>{
             "internalName": "CardsC13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24484,7 +24485,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC14", <ItemDetailModel>{
             "internalName": "CardsC14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24495,7 +24496,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC15", <ItemDetailModel>{
             "internalName": "CardsC15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24506,7 +24507,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsC16", <ItemDetailModel>{
             "internalName": "CardsC16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24517,7 +24518,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD1", <ItemDetailModel>{
             "internalName": "CardsD1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24528,7 +24529,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD2", <ItemDetailModel>{
             "internalName": "CardsD2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24539,7 +24540,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD3", <ItemDetailModel>{
             "internalName": "CardsD3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24550,7 +24551,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD4", <ItemDetailModel>{
             "internalName": "CardsD4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24561,7 +24562,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD5", <ItemDetailModel>{
             "internalName": "CardsD5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24572,7 +24573,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD6", <ItemDetailModel>{
             "internalName": "CardsD6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24583,7 +24584,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD7", <ItemDetailModel>{
             "internalName": "CardsD7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24594,7 +24595,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD8", <ItemDetailModel>{
             "internalName": "CardsD8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24605,7 +24606,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD9", <ItemDetailModel>{
             "internalName": "CardsD9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24616,7 +24617,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD10", <ItemDetailModel>{
             "internalName": "CardsD10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24627,7 +24628,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD11", <ItemDetailModel>{
             "internalName": "CardsD11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24638,7 +24639,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD12", <ItemDetailModel>{
             "internalName": "CardsD12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24649,7 +24650,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD13", <ItemDetailModel>{
             "internalName": "CardsD13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24660,7 +24661,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD16", <ItemDetailModel>{
             "internalName": "CardsD16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24671,7 +24672,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD17", <ItemDetailModel>{
             "internalName": "CardsD17",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24682,7 +24683,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD18", <ItemDetailModel>{
             "internalName": "CardsD18",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24693,7 +24694,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD19", <ItemDetailModel>{
             "internalName": "CardsD19",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24704,7 +24705,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD20", <ItemDetailModel>{
             "internalName": "CardsD20",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24715,7 +24716,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsD21", <ItemDetailModel>{
             "internalName": "CardsD21",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24726,7 +24727,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE0", <ItemDetailModel>{
             "internalName": "CardsE0",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24737,7 +24738,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE1", <ItemDetailModel>{
             "internalName": "CardsE1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24748,7 +24749,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE2", <ItemDetailModel>{
             "internalName": "CardsE2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24759,7 +24760,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE3", <ItemDetailModel>{
             "internalName": "CardsE3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24770,7 +24771,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE4", <ItemDetailModel>{
             "internalName": "CardsE4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24781,7 +24782,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE5", <ItemDetailModel>{
             "internalName": "CardsE5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24792,7 +24793,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE6", <ItemDetailModel>{
             "internalName": "CardsE6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24803,7 +24804,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE7", <ItemDetailModel>{
             "internalName": "CardsE7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24814,7 +24815,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE8", <ItemDetailModel>{
             "internalName": "CardsE8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24825,7 +24826,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE9", <ItemDetailModel>{
             "internalName": "CardsE9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24836,7 +24837,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE10", <ItemDetailModel>{
             "internalName": "CardsE10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24847,7 +24848,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE11", <ItemDetailModel>{
             "internalName": "CardsE11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24858,7 +24859,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE12", <ItemDetailModel>{
             "internalName": "CardsE12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24869,7 +24870,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE13", <ItemDetailModel>{
             "internalName": "CardsE13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24880,7 +24881,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE14", <ItemDetailModel>{
             "internalName": "CardsE14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24891,7 +24892,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsE15", <ItemDetailModel>{
             "internalName": "CardsE15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24902,7 +24903,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF1", <ItemDetailModel>{
             "internalName": "CardsF1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24913,7 +24914,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF2", <ItemDetailModel>{
             "internalName": "CardsF2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24924,7 +24925,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF3", <ItemDetailModel>{
             "internalName": "CardsF3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24935,7 +24936,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF4", <ItemDetailModel>{
             "internalName": "CardsF4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24946,7 +24947,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF5", <ItemDetailModel>{
             "internalName": "CardsF5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24957,7 +24958,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF6", <ItemDetailModel>{
             "internalName": "CardsF6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24968,7 +24969,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF7", <ItemDetailModel>{
             "internalName": "CardsF7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24979,7 +24980,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF8", <ItemDetailModel>{
             "internalName": "CardsF8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -24990,7 +24991,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF9", <ItemDetailModel>{
             "internalName": "CardsF9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25001,7 +25002,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF10", <ItemDetailModel>{
             "internalName": "CardsF10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25012,7 +25013,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF11", <ItemDetailModel>{
             "internalName": "CardsF11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25023,7 +25024,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF12", <ItemDetailModel>{
             "internalName": "CardsF12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25034,7 +25035,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF13", <ItemDetailModel>{
             "internalName": "CardsF13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25045,7 +25046,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF14", <ItemDetailModel>{
             "internalName": "CardsF14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25056,7 +25057,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF15", <ItemDetailModel>{
             "internalName": "CardsF15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25067,7 +25068,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF16", <ItemDetailModel>{
             "internalName": "CardsF16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25078,7 +25079,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF17", <ItemDetailModel>{
             "internalName": "CardsF17",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25089,7 +25090,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF18", <ItemDetailModel>{
             "internalName": "CardsF18",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25100,7 +25101,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF19", <ItemDetailModel>{
             "internalName": "CardsF19",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25111,7 +25112,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF20", <ItemDetailModel>{
             "internalName": "CardsF20",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25122,7 +25123,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF21", <ItemDetailModel>{
             "internalName": "CardsF21",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25133,7 +25134,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF22", <ItemDetailModel>{
             "internalName": "CardsF22",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25144,7 +25145,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF23", <ItemDetailModel>{
             "internalName": "CardsF23",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25155,7 +25156,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF24", <ItemDetailModel>{
             "internalName": "CardsF24",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25166,7 +25167,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF25", <ItemDetailModel>{
             "internalName": "CardsF25",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25177,7 +25178,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF26", <ItemDetailModel>{
             "internalName": "CardsF26",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25188,7 +25189,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF27", <ItemDetailModel>{
             "internalName": "CardsF27",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25199,7 +25200,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF28", <ItemDetailModel>{
             "internalName": "CardsF28",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25210,7 +25211,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF29", <ItemDetailModel>{
             "internalName": "CardsF29",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25221,7 +25222,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF30", <ItemDetailModel>{
             "internalName": "CardsF30",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25232,7 +25233,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF31", <ItemDetailModel>{
             "internalName": "CardsF31",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25243,7 +25244,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF32", <ItemDetailModel>{
             "internalName": "CardsF32",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25254,7 +25255,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF33", <ItemDetailModel>{
             "internalName": "CardsF33",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25265,7 +25266,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF34", <ItemDetailModel>{
             "internalName": "CardsF34",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25276,7 +25277,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF35", <ItemDetailModel>{
             "internalName": "CardsF35",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25287,7 +25288,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF36", <ItemDetailModel>{
             "internalName": "CardsF36",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25298,7 +25299,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF37", <ItemDetailModel>{
             "internalName": "CardsF37",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25309,7 +25310,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF38", <ItemDetailModel>{
             "internalName": "CardsF38",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25320,7 +25321,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF39", <ItemDetailModel>{
             "internalName": "CardsF39",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25331,7 +25332,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF40", <ItemDetailModel>{
             "internalName": "CardsF40",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25342,7 +25343,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF41", <ItemDetailModel>{
             "internalName": "CardsF41",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25353,7 +25354,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF42", <ItemDetailModel>{
             "internalName": "CardsF42",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25364,7 +25365,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF43", <ItemDetailModel>{
             "internalName": "CardsF43",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25375,7 +25376,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF44", <ItemDetailModel>{
             "internalName": "CardsF44",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25386,7 +25387,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF45", <ItemDetailModel>{
             "internalName": "CardsF45",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25397,7 +25398,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF46", <ItemDetailModel>{
             "internalName": "CardsF46",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25408,7 +25409,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF47", <ItemDetailModel>{
             "internalName": "CardsF47",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25419,7 +25420,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF48", <ItemDetailModel>{
             "internalName": "CardsF48",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25430,7 +25431,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF49", <ItemDetailModel>{
             "internalName": "CardsF49",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25441,7 +25442,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF50", <ItemDetailModel>{
             "internalName": "CardsF50",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25452,7 +25453,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsF51", <ItemDetailModel>{
             "internalName": "CardsF51",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25463,7 +25464,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG1", <ItemDetailModel>{
             "internalName": "CardsG1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25474,7 +25475,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG2", <ItemDetailModel>{
             "internalName": "CardsG2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25485,7 +25486,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG3", <ItemDetailModel>{
             "internalName": "CardsG3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25496,7 +25497,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG4", <ItemDetailModel>{
             "internalName": "CardsG4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25507,7 +25508,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG5", <ItemDetailModel>{
             "internalName": "CardsG5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25518,7 +25519,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG6", <ItemDetailModel>{
             "internalName": "CardsG6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25529,7 +25530,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG7", <ItemDetailModel>{
             "internalName": "CardsG7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25540,7 +25541,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG8", <ItemDetailModel>{
             "internalName": "CardsG8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25551,7 +25552,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG9", <ItemDetailModel>{
             "internalName": "CardsG9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25562,7 +25563,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG10", <ItemDetailModel>{
             "internalName": "CardsG10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25573,7 +25574,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG11", <ItemDetailModel>{
             "internalName": "CardsG11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25584,7 +25585,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG12", <ItemDetailModel>{
             "internalName": "CardsG12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25595,7 +25596,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG13", <ItemDetailModel>{
             "internalName": "CardsG13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25606,7 +25607,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsG14", <ItemDetailModel>{
             "internalName": "CardsG14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25617,7 +25618,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH1", <ItemDetailModel>{
             "internalName": "CardsH1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25628,7 +25629,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH2", <ItemDetailModel>{
             "internalName": "CardsH2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25639,7 +25640,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH3", <ItemDetailModel>{
             "internalName": "CardsH3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25650,7 +25651,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH4", <ItemDetailModel>{
             "internalName": "CardsH4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25661,7 +25662,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH5", <ItemDetailModel>{
             "internalName": "CardsH5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25672,7 +25673,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH6", <ItemDetailModel>{
             "internalName": "CardsH6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25683,7 +25684,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH7", <ItemDetailModel>{
             "internalName": "CardsH7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25694,7 +25695,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH8", <ItemDetailModel>{
             "internalName": "CardsH8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25705,7 +25706,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH9", <ItemDetailModel>{
             "internalName": "CardsH9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25716,7 +25717,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH10", <ItemDetailModel>{
             "internalName": "CardsH10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25727,7 +25728,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH11", <ItemDetailModel>{
             "internalName": "CardsH11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25738,7 +25739,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH12", <ItemDetailModel>{
             "internalName": "CardsH12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25749,7 +25750,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH13", <ItemDetailModel>{
             "internalName": "CardsH13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25760,7 +25761,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH14", <ItemDetailModel>{
             "internalName": "CardsH14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25771,7 +25772,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH15", <ItemDetailModel>{
             "internalName": "CardsH15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25782,7 +25783,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH16", <ItemDetailModel>{
             "internalName": "CardsH16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25793,7 +25794,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsH17", <ItemDetailModel>{
             "internalName": "CardsH17",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25804,7 +25805,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI1", <ItemDetailModel>{
             "internalName": "CardsI1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25815,7 +25816,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI2", <ItemDetailModel>{
             "internalName": "CardsI2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25826,7 +25827,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI3", <ItemDetailModel>{
             "internalName": "CardsI3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25837,7 +25838,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI4", <ItemDetailModel>{
             "internalName": "CardsI4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25848,7 +25849,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI5", <ItemDetailModel>{
             "internalName": "CardsI5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25859,7 +25860,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI6", <ItemDetailModel>{
             "internalName": "CardsI6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25870,7 +25871,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI7", <ItemDetailModel>{
             "internalName": "CardsI7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25881,7 +25882,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI8", <ItemDetailModel>{
             "internalName": "CardsI8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25892,7 +25893,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI9", <ItemDetailModel>{
             "internalName": "CardsI9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25903,7 +25904,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI10", <ItemDetailModel>{
             "internalName": "CardsI10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25914,7 +25915,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI11", <ItemDetailModel>{
             "internalName": "CardsI11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25925,7 +25926,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI12", <ItemDetailModel>{
             "internalName": "CardsI12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25936,7 +25937,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI13", <ItemDetailModel>{
             "internalName": "CardsI13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25947,7 +25948,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI14", <ItemDetailModel>{
             "internalName": "CardsI14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25958,7 +25959,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsI15", <ItemDetailModel>{
             "internalName": "CardsI15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25969,7 +25970,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ1", <ItemDetailModel>{
             "internalName": "CardsJ1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25980,7 +25981,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ2", <ItemDetailModel>{
             "internalName": "CardsJ2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -25991,7 +25992,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ3", <ItemDetailModel>{
             "internalName": "CardsJ3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26002,7 +26003,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ4", <ItemDetailModel>{
             "internalName": "CardsJ4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26013,7 +26014,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ5", <ItemDetailModel>{
             "internalName": "CardsJ5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26024,7 +26025,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ6", <ItemDetailModel>{
             "internalName": "CardsJ6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26035,7 +26036,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ7", <ItemDetailModel>{
             "internalName": "CardsJ7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26046,7 +26047,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ8", <ItemDetailModel>{
             "internalName": "CardsJ8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26057,7 +26058,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ9", <ItemDetailModel>{
             "internalName": "CardsJ9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26068,7 +26069,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ10", <ItemDetailModel>{
             "internalName": "CardsJ10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26079,7 +26080,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ11", <ItemDetailModel>{
             "internalName": "CardsJ11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26090,7 +26091,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ12", <ItemDetailModel>{
             "internalName": "CardsJ12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26101,7 +26102,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ13", <ItemDetailModel>{
             "internalName": "CardsJ13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26112,7 +26113,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ14", <ItemDetailModel>{
             "internalName": "CardsJ14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26123,7 +26124,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ15", <ItemDetailModel>{
             "internalName": "CardsJ15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26134,7 +26135,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ16", <ItemDetailModel>{
             "internalName": "CardsJ16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26145,7 +26146,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ17", <ItemDetailModel>{
             "internalName": "CardsJ17",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26156,7 +26157,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ18", <ItemDetailModel>{
             "internalName": "CardsJ18",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26167,7 +26168,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ19", <ItemDetailModel>{
             "internalName": "CardsJ19",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26178,7 +26179,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ20", <ItemDetailModel>{
             "internalName": "CardsJ20",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26189,7 +26190,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ21", <ItemDetailModel>{
             "internalName": "CardsJ21",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26200,7 +26201,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ22", <ItemDetailModel>{
             "internalName": "CardsJ22",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26211,7 +26212,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ23", <ItemDetailModel>{
             "internalName": "CardsJ23",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26222,7 +26223,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ24", <ItemDetailModel>{
             "internalName": "CardsJ24",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26233,7 +26234,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ99", <ItemDetailModel>{
             "internalName": "CardsJ99",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26244,7 +26245,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX0", <ItemDetailModel>{
             "internalName": "CardsX0",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26255,7 +26256,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX1", <ItemDetailModel>{
             "internalName": "CardsX1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26266,7 +26267,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX2", <ItemDetailModel>{
             "internalName": "CardsX2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26277,7 +26278,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX3", <ItemDetailModel>{
             "internalName": "CardsX3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26288,7 +26289,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX4", <ItemDetailModel>{
             "internalName": "CardsX4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26299,7 +26300,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX5", <ItemDetailModel>{
             "internalName": "CardsX5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26310,7 +26311,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX21", <ItemDetailModel>{
             "internalName": "CardsX21",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26321,7 +26322,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX22", <ItemDetailModel>{
             "internalName": "CardsX22",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26332,7 +26333,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX6", <ItemDetailModel>{
             "internalName": "CardsX6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26343,7 +26344,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX7", <ItemDetailModel>{
             "internalName": "CardsX7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26354,7 +26355,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX8", <ItemDetailModel>{
             "internalName": "CardsX8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26365,7 +26366,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX9", <ItemDetailModel>{
             "internalName": "CardsX9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26376,7 +26377,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX10", <ItemDetailModel>{
             "internalName": "CardsX10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26387,7 +26388,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX11", <ItemDetailModel>{
             "internalName": "CardsX11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26398,7 +26399,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX12", <ItemDetailModel>{
             "internalName": "CardsX12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26409,7 +26410,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX13", <ItemDetailModel>{
             "internalName": "CardsX13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26420,7 +26421,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX14", <ItemDetailModel>{
             "internalName": "CardsX14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26431,7 +26432,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX15", <ItemDetailModel>{
             "internalName": "CardsX15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26442,7 +26443,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX16", <ItemDetailModel>{
             "internalName": "CardsX16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26453,7 +26454,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX17", <ItemDetailModel>{
             "internalName": "CardsX17",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26464,7 +26465,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX18", <ItemDetailModel>{
             "internalName": "CardsX18",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26475,7 +26476,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX19", <ItemDetailModel>{
             "internalName": "CardsX19",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26486,7 +26487,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsX20", <ItemDetailModel>{
             "internalName": "CardsX20",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26497,7 +26498,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY0", <ItemDetailModel>{
             "internalName": "CardsY0",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26508,7 +26509,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY1", <ItemDetailModel>{
             "internalName": "CardsY1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26519,7 +26520,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY2", <ItemDetailModel>{
             "internalName": "CardsY2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26530,7 +26531,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY3", <ItemDetailModel>{
             "internalName": "CardsY3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26541,7 +26542,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY4", <ItemDetailModel>{
             "internalName": "CardsY4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26552,7 +26553,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY5", <ItemDetailModel>{
             "internalName": "CardsY5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26563,7 +26564,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY6", <ItemDetailModel>{
             "internalName": "CardsY6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26574,7 +26575,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY7", <ItemDetailModel>{
             "internalName": "CardsY7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26585,7 +26586,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY8", <ItemDetailModel>{
             "internalName": "CardsY8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26596,7 +26597,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY9", <ItemDetailModel>{
             "internalName": "CardsY9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26607,7 +26608,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY10", <ItemDetailModel>{
             "internalName": "CardsY10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26618,7 +26619,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY11", <ItemDetailModel>{
             "internalName": "CardsY11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26629,7 +26630,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY12", <ItemDetailModel>{
             "internalName": "CardsY12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26640,7 +26641,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY13", <ItemDetailModel>{
             "internalName": "CardsY13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26651,7 +26652,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY14", <ItemDetailModel>{
             "internalName": "CardsY14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26662,7 +26663,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY15", <ItemDetailModel>{
             "internalName": "CardsY15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26673,7 +26674,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY16", <ItemDetailModel>{
             "internalName": "CardsY16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26684,7 +26685,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY17", <ItemDetailModel>{
             "internalName": "CardsY17",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26695,7 +26696,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY18", <ItemDetailModel>{
             "internalName": "CardsY18",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26706,7 +26707,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY19", <ItemDetailModel>{
             "internalName": "CardsY19",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26717,7 +26718,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY20", <ItemDetailModel>{
             "internalName": "CardsY20",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26728,7 +26729,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY21", <ItemDetailModel>{
             "internalName": "CardsY21",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26739,7 +26740,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY22", <ItemDetailModel>{
             "internalName": "CardsY22",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26750,7 +26751,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY23", <ItemDetailModel>{
             "internalName": "CardsY23",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26761,7 +26762,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY24", <ItemDetailModel>{
             "internalName": "CardsY24",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26772,7 +26773,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ0", <ItemDetailModel>{
             "internalName": "CardsZ0",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26783,7 +26784,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ1", <ItemDetailModel>{
             "internalName": "CardsZ1",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26794,7 +26795,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ2", <ItemDetailModel>{
             "internalName": "CardsZ2",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26805,7 +26806,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ3", <ItemDetailModel>{
             "internalName": "CardsZ3",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26816,7 +26817,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ4", <ItemDetailModel>{
             "internalName": "CardsZ4",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26827,7 +26828,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ5", <ItemDetailModel>{
             "internalName": "CardsZ5",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26838,7 +26839,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ6", <ItemDetailModel>{
             "internalName": "CardsZ6",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26849,7 +26850,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ7", <ItemDetailModel>{
             "internalName": "CardsZ7",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26860,7 +26861,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ8", <ItemDetailModel>{
             "internalName": "CardsZ8",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26871,7 +26872,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ9", <ItemDetailModel>{
             "internalName": "CardsZ9",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26882,7 +26883,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ10", <ItemDetailModel>{
             "internalName": "CardsZ10",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26893,7 +26894,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ11", <ItemDetailModel>{
             "internalName": "CardsZ11",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26904,7 +26905,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ12", <ItemDetailModel>{
             "internalName": "CardsZ12",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26915,7 +26916,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ13", <ItemDetailModel>{
             "internalName": "CardsZ13",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26926,7 +26927,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ14", <ItemDetailModel>{
             "internalName": "CardsZ14",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26937,7 +26938,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ15", <ItemDetailModel>{
             "internalName": "CardsZ15",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26948,7 +26949,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ16", <ItemDetailModel>{
             "internalName": "CardsZ16",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26959,7 +26960,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ17", <ItemDetailModel>{
             "internalName": "CardsZ17",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26970,7 +26971,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ18", <ItemDetailModel>{
             "internalName": "CardsZ18",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26981,7 +26982,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ19", <ItemDetailModel>{
             "internalName": "CardsZ19",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -26992,7 +26993,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ20", <ItemDetailModel>{
             "internalName": "CardsZ20",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -27003,7 +27004,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ21", <ItemDetailModel>{
             "internalName": "CardsZ21",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -27014,7 +27015,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ22", <ItemDetailModel>{
             "internalName": "CardsZ22",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -27025,7 +27026,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ23", <ItemDetailModel>{
             "internalName": "CardsZ23",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -27036,7 +27037,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ24", <ItemDetailModel>{
             "internalName": "CardsZ24",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -27047,7 +27048,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ25", <ItemDetailModel>{
             "internalName": "CardsZ25",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -27058,7 +27059,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ26", <ItemDetailModel>{
             "internalName": "CardsZ26",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,
@@ -27069,7 +27070,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsZ27", <ItemDetailModel>{
             "internalName": "CardsZ27",
-            "displayName": "DONTFILL",
+            "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,
             "ID": 0,

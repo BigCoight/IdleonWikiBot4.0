@@ -1,4 +1,5 @@
 import { CompassUpgradeModel } from '../model/compassUpgradeModel';
+import { GameText } from '../model/gameText';
 
 export class CompassUpgradeBase { constructor(public index: number, public data: CompassUpgradeModel) { } }
 
@@ -7,7 +8,7 @@ export class CompassUpgradeBase { constructor(public index: number, public data:
 export const initCompassUpgradeRepo = () => {
     return [    
         new CompassUpgradeBase(0, <CompassUpgradeModel>{
-            "name": "Pathfinder",
+            "name": new GameText("Pathfinder"),
             "baseCost": 2,
             "costScaling": 1.1,
             "dustType": 0,
@@ -18,11 +19,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 540,
             "x4": 0,
             "x5": 0,
-            "description": "You can open portals using dust dropped by mobs, simply hold down on a portal for 2 seconds!",
+            "description": new GameText("You_can_open_portals_using_dust_dropped_by_mobs,_simply_hold_down_on_a_portal_for_2_seconds!"),
             "group": ""
         }),
         new CompassUpgradeBase(1, <CompassUpgradeModel>{
-            "name": "Elemental Path",
+            "name": new GameText("Elemental_Path"),
             "baseCost": 30,
             "costScaling": 3.1,
             "dustType": 0,
@@ -33,11 +34,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 470,
             "x4": 0,
             "x5": 0,
-            "description": "Unlocks a new Elemental upgrade, right here in The Compass!",
+            "description": new GameText("Unlocks_a_new_Elemental_upgrade,_right_here_in_The_Compass!"),
             "group": ""
         }),
         new CompassUpgradeBase(2, <CompassUpgradeModel>{
-            "name": "Elemental Vision",
+            "name": new GameText("Elemental_Vision"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -48,11 +49,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 377,
             "x4": 0,
             "x5": 0,
-            "description": "You can now see the elemental weakness of abominations, as well as mobs in AFK Info. Your current element is $",
+            "description": new GameText("You_can_now_see_the_elemental_weakness_of_abominations,_as_well_as_mobs_in_AFK_Info._Your_current_element_is_$"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(3, <CompassUpgradeModel>{
-            "name": "Weapon Drop",
+            "name": new GameText("Weapon_Drop"),
             "baseCost": 14,
             "costScaling": 1.1,
             "dustType": 0,
@@ -63,11 +64,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 444,
             "x4": 0,
             "x5": 0,
-            "description": "Certain mobs can now drop Tempest Weapons at a 1 in $ chance. Check AFK Info to see what Tempest Items can be found!",
+            "description": new GameText("Certain_mobs_can_now_drop_Tempest_Weapons_at_a_1_in_$_chance._Check_AFK_Info_to_see_what_Tempest_Items_can_be_found!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(4, <CompassUpgradeModel>{
-            "name": "Stone Drop",
+            "name": new GameText("Stone_Drop"),
             "baseCost": 20,
             "costScaling": 1.1,
             "dustType": 0,
@@ -78,11 +79,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 347,
             "x4": 0,
             "x5": 0,
-            "description": "All mobs can now drop Tempest Upgrade Stones, at a 1 in $ chance",
+            "description": new GameText("All_mobs_can_now_drop_Tempest_Upgrade_Stones,_at_a_1_in_$_chance"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(5, <CompassUpgradeModel>{
-            "name": "Medallion Collection",
+            "name": new GameText("Medallion_Collection"),
             "baseCost": 50,
             "costScaling": 1.1,
             "dustType": 0,
@@ -93,11 +94,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 385,
             "x4": 0,
             "x5": 0,
-            "description": "All mobs can now drop their very own commemorative Medallion! They have a 1 in $ chance of dropping, and only while in Tempest Form!",
+            "description": new GameText("All_mobs_can_now_drop_their_very_own_commemorative_Medallion!_They_have_a_1_in_$_chance_of_dropping,_and_only_while_in_Tempest_Form!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(6, <CompassUpgradeModel>{
-            "name": "Medallion Magnate",
+            "name": new GameText("Medallion_Magnate"),
             "baseCost": 8,
             "costScaling": 28,
             "dustType": 1,
@@ -108,11 +109,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 438,
             "x4": 0,
             "x5": 0,
-            "description": "Medallions now show up visually next to the monster's name in its Card Info. @ Also, +{% Tempest Damage AND Accuracy per Medallion collected.",
+            "description": new GameText("Medallions_now_show_up_visually_next_to_the_monster's_name_in_its_Card_Info._@_Also,_+{%_Tempest_Damage_AND_Accuracy_per_Medallion_collected."),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(7, <CompassUpgradeModel>{
-            "name": "The Luck Factor",
+            "name": new GameText("The_Luck_Factor"),
             "baseCost": 8,
             "costScaling": 9.6,
             "dustType": 1,
@@ -123,11 +124,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 349,
             "x4": 0,
             "x5": 0,
-            "description": "Boosts the drop chance of ALL Tempest items, including medallions, by {% of your normal Drop Rate. @ Total Bonus: +$% Tempest Drop Rate",
+            "description": new GameText("Boosts_the_drop_chance_of_ALL_Tempest_items,_including_medallions,_by_{%_of_your_normal_Drop_Rate._@_Total_Bonus:_+$%_Tempest_Drop_Rate"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(8, <CompassUpgradeModel>{
-            "name": "Elemental Destruction",
+            "name": new GameText("Elemental_Destruction"),
             "baseCost": 8,
             "costScaling": 1.6,
             "dustType": 0,
@@ -138,11 +139,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 265,
             "x4": 0,
             "x5": 0,
-            "description": "All elemental damage is +{% higher. In other words, this is a damage multi, but it only works when using the right element!",
+            "description": new GameText("All_elemental_damage_is_+{%_higher._In_other_words,_this_is_a_damage_multi,_but_it_only_works_when_using_the_right_element!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(9, <CompassUpgradeModel>{
-            "name": "Top of the Mornin'",
+            "name": new GameText("Top_of_the_Mornin'"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -153,11 +154,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 205,
             "x4": 0,
             "x5": 0,
-            "description": "The first { kills at the start of each day have a 200x chance to drop Tempest items!",
+            "description": new GameText("The_first_{_kills_at_the_start_of_each_day_have_a_200x_chance_to_drop_Tempest_items!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(10, <CompassUpgradeModel>{
-            "name": "Weapon Improvement",
+            "name": new GameText("Weapon_Improvement"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 1,
@@ -168,11 +169,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 205,
             "x4": 0,
             "x5": 0,
-            "description": "Tempest Weapons dropped by mobs now have higher weapon power the more HP the mob has! @ Also, +{% Tempest DMG!",
+            "description": new GameText("Tempest_Weapons_dropped_by_mobs_now_have_higher_weapon_power_the_more_HP_the_mob_has!_@_Also,_+{%_Tempest_DMG!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(11, <CompassUpgradeModel>{
-            "name": "Stone Failsafe",
+            "name": new GameText("Stone_Failsafe"),
             "baseCost": 8,
             "costScaling": 1.9,
             "dustType": 2,
@@ -183,11 +184,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 275,
             "x4": 0,
             "x5": 1,
-            "description": "All Tempest stones now have a {% chance to not use up a slot when they fail!",
+            "description": new GameText("All_Tempest_stones_now_have_a_{%_chance_to_not_use_up_a_slot_when_they_fail!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(12, <CompassUpgradeModel>{
-            "name": "Ring Drop",
+            "name": new GameText("Ring_Drop"),
             "baseCost": 40,
             "costScaling": 1.1,
             "dustType": 1,
@@ -198,11 +199,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 147,
             "x4": 0,
             "x5": 0,
-            "description": "Certain mobs can now drop Tempest Rings at a 1 in $ chance. Check AFK Info to see what Tempest Items can be found!",
+            "description": new GameText("Certain_mobs_can_now_drop_Tempest_Rings_at_a_1_in_$_chance._Check_AFK_Info_to_see_what_Tempest_Items_can_be_found!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(13, <CompassUpgradeModel>{
-            "name": "Fighter Path",
+            "name": new GameText("Fighter_Path"),
             "baseCost": 2,
             "costScaling": 2.9,
             "dustType": 0,
@@ -213,11 +214,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 443,
             "x4": 0,
             "x5": 1,
-            "description": "Unlocks a new Fighter upgrade, right here in The Compass!",
+            "description": new GameText("Unlocks_a_new_Fighter_upgrade,_right_here_in_The_Compass!"),
             "group": ""
         }),
         new CompassUpgradeBase(14, <CompassUpgradeModel>{
-            "name": "Tempest Damage",
+            "name": new GameText("Tempest_Damage"),
             "baseCost": 4,
             "costScaling": 1.12,
             "dustType": 0,
@@ -228,11 +229,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 379,
             "x4": 0,
             "x5": 1,
-            "description": "Boosts your Base Damage in Tempest Form by +{",
+            "description": new GameText("Boosts_your_Base_Damage_in_Tempest_Form_by_+{"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(15, <CompassUpgradeModel>{
-            "name": "Tempest Mega Damage",
+            "name": new GameText("Tempest_Mega_Damage"),
             "baseCost": 8,
             "costScaling": 1.15,
             "dustType": 1,
@@ -243,11 +244,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 239,
             "x4": 0,
             "x5": 1,
-            "description": "Boosts your Base Damage in Tempest Form by +{",
+            "description": new GameText("Boosts_your_Base_Damage_in_Tempest_Form_by_+{"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(16, <CompassUpgradeModel>{
-            "name": "Tempest Crits",
+            "name": new GameText("Tempest_Crits"),
             "baseCost": 8,
             "costScaling": 1.7,
             "dustType": 0,
@@ -258,11 +259,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 265,
             "x4": 0,
             "x5": 1,
-            "description": "+{% Critical Hit chance in Tempest Form",
+            "description": new GameText("+{%_Critical_Hit_chance_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(17, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy",
+            "name": new GameText("Tempest_Accuracy"),
             "baseCost": 5,
             "costScaling": 1.07,
             "dustType": 0,
@@ -273,11 +274,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 324,
             "x4": 0,
             "x5": 1,
-            "description": "+{ Base Accuracy in Tempest Form",
+            "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(18, <CompassUpgradeModel>{
-            "name": "Multishot",
+            "name": new GameText("Multishot"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 0,
@@ -288,11 +289,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 369,
             "x4": 0,
             "x5": 1,
-            "description": "+{% chance to shoot multiple arrows while in Tempest Form",
+            "description": new GameText("+{%_chance_to_shoot_multiple_arrows_while_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(19, <CompassUpgradeModel>{
-            "name": "Tempest Bullseye",
+            "name": new GameText("Tempest_Bullseye"),
             "baseCost": 8,
             "costScaling": 1.085,
             "dustType": 1,
@@ -303,11 +304,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 351,
             "x4": 0,
             "x5": 1,
-            "description": "+{ Base Accuracy in Tempest Form",
+            "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(20, <CompassUpgradeModel>{
-            "name": "Tempest Maxhit",
+            "name": new GameText("Tempest_Maxhit"),
             "baseCost": 8,
             "costScaling": 1.35,
             "dustType": 1,
@@ -318,11 +319,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 262,
             "x4": 0,
             "x5": 1,
-            "description": "+{% Crit DMG in Tempest Form",
+            "description": new GameText("+{%_Crit_DMG_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(21, <CompassUpgradeModel>{
-            "name": "Tempest Rapidshot",
+            "name": new GameText("Tempest_Rapidshot"),
             "baseCost": 8,
             "costScaling": 1.75,
             "dustType": 1,
@@ -333,11 +334,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 205,
             "x4": 0,
             "x5": 1,
-            "description": "+{% Basic Attack speed in Tempest Form",
+            "description": new GameText("+{%_Basic_Attack_speed_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(22, <CompassUpgradeModel>{
-            "name": "Stardust Hoarding",
+            "name": new GameText("Stardust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -348,11 +349,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 135,
             "x4": 0,
             "x5": 1,
-            "description": "+{% Tempest Accuracy per POW 10 Stardust owned @ Total Bonus: $%",
+            "description": new GameText("+{%_Tempest_Accuracy_per_POW_10_Stardust_owned_@_Total_Bonus:_$%"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(23, <CompassUpgradeModel>{
-            "name": "Cooldust Hoarding",
+            "name": new GameText("Cooldust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -363,11 +364,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 56,
             "x4": 0,
             "x5": 1,
-            "description": "+{% Tempest DMG per POW 10 Cooldust owned",
+            "description": new GameText("+{%_Tempest_DMG_per_POW_10_Cooldust_owned"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(24, <CompassUpgradeModel>{
-            "name": "Tempest Ultra Damage",
+            "name": new GameText("Tempest_Ultra_Damage"),
             "baseCost": 8,
             "costScaling": 1.15,
             "dustType": 3,
@@ -378,11 +379,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 135,
             "x4": 0,
             "x5": 1,
-            "description": "Boosts your damage in Tempest Mode by +{",
+            "description": new GameText("Boosts_your_damage_in_Tempest_Mode_by_+{"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(25, <CompassUpgradeModel>{
-            "name": "Tempest One Huuuundred and Eighty",
+            "name": new GameText("Tempest_One_Huuuundred_and_Eighty"),
             "baseCost": 8,
             "costScaling": 1.13,
             "dustType": 3,
@@ -393,11 +394,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 182,
             "x4": 0,
             "x5": 1,
-            "description": "+{ Base Accuracy in Tempest Form",
+            "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(26, <CompassUpgradeModel>{
-            "name": "Mastery Destruction",
+            "name": new GameText("Mastery_Destruction"),
             "baseCost": 8,
             "costScaling": 1.35,
             "dustType": 4,
@@ -408,11 +409,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 70,
             "x4": 0,
             "x5": 1,
-            "description": "}x Tempest DMG per Mastery completed in Sneaking @ Total Bonus: $",
+            "description": new GameText("}x_Tempest_DMG_per_Mastery_completed_in_Sneaking_@_Total_Bonus:_$"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(27, <CompassUpgradeModel>{
-            "name": "Survival Path",
+            "name": new GameText("Survival_Path"),
             "baseCost": 4,
             "costScaling": 3,
             "dustType": 0,
@@ -423,11 +424,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 603,
             "x4": 0,
             "x5": 2,
-            "description": "Unlocks a new Survival upgrade, right here in The Compass!",
+            "description": new GameText("Unlocks_a_new_Survival_upgrade,_right_here_in_The_Compass!"),
             "group": ""
         }),
         new CompassUpgradeBase(28, <CompassUpgradeModel>{
-            "name": "Tempest Heartbeat",
+            "name": new GameText("Tempest_Heartbeat"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 0,
@@ -438,11 +439,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 636,
             "x4": 0,
             "x5": 2,
-            "description": "+{ Base HP in Tempest Form",
+            "description": new GameText("+{_Base_HP_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(29, <CompassUpgradeModel>{
-            "name": "Tempest Defence",
+            "name": new GameText("Tempest_Defence"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -453,11 +454,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 723,
             "x4": 0,
             "x5": 2,
-            "description": "+{ Base Defence in Tempest Form",
+            "description": new GameText("+{_Base_Defence_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(30, <CompassUpgradeModel>{
-            "name": "Moondust Hoarding",
+            "name": new GameText("Moondust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -468,11 +469,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 669,
             "x4": 0,
             "x5": 2,
-            "description": "+{% Tempest Defence per POW 10 Moondust owned @ Total Bonus: $%",
+            "description": new GameText("+{%_Tempest_Defence_per_POW_10_Moondust_owned_@_Total_Bonus:_$%"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(31, <CompassUpgradeModel>{
-            "name": "Mountains of Dust",
+            "name": new GameText("Mountains_of_Dust"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 0,
@@ -483,11 +484,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 937,
             "x4": 0,
             "x5": 2,
-            "description": "+{% Extra Dust",
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(32, <CompassUpgradeModel>{
-            "name": "Tempest Reach",
+            "name": new GameText("Tempest_Reach"),
             "baseCost": 8,
             "costScaling": 1.3,
             "dustType": 1,
@@ -498,11 +499,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 665,
             "x4": 0,
             "x5": 2,
-            "description": "+{ Pixels of Reach in Tempest Mode",
+            "description": new GameText("+{_Pixels_of_Reach_in_Tempest_Mode"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(33, <CompassUpgradeModel>{
-            "name": "Novadust Discovery",
+            "name": new GameText("Novadust_Discovery"),
             "baseCost": 8,
             "costScaling": 1.2,
             "dustType": 2,
@@ -513,11 +514,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 779,
             "x4": 0,
             "x5": 2,
-            "description": "You can now find Novadust from any monster, at a 1 in 10,000 chance. This upgrade boosts this chance by +{%",
+            "description": new GameText("You_can_now_find_Novadust_from_any_monster,_at_a_1_in_10,000_chance._This_upgrade_boosts_this_chance_by_+{%"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(34, <CompassUpgradeModel>{
-            "name": "Solardust Hoarding",
+            "name": new GameText("Solardust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.42,
             "dustType": 1,
@@ -528,11 +529,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 852,
             "x4": 0,
             "x5": 2,
-            "description": "+{% Extra Dust per POW 10 Solardust owned @ Total Bonus: $%",
+            "description": new GameText("+{%_Extra_Dust_per_POW_10_Solardust_owned_@_Total_Bonus:_$%"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(35, <CompassUpgradeModel>{
-            "name": "5 Minute Mile",
+            "name": new GameText("5_Minute_Mile"),
             "baseCost": 8,
             "costScaling": 1.15,
             "dustType": 0,
@@ -543,11 +544,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 822,
             "x4": 0,
             "x5": 2,
-            "description": "+{% Movement Speed in Tempest Mode. @ Have you ever run a 5 minute mile? I haven't, but I'll edit this if I ever do!",
+            "description": new GameText("+{%_Movement_Speed_in_Tempest_Mode._@_Have_you_ever_run_a_5_minute_mile?_I_haven't,_but_I'll_edit_this_if_I_ever_do!"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(36, <CompassUpgradeModel>{
-            "name": "Knockoff Compass",
+            "name": new GameText("Knockoff_Compass"),
             "baseCost": 8,
             "costScaling": 1.75,
             "dustType": 3,
@@ -558,11 +559,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 795,
             "x4": 0,
             "x5": 2,
-            "description": "All compass upgrades are +$% Cheaper!",
+            "description": new GameText("All_compass_upgrades_are_+$%_Cheaper!"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(37, <CompassUpgradeModel>{
-            "name": "Can't Touch This",
+            "name": new GameText("Can't_Touch_This"),
             "baseCost": 8,
             "costScaling": 1.6,
             "dustType": 2,
@@ -573,11 +574,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 883,
             "x4": 0,
             "x5": 2,
-            "description": "Increases invulnerability time in Tempest Form by +{ sec",
+            "description": new GameText("Increases_invulnerability_time_in_Tempest_Form_by_+{_sec"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(38, <CompassUpgradeModel>{
-            "name": "Spire of Dust",
+            "name": new GameText("Spire_of_Dust"),
             "baseCost": 8,
             "costScaling": 1.4,
             "dustType": 1,
@@ -588,11 +589,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 935,
             "x4": 0,
             "x5": 2,
-            "description": "}x Extra Dust. @ Yea, this bonus is a whole new Multiplier, kinda baller...",
+            "description": new GameText("}x_Extra_Dust._@_Yea,_this_bonus_is_a_whole_new_Multiplier,_kinda_baller..."),
             "group": "Survival"
         }),
         new CompassUpgradeBase(39, <CompassUpgradeModel>{
-            "name": "Circle Supremacy",
+            "name": new GameText("Circle_Supremacy"),
             "baseCost": 8,
             "costScaling": 1.9,
             "dustType": 4,
@@ -603,11 +604,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1005,
             "x4": 0,
             "x5": 2,
-            "description": "All Circle shaped Compass bonuses give }x higher bonuses!",
+            "description": new GameText("All_Circle_shaped_Compass_bonuses_give_}x_higher_bonuses!"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(40, <CompassUpgradeModel>{
-            "name": "Nomadic Path",
+            "name": new GameText("Nomadic_Path"),
             "baseCost": 8,
             "costScaling": 2.8,
             "dustType": 0,
@@ -618,11 +619,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 641,
             "x4": 0,
             "x5": 3,
-            "description": "Unlocks a new Nomadic upgrade, right here in The Compass!",
+            "description": new GameText("Unlocks_a_new_Nomadic_upgrade,_right_here_in_The_Compass!"),
             "group": ""
         }),
         new CompassUpgradeBase(41, <CompassUpgradeModel>{
-            "name": "Jade Coinage",
+            "name": new GameText("Jade_Coinage"),
             "baseCost": 8,
             "costScaling": 1.07,
             "dustType": 0,
@@ -633,11 +634,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 688,
             "x4": 0,
             "x5": 3,
-            "description": "}x Jade Coin gain in Sneaking",
+            "description": new GameText("}x_Jade_Coin_gain_in_Sneaking"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(42, <CompassUpgradeModel>{
-            "name": "Critter Culture",
+            "name": new GameText("Critter_Culture"),
             "baseCost": 8,
             "costScaling": 1.4,
             "dustType": 0,
@@ -648,11 +649,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 746,
             "x4": 0,
             "x5": 3,
-            "description": "+{ base Critter per Trap, and +{% higher Trap-O-Vision collection rate!",
+            "description": new GameText("+{_base_Critter_per_Trap,_and_+{%_higher_Trap-O-Vision_collection_rate!"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(43, <CompassUpgradeModel>{
-            "name": "Moon of Print",
+            "name": new GameText("Moon_of_Print"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -663,11 +664,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 634,
             "x4": 0,
             "x5": 3,
-            "description": "3d Printer Samples grow by +{% every day for 100 days",
+            "description": new GameText("3d_Printer_Samples_grow_by_+{%_every_day_for_100_days"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(44, <CompassUpgradeModel>{
-            "name": "Exalted Stamps",
+            "name": new GameText("Exalted_Stamps"),
             "baseCost": 95,
             "costScaling": 20,
             "dustType": 0,
@@ -678,11 +679,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 810,
             "x4": 0,
             "x5": 3,
-            "description": "+{ Exalted Stamp uses. Apply them to a stamp to PERMANENTLY double its bonus! Other sources can push Exalted Stamps beyond 2x!",
+            "description": new GameText("+{_Exalted_Stamp_uses._Apply_them_to_a_stamp_to_PERMANENTLY_double_its_bonus!_Other_sources_can_push_Exalted_Stamps_beyond_2x!"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(45, <CompassUpgradeModel>{
-            "name": "Moon of Sneak",
+            "name": new GameText("Moon_of_Sneak"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -693,11 +694,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 858,
             "x4": 0,
             "x5": 3,
-            "description": "}x higher Stealth for all ninja twins. You know what, I'll DOUBLE this bonus every 50 levels, trust me bro!",
+            "description": new GameText("}x_higher_Stealth_for_all_ninja_twins._You_know_what,_I'll_DOUBLE_this_bonus_every_50_levels,_trust_me_bro!"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(46, <CompassUpgradeModel>{
-            "name": "Talented Masters",
+            "name": new GameText("Talented_Masters"),
             "baseCost": 8,
             "costScaling": 1.22,
             "dustType": 1,
@@ -708,11 +709,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 676,
             "x4": 0,
             "x5": 3,
-            "description": "+{ Talent PTS for all other Master Classes",
+            "description": new GameText("+{_Talent_PTS_for_all_other_Master_Classes"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(47, <CompassUpgradeModel>{
-            "name": "Magnesium Atom",
+            "name": new GameText("Magnesium_Atom"),
             "baseCost": 80,
             "costScaling": 1.1,
             "dustType": 1,
@@ -723,11 +724,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 756,
             "x4": 0,
             "x5": 3,
-            "description": "Unlocks a new atom in the Atom Collider in World 3",
+            "description": new GameText("Unlocks_a_new_atom_in_the_Atom_Collider_in_World_3"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(48, <CompassUpgradeModel>{
-            "name": "Moon of Damage",
+            "name": new GameText("Moon_of_Damage"),
             "baseCost": 8,
             "costScaling": 1.06,
             "dustType": 2,
@@ -738,11 +739,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 882,
             "x4": 0,
             "x5": 3,
-            "description": "+{% higher damage for all characters. Not tempest damage, just good ol' classic IdleOn damage.",
+            "description": new GameText("+{%_higher_damage_for_all_characters._Not_tempest_damage,_just_good_ol'_classic_IdleOn_damage."),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(49, <CompassUpgradeModel>{
-            "name": "All Knowing Eye",
+            "name": new GameText("All_Knowing_Eye"),
             "baseCost": 8,
             "costScaling": 1.05,
             "dustType": 1,
@@ -753,11 +754,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 966,
             "x4": 0,
             "x5": 3,
-            "description": "}x higher Sneaking EXP Gain for all ninja twins",
+            "description": new GameText("}x_higher_Sneaking_EXP_Gain_for_all_ninja_twins"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(50, <CompassUpgradeModel>{
-            "name": "Atomic Cost Crash",
+            "name": new GameText("Atomic_Cost_Crash"),
             "baseCost": 8,
             "costScaling": 1.18,
             "dustType": 1,
@@ -768,11 +769,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 632,
             "x4": 0,
             "x5": 3,
-            "description": "All Atoms are +{% cheaper to upgrade",
+            "description": new GameText("All_Atoms_are_+{%_cheaper_to_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(51, <CompassUpgradeModel>{
-            "name": "Moon of Experience",
+            "name": new GameText("Moon_of_Experience"),
             "baseCost": 8,
             "costScaling": 1.04,
             "dustType": 3,
@@ -783,11 +784,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 790,
             "x4": 0,
             "x5": 3,
-            "description": "+{% Class EXP for all characters",
+            "description": new GameText("+{%_Class_EXP_for_all_characters"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(52, <CompassUpgradeModel>{
-            "name": "Opa Opa Opa!",
+            "name": new GameText("Opa_Opa_Opa!"),
             "baseCost": 8,
             "costScaling": 2.1,
             "dustType": 2,
@@ -798,11 +799,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 930,
             "x4": 0,
             "x5": 3,
-            "description": "+{ Opals to give to Villagers",
+            "description": new GameText("+{_Opals_to_give_to_Villagers"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(53, <CompassUpgradeModel>{
-            "name": "Atomic Potential",
+            "name": new GameText("Atomic_Potential"),
             "baseCost": 8,
             "costScaling": 1.95,
             "dustType": 2,
@@ -813,11 +814,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1028,
             "x4": 0,
             "x5": 3,
-            "description": "+{ Max LV for all atoms in the Atom Collider",
+            "description": new GameText("+{_Max_LV_for_all_atoms_in_the_Atom_Collider"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(54, <CompassUpgradeModel>{
-            "name": "Pristine Collector",
+            "name": new GameText("Pristine_Collector"),
             "baseCost": 8,
             "costScaling": 1.65,
             "dustType": 3,
@@ -828,11 +829,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 726,
             "x4": 0,
             "x5": 3,
-            "description": "+{% higher chance to find Pristine Charms in Sneaking",
+            "description": new GameText("+{%_higher_chance_to_find_Pristine_Charms_in_Sneaking"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(55, <CompassUpgradeModel>{
-            "name": "Monument Homage",
+            "name": new GameText("Monument_Homage"),
             "baseCost": 8,
             "costScaling": 1.3,
             "dustType": 2,
@@ -843,11 +844,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 862,
             "x4": 0,
             "x5": 3,
-            "description": "+{% Monument AFK rate for all monuments in the Hole",
+            "description": new GameText("+{%_Monument_AFK_rate_for_all_monuments_in_the_Hole"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(56, <CompassUpgradeModel>{
-            "name": "My Talent is Best Talent",
+            "name": new GameText("My_Talent_is_Best_Talent"),
             "baseCost": 8,
             "costScaling": 1.16,
             "dustType": 2,
@@ -858,11 +859,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 968,
             "x4": 0,
             "x5": 3,
-            "description": "+{ Talent PTS for the Wind Walker class only",
+            "description": new GameText("+{_Talent_PTS_for_the_Wind_Walker_class_only"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(57, <CompassUpgradeModel>{
-            "name": "Moon of Sleep",
+            "name": new GameText("Moon_of_Sleep"),
             "baseCost": 8,
             "costScaling": 1.4,
             "dustType": 4,
@@ -873,11 +874,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1078,
             "x4": 0,
             "x5": 3,
-            "description": "+{% AFK Gains for all characters",
+            "description": new GameText("+{%_AFK_Gains_for_all_characters"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(58, <CompassUpgradeModel>{
-            "name": "Aluminium Atom",
+            "name": new GameText("Aluminium_Atom"),
             "baseCost": 2800,
             "costScaling": 1.1,
             "dustType": 3,
@@ -888,11 +889,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 890,
             "x4": 0,
             "x5": 3,
-            "description": "Unlocks a new atom in the Atom Collider in World 3",
+            "description": new GameText("Unlocks_a_new_atom_in_the_Atom_Collider_in_World_3"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(59, <CompassUpgradeModel>{
-            "name": "Villagerz Learnz",
+            "name": new GameText("Villagerz_Learnz"),
             "baseCost": 8,
             "costScaling": 1.32,
             "dustType": 4,
@@ -903,11 +904,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1000,
             "x4": 0,
             "x5": 3,
-            "description": "}x Villager EXP Gain, not that you need it though...",
+            "description": new GameText("}x_Villager_EXP_Gain,_not_that_you_need_it_though..."),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(60, <CompassUpgradeModel>{
-            "name": "Abomination Slayer I",
+            "name": new GameText("Abomination_Slayer_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -918,11 +919,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 537,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the green mushroom abomination! @ +{ Base Tempest Damage",
+            "description": new GameText("You_have_slain_the_green_mushroom_abomination!_@_+{_Base_Tempest_Damage"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(61, <CompassUpgradeModel>{
-            "name": "Abomination Slayer II",
+            "name": new GameText("Abomination_Slayer_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -933,11 +934,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 508,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the bored bean abomination! @ +{ Base Tempest Accuracy",
+            "description": new GameText("You_have_slain_the_bored_bean_abomination!_@_+{_Base_Tempest_Accuracy"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(62, <CompassUpgradeModel>{
-            "name": "Abomination Slayer III",
+            "name": new GameText("Abomination_Slayer_III"),
             "baseCost": 8,
             "costScaling": 1.21,
             "dustType": 0,
@@ -948,11 +949,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 472,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the carrot abomination! @ +{% Tempest Move Speed",
+            "description": new GameText("You_have_slain_the_carrot_abomination!_@_+{%_Tempest_Move_Speed"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(63, <CompassUpgradeModel>{
-            "name": "Abomination Slayer IV",
+            "name": new GameText("Abomination_Slayer_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -963,11 +964,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 523,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the gigafrog abomination! @ +{ Base Tempest Defence",
+            "description": new GameText("You_have_slain_the_gigafrog_abomination!_@_+{_Base_Tempest_Defence"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(64, <CompassUpgradeModel>{
-            "name": "Abomination Slayer V",
+            "name": new GameText("Abomination_Slayer_V"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -978,11 +979,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 453,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the acorn abomination! @ +{% Tempest Damage",
+            "description": new GameText("You_have_slain_the_acorn_abomination!_@_+{%_Tempest_Damage"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(65, <CompassUpgradeModel>{
-            "name": "Abomination Slayer VI",
+            "name": new GameText("Abomination_Slayer_VI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -993,11 +994,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 476,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the rat abomination! @ +{ Pixels of Reach in Tempest Mode",
+            "description": new GameText("You_have_slain_the_rat_abomination!_@_+{_Pixels_of_Reach_in_Tempest_Mode"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(66, <CompassUpgradeModel>{
-            "name": "Abomination Slayer VII",
+            "name": new GameText("Abomination_Slayer_VII"),
             "baseCost": 8,
             "costScaling": 3.5,
             "dustType": 1,
@@ -1008,11 +1009,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 510,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the sandypot abomination! @ +{% Tempest Crit Chance",
+            "description": new GameText("You_have_slain_the_sandypot_abomination!_@_+{%_Tempest_Crit_Chance"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(67, <CompassUpgradeModel>{
-            "name": "Abomination Slayer VIII",
+            "name": new GameText("Abomination_Slayer_VIII"),
             "baseCost": 8,
             "costScaling": 2.1,
             "dustType": 1,
@@ -1023,11 +1024,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 441,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the crabcake abomination! @ +{ Windwalker Talent PTS",
+            "description": new GameText("You_have_slain_the_crabcake_abomination!_@_+{_Windwalker_Talent_PTS"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(68, <CompassUpgradeModel>{
-            "name": "Abomination Slayer IX",
+            "name": new GameText("Abomination_Slayer_IX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1038,11 +1039,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 362,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the sandcastle abomination! @ +{% Extra Dust",
+            "description": new GameText("You_have_slain_the_sandcastle_abomination!_@_+{%_Extra_Dust"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(69, <CompassUpgradeModel>{
-            "name": "Abomination Slayer X",
+            "name": new GameText("Abomination_Slayer_X"),
             "baseCost": 8,
             "costScaling": 1.5,
             "dustType": 0,
@@ -1053,11 +1054,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 327,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the mashed potato abomination! @ +{% Tempest Attack Speed",
+            "description": new GameText("You_have_slain_the_mashed_potato_abomination!_@_+{%_Tempest_Attack_Speed"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(70, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XI",
+            "name": new GameText("Abomination_Slayer_XI"),
             "baseCost": 8,
             "costScaling": 5.1,
             "dustType": 1,
@@ -1068,11 +1069,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 347,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the moonmoon abomination! @ +{% Tempest Minimum DMG",
+            "description": new GameText("You_have_slain_the_moonmoon_abomination!_@_+{%_Tempest_Minimum_DMG"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(71, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XII",
+            "name": new GameText("Abomination_Slayer_XII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -1083,11 +1084,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 419,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the fishcrate abomination! @ +{ extra kills for Top of the Mornin'",
+            "description": new GameText("You_have_slain_the_fishcrate_abomination!_@_+{_extra_kills_for_Top_of_the_Mornin'"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(72, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XIII",
+            "name": new GameText("Abomination_Slayer_XIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1098,11 +1099,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 494,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the snelbie abomination! @ +{% Medallion Drop Chance",
+            "description": new GameText("You_have_slain_the_snelbie_abomination!_@_+{%_Medallion_Drop_Chance"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(73, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XIV",
+            "name": new GameText("Abomination_Slayer_XIV"),
             "baseCost": 8,
             "costScaling": 1.3,
             "dustType": 1,
@@ -1113,11 +1114,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 565,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the flake abomination! @ +{% Multishot Chance in Tempest Mode",
+            "description": new GameText("You_have_slain_the_flake_abomination!_@_+{%_Multishot_Chance_in_Tempest_Mode"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(74, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XV",
+            "name": new GameText("Abomination_Slayer_XV"),
             "baseCost": 8,
             "costScaling": 1.2,
             "dustType": 0,
@@ -1128,11 +1129,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 582,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the bloque abomination! @ +{% Elemental Damage",
+            "description": new GameText("You_have_slain_the_bloque_abomination!_@_+{%_Elemental_Damage"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(75, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XVI",
+            "name": new GameText("Abomination_Slayer_XVI"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 1,
@@ -1143,11 +1144,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 546,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the snowman abomination! @ +{% Tempest Critical Damage",
+            "description": new GameText("You_have_slain_the_snowman_abomination!_@_+{%_Tempest_Critical_Damage"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(76, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XVII",
+            "name": new GameText("Abomination_Slayer_XVII"),
             "baseCost": 8,
             "costScaling": 37,
             "dustType": 1,
@@ -1158,11 +1159,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 474,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the quenchie abomination! @ +{% higher Exalted Stamp bonuses",
+            "description": new GameText("You_have_slain_the_quenchie_abomination!_@_+{%_higher_Exalted_Stamp_bonuses"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(77, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XVIII",
+            "name": new GameText("Abomination_Slayer_XVIII"),
             "baseCost": 8,
             "costScaling": 1.45,
             "dustType": 0,
@@ -1173,11 +1174,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 398,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the neyeptune abomination! @ +{% cheaper Compass upgrade costs",
+            "description": new GameText("You_have_slain_the_neyeptune_abomination!_@_+{%_cheaper_Compass_upgrade_costs"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(78, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XIX",
+            "name": new GameText("Abomination_Slayer_XIX"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 0,
@@ -1188,11 +1189,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 318,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the bloodbone abomination! @ +{% Tempest DMG per POW 10 HP",
+            "description": new GameText("You_have_slain_the_bloodbone_abomination!_@_+{%_Tempest_DMG_per_POW_10_HP"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(79, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XX",
+            "name": new GameText("Abomination_Slayer_XX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1203,11 +1204,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 242,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the purple mushroom abomination! @ +{% Tempest Accuracy",
+            "description": new GameText("You_have_slain_the_purple_mushroom_abomination!_@_+{%_Tempest_Accuracy"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(80, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXI",
+            "name": new GameText("Abomination_Slayer_XXI"),
             "baseCost": 8,
             "costScaling": 4.65,
             "dustType": 1,
@@ -1218,11 +1219,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 173,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the donut abomination! @ +{% bonus from ALL circle shaped compass upgrades",
+            "description": new GameText("You_have_slain_the_donut_abomination!_@_+{%_bonus_from_ALL_circle_shaped_compass_upgrades"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(81, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXII",
+            "name": new GameText("Abomination_Slayer_XXII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1233,11 +1234,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 105,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the soda abomination! @ +{ Base Tempest Damage",
+            "description": new GameText("You_have_slain_the_soda_abomination!_@_+{_Base_Tempest_Damage"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(82, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXIII",
+            "name": new GameText("Abomination_Slayer_XXIII"),
             "baseCost": 8,
             "costScaling": 1.12,
             "dustType": 2,
@@ -1248,11 +1249,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 115,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the gelatinous cuboid abomination! @ +{% Tempest Stone drop chance",
+            "description": new GameText("You_have_slain_the_gelatinous_cuboid_abomination!_@_+{%_Tempest_Stone_drop_chance"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(83, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXIV",
+            "name": new GameText("Abomination_Slayer_XXIV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1263,11 +1264,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 155,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the worm abomination! @ +{% Tempest Defence",
+            "description": new GameText("You_have_slain_the_worm_abomination!_@_+{%_Tempest_Defence"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(84, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXV",
+            "name": new GameText("Abomination_Slayer_XXV"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 2,
@@ -1278,11 +1279,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 225,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the squid abomination! @ +{% Tempest Accuracy per POW 10 HP",
+            "description": new GameText("You_have_slain_the_squid_abomination!_@_+{%_Tempest_Accuracy_per_POW_10_HP"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(85, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXVI",
+            "name": new GameText("Abomination_Slayer_XXVI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1293,11 +1294,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 300,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the grilled cheese abomination! @ +{% Tempest Damage",
+            "description": new GameText("You_have_slain_the_grilled_cheese_abomination!_@_+{%_Tempest_Damage"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(86, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXVII",
+            "name": new GameText("Abomination_Slayer_XXVII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1308,11 +1309,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 378,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the stiltmole abomination! @ +{% Novadust drop chance",
+            "description": new GameText("You_have_slain_the_stiltmole_abomination!_@_+{%_Novadust_drop_chance"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(87, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXVIII",
+            "name": new GameText("Abomination_Slayer_XXVIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -1323,11 +1324,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 454,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the purgatory twins abomination! @ +{ Base Tempest HP",
+            "description": new GameText("You_have_slain_the_purgatory_twins_abomination!_@_+{_Base_Tempest_HP"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(88, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXIX",
+            "name": new GameText("Abomination_Slayer_XXIX"),
             "baseCost": 8,
             "costScaling": 1.5,
             "dustType": 1,
@@ -1338,11 +1339,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 529,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the lampar abomination! @ +{ sec invulnerability time in Tempest Form",
+            "description": new GameText("You_have_slain_the_lampar_abomination!_@_+{_sec_invulnerability_time_in_Tempest_Form"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(89, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXX",
+            "name": new GameText("Abomination_Slayer_XXX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1353,11 +1354,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 601,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the tremor wurm abomination! @ +{% Extra Dust",
+            "description": new GameText("You_have_slain_the_tremor_wurm_abomination!_@_+{%_Extra_Dust"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(90, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXI",
+            "name": new GameText("Abomination_Slayer_XXXI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1368,11 +1369,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 674,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the sprout abomination! @ +{% Tempest Accuracy",
+            "description": new GameText("You_have_slain_the_sprout_abomination!_@_+{%_Tempest_Accuracy"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(91, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXII",
+            "name": new GameText("Abomination_Slayer_XXXII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1383,11 +1384,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 743,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the woodlin abomination! @ +{% Tempest Defence",
+            "description": new GameText("You_have_slain_the_woodlin_abomination!_@_+{%_Tempest_Defence"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(92, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXIII",
+            "name": new GameText("Abomination_Slayer_XXXIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -1398,11 +1399,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 815,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the lantern abomination! @ +{% Tempest HP",
+            "description": new GameText("You_have_slain_the_lantern_abomination!_@_+{%_Tempest_HP"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(93, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXIV",
+            "name": new GameText("Abomination_Slayer_XXXIV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1413,11 +1414,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 887,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the ceramic abomination! @ +{% Extra Dust",
+            "description": new GameText("You_have_slain_the_ceramic_abomination!_@_+{%_Extra_Dust"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(94, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXV",
+            "name": new GameText("Abomination_Slayer_XXXV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1428,11 +1429,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 959,
             "x4": 0,
             "x5": 4,
-            "description": "You have slain the egg abomination! @ +{% Tempest Damage",
+            "description": new GameText("You_have_slain_the_egg_abomination!_@_+{%_Tempest_Damage"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(95, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXVI",
+            "name": new GameText("Abomination_Slayer_XXXVI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1443,11 +1444,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1029,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(96, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXVII",
+            "name": new GameText("Abomination_Slayer_XXXVII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1458,11 +1459,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1059,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(97, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXVIII",
+            "name": new GameText("Abomination_Slayer_XXXVIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -1473,11 +1474,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1037,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(98, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XXXIX",
+            "name": new GameText("Abomination_Slayer_XXXIX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1488,11 +1489,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 971,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(99, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XL",
+            "name": new GameText("Abomination_Slayer_XL"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1503,11 +1504,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 904,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(100, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XLI",
+            "name": new GameText("Abomination_Slayer_XLI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -1518,11 +1519,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 834,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(101, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XLII",
+            "name": new GameText("Abomination_Slayer_XLII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -1533,11 +1534,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 763,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(102, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XLIII",
+            "name": new GameText("Abomination_Slayer_XLIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -1548,11 +1549,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 691,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(103, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XLIV",
+            "name": new GameText("Abomination_Slayer_XLIV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -1563,11 +1564,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 622,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(104, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XLV",
+            "name": new GameText("Abomination_Slayer_XLV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -1578,11 +1579,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 553,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(105, <CompassUpgradeModel>{
-            "name": "Abomination Slayer XLVI",
+            "name": new GameText("Abomination_Slayer_XLVI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -1593,11 +1594,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 486,
             "x4": 0,
             "x5": 4,
-            "description": "Titan doesnt exist",
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination"
         }),
         new CompassUpgradeBase(106, <CompassUpgradeModel>{
-            "name": "Weapon Drops",
+            "name": new GameText("Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -1608,11 +1609,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 458,
             "x4": 1,
             "x5": 0,
-            "description": "+{% drop chance for all Tempest Weapons",
+            "description": new GameText("+{%_drop_chance_for_all_Tempest_Weapons"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(107, <CompassUpgradeModel>{
-            "name": "Medallion Drops",
+            "name": new GameText("Medallion_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1623,11 +1624,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 440,
             "x4": 1,
             "x5": 0,
-            "description": "+{% drop chance for all monster Medallions",
+            "description": new GameText("+{%_drop_chance_for_all_monster_Medallions"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(108, <CompassUpgradeModel>{
-            "name": "Grass Weapon Drops",
+            "name": new GameText("Grass_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1638,11 +1639,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 360,
             "x4": 1,
             "x5": 0,
-            "description": "+{% chance for Grass Tempest Weapon that drop to be more powerful",
+            "description": new GameText("+{%_chance_for_Grass_Tempest_Weapon_that_drop_to_be_more_powerful"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(109, <CompassUpgradeModel>{
-            "name": "Fire Weapon Drops",
+            "name": new GameText("Fire_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1653,11 +1654,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 286,
             "x4": 1,
             "x5": 0,
-            "description": "+{% chance for Fire Tempest Weapons that drop to be more powerful",
+            "description": new GameText("+{%_chance_for_Fire_Tempest_Weapons_that_drop_to_be_more_powerful"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(110, <CompassUpgradeModel>{
-            "name": "Stone Drops I",
+            "name": new GameText("Stone_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1668,11 +1669,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 256,
             "x4": 1,
             "x5": 0,
-            "description": "+{% drop chance for all Tempest Stones",
+            "description": new GameText("+{%_drop_chance_for_all_Tempest_Stones"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(111, <CompassUpgradeModel>{
-            "name": "Lucky Drops I",
+            "name": new GameText("Lucky_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -1683,11 +1684,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 120,
             "x4": 1,
             "x5": 0,
-            "description": "+{% drop chance for ALL Tempest items. Weapons, stones, rings, all of them!",
+            "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items._Weapons,_stones,_rings,_all_of_them!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(112, <CompassUpgradeModel>{
-            "name": "Ring Drops I",
+            "name": new GameText("Ring_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -1698,11 +1699,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 108,
             "x4": 1,
             "x5": 0,
-            "description": "+{% drop chance for Tempest Rings that give weird stats unrelated to element damage",
+            "description": new GameText("+{%_drop_chance_for_Tempest_Rings_that_give_weird_stats_unrelated_to_element_damage"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(113, <CompassUpgradeModel>{
-            "name": "Stone Drops II",
+            "name": new GameText("Stone_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1713,11 +1714,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 166,
             "x4": 1,
             "x5": 0,
-            "description": "+{% drop chance for Tempest Rings that give element damage",
+            "description": new GameText("+{%_drop_chance_for_Tempest_Rings_that_give_element_damage"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(114, <CompassUpgradeModel>{
-            "name": "Wind Weapon Drops",
+            "name": new GameText("Wind_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1728,11 +1729,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 106,
             "x4": 1,
             "x5": 0,
-            "description": "+{% chance for Wind Tempest Weapons that drop to be more powerful",
+            "description": new GameText("+{%_chance_for_Wind_Tempest_Weapons_that_drop_to_be_more_powerful"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(115, <CompassUpgradeModel>{
-            "name": "Lucky Drops II",
+            "name": new GameText("Lucky_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1743,11 +1744,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 70,
             "x4": 1,
             "x5": 0,
-            "description": "+{% drop chance for ALL Tempest items!",
+            "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(116, <CompassUpgradeModel>{
-            "name": "Lucky Drops III",
+            "name": new GameText("Lucky_Drops_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -1758,11 +1759,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 192,
             "x4": 1,
             "x5": 0,
-            "description": "+{% drop chance for ALL Tempest items!",
+            "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items!"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(117, <CompassUpgradeModel>{
-            "name": "Ice Weapon Drops",
+            "name": new GameText("Ice_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1773,11 +1774,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 270,
             "x4": 1,
             "x5": 0,
-            "description": "+{% chance for Ice Tempest Weapons that drop to be more powerful",
+            "description": new GameText("+{%_chance_for_Ice_Tempest_Weapons_that_drop_to_be_more_powerful"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(118, <CompassUpgradeModel>{
-            "name": "Ring Drops II",
+            "name": new GameText("Ring_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1788,11 +1789,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 305,
             "x4": 1,
             "x5": 1,
-            "description": "+{% drop chance for all Tempest Rings",
+            "description": new GameText("+{%_drop_chance_for_all_Tempest_Rings"),
             "group": "Elemental"
         }),
         new CompassUpgradeBase(119, <CompassUpgradeModel>{
-            "name": "Tempest Damage I",
+            "name": new GameText("Tempest_Damage_I"),
             "baseCost": 8,
             "costScaling": 1.04,
             "dustType": 0,
@@ -1803,11 +1804,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 325,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(120, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy I",
+            "name": new GameText("Tempest_Accuracy_I"),
             "baseCost": 8,
             "costScaling": 1.03,
             "dustType": 0,
@@ -1818,11 +1819,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 393,
             "x4": 1,
             "x5": 1,
-            "description": "+{% accuracy in Tempest Form",
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(121, <CompassUpgradeModel>{
-            "name": "Tempest Damage IV",
+            "name": new GameText("Tempest_Damage_IV"),
             "baseCost": 8,
             "costScaling": 1.06,
             "dustType": 1,
@@ -1833,11 +1834,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 151,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form @ Also, Weapon Power from your Tempest Equipment is giving you $ DMG!",
+            "description": new GameText("+{%_damage_in_Tempest_Form_@_Also,_Weapon_Power_from_your_Tempest_Equipment_is_giving_you_$_DMG!"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(122, <CompassUpgradeModel>{
-            "name": "Tempest Damage II",
+            "name": new GameText("Tempest_Damage_II"),
             "baseCost": 8,
             "costScaling": 1.04,
             "dustType": 0,
@@ -1848,11 +1849,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 243,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(123, <CompassUpgradeModel>{
-            "name": "Tempest Damage III",
+            "name": new GameText("Tempest_Damage_III"),
             "baseCost": 8,
             "costScaling": 1.05,
             "dustType": 0,
@@ -1863,11 +1864,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 298,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form @ +{% Critical DMG in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form_@_+{%_Critical_DMG_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(124, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy II",
+            "name": new GameText("Tempest_Accuracy_II"),
             "baseCost": 8,
             "costScaling": 1.04,
             "dustType": 0,
@@ -1878,11 +1879,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 339,
             "x4": 1,
             "x5": 1,
-            "description": "+{% accuracy in Tempest Form",
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(125, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy III",
+            "name": new GameText("Tempest_Accuracy_III"),
             "baseCost": 8,
             "costScaling": 1.05,
             "dustType": 1,
@@ -1893,11 +1894,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 70,
             "x4": 1,
             "x5": 1,
-            "description": "+{% accuracy in Tempest Form @ +{% Multishot chance in Tempest Form",
+            "description": new GameText("+{%_accuracy_in_Tempest_Form_@_+{%_Multishot_chance_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(126, <CompassUpgradeModel>{
-            "name": "Tempest Damage X",
+            "name": new GameText("Tempest_Damage_X"),
             "baseCost": 1,
             "costScaling": 1.04,
             "dustType": 4,
@@ -1908,11 +1909,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 25,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(127, <CompassUpgradeModel>{
-            "name": "Tempest Damage VII",
+            "name": new GameText("Tempest_Damage_VII"),
             "baseCost": 8,
             "costScaling": 1.09,
             "dustType": 2,
@@ -1923,11 +1924,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 67,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(128, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy V",
+            "name": new GameText("Tempest_Accuracy_V"),
             "baseCost": 8,
             "costScaling": 1.07,
             "dustType": 2,
@@ -1938,11 +1939,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 133,
             "x4": 1,
             "x5": 1,
-            "description": "+{% accuracy in Tempest Form",
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(129, <CompassUpgradeModel>{
-            "name": "Tempest Damage V",
+            "name": new GameText("Tempest_Damage_V"),
             "baseCost": 8,
             "costScaling": 1.07,
             "dustType": 1,
@@ -1953,11 +1954,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 199,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(130, <CompassUpgradeModel>{
-            "name": "Tempest Damage VI",
+            "name": new GameText("Tempest_Damage_VI"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 2,
@@ -1968,11 +1969,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 287,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(131, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy VII",
+            "name": new GameText("Tempest_Accuracy_VII"),
             "baseCost": 8,
             "costScaling": 1.09,
             "dustType": 3,
@@ -1983,11 +1984,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 66,
             "x4": 1,
             "x5": 1,
-            "description": "+{% accuracy in Tempest Form",
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(132, <CompassUpgradeModel>{
-            "name": "Tempest Damage VIII",
+            "name": new GameText("Tempest_Damage_VIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -1998,11 +1999,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 136,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(133, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy VI",
+            "name": new GameText("Tempest_Accuracy_VI"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 2,
@@ -2013,11 +2014,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 202,
             "x4": 1,
             "x5": 1,
-            "description": "+{% accuracy in Tempest Form",
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(134, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy IV",
+            "name": new GameText("Tempest_Accuracy_IV"),
             "baseCost": 8,
             "costScaling": 1.06,
             "dustType": 1,
@@ -2028,11 +2029,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 255,
             "x4": 1,
             "x5": 1,
-            "description": "+{% accuracy in Tempest Form",
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(135, <CompassUpgradeModel>{
-            "name": "Tempest Damage IX",
+            "name": new GameText("Tempest_Damage_IX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2043,11 +2044,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 9,
             "x4": 1,
             "x5": 1,
-            "description": "+{% damage in Tempest Form",
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(136, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy VIII",
+            "name": new GameText("Tempest_Accuracy_VIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -2058,11 +2059,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 104,
             "x4": 1,
             "x5": 1,
-            "description": "+{% accuracy in Tempest Form",
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter"
         }),
         new CompassUpgradeBase(137, <CompassUpgradeModel>{
-            "name": "Tempest Defence I",
+            "name": new GameText("Tempest_Defence_I"),
             "baseCost": 8,
             "costScaling": 1.05,
             "dustType": 0,
@@ -2073,11 +2074,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 697,
             "x4": 1,
             "x5": 2,
-            "description": "+{% defence in Tempest Form",
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(138, <CompassUpgradeModel>{
-            "name": "Tempest Defence III",
+            "name": new GameText("Tempest_Defence_III"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 1,
@@ -2088,11 +2089,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 592,
             "x4": 1,
             "x5": 2,
-            "description": "+{% defence in Tempest Form",
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(139, <CompassUpgradeModel>{
-            "name": "De Dust I",
+            "name": new GameText("De_Dust_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2103,11 +2104,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 759,
             "x4": 1,
             "x5": 2,
-            "description": "+{% Extra Dust",
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(140, <CompassUpgradeModel>{
-            "name": "Tempest Health I",
+            "name": new GameText("Tempest_Health_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2118,11 +2119,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 696,
             "x4": 1,
             "x5": 2,
-            "description": "+{% total health in Tempest Form",
+            "description": new GameText("+{%_total_health_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(141, <CompassUpgradeModel>{
-            "name": "Tempest Defence II",
+            "name": new GameText("Tempest_Defence_II"),
             "baseCost": 8,
             "costScaling": 1.06,
             "dustType": 0,
@@ -2133,11 +2134,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 770,
             "x4": 1,
             "x5": 2,
-            "description": "+{% defence in Tempest Form @ +{% Movement Speed in Tempest Form",
+            "description": new GameText("+{%_defence_in_Tempest_Form_@_+{%_Movement_Speed_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(142, <CompassUpgradeModel>{
-            "name": "De Dust II",
+            "name": new GameText("De_Dust_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2148,11 +2149,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 806,
             "x4": 1,
             "x5": 2,
-            "description": "+{% Extra Dust",
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(143, <CompassUpgradeModel>{
-            "name": "Tempest Defence VI",
+            "name": new GameText("Tempest_Defence_VI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -2163,11 +2164,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 952,
             "x4": 1,
             "x5": 2,
-            "description": "+{% defence in Tempest Form",
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(144, <CompassUpgradeModel>{
-            "name": "Tempest Defence IV",
+            "name": new GameText("Tempest_Defence_IV"),
             "baseCost": 8,
             "costScaling": 1.09,
             "dustType": 2,
@@ -2178,11 +2179,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 722,
             "x4": 1,
             "x5": 2,
-            "description": "+{% defence in Tempest Form",
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(145, <CompassUpgradeModel>{
-            "name": "De Dust III",
+            "name": new GameText("De_Dust_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2193,11 +2194,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 792,
             "x4": 1,
             "x5": 2,
-            "description": "+{% Extra Dust",
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(146, <CompassUpgradeModel>{
-            "name": "Tempest Health II",
+            "name": new GameText("Tempest_Health_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -2208,11 +2209,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 856,
             "x4": 1,
             "x5": 2,
-            "description": "+{% total health in Tempest Form",
+            "description": new GameText("+{%_total_health_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(147, <CompassUpgradeModel>{
-            "name": "Tempest Accuracy..?",
+            "name": new GameText("Tempest_Accuracy..?"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2223,11 +2224,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 946,
             "x4": 1,
             "x5": 2,
-            "description": "+{% accur.. wait, accuracy? What are you doing in this section?",
+            "description": new GameText("+{%_accur.._wait,_accuracy?_What_are_you_doing_in_this_section?"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(148, <CompassUpgradeModel>{
-            "name": "De Dust IV",
+            "name": new GameText("De_Dust_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2238,11 +2239,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 870,
             "x4": 1,
             "x5": 2,
-            "description": "+{% Extra Dust",
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(149, <CompassUpgradeModel>{
-            "name": "Tempest Defence V",
+            "name": new GameText("Tempest_Defence_V"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2253,11 +2254,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 966,
             "x4": 1,
             "x5": 2,
-            "description": "+{% defence in Tempest Form",
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(150, <CompassUpgradeModel>{
-            "name": "De Dust V",
+            "name": new GameText("De_Dust_V"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2268,11 +2269,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1008,
             "x4": 1,
             "x5": 2,
-            "description": "+{% Extra Dust",
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival"
         }),
         new CompassUpgradeBase(151, <CompassUpgradeModel>{
-            "name": "Sneaky Sale I",
+            "name": new GameText("Sneaky_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2283,11 +2284,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 792,
             "x4": 1,
             "x5": 2,
-            "description": "+{% reduction in cost for the Moon of Sneak upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(152, <CompassUpgradeModel>{
-            "name": "Sneaky Sale II",
+            "name": new GameText("Sneaky_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2298,11 +2299,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 881,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Sneak upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(153, <CompassUpgradeModel>{
-            "name": "Sneaky Sale III",
+            "name": new GameText("Sneaky_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -2313,11 +2314,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 927,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Sneak upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(154, <CompassUpgradeModel>{
-            "name": "Printer Sale I",
+            "name": new GameText("Printer_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2328,11 +2329,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 711,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Print upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Print_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(155, <CompassUpgradeModel>{
-            "name": "Damage Sale I",
+            "name": new GameText("Damage_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2343,11 +2344,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 805,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Damage upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(156, <CompassUpgradeModel>{
-            "name": "Printer Sale II",
+            "name": new GameText("Printer_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -2358,11 +2359,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 637,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Print upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Print_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(157, <CompassUpgradeModel>{
-            "name": "Damage Sale II",
+            "name": new GameText("Damage_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -2373,11 +2374,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 946,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Damage upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(158, <CompassUpgradeModel>{
-            "name": "Damage Sale III",
+            "name": new GameText("Damage_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -2388,11 +2389,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 949,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Damage upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(159, <CompassUpgradeModel>{
-            "name": "Snoozer Sale I",
+            "name": new GameText("Snoozer_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2403,11 +2404,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1015,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Sleep upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(160, <CompassUpgradeModel>{
-            "name": "Snoozer Sale II",
+            "name": new GameText("Snoozer_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2418,11 +2419,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1110,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Sleep upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(161, <CompassUpgradeModel>{
-            "name": "Snoozer Sale III",
+            "name": new GameText("Snoozer_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2433,11 +2434,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 998,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Sleep upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(162, <CompassUpgradeModel>{
-            "name": "Experience Sale I",
+            "name": new GameText("Experience_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2448,11 +2449,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 827,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Experience upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(163, <CompassUpgradeModel>{
-            "name": "Experience Sale II",
+            "name": new GameText("Experience_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -2463,11 +2464,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 749,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Experience upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(164, <CompassUpgradeModel>{
-            "name": "Experience Sale III",
+            "name": new GameText("Experience_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -2478,11 +2479,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 707,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Experience upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(165, <CompassUpgradeModel>{
-            "name": "Pristine Sale I",
+            "name": new GameText("Pristine_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2493,11 +2494,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 648,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Pristine Collector upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Pristine_Collector_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(166, <CompassUpgradeModel>{
-            "name": "Experience Sale IV",
+            "name": new GameText("Experience_Sale_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2508,11 +2509,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 783,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Experience upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(167, <CompassUpgradeModel>{
-            "name": "Experience Sale V",
+            "name": new GameText("Experience_Sale_V"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2523,11 +2524,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 875,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Experience upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(168, <CompassUpgradeModel>{
-            "name": "Snoozer Sale IV",
+            "name": new GameText("Snoozer_Sale_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -2538,11 +2539,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 1068,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Moon of Sleep upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(169, <CompassUpgradeModel>{
-            "name": "Pristine Sale II",
+            "name": new GameText("Pristine_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -2553,11 +2554,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 726,
             "x4": 1,
             "x5": 3,
-            "description": "+{% reduction in cost for the Pristine Collector upgrade",
+            "description": new GameText("+{%_reduction_in_cost_for_the_Pristine_Collector_upgrade"),
             "group": "Nomadic"
         }),
         new CompassUpgradeBase(170, <CompassUpgradeModel>{
-            "name": "Worldfinder",
+            "name": new GameText("Worldfinder"),
             "baseCost": 2,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2568,11 +2569,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 450,
             "x4": 0,
             "x5": 0,
-            "description": "You can open portals to the next world by defeating enough Abominations. The amount is shown above each town portal!",
+            "description": new GameText("You_can_open_portals_to_the_next_world_by_defeating_enough_Abominations._The_amount_is_shown_above_each_town_portal!"),
             "group": ""
         }),
         new CompassUpgradeBase(171, <CompassUpgradeModel>{
-            "name": "Stop Drop and Roll",
+            "name": new GameText("Stop_Drop_and_Roll"),
             "baseCost": 5000,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2583,11 +2584,11 @@ export const initCompassUpgradeRepo = () => {
             "x3": 368,
             "x4": 0,
             "x5": 0,
-            "description": "You can now toggle Tempest drops. Just click off the TOGGLE button found in the description of the 'tempest drop' upgrades!",
+            "description": new GameText("You_can_now_toggle_Tempest_drops._Just_click_off_the_TOGGLE_button_found_in_the_description_of_the_'tempest_drop'_upgrades!"),
             "group": ""
         }),
         new CompassUpgradeBase(172, <CompassUpgradeModel>{
-            "name": "Grumblo's Guarantee",
+            "name": new GameText("Grumblo's_Guarantee"),
             "baseCost": 20000,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2598,7 +2599,7 @@ export const initCompassUpgradeRepo = () => {
             "x3": 286,
             "x4": 0,
             "x5": 0,
-            "description": "You can now GUARANTEE a Tempest stone to succeed by dragging a stack of 500 at once. This will use up 500 stones.",
+            "description": new GameText("You_can_now_GUARANTEE_a_Tempest_stone_to_succeed_by_dragging_a_stack_of_500_at_once._This_will_use_up_500_stones."),
             "group": ""
         })    
 ]

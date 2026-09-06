@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface FishingToolkitModel {
-    name: string,
+    name: GameText,
     depth1: number,
     depth2: number,
     depth3: number,

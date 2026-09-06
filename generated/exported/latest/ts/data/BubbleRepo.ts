@@ -1,6 +1,8 @@
 import { ComponentKindEnum } from '../enum/componentKindEnum';
 import { BubbleModel } from '../model/bubbleModel';
 import { ComponentModel } from '../model/componentModel';
+import { GameText } from '../model/gameText';
+import { ScalingModel } from '../model/scalingModel';
 
 export class BubbleBase { constructor(public index: number, public data: BubbleModel) { } }
 
@@ -11,11 +13,13 @@ export const initBubbleRepo = () => {
         new BubbleBase(0, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 0,
-            "name": "ROID RAGIN",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "+{ Total STR for all players, always.",
+            "name": new GameText("ROID_RAGIN"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Total_STR_for_all_players,_always."),
             "bonusKey": "TotalSTR",
             "requirements": [
                 {
@@ -28,16 +32,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(1, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 1,
-            "name": "WARRIORS RULE",
-            "x1": 2,
-            "x2": 50,
-            "scaling": "decayMulti",
-            "description": "All Orange Passive Bubbles, which are the smaller sized ones, give a {x higher bonus to your warrior-based classes.",
+            "name": new GameText("WARRIORS_RULE"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 2,
+                "x2": 50
+            },
+            "description": new GameText("All_Orange_Passive_Bubbles,_which_are_the_smaller_sized_ones,_give_a_{x_higher_bonus_to_your_warrior-based_classes."),
             "bonusKey": "Opassz",
             "requirements": [
                 {
@@ -50,16 +57,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(2, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 2,
-            "name": "HEARTY DIGGY",
-            "x1": 50,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% mining efficiency per power of 10 max HP that your character has. The perfect bonus for miners with infinite HP!",
+            "name": new GameText("HEARTY_DIGGY"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "description": new GameText("+{%_mining_efficiency_per_power_of_10_max_HP_that_your_character_has._The_perfect_bonus_for_miners_with_infinite_HP!"),
             "bonusKey": "MinEff",
             "requirements": [
                 {
@@ -72,16 +82,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(3, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 3,
-            "name": "WYOMING BLOOD",
-            "x1": 23.5,
-            "x2": 1.5,
-            "scaling": "bigBase",
-            "description": "+{% chance for Multiple Ores while Mining, and the max is now 300%, not 100%. Big bubbles like this must be equipped to give bonus.",
+            "name": new GameText("WYOMING_BLOOD"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 23.5,
+                "x2": 1.5
+            },
+            "description": new GameText("+{%_chance_for_Multiple_Ores_while_Mining,_and_the_max_is_now_300%,_not_100%._Big_bubbles_like_this_must_be_equipped_to_give_bonus."),
             "bonusKey": "MiningACTIVE",
             "requirements": [
                 {
@@ -94,16 +107,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(4, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 4,
-            "name": "REELY SMART",
-            "x1": 100,
-            "x2": 80,
-            "scaling": "decay",
-            "description": "+{% Mining and Fishing EXP gain. Y'know what, I'll even DOUBLE that bonus for whichever skill has the lower level!",
+            "name": new GameText("REELY_SMART"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 80
+            },
+            "description": new GameText("+{%_Mining_and_Fishing_EXP_gain._Y'know_what,_I'll_even_DOUBLE_that_bonus_for_whichever_skill_has_the_lower_level!"),
             "bonusKey": "MinFishEXP",
             "requirements": [
                 {
@@ -116,16 +132,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(5, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 5,
-            "name": "BIG MEATY CLAWS",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "Increases base damage by +$. This bonus increases based on how much Max HP you have above 250.",
+            "name": new GameText("BIG_MEATY_CLAWS"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("Increases_base_damage_by_+$._This_bonus_increases_based_on_how_much_Max_HP_you_have_above_250."),
             "bonusKey": "bdmgHP",
             "requirements": [
                 {
@@ -138,16 +157,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(6, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 6,
-            "name": "SPLOOSH SPLOOSH",
-            "x1": 23.5,
-            "x2": 1.5,
-            "scaling": "bigBase",
-            "description": "Multi-Fish fishing chance is increased by +{%, and your max Multi-Fish chance is 300% instead of 100%.",
+            "name": new GameText("SPLOOSH_SPLOOSH"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 23.5,
+                "x2": 1.5
+            },
+            "description": new GameText("Multi-Fish_fishing_chance_is_increased_by_+{%,_and_your_max_Multi-Fish_chance_is_300%_instead_of_100%."),
             "bonusKey": "FishingACTIVE",
             "requirements": [
                 {
@@ -160,16 +182,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(7, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 7,
-            "name": "STRONK TOOLS",
-            "x1": 65,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "The following tools give +{% more skilling Power than normal: $",
+            "name": new GameText("STRONK_TOOLS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 65,
+                "x2": 70
+            },
+            "description": new GameText("The_following_tools_give_+{%_more_skilling_Power_than_normal:_$"),
             "bonusKey": "ToolW",
             "requirements": [
                 {
@@ -182,16 +207,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(8, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 8,
-            "name": "FMJ",
-            "x1": 0.5,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "+{% more defence from Equipment. Also, +1 base Def per Class LV, up to +{.",
+            "name": new GameText("FMJ"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 0.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_more_defence_from_Equipment._Also,_+1_base_Def_per_Class_LV,_up_to_+{."),
             "bonusKey": "DefPct",
             "requirements": [
                 {
@@ -204,16 +232,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(9, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 9,
-            "name": "BAPPITY BOOPITY",
-            "x1": 35,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% critical Damage. Badabing, badaboom! Or in Italian, Babadabinga, babadaboomahh!",
+            "name": new GameText("BAPPITY_BOOPITY"),
+            "scaling": {
+                "func": "decay",
+                "x1": 35,
+                "x2": 100
+            },
+            "description": new GameText("+{%_critical_Damage._Badabing,_badaboom!_Or_in_Italian,_Babadabinga,_babadaboomahh!"),
             "bonusKey": "critDMG",
             "requirements": [
                 {
@@ -226,16 +257,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(10, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 10,
-            "name": "BRITTLEY SPEARS",
-            "x1": 40,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Total damage. This multiplies with other damage bonuses, but adds with the other '+% Total Damage' bubbles.",
+            "name": new GameText("BRITTLEY_SPEARS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Total_damage._This_multiplies_with_other_damage_bonuses,_but_adds_with_the_other_'+%_Total_Damage'_bubbles."),
             "bonusKey": "pctDmg1",
             "requirements": [
                 {
@@ -248,16 +282,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(11, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 11,
-            "name": "CALL ME BOB",
-            "x1": 25,
-            "x2": 2.5,
-            "scaling": "bigBase",
-            "description": "+{% Construction EXP Gain. Also gives +50% Bug-Fixing speed if your username is LavaFlame2.",
+            "name": new GameText("CALL_ME_BOB"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 25,
+                "x2": 2.5
+            },
+            "description": new GameText("+{%_Construction_EXP_Gain._Also_gives_+50%_Bug-Fixing_speed_if_your_username_is_LavaFlame2."),
             "bonusKey": "conEXPACTIVE",
             "requirements": [
                 {
@@ -270,16 +307,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(12, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 12,
-            "name": "CARPENTER",
-            "x1": 5,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Build Speed per Construction Level. Not affected by 'Warriors Rule' bubble.",
+            "name": new GameText("CARPENTER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Build_Speed_per_Construction_Level._Not_affected_by_'Warriors_Rule'_bubble."),
             "bonusKey": "Construction",
             "requirements": [
                 {
@@ -292,16 +332,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(13, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 13,
-            "name": "BUFF BOI TALENT",
-            "x1": 5,
-            "x2": 1,
-            "scaling": "bigBase",
-            "description": "+{ Talent Points for EACH tab! But it's just for warriors, don't tell the other classes!! NOTE: Doesn't affect Master Class",
+            "name": new GameText("BUFF_BOI_TALENT"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 5,
+                "x2": 1
+            },
+            "description": new GameText("+{_Talent_Points_for_EACH_tab!_But_it's_just_for_warriors,_don't_tell_the_other_classes!!_NOTE:_Doesn't_affect_Master_Class"),
             "bonusKey": "TalWarrior",
             "requirements": [
                 {
@@ -314,16 +357,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(14, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 14,
-            "name": "ORANGE BARGAIN",
-            "x1": 40,
-            "x2": 12,
-            "scaling": "decay",
-            "description": "The material costs of ALL orange bubbles are {% lower",
+            "name": new GameText("ORANGE_BARGAIN"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 12
+            },
+            "description": new GameText("The_material_costs_of_ALL_orange_bubbles_are_{%_lower"),
             "bonusKey": "BubbleCostOr",
             "requirements": [
                 {
@@ -336,16 +382,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(15, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 15,
-            "name": "PENNY OF STRENGTH",
-            "x1": 18,
-            "x2": 30,
-            "scaling": "decay",
-            "description": "+{% Cash from Monsters for every 250 STR. The pennies reflect your strength in themselves, thus making them more valuable!",
+            "name": new GameText("PENNY_OF_STRENGTH"),
+            "scaling": {
+                "func": "decay",
+                "x1": 18,
+                "x2": 30
+            },
+            "description": new GameText("+{%_Cash_from_Monsters_for_every_250_STR._The_pennies_reflect_your_strength_in_themselves,_thus_making_them_more_valuable!"),
             "bonusKey": "CashSTR",
             "requirements": [
                 {
@@ -358,16 +407,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(16, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 16,
-            "name": "MULTORANGE",
-            "x1": 1.4,
-            "x2": 30,
-            "scaling": "decayMulti",
-            "description": "The following orange bubbles give {x higher bonus than displayed: 1st, 3rd, 5th, 8th, 15th",
+            "name": new GameText("MULTORANGE"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 1.4,
+                "x2": 30
+            },
+            "description": new GameText("The_following_orange_bubbles_give_{x_higher_bonus_than_displayed:_1st,_3rd,_5th,_8th,_15th"),
             "bonusKey": "MultiOr",
             "requirements": [
                 {
@@ -380,16 +432,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(17, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 17,
-            "name": "DREAM OF IRONFISH",
-            "x1": 12,
-            "x2": 30,
-            "scaling": "decay",
-            "description": "+{% Mining and Fishing AFK GAINS rate. Wow, how bias can you get... giving the warrior's bubble TWO afk gain bonuses.",
+            "name": new GameText("DREAM_OF_IRONFISH"),
+            "scaling": {
+                "func": "decay",
+                "x1": 12,
+                "x2": 30
+            },
+            "description": new GameText("+{%_Mining_and_Fishing_AFK_GAINS_rate._Wow,_how_bias_can_you_get..._giving_the_warrior's_bubble_TWO_afk_gain_bonuses."),
             "bonusKey": "MinFshAFK",
             "requirements": [
                 {
@@ -402,16 +457,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(18, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 18,
-            "name": "SHIMMERON",
-            "x1": 80,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% Gold Food Effect. Go on, its ok, I won't be offended. No seriously, go upgrade something else, I know I'm not a good upgrade...",
+            "name": new GameText("SHIMMERON"),
+            "scaling": {
+                "func": "decay",
+                "x1": 80,
+                "x2": 40
+            },
+            "description": new GameText("+{%_Gold_Food_Effect._Go_on,_its_ok,_I_won't_be_offended._No_seriously,_go_upgrade_something_else,_I_know_I'm_not_a_good_upgrade..."),
             "bonusKey": "GFoodz",
             "requirements": [
                 {
@@ -424,16 +482,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(19, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 19,
-            "name": "BITE BUT NOT CHEW",
-            "x1": 50,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% Food Non-Consume chance. Also, if your capped Non-Consume chance happens to be 98%, this changes it to 99%!",
+            "name": new GameText("BITE_BUT_NOT_CHEW"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 40
+            },
+            "description": new GameText("+{%_Food_Non-Consume_chance._Also,_if_your_capped_Non-Consume_chance_happens_to_be_98%,_this_changes_it_to_99%!"),
             "bonusKey": "nonFoodACTIVE",
             "requirements": [
                 {
@@ -446,16 +507,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(20, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 20,
-            "name": "SPEAR POWAH",
-            "x1": 40,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% more Weapon Power from your weapon, but only if its a Spear!",
+            "name": new GameText("SPEAR_POWAH"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 60
+            },
+            "description": new GameText("+{%_more_Weapon_Power_from_your_weapon,_but_only_if_its_a_Spear!"),
             "bonusKey": "W1",
             "requirements": [
                 {
@@ -468,16 +532,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(21, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 21,
-            "name": "SLABI OREFISH",
-            "x1": 3,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Mining and Fishing Power per 100 items found, shown on The Slab!",
+            "name": new GameText("SLABI_OREFISH"),
+            "scaling": {
+                "func": "decay",
+                "x1": 3,
+                "x2": 60
+            },
+            "description": new GameText("+{_Mining_and_Fishing_Power_per_100_items_found,_shown_on_The_Slab!"),
             "bonusKey": "W2",
             "requirements": [
                 {
@@ -490,16 +557,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(22, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 22,
-            "name": "GAMER AT HEART",
-            "x1": 20,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "When claiming AFK Gains, +{% chance to gain an equal amount of time for Gaming progress!",
+            "name": new GameText("GAMER_AT_HEART"),
+            "scaling": {
+                "func": "decay",
+                "x1": 20,
+                "x2": 60
+            },
+            "description": new GameText("When_claiming_AFK_Gains,_+{%_chance_to_gain_an_equal_amount_of_time_for_Gaming_progress!"),
             "bonusKey": "W3ACTIVE",
             "requirements": [
                 {
@@ -512,16 +582,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(23, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 23,
-            "name": "SLABI STRENGTH",
-            "x1": 25,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Base STR per 100 items found, shown on The Slab!",
+            "name": new GameText("SLABI_STRENGTH"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 60
+            },
+            "description": new GameText("+{_Base_STR_per_100_items_found,_shown_on_The_Slab!"),
             "bonusKey": "W4",
             "requirements": [
                 {
@@ -534,16 +607,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(24, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 24,
-            "name": "POWER TRIONE",
-            "x1": 23,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Total Damage per 250 STR, but only for warriors! No triple dipping into AGI and WIS! Also this, but for beginners with LUK!",
+            "name": new GameText("POWER_TRIONE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 23,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Total_Damage_per_250_STR,_but_only_for_warriors!_No_triple_dipping_into_AGI_and_WIS!_Also_this,_but_for_beginners_with_LUK!"),
             "bonusKey": "W5",
             "requirements": [
                 {
@@ -556,16 +632,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(25, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 25,
-            "name": "FARQUAD FORCE",
-            "x1": 30,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "The effect STR has on Damage is increased by +{%",
+            "name": new GameText("FARQUAD_FORCE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 60
+            },
+            "description": new GameText("The_effect_STR_has_on_Damage_is_increased_by_+{%"),
             "bonusKey": "W6",
             "requirements": [
                 {
@@ -578,16 +657,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(26, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 26,
-            "name": "ENDGAME EFF I",
-            "x1": 3,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Mining and Fishing Power. This bonus increases based on every 10 Class LVs you are above 500.",
+            "name": new GameText("ENDGAME_EFF_I"),
+            "scaling": {
+                "func": "decay",
+                "x1": 3,
+                "x2": 60
+            },
+            "description": new GameText("+{_Mining_and_Fishing_Power._This_bonus_increases_based_on_every_10_Class_LVs_you_are_above_500."),
             "bonusKey": "W7",
             "requirements": [
                 {
@@ -600,16 +682,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(27, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 27,
-            "name": "TOME STRENGTH",
-            "x1": 2.5,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% STR for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+            "name": new GameText("TOME_STRENGTH"),
+            "scaling": {
+                "func": "decay",
+                "x1": 2.5,
+                "x2": 60
+            },
+            "description": new GameText("+{%_STR_for_every_2000_Tome_Completion_Points_over_5000._So_you'd_get_one_stack_of_this_at_7000_pts,_two_at_9000,_etc"),
             "bonusKey": "W8",
             "requirements": [
                 {
@@ -622,16 +707,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(28, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 28,
-            "name": "ESSENCE BOOST",
-            "x1": 50,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% Red Essence Gain, this bonus increases based on the total level of ALL your warriors!",
+            "name": new GameText("ESSENCE_BOOST"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 60
+            },
+            "description": new GameText("+{%_Red_Essence_Gain,_this_bonus_increases_based_on_the_total_level_of_ALL_your_warriors!"),
             "bonusKey": "W9AllCharz",
             "requirements": [
                 {
@@ -644,16 +732,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(29, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 29,
-            "name": "CROP CHAPTER",
-            "x1": 12,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Crop Evolution chance for every 2000 Tome Completion Points above 5000.",
+            "name": new GameText("CROP_CHAPTER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 12,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Crop_Evolution_chance_for_every_2000_Tome_Completion_Points_above_5000."),
             "bonusKey": "W10AllCharz",
             "requirements": [
                 {
@@ -666,16 +757,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(30, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 30,
-            "name": "DOUBLE PAGEY",
-            "x1": 30,
-            "x2": 130,
-            "scaling": "decay",
-            "description": "+{% Multi Page chance for active Spelunking! Now you can not read things TWICE as much!! Who am I even talking to!!!",
+            "name": new GameText("DOUBLE_PAGEY"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 130
+            },
+            "description": new GameText("+{%_Multi_Page_chance_for_active_Spelunking!_Now_you_can_not_read_things_TWICE_as_much!!_Who_am_I_even_talking_to!!!"),
             "bonusKey": "W11",
             "requirements": [
                 {
@@ -688,16 +782,19 @@ export const initBubbleRepo = () => {
                     "quantity": 7,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(31, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 31,
-            "name": "DMG OF THE SUN",
-            "x1": 4000,
-            "x2": 300,
-            "scaling": "decay",
-            "description": "+{% Total Damage. This is additive, so the better you are the less you'll even notice this bonus.",
+            "name": new GameText("DMG_OF_THE_SUN"),
+            "scaling": {
+                "func": "decay",
+                "x1": 4000,
+                "x2": 300
+            },
+            "description": new GameText("+{%_Total_Damage._This_is_additive,_so_the_better_you_are_the_less_you'll_even_notice_this_bonus."),
             "bonusKey": "W12",
             "requirements": [
                 {
@@ -710,16 +807,19 @@ export const initBubbleRepo = () => {
                     "quantity": 8,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(32, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 32,
-            "name": "BONE BUBBLE",
-            "x1": 200,
-            "x2": 500,
-            "scaling": "decay",
-            "description": "+{% Extra Dust for Deathbringers. Wait I meant Bones, since Dust is for Arcane Cultists. Wait I meant Windwalkers.",
+            "name": new GameText("BONE_BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 200,
+                "x2": 500
+            },
+            "description": new GameText("+{%_Extra_Dust_for_Deathbringers._Wait_I_meant_Bones,_since_Dust_is_for_Arcane_Cultists._Wait_I_meant_Windwalkers."),
             "bonusKey": "W13",
             "requirements": [
                 {
@@ -732,16 +832,19 @@ export const initBubbleRepo = () => {
                     "quantity": 9,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(33, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 33,
-            "name": "ROYAL RICHES",
-            "x1": 20,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% Resource Collection Rate for all of your Royal Guardian's Outposts",
+            "name": new GameText("ROYAL_RICHES"),
+            "scaling": {
+                "func": "decay",
+                "x1": 20,
+                "x2": 40
+            },
+            "description": new GameText("+{%_Resource_Collection_Rate_for_all_of_your_Royal_Guardian's_Outposts"),
             "bonusKey": "W14",
             "requirements": [
                 {
@@ -754,16 +857,19 @@ export const initBubbleRepo = () => {
                     "quantity": 20,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(34, <BubbleModel>{
             "cauldron": "Power Cauldron",
             "index": 34,
-            "name": "BUBBLE",
-            "x1": 99,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "It's just a normal bubble. It doesn't have a bonus yet, it just floats and is round.",
+            "name": new GameText("BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 99,
+                "x2": 40
+            },
+            "description": new GameText("It's_just_a_normal_bubble._It_doesn't_have_a_bonus_yet,_it_just_floats_and_is_round."),
             "bonusKey": "W15",
             "requirements": [
                 {
@@ -776,16 +882,19 @@ export const initBubbleRepo = () => {
                     "quantity": 50,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(35, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 0,
-            "name": "SWIFT STEPPIN",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "+{ Total AGI for all players, always.",
+            "name": new GameText("SWIFT_STEPPIN"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Total_AGI_for_all_players,_always."),
             "bonusKey": "TotalAGI",
             "requirements": [
                 {
@@ -798,16 +907,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(36, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 1,
-            "name": "ARCHER OR BUST",
-            "x1": 2,
-            "x2": 50,
-            "scaling": "decayMulti",
-            "description": "All Green Passive Bonuses, which are the smaller sized ones, give {x more bonuses to your archer-based characters.",
+            "name": new GameText("ARCHER_OR_BUST"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 2,
+                "x2": 50
+            },
+            "description": new GameText("All_Green_Passive_Bonuses,_which_are_the_smaller_sized_ones,_give_{x_more_bonuses_to_your_archer-based_characters."),
             "bonusKey": "Gpassz",
             "requirements": [
                 {
@@ -820,16 +932,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(37, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 2,
-            "name": "HAMMER HAMMER",
-            "x1": 23,
-            "x2": 2,
-            "scaling": "bigBase",
-            "description": "Lets you produce two items at once in the anvil, and gives +{% production speed. Big bubbles like this must be equipped to give bonus.",
+            "name": new GameText("HAMMER_HAMMER"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 23,
+                "x2": 2
+            },
+            "description": new GameText("Lets_you_produce_two_items_at_once_in_the_anvil,_and_gives_+{%_production_speed._Big_bubbles_like_this_must_be_equipped_to_give_bonus."),
             "bonusKey": "AnvilACTIVE",
             "requirements": [
                 {
@@ -842,16 +957,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(38, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 3,
-            "name": "LIL BIG DAMAGE",
-            "x1": 20,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% Mastery. Mastery is your stat that boosts minimum damage. Just like in Maplest... err, just like how I thought it up myself!",
+            "name": new GameText("LIL_BIG_DAMAGE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 20,
+                "x2": 100
+            },
+            "description": new GameText("+{%_Mastery._Mastery_is_your_stat_that_boosts_minimum_damage._Just_like_in_Maplest..._err,_just_like_how_I_thought_it_up_myself!"),
             "bonusKey": "Mastery",
             "requirements": [
                 {
@@ -864,16 +982,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(39, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 4,
-            "name": "ANVILNOMICS",
-            "x1": 40,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "Costs for buying Anvil Production Points is reduced by {%. This is just like a tax cut, so remember me as a hero!",
+            "name": new GameText("ANVILNOMICS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "description": new GameText("Costs_for_buying_Anvil_Production_Points_is_reduced_by_{%._This_is_just_like_a_tax_cut,_so_remember_me_as_a_hero!"),
             "bonusKey": "AnvilProdCost",
             "requirements": [
                 {
@@ -886,16 +1007,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(40, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 5,
-            "name": "QUICK SLAP",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "Increases base damage by +$. This bonus increases based on how much Movement Speed you have above 110%.",
+            "name": new GameText("QUICK_SLAP"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("Increases_base_damage_by_+$._This_bonus_increases_based_on_how_much_Movement_Speed_you_have_above_110%."),
             "bonusKey": "bdmgSPD",
             "requirements": [
                 {
@@ -908,16 +1032,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(41, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 6,
-            "name": "SANIC TOOLS",
-            "x1": 65,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "The following tools give +{% more skilling Power than normal: $",
+            "name": new GameText("SANIC_TOOLS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 65,
+                "x2": 70
+            },
+            "description": new GameText("The_following_tools_give_+{%_more_skilling_Power_than_normal:_$"),
             "bonusKey": "ToolA",
             "requirements": [
                 {
@@ -930,16 +1057,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(42, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 7,
-            "name": "BUG]",
-            "x1": 23.5,
-            "x2": 1.5,
-            "scaling": "bigBase",
-            "description": "Multi-Bug catching chance is increased by +{%, and your max Multi-Bug chance is 300% instead of 100%.",
+            "name": new GameText("BUG]"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 23.5,
+                "x2": 1.5
+            },
+            "description": new GameText("Multi-Bug_catching_chance_is_increased_by_+{%,_and_your_max_Multi-Bug_chance_is_300%_instead_of_100%."),
             "bonusKey": "CatchingACTIVE",
             "requirements": [
                 {
@@ -952,16 +1082,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(43, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 8,
-            "name": "SHAQURACY",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "Your secondary stat (WIS for warrior, STR for archer, AGI for mage) gives +{% more Accuracy than normal.",
+            "name": new GameText("SHAQURACY"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("Your_secondary_stat_(WIS_for_warrior,_STR_for_archer,_AGI_for_mage)_gives_+{%_more_Accuracy_than_normal."),
             "bonusKey": "AccPct",
             "requirements": [
                 {
@@ -974,16 +1107,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(44, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 9,
-            "name": "CHEAP SHOT",
-            "x1": 7,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% critical Chance, as it increases the chance for your attack to hit the monster's privates, and for the monster to be male.",
+            "name": new GameText("CHEAP_SHOT"),
+            "scaling": {
+                "func": "decay",
+                "x1": 7,
+                "x2": 100
+            },
+            "description": new GameText("+{%_critical_Chance,_as_it_increases_the_chance_for_your_attack_to_hit_the_monster's_privates,_and_for_the_monster_to_be_male."),
             "bonusKey": "CritChance",
             "requirements": [
                 {
@@ -996,16 +1132,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(45, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 10,
-            "name": "BOW JACK",
-            "x1": 40,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Total damage. This multiplies with other damage bonuses, but adds with the other '+% Total Damage' bubbles.",
+            "name": new GameText("BOW_JACK"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Total_damage._This_multiplies_with_other_damage_bonuses,_but_adds_with_the_other_'+%_Total_Damage'_bubbles."),
             "bonusKey": "pctDmg2",
             "requirements": [
                 {
@@ -1018,16 +1157,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(46, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 11,
-            "name": "CALL ME ASH",
-            "x1": 25,
-            "x2": 2,
-            "scaling": "bigBase",
-            "description": "+{% Trapping Efficiency when this bubble is equipped. Also, +1 Placeable Trap ALWAYS, even when this isn't equipped!",
+            "name": new GameText("CALL_ME_ASH"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 25,
+                "x2": 2
+            },
+            "description": new GameText("+{%_Trapping_Efficiency_when_this_bubble_is_equipped._Also,_+1_Placeable_Trap_ALWAYS,_even_when_this_isn't_equipped!"),
             "bonusKey": "TrapACTIVE",
             "requirements": [
                 {
@@ -1040,16 +1182,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(47, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 12,
-            "name": "CUZ I CATCH EM ALL",
-            "x1": 3,
-            "x2": 100,
-            "scaling": "decayMulti",
-            "description": "{x more likely to catch shiny critters when opening a trap.",
+            "name": new GameText("CUZ_I_CATCH_EM_ALL"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 3,
+                "x2": 100
+            },
+            "description": new GameText("{x_more_likely_to_catch_shiny_critters_when_opening_a_trap."),
             "bonusKey": "CritShiny",
             "requirements": [
                 {
@@ -1062,16 +1207,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(48, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 13,
-            "name": "FAST BOI TALENT",
-            "x1": 5,
-            "x2": 1,
-            "scaling": "bigBase",
-            "description": "+{ Talent Points for EACH tab, but just for Archers! Oh, and also for the SECRET class... NOTE: Doesn't affect Master Class",
+            "name": new GameText("FAST_BOI_TALENT"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 5,
+                "x2": 1
+            },
+            "description": new GameText("+{_Talent_Points_for_EACH_tab,_but_just_for_Archers!_Oh,_and_also_for_the_SECRET_class..._NOTE:_Doesn't_affect_Master_Class"),
             "bonusKey": "TalArchers",
             "requirements": [
                 {
@@ -1084,16 +1232,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(49, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 14,
-            "name": "GREEN BARGAIN",
-            "x1": 40,
-            "x2": 12,
-            "scaling": "decay",
-            "description": "The material costs of ALL green bubbles are {% lower",
+            "name": new GameText("GREEN_BARGAIN"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 12
+            },
+            "description": new GameText("The_material_costs_of_ALL_green_bubbles_are_{%_lower"),
             "bonusKey": "BubbleCostGr",
             "requirements": [
                 {
@@ -1106,16 +1257,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(50, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 15,
-            "name": "DOLLAR OF AGILITY",
-            "x1": 18,
-            "x2": 30,
-            "scaling": "decay",
-            "description": "+{% Cash from Monsters for every 250 AGI. The extra agility allows the dollars to stretch in size and increase in value!",
+            "name": new GameText("DOLLAR_OF_AGILITY"),
+            "scaling": {
+                "func": "decay",
+                "x1": 18,
+                "x2": 30
+            },
+            "description": new GameText("+{%_Cash_from_Monsters_for_every_250_AGI._The_extra_agility_allows_the_dollars_to_stretch_in_size_and_increase_in_value!"),
             "bonusKey": "CashAGI",
             "requirements": [
                 {
@@ -1128,16 +1282,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(51, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 16,
-            "name": "PREMIGREEN",
-            "x1": 1.4,
-            "x2": 30,
-            "scaling": "decayMulti",
-            "description": "The following green bubbles give {x higher bonus than displayed: 1st, 7th, 10th, 13th, 15th",
+            "name": new GameText("PREMIGREEN"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 1.4,
+                "x2": 30
+            },
+            "description": new GameText("The_following_green_bubbles_give_{x_higher_bonus_than_displayed:_1st,_7th,_10th,_13th,_15th"),
             "bonusKey": "MultiGr",
             "requirements": [
                 {
@@ -1150,16 +1307,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(52, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 17,
-            "name": "FLY IN MIND",
-            "x1": 12,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% Catching AFK Gains Rate. Now you too can dream about bugs in your sleep, just like I do all the time!!!!",
+            "name": new GameText("FLY_IN_MIND"),
+            "scaling": {
+                "func": "decay",
+                "x1": 12,
+                "x2": 40
+            },
+            "description": new GameText("+{%_Catching_AFK_Gains_Rate._Now_you_too_can_dream_about_bugs_in_your_sleep,_just_like_I_do_all_the_time!!!!"),
             "bonusKey": "CatchinAFK",
             "requirements": [
                 {
@@ -1172,16 +1332,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(53, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 18,
-            "name": "KILL PER KILL",
-            "x1": 70,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% extra Kills for Deathnote and opening portals to new maps. Shoutout to my Idle Skilling players who remember 'Kill Per Kill'!",
+            "name": new GameText("KILL_PER_KILL"),
+            "scaling": {
+                "func": "decay",
+                "x1": 70,
+                "x2": 40
+            },
+            "description": new GameText("+{%_extra_Kills_for_Deathnote_and_opening_portals_to_new_maps._Shoutout_to_my_Idle_Skilling_players_who_remember_'Kill_Per_Kill'!"),
             "bonusKey": "kpkACTIVE",
             "requirements": [
                 {
@@ -1194,16 +1357,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(54, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 19,
-            "name": "AFK EXPEXP",
-            "x1": 40,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% chance for Double EXP when claiming AFK gains. You'll know this happens because it literally tells you it happened!",
+            "name": new GameText("AFK_EXPEXP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 40
+            },
+            "description": new GameText("+{%_chance_for_Double_EXP_when_claiming_AFK_gains._You'll_know_this_happens_because_it_literally_tells_you_it_happened!"),
             "bonusKey": "DubEXP",
             "requirements": [
                 {
@@ -1216,16 +1382,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(55, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 20,
-            "name": "BOW POWER",
-            "x1": 40,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% more Weapon Power from your weapon, but only if its a Bow!",
+            "name": new GameText("BOW_POWER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 60
+            },
+            "description": new GameText("+{%_more_Weapon_Power_from_your_weapon,_but_only_if_its_a_Bow!"),
             "bonusKey": "A1",
             "requirements": [
                 {
@@ -1238,16 +1407,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(56, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 21,
-            "name": "SLABO CRITTERBUG",
-            "x1": 3,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Catching and Trapping Power per 100 items found, shown on The Slab!",
+            "name": new GameText("SLABO_CRITTERBUG"),
+            "scaling": {
+                "func": "decay",
+                "x1": 3,
+                "x2": 60
+            },
+            "description": new GameText("+{_Catching_and_Trapping_Power_per_100_items_found,_shown_on_The_Slab!"),
             "bonusKey": "A2",
             "requirements": [
                 {
@@ -1260,16 +1432,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(57, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 22,
-            "name": "SAILOR AT HEART",
-            "x1": 16,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "When claiming AFK Gains, +{% chance to gain an equal amount of time for Sailing progress!",
+            "name": new GameText("SAILOR_AT_HEART"),
+            "scaling": {
+                "func": "decay",
+                "x1": 16,
+                "x2": 60
+            },
+            "description": new GameText("When_claiming_AFK_Gains,_+{%_chance_to_gain_an_equal_amount_of_time_for_Sailing_progress!"),
             "bonusKey": "A3ACTIVE",
             "requirements": [
                 {
@@ -1282,16 +1457,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(58, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 23,
-            "name": "SLABO AGILITY",
-            "x1": 25,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Base AGI and LUK per 100 items found, shown on The Slab! Woah cool this is like a Archer Beginner crossover bubble!",
+            "name": new GameText("SLABO_AGILITY"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 60
+            },
+            "description": new GameText("+{_Base_AGI_and_LUK_per_100_items_found,_shown_on_The_Slab!_Woah_cool_this_is_like_a_Archer_Beginner_crossover_bubble!"),
             "bonusKey": "A4",
             "requirements": [
                 {
@@ -1304,16 +1482,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(59, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 24,
-            "name": "POWER TRITWO",
-            "x1": 23,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Total Damage per 250 AGI, but only for archers! No triple dipping into STR and WIS!",
+            "name": new GameText("POWER_TRITWO"),
+            "scaling": {
+                "func": "decay",
+                "x1": 23,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Total_Damage_per_250_AGI,_but_only_for_archers!_No_triple_dipping_into_STR_and_WIS!"),
             "bonusKey": "A5",
             "requirements": [
                 {
@@ -1326,16 +1507,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(60, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 25,
-            "name": "QUICKDRAW QUIVER",
-            "x1": 40,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "The effect AGI has on Damage is increased by +{%",
+            "name": new GameText("QUICKDRAW_QUIVER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 60
+            },
+            "description": new GameText("The_effect_AGI_has_on_Damage_is_increased_by_+{%"),
             "bonusKey": "A6",
             "requirements": [
                 {
@@ -1348,16 +1532,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(61, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 26,
-            "name": "ESSENCE BOOST",
-            "x1": 50,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% Green Essence Gain, this bonus increases based on the total level of ALL your archers!",
+            "name": new GameText("ESSENCE_BOOST"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 60
+            },
+            "description": new GameText("+{%_Green_Essence_Gain,_this_bonus_increases_based_on_the_total_level_of_ALL_your_archers!"),
             "bonusKey": "A7AllCharz",
             "requirements": [
                 {
@@ -1370,16 +1557,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(62, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 27,
-            "name": "ENDGAME EFF II",
-            "x1": 3,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Catching and Trapping Power. This bonus increases based on every 10 Class LVs you are above 500.",
+            "name": new GameText("ENDGAME_EFF_II"),
+            "scaling": {
+                "func": "decay",
+                "x1": 3,
+                "x2": 60
+            },
+            "description": new GameText("+{_Catching_and_Trapping_Power._This_bonus_increases_based_on_every_10_Class_LVs_you_are_above_500."),
             "bonusKey": "A8",
             "requirements": [
                 {
@@ -1392,16 +1582,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(63, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 28,
-            "name": "TOME AGILITY",
-            "x1": 2.5,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% AGI for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+            "name": new GameText("TOME_AGILITY"),
+            "scaling": {
+                "func": "decay",
+                "x1": 2.5,
+                "x2": 60
+            },
+            "description": new GameText("+{%_AGI_for_every_2000_Tome_Completion_Points_over_5000._So_you'd_get_one_stack_of_this_at_7000_pts,_two_at_9000,_etc"),
             "bonusKey": "A9",
             "requirements": [
                 {
@@ -1414,16 +1607,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(64, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 29,
-            "name": "STEALTH CHAPTER",
-            "x1": 10,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Stealth (the stat that lowers detection rate in Sneaking) for every 2000 Tome Completion Points above 5000.",
+            "name": new GameText("STEALTH_CHAPTER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 10,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Stealth_(the_stat_that_lowers_detection_rate_in_Sneaking)_for_every_2000_Tome_Completion_Points_above_5000."),
             "bonusKey": "A10AllCharz",
             "requirements": [
                 {
@@ -1436,16 +1632,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(65, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 30,
-            "name": "SPAPUNKIE",
-            "x1": 400,
-            "x2": 150,
-            "scaling": "decay",
-            "description": "+{% Spelunking Efficiency. You yearn that much more for the tiny gaps in caverns that man was not meant to venture...",
+            "name": new GameText("SPAPUNKIE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 400,
+                "x2": 150
+            },
+            "description": new GameText("+{%_Spelunking_Efficiency._You_yearn_that_much_more_for_the_tiny_gaps_in_caverns_that_man_was_not_meant_to_venture..."),
             "bonusKey": "A11",
             "requirements": [
                 {
@@ -1458,16 +1657,19 @@ export const initBubbleRepo = () => {
                     "quantity": 7,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(66, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 31,
-            "name": "DMG OF THE MOON",
-            "x1": 4000,
-            "x2": 300,
-            "scaling": "decay",
-            "description": "+{% Total Damage. This is additive, so the better you are the less you'll even notice this bonus.",
+            "name": new GameText("DMG_OF_THE_MOON"),
+            "scaling": {
+                "func": "decay",
+                "x1": 4000,
+                "x2": 300
+            },
+            "description": new GameText("+{%_Total_Damage._This_is_additive,_so_the_better_you_are_the_less_you'll_even_notice_this_bonus."),
             "bonusKey": "A12",
             "requirements": [
                 {
@@ -1480,16 +1682,19 @@ export const initBubbleRepo = () => {
                     "quantity": 8,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(67, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 32,
-            "name": "DUST BUBBLE",
-            "x1": 200,
-            "x2": 500,
-            "scaling": "decay",
-            "description": "+{% Extra Dust for Windwalkers.",
+            "name": new GameText("DUST_BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 200,
+                "x2": 500
+            },
+            "description": new GameText("+{%_Extra_Dust_for_Windwalkers."),
             "bonusKey": "A13",
             "requirements": [
                 {
@@ -1502,16 +1707,19 @@ export const initBubbleRepo = () => {
                     "quantity": 9,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(68, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 33,
-            "name": "BUBBLE",
-            "x1": 99,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "It's just a normal bubble. It doesn't have a bonus yet, it just floats and is round.",
+            "name": new GameText("BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 99,
+                "x2": 40
+            },
+            "description": new GameText("It's_just_a_normal_bubble._It_doesn't_have_a_bonus_yet,_it_just_floats_and_is_round."),
             "bonusKey": "A14",
             "requirements": [
                 {
@@ -1524,16 +1732,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(69, <BubbleModel>{
             "cauldron": "Quicc Cauldron",
             "index": 34,
-            "name": "BUBBLE",
-            "x1": 99,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "It's just a normal bubble. It doesn't have a bonus yet, it just floats and is round.",
+            "name": new GameText("BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 99,
+                "x2": 40
+            },
+            "description": new GameText("It's_just_a_normal_bubble._It_doesn't_have_a_bonus_yet,_it_just_floats_and_is_round."),
             "bonusKey": "A15",
             "requirements": [
                 {
@@ -1546,16 +1757,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(70, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 0,
-            "name": "STABLE JENIUS",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "+{ Total WIS for all players, always.",
+            "name": new GameText("STABLE_JENIUS"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Total_WIS_for_all_players,_always."),
             "bonusKey": "TotalWIS",
             "requirements": [
                 {
@@ -1568,16 +1782,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(71, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 1,
-            "name": "MAGE IS BEST",
-            "x1": 2,
-            "x2": 50,
-            "scaling": "decayMulti",
-            "description": "All Purple Passive Bonuses, which are the smaller sized ones, give {x more bonuses to your mage-based characters.",
+            "name": new GameText("MAGE_IS_BEST"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 2,
+                "x2": 50
+            },
+            "description": new GameText("All_Purple_Passive_Bonuses,_which_are_the_smaller_sized_ones,_give_{x_more_bonuses_to_your_mage-based_characters."),
             "bonusKey": "Ppassz",
             "requirements": [
                 {
@@ -1590,16 +1807,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(72, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 2,
-            "name": "HOCUS CHOPPUS",
-            "x1": 50,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% choppin efficiency per power of 10 max MP that your character has. Super diaper! Err, duper.",
+            "name": new GameText("HOCUS_CHOPPUS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "description": new GameText("+{%_choppin_efficiency_per_power_of_10_max_MP_that_your_character_has._Super_diaper!_Err,_duper."),
             "bonusKey": "ChopEff",
             "requirements": [
                 {
@@ -1612,16 +1832,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(73, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 3,
-            "name": "MOLTO LOGGO",
-            "x1": 23.5,
-            "x2": 1.5,
-            "scaling": "bigBase",
-            "description": "+{% chance for Multiple Logs while Choppin, and the max is now 300%, not 100%. Big bubbles like this must be equipped to give bonus.",
+            "name": new GameText("MOLTO_LOGGO"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 23.5,
+                "x2": 1.5
+            },
+            "description": new GameText("+{%_chance_for_Multiple_Logs_while_Choppin,_and_the_max_is_now_300%,_not_100%._Big_bubbles_like_this_must_be_equipped_to_give_bonus."),
             "bonusKey": "MultiLogACTIVE",
             "requirements": [
                 {
@@ -1634,16 +1857,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(74, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 4,
-            "name": "NOODUBBLE",
-            "x1": 100,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% Choppin' and Alchemy EXP gain. Y'know what, I'll even... actually, never mind.",
+            "name": new GameText("NOODUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 60
+            },
+            "description": new GameText("+{%_Choppin'_and_Alchemy_EXP_gain._Y'know_what,_I'll_even..._actually,_never_mind."),
             "bonusKey": "ChopAlchEXP",
             "requirements": [
                 {
@@ -1656,16 +1882,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(75, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 5,
-            "name": "NAME I GUESS",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "Increases base damage by +$. This bonus increases based on how much Max MP you have above 150.",
+            "name": new GameText("NAME_I_GUESS"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("Increases_base_damage_by_+$._This_bonus_increases_based_on_how_much_Max_MP_you_have_above_150."),
             "bonusKey": "bdmgMP",
             "requirements": [
                 {
@@ -1678,16 +1907,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(76, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 6,
-            "name": "LE BRAIN TOOLS",
-            "x1": 65,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "The following tools give +{% more skilling Power than normal: $",
+            "name": new GameText("LE_BRAIN_TOOLS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 65,
+                "x2": 70
+            },
+            "description": new GameText("The_following_tools_give_+{%_more_skilling_Power_than_normal:_$"),
             "bonusKey": "ToolM",
             "requirements": [
                 {
@@ -1700,16 +1932,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(77, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 7,
-            "name": "COOKIN ROADKILL",
-            "x1": 120,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "Cranium Cooking lasts {% longer, gives {% more progress per kill, and has a {% lower cooldown. Also +{% Alchemy EXP!",
+            "name": new GameText("COOKIN_ROADKILL"),
+            "scaling": {
+                "func": "decay",
+                "x1": 120,
+                "x2": 70
+            },
+            "description": new GameText("Cranium_Cooking_lasts_{%_longer,_gives_{%_more_progress_per_kill,_and_has_a_{%_lower_cooldown._Also_+{%_Alchemy_EXP!"),
             "bonusKey": "AlchemyACTIVE",
             "requirements": [
                 {
@@ -1722,16 +1957,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(78, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 8,
-            "name": "BREWSTACHIO",
-            "x1": 50,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% Brew Speed. This a multiplicative bonus, which means its ultra powerful, all the time! Even on Mondays, the worst day!",
+            "name": new GameText("BREWSTACHIO"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "description": new GameText("+{%_Brew_Speed._This_a_multiplicative_bonus,_which_means_its_ultra_powerful,_all_the_time!_Even_on_Mondays,_the_worst_day!"),
             "bonusKey": "BrewSpd",
             "requirements": [
                 {
@@ -1744,16 +1982,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(79, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 9,
-            "name": "ALL FOR KILL",
-            "x1": 40,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "Attack Talents give +{% higher bonuses to Offline Gains than they normally do. So you might as well just AFK forever, bye!",
+            "name": new GameText("ALL_FOR_KILL"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "description": new GameText("Attack_Talents_give_+{%_higher_bonuses_to_Offline_Gains_than_they_normally_do._So_you_might_as_well_just_AFK_forever,_bye!"),
             "bonusKey": "AttackAfk",
             "requirements": [
                 {
@@ -1766,16 +2007,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(80, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 10,
-            "name": "MATTY STAFFORD",
-            "x1": 40,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Total damage. This multiplies with other damage bonuses, but adds with the other '+% Total Damage' bubbles.",
+            "name": new GameText("MATTY_STAFFORD"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Total_damage._This_multiplies_with_other_damage_bonuses,_but_adds_with_the_other_'+%_Total_Damage'_bubbles."),
             "bonusKey": "pctDmg3",
             "requirements": [
                 {
@@ -1788,16 +2032,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(81, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 11,
-            "name": "CALL ME POPE",
-            "x1": 2.4,
-            "x2": 70,
-            "scaling": "decayMulti",
-            "description": "{x Worship Charge rate per hour. Also, {x Max Worship Charge! You bouta go super with all that charge... just sayin'",
+            "name": new GameText("CALL_ME_POPE"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 2.4,
+                "x2": 70
+            },
+            "description": new GameText("{x_Worship_Charge_rate_per_hour._Also,_{x_Max_Worship_Charge!_You_bouta_go_super_with_all_that_charge..._just_sayin'"),
             "bonusKey": "worshipACTIVE",
             "requirements": [
                 {
@@ -1810,16 +2057,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(82, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 12,
-            "name": "GOSPEL LEADER",
-            "x1": 60,
-            "x2": 30,
-            "scaling": "decay",
-            "description": "+{% Max Charge per 10 Worship levels. I guess you could say this upgrade doesn't come Free of Charge!",
+            "name": new GameText("GOSPEL_LEADER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 60,
+                "x2": 30
+            },
+            "description": new GameText("+{%_Max_Charge_per_10_Worship_levels._I_guess_you_could_say_this_upgrade_doesn't_come_Free_of_Charge!"),
             "bonusKey": "maxCharge",
             "requirements": [
                 {
@@ -1832,16 +2082,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(83, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 13,
-            "name": "SMART BOI TALENT",
-            "x1": 5,
-            "x2": 1,
-            "scaling": "bigBase",
-            "description": "Sorry, mages don't get anything... Ok fine, you can have +{ Talent Points for each tab. NOTE: Doesn't affect Master Class",
+            "name": new GameText("SMART_BOI_TALENT"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 5,
+                "x2": 1
+            },
+            "description": new GameText("Sorry,_mages_don't_get_anything..._Ok_fine,_you_can_have_+{_Talent_Points_for_each_tab._NOTE:_Doesn't_affect_Master_Class"),
             "bonusKey": "TalWiz",
             "requirements": [
                 {
@@ -1854,16 +2107,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(84, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 14,
-            "name": "PURPLE BARGAIN",
-            "x1": 40,
-            "x2": 12,
-            "scaling": "decay",
-            "description": "The material costs of ALL purple bubbles are {% lower",
+            "name": new GameText("PURPLE_BARGAIN"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 12
+            },
+            "description": new GameText("The_material_costs_of_ALL_purple_bubbles_are_{%_lower"),
             "bonusKey": "BubbleCostPu",
             "requirements": [
                 {
@@ -1876,16 +2132,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(85, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 15,
-            "name": "NICKEL OF WISDOM",
-            "x1": 18,
-            "x2": 30,
-            "scaling": "decay",
-            "description": "+{% Cash from Monsters for every 250 WIS. Wisdom allows the nickel to trick others into thinking its a Dime, increasing its value!",
+            "name": new GameText("NICKEL_OF_WISDOM"),
+            "scaling": {
+                "func": "decay",
+                "x1": 18,
+                "x2": 30
+            },
+            "description": new GameText("+{%_Cash_from_Monsters_for_every_250_WIS._Wisdom_allows_the_nickel_to_trick_others_into_thinking_its_a_Dime,_increasing_its_value!"),
             "bonusKey": "CashWIS",
             "requirements": [
                 {
@@ -1898,16 +2157,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(86, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 16,
-            "name": "SEVERAPURPLE",
-            "x1": 1.4,
-            "x2": 30,
-            "scaling": "decayMulti",
-            "description": "The following purple bubbles give {x higher bonus than displayed: 1st, 3rd, 5th, 13th, 15th",
+            "name": new GameText("SEVERAPURPLE"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 1.4,
+                "x2": 30
+            },
+            "description": new GameText("The_following_purple_bubbles_give_{x_higher_bonus_than_displayed:_1st,_3rd,_5th,_13th,_15th"),
             "bonusKey": "MultiPu",
             "requirements": [
                 {
@@ -1920,16 +2182,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(87, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 17,
-            "name": "TREE SLEEPER",
-            "x1": 12,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% Choppin' AFK Gains Rate. Ain't nothin' like sittin' down at the ol' tree and havin' a snooze n' a sleep!",
+            "name": new GameText("TREE_SLEEPER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 12,
+                "x2": 40
+            },
+            "description": new GameText("+{%_Choppin'_AFK_Gains_Rate._Ain't_nothin'_like_sittin'_down_at_the_ol'_tree_and_havin'_a_snooze_n'_a_sleep!"),
             "bonusKey": "ChoppinAFK",
             "requirements": [
                 {
@@ -1942,16 +2207,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(88, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 18,
-            "name": "HYPERSWIFT",
-            "x1": 30,
-            "x2": 30,
-            "scaling": "decay",
-            "description": "+{% Basic Attack Speed. Just like all other Basic Attack Speed bonuses, this boosts AFK kills/hr if you do enough dmg!",
+            "name": new GameText("HYPERSWIFT"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 30
+            },
+            "description": new GameText("+{%_Basic_Attack_Speed._Just_like_all_other_Basic_Attack_Speed_bonuses,_this_boosts_AFK_kills/hr_if_you_do_enough_dmg!"),
             "bonusKey": "BAspd",
             "requirements": [
                 {
@@ -1964,16 +2232,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(89, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 19,
-            "name": "MATRIX EVOLVED",
-            "x1": 60,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% Lab EXP Gain. Also +{% ineptitude to face the reality of what's REALLY going on behind the scenes...",
+            "name": new GameText("MATRIX_EVOLVED"),
+            "scaling": {
+                "func": "decay",
+                "x1": 60,
+                "x2": 40
+            },
+            "description": new GameText("+{%_Lab_EXP_Gain._Also_+{%_ineptitude_to_face_the_reality_of_what's_REALLY_going_on_behind_the_scenes..."),
             "bonusKey": "LabXpACTIVE",
             "requirements": [
                 {
@@ -1986,16 +2257,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(90, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 20,
-            "name": "WAND PAWUR",
-            "x1": 40,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% more Weapon Power from your weapon, but only if its a Wand! Or a fisticuff I guess...",
+            "name": new GameText("WAND_PAWUR"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 60
+            },
+            "description": new GameText("+{%_more_Weapon_Power_from_your_weapon,_but_only_if_its_a_Wand!_Or_a_fisticuff_I_guess..."),
             "bonusKey": "M1",
             "requirements": [
                 {
@@ -2008,16 +2282,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(91, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 21,
-            "name": "SLABE LOGSOUL",
-            "x1": 3,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Choppin and Worship Power per 100 items found, shown on The Slab!",
+            "name": new GameText("SLABE_LOGSOUL"),
+            "scaling": {
+                "func": "decay",
+                "x1": 3,
+                "x2": 60
+            },
+            "description": new GameText("+{_Choppin_and_Worship_Power_per_100_items_found,_shown_on_The_Slab!"),
             "bonusKey": "M2",
             "requirements": [
                 {
@@ -2030,16 +2307,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(92, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 22,
-            "name": "PIOUS AT HEART",
-            "x1": 300,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% Divinity EXP Gain",
+            "name": new GameText("PIOUS_AT_HEART"),
+            "scaling": {
+                "func": "decay",
+                "x1": 300,
+                "x2": 100
+            },
+            "description": new GameText("+{%_Divinity_EXP_Gain"),
             "bonusKey": "M3ACTIVE",
             "requirements": [
                 {
@@ -2052,16 +2332,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(93, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 23,
-            "name": "SLABE WISDOM",
-            "x1": 25,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Base WIS per 100 items found, shown on The Slab!",
+            "name": new GameText("SLABE_WISDOM"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 60
+            },
+            "description": new GameText("+{_Base_WIS_per_100_items_found,_shown_on_The_Slab!"),
             "bonusKey": "M4",
             "requirements": [
                 {
@@ -2074,16 +2357,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(94, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 24,
-            "name": "POWER TRITHREE",
-            "x1": 23,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Total Damage per 250 WIS, but only for mages! No triple dipping into STR and AGI!",
+            "name": new GameText("POWER_TRITHREE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 23,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Total_Damage_per_250_WIS,_but_only_for_mages!_No_triple_dipping_into_STR_and_AGI!"),
             "bonusKey": "M5",
             "requirements": [
                 {
@@ -2096,16 +2382,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(95, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 25,
-            "name": "SMARTER SPELLS",
-            "x1": 25,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "The effect WIS has on Damage is increased by +{%",
+            "name": new GameText("SMARTER_SPELLS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 60
+            },
+            "description": new GameText("The_effect_WIS_has_on_Damage_is_increased_by_+{%"),
             "bonusKey": "M6",
             "requirements": [
                 {
@@ -2118,16 +2407,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(96, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 26,
-            "name": "ENDGAME EFF III",
-            "x1": 3,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{ Choppin and Worship Power. This bonus increases based on every 10 Class LVs you are above 500.",
+            "name": new GameText("ENDGAME_EFF_III"),
+            "scaling": {
+                "func": "decay",
+                "x1": 3,
+                "x2": 60
+            },
+            "description": new GameText("+{_Choppin_and_Worship_Power._This_bonus_increases_based_on_every_10_Class_LVs_you_are_above_500."),
             "bonusKey": "M7",
             "requirements": [
                 {
@@ -2140,16 +2432,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(97, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 27,
-            "name": "ESSENCE BOOST",
-            "x1": 50,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% Purple Essence Gain, this bonus increases based on the total level of ALL your mages!",
+            "name": new GameText("ESSENCE_BOOST"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "description": new GameText("+{%_Purple_Essence_Gain,_this_bonus_increases_based_on_the_total_level_of_ALL_your_mages!"),
             "bonusKey": "M8AllCharz",
             "requirements": [
                 {
@@ -2162,16 +2457,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(98, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 28,
-            "name": "TOME WISDOM",
-            "x1": 2.5,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% WIS for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+            "name": new GameText("TOME_WISDOM"),
+            "scaling": {
+                "func": "decay",
+                "x1": 2.5,
+                "x2": 60
+            },
+            "description": new GameText("+{%_WIS_for_every_2000_Tome_Completion_Points_over_5000._So_you'd_get_one_stack_of_this_at_7000_pts,_two_at_9000,_etc"),
             "bonusKey": "M9",
             "requirements": [
                 {
@@ -2184,16 +2482,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(99, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 29,
-            "name": "ESSENCE CHAPTER",
-            "x1": 15,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% All Essence Gain for every 2000 Tome Completion Points above 5000.",
+            "name": new GameText("ESSENCE_CHAPTER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 15,
+                "x2": 50
+            },
+            "description": new GameText("+{%_All_Essence_Gain_for_every_2000_Tome_Completion_Points_above_5000."),
             "bonusKey": "M10AllCharz",
             "requirements": [
                 {
@@ -2206,16 +2507,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(100, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 30,
-            "name": "DEEP DEPTH",
-            "x1": 8,
-            "x2": 200,
-            "scaling": "decay",
-            "description": "+{% chance to find the rope 'n hole to the next Depth in Speluking Delves.",
+            "name": new GameText("DEEP_DEPTH"),
+            "scaling": {
+                "func": "decay",
+                "x1": 8,
+                "x2": 200
+            },
+            "description": new GameText("+{%_chance_to_find_the_rope_'n_hole_to_the_next_Depth_in_Speluking_Delves."),
             "bonusKey": "M11",
             "requirements": [
                 {
@@ -2228,16 +2532,19 @@ export const initBubbleRepo = () => {
                     "quantity": 7,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(101, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 31,
-            "name": "DMG OF THE SOUL",
-            "x1": 4000,
-            "x2": 300,
-            "scaling": "decay",
-            "description": "+{% Total Damage. This is additive, so the better you are the less you'll even notice this bonus.",
+            "name": new GameText("DMG_OF_THE_SOUL"),
+            "scaling": {
+                "func": "decay",
+                "x1": 4000,
+                "x2": 300
+            },
+            "description": new GameText("+{%_Total_Damage._This_is_additive,_so_the_better_you_are_the_less_you'll_even_notice_this_bonus."),
             "bonusKey": "M12",
             "requirements": [
                 {
@@ -2250,16 +2557,19 @@ export const initBubbleRepo = () => {
                     "quantity": 8,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(102, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 32,
-            "name": "TACHYON BUBBLE",
-            "x1": 250,
-            "x2": 500,
-            "scaling": "decay",
-            "description": "+{% Extra Tachyons for Arcane Cultist.",
+            "name": new GameText("TACHYON_BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 250,
+                "x2": 500
+            },
+            "description": new GameText("+{%_Extra_Tachyons_for_Arcane_Cultist."),
             "bonusKey": "M13",
             "requirements": [
                 {
@@ -2272,16 +2582,19 @@ export const initBubbleRepo = () => {
                     "quantity": 9,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(103, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 33,
-            "name": "BUBBLE",
-            "x1": 99,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "It's just a normal bubble. It doesn't have a bonus yet, it just floats and is round.",
+            "name": new GameText("BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 99,
+                "x2": 40
+            },
+            "description": new GameText("It's_just_a_normal_bubble._It_doesn't_have_a_bonus_yet,_it_just_floats_and_is_round."),
             "bonusKey": "M14",
             "requirements": [
                 {
@@ -2294,16 +2607,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(104, <BubbleModel>{
             "cauldron": "High-IQ Cauldron",
             "index": 34,
-            "name": "BUBBLE",
-            "x1": 99,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "It's just a normal bubble. It doesn't have a bonus yet, it just floats and is round.",
+            "name": new GameText("BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 99,
+                "x2": 40
+            },
+            "description": new GameText("It's_just_a_normal_bubble._It_doesn't_have_a_bonus_yet,_it_just_floats_and_is_round."),
             "bonusKey": "M14",
             "requirements": [
                 {
@@ -2316,16 +2632,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(105, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 0,
-            "name": "LOTTO SKILLS",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "+{ LUK for all players, always.",
+            "name": new GameText("LOTTO_SKILLS"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_LUK_for_all_players,_always."),
             "bonusKey": "TotalLUK",
             "requirements": [
                 {
@@ -2338,16 +2657,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(106, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 1,
-            "name": "DROPPIN LOADS",
-            "x1": 40,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "+{% Drop Rate. Thanks to this upgrade, you can get even MORE angry when you keep not getting that rare item you're grinding for!",
+            "name": new GameText("DROPPIN_LOADS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 70
+            },
+            "description": new GameText("+{%_Drop_Rate._Thanks_to_this_upgrade,_you_can_get_even_MORE_angry_when_you_keep_not_getting_that_rare_item_you're_grinding_for!"),
             "bonusKey": "DropRate",
             "requirements": [
                 {
@@ -2360,16 +2682,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(107, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 2,
-            "name": "STARTUE EXP",
-            "x1": 25,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "Leveling up a statue resets it's exp bar down to {%, instead of 0%. Staturrific! Yea... the jokes are only gonna go downhill from here lol",
+            "name": new GameText("STARTUE_EXP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 60
+            },
+            "description": new GameText("Leveling_up_a_statue_resets_it's_exp_bar_down_to_{%,_instead_of_0%._Staturrific!_Yea..._the_jokes_are_only_gonna_go_downhill_from_here_lol"),
             "bonusKey": "StatueStartEXP",
             "requirements": [
                 {
@@ -2382,16 +2707,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(108, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 3,
-            "name": "LEVEL UP GIFT",
-            "x1": 100,
-            "x2": 30,
-            "scaling": "decay",
-            "description": "{% chance for a gift to drop when leveling up, like a gem or an EXP Balloon! Big bubbles like this must be equipped to give bonus.",
+            "name": new GameText("LEVEL_UP_GIFT"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 30
+            },
+            "description": new GameText("{%_chance_for_a_gift_to_drop_when_leveling_up,_like_a_gem_or_an_EXP_Balloon!_Big_bubbles_like_this_must_be_equipped_to_give_bonus."),
             "bonusKey": "LevelUpACTIVE",
             "requirements": [
                 {
@@ -2404,16 +2732,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(109, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 4,
-            "name": "PROWESESSARY",
-            "x1": 1.5,
-            "x2": 60,
-            "scaling": "decayMulti",
-            "description": "The Prowess Bonus for every skill is multiplied by {. Prowess lowers the Efficiency needed to get multiple QTY per drop from resources.",
+            "name": new GameText("PROWESESSARY"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 1.5,
+                "x2": 60
+            },
+            "description": new GameText("The_Prowess_Bonus_for_every_skill_is_multiplied_by_{._Prowess_lowers_the_Efficiency_needed_to_get_multiple_QTY_per_drop_from_resources."),
             "bonusKey": "ProwessMulti",
             "requirements": [
                 {
@@ -2426,16 +2757,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(110, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 5,
-            "name": "STAMP TRAMP",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "Increases the Max Lv of the 'Toilet Paper Postage' Talent to {. You unlock this talent by typing 'More like Poopy Pete' near Pete.",
+            "name": new GameText("STAMP_TRAMP"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("Increases_the_Max_Lv_of_the_'Toilet_Paper_Postage'_Talent_to_{._You_unlock_this_talent_by_typing_'More_like_Poopy_Pete'_near_Pete."),
             "bonusKey": "TPpostage",
             "requirements": [
                 {
@@ -2448,16 +2782,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(111, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 6,
-            "name": "UNDEVELOPED COSTS",
-            "x1": 40,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "Reduces the material costs of all Alchemy Bubbles by {%. They are just bubbles though, how much could they even cost? 10 dollars?",
+            "name": new GameText("UNDEVELOPED_COSTS"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 70
+            },
+            "description": new GameText("Reduces_the_material_costs_of_all_Alchemy_Bubbles_by_{%._They_are_just_bubbles_though,_how_much_could_they_even_cost?_10_dollars?"),
             "bonusKey": "BubbleCost",
             "requirements": [
                 {
@@ -2470,16 +2807,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(112, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 7,
-            "name": "DA DAILY DRIP",
-            "x1": 30,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "Increases the Max Cap for every liquid by +$. This bonus increases based on the combined Alchemy LV of all your characters!",
+            "name": new GameText("DA_DAILY_DRIP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "description": new GameText("Increases_the_Max_Cap_for_every_liquid_by_+$._This_bonus_increases_based_on_the_combined_Alchemy_LV_of_all_your_characters!"),
             "bonusKey": "LqdCap",
             "requirements": [
                 {
@@ -2492,16 +2832,19 @@ export const initBubbleRepo = () => {
                     "quantity": 8,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(113, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 8,
-            "name": "GRIND TIME",
-            "x1": 9.7,
-            "x2": 0.3,
-            "scaling": "bigBase",
-            "description": "+{% Class EXP. The go-to active bubble for anyone who wants to reach max level faster and finally start playing the game!",
+            "name": new GameText("GRIND_TIME"),
+            "scaling": {
+                "func": "bigBase",
+                "x1": 9.7,
+                "x2": 0.3
+            },
+            "description": new GameText("+{%_Class_EXP._The_go-to_active_bubble_for_anyone_who_wants_to_reach_max_level_faster_and_finally_start_playing_the_game!"),
             "bonusKey": "expACTIVE",
             "requirements": [
                 {
@@ -2514,16 +2857,19 @@ export const initBubbleRepo = () => {
                     "quantity": 25,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(114, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 9,
-            "name": "LAAARRRRYYYY",
-            "x1": 120,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "Every time you upgrade an Alchemy bubble, there's a {% chance it'll upgrade 2 times, for no extra cost! Two fer one, getter dun!",
+            "name": new GameText("LAAARRRRYYYY"),
+            "scaling": {
+                "func": "decay",
+                "x1": 120,
+                "x2": 100
+            },
+            "description": new GameText("Every_time_you_upgrade_an_Alchemy_bubble,_there's_a_{%_chance_it'll_upgrade_2_times,_for_no_extra_cost!_Two_fer_one,_getter_dun!"),
             "bonusKey": "DoubleBubbleUpg",
             "requirements": [
                 {
@@ -2536,16 +2882,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(115, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 10,
-            "name": "COGS FOR HANDS",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "addDECAY",
-            "description": "+{% Cog Production speed. Cogs are great. I really really like cogs. I guess you could say I think they're pretty Coggers...",
+            "name": new GameText("COGS_FOR_HANDS"),
+            "scaling": {
+                "func": "addDECAY",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Cog_Production_speed._Cogs_are_great._I_really_really_like_cogs._I_guess_you_could_say_I_think_they're_pretty_Coggers..."),
             "bonusKey": "CogMakeSpd",
             "requirements": [
                 {
@@ -2558,16 +2907,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(116, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 11,
-            "name": "SAMPLE IT",
-            "x1": 12,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% Sample Size when taking samples for the 3d printer. Finally, your statisitcal analysis will be accurate!",
+            "name": new GameText("SAMPLE_IT"),
+            "scaling": {
+                "func": "decay",
+                "x1": 12,
+                "x2": 40
+            },
+            "description": new GameText("+{%_Sample_Size_when_taking_samples_for_the_3d_printer._Finally,_your_statisitcal_analysis_will_be_accurate!"),
             "bonusKey": "SampleSize",
             "requirements": [
                 {
@@ -2580,16 +2932,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(117, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 12,
-            "name": "BIG GAME HUNTER",
-            "x1": 60,
-            "x2": 30,
-            "scaling": "decay",
-            "description": "Killing a Giant Monster has a {% chance to not decrease the Giant Mob Spawn Odds, which reset at the end of each week.",
+            "name": new GameText("BIG_GAME_HUNTER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 60,
+                "x2": 30
+            },
+            "description": new GameText("Killing_a_Giant_Monster_has_a_{%_chance_to_not_decrease_the_Giant_Mob_Spawn_Odds,_which_reset_at_the_end_of_each_week."),
             "bonusKey": "GiantsACTIVE",
             "requirements": [
                 {
@@ -2602,16 +2957,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(118, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 13,
-            "name": "IGNORE OVERDUES",
-            "x1": 100,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% Book Checkout speed, all thanks to this one little bubble that librarians do NOT want you to know about!",
+            "name": new GameText("IGNORE_OVERDUES"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 60
+            },
+            "description": new GameText("+{%_Book_Checkout_speed,_all_thanks_to_this_one_little_bubble_that_librarians_do_NOT_want_you_to_know_about!"),
             "bonusKey": "booksSpeed",
             "requirements": [
                 {
@@ -2624,16 +2982,19 @@ export const initBubbleRepo = () => {
                     "quantity": 2,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(119, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 14,
-            "name": "YELLOW BARGAIN",
-            "x1": 40,
-            "x2": 12,
-            "scaling": "decay",
-            "description": "The material costs of ALL yellow bubbles are {% lower.",
+            "name": new GameText("YELLOW_BARGAIN"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 12
+            },
+            "description": new GameText("The_material_costs_of_ALL_yellow_bubbles_are_{%_lower."),
             "bonusKey": "BubbleCostYe",
             "requirements": [
                 {
@@ -2646,16 +3007,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(120, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 15,
-            "name": "MR MASSACRE",
-            "x1": 90,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Multikill per damage tier. Remember, damage tier is shown by the Purple Bar in AFK info, and multikill is bigtime for resources",
+            "name": new GameText("MR_MASSACRE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 90,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Multikill_per_damage_tier._Remember,_damage_tier_is_shown_by_the_Purple_Bar_in_AFK_info,_and_multikill_is_bigtime_for_resources"),
             "bonusKey": "MKtierACTIVE",
             "requirements": [
                 {
@@ -2668,16 +3032,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(121, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 16,
-            "name": "EGG INK",
-            "x1": 40,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% faster Egg Incubation Time in the Mob Nest. This will be an absolutely VITAL upgrade once you unlock mob egg rarity!",
+            "name": new GameText("EGG_INK"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 40
+            },
+            "description": new GameText("+{%_faster_Egg_Incubation_Time_in_the_Mob_Nest._This_will_be_an_absolutely_VITAL_upgrade_once_you_unlock_mob_egg_rarity!"),
             "bonusKey": "EggInc",
             "requirements": [
                 {
@@ -2690,16 +3057,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(122, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 17,
-            "name": "DIAMOND CHEF",
-            "x1": 0.3,
-            "x2": 13,
-            "scaling": "decayMulti",
-            "description": "{x faster Meal and Fire Kitchen Speeds for every Meal at Lv 11+. This is when the meal plate becomes Diamond Blue, just so you know!",
+            "name": new GameText("DIAMOND_CHEF"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 0.3,
+                "x2": 13
+            },
+            "description": new GameText("{x_faster_Meal_and_Fire_Kitchen_Speeds_for_every_Meal_at_Lv_11+._This_is_when_the_meal_plate_becomes_Diamond_Blue,_just_so_you_know!"),
             "bonusKey": "MealSpdz",
             "requirements": [
                 {
@@ -2712,16 +3082,19 @@ export const initBubbleRepo = () => {
                     "quantity": 4,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(123, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 18,
-            "name": "CARD CHAMP",
-            "x1": 100,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% Card Drop Chance for all card types, even Party Dungeon cards!",
+            "name": new GameText("CARD_CHAMP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 40
+            },
+            "description": new GameText("+{%_Card_Drop_Chance_for_all_card_types,_even_Party_Dungeon_cards!"),
             "bonusKey": "CardDropz",
             "requirements": [
                 {
@@ -2734,16 +3107,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(124, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 19,
-            "name": "PETTING THE RIFT",
-            "x1": 15,
-            "x2": 50,
-            "scaling": "decay",
-            "description": "+{% Shiny Mob Chance for every new Rift level you reach. Go find the Rift Ripper, above the Octodars in World 4.",
+            "name": new GameText("PETTING_THE_RIFT"),
+            "scaling": {
+                "func": "decay",
+                "x1": 15,
+                "x2": 50
+            },
+            "description": new GameText("+{%_Shiny_Mob_Chance_for_every_new_Rift_level_you_reach._Go_find_the_Rift_Ripper,_above_the_Octodars_in_World_4."),
             "bonusKey": "NewPetRift",
             "requirements": [
                 {
@@ -2756,16 +3132,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(125, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 20,
-            "name": "BOATY BUBBLE",
-            "x1": 135,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "+{% Sailing Speed for all boats",
+            "name": new GameText("BOATY_BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 135,
+                "x2": 70
+            },
+            "description": new GameText("+{%_Sailing_Speed_for_all_boats"),
             "bonusKey": "Y1",
             "requirements": [
                 {
@@ -2778,16 +3157,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(126, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 21,
-            "name": "BIG P",
-            "x1": 0.5,
-            "x2": 60,
-            "scaling": "decayMulti",
-            "description": "{x higher bonus than displayed from the Minor Link bonus of the deity you're linked to in Divinity. AKA bigger god passive!",
+            "name": new GameText("BIG_P"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 0.5,
+                "x2": 60
+            },
+            "description": new GameText("{x_higher_bonus_than_displayed_from_the_Minor_Link_bonus_of_the_deity_you're_linked_to_in_Divinity._AKA_bigger_god_passive!"),
             "bonusKey": "Y2ACTIVE",
             "requirements": [
                 {
@@ -2800,16 +3182,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(127, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 22,
-            "name": "BIT BY BIT",
-            "x1": 50,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "+{% more bits earned in gaming per plant found, as shown in the Log Book found in the top right of the gaming garden!",
+            "name": new GameText("BIT_BY_BIT"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 70
+            },
+            "description": new GameText("+{%_more_bits_earned_in_gaming_per_plant_found,_as_shown_in_the_Log_Book_found_in_the_top_right_of_the_gaming_garden!"),
             "bonusKey": "Y3",
             "requirements": [
                 {
@@ -2822,16 +3207,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(128, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 23,
-            "name": "GIFTS ABOUND",
-            "x1": 40,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% chance to not use up Divinity points when offering a gift!",
+            "name": new GameText("GIFTS_ABOUND"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 60
+            },
+            "description": new GameText("+{%_chance_to_not_use_up_Divinity_points_when_offering_a_gift!"),
             "bonusKey": "Y4",
             "requirements": [
                 {
@@ -2844,16 +3232,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(129, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 24,
-            "name": "ATOM SPLIT",
-            "x1": 14,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "+{% lower particle cost for upgrading all atoms",
+            "name": new GameText("ATOM_SPLIT"),
+            "scaling": {
+                "func": "decay",
+                "x1": 14,
+                "x2": 40
+            },
+            "description": new GameText("+{%_lower_particle_cost_for_upgrading_all_atoms_"),
             "bonusKey": "Y5",
             "requirements": [
                 {
@@ -2866,16 +3257,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(130, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 25,
-            "name": "CROPIUS MAPPER",
-            "x1": 5,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "+{% Crop Evolution chance for EVERY map you unlock in world 6, across all characters! Total bonus: $",
+            "name": new GameText("CROPIUS_MAPPER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 70
+            },
+            "description": new GameText("+{%_Crop_Evolution_chance_for_EVERY_map_you_unlock_in_world_6,_across_all_characters!_Total_bonus:_$"),
             "bonusKey": "Y6",
             "requirements": [
                 {
@@ -2888,16 +3282,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(131, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 26,
-            "name": "ESSENCE BOOST",
-            "x1": 50,
-            "x2": 60,
-            "scaling": "decay",
-            "description": "+{% Yellow Essence Gain. This bonus doesn't increase based on anything!",
+            "name": new GameText("ESSENCE_BOOST"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 60
+            },
+            "description": new GameText("+{%_Yellow_Essence_Gain._This_bonus_doesn't_increase_based_on_anything!"),
             "bonusKey": "Y7",
             "requirements": [
                 {
@@ -2910,16 +3307,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(132, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 27,
-            "name": "HINGE BUSTER",
-            "x1": 100,
-            "x2": 70,
-            "scaling": "decay",
-            "description": "Your ninja twins do +{% more damage to doors! Knock knock, let 'em in, let 'em in!",
+            "name": new GameText("HINGE_BUSTER"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 70
+            },
+            "description": new GameText("Your_ninja_twins_do_+{%_more_damage_to_doors!_Knock_knock,_let_'em_in,_let_'em_in!"),
             "bonusKey": "Y8",
             "requirements": [
                 {
@@ -2932,16 +3332,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(133, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 28,
-            "name": "NINJA LOOTER",
-            "x1": 0.3,
-            "x2": 60,
-            "scaling": "decayMulti",
-            "description": "{x Item Find chance for your ninja twin while sneaking!",
+            "name": new GameText("NINJA_LOOTER"),
+            "scaling": {
+                "func": "decayMulti",
+                "x1": 0.3,
+                "x2": 60
+            },
+            "description": new GameText("{x_Item_Find_chance_for_your_ninja_twin_while_sneaking!"),
             "bonusKey": "Y9ACTIVE",
             "requirements": [
                 {
@@ -2954,16 +3357,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(134, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 29,
-            "name": "LO COST MO JADE",
-            "x1": 99,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "The Jade Cost of 'Currency Conduit' scales {% slower, making it cheaper, allowing you to buy it more and get more JADE!",
+            "name": new GameText("LO_COST_MO_JADE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 99,
+                "x2": 40
+            },
+            "description": new GameText("The_Jade_Cost_of_'Currency_Conduit'_scales_{%_slower,_making_it_cheaper,_allowing_you_to_buy_it_more_and_get_more_JADE!"),
             "bonusKey": "Y10",
             "requirements": [
                 {
@@ -2976,16 +3382,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(135, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 30,
-            "name": "FASTER NRG",
-            "x1": 20,
-            "x2": 100,
-            "scaling": "decay",
-            "description": "+{% faster Stamina Regeneration for Spelunking. Delve fast, delve often.",
+            "name": new GameText("FASTER_NRG"),
+            "scaling": {
+                "func": "decay",
+                "x1": 20,
+                "x2": 100
+            },
+            "description": new GameText("+{%_faster_Stamina_Regeneration_for_Spelunking._Delve_fast,_delve_often."),
             "bonusKey": "Y11",
             "requirements": [
                 {
@@ -2998,16 +3407,19 @@ export const initBubbleRepo = () => {
                     "quantity": 7,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(136, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 31,
-            "name": "KATTLE DA GOAT",
-            "x1": 40,
-            "x2": 300,
-            "scaling": "decay",
-            "description": "Kattlekruk, who took literally 2.5yrs after being released to let you have his bonus, now gives +{% more Bubble LVs per day.",
+            "name": new GameText("KATTLE_DA_GOAT"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 300
+            },
+            "description": new GameText("Kattlekruk,_who_took_literally_2.5yrs_after_being_released_to_let_you_have_his_bonus,_now_gives_+{%_more_Bubble_LVs_per_day."),
             "bonusKey": "Y12",
             "requirements": [
                 {
@@ -3020,16 +3432,19 @@ export const initBubbleRepo = () => {
                     "quantity": 8,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(137, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 32,
-            "name": "CODFREY RULZ OK",
-            "x1": 5,
-            "x2": 500,
-            "scaling": "decay",
-            "description": "+{% higher Gallery Bonus Multi. This boosts the bonuses from both Trophies and Nametags, incase you didn't know.",
+            "name": new GameText("CODFREY_RULZ_OK"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 500
+            },
+            "description": new GameText("+{%_higher_Gallery_Bonus_Multi._This_boosts_the_bonuses_from_both_Trophies_and_Nametags,_incase_you_didn't_know."),
             "bonusKey": "Y13",
             "requirements": [
                 {
@@ -3042,16 +3457,19 @@ export const initBubbleRepo = () => {
                     "quantity": 9,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(138, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 33,
-            "name": "BUBBLE",
-            "x1": 99,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "It's just a normal bubble. It doesn't have a bonus yet, it just floats and is round.",
+            "name": new GameText("BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 99,
+                "x2": 40
+            },
+            "description": new GameText("It's_just_a_normal_bubble._It_doesn't_have_a_bonus_yet,_it_just_floats_and_is_round."),
             "bonusKey": "Y14",
             "requirements": [
                 {
@@ -3064,16 +3482,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(139, <BubbleModel>{
             "cauldron": "Kazam Cauldron",
             "index": 34,
-            "name": "BUBBLE",
-            "x1": 99,
-            "x2": 40,
-            "scaling": "decay",
-            "description": "It's just a normal bubble. It doesn't have a bonus yet, it just floats and is round.",
+            "name": new GameText("BUBBLE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 99,
+                "x2": 40
+            },
+            "description": new GameText("It's_just_a_normal_bubble._It_doesn't_have_a_bonus_yet,_it_just_floats_and_is_round."),
             "bonusKey": "Y15",
             "requirements": [
                 {
@@ -3086,16 +3507,19 @@ export const initBubbleRepo = () => {
                     "quantity": 6,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(140, <BubbleModel>{
             "cauldron": "Vials",
             "index": 0,
-            "name": "COPPER CORONA",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Orange bubble cauldron brew speed is increased by +{%",
+            "name": new GameText("COPPER_CORONA"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("Orange_bubble_cauldron_brew_speed_is_increased_by_+{%"),
             "bonusKey": "OrangeBrew",
             "requirements": [
                 {
@@ -3108,16 +3532,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 99
         }),
         new BubbleBase(141, <BubbleModel>{
             "cauldron": "Vials",
             "index": 1,
-            "name": "SIPPY SPLINTERS",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Green bubble cauldron brew speed is increased by +{%",
+            "name": new GameText("SIPPY_SPLINTERS"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("Green_bubble_cauldron_brew_speed_is_increased_by_+{%"),
             "bonusKey": "GreenBrew",
             "requirements": [
                 {
@@ -3130,16 +3557,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 90
         }),
         new BubbleBase(142, <BubbleModel>{
             "cauldron": "Vials",
             "index": 2,
-            "name": "MUSHROOM SOUP",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Yellow cauldron brew speed is increased by +{%",
+            "name": new GameText("MUSHROOM_SOUP"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("Yellow_cauldron_brew_speed_is_increased_by_+{%"),
             "bonusKey": "YellowBrew",
             "requirements": [
                 {
@@ -3152,16 +3582,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 80
         }),
         new BubbleBase(143, <BubbleModel>{
             "cauldron": "Vials",
             "index": 3,
-            "name": "SPOOL SPRITE",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Purple cauldron brew speed is increased by +{%",
+            "name": new GameText("SPOOL_SPRITE"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("Purple_cauldron_brew_speed_is_increased_by_+{%"),
             "bonusKey": "PurpleBrew",
             "requirements": [
                 {
@@ -3174,16 +3607,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 70
         }),
         new BubbleBase(144, <BubbleModel>{
             "cauldron": "Vials",
             "index": 4,
-            "name": "BARIUM MIXTURE",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Water Droplet max capacity. Thats the 1st liquid type in Alchemy, btw.",
+            "name": new GameText("BARIUM_MIXTURE"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("+{_Water_Droplet_max_capacity._Thats_the_1st_liquid_type_in_Alchemy,_btw."),
             "bonusKey": "Liquid1Cap",
             "requirements": [
                 {
@@ -3196,16 +3632,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 60
         }),
         new BubbleBase(145, <BubbleModel>{
             "cauldron": "Vials",
             "index": 5,
-            "name": "DIETER DRINK",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Monsters drop +{% more money.",
+            "name": new GameText("DIETER_DRINK"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("Monsters_drop_+{%_more_money."),
             "bonusKey": "MonsterCash",
             "requirements": [
                 {
@@ -3218,16 +3657,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 60
         }),
         new BubbleBase(146, <BubbleModel>{
             "cauldron": "Vials",
             "index": 6,
-            "name": "SKINNY 0 CAL",
-            "x1": 2.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% chance to get double points when depositing statues. So like... if you deposit one statue, it might count as one! Or two.",
+            "name": new GameText("SKINNY_0_CAL"),
+            "scaling": {
+                "func": "add",
+                "x1": 2.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_chance_to_get_double_points_when_depositing_statues._So_like..._if_you_deposit_one_statue,_it_might_count_as_one!_Or_two."),
             "bonusKey": "StatueDouble",
             "requirements": [
                 {
@@ -3240,16 +3682,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 40
         }),
         new BubbleBase(147, <BubbleModel>{
             "cauldron": "Vials",
             "index": 7,
-            "name": "THUMB POW",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "When converting Skill EXP into Class EXP using the 'EXP CONVERTER' star talent, you'll get {% more Class EXP than you usually do.",
+            "name": new GameText("THUMB_POW"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("When_converting_Skill_EXP_into_Class_EXP_using_the_'EXP_CONVERTER'_star_talent,_you'll_get_{%_more_Class_EXP_than_you_usually_do."),
             "bonusKey": "ClassEXPconvert",
             "requirements": [
                 {
@@ -3262,16 +3707,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 50
         }),
         new BubbleBase(148, <BubbleModel>{
             "cauldron": "Vials",
             "index": 8,
-            "name": "JUNGLE JUICE",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% liquid regen rate for all liquid cauldrons. Yes, even the secret one!",
+            "name": new GameText("JUNGLE_JUICE"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_liquid_regen_rate_for_all_liquid_cauldrons._Yes,_even_the_secret_one!"),
             "bonusKey": "LiquidRegen",
             "requirements": [
                 {
@@ -3284,16 +3732,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 40
         }),
         new BubbleBase(149, <BubbleModel>{
             "cauldron": "Vials",
             "index": 9,
-            "name": "BARLEY BREW",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Alchemy bubble upgrade costs are {% lower for all bubbles! Even the giraffe bubbles that look strangely like elephants!",
+            "name": new GameText("BARLEY_BREW"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("Alchemy_bubble_upgrade_costs_are_{%_lower_for_all_bubbles!_Even_the_giraffe_bubbles_that_look_strangely_like_elephants!"),
             "bonusKey": "AlchBubbleCost",
             "requirements": [
                 {
@@ -3306,16 +3757,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 35
         }),
         new BubbleBase(150, <BubbleModel>{
             "cauldron": "Vials",
             "index": 10,
-            "name": "ANEARFUL",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Card drop rate. Even works offline, just like it always has! What do you mean this used to say something different...?",
+            "name": new GameText("ANEARFUL"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Card_drop_rate._Even_works_offline,_just_like_it_always_has!_What_do_you_mean_this_used_to_say_something_different...?"),
             "bonusKey": "CardDrop",
             "requirements": [
                 {
@@ -3328,16 +3782,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 30
         }),
         new BubbleBase(151, <BubbleModel>{
             "cauldron": "Vials",
             "index": 11,
-            "name": "TEA WITH PEA",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Liquid Nitrogen max capacity. Thats the 2nd liquid type in Alchemy, btw.",
+            "name": new GameText("TEA_WITH_PEA"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("+{_Liquid_Nitrogen_max_capacity._Thats_the_2nd_liquid_type_in_Alchemy,_btw."),
             "bonusKey": "Liquid2Cap",
             "requirements": [
                 {
@@ -3350,16 +3807,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 25
         }),
         new BubbleBase(152, <BubbleModel>{
             "cauldron": "Vials",
             "index": 12,
-            "name": "GOLD GUZZLE",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Shop sell price.",
+            "name": new GameText("GOLD_GUZZLE"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Shop_sell_price."),
             "bonusKey": "ShopSell",
             "requirements": [
                 {
@@ -3372,16 +3832,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 17
         }),
         new BubbleBase(153, <BubbleModel>{
             "cauldron": "Vials",
             "index": 13,
-            "name": "RAMIFICOCTION",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Talent Points for Tab 1. Shout out to that 1 person who'll make it this far without knowing what talents are, you're my hero!",
+            "name": new GameText("RAMIFICOCTION"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Talent_Points_for_Tab_1._Shout_out_to_that_1_person_who'll_make_it_this_far_without_knowing_what_talents_are,_you're_my_hero!"),
             "bonusKey": "Tab1Pts",
             "requirements": [
                 {
@@ -3394,16 +3857,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 16
         }),
         new BubbleBase(154, <BubbleModel>{
             "cauldron": "Vials",
             "index": 14,
-            "name": "SEAWATER",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% chance for 1 kill to count for 2 when trying to open new portals, but only while actively playing. One, two, buckle my shoe.",
+            "name": new GameText("SEAWATER"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_chance_for_1_kill_to_count_for_2_when_trying_to_open_new_portals,_but_only_while_actively_playing._One,_two,_buckle_my_shoe."),
             "bonusKey": "MultiKillPlay",
             "requirements": [
                 {
@@ -3416,16 +3882,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 13
         }),
         new BubbleBase(155, <BubbleModel>{
             "cauldron": "Vials",
             "index": 15,
-            "name": "TAIL TIME",
-            "x1": 0.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Weapon Power. This is gonna be OP in later worlds I can already tell.",
+            "name": new GameText("TAIL_TIME"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.5,
+                "x2": 0
+            },
+            "description": new GameText("+{_Weapon_Power._This_is_gonna_be_OP_in_later_worlds_I_can_already_tell."),
             "bonusKey": "WeaponPOW",
             "requirements": [
                 {
@@ -3438,16 +3907,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 9
         }),
         new BubbleBase(156, <BubbleModel>{
             "cauldron": "Vials",
             "index": 16,
-            "name": "FLY IN MY DRINK",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Eww go get me another one, I can't drink this! ...what, why are you looking at me like that? OH right, uh, this gives +{ base Accuracy.",
+            "name": new GameText("FLY_IN_MY_DRINK"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("Eww_go_get_me_another_one,_I_can't_drink_this!_...what,_why_are_you_looking_at_me_like_that?_OH_right,_uh,_this_gives_+{_base_Accuracy."),
             "bonusKey": "baseACC",
             "requirements": [
                 {
@@ -3460,16 +3932,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 13
         }),
         new BubbleBase(157, <BubbleModel>{
             "cauldron": "Vials",
             "index": 17,
-            "name": "MIMICRAUGHT",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% EXP from monsters. Sorry, I know this is a lame bonus. Send me an email if you want me change it to +{% NPC dialogue talking speed.",
+            "name": new GameText("MIMICRAUGHT"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_EXP_from_monsters._Sorry,_I_know_this_is_a_lame_bonus._Send_me_an_email_if_you_want_me_change_it_to_+{%_NPC_dialogue_talking_speed."),
             "bonusKey": "MonsterEXP",
             "requirements": [
                 {
@@ -3482,16 +3957,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 10
         }),
         new BubbleBase(158, <BubbleModel>{
             "cauldron": "Vials",
             "index": 18,
-            "name": "BLUE FLAV",
-            "x1": 30,
-            "x2": 7,
-            "scaling": "decay",
-            "description": "-{% material cost for stamps. You know how it's hard to increase stamps max levels? Well this kinda makes that a bit less factual!",
+            "name": new GameText("BLUE_FLAV"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 7
+            },
+            "description": new GameText("-{%_material_cost_for_stamps._You_know_how_it's_hard_to_increase_stamps_max_levels?_Well_this_kinda_makes_that_a_bit_less_factual!"),
             "bonusKey": "MatCostStamp",
             "requirements": [
                 {
@@ -3504,16 +3982,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 7
         }),
         new BubbleBase(159, <BubbleModel>{
             "cauldron": "Vials",
             "index": 19,
-            "name": "SLUG SLURP",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Post Office Box Points for every character, and easily the best bonus in the game. A box will never abandon you!",
+            "name": new GameText("SLUG_SLURP"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{_Post_Office_Box_Points_for_every_character,_and_easily_the_best_bonus_in_the_game._A_box_will_never_abandon_you!"),
             "bonusKey": "BoxPoints",
             "requirements": [
                 {
@@ -3526,16 +4007,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 11
         }),
         new BubbleBase(160, <BubbleModel>{
             "cauldron": "Vials",
             "index": 20,
-            "name": "PICKLE JAR",
-            "x1": 50,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Nothing. Absolutely nothing, now and forever. It's a darn pickle, what were you expecting?",
+            "name": new GameText("PICKLE_JAR"),
+            "scaling": {
+                "func": "add",
+                "x1": 50,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Nothing._Absolutely_nothing,_now_and_forever._It's_a_darn_pickle,_what_were_you_expecting?"),
             "bonusKey": "Nothing",
             "requirements": [
                 {
@@ -3548,16 +4032,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(161, <BubbleModel>{
             "cauldron": "Vials",
             "index": 21,
-            "name": "FUR REFRESHER",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% higher Shiny Critter chance. This is a multiplier, so +1% from this vial means 1.01x, so 5% shiny chance would go to 5.05%.",
+            "name": new GameText("FUR_REFRESHER"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_higher_Shiny_Critter_chance._This_is_a_multiplier,_so_+1%_from_this_vial_means_1.01x,_so_5%_shiny_chance_would_go_to_5.05%."),
             "bonusKey": "Shiny1",
             "requirements": [
                 {
@@ -3570,16 +4057,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 25
         }),
         new BubbleBase(162, <BubbleModel>{
             "cauldron": "Vials",
             "index": 22,
-            "name": "SIPPY SOUL",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Talent Points for Tab 2.",
+            "name": new GameText("SIPPY_SOUL"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Talent_Points_for_Tab_2."),
             "bonusKey": "Tab2Pts",
             "requirements": [
                 {
@@ -3592,16 +4082,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 25
         }),
         new BubbleBase(163, <BubbleModel>{
             "cauldron": "Vials",
             "index": 23,
-            "name": "CRAB JUICE",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Starting points in Worship Tower Defence. Of course, a true balloon monkey wouldn't accept handouts like this.",
+            "name": new GameText("CRAB_JUICE"),
+            "scaling": {
+                "func": "add",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("+{_Starting_points_in_Worship_Tower_Defence._Of_course,_a_true_balloon_monkey_wouldn't_accept_handouts_like_this."),
             "bonusKey": "TDpts",
             "requirements": [
                 {
@@ -3614,16 +4107,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 20
         }),
         new BubbleBase(164, <BubbleModel>{
             "cauldron": "Vials",
             "index": 24,
-            "name": "VOID VIAL",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Mining Efficiency.",
+            "name": new GameText("VOID_VIAL"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Mining_Efficiency."),
             "bonusKey": "MinEff",
             "requirements": [
                 {
@@ -3636,16 +4132,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 20
         }),
         new BubbleBase(165, <BubbleModel>{
             "cauldron": "Vials",
             "index": 25,
-            "name": "RED MALT",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Refinery Cycle Speed. I just want to see you squirm a bit more as you decide where to spend your precious salts hahahaha!!",
+            "name": new GameText("RED_MALT"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Refinery_Cycle_Speed._I_just_want_to_see_you_squirm_a_bit_more_as_you_decide_where_to_spend_your_precious_salts_hahahaha!!"),
             "bonusKey": "RefSpd",
             "requirements": [
                 {
@@ -3658,16 +4157,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 15
         }),
         new BubbleBase(166, <BubbleModel>{
             "cauldron": "Vials",
             "index": 26,
-            "name": "EW GROSS GROSS",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Catching Efficiency.",
+            "name": new GameText("EW_GROSS_GROSS"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Catching_Efficiency."),
             "bonusKey": "CatchEff",
             "requirements": [
                 {
@@ -3680,16 +4182,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 14
         }),
         new BubbleBase(167, <BubbleModel>{
             "cauldron": "Vials",
             "index": 27,
-            "name": "THE SPANISH SAHARA",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Choppin Efficiency.",
+            "name": new GameText("THE_SPANISH_SAHARA"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Choppin_Efficiency."),
             "bonusKey": "ChopEff",
             "requirements": [
                 {
@@ -3702,16 +4207,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 13
         }),
         new BubbleBase(168, <BubbleModel>{
             "cauldron": "Vials",
             "index": 28,
-            "name": "POISON TINCTURE",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Eagle Eye Trap-O-Vision gives +{% more critters.",
+            "name": new GameText("POISON_TINCTURE"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("Eagle_Eye_Trap-O-Vision_gives_+{%_more_critters."),
             "bonusKey": "TrapOvision",
             "requirements": [
                 {
@@ -3724,16 +4232,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 5
         }),
         new BubbleBase(169, <BubbleModel>{
             "cauldron": "Vials",
             "index": 29,
-            "name": "ETRUSCAN LAGER",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Fishing Efficiency.",
+            "name": new GameText("ETRUSCAN_LAGER"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Fishing_Efficiency."),
             "bonusKey": "FishEff",
             "requirements": [
                 {
@@ -3746,16 +4257,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 12
         }),
         new BubbleBase(170, <BubbleModel>{
             "cauldron": "Vials",
             "index": 30,
-            "name": "CHONKER CHUG",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Talent Book Library checkout speed.",
+            "name": new GameText("CHONKER_CHUG"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Talent_Book_Library_checkout_speed."),
             "bonusKey": "TalBookSpd",
             "requirements": [
                 {
@@ -3768,16 +4282,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 10
         }),
         new BubbleBase(171, <BubbleModel>{
             "cauldron": "Vials",
             "index": 31,
-            "name": "BUBONIC BURP",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Cog Inventory spaces. DONT PANIC!!! I KNOW ITS ALARMING THAT A VIAL FINALLY GIVES A USEFUL BONUS, BUT STAY CALM!",
+            "name": new GameText("BUBONIC_BURP"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Cog_Inventory_spaces._DONT_PANIC!!!_I_KNOW_ITS_ALARMING_THAT_A_VIAL_FINALLY_GIVES_A_USEFUL_BONUS,_BUT_STAY_CALM!"),
             "bonusKey": "CogInv",
             "requirements": [
                 {
@@ -3790,16 +4307,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 9
         }),
         new BubbleBase(172, <BubbleModel>{
             "cauldron": "Vials",
             "index": 32,
-            "name": "VISIBLE INK",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Construction Exp gain.",
+            "name": new GameText("VISIBLE_INK"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Construction_Exp_gain."),
             "bonusKey": "ConsExp",
             "requirements": [
                 {
@@ -3812,16 +4332,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 7
         }),
         new BubbleBase(173, <BubbleModel>{
             "cauldron": "Vials",
             "index": 33,
-            "name": "ORANGE MALT",
-            "x1": 5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% higher Shiny Critter chance. This stacks with the shiny chance from the Fur Refresher vial. You see, they have the same shaped vial.",
+            "name": new GameText("ORANGE_MALT"),
+            "scaling": {
+                "func": "add",
+                "x1": 5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_higher_Shiny_Critter_chance._This_stacks_with_the_shiny_chance_from_the_Fur_Refresher_vial._You_see,_they_have_the_same_shaped_vial."),
             "bonusKey": "Shiny2",
             "requirements": [
                 {
@@ -3834,16 +4357,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 5
         }),
         new BubbleBase(174, <BubbleModel>{
             "cauldron": "Vials",
             "index": 34,
-            "name": "SNOW SLURRY",
-            "x1": 0.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Printer sample size. My my there are a lot of these 'sample size' bonuses in the game... too many...",
+            "name": new GameText("SNOW_SLURRY"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Printer_sample_size._My_my_there_are_a_lot_of_these_'sample_size'_bonuses_in_the_game..._too_many..."),
             "bonusKey": "SampleSize",
             "requirements": [
                 {
@@ -3856,16 +4382,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 4
         }),
         new BubbleBase(175, <BubbleModel>{
             "cauldron": "Vials",
             "index": 35,
-            "name": "SLOWERGY DRINK",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Base Multikill per Multikill Tier for all worlds. Stack them skulls!",
+            "name": new GameText("SLOWERGY_DRINK"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Base_Multikill_per_Multikill_Tier_for_all_worlds._Stack_them_skulls!"),
             "bonusKey": "Overkill",
             "requirements": [
                 {
@@ -3878,16 +4407,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 3
         }),
         new BubbleBase(176, <BubbleModel>{
             "cauldron": "Vials",
             "index": 36,
-            "name": "SIPPY CUP",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Cog production speed.",
+            "name": new GameText("SIPPY_CUP"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Cog_production_speed."),
             "bonusKey": "CogSpd",
             "requirements": [
                 {
@@ -3900,16 +4432,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 3
         }),
         new BubbleBase(177, <BubbleModel>{
             "cauldron": "Vials",
             "index": 37,
-            "name": "BUNNY BREW",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Talent Points for Tab 3.",
+            "name": new GameText("BUNNY_BREW"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Talent_Points_for_Tab_3."),
             "bonusKey": "Tab3Pts",
             "requirements": [
                 {
@@ -3922,16 +4457,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 2
         }),
         new BubbleBase(178, <BubbleModel>{
             "cauldron": "Vials",
             "index": 38,
-            "name": "40-40 PURITY",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Trench Seawater max capacity. Thats the 3rd liquid type in Alchemy, btw.",
+            "name": new GameText("40-40_PURITY"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Trench_Seawater_max_capacity._Thats_the_3rd_liquid_type_in_Alchemy,_btw."),
             "bonusKey": "Liquid3Cap",
             "requirements": [
                 {
@@ -3944,16 +4482,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 2
         }),
         new BubbleBase(179, <BubbleModel>{
             "cauldron": "Vials",
             "index": 39,
-            "name": "SHAVED ICE",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% base Giant Monster spawn rate.",
+            "name": new GameText("SHAVED_ICE"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_base_Giant_Monster_spawn_rate."),
             "bonusKey": "GiantMob",
             "requirements": [
                 {
@@ -3966,16 +4507,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(180, <BubbleModel>{
             "cauldron": "Vials",
             "index": 40,
-            "name": "GOOSEY GLUG",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ base critter per trap. This is a sHONKingly good bonus, the aren't many others of its kind!",
+            "name": new GameText("GOOSEY_GLUG"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_base_critter_per_trap._This_is_a_sHONKingly_good_bonus,_the_aren't_many_others_of_its_kind!"),
             "bonusKey": "CritterBASED",
             "requirements": [
                 {
@@ -3988,16 +4532,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(181, <BubbleModel>{
             "cauldron": "Vials",
             "index": 41,
-            "name": "BALL PICKLE JAR",
-            "x1": 25,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% arcade ball gain rate, and those are balls blessed by Balljoepickle himself, so you know they're extra lucky!",
+            "name": new GameText("BALL_PICKLE_JAR"),
+            "scaling": {
+                "func": "add",
+                "x1": 25,
+                "x2": 0
+            },
+            "description": new GameText("+{%_arcade_ball_gain_rate,_and_those_are_balls_blessed_by_Balljoepickle_himself,_so_you_know_they're_extra_lucky!"),
             "bonusKey": "arcadeBALLZ",
             "requirements": [
                 {
@@ -4010,16 +4557,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(182, <BubbleModel>{
             "cauldron": "Vials",
             "index": 42,
-            "name": "CAPACHINO",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Breeding EXP gain",
+            "name": new GameText("CAPACHINO"),
+            "scaling": {
+                "func": "add",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Breeding_EXP_gain"),
             "bonusKey": "BreedXP",
             "requirements": [
                 {
@@ -4032,16 +4582,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(183, <BubbleModel>{
             "cauldron": "Vials",
             "index": 43,
-            "name": "DONUT DRINK",
-            "x1": 5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Chance to breed a new pet. Multiplicative, so +5% here would change a 1 in 100 to 1 in 95 chance.",
+            "name": new GameText("DONUT_DRINK"),
+            "scaling": {
+                "func": "add",
+                "x1": 5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Chance_to_breed_a_new_pet._Multiplicative,_so_+5%_here_would_change_a_1_in_100_to_1_in_95_chance."),
             "bonusKey": "NewPet",
             "requirements": [
                 {
@@ -4054,16 +4607,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(184, <BubbleModel>{
             "cauldron": "Vials",
             "index": 44,
-            "name": "LONG ISLAND TEA",
-            "x1": 6,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Meal Cooking Speed",
+            "name": new GameText("LONG_ISLAND_TEA"),
+            "scaling": {
+                "func": "add",
+                "x1": 6,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Meal_Cooking_Speed"),
             "bonusKey": "MealCook",
             "requirements": [
                 {
@@ -4076,16 +4632,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(185, <BubbleModel>{
             "cauldron": "Vials",
             "index": 45,
-            "name": "SPOOK PINT",
-            "x1": 5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% New Recipe Cooking Speed",
+            "name": new GameText("SPOOK_PINT"),
+            "scaling": {
+                "func": "add",
+                "x1": 5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_New_Recipe_Cooking_Speed"),
             "bonusKey": "RecCook",
             "requirements": [
                 {
@@ -4098,16 +4657,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(186, <BubbleModel>{
             "cauldron": "Vials",
             "index": 46,
-            "name": "CALCIUM CARBONATE",
-            "x1": 11,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Starting Worship Pts.",
+            "name": new GameText("CALCIUM_CARBONATE"),
+            "scaling": {
+                "func": "add",
+                "x1": 11,
+                "x2": 0
+            },
+            "description": new GameText("+{_Starting_Worship_Pts."),
             "bonusKey": "TDpts",
             "requirements": [
                 {
@@ -4120,16 +4682,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(187, <BubbleModel>{
             "cauldron": "Vials",
             "index": 47,
-            "name": "BLOAT DRAFT",
-            "x1": 3,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Lab EXP gain. Strange, you'd think someone dumb enough to drink a bloated blobfish drink wouldn't get bonus lab exp at all...",
+            "name": new GameText("BLOAT_DRAFT"),
+            "scaling": {
+                "func": "add",
+                "x1": 3,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Lab_EXP_gain._Strange,_you'd_think_someone_dumb_enough_to_drink_a_bloated_blobfish_drink_wouldn't_get_bonus_lab_exp_at_all..."),
             "bonusKey": "LabXP",
             "requirements": [
                 {
@@ -4142,16 +4707,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(188, <BubbleModel>{
             "cauldron": "Vials",
             "index": 48,
-            "name": "CHOCO MILKSHAKE",
-            "x1": 50,
-            "x2": 7,
-            "scaling": "decay",
-            "description": "-{% Kitchen Upgrading Cost.",
+            "name": new GameText("CHOCO_MILKSHAKE"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 7
+            },
+            "description": new GameText("-{%_Kitchen_Upgrading_Cost."),
             "bonusKey": "Kcosts",
             "requirements": [
                 {
@@ -4164,16 +4732,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(189, <BubbleModel>{
             "cauldron": "Vials",
             "index": 49,
-            "name": "PEARL SELTZER",
-            "x1": 0.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% All Stats. If you don't know what all stats means by now, you've prolly got bigger problems than not knowing what all stats means.",
+            "name": new GameText("PEARL_SELTZER"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_All_Stats._If_you_don't_know_what_all_stats_means_by_now,_you've_prolly_got_bigger_problems_than_not_knowing_what_all_stats_means."),
             "bonusKey": "AllStatPCT",
             "requirements": [
                 {
@@ -4186,16 +4757,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(190, <BubbleModel>{
             "cauldron": "Vials",
             "index": 50,
-            "name": "KRAKENADE",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Weapon Power. Unleash the kraken...",
+            "name": new GameText("KRAKENADE"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{_Weapon_Power._Unleash_the_kraken..."),
             "bonusKey": "WeaponPOW",
             "requirements": [
                 {
@@ -4208,16 +4782,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(191, <BubbleModel>{
             "cauldron": "Vials",
             "index": 51,
-            "name": "ELECTROLYTE",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Mob Team Damage",
+            "name": new GameText("ELECTROLYTE"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Mob_Team_Damage"),
             "bonusKey": "PetDmg",
             "requirements": [
                 {
@@ -4230,16 +4807,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(192, <BubbleModel>{
             "cauldron": "Vials",
             "index": 52,
-            "name": "ASH AGUA",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{ Talent Points for Tab 4",
+            "name": new GameText("ASH_AGUA"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{_Talent_Points_for_Tab_4"),
             "bonusKey": "Tab4Pts",
             "requirements": [
                 {
@@ -4252,16 +4832,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(193, <BubbleModel>{
             "cauldron": "Vials",
             "index": 53,
-            "name": "MAPLE SYRUP",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Divinity EXP. Maple syrup helps you keep calm and meditate with the divine... No wonder those Canadians are so nice!",
+            "name": new GameText("MAPLE_SYRUP"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Divinity_EXP._Maple_syrup_helps_you_keep_calm_and_meditate_with_the_divine..._No_wonder_those_Canadians_are_so_nice!"),
             "bonusKey": "DivXP",
             "requirements": [
                 {
@@ -4274,16 +4857,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(194, <BubbleModel>{
             "cauldron": "Vials",
             "index": 54,
-            "name": "HAMPTER DRIPPY",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Sailing EXP gain. Doesn't help level up captains, only yourself. So yea, I'm basically saying you're a crappy captain lol",
+            "name": new GameText("HAMPTER_DRIPPY"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Sailing_EXP_gain._Doesn't_help_level_up_captains,_only_yourself._So_yea,_I'm_basically_saying_you're_a_crappy_captain_lol"),
             "bonusKey": "SailXP",
             "requirements": [
                 {
@@ -4296,16 +4882,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(195, <BubbleModel>{
             "cauldron": "Vials",
             "index": 55,
-            "name": "DREADNOG",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Cooking Speed for meals. No, MEALS, not meel, dont cook him!! Stop!! STOP!!!!",
+            "name": new GameText("DREADNOG"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Cooking_Speed_for_meals._No,_MEALS,_not_meel,_dont_cook_him!!_Stop!!_STOP!!!!"),
             "bonusKey": "MealCook",
             "requirements": [
                 {
@@ -4318,16 +4907,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(196, <BubbleModel>{
             "cauldron": "Vials",
             "index": 56,
-            "name": "DUSTED DRINK",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Gaming EXP. Cool.",
+            "name": new GameText("DUSTED_DRINK"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Gaming_EXP._Cool."),
             "bonusKey": "GameXP",
             "requirements": [
                 {
@@ -4340,16 +4932,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(197, <BubbleModel>{
             "cauldron": "Vials",
             "index": 57,
-            "name": "OJ JOOCE",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Sailing Speed. If only there was a way to also lower the minimum sailing time... I'm sure you'll find it eventually...",
+            "name": new GameText("OJ_JOOCE"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Sailing_Speed._If_only_there_was_a_way_to_also_lower_the_minimum_sailing_time..._I'm_sure_you'll_find_it_eventually..."),
             "bonusKey": "SailSpd",
             "requirements": [
                 {
@@ -4362,16 +4957,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(198, <BubbleModel>{
             "cauldron": "Vials",
             "index": 58,
-            "name": "OOZIE OOBLEK",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Bits gained in Gaming. Cool.",
+            "name": new GameText("OOZIE_OOBLEK"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Bits_gained_in_Gaming._Cool."),
             "bonusKey": "GameBits",
             "requirements": [
                 {
@@ -4384,16 +4982,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(199, <BubbleModel>{
             "cauldron": "Vials",
             "index": 59,
-            "name": "VENISON MALT",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "-{% material cost for stamps. Have at it endgamers!",
+            "name": new GameText("VENISON_MALT"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("-{%_material_cost_for_stamps._Have_at_it_endgamers!"),
             "bonusKey": "MatCostStamp",
             "requirements": [
                 {
@@ -4406,16 +5007,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(200, <BubbleModel>{
             "cauldron": "Vials",
             "index": 60,
-            "name": "MARBLE MOCHA",
-            "x1": 5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Faster Equinox Bar Fill Rate",
+            "name": new GameText("MARBLE_MOCHA"),
+            "scaling": {
+                "func": "add",
+                "x1": 5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Faster_Equinox_Bar_Fill_Rate"),
             "bonusKey": "EqBar",
             "requirements": [
                 {
@@ -4428,16 +5032,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(201, <BubbleModel>{
             "cauldron": "Vials",
             "index": 61,
-            "name": "WILLOW SIPPY",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Faster Sigil Charge Rate",
+            "name": new GameText("WILLOW_SIPPY"),
+            "scaling": {
+                "func": "add",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Faster_Sigil_Charge_Rate"),
             "bonusKey": "SigSpd",
             "requirements": [
                 {
@@ -4450,16 +5057,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(202, <BubbleModel>{
             "cauldron": "Vials",
             "index": 62,
-            "name": "SHINYFIN STEW",
-            "x1": 7,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Construction Build Rate, so you can hit all those boosted max levels you keep unlocking",
+            "name": new GameText("SHINYFIN_STEW"),
+            "scaling": {
+                "func": "add",
+                "x1": 7,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Construction_Build_Rate,_so_you_can_hit_all_those_boosted_max_levels_you_keep_unlocking"),
             "bonusKey": "Contspd",
             "requirements": [
                 {
@@ -4472,16 +5082,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(203, <BubbleModel>{
             "cauldron": "Vials",
             "index": 63,
-            "name": "DREAMY DRINK",
-            "x1": 3.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "Shrines charge +{% faster, so this way they charge faster, compared to like if bonus this wasn't oven you of out hot eat the food.",
+            "name": new GameText("DREAMY_DRINK"),
+            "scaling": {
+                "func": "add",
+                "x1": 3.5,
+                "x2": 0
+            },
+            "description": new GameText("Shrines_charge_+{%_faster,_so_this_way_they_charge_faster,_compared_to_like_if_bonus_this_wasn't_oven_you_of_out_hot_eat_the_food."),
             "bonusKey": "ShrineSpd",
             "requirements": [
                 {
@@ -4494,16 +5107,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(204, <BubbleModel>{
             "cauldron": "Vials",
             "index": 64,
-            "name": "RICECAKORADE",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Farming Speed, so the plants grow faster. Makes sense, plants do get energy from the dumbest things...",
+            "name": new GameText("RICECAKORADE"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Farming_Speed,_so_the_plants_grow_faster._Makes_sense,_plants_do_get_energy_from_the_dumbest_things..."),
             "bonusKey": "6FarmSpd",
             "requirements": [
                 {
@@ -4516,16 +5132,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(205, <BubbleModel>{
             "cauldron": "Vials",
             "index": 65,
-            "name": "LADYBUG SERUM",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% White Essence gain, and before you make an angry rant, male ladybugs were also used to flavor this vial!",
+            "name": new GameText("LADYBUG_SERUM"),
+            "scaling": {
+                "func": "add",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("+{%_White_Essence_gain,_and_before_you_make_an_angry_rant,_male_ladybugs_were_also_used_to_flavor_this_vial!"),
             "bonusKey": "6WhiteEss",
             "requirements": [
                 {
@@ -4538,16 +5157,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(206, <BubbleModel>{
             "cauldron": "Vials",
             "index": 66,
-            "name": "FLAVORGIL",
-            "x1": 7,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Farming Crop Evolution chance. I guess like, the fishbits mutate with the crops? Idk I'm not a planterman.",
+            "name": new GameText("FLAVORGIL"),
+            "scaling": {
+                "func": "add",
+                "x1": 7,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Farming_Crop_Evolution_chance._I_guess_like,_the_fishbits_mutate_with_the_crops?_Idk_I'm_not_a_planterman."),
             "bonusKey": "6FarmEvo",
             "requirements": [
                 {
@@ -4560,16 +5182,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(207, <BubbleModel>{
             "cauldron": "Vials",
             "index": 67,
-            "name": "GREENLEAF TEA",
-            "x1": 1.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Ninja Untying rate. I wonder if bomb diffusers drink tea before going to work?",
+            "name": new GameText("GREENLEAF_TEA"),
+            "scaling": {
+                "func": "add",
+                "x1": 1.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Ninja_Untying_rate._I_wonder_if_bomb_diffusers_drink_tea_before_going_to_work?"),
             "bonusKey": "6Untie",
             "requirements": [
                 {
@@ -4582,16 +5207,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(208, <BubbleModel>{
             "cauldron": "Vials",
             "index": 68,
-            "name": "FIREFLY GROG",
-            "x1": 5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Cooking Speed, but multiplicative so it stacks big time with the other 892,314 cooking bonuses you have!",
+            "name": new GameText("FIREFLY_GROG"),
+            "scaling": {
+                "func": "add",
+                "x1": 5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Cooking_Speed,_but_multiplicative_so_it_stacks_big_time_with_the_other_892,314_cooking_bonuses_you_have!"),
             "bonusKey": "6CookSpd",
             "requirements": [
                 {
@@ -4604,16 +5232,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(209, <BubbleModel>{
             "cauldron": "Vials",
             "index": 69,
-            "name": "DABAR SPECIAL",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Total Skill efficiency, but not multiplicative so that it drowns in the sea of bonuses you already have.",
+            "name": new GameText("DABAR_SPECIAL"),
+            "scaling": {
+                "func": "add",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Total_Skill_efficiency,_but_not_multiplicative_so_that_it_drowns_in_the_sea_of_bonuses_you_already_have."),
             "bonusKey": "6SkillEff",
             "requirements": [
                 {
@@ -4626,16 +5257,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(210, <BubbleModel>{
             "cauldron": "Vials",
             "index": 70,
-            "name": "REFRESHMENT",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Sneaking EXP gain. Something about it makes you feel light on your feet, as if u just wanna fly...",
+            "name": new GameText("REFRESHMENT"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Sneaking_EXP_gain._Something_about_it_makes_you_feel_light_on_your_feet,_as_if_u_just_wanna_fly..."),
             "bonusKey": "6SneakEXP",
             "requirements": [
                 {
@@ -4648,16 +5282,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(211, <BubbleModel>{
             "cauldron": "Vials",
             "index": 71,
-            "name": "GIBBED DRINK",
-            "x1": 3.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Summoning EXP gain. No, the horn doesn't contribute to the flavor, just the fleshy bits inside.",
+            "name": new GameText("GIBBED_DRINK"),
+            "scaling": {
+                "func": "add",
+                "x1": 3.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Summoning_EXP_gain._No,_the_horn_doesn't_contribute_to_the_flavor,_just_the_fleshy_bits_inside."),
             "bonusKey": "6SummEXP",
             "requirements": [
                 {
@@ -4670,16 +5307,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(212, <BubbleModel>{
             "cauldron": "Vials",
             "index": 72,
-            "name": "DED SAP",
-            "x1": 3.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Farming EXP gain, but dont drink too much since Eucalyptus oil is toxic IRL no joke fr fr search it or just take my word.",
+            "name": new GameText("DED_SAP"),
+            "scaling": {
+                "func": "add",
+                "x1": 3.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Farming_EXP_gain,_but_dont_drink_too_much_since_Eucalyptus_oil_is_toxic_IRL_no_joke_fr_fr_search_it_or_just_take_my_word."),
             "bonusKey": "6FarmEXP",
             "requirements": [
                 {
@@ -4692,16 +5332,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(213, <BubbleModel>{
             "cauldron": "Vials",
             "index": 73,
-            "name": "ROYALE COLA",
-            "x1": 3.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Jade Gain in Sneaking. Congratulations btw on trekking through World 6 like that, what a journey!",
+            "name": new GameText("ROYALE_COLA"),
+            "scaling": {
+                "func": "add",
+                "x1": 3.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Jade_Gain_in_Sneaking._Congratulations_btw_on_trekking_through_World_6_like_that,_what_a_journey!"),
             "bonusKey": "6Jade",
             "requirements": [
                 {
@@ -4714,16 +5357,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(214, <BubbleModel>{
             "cauldron": "Vials",
             "index": 74,
-            "name": "TURTLE TISANE",
-            "x1": 4,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Artifact find chance, Sigil SPD, Cooking SPD, and Construction Build rate. All MULTIPLICATIVE! A very special vial indeed...",
+            "name": new GameText("TURTLE_TISANE"),
+            "scaling": {
+                "func": "add",
+                "x1": 4,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Artifact_find_chance,_Sigil_SPD,_Cooking_SPD,_and_Construction_Build_rate._All_MULTIPLICATIVE!_A_very_special_vial_indeed..."),
             "bonusKey": "6turtle",
             "requirements": [
                 {
@@ -4736,16 +5382,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(215, <BubbleModel>{
             "cauldron": "Vials",
             "index": 75,
-            "name": "CHAPTER CHUG",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Total Damage MULTIPLIER! Yesss multi yeeeesss I know how it is I'm chill with it",
+            "name": new GameText("CHAPTER_CHUG"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Total_Damage_MULTIPLIER!_Yesss_multi_yeeeesss_I_know_how_it_is_I'm_chill_with_it"),
             "bonusKey": "7dmg",
             "requirements": [
                 {
@@ -4758,16 +5407,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(216, <BubbleModel>{
             "cauldron": "Vials",
             "index": 76,
-            "name": "SIPPY SEAWEED",
-            "x1": 0.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% faster Spelunking Speed... like, for finding chapter pages and leveling up!",
+            "name": new GameText("SIPPY_SEAWEED"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_faster_Spelunking_Speed..._like,_for_finding_chapter_pages_and_leveling_up!"),
             "bonusKey": "7spelunkspd",
             "requirements": [
                 {
@@ -4780,16 +5432,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(217, <BubbleModel>{
             "cauldron": "Vials",
             "index": 77,
-            "name": "WRIGGLE WATER",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Spelunking Amber gain",
+            "name": new GameText("WRIGGLE_WATER"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Spelunking_Amber_gain"),
             "bonusKey": "7amber",
             "requirements": [
                 {
@@ -4802,16 +5457,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(218, <BubbleModel>{
             "cauldron": "Vials",
             "index": 78,
-            "name": "ROCKY BOBA",
-            "x1": 10,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Gaming Bits multiplier! Wait, bits? Gaming?? That's not very World 7 of you mister Prehistrium, not very W7 of you at all...",
+            "name": new GameText("ROCKY_BOBA"),
+            "scaling": {
+                "func": "add",
+                "x1": 10,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Gaming_Bits_multiplier!_Wait,_bits?_Gaming??_That's_not_very_World_7_of_you_mister_Prehistrium,_not_very_W7_of_you_at_all..."),
             "bonusKey": "7bits",
             "requirements": [
                 {
@@ -4824,16 +5482,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(219, <BubbleModel>{
             "cauldron": "Vials",
             "index": 79,
-            "name": "OCTOSODA",
-            "x1": 0.2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% AFK Gains rate for Spelunking",
+            "name": new GameText("OCTOSODA"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_AFK_Gains_rate_for_Spelunking"),
             "bonusKey": "7skillw7afk",
             "requirements": [
                 {
@@ -4846,16 +5507,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(220, <BubbleModel>{
             "cauldron": "Vials",
             "index": 80,
-            "name": "PAPER PINT",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% extra Masterclass drops, specifically DB's Bones, WW's Dust, and AC's Tachyons! We love our acronyms don't we!",
+            "name": new GameText("PAPER_PINT"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_extra_Masterclass_drops,_specifically_DB's_Bones,_WW's_Dust,_and_AC's_Tachyons!_We_love_our_acronyms_don't_we!"),
             "bonusKey": "7masta",
             "requirements": [
                 {
@@ -4868,16 +5532,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(221, <BubbleModel>{
             "cauldron": "Vials",
             "index": 81,
-            "name": "SCALE ON ICE",
-            "x1": 0.1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% daily Coral for the Coral Reef! I'm a bit of a miserly vial, so you'll be lucky to get even a few percent from me!",
+            "name": new GameText("SCALE_ON_ICE"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_daily_Coral_for_the_Coral_Reef!_I'm_a_bit_of_a_miserly_vial,_so_you'll_be_lucky_to_get_even_a_few_percent_from_me!"),
             "bonusKey": "7corale",
             "requirements": [
                 {
@@ -4890,16 +5557,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(222, <BubbleModel>{
             "cauldron": "Vials",
             "index": 82,
-            "name": "TRASH DRANK",
-            "x1": 2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Spelunking Efficiency, so you can find more chapter pages and help solve the illiteracy problem that plagues our community!",
+            "name": new GameText("TRASH_DRANK"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Spelunking_Efficiency,_so_you_can_find_more_chapter_pages_and_help_solve_the_illiteracy_problem_that_plagues_our_community!"),
             "bonusKey": "7spelunkeff",
             "requirements": [
                 {
@@ -4912,16 +5582,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(223, <BubbleModel>{
             "cauldron": "Vials",
             "index": 83,
-            "name": "CRABOMAYSE",
-            "x1": 0.5,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Class EXP gain MULTIPLIER! What? No, don't thank Lava, thank ME!!! I'm the one giving you my bonus!",
+            "name": new GameText("CRABOMAYSE"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.5,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Class_EXP_gain_MULTIPLIER!_What?_No,_don't_thank_Lava,_thank_ME!!!_I'm_the_one_giving_you_my_bonus!"),
             "bonusKey": "7classexp",
             "requirements": [
                 {
@@ -4934,16 +5607,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(224, <BubbleModel>{
             "cauldron": "Vials",
             "index": 84,
-            "name": "SHIPINABOTTLE",
-            "x1": 0.1,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% Drop Rate MULTIPLIER! It's golden and pirate themed, of course it gives DR!",
+            "name": new GameText("SHIPINABOTTLE"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.1,
+                "x2": 0
+            },
+            "description": new GameText("+{%_Drop_Rate_MULTIPLIER!_It's_golden_and_pirate_themed,_of_course_it_gives_DR!"),
             "bonusKey": "7drMulto",
             "requirements": [
                 {
@@ -4956,16 +5632,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(225, <BubbleModel>{
             "cauldron": "Vials",
             "index": 85,
-            "name": "CANTEEN READ",
-            "x1": 0.2,
-            "x2": 0,
-            "scaling": "add",
-            "description": "+{% extra Cooking Mastery EXP gain!",
+            "name": new GameText("CANTEEN_READ"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.2,
+                "x2": 0
+            },
+            "description": new GameText("+{%_extra_Cooking_Mastery_EXP_gain!"),
             "bonusKey": "7cookmastery",
             "requirements": [
                 {
@@ -4978,16 +5657,19 @@ export const initBubbleRepo = () => {
                     "quantity": -1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": 1
         }),
         new BubbleBase(226, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 0,
-            "name": "MEDIOCRE OBOLS",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "1 random low-quality Obol. Sure, it'll probably be a crappy bronze Obol, but that's not bad considering youre paying with water!",
+            "name": new GameText("MEDIOCRE_OBOLS"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("1_random_low-quality_Obol._Sure,_it'll_probably_be_a_crappy_bronze_Obol,_but_that's_not_bad_considering_youre_paying_with_water!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -4995,16 +5677,19 @@ export const initBubbleRepo = () => {
                     "quantity": 10,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(227, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 1,
-            "name": "WEAK UPG STONE",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "`Slaps roof of car` This bad boy can upgrade so many equipm... wait, how'd a car get in here? Gives 1 random low-quality Upgrade Stone.",
+            "name": new GameText("WEAK_UPG_STONE"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("`Slaps_roof_of_car`_This_bad_boy_can_upgrade_so_many_equipm..._wait,_how'd_a_car_get_in_here?_Gives_1_random_low-quality_Upgrade_Stone."),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5012,16 +5697,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(228, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 2,
-            "name": "DISTILLED WATER",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "This distilled water was double-purified by running it through thousands of diamonds! So yea, it's just regular water, but more expensive.",
+            "name": new GameText("DISTILLED_WATER"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("This_distilled_water_was_double-purified_by_running_it_through_thousands_of_diamonds!_So_yea,_it's_just_regular_water,_but_more_expensive."),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5029,16 +5717,19 @@ export const initBubbleRepo = () => {
                     "quantity": 1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(229, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 3,
-            "name": "ONE MEASLY GEM",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "1 Gem. Perfect for buying things in the Gem Shop! Sponsored by LavaFlame2's Gem Shop!'",
+            "name": new GameText("ONE_MEASLY_GEM"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("1_Gem._Perfect_for_buying_things_in_the_Gem_Shop!_Sponsored_by_LavaFlame2's_Gem_Shop!'"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5046,16 +5737,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(230, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 4,
-            "name": "STAR BOOK",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "Gives you a Star-Book! It's always the same one, but it comes with a random Max Lv, so keep buying it until you get one with a 100 Lv Max!",
+            "name": new GameText("STAR_BOOK"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("Gives_you_a_Star-Book!_It's_always_the_same_one,_but_it_comes_with_a_random_Max_Lv,_so_keep_buying_it_until_you_get_one_with_a_100_Lv_Max!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5063,16 +5757,19 @@ export const initBubbleRepo = () => {
                     "quantity": 50,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(231, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 5,
-            "name": "EXP BALLOON",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "A small exp balloon. They give you exp in whatever skill you're currently training! Using them in town will give EXP in the town skill!",
+            "name": new GameText("EXP_BALLOON"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("A_small_exp_balloon._They_give_you_exp_in_whatever_skill_you're_currently_training!_Using_them_in_town_will_give_EXP_in_the_town_skill!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5080,16 +5777,19 @@ export const initBubbleRepo = () => {
                     "quantity": 15,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(232, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 6,
-            "name": "SMALL DONATION",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "1",
-            "description": "Your donation helps starving orphan monsters. They asked for food, but beggars can't be choosers! You wont get anything for doing this.",
+            "name": new GameText("SMALL_DONATION"),
+            "scaling": {
+                "func": "1",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("Your_donation_helps_starving_orphan_monsters._They_asked_for_food,_but_beggars_can't_be_choosers!_You_wont_get_anything_for_doing_this."),
             "bonusKey": "0",
             "requirements": [
                 {
@@ -5097,16 +5797,19 @@ export const initBubbleRepo = () => {
                     "quantity": 1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(233, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 7,
-            "name": "DECENT OBOLS",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "1 random low-quality Obol, except this time the 'low' was rated by someone with higher standards, so it's more like medium quality!",
+            "name": new GameText("DECENT_OBOLS"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("1_random_low-quality_Obol,_except_this_time_the_'low'_was_rated_by_someone_with_higher_standards,_so_it's_more_like_medium_quality!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5119,16 +5822,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(234, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 8,
-            "name": "TALENT POINT",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "1",
-            "description": "Gives a redeemable talent point for the 2nd Talent Tab. Applies to all characters. Also, this item's cost will never reset, never ever ever!",
+            "name": new GameText("TALENT_POINT"),
+            "scaling": {
+                "func": "1",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("Gives_a_redeemable_talent_point_for_the_2nd_Talent Tab._Applies_to_all_characters._Also,_this_item's_cost_will_never_reset,_never_ever_ever!"),
             "bonusKey": "0",
             "requirements": [
                 {
@@ -5141,16 +5847,19 @@ export const initBubbleRepo = () => {
                     "quantity": 1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(235, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 9,
-            "name": "GRAND OBOLS",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "1 random Obol. It could be a super rare gold obol, but it's most likely gonna be a bronze obol.",
+            "name": new GameText("GRAND_OBOLS"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("1_random_Obol._It_could_be_a_super_rare_gold_obol,_but_it's_most_likely_gonna_be_a_bronze_obol."),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5163,16 +5872,19 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(236, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 10,
-            "name": "BARGAIN TAG",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "Lowers the cost of the next bubble you upgrade by 25%! Can stack multiple times, but max is 90% off.",
+            "name": new GameText("BARGAIN_TAG"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("Lowers_the_cost_of_the_next_bubble_you_upgrade_by_25%!_Can_stack_multiple_times,_but_max_is_90%_off."),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5185,16 +5897,19 @@ export const initBubbleRepo = () => {
                     "quantity": 1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(237, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 11,
-            "name": "DENSE WATER",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "0",
-            "description": "Sourced from the bottom of the Great Trench, dont drink this or you'll become dummy thicc or whatever!",
+            "name": new GameText("DENSE_WATER"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("Sourced_from_the_bottom_of_the_Great_Trench,_dont_drink_this_or_you'll_become_dummy_thicc_or_whatever!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5202,16 +5917,19 @@ export const initBubbleRepo = () => {
                     "quantity": 1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(238, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 12,
-            "name": "A PAIR OF GEMS",
-            "x1": 1,
-            "x2": 2,
-            "scaling": "0",
-            "description": "2 Gems. Thats two steps closer to buying everything in Gem Shop! Sure are a lot of steps for that one though...",
+            "name": new GameText("A_PAIR_OF_GEMS"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 2
+            },
+            "description": new GameText("2_Gems._Thats_two_steps_closer_to_buying_everything_in_Gem_Shop!_Sure_are_a_lot_of_steps_for_that_one_though..."),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5219,16 +5937,19 @@ export const initBubbleRepo = () => {
                     "quantity": 5,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(239, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 13,
-            "name": "EMPTY SPACE",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "0",
-            "description": "There's nothing here buddy, but that ain't gon stop me from selling it to ya!",
+            "name": new GameText("EMPTY_SPACE"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("There's_nothing_here_buddy,_but_that_ain't_gon_stop_me_from_selling_it_to_ya!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5236,16 +5957,19 @@ export const initBubbleRepo = () => {
                     "quantity": 1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(240, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 14,
-            "name": "EMPTY SPACE",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "0",
-            "description": "This is EXTRA rare nothing, sure ain't going for cheap!",
+            "name": new GameText("EMPTY_SPACE"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("This_is_EXTRA_rare_nothing,_sure_ain't_going_for_cheap!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5253,16 +5977,19 @@ export const initBubbleRepo = () => {
                     "quantity": 10,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(241, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 15,
-            "name": "EMPTY SPACE",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "0",
-            "description": "There's nothing here buddy, but that ain't gon stop me from selling it to ya!",
+            "name": new GameText("EMPTY_SPACE"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("There's_nothing_here_buddy,_but_that_ain't_gon_stop_me_from_selling_it_to_ya!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5270,16 +5997,19 @@ export const initBubbleRepo = () => {
                     "quantity": 1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(242, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 16,
-            "name": "EMPTY SPACE",
-            "x1": 1,
-            "x2": 0,
-            "scaling": "0",
-            "description": "There's nothing here buddy, but that ain't gon stop me from selling it to ya!",
+            "name": new GameText("EMPTY_SPACE"),
+            "scaling": {
+                "func": "0",
+                "x1": 1,
+                "x2": 0
+            },
+            "description": new GameText("There's_nothing_here_buddy,_but_that_ain't_gon_stop_me_from_selling_it_to_ya!"),
             "bonusKey": "1",
             "requirements": [
                 {
@@ -5287,16 +6017,19 @@ export const initBubbleRepo = () => {
                     "quantity": 1,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         }),
         new BubbleBase(243, <BubbleModel>{
             "cauldron": "Liquid Shop",
             "index": 17,
-            "name": "TALENT POINT",
-            "x1": 1,
-            "x2": 1,
-            "scaling": "1",
-            "description": "Gives a redeemable talent point for the 3rd Talent Tab. Applies to all characters. This item's cost will reset every 50,000,000 years.",
+            "name": new GameText("TALENT_POINT"),
+            "scaling": {
+                "func": "1",
+                "x1": 1,
+                "x2": 1
+            },
+            "description": new GameText("Gives_a_redeemable_talent_point_for_the_3rd_Talent Tab._Applies_to_all_characters._This_item's_cost_will_reset_every_50,000,000_years."),
             "bonusKey": "0",
             "requirements": [
                 {
@@ -5304,7 +6037,8 @@ export const initBubbleRepo = () => {
                     "quantity": 3,
                     "kind": ComponentKindEnum.Liquid
                 }
-            ]
+            ],
+            "chance": undefined
         })    
 ]
 }

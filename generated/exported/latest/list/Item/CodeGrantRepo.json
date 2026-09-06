@@ -1,0 +1,5763 @@
+[
+  {
+    "item": "Bone0",
+    "displayName": "Femur",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Bone1",
+    "displayName": "Ribcage",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Bone2",
+    "displayName": "Cranium",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Bone3",
+    "displayName": "Bovinae",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "COIN",
+    "displayName": "Coins",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_38._event_EveryNsecs",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardPack1",
+    "displayName": "Newbie Card Pack",
+    "grants": [
+      {
+        "reference": "bun_c",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_c",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_b",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_b",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_c",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_c",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_b",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_b",
+        "quantity": 4,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardPack3",
+    "displayName": "Eternal Card Pack",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_e",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_e",
+        "quantity": 3,
+        "runtime": false
+      },
+      {
+        "reference": "bun_e",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_e",
+        "quantity": 3,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardPack4",
+    "displayName": "Dungeon Card Pack",
+    "grants": [
+      {
+        "reference": "bun_g",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_g",
+        "quantity": 3,
+        "runtime": false
+      },
+      {
+        "reference": "bun_g",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_g",
+        "quantity": 3,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardPack5",
+    "displayName": "Galaxy Card Pack",
+    "grants": [
+      {
+        "reference": "bun_n",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_n",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "bun_j",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_j",
+        "quantity": 3,
+        "runtime": false
+      },
+      {
+        "reference": "bun_n",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_n",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "bun_j",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_j",
+        "quantity": 3,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardPack6",
+    "displayName": "Smolderin Card Pack",
+    "grants": [
+      {
+        "reference": "bun_n",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_n",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "bun_l",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_l",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_n",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_n",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "bun_l",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_l",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardPack7",
+    "displayName": "Spirit Card Pack",
+    "grants": [
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardsB14",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.SceneEvents_45._event_OnActor",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 10,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardsX0",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX1",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX10",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX11",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX12",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX13",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX14",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX15",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX16",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX17",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX18",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX19",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX2",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX20",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX21",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CardsX22",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX3",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX4",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX5",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX6",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX7",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX8",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "CardsX9",
+    "displayName": "DONTFILL",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Cash",
+    "displayName": "Cash",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Cashb",
+    "displayName": "Ice Dollar",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_Dungeon3EventsA",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_Dungeon3EventsA",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_Dungeon3EventsA",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "CaveGoldPiece",
+    "displayName": "Strange Gold Piece",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_713._customEvent_SpelunkStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "ClassSwap",
+    "displayName": "Sub Class Swap Token",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene.init",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 3,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Dung3Ice",
+    "displayName": "Basement Cube",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungCredits1",
+    "displayName": "Dungeon Credits",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungCredits2",
+    "displayName": "Dungeon Credits Flurbo Edition",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungEnhancer0",
+    "displayName": "Weapon Enhancer",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_DungeonStuffs2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "DungEnhancer1",
+    "displayName": "Armor Enhancer",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_DungeonStuffs2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "DungEnhancer2",
+    "displayName": "Jewelry Enhancer",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_DungeonStuffs2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "DungRNG0",
+    "displayName": "Common RNG Item",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_Dungeon2Event",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_Dungeon2Event",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._customEvent_Dungeon2Event",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_03sec",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_03sec",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungeonA1",
+    "displayName": "Poisoned Leg",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungeonA2",
+    "displayName": "Minced Bluebeef",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungeonA3",
+    "displayName": "Bloated Cyst",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungeonA4",
+    "displayName": "Floppy Gizard",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungeonA5",
+    "displayName": "Molted Tail",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungeonA6",
+    "displayName": "Decomposing Skull",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungeonA7",
+    "displayName": "Giant Frog Eye",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "DungeonA8",
+    "displayName": "Eldritch Ripcage",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Dust0",
+    "displayName": "Stardust",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Dust1",
+    "displayName": "Moondust",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Dust2",
+    "displayName": "Solardust",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Dust3",
+    "displayName": "Cooldust",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Dust4",
+    "displayName": "Novadust",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape0",
+    "displayName": "Angel Wings",
+    "grants": [
+      {
+        "reference": "bun_j",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_j",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_j",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_j",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape11",
+    "displayName": "Riftwalker Wings",
+    "grants": [
+      {
+        "reference": "bun_n",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_n",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_n",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_n",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape12",
+    "displayName": "Blooming Vine",
+    "grants": [
+      {
+        "reference": "bun_o",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_o",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_o",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_o",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape14",
+    "displayName": "Phoenix Wings",
+    "grants": [
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape15",
+    "displayName": "Giant Nightshade",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_Press",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape16",
+    "displayName": "Timeless Watch",
+    "grants": [
+      {
+        "reference": "bun_t",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_t",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_t",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_t",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape18",
+    "displayName": "Chains of the Gilded Vaultguard",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape19",
+    "displayName": "Dragonroll Mantlepiece",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape2",
+    "displayName": "Easter Egg Backpack",
+    "grants": [
+      {
+        "reference": "bun_k",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_k",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_k",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_k",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape20",
+    "displayName": "Beeg Egg",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape21",
+    "displayName": "Crystal Crescent",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape22",
+    "displayName": "Bladed Rucksack",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentCape7",
+    "displayName": "Molten Cloak",
+    "grants": [
+      {
+        "reference": "bun_l",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_l",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_l",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_l",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentGown1",
+    "displayName": "Cobalt Robe",
+    "grants": [
+      {
+        "reference": "bun_u",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_u",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_u",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_u",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentGown2",
+    "displayName": "Abyssal Robe",
+    "grants": [
+      {
+        "reference": "bun_v",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_v",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_v",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_v",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentGown3",
+    "displayName": "Evergreen Robe",
+    "grants": [
+      {
+        "reference": "bun_w",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_w",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_w",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_w",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentGown4",
+    "displayName": "Silkshard Robe",
+    "grants": [
+      {
+        "reference": "bun_x",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_x",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_x",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_x",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentGown5",
+    "displayName": "Corsair Uniform",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentGown6",
+    "displayName": "Bulwark Armor",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentGown7",
+    "displayName": "Time Traveler Outfit",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentGown8",
+    "displayName": "Arctic Furcoat",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats109",
+    "displayName": "Husky Hat",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_Press",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats114",
+    "displayName": "True Crown",
+    "grants": [
+      {
+        "reference": "bun_z",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_z",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_z",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_z",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats127",
+    "displayName": "Seal Team Skipper Hat",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats132",
+    "displayName": "Time Traveler Top Hat",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats45",
+    "displayName": "Giftmas Tree",
+    "grants": [
+      {
+        "reference": "bun_b",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_b",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_b",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_b",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats55",
+    "displayName": "Steam Cap",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats57",
+    "displayName": "Big Bunny",
+    "grants": [
+      {
+        "reference": "bun_d",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_d",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_d",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_d",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats62",
+    "displayName": "Fluffy Ramsy",
+    "grants": [
+      {
+        "reference": "bun_e",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_e",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_e",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_e",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats69",
+    "displayName": "Giftmas Snoozy Cap",
+    "grants": [
+      {
+        "reference": "bun_h",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_h",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_h",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_h",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_h",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_h",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_h",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_h",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_h",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_h",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_h",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_h",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats73",
+    "displayName": "Real Civil Engineer Helmet",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats76",
+    "displayName": "Funny Hat",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats80",
+    "displayName": "Corgi Topper",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_Press",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats89",
+    "displayName": "Borzoi Topper",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_Press",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag1",
+    "displayName": "Riftwalker Nametag",
+    "grants": [
+      {
+        "reference": "bun_n",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_n",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_n",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_n",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag10",
+    "displayName": "3rd Anniversary IdleOn Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag11",
+    "displayName": "Nightshade Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_Press",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag13",
+    "displayName": "Timeless Nametag",
+    "grants": [
+      {
+        "reference": "bun_t",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_t",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_t",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_t",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag18",
+    "displayName": "4th Anniversary IdleOn Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag19",
+    "displayName": "Aethermoon Nametag",
+    "grants": [
+      {
+        "reference": "bun_w",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_w",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_w",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_w",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag21",
+    "displayName": "Treasure Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag29",
+    "displayName": "Reliquarium Nametag",
+    "grants": [
+      {
+        "reference": "scripts.SceneEvents_149._event_clicknotice",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag30",
+    "displayName": "Cropfall Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag33",
+    "displayName": "Pot of Gold Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_7",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag34",
+    "displayName": "Emerald Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_7",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag35",
+    "displayName": "5th Anniversary IdleOn Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag36",
+    "displayName": "Wonderful 5th Year Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag37",
+    "displayName": "Grand Egg Nametag",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag41",
+    "displayName": "All That Glitters Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag42",
+    "displayName": "Singed Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag6b",
+    "displayName": "Trash Tuna Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag7",
+    "displayName": "Island Adventurer Nametag",
+    "grants": [
+      {
+        "reference": "bun_p",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_p",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_p",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_p",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentPendant18",
+    "displayName": "Strung Steamy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentRings15",
+    "displayName": "Sanic Ring",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentRings33",
+    "displayName": "Dune Killer Ring",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_Press",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentRingsChat11",
+    "displayName": "Equinox Ring",
+    "grants": [
+      {
+        "reference": "bun_q",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_q",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_q",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_q",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues1",
+    "displayName": "Power Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues10",
+    "displayName": "Ol Reliable Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues11",
+    "displayName": "Exp Book Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues12",
+    "displayName": "Anvil Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues13",
+    "displayName": "Cauldron Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues14",
+    "displayName": "Beholder Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues15",
+    "displayName": "Bullseye Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues16",
+    "displayName": "Box Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues17",
+    "displayName": "Twosoul Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues18",
+    "displayName": "EhExPee Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues19",
+    "displayName": "Seesaw Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues2",
+    "displayName": "Speed Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues20",
+    "displayName": "Pecunia Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues21",
+    "displayName": "Mutton Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues22",
+    "displayName": "Egg Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues23",
+    "displayName": "Battleaxe Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues24",
+    "displayName": "Spiral Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues25",
+    "displayName": "Boat Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues26",
+    "displayName": "Compost Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues27",
+    "displayName": "Stealth Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues28",
+    "displayName": "Essence Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues29",
+    "displayName": "Villager Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues3",
+    "displayName": "Mining Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues30",
+    "displayName": "Dragon Warrior Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues31",
+    "displayName": "Spelunky Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues32",
+    "displayName": "Reef Coral Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues4",
+    "displayName": "Feasty Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues5",
+    "displayName": "Health Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues6",
+    "displayName": "Kachow Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues7",
+    "displayName": "Lumberbob Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues8",
+    "displayName": "Thicc Skin Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentStatues9",
+    "displayName": "Oceanman Statue",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "ExpBalloon1",
+    "displayName": "Small Experience Balloon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Fish1D",
+    "displayName": "Goldfish",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_40.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Fish3D",
+    "displayName": "Jellyfish",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_40.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "FoodG1",
+    "displayName": "Golden Jam",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG10",
+    "displayName": "Golden Hampter Gummy Candy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG11",
+    "displayName": "Golden Nigiri",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG12",
+    "displayName": "Golden Dumpling",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG13",
+    "displayName": "Golden Cake",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG14",
+    "displayName": "Golden Saltwater Taffy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG15",
+    "displayName": "Golden Sugar Cookie",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG2",
+    "displayName": "Golden Kebabs",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG3",
+    "displayName": "Golden Meat Pie",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG4",
+    "displayName": "Golden Nomwich",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG5",
+    "displayName": "Golden Ham",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG6",
+    "displayName": "Golden Bread",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG7",
+    "displayName": "Golden Ribs",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG8",
+    "displayName": "Golden Cheese",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodG9",
+    "displayName": "Golden Grilled Cheese Nomwich",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "FoodHealth1d",
+    "displayName": "Nomwich",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "GemP10",
+    "displayName": "Marvelous Obol Stack",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "GemP16",
+    "displayName": "Dungeon Loot Dice",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 3,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "GemP30",
+    "displayName": "Sand of Time",
+    "grants": [
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 4,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "GemP37",
+    "displayName": "Funny 2hr Feather",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 5,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 30,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "GemP9",
+    "displayName": "Quality Obol Stack",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_f",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_f",
+        "quantity": 3,
+        "runtime": false
+      },
+      {
+        "reference": "bun_f",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_f",
+        "quantity": 3,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "GfoodcouponS",
+    "displayName": "Statue Coupon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1000,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 2500,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._event_7",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 500,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._event_7",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 3000,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Grasslands1",
+    "displayName": "Spore Cap",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_38._event_InvItem6custom",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "InvStorage5",
+    "displayName": "Storage Chest 5",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Island0",
+    "displayName": "Garbage",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_579._customBlock_RandomEvent",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_113.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Island1",
+    "displayName": "Bottle",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_358._event_press",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Key1",
+    "displayName": "Forest Villa Key",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_EZAccessClick",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_27._event_KeyDrop",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Key2",
+    "displayName": "Efaunt's Tomb Key",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_EZAccessClick",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_44._event_keydrops",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Key3",
+    "displayName": "Chizoar's Cavern Key",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_EZAccessClick",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_65._event_OnActor",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "KeyFrag",
+    "displayName": "Keychain Fragment",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_209._event_Click",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "LootDice",
+    "displayName": "Loot Dice",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_94._customEvent_Minigame_start",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Mayo",
+    "displayName": "Mayonnaise Bottle",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "NPCtoken10",
+    "displayName": "Krunk Token",
+    "grants": [
+      {
+        "reference": "scripts.SceneEvents_5._event_OnActor",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "NPCtoken15",
+    "displayName": "TP Pete Token",
+    "grants": [
+      {
+        "reference": "scripts.SceneEvents_15._event_OnActor",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "OilBarrel2",
+    "displayName": "Toxic Sludge",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Orblet",
+    "displayName": "Orblet",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_575.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "PalmTreeD",
+    "displayName": "Palm Tree Log",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_DungAction",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Pearl4",
+    "displayName": "Black Pearl",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 25,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Pearl5",
+    "displayName": "Holy Pearl",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Pearl6",
+    "displayName": "Divinity Pearl",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_LevelUp",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "PetEgg",
+    "displayName": "Mob Egg",
+    "grants": [
+      {
+        "reference": "scripts.SceneEvents_78.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "PlatD",
+    "displayName": "Platinum Ore",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_DungAction",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "PremiumGem",
+    "displayName": "Gem",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_SteamAchieveDrops",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 70,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 50,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 30,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_38._event_InvItem5custom",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_RateGame",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.Design_23_23_EveryScene.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 100,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.Design_23_23_EveryScene.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.Design_23_23_EveryScene.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "PureWater",
+    "displayName": "Distilled Water",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "PureWater2",
+    "displayName": "Dense Water",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest100",
+    "displayName": "Aether Fragment",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest102",
+    "displayName": "Spirit Offering",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_713._customEvent_SpelunkStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest107",
+    "displayName": "Arcane Fragment",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest11",
+    "displayName": "Forest Villas Flyer Thingy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest110",
+    "displayName": "Zenith Cluster",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_713.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_713.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest111",
+    "displayName": "Lucky Candle",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest112",
+    "displayName": "Funny 2hr Slice",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 12,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest114",
+    "displayName": "Glimmerwick Candle",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest119",
+    "displayName": "Pet Bonus Token",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest120",
+    "displayName": "Skeleton Key",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 2,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest16",
+    "displayName": "Broken Mic",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest26",
+    "displayName": "Pre Crime Box",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_29._event_LevelUps",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest33",
+    "displayName": "Player Rating With Letter P",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest34",
+    "displayName": "Player Rating With Letter S",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest38",
+    "displayName": "Guild Giftbox",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_Every5secs",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest42",
+    "displayName": "Egg Capsule",
+    "grants": [
+      {
+        "reference": "bun_k",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_k",
+        "quantity": 250,
+        "runtime": false
+      },
+      {
+        "reference": "bun_k",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_k",
+        "quantity": 250,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest44",
+    "displayName": "Goldegg Capsule",
+    "grants": [
+      {
+        "reference": "bun_k",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_k",
+        "quantity": 60,
+        "runtime": false
+      },
+      {
+        "reference": "bun_k",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_k",
+        "quantity": 60,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest45",
+    "displayName": "Sesame Seed",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest47",
+    "displayName": "Elderly Peanut",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest51",
+    "displayName": "Skull Coin",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest52",
+    "displayName": "Coin",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest53",
+    "displayName": "Meat Cube",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest54",
+    "displayName": "Sand Pile",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest55",
+    "displayName": "Buried Treasure",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest56",
+    "displayName": "Dootophone",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest62",
+    "displayName": "Signed Contract",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest64",
+    "displayName": "2021 Giftmas Box",
+    "grants": [
+      {
+        "reference": "bun_h",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_h",
+        "quantity": 250,
+        "runtime": false
+      },
+      {
+        "reference": "bun_h",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_h",
+        "quantity": 250,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest69",
+    "displayName": "Skull",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest71",
+    "displayName": "Gem Envelope",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_m",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_m",
+        "quantity": 100,
+        "runtime": false
+      },
+      {
+        "reference": "bun_m",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_m",
+        "quantity": 100,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest72",
+    "displayName": "Bottled Wind",
+    "grants": [
+      {
+        "reference": "bun_l",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_l",
+        "quantity": 3,
+        "runtime": false
+      },
+      {
+        "reference": "bun_l",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_l",
+        "quantity": 3,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest73",
+    "displayName": "Gaming Fertilizer",
+    "grants": [
+      {
+        "reference": "bun_l",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_l",
+        "quantity": 3,
+        "runtime": false
+      },
+      {
+        "reference": "bun_l",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_l",
+        "quantity": 3,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest74",
+    "displayName": "Rift Tear",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest77",
+    "displayName": "Gold Pocketwatch",
+    "grants": [
+      {
+        "reference": "bun_s",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_s",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_s",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_s",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest81",
+    "displayName": "Compost Bag",
+    "grants": [
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 4,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest82",
+    "displayName": "Summoner Stone",
+    "grants": [
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_r",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_r",
+        "quantity": 4,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest89",
+    "displayName": "Event Point",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest90",
+    "displayName": "Blinding Lantern",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_713._customEvent_SpelunkStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest93",
+    "displayName": "Worship Floppy Disc",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest98",
+    "displayName": "Charred Fragment",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest99",
+    "displayName": "Prisma Bubble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "RGenh",
+    "displayName": "Parchment of Enchantment",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "RGenhB",
+    "displayName": "Parchment of Cease and Desist",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "RGshard0",
+    "displayName": "Leafy Marble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "RGshard1",
+    "displayName": "Sandy Marble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "RGshard2",
+    "displayName": "Frosty Marble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "RGshard3",
+    "displayName": "Sparkly Marble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "RGshard4",
+    "displayName": "Toasty Marble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "RGshard5",
+    "displayName": "Wispy Marble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "RGshard6",
+    "displayName": "Briny Marble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "RGshard7",
+    "displayName": "NoNotYety Marble",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "ResetBox",
+    "displayName": "Post Office Box Reseto Magnifico",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene.init",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 5,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "SmithingRecipes1",
+    "displayName": "Beginner Recipe",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 0,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 0,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 0,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 0,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_38._event_InvItem6custom",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 0,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "SmithingRecipes2",
+    "displayName": "Novice Recipe",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 0,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "SmithingRecipes3",
+    "displayName": "Apprentice Recipe",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 0,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Soul1",
+    "displayName": "Forest Soul",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Soul2",
+    "displayName": "Dune Soul",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Soul3",
+    "displayName": "Rooted Soul",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Soul4",
+    "displayName": "Frigid Soul",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Soul5",
+    "displayName": "Squishy Soul",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Soul6",
+    "displayName": "Oozie Soul",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Soul7",
+    "displayName": "Breezy Soul",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Soul8",
+    "displayName": "Deepsea Soul",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_340._event_4",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "StampA38",
+    "displayName": "Golden Sixes Stamp",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "StampA39",
+    "displayName": "Stat Wallstreet Stamp",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "StampB32",
+    "displayName": "Amplestample Stamp",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "StampB47",
+    "displayName": "Skelefish Stamp",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Tach0",
+    "displayName": "Singulon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Tach1",
+    "displayName": "Doubulon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Tach2",
+    "displayName": "Verdon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Tach3",
+    "displayName": "Bludon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Tach4",
+    "displayName": "Massivon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "Tach5",
+    "displayName": "Aurion",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "TalentBook1",
+    "displayName": "Special Talent Book",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_481._event_3dPrinterLib",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_498._event_4",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_623._event_2",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_623._event_Released",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_53.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_53.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": null,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "TalentPoint1",
+    "displayName": "Talent Point Tab 1",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "TalentPoint2",
+    "displayName": "Talent Point Tab 2",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "TalentPoint3",
+    "displayName": "Talent Point Tab 3",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      },
+      {
+        "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "TalentPoint4",
+    "displayName": "Talent Point Tab 4",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": true
+      }
+    ]
+  },
+  {
+    "item": "TalentPoint6",
+    "displayName": "Talent Point Special Tab",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_1._event_KILL",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Timecandy2",
+    "displayName": "2 HR Time Candy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_f",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_f",
+        "quantity": 20,
+        "runtime": false
+      },
+      {
+        "reference": "bun_d",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_d",
+        "quantity": 5,
+        "runtime": false
+      },
+      {
+        "reference": "bun_f",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_f",
+        "quantity": 20,
+        "runtime": false
+      },
+      {
+        "reference": "bun_d",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_d",
+        "quantity": 5,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Timecandy3",
+    "displayName": "4 HR Time Candy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_d",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_d",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "bun_a",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_a",
+        "quantity": 7,
+        "runtime": false
+      },
+      {
+        "reference": "bun_d",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_d",
+        "quantity": 2,
+        "runtime": false
+      },
+      {
+        "reference": "bun_a",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_a",
+        "quantity": 7,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Timecandy4",
+    "displayName": "12 HR Time Candy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_b",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_b",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_b",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_b",
+        "quantity": 4,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Timecandy5",
+    "displayName": "24 HR Time Candy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_e",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_e",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_d",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_d",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_e",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_e",
+        "quantity": 4,
+        "runtime": false
+      },
+      {
+        "reference": "bun_d",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_d",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Timecandy6",
+    "displayName": "72 HR Time Candy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Timecandy7",
+    "displayName": "Steamy Time Candy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_93._customEvent_ChatSend",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Timecandy9",
+    "displayName": "Cosmic Time Candy",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 5,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "TixCol",
+    "displayName": "Colosseum Ticket",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_EZAccessClick",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_510._event_EZAccessClick",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_510._event_EZAccessClick",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_13._event_OnActor2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_32._event_OnActor",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_55._event_OnActor",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trash",
+    "displayName": "Broken Weapon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trash2",
+    "displayName": "Dried Paint Blob",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trash3",
+    "displayName": "Engraved Bullet",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_91._event_Updating2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Tree7D",
+    "displayName": "Wispy Tree Log",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_DungAction",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trophy12",
+    "displayName": "Megalodon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_229._event_Minigames1",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trophy14",
+    "displayName": "Beach Bro",
+    "grants": [
+      {
+        "reference": "bun_f",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_f",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_f",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_f",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trophy16",
+    "displayName": "Idle Skiller",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trophy24",
+    "displayName": "Nine Dart Finish",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_510._event_Darts",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_510._event_Darts",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trophy3",
+    "displayName": "Club Member",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_116._event_Quests2",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trophy5",
+    "displayName": "Dice Dynamo",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_209.init",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trophy7",
+    "displayName": "Original Gamer",
+    "grants": [
+      {
+        "reference": "scripts.SceneEvents_4._event_OGgamer",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Trophy8",
+    "displayName": "Trailblazer",
+    "grants": [
+      {
+        "reference": "bun_a",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_a",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "bun_a",
+        "call": "_customBlock_GiveItem",
+        "bundle": "bun_a",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "XP",
+    "displayName": "Experience",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  }
+]

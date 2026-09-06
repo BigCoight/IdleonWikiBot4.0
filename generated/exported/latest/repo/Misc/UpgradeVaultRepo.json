@@ -1149,7 +1149,7 @@
   },
   "Sneaking Knowledge": {
     "name": "Sneaking Knowledge",
-    "baseCost": 15000000000000000,
+    "baseCost": 1.5e+16,
     "costScaling": 1.3,
     "x1": 0,
     "maxLevel": 100,
@@ -1163,7 +1163,7 @@
   },
   "White Essentials": {
     "name": "White Essentials",
-    "baseCost": 65000000000000000,
+    "baseCost": 6.5e+16,
     "costScaling": 1.2,
     "x1": 0,
     "maxLevel": 200,
@@ -1177,7 +1177,7 @@
   },
   "Summoning Knowledge": {
     "name": "Summoning Knowledge",
-    "baseCost": 300000000000000000,
+    "baseCost": 3e+17,
     "costScaling": 1.3,
     "x1": 0,
     "maxLevel": 100,
@@ -1191,7 +1191,7 @@
   },
   "Bigger Better Beans": {
     "name": "Bigger Better Beans",
-    "baseCost": 2500000000000000000,
+    "baseCost": 2.5e+18,
     "costScaling": 2.5,
     "x1": 0,
     "maxLevel": 50,
@@ -1205,7 +1205,7 @@
   },
   "24 Karat Foods": {
     "name": "24 Karat Foods",
-    "baseCost": 40000000000000000000,
+    "baseCost": 4e+19,
     "costScaling": 4,
     "x1": 0,
     "maxLevel": 50,
@@ -1219,7 +1219,7 @@
   },
   "Rest of the Essentials": {
     "name": "Rest of the Essentials",
-    "baseCost": 200000000000000000000,
+    "baseCost": 2e+20,
     "costScaling": 1.2,
     "x1": 0,
     "maxLevel": 200,
@@ -1233,7 +1233,7 @@
   },
   "Topheavy Charms": {
     "name": "Topheavy Charms",
-    "baseCost": 5000000000000000000000,
+    "baseCost": 5e+21,
     "costScaling": 1.3,
     "x1": 0,
     "maxLevel": 100,
@@ -1247,7 +1247,7 @@
   },
   "Vault Mastery III": {
     "name": "Vault Mastery III",
-    "baseCost": 15000000000000000000000,
+    "baseCost": 1.5e+22,
     "costScaling": 3.25,
     "x1": 0,
     "maxLevel": 50,

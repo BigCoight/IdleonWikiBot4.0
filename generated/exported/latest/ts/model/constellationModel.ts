@@ -1,3 +1,5 @@
+import { GameText } from './gameText';
+
 export interface ConstellationModel {
     name: string,
     mapIndex: number,
@@ -7,6 +9,6 @@ export interface ConstellationModel {
     x2: number,
     x3: number,
     starChartPoints: number,
-    requirement: string,
+    requirement: GameText,
     kind: number
 }

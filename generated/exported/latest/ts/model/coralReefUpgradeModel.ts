@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface CoralReefUpgradeModel {
-    desc: string,
+    desc: GameText,
     x0: number,
     x1: number,
     x2: number,

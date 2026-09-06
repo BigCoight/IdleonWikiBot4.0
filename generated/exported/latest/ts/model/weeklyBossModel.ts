@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface WeeklyBossModel {
-    name: string,
+    name: GameText,
     taskIndices?: number[],
     health: number,
     healthMultiplier: number,

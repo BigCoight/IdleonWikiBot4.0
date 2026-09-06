@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface GamingSuperbitModel {
-    description: string,
+    description: GameText,
     x1: number,
     x2: number,
-    name: string
+    name: GameText
 }

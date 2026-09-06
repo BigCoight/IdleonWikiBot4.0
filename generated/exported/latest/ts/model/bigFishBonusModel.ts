@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface BigFishBonusModel {
-    name: string,
-    description: string,
+    name: GameText,
+    description: GameText,
     x0: number,
     x1: number
 }

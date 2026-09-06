@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { InfiniteTerritoryModel } from '../model/infiniteTerritoryModel';
 import { TerritoryEnemyModel } from '../model/territoryEnemyModel';
 
@@ -10,19 +11,19 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(0, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "shovelR",
+                    "id": new GameText("shovelR"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "shovelR",
+                    "id": new GameText("shovelR"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "shovelR",
+                    "id": new GameText("shovelR"),
                     "health": 125,
                     "colour": 0,
                     "size": 300
@@ -32,19 +33,19 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(1, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "mushG",
+                    "id": new GameText("mushG"),
                     "health": 500,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "beanG",
+                    "id": new GameText("beanG"),
                     "health": 10,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "Mob3",
+                    "id": new GameText("Mob3"),
                     "health": 25,
                     "colour": 0,
                     "size": 300
@@ -54,19 +55,19 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(2, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "carrotO",
+                    "id": new GameText("carrotO"),
                     "health": 700,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "snakeG",
+                    "id": new GameText("snakeG"),
                     "health": 10,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "frogBIG",
+                    "id": new GameText("frogBIG"),
                     "health": 25,
                     "colour": 0,
                     "size": 200
@@ -76,7 +77,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(3, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "goblinG",
+                    "id": new GameText("goblinG"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -86,13 +87,13 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(4, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "acorn",
+                    "id": new GameText("acorn"),
                     "health": 900,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "frogD",
+                    "id": new GameText("frogD"),
                     "health": 210,
                     "colour": 0,
                     "size": 200
@@ -102,13 +103,13 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(5, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "frogBIG",
+                    "id": new GameText("frogBIG"),
                     "health": 2500,
                     "colour": 70,
                     "size": 200
                 },
                 {
-                    "id": "frogBIG",
+                    "id": new GameText("frogBIG"),
                     "health": 10,
                     "colour": 0,
                     "size": 100
@@ -118,19 +119,19 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(6, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "ratB",
+                    "id": new GameText("ratB"),
                     "health": 1500,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "ratB",
+                    "id": new GameText("ratB"),
                     "health": 1500,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "ratB",
+                    "id": new GameText("ratB"),
                     "health": 1500,
                     "colour": 0,
                     "size": 200
@@ -140,25 +141,25 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(7, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "poopSmall",
+                    "id": new GameText("poopSmall"),
                     "health": 2000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "poopSmall",
+                    "id": new GameText("poopSmall"),
                     "health": 2000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "poopSmall",
+                    "id": new GameText("poopSmall"),
                     "health": 2000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "poopSmall",
+                    "id": new GameText("poopSmall"),
                     "health": 2000,
                     "colour": 0,
                     "size": 200
@@ -168,19 +169,19 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(8, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "mushG",
+                    "id": new GameText("mushG"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "mushR",
+                    "id": new GameText("mushR"),
                     "health": 100,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "mushW",
+                    "id": new GameText("mushW"),
                     "health": 25,
                     "colour": 0,
                     "size": 400
@@ -190,25 +191,25 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(9, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "ghost",
+                    "id": new GameText("ghost"),
                     "health": 900,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "ghost",
+                    "id": new GameText("ghost"),
                     "health": 210,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "ghost",
+                    "id": new GameText("ghost"),
                     "health": 25,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "moonman",
+                    "id": new GameText("moonman"),
                     "health": 1000,
                     "colour": 0,
                     "size": 400
@@ -218,7 +219,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(10, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "jarSand",
+                    "id": new GameText("jarSand"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
@@ -228,7 +229,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(11, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "mimicA",
+                    "id": new GameText("mimicA"),
                     "health": 500,
                     "colour": 0,
                     "size": 200
@@ -238,7 +239,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(12, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "jarSand",
+                    "id": new GameText("jarSand"),
                     "health": 700,
                     "colour": 0,
                     "size": 200
@@ -248,13 +249,13 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(13, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "jarSand",
+                    "id": new GameText("jarSand"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "mimicA",
+                    "id": new GameText("mimicA"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -264,7 +265,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(14, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "crabcake",
+                    "id": new GameText("crabcake"),
                     "health": 900,
                     "colour": 0,
                     "size": 200
@@ -274,7 +275,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(15, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "coconut",
+                    "id": new GameText("coconut"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
@@ -284,7 +285,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(16, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "sandcastle",
+                    "id": new GameText("sandcastle"),
                     "health": 500,
                     "colour": 0,
                     "size": 200
@@ -294,7 +295,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(17, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "pincermin",
+                    "id": new GameText("pincermin"),
                     "health": 7000,
                     "colour": 0,
                     "size": 200
@@ -304,7 +305,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(18, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "potato",
+                    "id": new GameText("potato"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -314,7 +315,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(19, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "babaHour",
+                    "id": new GameText("babaHour"),
                     "health": 900,
                     "colour": 0,
                     "size": 200
@@ -324,7 +325,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(20, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "moonman",
+                    "id": new GameText("moonman"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
@@ -334,7 +335,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(21, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "sandgiant",
+                    "id": new GameText("sandgiant"),
                     "health": 500,
                     "colour": 0,
                     "size": 200
@@ -344,7 +345,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(22, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "rocky",
+                    "id": new GameText("rocky"),
                     "health": 700,
                     "colour": 100,
                     "size": 300
@@ -354,7 +355,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(23, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "snailZ",
+                    "id": new GameText("snailZ"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -364,7 +365,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(24, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "babaMummy",
+                    "id": new GameText("babaMummy"),
                     "health": 900,
                     "colour": 0,
                     "size": 300
@@ -374,7 +375,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(25, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "snailZ",
+                    "id": new GameText("snailZ"),
                     "health": 50,
                     "colour": 150,
                     "size": 300
@@ -384,7 +385,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(26, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "sheep",
+                    "id": new GameText("sheep"),
                     "health": 500,
                     "colour": 0,
                     "size": 200
@@ -394,7 +395,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(27, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "flake",
+                    "id": new GameText("flake"),
                     "health": 7000,
                     "colour": 0,
                     "size": 200
@@ -404,7 +405,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(28, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "stache",
+                    "id": new GameText("stache"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -414,7 +415,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(29, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "flake",
+                    "id": new GameText("flake"),
                     "health": 900,
                     "colour": 0,
                     "size": 300
@@ -424,7 +425,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(30, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "bloque",
+                    "id": new GameText("bloque"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
@@ -434,7 +435,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(31, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "bloque",
+                    "id": new GameText("bloque"),
                     "health": 500,
                     "colour": 0,
                     "size": 300
@@ -444,7 +445,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(32, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "stache",
+                    "id": new GameText("stache"),
                     "health": 700,
                     "colour": 0,
                     "size": 200
@@ -454,7 +455,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(33, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "mamoth",
+                    "id": new GameText("mamoth"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -464,7 +465,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(34, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "snowball",
+                    "id": new GameText("snowball"),
                     "health": 900,
                     "colour": 0,
                     "size": 200
@@ -474,7 +475,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(35, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "mamoth",
+                    "id": new GameText("mamoth"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
@@ -484,7 +485,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(36, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "glass",
+                    "id": new GameText("glass"),
                     "health": 500,
                     "colour": 0,
                     "size": 200
@@ -494,7 +495,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(37, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "penguin",
+                    "id": new GameText("penguin"),
                     "health": 7000,
                     "colour": 0,
                     "size": 200
@@ -504,7 +505,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(38, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "snowball",
+                    "id": new GameText("snowball"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -514,7 +515,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(39, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "thermostat",
+                    "id": new GameText("thermostat"),
                     "health": 900,
                     "colour": 0,
                     "size": 200
@@ -524,7 +525,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(40, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "snakeB",
+                    "id": new GameText("snakeB"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
@@ -534,7 +535,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(41, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "speaker",
+                    "id": new GameText("speaker"),
                     "health": 500,
                     "colour": 0,
                     "size": 200
@@ -544,7 +545,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(42, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "eye",
+                    "id": new GameText("eye"),
                     "health": 700,
                     "colour": 0,
                     "size": 200
@@ -554,7 +555,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(43, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "eye",
+                    "id": new GameText("eye"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -564,7 +565,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(44, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "ram",
+                    "id": new GameText("ram"),
                     "health": 900,
                     "colour": 0,
                     "size": 200
@@ -574,7 +575,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(45, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "sheep",
+                    "id": new GameText("sheep"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
@@ -584,7 +585,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(46, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "skele2",
+                    "id": new GameText("skele2"),
                     "health": 500,
                     "colour": 0,
                     "size": 200
@@ -594,7 +595,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(47, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "skele",
+                    "id": new GameText("skele"),
                     "health": 7000,
                     "colour": 0,
                     "size": 200
@@ -604,7 +605,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(48, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "skele2",
+                    "id": new GameText("skele2"),
                     "health": 800,
                     "colour": 0,
                     "size": 200
@@ -614,7 +615,7 @@ export const initInfiniteTerritoryRepo = () => {
         new InfiniteTerritoryBase(49, <InfiniteTerritoryModel>{
             "enemies": [
                 {
-                    "id": "Crystal2",
+                    "id": new GameText("Crystal2"),
                     "health": 900,
                     "colour": 0,
                     "size": 200

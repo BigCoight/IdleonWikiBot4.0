@@ -1,38 +1,93 @@
 # GamingStatType
 
-25 rules, rewritten from the game bundle.
+42 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
+- [AcornShopBonus](#acornshopbonus)
+- [AcornShopCost](#acornshopcost)
+- [BoxCost](#boxcost)
 - [ExtraLuckFromEvo](#extraluckfromevo)
 - [FertilizerUpgCosts](#fertilizerupgcosts)
 - [GamingExpPCT](#gamingexppct)
+- [GamingPOINGmulti](#gamingpoingmulti)
+- [ImportItemBonus](#importitembonus)
+- [ImportItemCOST](#importitemcost)
 - [LogBookBitBonus](#logbookbitbonus)
 - [LogCoordX](#logcoordx)
 - [LogCoordY](#logcoordy)
 - [LogGameMulti](#loggamemulti)
+- [LVreq](#lvreq)
 - [LVupChance](#lvupchance)
+- [MaxSnailLV](#maxsnaillv)
 - [MSA_Bonus](#msa_bonus)
 - [MutateUpgCosts](#mutateupgcosts)
+- [NewMutantChanceDEC](#newmutantchancedec)
 - [PaletteBonus](#palettebonus)
 - [PaletteLuck](#paletteluck)
 - [PalUnlockChance](#palunlockchance)
+- [PongScore](#pongscore)
 - [RatBitMulti](#ratbitmulti)
 - [RatCrownOdds](#ratcrownodds)
 - [RatCurrencyGain](#ratcurrencygain)
 - [RatShopBonuses](#ratshopbonuses)
 - [RatShopCost](#ratshopcost)
+- [SaveSprinkler](#savesprinkler)
+- [ShellRankREQ](#shellrankreq)
 - [SnailStuff](#snailstuff)
 - [SproutCapacity](#sproutcapacity)
+- [SproutGrowthCHANCE](#sproutgrowthchance)
+- [SproutGrowthCHANCEperMUT](#sproutgrowthchancepermut)
+- [SproutGrowthTime](#sproutgrowthtime)
+- [SproutMaxEvo](#sproutmaxevo)
 - [SproutValueBase](#sproutvaluebase)
 - [SproutValueNonPlantMulti](#sproutvaluenonplantmulti)
 - [SproutValueTOTAL](#sproutvaluetotal)
+- [SuperbitCost](#superbitcost)
 - [SuperBitType](#superbittype)
 - [TotalSelectorSlots](#totalselectorslots)
 
 ---
+
+### AcornShopBonus
+
+**Inputs:** `t`
+
+```python
+if t == 0 then 1 + 8
+    * save.GamingSprout[27][2]
+    / (250 + save.GamingSprout[27][2]) else if t == 1
+    then pow(3 * save.GamingSprout[27][3], 0.8)
+    else pow(save.OptionsListAccount[415], 0.8)
+```
+
+**Reads:** `GamingSprout`, `OptionsListAccount`  
+
+### AcornShopCost
+
+**Inputs:** `t`
+
+```python
+if t == 2 then 4 + save.OptionsListAccount[415] + 3
+    * max(0, save.OptionsListAccount[415] - 5)
+    else 1 + save.GamingSprout[27][floor(2 + t)] + 2
+    * max(0, save.GamingSprout[27][floor(2 + t)] - 5)
+```
+
+**Reads:** `GamingSprout`, `OptionsListAccount`  
+
+### BoxCost
+
+**Inputs:** `t`
+
+```python
+CustomLists.GamingBoxes[floor(t)][1]
+    * pow(10, CustomLists.GamingBoxes[floor(t)][2])
+```
+
+**Reads:** `CustomLists`  
 
 ### ExtraLuckFromEvo
 
@@ -105,6 +160,42 @@ StampBonus("GamingExp") + (MealBonus("GamingExp")
 **Uses:** `GuildBonuses`, `MealBonus`, `RiftStuff`, `StampBonus`, `Summoning`, `Talent`, `getbonus2`  
 **Reads:** `DNSM`, `Tasks`  
 
+### GamingPOINGmulti
+
+```python
+max(1 + pow(save.Gaming[10], 0.5) / 100, 1)
+```
+
+**Reads:** `Gaming`  
+
+### ImportItemBonus
+
+**Inputs:** `t`
+
+```python
+GamingSprout_entry = save.GamingSprout[floor(25 + t)][0]
+return if t == 1 then floor(10
+  * (1 + pow(60 * GamingSprout_entry / (250 + GamingSprout_entry), 1.7)))
+  / 10 else if t == 2 then round(5
+  * GamingSprout_entry) else if t == 5 then floor(60
+  * GamingSprout_entry / (100 + GamingSprout_entry)
+  * 10) / 10 else round(GamingSprout_entry)
+```
+
+**Reads:** `GamingSprout`  
+
+### ImportItemCOST
+
+**Inputs:** `t`
+
+```python
+CustomLists.GamingBoxes[floor(t)][1]
+    * pow(10, CustomLists.GamingBoxes[floor(t)][2]) / 4
+    * pow(1.4, save.GamingSprout[floor(25 + t)][0])
+```
+
+**Reads:** `CustomLists`, `GamingSprout`  
+
 ### LogBookBitBonus
 
 **Inputs:** `t`
@@ -155,6 +246,14 @@ max(1, pow(1.2, save.OptionsListAccount[497] - 1))
 
 **Reads:** `OptionsListAccount`  
 
+### LVreq
+
+**Inputs:** `t`
+
+```python
+if t == 0 then -1 else if t == 1 then 10 else if t == 2 then 20 else if t == 3 then 40 else if t == 4 then 150 else 99999
+```
+
 ### LVupChance
 
 **Inputs:** `t`
@@ -175,6 +274,21 @@ GamingStatType("PaletteLuck", 0, 0)
 
 **Uses:** `GamingStatType`  
 **Reads:** `CustomLists`, `Spelunk`  
+
+### MaxSnailLV
+
+```python
+round(
+    10 * GamingStatType("SuperBitType", 29, 0)
+    + (
+        5
+        * GamingStatType("SuperBitType", 30, 0) + 10
+        * GamingStatType("SuperBitType", 40, 0)
+    ) + 25
+)
+```
+
+**Uses:** `GamingStatType`  
 
 ### MSA_Bonus
 
@@ -230,6 +344,42 @@ return 0
 ```
 
 **Reads:** `Gaming`  
+
+### NewMutantChanceDEC
+
+```python
+if save.Gaming[4] == 0
+    then min(
+        0.8, 7
+        * save.Gaming[5]
+        / (100 + save.Gaming[5])
+        * (1 + Summoning("VotingBonusz", 21, 0) / 100)
+    )
+    else min(
+        0.99, 42
+        * save.Gaming[5]
+        / (100 + save.Gaming[5])
+        * pow(0.31, save.Gaming[4])
+        * (1 + Summoning("VotingBonusz", 21, 0) / 100)
+        * (
+            1 + 10
+            * pow(
+                max(
+                    0,
+                    save.OptionsListAccount[342]
+                    / (
+                        70
+                        * pow(1.7, save.Gaming[4])
+                        + save.OptionsListAccount[342]
+                    )
+                ), 2
+            )
+        )
+    )
+```
+
+**Uses:** `Summoning`  
+**Reads:** `Gaming`, `OptionsListAccount`  
 
 ### PaletteBonus
 
@@ -324,6 +474,26 @@ GamingStatType("PaletteLuck", 0, 0)
 **Uses:** `GamingStatType`  
 **Reads:** `CustomLists`  
 
+### PongScore
+
+**Inputs:** `t`
+
+```python
+(
+    e = cache.DNSM,
+    i = save.PixelHelperActor[23].ActorEvents_577._GenINFO[62], e.RallyHitsP = i,
+    e = cache.DNSM,
+    i = save.PixelHelperActor[23].ActorEvents_577._GenINFO[65], e.GoalsP = i, if t == 0 then 5
+    * (1 + cache.DNSM.GoalsP) else if t == 1 then 2
+    * (1 + cache.DNSM.GoalsP) else if t == 2 or t == 2 then 50
+    * (1 + cache.DNSM.GoalsP) else 0
+)
+```
+
+**Reads:** `DNSM`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
+
 ### RatBitMulti
 
 ```python
@@ -404,6 +574,25 @@ if t == 0 then 5
 
 **Reads:** `GamingSprout`  
 
+### SaveSprinkler
+
+```python
+if save.GemItemsPurchased[131] == 1 then 0.3
+    else if save.GemItemsPurchased[131] == 2 then 0.43
+    else if save.GemItemsPurchased[131] == 3 then 0.53
+    else if save.GemItemsPurchased[131] == 4 then 0.6 else 0
+```
+
+**Reads:** `GemItemsPurchased`  
+
+### ShellRankREQ
+
+**Inputs:** `t`
+
+```python
+if t <= 0 then 0 else (15 * t + pow(5 * t, 1.2)) * pow(1.25, t) - 17
+```
+
 ### SnailStuff
 
 **Inputs:** `t`, `i`
@@ -472,6 +661,123 @@ round(min(24, 3 + save.Gaming[3] + save.GemItemsPurchased[133]))
 ```
 
 **Reads:** `Gaming`, `GemItemsPurchased`  
+
+### SproutGrowthCHANCE
+
+**Inputs:** `t`
+
+```python
+GamingSprout_entry2 = save.GamingSprout[floor(t)][1]
+GamingSprout_entry = save.GamingSprout[floor(t)][3]
+return if t == -1
+    then min(
+        1,
+        GamingStatType("SproutGrowthCHANCEperMUT", 0, 0)
+        * max(1, FarmingStuffs("CropSCbonus", 1, 0))
+    ) else if GamingSprout_entry == 8
+    then min(
+        1,
+        pow(GamingStatType("SproutGrowthCHANCEperMUT", 0, 0), GamingSprout_entry + 1)
+        * (max(1, FarmingStuffs("CropSCbonus", 1, 0))
+          / (10000000 * (1 + 2 * floor(GamingSprout_entry2 / 10))))
+    ) else if GamingSprout_entry == 7
+    then min(
+        1,
+        pow(GamingStatType("SproutGrowthCHANCEperMUT", 0, 0), GamingSprout_entry + 1)
+        * (max(1, FarmingStuffs("CropSCbonus", 1, 0))
+          / (250000 * (1 + 5 * floor(GamingSprout_entry2 / 10))))
+    ) else if GamingSprout_entry == 6
+    then min(
+        1,
+        pow(GamingStatType("SproutGrowthCHANCEperMUT", 0, 0), GamingSprout_entry + 1)
+        * (max(1, FarmingStuffs("CropSCbonus", 1, 0))
+          / (50000 * (1 + 100 * floor(GamingSprout_entry2 / 10))))
+    ) else if GamingSprout_entry == 5
+    then min(
+        1,
+        pow(GamingStatType("SproutGrowthCHANCEperMUT", 0, 0), GamingSprout_entry + 1)
+        * (max(1, FarmingStuffs("CropSCbonus", 1, 0))
+          / (5000 * (1 + 200 * floor(GamingSprout_entry2 / 10))))
+    ) else if GamingSprout_entry == 4
+    then min(
+        1,
+        pow(GamingStatType("SproutGrowthCHANCEperMUT", 0, 0), GamingSprout_entry + 1)
+        * (max(1, FarmingStuffs("CropSCbonus", 1, 0))
+          / (250 * (1 + 500 * floor(GamingSprout_entry2 / 10))))
+    ) else if GamingSprout_entry == 3
+    then min(
+        1,
+        pow(GamingStatType("SproutGrowthCHANCEperMUT", 0, 0), GamingSprout_entry + 1)
+        * (max(1, FarmingStuffs("CropSCbonus", 1, 0))
+          / (20 * (1 + 1000 * floor(GamingSprout_entry2 / 10))))
+    )
+    else min(
+        1,
+        pow(GamingStatType("SproutGrowthCHANCEperMUT", 0, 0), GamingSprout_entry + 1)
+        * (max(1, FarmingStuffs("CropSCbonus", 1, 0))
+          / (1 + 2000 * floor(GamingSprout_entry2 / 10)))
+    )
+```
+
+**Uses:** `FarmingStuffs`, `GamingStatType`  
+**Reads:** `GamingSprout`  
+
+### SproutGrowthCHANCEperMUT
+
+```python
+0.13 + 0.11
+    * save.Gaming[7]
+    / (150 + save.Gaming[7])
+```
+
+**Reads:** `Gaming`  
+
+### SproutGrowthTime
+
+```python
+5000
+    * (1 + 99 * save.OptionsListAccount[411])
+    / (
+        (1 + 2 * save.Gaming[2] / 100)
+        * (1 + GamingStatType("PaletteBonus", 8, 0) / 100)
+        * (1 + GamingStatType("PaletteBonus", 11, 0) / 100)
+        * (
+            1
+            + (
+                GamingStatType("AcornShopBonus", 1, 0)
+                + Divinity("Bonus_Minor", -1, 6)
+            ) / 100
+        )
+        * (
+            1
+            + (3 + GamingStatType("ImportItemBonus", 4, 0) / 100)
+            * save.GamingSprout[29][1]
+        )
+    )
+```
+
+**Uses:** `Divinity`, `GamingStatType`  
+**Reads:** `Gaming`, `GamingSprout`, `OptionsListAccount`  
+
+### SproutMaxEvo
+
+```python
+min(
+    9, GamingStatType("SuperBitType", 48, 0)
+    + GamingStatType("SuperBitType", 57, 0)
+    + min(
+        round(
+            3
+            + GamingStatType("SuperBitType", 1, 0)
+            + GamingStatType("SuperBitType", 5, 0)
+            + GamingStatType("SuperBitType", 18, 0)
+            + Ninja("EmporiumBonus", 6, 0)
+        ), 7
+    )
+)
+```
+
+**Uses:** `GamingStatType`, `Ninja`  
 
 ### SproutValueBase
 
@@ -585,6 +891,17 @@ return GamingStatType("SproutValueBase", 0, 0)
 **Reads:** `DNSM`, `GamingSprout`, `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`
+
+### SuperbitCost
+
+**Inputs:** `t`
+
+```python
+CustomLists.GamingUpg[floor(t)][1]
+    * pow(10, CustomLists.GamingUpg[floor(t)][2])
+```
+
+**Reads:** `CustomLists`  
 
 ### SuperBitType
 

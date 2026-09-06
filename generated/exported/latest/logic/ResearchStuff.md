@@ -65,6 +65,8 @@
 
 **Uses:** `AFKgainrates`  
 
+**Follows on to:** [Research](AFKgainrates.md#research)
+
 ### CanRotateShapes
 
 ```python
@@ -273,6 +275,7 @@ floor(
         SushiStuff("RoG_BonusQTY", 3, 0)
         + SushiStuff("RoG_BonusQTY", 13, 0)
         + min(10, round(save.Sailing[3][37]))
+        + save.Tasks[2][6][3]
     )
     + floor(save.Lv0[20] / 10) * round(1
       + (min(1, floor(save.Lv0[20] / 60)) + ResearchStuff("Grid_Bonus", 50, 1)))
@@ -280,7 +283,7 @@ floor(
 ```
 
 **Uses:** `CompLV2`, `Companions`, `ResearchStuff`, `SushiStuff`  
-**Reads:** `Lv0`, `Sailing`  
+**Reads:** `Lv0`, `Sailing`, `Tasks`  
 
 ### Grid_PTSspent
 

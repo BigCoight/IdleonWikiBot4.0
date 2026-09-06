@@ -1,6 +1,6 @@
 # FishingToolkit
 
-6 rules, rewritten from the game bundle.
+13 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -9,7 +9,14 @@
 - [D1](#d1)
 - [D2](#d2)
 - [D3](#d3)
+- [EffReq1](#effreq1)
+- [EffReq2](#effreq2)
+- [EffReq3](#effreq3)
 - [EXP](#exp)
+- [Pct1](#pct1)
+- [Pct2](#pct2)
+- [Pct3](#pct3)
+- [Pct4](#pct4)
 - [POW](#pow)
 - [SPEED](#speed)
 
@@ -54,6 +61,30 @@ max(
 **Uses:** `EtcBonus`, `FishingToolkit`  
 **Reads:** `DNSM`  
 
+### EffReq1
+
+```python
+cache.DNSM.FishTKdl3[3][0]
+```
+
+**Reads:** `DNSM`  
+
+### EffReq2
+
+```python
+cache.DNSM.FishTKdl3[3][1]
+```
+
+**Reads:** `DNSM`  
+
+### EffReq3
+
+```python
+cache.DNSM.FishTKdl3[3][2]
+```
+
+**Reads:** `DNSM`  
+
 ### EXP
 
 ```python
@@ -61,6 +92,100 @@ cache.DNSM.FishTKdl[4]
 ```
 
 **Reads:** `DNSM`  
+
+### Pct1
+
+```python
+floor(
+    100
+    * (
+        100
+        - (
+            FishingToolkit("Pct2")
+            + FishingToolkit("Pct3")
+            + FishingToolkit("Pct4")
+        )
+    )
+) / 100
+```
+
+**Uses:** `FishingToolkit`  
+
+**Follows on to:** [Pct2](#pct2), [Pct3](#pct3), [Pct4](#pct4)
+
+### Pct2
+
+```python
+if cache.DNSM.FishTKdn2 >= FishingToolkit("EffReq1")
+    then floor(
+        100
+        * (
+            1.5
+            * cache.DNSM.FishTKdn2
+            / (cache.DNSM.FishTKdn2 + 10) * 20
+            * (
+                2
+                * FishingToolkit("D1")
+                / (FishingToolkit("D1") + 100) + 1
+            )
+            - (
+                FishingToolkit("Pct3") / 3
+                + FishingToolkit("Pct4") / 5
+            )
+        )
+    ) / 100 else 0
+```
+
+**Uses:** `FishingToolkit`  
+**Reads:** `DNSM`  
+
+**Follows on to:** [D1](#d1), [EffReq1](#effreq1), [Pct3](#pct3), [Pct4](#pct4)
+
+### Pct3
+
+```python
+if cache.DNSM.FishTKdn2 >= FishingToolkit("EffReq2")
+    then floor(
+        100
+        * (
+            2
+            * cache.DNSM.FishTKdn2
+            / (cache.DNSM.FishTKdn2 + 200) * 6
+            * (
+                2
+                * FishingToolkit("D2")
+                / (FishingToolkit("D2") + 100) + 1
+            )
+            - FishingToolkit("Pct4") / 5
+        )
+    ) / 100 else 0
+```
+
+**Uses:** `FishingToolkit`  
+**Reads:** `DNSM`  
+
+**Follows on to:** [D2](#d2), [EffReq2](#effreq2), [Pct4](#pct4)
+
+### Pct4
+
+```python
+if cache.DNSM.FishTKdn2 >= FishingToolkit("EffReq3")
+    then floor(
+        3
+        * cache.DNSM.FishTKdn2
+        / (cache.DNSM.FishTKdn2 + 800)
+        * (
+            4
+            * FishingToolkit("D3")
+            / (FishingToolkit("D3") + 100) + 1
+        ) * 100
+    ) / 100 else 0
+```
+
+**Uses:** `FishingToolkit`  
+**Reads:** `DNSM`  
+
+**Follows on to:** [D3](#d3), [EffReq3](#effreq3)
 
 ### POW
 

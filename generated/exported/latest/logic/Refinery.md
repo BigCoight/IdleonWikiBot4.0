@@ -1,6 +1,6 @@
 # Refinery
 
-6 rules, rewritten from the game bundle.
+7 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -12,6 +12,7 @@
 - [FuelCalc](#fuelcalc)
 - [PowerCAP](#powercap)
 - [PowerPerCycle](#powerpercycle)
+- [RewardPct](#rewardpct)
 
 ---
 
@@ -136,3 +137,11 @@ floor(min(250000, pow(t, 1.3) * (1 + Companions(35 = Panda))))
 ```
 
 **Uses:** `Companions`  
+
+### RewardPct
+
+**Inputs:** `t`
+
+```python
+floor(t)
+```

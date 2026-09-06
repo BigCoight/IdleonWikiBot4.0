@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface GuildTaskModel {
-    name: string,
+    name: GameText,
     quantity: number,
     guildPoints: number
 }

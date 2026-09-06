@@ -1,4 +1,6 @@
+import { GameText } from './gameText';
+
 export interface DivinityStyleModel {
-    name: string,
-    desc: string
+    name: GameText,
+    desc: GameText
 }

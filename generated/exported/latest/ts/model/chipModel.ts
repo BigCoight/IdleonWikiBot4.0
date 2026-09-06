@@ -1,11 +1,12 @@
 import { ComponentModel } from './componentModel';
+import { GameText } from './gameText';
 
 export interface ChipModel {
-    name: string,
-    bonus: string,
-    description: string,
+    name: GameText,
+    bonus: GameText,
+    description: GameText,
     requirements?: ComponentModel[],
     bool1: boolean,
-    stat: string,
+    stat: GameText,
     baseValue: number
 }

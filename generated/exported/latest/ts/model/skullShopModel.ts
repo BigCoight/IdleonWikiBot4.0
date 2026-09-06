@@ -1,7 +1,9 @@
+import { GameText } from './gameText';
+
 export interface SkullShopModel {
-    description: string,
+    description: GameText,
     baseCost: number,
     costInc: number,
-    rewardId: string,
+    rewardId: GameText,
     qty: number
 }

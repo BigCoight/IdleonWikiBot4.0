@@ -1,8 +1,9 @@
 import { TypeGenEnum } from '../enum/typeGenEnum';
+import { GameText } from './gameText';
 
 export interface ItemDetailModel {
     internalName: string,
-    displayName: string,
+    displayName: GameText,
     sellPrice: number,
     typeGen: TypeGenEnum,
     ID: number,

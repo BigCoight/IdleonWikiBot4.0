@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { OwlUpgradeModel } from '../model/owlUpgradeModel';
 
 export class OwlUpgradeBase { constructor(public index: number, public data: OwlUpgradeModel) { } }
@@ -7,163 +8,183 @@ export class OwlUpgradeBase { constructor(public index: number, public data: Owl
 export const initPoppyUpgradeRepo = () => {
     return [    
         new OwlUpgradeBase(0, <OwlUpgradeModel>{
-            "name": "tasty Fishbait",
+            "name": new GameText("tasty Fishbait"),
             "x0": 4,
             "x1": 1.06,
             "unlock": 100,
-            "description": "Catch { Fish every 30 seconds",
+            "bonus": new GameText("{/minute"),
+            "description": new GameText("Catch_{_Fish_every_30_seconds"),
             "x2": 10
         }),
         new OwlUpgradeBase(1, <OwlUpgradeModel>{
-            "name": "Quick Reeling",
+            "name": new GameText("Quick Reeling"),
             "x0": 150,
             "x1": 1.2,
             "unlock": 500,
-            "description": "Bluefin fishing speed is ]x Faster",
+            "bonus": new GameText("+{%_Fish_Efficiency"),
+            "description": new GameText("Bluefin_fishing_speed_is_]x_Faster"),
             "x2": 5
         }),
         new OwlUpgradeBase(2, <OwlUpgradeModel>{
-            "name": "Shiny Lure",
+            "name": new GameText("Shiny Lure"),
             "x0": 500,
             "x1": 3.5,
             "unlock": 2500,
-            "description": "Catch Shiny Fish at a rate of {%/hr",
+            "bonus": new GameText("+{_Defence"),
+            "description": new GameText("Catch_Shiny_Fish_at_a_rate_of_{%/hr"),
             "x2": 50
         }),
         new OwlUpgradeBase(3, <OwlUpgradeModel>{
-            "name": "Bonuses from Poppy",
+            "name": new GameText("Bonuses from_Poppy"),
             "x0": 10000,
             "x1": 3,
             "unlock": 30000,
-            "description": "Gain a permanent bonus in the real game!",
+            "bonus": new GameText("+{%_Fishing_XP"),
+            "description": new GameText("Gain_a_permanent_bonus_in_the_real_game!"),
             "x2": 10
         }),
         new OwlUpgradeBase(4, <OwlUpgradeModel>{
-            "name": "fishy discount",
+            "name": new GameText("fishy discount"),
             "x0": 30000,
             "x1": 1.13,
             "unlock": 250000,
-            "description": "All fish upgrades are ~% cheaper",
+            "bonus": new GameText("+{%_Accuracy"),
+            "description": new GameText("All_fish_upgrades_are_~%_cheaper"),
             "x2": 10
         }),
         new OwlUpgradeBase(5, <OwlUpgradeModel>{
-            "name": "Juicy Worm",
+            "name": new GameText("Juicy Worm"),
             "x0": 150000,
             "x1": 1.07,
             "unlock": 3000000,
-            "description": "Catch +{ more Bluefin Fish each time",
+            "bonus": new GameText("+{%_Total_DMG"),
+            "description": new GameText("Catch_+{_more_Bluefin_Fish_each_time"),
             "x2": 50
         }),
         new OwlUpgradeBase(6, <OwlUpgradeModel>{
-            "name": "Fisheroo Reset",
+            "name": new GameText("Fisheroo Reset"),
             "x0": 40000000,
             "x1": 20,
             "unlock": 25000000,
-            "description": "Reset all upgrades and fish for bonuses!",
+            "bonus": new GameText("+{%_AFK_Gains"),
+            "description": new GameText("Reset_all_upgrades_and_fish_for_bonuses!"),
             "x2": 1
         }),
         new OwlUpgradeBase(7, <OwlUpgradeModel>{
-            "name": "Fishing Buddy",
+            "name": new GameText("Fishing Buddy"),
             "x0": 1200000000,
             "x1": 7.5,
             "unlock": 600000000,
-            "description": "Recruit a new Bluefin fisherman!",
+            "bonus": new GameText("+{%_Cash"),
+            "description": new GameText("Recruit_a_new_Bluefin_fisherman!"),
             "x2": 1
         }),
         new OwlUpgradeBase(8, <OwlUpgradeModel>{
-            "name": "Lightning Quickness",
+            "name": new GameText("Lightning Quickness"),
             "x0": 600000000,
             "x1": 1.12,
             "unlock": 4000000000,
-            "description": "Shiny fishing speed is ]x faster",
+            "bonus": new GameText(""),
+            "description": new GameText("Shiny_fishing_speed_is_]x_faster"),
             "x2": 5
         }),
         new OwlUpgradeBase(9, <OwlUpgradeModel>{
-            "name": "Fisheroo Investing",
+            "name": new GameText("Fisheroo Investing"),
             "x0": 7500000000,
             "x1": 1.7,
             "unlock": 14000000000,
-            "description": "Next Fisheroo Reset gives +{ more pts!",
+            "bonus": new GameText(""),
+            "description": new GameText("Next_Fisheroo_Reset_gives_+{_more_pts!"),
             "x2": 1
         }),
         new OwlUpgradeBase(10, <OwlUpgradeModel>{
-            "name": "Multihook Fishing",
+            "name": new GameText("Multihook Fishing"),
             "x0": 20000000000,
             "x1": 1.12,
             "unlock": 80000000000,
-            "description": "Catch +{ more Bluefin Fish each time",
+            "bonus": new GameText(""),
+            "description": new GameText("Catch_+{_more_Bluefin_Fish_each_time"),
             "x2": 200
         }),
         new OwlUpgradeBase(11, <OwlUpgradeModel>{
-            "name": "Greatest Catch",
+            "name": new GameText("Greatest Catch"),
             "x0": 1500000000000,
             "x1": 15,
             "unlock": 400000000000,
-            "description": "Reset it all. Gain a permanent Megafish",
+            "bonus": new GameText(""),
+            "description": new GameText("Reset_it_all._Gain_a_permanent_Megafish"),
             "x2": 5
         }),
         new OwlUpgradeBase(12, <OwlUpgradeModel>{
-            "name": "Super Yummy bait",
+            "name": new GameText("Super Yummy_bait"),
             "x0": 1,
             "x1": 1.15,
             "unlock": 0,
-            "description": "Catch +{ more Bluefin Fish each time",
+            "bonus": new GameText("+{%_Accuracy"),
+            "description": new GameText("Catch_+{_more_Bluefin_Fish_each_time"),
             "x2": 100
         }),
         new OwlUpgradeBase(13, <OwlUpgradeModel>{
-            "name": "Bonus Catching",
+            "name": new GameText("Bonus Catching"),
             "x0": 1,
             "x1": 1.1,
             "unlock": 0,
-            "description": "+?% chance for extra shiny catches",
+            "bonus": new GameText("+{%_Total_DMG"),
+            "description": new GameText("+?%_chance_for_extra_shiny_catches"),
             "x2": 700
         }),
         new OwlUpgradeBase(14, <OwlUpgradeModel>{
-            "name": "Bluefin Frenzy",
+            "name": new GameText("Bluefin Frenzy"),
             "x0": 1,
             "x1": 1.2,
             "unlock": 0,
-            "description": "Boosts the amount of Bluefin Fish caught by +{%",
+            "bonus": new GameText("+{%_AFK_Gains"),
+            "description": new GameText("Boosts_the_amount_of_Bluefin_Fish_caught_by_+{%"),
             "x2": 8
         }),
         new OwlUpgradeBase(15, <OwlUpgradeModel>{
-            "name": "Fishy Reductions",
+            "name": new GameText("Fishy Reductions"),
             "x0": 4,
             "x1": 1.15,
             "unlock": 0,
-            "description": "All bluefin fish upgrades are ~% cheaper",
+            "bonus": new GameText("+{%_Cash"),
+            "description": new GameText("All_bluefin_fish_upgrades_are_~%_cheaper"),
             "x2": 15
         }),
         new OwlUpgradeBase(16, <OwlUpgradeModel>{
-            "name": "Super Tarbait",
+            "name": new GameText("Super Tarbait"),
             "x0": 2,
             "x1": 1.15,
             "unlock": 0,
-            "description": "Catch Tartar Fish ]x faster",
+            "bonus": new GameText(""),
+            "description": new GameText("Catch_Tartar_Fish_]x_faster"),
             "x2": 5
         }),
         new OwlUpgradeBase(17, <OwlUpgradeModel>{
-            "name": "Tarrific Resets",
+            "name": new GameText("Tarrific Resets"),
             "x0": 3,
             "x1": 2,
             "unlock": 0,
-            "description": "Next Fisheroo Reset gives +{ more pts to spend!",
+            "bonus": new GameText(""),
+            "description": new GameText("Next_Fisheroo_Reset_gives_+{_more_pts_to_spend!"),
             "x2": 1
         }),
         new OwlUpgradeBase(18, <OwlUpgradeModel>{
-            "name": "Mongo Multipliers",
+            "name": new GameText("Mongo Multipliers"),
             "x0": 2,
             "x1": 1.1,
             "unlock": 0,
-            "description": "Multipliers in Shiny Fishing show up ?% more often!",
+            "bonus": new GameText(""),
+            "description": new GameText("Multipliers_in_Shiny_Fishing_show_up_?%_more_often!"),
             "x2": 30
         }),
         new OwlUpgradeBase(19, <OwlUpgradeModel>{
-            "name": "King Worm",
+            "name": new GameText("King_Worm"),
             "x0": 5,
             "x1": 1.2,
             "unlock": 0,
-            "description": "Catch +{ more Bluefin Fish every 100 seconds",
+            "bonus": new GameText(""),
+            "description": new GameText("Catch_+{_more_Bluefin_Fish_every_100_seconds"),
             "x2": 1000
         })    
 ]

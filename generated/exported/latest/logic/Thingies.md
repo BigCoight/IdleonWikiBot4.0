@@ -1,6 +1,6 @@
 # Thingies
 
-66 rules, rewritten from the game bundle.
+67 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -9,6 +9,7 @@
 - [AccountLV](#accountlv)
 - [Boss6HP](#boss6hp)
 - [CAN_create_EventMob](#can_create_eventmob)
+- [CanExitEventMinigame](#canexiteventminigame)
 - [Clam_BlackPearlValue](#clam_blackpearlvalue)
 - [Clam_Cost](#clam_cost)
 - [Clam_Mobs](#clam_mobs)
@@ -108,6 +109,22 @@ if ArcaneType("TesseractArcanist", 0, 0) == 1 then 0 else 1
 ```
 
 **Uses:** `ArcaneType`  
+
+### CanExitEventMinigame
+
+**Inputs:** `t`
+
+```python
+if t == 0
+    then if save.PixelHelperActor[25].ActorEvents_670._GenINFO[147] != 1 then 1 else 0 else if t == 1
+    then if save.PixelHelperActor[25].ActorEvents_670._GenINFO[212][50] == 0 then 1 else 0 else if t == 2
+    then if save.PixelHelperActor[25].ActorEvents_670._GenINFO[225] == 0 then 1 else 0
+    else if (t == 3 or t == 4) and save.PixelHelperActor[25].ActorEvents_670._GenINFO[255] == 0 then 1 else 0
+```
+
+**Reads:** `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
 
 ### Clam_BlackPearlValue
 

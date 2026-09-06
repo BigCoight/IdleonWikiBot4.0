@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { TieredUpgradeModel } from '../model/tieredUpgradeModel';
 
 export class TieredUpgradeBase { constructor(public index: number, public data: TieredUpgradeModel) { } }
@@ -7,7 +8,7 @@ export class TieredUpgradeBase { constructor(public index: number, public data: 
 export const initArmoryUpgradeRepo = () => {
     return [    
         new TieredUpgradeBase(0, <TieredUpgradeModel>{
-            "name": "Resource Grades",
+            "name": new GameText("Resource_Grades"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 0,
@@ -16,11 +17,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 0,
             "x2": 0,
             "x3": 0,
-            "description": "Whenever an 'Empty' resource gets refilled, it gets +1 Grade! @ Each Grade means +50% Max Resources and +$% Collection Rate!",
+            "description": new GameText("Whenever_an_'Empty'_resource_gets_refilled,_it_gets_+1_Grade!_@_Each_Grade_means_+50%_Max_Resources_and_+$%_Collection_Rate!"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(1, <TieredUpgradeModel>{
-            "name": "Perfect Purification",
+            "name": new GameText("Perfect_Purification"),
             "baseCost": 1,
             "costScaling": 1.3,
             "x1": 0,
@@ -29,11 +30,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1,
             "x2": 0,
             "x3": 0,
-            "description": "All your Purified Maps now get a $x bonus to Collection Rate, instead of the standard 2x bonus.",
+            "description": new GameText("All_your_Purified_Maps_now_get_a_$x_bonus_to_Collection_Rate,_instead_of_the_standard_2x_bonus."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(2, <TieredUpgradeModel>{
-            "name": "Kingdom Expansion 2",
+            "name": new GameText("Kingdom_Expansion_2"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 0,
@@ -42,11 +43,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 4,
             "x2": 0,
             "x3": 0,
-            "description": "Allows you to expand the kingdom into World 2, allowing you to build Outposts and collect Resources!",
+            "description": new GameText("Allows_you_to_expand_the_kingdom_into_World_2,_allowing_you_to_build_Outposts_and_collect_Resources!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(3, <TieredUpgradeModel>{
-            "name": "Kingdom Expansion 3",
+            "name": new GameText("Kingdom_Expansion_3"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 0,
@@ -55,11 +56,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 10,
             "x2": 0,
             "x3": 0,
-            "description": "Allows you to expand the kingdom into World 3, allowing you to build Outposts and collect Resources!",
+            "description": new GameText("Allows_you_to_expand_the_kingdom_into_World_3,_allowing_you_to_build_Outposts_and_collect_Resources!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(4, <TieredUpgradeModel>{
-            "name": "Kingdom Expansion 4",
+            "name": new GameText("Kingdom_Expansion_4"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 0,
@@ -68,11 +69,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 15,
             "x2": 0,
             "x3": 0,
-            "description": "Allows you to expand the kingdom into World 4, allowing you to build Outposts and collect Resources!",
+            "description": new GameText("Allows_you_to_expand_the_kingdom_into_World_4,_allowing_you_to_build_Outposts_and_collect_Resources!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(5, <TieredUpgradeModel>{
-            "name": "Kingdom Expansion 5",
+            "name": new GameText("Kingdom_Expansion_5"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 0,
@@ -81,11 +82,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 16,
             "x2": 0,
             "x3": 0,
-            "description": "Allows you to expand the kingdom into World 5, allowing you to build Outposts and collect Resources!",
+            "description": new GameText("Allows_you_to_expand_the_kingdom_into_World_5,_allowing_you_to_build_Outposts_and_collect_Resources!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(6, <TieredUpgradeModel>{
-            "name": "Kingdom Expansion 6",
+            "name": new GameText("Kingdom_Expansion_6"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 1,
@@ -94,11 +95,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 25,
             "x2": 0,
             "x3": 0,
-            "description": "Allows you to expand the kingdom into World 6, allowing you to build Outposts and collect Resources!",
+            "description": new GameText("Allows_you_to_expand_the_kingdom_into_World_6,_allowing_you_to_build_Outposts_and_collect_Resources!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(7, <TieredUpgradeModel>{
-            "name": "Kingdom Expansion 7",
+            "name": new GameText("Kingdom_Expansion_7"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 2,
@@ -107,11 +108,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 40,
             "x2": 0,
             "x3": 0,
-            "description": "Allows you to expand the kingdom into World 7, allowing you to build Outposts and collect Resources!",
+            "description": new GameText("Allows_you_to_expand_the_kingdom_into_World_7,_allowing_you_to_build_Outposts_and_collect_Resources!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(8, <TieredUpgradeModel>{
-            "name": "Kingdom Expansion 8",
+            "name": new GameText("Kingdom_Expansion_8"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 1,
@@ -120,11 +121,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 45,
             "x2": 0,
             "x3": 0,
-            "description": "Allows you to expand the kingdom into World 8, allowing you to build Outposts and collect Resources!",
+            "description": new GameText("Allows_you_to_expand_the_kingdom_into_World_8,_allowing_you_to_build_Outposts_and_collect_Resources!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(9, <TieredUpgradeModel>{
-            "name": "Blunder Outpost PTS",
+            "name": new GameText("Blunder_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.5,
             "x1": 2,
@@ -133,11 +134,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 50,
             "x2": 0,
             "x3": 0,
-            "description": "All of your Outposts in World 1 get +{ PTS to spend on upgrades!",
+            "description": new GameText("All_of_your_Outposts_in_World_1_get_+{_PTS_to_spend_on_upgrades!"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(10, <TieredUpgradeModel>{
-            "name": "Yumyum Outpost PTS",
+            "name": new GameText("Yumyum_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.55,
             "x1": 1,
@@ -146,11 +147,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 70,
             "x2": 0,
             "x3": 0,
-            "description": "All of your Outposts in World 2 get +{ PTS to spend on upgrades!",
+            "description": new GameText("All_of_your_Outposts_in_World_2_get_+{_PTS_to_spend_on_upgrades!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(11, <TieredUpgradeModel>{
-            "name": "Tundra Outpost PTS",
+            "name": new GameText("Tundra_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.6,
             "x1": 2,
@@ -159,24 +160,24 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 75,
             "x2": 0,
             "x3": 0,
-            "description": "All of your Outposts in World 3 get +{ PTS to spend on upgrades!",
+            "description": new GameText("All_of_your_Outposts_in_World_3_get_+{_PTS_to_spend_on_upgrades!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(12, <TieredUpgradeModel>{
-            "name": "Hyperion Outpost PTS",
+            "name": new GameText("Hyperion_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.65,
-            "x1": 2,
+            "x1": 4,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 80,
             "x2": 0,
             "x3": 0,
-            "description": "All of your Outposts in World 4 get +{ PTS to spend on upgrades!",
+            "description": new GameText("All_of_your_Outposts_in_World_4_get_+{_PTS_to_spend_on_upgrades!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(13, <TieredUpgradeModel>{
-            "name": "Plateau Outpost PTS",
+            "name": new GameText("Plateau_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.7,
             "x1": 2,
@@ -185,11 +186,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 100,
             "x2": 0,
             "x3": 0,
-            "description": "All of your Outposts in World 5 get +{ PTS to spend on upgrades!",
+            "description": new GameText("All_of_your_Outposts_in_World_5_get_+{_PTS_to_spend_on_upgrades!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(14, <TieredUpgradeModel>{
-            "name": "Valley Outpost PTS",
+            "name": new GameText("Valley_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.8,
             "x1": 2,
@@ -198,11 +199,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 101,
             "x2": 0,
             "x3": 0,
-            "description": "All of your Outposts in World 6 get +{ PTS to spend on upgrades!",
+            "description": new GameText("All_of_your_Outposts_in_World_6_get_+{_PTS_to_spend_on_upgrades!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(15, <TieredUpgradeModel>{
-            "name": "Shimmerfin Outpost PTS",
+            "name": new GameText("Shimmerfin_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 1.9,
             "x1": 3,
@@ -211,11 +212,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 115,
             "x2": 0,
             "x3": 0,
-            "description": "All of your Outposts in World 7 get +{ PTS to spend on upgrades!",
+            "description": new GameText("All_of_your_Outposts_in_World_7_get_+{_PTS_to_spend_on_upgrades!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(16, <TieredUpgradeModel>{
-            "name": "World 8 Outpost PTS",
+            "name": new GameText("World_8_Outpost_PTS"),
             "baseCost": 1,
             "costScaling": 2,
             "x1": 4,
@@ -224,11 +225,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 140,
             "x2": 0,
             "x3": 0,
-            "description": "All of your Outposts in World 8 get +{ PTS to spend on upgrades!",
+            "description": new GameText("All_of_your_Outposts_in_World_8_get_+{_PTS_to_spend_on_upgrades!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(17, <TieredUpgradeModel>{
-            "name": "Peacetime Milita",
+            "name": new GameText("Peacetime_Milita"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 5,
@@ -237,11 +238,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 170,
             "x2": 0,
             "x3": 0,
-            "description": "Militia Units now also give $ EXP/hr to their Outpost's highest Rank, giving them a use beyond clearing new maps!",
+            "description": new GameText("Militia_Units_now_also_give_$_EXP/hr_to_their_Outpost's_highest_Rank,_giving_them_a_use_beyond_clearing_new_maps!"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(18, <TieredUpgradeModel>{
-            "name": "Global Decree - RG",
+            "name": new GameText("Global_Decree_-_RG"),
             "baseCost": 1,
             "costScaling": 3.5,
             "x1": 10,
@@ -250,11 +251,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 200,
             "x2": 0,
             "x3": 0,
-            "description": "Each Resource Grade (RG) gives all outposts +{% Collection Rate. @ Total Bonus:+$%",
+            "description": new GameText("Each_Resource_Grade_(RG)_gives_all_outposts_+{%_Collection_Rate._@_Total_Bonus:+$%"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(19, <TieredUpgradeModel>{
-            "name": "Wonderful Workers",
+            "name": new GameText("Wonderful_Workers"),
             "baseCost": 1,
             "costScaling": 2.1,
             "x1": 10,
@@ -263,11 +264,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 230,
             "x2": 0,
             "x3": 0,
-            "description": "Each Worker Unit now gives +$% Collection Rate bonus to their outpost, instead of the standard +50% bonus.",
+            "description": new GameText("Each_Worker_Unit_now_gives_+$%_Collection_Rate_bonus_to_their_outpost,_instead_of_the_standard_+50%_bonus."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(20, <TieredUpgradeModel>{
-            "name": "Tremendous Traders",
+            "name": new GameText("Tremendous_Traders"),
             "baseCost": 1,
             "costScaling": 2.1,
             "x1": 5,
@@ -276,11 +277,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 260,
             "x2": 0,
             "x3": 0,
-            "description": "Each Trader Unit now gives $ EXP/hr toward their Outpost's Trading Rank.",
+            "description": new GameText("Each_Trader_Unit_now_gives_$_EXP/hr_toward_their_Outpost's_Trading_Rank."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(21, <TieredUpgradeModel>{
-            "name": "Great Guards",
+            "name": new GameText("Great_Guards"),
             "baseCost": 1,
             "costScaling": 15,
             "x1": 10,
@@ -289,11 +290,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 270,
             "x2": 0,
             "x3": 0,
-            "description": "Each Guard Unit now increases the connection range of their Outpost by +$px",
+            "description": new GameText("Each_Guard_Unit_now_increases_the_connection_range_of_their_Outpost_by_+$px"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(22, <TieredUpgradeModel>{
-            "name": "Super Surveyors",
+            "name": new GameText("Super_Surveyors"),
             "baseCost": 1,
             "costScaling": 1.9,
             "x1": 11,
@@ -302,11 +303,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 280,
             "x2": 0,
             "x3": 0,
-            "description": "Each Surveyor Unit now gives $ EXP/hr toward their Outpost's Intel Rank.",
+            "description": new GameText("Each_Surveyor_Unit_now_gives_$_EXP/hr_toward_their_Outpost's_Intel_Rank."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(23, <TieredUpgradeModel>{
-            "name": "Mighty Militia",
+            "name": new GameText("Mighty_Militia"),
             "baseCost": 1,
             "costScaling": 1.2,
             "x1": 11,
@@ -315,11 +316,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 300,
             "x2": 0,
             "x3": 0,
-            "description": "Each Militia Unit now clears away $ Monsters/hr in Uncontrolled Maps.",
+            "description": new GameText("Each_Militia_Unit_now_clears_away_$_Monsters/hr_in_Uncontrolled_Maps."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(24, <TieredUpgradeModel>{
-            "name": "Charismatic Commanders",
+            "name": new GameText("Charismatic_Commanders"),
             "baseCost": 1,
             "costScaling": 3.5,
             "x1": 11,
@@ -328,11 +329,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 320,
             "x2": 0,
             "x3": 0,
-            "description": "Each Commander Unit now gives $ EXP/hr toward their Outpost's Command Rank.",
+            "description": new GameText("Each_Commander_Unit_now_gives_$_EXP/hr_toward_their_Outpost's_Command_Rank."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(25, <TieredUpgradeModel>{
-            "name": "Kingsman Knights",
+            "name": new GameText("Kingsman_Knights"),
             "baseCost": 1,
             "costScaling": 5,
             "x1": 12,
@@ -341,11 +342,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 340,
             "x2": 0,
             "x3": 0,
-            "description": "Each Knight Unit now gives $ EXP/hr toward their Outpost's Military Rank.",
+            "description": new GameText("Each_Knight_Unit_now_gives_$_EXP/hr_toward_their_Outpost's_Military_Rank."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(26, <TieredUpgradeModel>{
-            "name": "Passionate Priests",
+            "name": new GameText("Passionate_Priests"),
             "baseCost": 1,
             "costScaling": 2.1,
             "x1": 12,
@@ -354,11 +355,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 380,
             "x2": 0,
             "x3": 0,
-            "description": "Each Priest Unit now gives $ EXP/hr toward their Outpost's Purity Rank.",
+            "description": new GameText("Each_Priest_Unit_now_gives_$_EXP/hr_toward_their_Outpost's_Purity_Rank."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(27, <TieredUpgradeModel>{
-            "name": "Trader Profession",
+            "name": new GameText("Trader_Profession"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 10,
@@ -367,11 +368,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 400,
             "x2": 0,
             "x3": 0,
-            "description": "Unlocks the Trader profession, who level up their Outpost's Trading Rank! Swap professions via 'Upgrade Outposts' button.",
+            "description": new GameText("Unlocks_the_Trader_profession,_who_level_up_their_Outpost's_Trading_Rank!_Swap_professions_via_'Upgrade_Outposts'_button."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(28, <TieredUpgradeModel>{
-            "name": "Guard Profession",
+            "name": new GameText("Guard_Profession"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 13,
@@ -380,11 +381,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 420,
             "x2": 0,
             "x3": 0,
-            "description": "Unlocks the Guard profession, who boost their Outpost's connection range! Swap professions via 'Upgrade Outposts' button.",
+            "description": new GameText("Unlocks_the_Guard_profession,_who_boost_their_Outpost's_connection_range!_Swap_professions_via_'Upgrade_Outposts'_button."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(29, <TieredUpgradeModel>{
-            "name": "Surveyor Profession",
+            "name": new GameText("Surveyor_Profession"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 13,
@@ -393,11 +394,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 450,
             "x2": 0,
             "x3": 0,
-            "description": "Unlocks the Surveyor profession, who level up their Outpost's Intel Rank! Swap professions via 'Upgrade Outposts' button.",
+            "description": new GameText("Unlocks_the_Surveyor_profession,_who_level_up_their_Outpost's_Intel_Rank!_Swap_professions_via_'Upgrade_Outposts'_button."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(30, <TieredUpgradeModel>{
-            "name": "Collect Resources Tool",
+            "name": new GameText("Collect_Resources_Tool"),
             "baseCost": 0,
             "costScaling": 1,
             "x1": 14,
@@ -406,11 +407,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 480,
             "x2": 0,
             "x3": 0,
-            "description": "Adds a new button to the World Map! When enabled, you can click and drag on your Outposts to connect them to Resources!",
+            "description": new GameText("Adds_a_new_button_to_the_World_Map!_When_enabled,_you_can_click_and_drag_on_your_Outposts_to_connect_them_to_Resources!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(31, <TieredUpgradeModel>{
-            "name": "Upgrade Outposts Tool",
+            "name": new GameText("Upgrade_Outposts_Tool"),
             "baseCost": 0,
             "costScaling": 1,
             "x1": 13,
@@ -419,11 +420,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 520,
             "x2": 0,
             "x3": 0,
-            "description": "Adds a new button to the World Map! When enabled, you can click on any Outpost and spend its PTS on upgrades!",
+            "description": new GameText("Adds_a_new_button_to_the_World_Map!_When_enabled,_you_can_click_on_any_Outpost_and_spend_its_PTS_on_upgrades!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(32, <TieredUpgradeModel>{
-            "name": "Move Units Tool",
+            "name": new GameText("Move_Units_Tool"),
             "baseCost": 0.1,
             "costScaling": 1,
             "x1": 14,
@@ -432,11 +433,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 560,
             "x2": 0,
             "x3": 0,
-            "description": "Adds a new button to the World Map! When enabled, you can click and drag Movable Units to change which Outpost they're stationed at!",
+            "description": new GameText("Adds_a_new_button_to_the_World_Map!_When_enabled,_you_can_click_and_drag_Movable_Units_to_change_which_Outpost_they're_stationed_at!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(33, <TieredUpgradeModel>{
-            "name": "Rat Breeding Protocol I",
+            "name": new GameText("Rat_Breeding_Protocol_I"),
             "baseCost": 1,
             "costScaling": 100,
             "x1": 15,
@@ -445,11 +446,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 590,
             "x2": 0,
             "x3": 0,
-            "description": "Verminous Rats, found in the cellar dungeon of the Royal Castle, respawn +{% faster.",
+            "description": new GameText("Verminous_Rats,_found_in_the_cellar_dungeon_of_the_Royal_Castle,_respawn_+{%_faster."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(34, <TieredUpgradeModel>{
-            "name": "Rat Breeding Protocol II",
+            "name": new GameText("Rat_Breeding_Protocol_II"),
             "baseCost": 1,
             "costScaling": 1.95,
             "x1": 14,
@@ -458,11 +459,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 630,
             "x2": 0,
             "x3": 0,
-            "description": "Boosts the respawn rate of Verminous Rats by a further +{%",
+            "description": new GameText("Boosts_the_respawn_rate_of_Verminous_Rats_by_a_further_+{%"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(35, <TieredUpgradeModel>{
-            "name": "Anti-Rodent Power Move I",
+            "name": new GameText("Anti-Rodent_Power_Move_I"),
             "baseCost": 1,
             "costScaling": 1.2,
             "x1": 15,
@@ -471,11 +472,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 660,
             "x2": 0,
             "x3": 0,
-            "description": "Boosts the base damage you deal within the Royal Castle by +{",
+            "description": new GameText("Boosts_the_base_damage_you_deal_within_the_Royal_Castle_by_+{"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(36, <TieredUpgradeModel>{
-            "name": "Anti-Rodent Power Move II",
+            "name": new GameText("Anti-Rodent_Power_Move_II"),
             "baseCost": 1,
             "costScaling": 1.25,
             "x1": 15,
@@ -484,11 +485,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 710,
             "x2": 0,
             "x3": 0,
-            "description": "Boosts the total damage you deal within the Royal Castle by +{%",
+            "description": new GameText("Boosts_the_total_damage_you_deal_within_the_Royal_Castle_by_+{%"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(37, <TieredUpgradeModel>{
-            "name": "Parchment of Enchantment",
+            "name": new GameText("Parchment_of_Enchantment"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 20,
@@ -497,11 +498,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 750,
             "x2": 0,
             "x3": 0,
-            "description": "Verminous Rats now have a 1 in $ chance to drop Parchments of Enchantment, which are used to upgrade Royal Statues!",
+            "description": new GameText("Verminous_Rats_now_have_a_1_in_$_chance_to_drop_Parchments_of_Enchantment,_which_are_used_to_upgrade_Royal_Statues!"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(38, <TieredUpgradeModel>{
-            "name": "Parchment Surplus",
+            "name": new GameText("Parchment_Surplus"),
             "baseCost": 1,
             "costScaling": 1.1,
             "x1": 20,
@@ -510,11 +511,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 800,
             "x2": 0,
             "x3": 0,
-            "description": "Boosts the drop rate of Parchments of Enchantment by +{%",
+            "description": new GameText("Boosts_the_drop_rate_of_Parchments_of_Enchantment_by_+{%"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(39, <TieredUpgradeModel>{
-            "name": "Parchment Doubleprint",
+            "name": new GameText("Parchment_Doubleprint"),
             "baseCost": 1,
             "costScaling": 1.85,
             "x1": 20,
@@ -523,11 +524,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 850,
             "x2": 0,
             "x3": 0,
-            "description": "Whenever you pick up Parchments of Enchantment, there is a $% chance to get DOUBLE! So like, two of them!",
+            "description": new GameText("Whenever_you_pick_up_Parchments_of_Enchantment,_there_is_a_$%_chance_to_get_DOUBLE!_So_like,_two_of_them!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(40, <TieredUpgradeModel>{
-            "name": "Parchment Recycling",
+            "name": new GameText("Parchment_Recycling"),
             "baseCost": 1,
             "costScaling": 3.2,
             "x1": 21,
@@ -536,11 +537,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 900,
             "x2": 0,
             "x3": 0,
-            "description": "When using Parchments of Enchantment to upgrade Royal Statues, there is a $% chance they are not used up. Free Usage!",
+            "description": new GameText("When_using_Parchments_of_Enchantment_to_upgrade_Royal_Statues,_there_is_a_$%_chance_they_are_not_used_up._Free_Usage!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(41, <TieredUpgradeModel>{
-            "name": "Royal Marble",
+            "name": new GameText("Royal_Marble"),
             "baseCost": 1,
             "costScaling": 6,
             "x1": 22,
@@ -549,11 +550,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 950,
             "x2": 0,
             "x3": 0,
-            "description": "Mobs in maps with outposts have a 1 in $ chance to drop special Marble items, which are used to unlock the Royal Statues!",
+            "description": new GameText("Mobs_in_maps_with_outposts_have_a_1_in_$_chance_to_drop_special_Marble_items,_which_are_used_to_unlock_the_Royal_Statues!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(42, <TieredUpgradeModel>{
-            "name": "Support Camps",
+            "name": new GameText("Support_Camps"),
             "baseCost": 1,
             "costScaling": 1000000000,
             "x1": 21,
@@ -562,11 +563,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1000,
             "x2": 0,
             "x3": 0,
-            "description": "You can modify { Outposts per World into Support Camps. Connects to other outposts, givin' $",
+            "description": new GameText("You_can_modify_{_Outposts_per_World_into_Support_Camps._Connects_to_other_outposts,_givin'_$"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(43, <TieredUpgradeModel>{
-            "name": "Super Support",
+            "name": new GameText("Super_Support"),
             "baseCost": 1,
             "costScaling": 2.1,
             "x1": 21,
@@ -575,11 +576,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1100,
             "x2": 0,
             "x3": 0,
-            "description": "Support Camps give }x higher boosts to their connected Outposts!",
+            "description": new GameText("Support_Camps_give_}x_higher_boosts_to_their_connected_Outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(44, <TieredUpgradeModel>{
-            "name": "Savage Strongholds",
+            "name": new GameText("Savage_Strongholds"),
             "baseCost": 1,
             "costScaling": 1000000000,
             "x1": 22,
@@ -588,11 +589,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1200,
             "x2": 0,
             "x3": 0,
-            "description": "You can now modify { Outpost per World into Savage Strongholds! They remove $x more resources, but you don't keep any!",
+            "description": new GameText("You_can_now_modify_{_Outpost_per_World_into_Savage_Strongholds!_They_remove_$x_more_resources,_but_you_don't_keep_any!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(45, <TieredUpgradeModel>{
-            "name": "Royal Reverence",
+            "name": new GameText("Royal_Reverence"),
             "baseCost": 0.1,
             "costScaling": 100,
             "x1": 23,
@@ -601,11 +602,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1300,
             "x2": 0,
             "x3": 0,
-            "description": "All Royal Statues give }x higher bonuses!",
+            "description": new GameText("All_Royal_Statues_give_}x_higher_bonuses!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(46, <TieredUpgradeModel>{
-            "name": "Royal Talent Points I",
+            "name": new GameText("Royal_Talent_Points_I"),
             "baseCost": 0.2,
             "costScaling": 1.13,
             "x1": 22,
@@ -614,11 +615,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1350,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent PTS for the Royal Guardian class.",
+            "description": new GameText("+{_Talent_PTS_for_the_Royal_Guardian_class."),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(47, <TieredUpgradeModel>{
-            "name": "Royal Talent Points II",
+            "name": new GameText("Royal_Talent_Points_II"),
             "baseCost": 1,
             "costScaling": 1.22,
             "x1": 22,
@@ -627,11 +628,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1400,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent PTS for the Royal Guardian class.",
+            "description": new GameText("+{_Talent_PTS_for_the_Royal_Guardian_class."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(48, <TieredUpgradeModel>{
-            "name": "Royal Talent Points III",
+            "name": new GameText("Royal_Talent_Points_III"),
             "baseCost": 1,
             "costScaling": 1.7,
             "x1": 23,
@@ -640,11 +641,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1450,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent PTS for the Royal Guardian class.",
+            "description": new GameText("+{_Talent_PTS_for_the_Royal_Guardian_class."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(49, <TieredUpgradeModel>{
-            "name": "Royal Talent Points IV",
+            "name": new GameText("Royal_Talent_Points_IV"),
             "baseCost": 1,
             "costScaling": 2,
             "x1": 23,
@@ -653,11 +654,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1500,
             "x2": 0,
             "x3": 0,
-            "description": "+{ Talent PTS for the Royal Guardian class.",
+            "description": new GameText("+{_Talent_PTS_for_the_Royal_Guardian_class."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(50, <TieredUpgradeModel>{
-            "name": "Global Decree - OL",
+            "name": new GameText("Global_Decree_-_OL"),
             "baseCost": 1,
             "costScaling": 1.95,
             "x1": 23,
@@ -666,11 +667,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1550,
             "x2": 0,
             "x3": 0,
-            "description": "Each Outpost LV (OL) gives all outposts +{% Collection Rate. @ Total Bonus:+$%",
+            "description": new GameText("Each_Outpost_LV_(OL)_gives_all_outposts_+{%_Collection_Rate._@_Total_Bonus:+$%"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(51, <TieredUpgradeModel>{
-            "name": "Global Decree - PM",
+            "name": new GameText("Global_Decree_-_PM"),
             "baseCost": 1,
             "costScaling": 4.25,
             "x1": 24,
@@ -679,11 +680,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1600,
             "x2": 0,
             "x3": 0,
-            "description": "Each Purified Map (PM) gives all outposts +{% Collection Rate. @ Total Bonus:+$%",
+            "description": new GameText("Each_Purified_Map_(PM)_gives_all_outposts_+{%_Collection_Rate._@_Total_Bonus:+$%"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(52, <TieredUpgradeModel>{
-            "name": "Experiential Triumph",
+            "name": new GameText("Experiential_Triumph"),
             "baseCost": 1,
             "costScaling": 1.9,
             "x1": 25,
@@ -692,11 +693,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1650,
             "x2": 0,
             "x3": 0,
-            "description": "Every 100 Class LVs of your Royal Guardian over 1000 gives all outposts +{% Collection Rate. Total Bonus:+$%",
+            "description": new GameText("Every_100_Class_LVs_of_your_Royal_Guardian_over_1000_gives_all_outposts_+{%_Collection_Rate._Total_Bonus:+$%"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(53, <TieredUpgradeModel>{
-            "name": "Tip-Top 'sources",
+            "name": new GameText("Tip-Top_'sources"),
             "baseCost": 1,
             "costScaling": 750,
             "x1": 26,
@@ -705,11 +706,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1700,
             "x2": 0,
             "x3": 0,
-            "description": "+{% Collection Rate for every POW 10 'Top of List' Resources you own.   Total Bonus:+{%",
+            "description": new GameText("+{%_Collection_Rate_for_every_POW_10_'Top_of_List'_Resources_you_own.___Total_Bonus:+{%"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(54, <TieredUpgradeModel>{
-            "name": "Guardian Loyalty",
+            "name": new GameText("Guardian_Loyalty"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 26,
@@ -718,11 +719,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1750,
             "x2": 0,
             "x3": 0,
-            "description": "bro no way no howw",
+            "description": new GameText("bro_no_way_no_howw"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(55, <TieredUpgradeModel>{
-            "name": "Talent Reattainment",
+            "name": new GameText("Talent_Reattainment"),
             "baseCost": 1,
             "costScaling": 1.75,
             "x1": 30,
@@ -731,11 +732,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1800,
             "x2": 0,
             "x3": 0,
-            "description": "Your 'All Talent LVs' bonuses now apply to Royal Guardian talents, but only up to +{ LVs.",
+            "description": new GameText("Your_'All_Talent_LVs'_bonuses_now_apply_to_Royal_Guardian_talents,_but_only_up_to_+{_LVs."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(56, <TieredUpgradeModel>{
-            "name": "Super Talent Unban",
+            "name": new GameText("Super_Talent_Unban"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 30,
@@ -744,11 +745,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1850,
             "x2": 0,
             "x3": 0,
-            "description": "You can now 'Make Super' your Royal Guardian talents.",
+            "description": new GameText("You_can_now_'Make_Super'_your_Royal_Guardian_talents."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(57, <TieredUpgradeModel>{
-            "name": "Greater Education",
+            "name": new GameText("Greater_Education"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 31,
@@ -757,11 +758,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1900,
             "x2": 0,
             "x3": 0,
-            "description": "Unlock the 3rd upgrade options for all outposts across all worlds!",
+            "description": new GameText("Unlock_the_3rd_upgrade_options_for_all_outposts_across_all_worlds!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(58, <TieredUpgradeModel>{
-            "name": "Solo Militia Status",
+            "name": new GameText("Solo_Militia_Status"),
             "baseCost": 0.1,
             "costScaling": 1.16,
             "x1": 31,
@@ -770,11 +771,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 1950,
             "x2": 0,
             "x3": 0,
-            "description": "Active kills now count towards clearing monsters to build outposts! @ Also, each kill has a {% chance to count as extra!",
+            "description": new GameText("Active_kills_now_count_towards_clearing_monsters_to_build_outposts!_@_Also,_each_kill_has_a_{%_chance_to_count_as_extra!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(59, <TieredUpgradeModel>{
-            "name": "Orblet Pittance",
+            "name": new GameText("Orblet_Pittance"),
             "baseCost": 1,
             "costScaling": 3.5,
             "x1": 32,
@@ -783,11 +784,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2000,
             "x2": 0,
             "x3": 0,
-            "description": "Adds a new {% chance for the Orb of Verisimilitude to drop a 3rd orblet every 1000 kills!",
+            "description": new GameText("Adds_a_new_{%_chance_for_the_Orb_of_Verisimilitude_to_drop_a_3rd_orblet_every_1000_kills!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(60, <TieredUpgradeModel>{
-            "name": "Blunder Hills Militia",
+            "name": new GameText("Blunder_Hills_Militia"),
             "baseCost": 0.25,
             "costScaling": 10,
             "x1": 33,
@@ -796,11 +797,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2050,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits a new Militia unit in World 1, which clear away monsters at a rate of $/hr so you can build more outposts!",
+            "description": new GameText("Recruits_a_new_Militia_unit_in_World_1,_which_clear_away_monsters_at_a_rate_of_$/hr_so_you_can_build_more_outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(61, <TieredUpgradeModel>{
-            "name": "Yumyum Desert Militia",
+            "name": new GameText("Yumyum_Desert_Militia"),
             "baseCost": 1,
             "costScaling": 20,
             "x1": 32,
@@ -809,11 +810,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2100,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits a new Militia unit in World 2, which clear away monsters at a rate of $/hr so you can build more outposts!",
+            "description": new GameText("Recruits_a_new_Militia_unit_in_World_2,_which_clear_away_monsters_at_a_rate_of_$/hr_so_you_can_build_more_outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(62, <TieredUpgradeModel>{
-            "name": "Frostbite Tundra Militia",
+            "name": new GameText("Frostbite_Tundra_Militia"),
             "baseCost": 1,
             "costScaling": 30,
             "x1": 33,
@@ -822,11 +823,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2150,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits a new Militia unit in World 3, which clear away monsters at a rate of $/hr so you can build more outposts!",
+            "description": new GameText("Recruits_a_new_Militia_unit_in_World_3,_which_clear_away_monsters_at_a_rate_of_$/hr_so_you_can_build_more_outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(63, <TieredUpgradeModel>{
-            "name": "Hyperion Nebula Militia",
+            "name": new GameText("Hyperion_Nebula_Militia"),
             "baseCost": 1,
             "costScaling": 60,
             "x1": 34,
@@ -835,11 +836,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2250,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits a new Militia unit in World 4, which clear away monsters at a rate of $/hr so you can build more outposts!",
+            "description": new GameText("Recruits_a_new_Militia_unit_in_World_4,_which_clear_away_monsters_at_a_rate_of_$/hr_so_you_can_build_more_outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(64, <TieredUpgradeModel>{
-            "name": "Smouldering Plateau Militia",
+            "name": new GameText("Smouldering_Plateau_Militia"),
             "baseCost": 1,
             "costScaling": 80,
             "x1": 35,
@@ -848,11 +849,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2300,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits a new Militia unit in World 5, which clear away monsters at a rate of $/hr so you can build more outposts!",
+            "description": new GameText("Recruits_a_new_Militia_unit_in_World_5,_which_clear_away_monsters_at_a_rate_of_$/hr_so_you_can_build_more_outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(65, <TieredUpgradeModel>{
-            "name": "Spirited Valley Militia",
+            "name": new GameText("Spirited_Valley_Militia"),
             "baseCost": 1,
             "costScaling": 100,
             "x1": 35,
@@ -861,11 +862,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2400,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits a new Militia unit in World 6, which clear away monsters at a rate of $/hr so you can build more outposts!",
+            "description": new GameText("Recruits_a_new_Militia_unit_in_World_6,_which_clear_away_monsters_at_a_rate_of_$/hr_so_you_can_build_more_outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(66, <TieredUpgradeModel>{
-            "name": "Shimmerfin Deep Militia",
+            "name": new GameText("Shimmerfin_Deep_Militia"),
             "baseCost": 1,
             "costScaling": 150,
             "x1": 36,
@@ -874,11 +875,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2500,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits a new Militia unit in World 7, which clear away monsters at a rate of $/hr so you can build more outposts!",
+            "description": new GameText("Recruits_a_new_Militia_unit_in_World_7,_which_clear_away_monsters_at_a_rate_of_$/hr_so_you_can_build_more_outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(67, <TieredUpgradeModel>{
-            "name": "World 8 Militia",
+            "name": new GameText("World_8_Militia"),
             "baseCost": 1,
             "costScaling": 4000,
             "x1": 36,
@@ -887,11 +888,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2600,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits a new Militia unit in World 8, which clear away monsters at a rate of $/hr so you can build more outposts!",
+            "description": new GameText("Recruits_a_new_Militia_unit_in_World_8,_which_clear_away_monsters_at_a_rate_of_$/hr_so_you_can_build_more_outposts!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(68, <TieredUpgradeModel>{
-            "name": "Kingdom Sovereignty",
+            "name": new GameText("Kingdom_Sovereignty"),
             "baseCost": 0.25,
             "costScaling": 4,
             "x1": 37,
@@ -900,11 +901,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2700,
             "x2": 0,
             "x3": 0,
-            "description": "Recruits new Movable Unit every time you buy this upgrade! @ Next Unit: $",
+            "description": new GameText("Recruits_new_Movable_Unit_every_time_you_buy_this_upgrade!_@_Next_Unit:_$"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(69, <TieredUpgradeModel>{
-            "name": "Super Savagery",
+            "name": new GameText("Super_Savagery"),
             "baseCost": 1,
             "costScaling": 2.3,
             "x1": 9,
@@ -913,11 +914,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 2800,
             "x2": 0,
             "x3": 0,
-            "description": "Savage Strongholds remove }x more resources than before!",
+            "description": new GameText("Savage_Strongholds_remove_}x_more_resources_than_before!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(70, <TieredUpgradeModel>{
-            "name": "Resource Replenish",
+            "name": new GameText("Resource_Replenish"),
             "baseCost": 1,
             "costScaling": 1.05,
             "x1": 9,
@@ -926,11 +927,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "All 'Empty' resources get refilled every day. @ Also, +{% Collection Rate for all Outposts.",
+            "description": new GameText("All_'Empty'_resources_get_refilled_every_day._@_Also,_+{%_Collection_Rate_for_all_Outposts."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(71, <TieredUpgradeModel>{
-            "name": "Trading Rank",
+            "name": new GameText("Trading_Rank"),
             "baseCost": 1,
             "costScaling": 10000000,
             "x1": 9,
@@ -939,11 +940,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Each Trading Rank of an Outpost gives +1 PTS for Upgrades.$",
+            "description": new GameText("Each_Trading_Rank_of_an_Outpost_gives_+1_PTS_for_Upgrades.$"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(72, <TieredUpgradeModel>{
-            "name": "Intel Rank",
+            "name": new GameText("Intel_Rank"),
             "baseCost": 1,
             "costScaling": 1000000,
             "x1": 9,
@@ -952,11 +953,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Each Intel Rank of an Outpost boosts the EXP gain of all its Ranks by +{%",
+            "description": new GameText("Each_Intel_Rank_of_an_Outpost_boosts_the_EXP_gain_of_all_its_Ranks_by_+{%"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(73, <TieredUpgradeModel>{
-            "name": "Command Rank",
+            "name": new GameText("Command_Rank"),
             "baseCost": 1,
             "costScaling": 1000000,
             "x1": 9,
@@ -965,11 +966,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Each Command Rank of an Outpost adds a permanent stationary unit, and boosts the outpost's Collection Rate by +{%",
+            "description": new GameText("Each_Command_Rank_of_an_Outpost_adds_a_permanent_stationary_unit,_and_boosts_the_outpost's_Collection_Rate_by_+{%"),
             "hasTooltip": true
         }),
         new TieredUpgradeBase(74, <TieredUpgradeModel>{
-            "name": "Military Rank",
+            "name": new GameText("Military_Rank"),
             "baseCost": 1,
             "costScaling": 1000000,
             "x1": 9,
@@ -978,11 +979,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Each Military Rank of an Outpost boosts its connection range by +{px",
+            "description": new GameText("Each_Military_Rank_of_an_Outpost_boosts_its_connection_range_by_+{px"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(75, <TieredUpgradeModel>{
-            "name": "Purity Rank",
+            "name": new GameText("Purity_Rank"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 9,
@@ -991,11 +992,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Achieving a PURITY Rank of 1 means that Outpost and Map are Purified. Click the 膛 button to see Purified Bonuses.",
+            "description": new GameText("Achieving_a_PURITY_Rank_of_1_means_that_Outpost_and_Map_are_Purified._Click_the_膛_button_to_see_Purified_Bonuses."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(76, <TieredUpgradeModel>{
-            "name": "Farmer Joe",
+            "name": new GameText("Farmer_Joe"),
             "baseCost": 1,
             "costScaling": 1.8,
             "x1": 9,
@@ -1004,11 +1005,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Joe will tend to your Equinox Valley, giving +{% Equinox Bar Fill rate and spending full bars on the upgrade of your choice!",
+            "description": new GameText("Joe_will_tend_to_your_Equinox_Valley,_giving_+{%_Equinox_Bar_Fill_rate_and_spending_full_bars_on_the_upgrade_of_your_choice!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(77, <TieredUpgradeModel>{
-            "name": "State-Wide Propoganda",
+            "name": new GameText("State-Wide_Propoganda"),
             "baseCost": 1,
             "costScaling": 2.2,
             "x1": 9,
@@ -1017,11 +1018,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Boost EXP/hr of your chosen Rank Type by }x, which can be freely changed with the arrows above.",
+            "description": new GameText("Boost_EXP/hr_of_your_chosen_Rank_Type_by_}x,_which_can_be_freely_changed_with_the_arrows_above."),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(78, <TieredUpgradeModel>{
-            "name": "Statue Flair",
+            "name": new GameText("Statue_Flair"),
             "baseCost": 1,
             "costScaling": 1,
             "x1": 9,
@@ -1030,11 +1031,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Unlock the Statue Flair system, letting you spend Marble to boost normal Statues over at the Statue Man in W1 Town!",
+            "description": new GameText("Unlock_the_Statue_Flair_system,_letting_you_spend_Marble_to_boost_normal_Statues_over_at_the_Statue_Man_in_W1_Town!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(79, <TieredUpgradeModel>{
-            "name": "Compounding Outposting",
+            "name": new GameText("Compounding_Outposting"),
             "baseCost": 1,
             "costScaling": 17,
             "x1": 9,
@@ -1043,11 +1044,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Pick a stat to boost! More outposts built means bigger boost! @ Currently giving $",
+            "description": new GameText("Pick_a_stat_to_boost!_More_outposts_built_means_bigger_boost!_@_Currently_giving_$"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(80, <TieredUpgradeModel>{
-            "name": "Prismatic Guardian",
+            "name": new GameText("Prismatic_Guardian"),
             "baseCost": 1,
             "costScaling": 2.5,
             "x1": 9,
@@ -1056,11 +1057,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Instantly gain 1 Prisma Bubble Fragment! Spend these in Alchemy to boost your bubbles!",
+            "description": new GameText("Instantly_gain_1_Prisma_Bubble_Fragment!_Spend_these_in_Alchemy_to_boost_your_bubbles!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(81, <TieredUpgradeModel>{
-            "name": "Weekly Skull Stipend",
+            "name": new GameText("Weekly_Skull_Stipend"),
             "baseCost": 1,
             "costScaling": 2.1,
             "x1": 9,
@@ -1069,11 +1070,11 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "Start each week with { Killroy Skulls over in W2 town!",
+            "description": new GameText("Start_each_week_with_{_Killroy_Skulls_over_in_W2_town!"),
             "hasTooltip": false
         }),
         new TieredUpgradeBase(82, <TieredUpgradeModel>{
-            "name": "Ribbonic Guardian",
+            "name": new GameText("Ribbonic_Guardian"),
             "baseCost": 1,
             "costScaling": 20,
             "x1": 9,
@@ -1082,7 +1083,7 @@ export const initArmoryUpgradeRepo = () => {
             "unlockRequirement": 8800,
             "x2": 0,
             "x3": 0,
-            "description": "There's a {% chance for each of the Ribbons you earn each day is +1 Tier higher!",
+            "description": new GameText("There's_a_{%_chance_for_each_of_the_Ribbons_you_earn_each_day_is_+1_Tier_higher!"),
             "hasTooltip": false
         })    
 ]

@@ -1,14 +1,17 @@
 import { BagTypeEnum } from '../enum/bagTypeEnum';
 import { ClassTypeEnum } from '../enum/classTypeEnum';
 import { TypeGenEnum } from '../enum/typeGenEnum';
+import { GameText } from './gameText';
 import { TrapBoxModel } from './trapBoxModel';
 
 export interface TrapBoxItemModel {
     internalName: string,
-    displayName: string,
+    displayName: GameText,
     sellPrice: number,
     typeGen: TypeGenEnum,
     Type: string,
+    kind?: string,
+    craftCategory?: string,
     levelReqToCraft?: number,
     levelReqToEquip: number,
     itemClass: BagTypeEnum | ClassTypeEnum,

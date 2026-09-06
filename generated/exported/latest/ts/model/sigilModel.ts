@@ -1,11 +1,13 @@
+import { GameText } from './gameText';
+
 export interface SigilModel {
-    name: string,
+    name: GameText,
     unlockCost: number,
     boostCost: number,
     unlockBonus: number,
     boostBonus: number,
-    filler: string,
-    desc: string,
+    filler: GameText,
+    desc: GameText,
     x1?: number,
     x2?: number,
     x3?: number,

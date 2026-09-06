@@ -1,8 +1,10 @@
+import { GameText } from './gameText';
+
 export interface MealModel {
-    name: string,
+    name: GameText,
     cookingReq: number,
     bonusQty: number,
-    bonusText: string,
-    description: string,
-    bonusKey: string
+    bonusText: GameText,
+    description: GameText,
+    bonusKey: GameText
 }

@@ -1,5 +1,6 @@
 import { DialogueLineModel } from './dialogueLineModel';
 import { NpcHeadModel } from './npcHeadModel';
+import { NpcPlaceModel } from './npcPlaceModel';
 import { QuestModel } from './questModel';
 
 export interface NpcModel {
@@ -7,5 +8,6 @@ export interface NpcModel {
     name: string,
     head?: NpcHeadModel,
     dialogue?: DialogueLineModel[],
-    quests?: QuestModel[]
+    quests?: QuestModel[],
+    derivedMaps?: NpcPlaceModel[]
 }

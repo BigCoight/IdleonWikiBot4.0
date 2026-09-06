@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { TerritoryEnemyModel } from '../model/territoryEnemyModel';
 import { TerritoryFightModel } from '../model/territoryFightModel';
 
@@ -12,22 +13,22 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 5,
             "fightPower": 0,
             "enemyAttack": 1,
-            "battleName": "The Grass Gang",
+            "battleName": new GameText("The_Grass_Gang"),
             "enemies": [
                 {
-                    "id": "mushG",
+                    "id": new GameText("mushG"),
                     "health": 10,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "frogG",
+                    "id": new GameText("frogG"),
                     "health": 30,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "beanG",
+                    "id": new GameText("beanG"),
                     "health": 50,
                     "colour": 0,
                     "size": 300
@@ -39,28 +40,28 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 20,
             "fightPower": 0,
             "enemyAttack": 3,
-            "battleName": "The Carrot Crew",
+            "battleName": new GameText("The_Carrot_Crew"),
             "enemies": [
                 {
-                    "id": "carrotO",
+                    "id": new GameText("carrotO"),
                     "health": 20,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "carrotO",
+                    "id": new GameText("carrotO"),
                     "health": 50,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "carrotO",
+                    "id": new GameText("carrotO"),
                     "health": 70,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "carrotO",
+                    "id": new GameText("carrotO"),
                     "health": 150,
                     "colour": 0,
                     "size": 300
@@ -72,22 +73,22 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 100,
             "fightPower": 0,
             "enemyAttack": 12,
-            "battleName": "Big Boy Plank and the Gs",
+            "battleName": new GameText("Big_Boy_Plank_and_the_Gs"),
             "enemies": [
                 {
-                    "id": "goblinG",
+                    "id": new GameText("goblinG"),
                     "health": 200,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "goblinG",
+                    "id": new GameText("goblinG"),
                     "health": 200,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "plank",
+                    "id": new GameText("plank"),
                     "health": 500,
                     "colour": 0,
                     "size": 400
@@ -99,28 +100,28 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 250,
             "fightPower": 0,
             "enemyAttack": 20,
-            "battleName": "Branchial Heirarchy",
+            "battleName": new GameText("Branchial_Heirarchy"),
             "enemies": [
                 {
-                    "id": "branch",
+                    "id": new GameText("branch"),
                     "health": 100,
                     "colour": 0,
                     "size": 100
                 },
                 {
-                    "id": "branch",
+                    "id": new GameText("branch"),
                     "health": 300,
                     "colour": 348,
                     "size": 200
                 },
                 {
-                    "id": "branch",
+                    "id": new GameText("branch"),
                     "health": 600,
                     "colour": 336,
                     "size": 300
                 },
                 {
-                    "id": "branch",
+                    "id": new GameText("branch"),
                     "health": 1200,
                     "colour": 324,
                     "size": 400
@@ -132,16 +133,16 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 1000,
             "fightPower": 0,
             "enemyAttack": 35,
-            "battleName": "Dr. Def, phD MD",
+            "battleName": new GameText("Dr._Def,_phD_MD"),
             "enemies": [
                 {
-                    "id": "poopBig",
+                    "id": new GameText("poopBig"),
                     "health": 5000,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "poopBig",
+                    "id": new GameText("poopBig"),
                     "health": 10,
                     "colour": 0,
                     "size": 100
@@ -153,34 +154,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 2000,
             "fightPower": 0,
             "enemyAttack": 70,
-            "battleName": "Confetti Cake Brigade",
+            "battleName": new GameText("Confetti_Cake_Brigade"),
             "enemies": [
                 {
-                    "id": "crabcake",
+                    "id": new GameText("crabcake"),
                     "health": 200,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "crabcake",
+                    "id": new GameText("crabcake"),
                     "health": 800,
                     "colour": 70,
                     "size": 300
                 },
                 {
-                    "id": "crabcake",
+                    "id": new GameText("crabcake"),
                     "health": 2000,
                     "colour": 140,
                     "size": 300
                 },
                 {
-                    "id": "crabcake",
+                    "id": new GameText("crabcake"),
                     "health": 3000,
                     "colour": 210,
                     "size": 300
                 },
                 {
-                    "id": "crabcake",
+                    "id": new GameText("crabcake"),
                     "health": 6000,
                     "colour": 280,
                     "size": 300
@@ -192,10 +193,10 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 5000,
             "fightPower": 0,
             "enemyAttack": 150,
-            "battleName": "The Giant Grumblo",
+            "battleName": new GameText("The_Giant_Grumblo"),
             "enemies": [
                 {
-                    "id": "rocky",
+                    "id": new GameText("rocky"),
                     "health": 40000,
                     "colour": 15,
                     "size": 600
@@ -207,28 +208,28 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 10000,
             "fightPower": 0,
             "enemyAttack": 300,
-            "battleName": "The Beach Boys",
+            "battleName": new GameText("The_Beach_Boys"),
             "enemies": [
                 {
-                    "id": "coconut",
+                    "id": new GameText("coconut"),
                     "health": 10000,
                     "colour": 200,
                     "size": 200
                 },
                 {
-                    "id": "coconut",
+                    "id": new GameText("coconut"),
                     "health": 50000,
                     "colour": 300,
                     "size": 300
                 },
                 {
-                    "id": "potato",
+                    "id": new GameText("potato"),
                     "health": 10000,
                     "colour": 200,
                     "size": 200
                 },
                 {
-                    "id": "potato",
+                    "id": new GameText("potato"),
                     "health": 50000,
                     "colour": 300,
                     "size": 300
@@ -240,22 +241,22 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 20000,
             "fightPower": 0,
             "enemyAttack": 600,
-            "battleName": "The Sands of Time",
+            "battleName": new GameText("The_Sands_of_Time"),
             "enemies": [
                 {
-                    "id": "babaHour",
+                    "id": new GameText("babaHour"),
                     "health": 140000,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "sandgiant",
+                    "id": new GameText("sandgiant"),
                     "health": 10000,
                     "colour": 0,
                     "size": 100
                 },
                 {
-                    "id": "sandgiant",
+                    "id": new GameText("sandgiant"),
                     "health": 10000,
                     "colour": 0,
                     "size": 100
@@ -267,16 +268,16 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 30000,
             "fightPower": 0,
             "enemyAttack": 1500,
-            "battleName": "The Dungeoneering Duo",
+            "battleName": new GameText("The_Dungeoneering_Duo"),
             "enemies": [
                 {
-                    "id": "babaMummy",
+                    "id": new GameText("babaMummy"),
                     "health": 200000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "snakeZ",
+                    "id": new GameText("snakeZ"),
                     "health": 500000,
                     "colour": 0,
                     "size": 200
@@ -288,34 +289,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 50000,
             "fightPower": 0,
             "enemyAttack": 5000,
-            "battleName": "The Stray Flock",
+            "battleName": new GameText("The_Stray_Flock"),
             "enemies": [
                 {
-                    "id": "sheep",
+                    "id": new GameText("sheep"),
                     "health": 200000,
                     "colour": 0,
                     "size": 100
                 },
                 {
-                    "id": "sheep",
+                    "id": new GameText("sheep"),
                     "health": 600000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "sheep",
+                    "id": new GameText("sheep"),
                     "health": 200000,
                     "colour": 0,
                     "size": 100
                 },
                 {
-                    "id": "sheep",
+                    "id": new GameText("sheep"),
                     "health": 600000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "sheep",
+                    "id": new GameText("sheep"),
                     "health": 200000,
                     "colour": 0,
                     "size": 100
@@ -327,16 +328,16 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 100000,
             "fightPower": 0,
             "enemyAttack": 15000,
-            "battleName": "The Permafrost Brothers",
+            "battleName": new GameText("The_Permafrost_Brothers"),
             "enemies": [
                 {
-                    "id": "bloque",
+                    "id": new GameText("bloque"),
                     "health": 1200000,
                     "colour": 30,
                     "size": 400
                 },
                 {
-                    "id": "snowball",
+                    "id": new GameText("snowball"),
                     "health": 1200000,
                     "colour": 50,
                     "size": 400
@@ -348,22 +349,22 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 250000,
             "fightPower": 0,
             "enemyAttack": 25000,
-            "battleName": "The Coolest Beats",
+            "battleName": new GameText("The_Coolest_Beats"),
             "enemies": [
                 {
-                    "id": "speaker",
+                    "id": new GameText("speaker"),
                     "health": 1500000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "speaker",
+                    "id": new GameText("speaker"),
                     "health": 1500000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "iceknight",
+                    "id": new GameText("iceknight"),
                     "health": 5000000,
                     "colour": 0,
                     "size": 200
@@ -375,34 +376,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 500000,
             "fightPower": 0,
             "enemyAttack": 40000,
-            "battleName": "The Cursed Shepherd Boy",
+            "battleName": new GameText("The_Cursed_Shepherd_Boy"),
             "enemies": [
                 {
-                    "id": "ram",
+                    "id": new GameText("ram"),
                     "health": 2000000,
                     "colour": 0,
                     "size": 100
                 },
                 {
-                    "id": "ram",
+                    "id": new GameText("ram"),
                     "health": 5000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "skele2",
+                    "id": new GameText("skele2"),
                     "health": 12000000,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "ram",
+                    "id": new GameText("ram"),
                     "health": 5000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "ram",
+                    "id": new GameText("ram"),
                     "health": 3000000,
                     "colour": 0,
                     "size": 100
@@ -414,22 +415,22 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 800000,
             "fightPower": 77000,
             "enemyAttack": 1,
-            "battleName": "BRuh",
+            "battleName": new GameText("BRuh"),
             "enemies": [
                 {
-                    "id": "shovelR",
+                    "id": new GameText("shovelR"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "shovelR",
+                    "id": new GameText("shovelR"),
                     "health": 50,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "shovelR",
+                    "id": new GameText("shovelR"),
                     "health": 125,
                     "colour": 0,
                     "size": 300
@@ -441,28 +442,28 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 1250000,
             "fightPower": 0,
             "enemyAttack": 75000,
-            "battleName": "The Blue Jeans Group",
+            "battleName": new GameText("The_Blue_Jeans_Group"),
             "enemies": [
                 {
-                    "id": "demonP",
+                    "id": new GameText("demonP"),
                     "health": 5000000,
                     "colour": 330,
                     "size": 200
                 },
                 {
-                    "id": "demonP",
+                    "id": new GameText("demonP"),
                     "health": 10000000,
                     "colour": 300,
                     "size": 200
                 },
                 {
-                    "id": "demonP",
+                    "id": new GameText("demonP"),
                     "health": 15000000,
                     "colour": 270,
                     "size": 200
                 },
                 {
-                    "id": "demonP",
+                    "id": new GameText("demonP"),
                     "health": 20000000,
                     "colour": 250,
                     "size": 200
@@ -474,10 +475,10 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 1500000,
             "fightPower": 0,
             "enemyAttack": 110000,
-            "battleName": "The Big Fissure Wurm",
+            "battleName": new GameText("The_Big_Fissure_Wurm"),
             "enemies": [
                 {
-                    "id": "w4b5",
+                    "id": new GameText("w4b5"),
                     "health": 10000000,
                     "colour": 0,
                     "size": 500
@@ -489,16 +490,16 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 3000000,
             "fightPower": 0,
             "enemyAttack": 150000,
-            "battleName": "Calamity Clammies",
+            "battleName": new GameText("Calamity_Clammies"),
             "enemies": [
                 {
-                    "id": "w4c1",
+                    "id": new GameText("w4c1"),
                     "health": 25000000,
                     "colour": 120,
                     "size": 400
                 },
                 {
-                    "id": "w4c1",
+                    "id": new GameText("w4c1"),
                     "health": 25000000,
                     "colour": 240,
                     "size": 500
@@ -510,28 +511,28 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 5000000,
             "fightPower": 0,
             "enemyAttack": 200000,
-            "battleName": "The Suggma Ballers",
+            "battleName": new GameText("The_Suggma_Ballers"),
             "enemies": [
                 {
-                    "id": "w5a1",
+                    "id": new GameText("w5a1"),
                     "health": 40000000,
                     "colour": 0,
                     "size": 400
                 },
                 {
-                    "id": "w5a1",
+                    "id": new GameText("w5a1"),
                     "health": 40000000,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "w5a1",
+                    "id": new GameText("w5a1"),
                     "health": 40000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w5a1",
+                    "id": new GameText("w5a1"),
                     "health": 40000000,
                     "colour": 0,
                     "size": 300
@@ -543,28 +544,28 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 10000000,
             "fightPower": 0,
             "enemyAttack": 250000,
-            "battleName": "The Juicer Gang",
+            "battleName": new GameText("The_Juicer_Gang"),
             "enemies": [
                 {
-                    "id": "w5b3",
+                    "id": new GameText("w5b3"),
                     "health": 60000000,
                     "colour": 80,
                     "size": 200
                 },
                 {
-                    "id": "w5b3",
+                    "id": new GameText("w5b3"),
                     "health": 60000000,
                     "colour": 160,
                     "size": 200
                 },
                 {
-                    "id": "w5b3",
+                    "id": new GameText("w5b3"),
                     "health": 60000000,
                     "colour": 220,
                     "size": 200
                 },
                 {
-                    "id": "w5b3",
+                    "id": new GameText("w5b3"),
                     "health": 60000000,
                     "colour": 300,
                     "size": 200
@@ -576,34 +577,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 15000000,
             "fightPower": 0,
             "enemyAttack": 300000,
-            "battleName": "The Ultrawurm et All",
+            "battleName": new GameText("The_Ultrawurm_et_All"),
             "enemies": [
                 {
-                    "id": "w5c2",
+                    "id": new GameText("w5c2"),
                     "health": 90000000,
                     "colour": 180,
                     "size": 400
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 90000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 90000000,
                     "colour": 330,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 90000000,
                     "colour": 30,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 90000000,
                     "colour": 300,
                     "size": 300
@@ -615,22 +616,22 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 50000000,
             "fightPower": 0,
             "enemyAttack": 500000,
-            "battleName": "The Dihydrogen Monoxiders",
+            "battleName": new GameText("The_Dihydrogen_Monoxiders"),
             "enemies": [
                 {
-                    "id": "w6a1",
+                    "id": new GameText("w6a1"),
                     "health": 200000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w6a1",
+                    "id": new GameText("w6a1"),
                     "health": 200000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w6a3",
+                    "id": new GameText("w6a3"),
                     "health": 200000000,
                     "colour": 0,
                     "size": 300
@@ -642,34 +643,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 100000000,
             "fightPower": 0,
             "enemyAttack": 700000,
-            "battleName": "Mama Mia and the Babbies",
+            "battleName": new GameText("Mama_Mia_and_the_Babbies"),
             "enemies": [
                 {
-                    "id": "w6b3",
+                    "id": new GameText("w6b3"),
                     "health": 700000000,
                     "colour": 0,
                     "size": 400
                 },
                 {
-                    "id": "w6a4",
+                    "id": new GameText("w6a4"),
                     "health": 700000000,
                     "colour": 0,
                     "size": 300
                 },
                 {
-                    "id": "w6a4",
+                    "id": new GameText("w6a4"),
                     "health": 200000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w6a4",
+                    "id": new GameText("w6a4"),
                     "health": 100000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w6a4",
+                    "id": new GameText("w6a4"),
                     "health": 1000,
                     "colour": 0,
                     "size": 200
@@ -681,34 +682,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 300000000,
             "fightPower": 0,
             "enemyAttack": 1000000,
-            "battleName": "Mr Johnson's Pottery Class",
+            "battleName": new GameText("Mr_Johnson's_Pottery_Class"),
             "enemies": [
                 {
-                    "id": "w6c1",
+                    "id": new GameText("w6c1"),
                     "health": 1500000000,
                     "colour": 0,
                     "size": 500
                 },
                 {
-                    "id": "w6c1",
+                    "id": new GameText("w6c1"),
                     "health": 700000000,
                     "colour": 40,
                     "size": 200
                 },
                 {
-                    "id": "w6c1",
+                    "id": new GameText("w6c1"),
                     "health": 500000000,
                     "colour": 230,
                     "size": 200
                 },
                 {
-                    "id": "w6c1",
+                    "id": new GameText("w6c1"),
                     "health": 300000000,
                     "colour": 110,
                     "size": 300
                 },
                 {
-                    "id": "w6c1",
+                    "id": new GameText("w6c1"),
                     "health": 200000000,
                     "colour": 290,
                     "size": 200
@@ -720,16 +721,16 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 500000000,
             "fightPower": 0,
             "enemyAttack": 1500000,
-            "battleName": "Green Eggs and BLAM",
+            "battleName": new GameText("Green_Eggs_and_BLAM"),
             "enemies": [
                 {
-                    "id": "w6d1",
+                    "id": new GameText("w6d1"),
                     "health": 4000000000,
                     "colour": 65,
                     "size": 600
                 },
                 {
-                    "id": "w6d1",
+                    "id": new GameText("w6d1"),
                     "health": 1000000000,
                     "colour": 85,
                     "size": 200
@@ -741,34 +742,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 1000000000,
             "fightPower": 0,
             "enemyAttack": 2100000,
-            "battleName": "The Doodling School",
+            "battleName": new GameText("The_Doodling_School"),
             "enemies": [
                 {
-                    "id": "w7a2",
+                    "id": new GameText("w7a2"),
                     "health": 25000000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w7a2",
+                    "id": new GameText("w7a2"),
                     "health": 25000000000,
                     "colour": 340,
                     "size": 200
                 },
                 {
-                    "id": "w7a2",
+                    "id": new GameText("w7a2"),
                     "health": 25000000000,
                     "colour": 330,
                     "size": 200
                 },
                 {
-                    "id": "w7a2",
+                    "id": new GameText("w7a2"),
                     "health": 25000000000,
                     "colour": 320,
                     "size": 200
                 },
                 {
-                    "id": "w7a2",
+                    "id": new GameText("w7a2"),
                     "health": 25000000000,
                     "colour": 310,
                     "size": 200
@@ -780,28 +781,28 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 1500000000,
             "fightPower": 0,
             "enemyAttack": 3000000,
-            "battleName": "The Koi Gee Biv Crew",
+            "battleName": new GameText("The_Koi_Gee_Biv_Crew"),
             "enemies": [
                 {
-                    "id": "w7b1",
+                    "id": new GameText("w7b1"),
                     "health": 50000000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w7b1",
+                    "id": new GameText("w7b1"),
                     "health": 60000000000,
                     "colour": 90,
                     "size": 200
                 },
                 {
-                    "id": "w7b1",
+                    "id": new GameText("w7b1"),
                     "health": 120000000000,
                     "colour": 150,
                     "size": 200
                 },
                 {
-                    "id": "w7b1",
+                    "id": new GameText("w7b1"),
                     "health": 170000000000,
                     "colour": 210,
                     "size": 200
@@ -813,34 +814,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 1300000000,
             "fightPower": 0,
             "enemyAttack": 2500000,
-            "battleName": "Filler Filler",
+            "battleName": new GameText("Filler_Filler"),
             "enemies": [
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 1000000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 2500000000,
                     "colour": 330,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 4000000000,
                     "colour": 30,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 6000000000,
                     "colour": 300,
                     "size": 300
                 },
                 {
-                    "id": "w5c2",
+                    "id": new GameText("w5c2"),
                     "health": 50000000000,
                     "colour": 180,
                     "size": 400
@@ -852,34 +853,34 @@ export const initTerritoryFightRepo = () => {
             "trekReq": 1300000000,
             "fightPower": 0,
             "enemyAttack": 2500000,
-            "battleName": "Filler Filler",
+            "battleName": new GameText("Filler_Filler"),
             "enemies": [
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 1000000000,
                     "colour": 0,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 2500000000,
                     "colour": 330,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 4000000000,
                     "colour": 30,
                     "size": 200
                 },
                 {
-                    "id": "w5c1",
+                    "id": new GameText("w5c1"),
                     "health": 6000000000,
                     "colour": 300,
                     "size": 300
                 },
                 {
-                    "id": "w5c2",
+                    "id": new GameText("w5c2"),
                     "health": 50000000000,
                     "colour": 180,
                     "size": 400

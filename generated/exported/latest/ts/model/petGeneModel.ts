@@ -1,11 +1,12 @@
 import { AbilityTypeEnum } from '../enum/abilityTypeEnum';
+import { GameText } from './gameText';
 
 export interface PetGeneModel {
-    name: string,
+    name: GameText,
     abilityType: AbilityTypeEnum,
     x2: number,
     lowerLetter: string,
     upperLetter: string,
-    description: string,
-    combatDescription: string
+    description: GameText,
+    combatDescription: GameText
 }

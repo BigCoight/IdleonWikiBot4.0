@@ -1,4 +1,5 @@
 import { BonusMapModel } from '../model/bonusMapModel';
+import { GameText } from '../model/gameText';
 
 export class BonusMapBase { constructor(public index: number, public data: BonusMapModel) { } }
 
@@ -8,55 +9,55 @@ export const initCardSetBonusRepo = () => {
     return [    
         new BonusMapBase(0, <BonusMapModel>{
             "id": 0,
-            "bonus": "{% EXP if below Lv 50"
+            "bonus": new GameText("{%_EXP_if_below_Lv_50")
         }),
         new BonusMapBase(1, <BonusMapModel>{
             "id": 1,
-            "bonus": "{% All Food Effect"
+            "bonus": new GameText("{%_All_Food_Effect")
         }),
         new BonusMapBase(2, <BonusMapModel>{
             "id": 2,
-            "bonus": "{% Skill Efficiency"
+            "bonus": new GameText("{%_Skill_Efficiency")
         }),
         new BonusMapBase(3, <BonusMapModel>{
             "id": 3,
-            "bonus": "{% Skill EXP Gain"
+            "bonus": new GameText("{%_Skill_EXP_Gain")
         }),
         new BonusMapBase(4, <BonusMapModel>{
             "id": 4,
-            "bonus": "{% DEF and ACC"
+            "bonus": new GameText("{%_DEF_and_ACC")
         }),
         new BonusMapBase(5, <BonusMapModel>{
             "id": 5,
-            "bonus": "{% Dmg, Drop, and EXP"
+            "bonus": new GameText("{%_Dmg,_Drop,_and_EXP")
         }),
         new BonusMapBase(6, <BonusMapModel>{
             "id": 6,
-            "bonus": "{% Drop Rate"
+            "bonus": new GameText("{%_Drop_Rate")
         }),
         new BonusMapBase(7, <BonusMapModel>{
             "id": 7,
-            "bonus": "{% Skill AFK Gain Rate"
+            "bonus": new GameText("{%_Skill_AFK_Gain_Rate")
         }),
         new BonusMapBase(8, <BonusMapModel>{
             "id": 8,
-            "bonus": "{% more Dungeon Credits"
+            "bonus": new GameText("{%_more_Dungeon_Credits")
         }),
         new BonusMapBase(9, <BonusMapModel>{
             "id": 9,
-            "bonus": "{% Crit Chance"
+            "bonus": new GameText("{%_Crit_Chance")
         }),
         new BonusMapBase(10, <BonusMapModel>{
             "id": 10,
-            "bonus": "{% Fight AFK Gain Rate"
+            "bonus": new GameText("{%_Fight_AFK_Gain_Rate")
         }),
         new BonusMapBase(11, <BonusMapModel>{
             "id": 11,
-            "bonus": "{% Multikill Per Tier"
+            "bonus": new GameText("{%_Multikill_Per_Tier")
         }),
         new BonusMapBase(12, <BonusMapModel>{
             "id": 12,
-            "bonus": "{% Class Exp (Multi)"
+            "bonus": new GameText("{%_Class_Exp_(Multi)")
         })    
 ]
 }

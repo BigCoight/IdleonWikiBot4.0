@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { StarSignModel } from '../model/starSignModel';
 
 export class StarSignBase { constructor(public index: number, public data: StarSignModel) { } }
@@ -8,10 +9,10 @@ export const initStarSignRepo = () => {
     return [    
         new StarSignBase(0, <StarSignModel>{
             "index": 0,
-            "name": "The Buff Guy",
+            "name": new GameText("The_Buff_Guy"),
             "bonuses": [
-                "+1% Total Damage",
-                "+3 STR"
+                new GameText("+1%_Total_Damage"),
+                new GameText("+3_STR")
             ],
             "x": 48,
             "y": 82,
@@ -20,10 +21,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(1, <StarSignModel>{
             "index": 1,
-            "name": "Flexo Bendo",
+            "name": new GameText("Flexo_Bendo"),
             "bonuses": [
-                "+2% Movement Speed",
-                "+3 AGI"
+                new GameText("+2%_Movement_Speed"),
+                new GameText("+3_AGI")
             ],
             "x": 177,
             "y": 114,
@@ -32,10 +33,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(2, <StarSignModel>{
             "index": 2,
-            "name": "The Book Worm",
+            "name": new GameText("The_Book_Worm"),
             "bonuses": [
-                "+1% Class EXP Gain",
-                "+3 WIS"
+                new GameText("+1%_Class_EXP_Gain"),
+                new GameText("+3_WIS")
             ],
             "x": 56,
             "y": 162,
@@ -44,10 +45,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(3, <StarSignModel>{
             "index": 3,
-            "name": "The Fuzzy Dice",
+            "name": new GameText("The_Fuzzy_Dice"),
             "bonuses": [
-                "+3 Talent Points",
-                "+3 LUK"
+                new GameText("+3_Talent_Points"),
+                new GameText("+3_LUK")
             ],
             "x": 135,
             "y": 161,
@@ -56,10 +57,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(4, <StarSignModel>{
             "index": 4,
-            "name": "Dwarfo Beardus",
+            "name": new GameText("Dwarfo_Beardus"),
             "bonuses": [
-                "+5% Mining Efficency",
-                "+20% Multi-Ore Chance"
+                new GameText("+5%_Mining_Efficency"),
+                new GameText("+20%_Multi-Ore_Chance")
             ],
             "x": 289,
             "y": 155,
@@ -68,10 +69,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(5, <StarSignModel>{
             "index": 5,
-            "name": "Hipster Logger",
+            "name": new GameText("Hipster_Logger"),
             "bonuses": [
-                "+5% Chop Efficiency",
-                "+20% Multi-Log Chance"
+                new GameText("+5%_Chop_Efficiency"),
+                new GameText("+20%_Multi-Log_Chance")
             ],
             "x": 413,
             "y": 104,
@@ -80,10 +81,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(6, <StarSignModel>{
             "index": 6,
-            "name": "Pie Seas",
+            "name": new GameText("Pie_Seas"),
             "bonuses": [
-                "+5% Fishin Efficency",
-                "+20% Multi-Fish Odds"
+                new GameText("+5%_Fishin_Efficency"),
+                new GameText("+20%_Multi-Fish_Odds")
             ],
             "x": 386,
             "y": 185,
@@ -92,10 +93,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(7, <StarSignModel>{
             "index": 7,
-            "name": "Shoe Fly",
+            "name": new GameText("Shoe_Fly"),
             "bonuses": [
-                "+5% Catch Efficiency",
-                "+20% Multi-Bug Chance"
+                new GameText("+5%_Catch_Efficiency"),
+                new GameText("+20%_Multi-Bug_Chance")
             ],
             "x": 465,
             "y": 160,
@@ -104,10 +105,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(8, <StarSignModel>{
             "index": 8,
-            "name": "Blue Hedgehog",
+            "name": new GameText("Blue_Hedgehog"),
             "bonuses": [
-                "+4% Movement Speed",
-                "+0.0001% Ring Drop"
+                new GameText("+4%_Movement_Speed"),
+                new GameText("+0.0001%_Ring_Drop")
             ],
             "x": 749,
             "y": 302,
@@ -116,11 +117,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(9, <StarSignModel>{
             "index": 9,
-            "name": "Gum Drop",
+            "name": new GameText("Gum_Drop"),
             "bonuses": [
-                "+15% to get a Time",
-                "Candy when claiming",
-                "8+ Hour AFK gains"
+                new GameText("+15%_to_get_a_Time"),
+                new GameText("Candy_when_claiming"),
+                new GameText("8+_Hour_AFK_gains")
             ],
             "x": 556,
             "y": 379,
@@ -129,10 +130,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(10, <StarSignModel>{
             "index": 10,
-            "name": "Activelius",
+            "name": new GameText("Activelius"),
             "bonuses": [
-                "+15% Class EXP when",
-                "fighting actively"
+                new GameText("+15%_Class_EXP_when"),
+                new GameText("fighting_actively")
             ],
             "x": 642,
             "y": 276,
@@ -141,9 +142,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(11, <StarSignModel>{
             "index": 11,
-            "name": "Pack Mule",
+            "name": new GameText("Pack_Mule"),
             "bonuses": [
-                "+10% Carry Cap"
+                new GameText("+10%_Carry_Cap")
             ],
             "x": 539,
             "y": 132,
@@ -152,10 +153,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(12, <StarSignModel>{
             "index": 12,
-            "name": "Ned Kelly",
+            "name": new GameText("Ned_Kelly"),
             "bonuses": [
-                "+6% Defence",
-                "+2 Weapon Power"
+                new GameText("+6%_Defence"),
+                new GameText("+2_Weapon_Power")
             ],
             "x": 873,
             "y": 376,
@@ -164,11 +165,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(13, <StarSignModel>{
             "index": 13,
-            "name": "Robinhood",
+            "name": new GameText("Robinhood"),
             "bonuses": [
-                "+4% Accuracy",
-                "+2% Movement Speed",
-                "+1 Cant Trade GME"
+                new GameText("+4%_Accuracy"),
+                new GameText("+2%_Movement_Speed"),
+                new GameText("+1_Cant_Trade_GME")
             ],
             "x": 867,
             "y": 266,
@@ -177,9 +178,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(14, <StarSignModel>{
             "index": 14,
-            "name": "Pirate Booty",
+            "name": new GameText("Pirate_Booty"),
             "bonuses": [
-                "+5% Drop Rate"
+                new GameText("+5%_Drop_Rate")
             ],
             "x": 655,
             "y": 190,
@@ -188,9 +189,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(15, <StarSignModel>{
             "index": 15,
-            "name": "Muscle Man",
+            "name": new GameText("Muscle_Man"),
             "bonuses": [
-                "+8 STR"
+                new GameText("+8_STR")
             ],
             "x": 652,
             "y": 72,
@@ -199,9 +200,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(16, <StarSignModel>{
             "index": 16,
-            "name": "Fast Frog",
+            "name": new GameText("Fast_Frog"),
             "bonuses": [
-                "+8 AGI"
+                new GameText("+8_AGI")
             ],
             "x": 746,
             "y": 104,
@@ -210,9 +211,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(17, <StarSignModel>{
             "index": 17,
-            "name": "Smart Stooge",
+            "name": new GameText("Smart_Stooge"),
             "bonuses": [
-                "+8 WIS"
+                new GameText("+8_WIS")
             ],
             "x": 835,
             "y": 69,
@@ -221,9 +222,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(18, <StarSignModel>{
             "index": 18,
-            "name": "Lucky Larry",
+            "name": new GameText("Lucky_Larry"),
             "bonuses": [
-                "+8 LUK"
+                new GameText("+8_LUK")
             ],
             "x": 877,
             "y": 143,
@@ -232,9 +233,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(19, <StarSignModel>{
             "index": 19,
-            "name": "Silly Snoozer",
+            "name": new GameText("Silly_Snoozer"),
             "bonuses": [
-                "+2% Fight AFK Gain"
+                new GameText("+2%_Fight_AFK_Gain")
             ],
             "x": 371,
             "y": 362,
@@ -243,9 +244,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(20, <StarSignModel>{
             "index": 20,
-            "name": "The Big Comatose",
+            "name": new GameText("The_Big_Comatose"),
             "bonuses": [
-                "+2% Skill AFK Gain"
+                new GameText("+2%_Skill_AFK_Gain")
             ],
             "x": 375,
             "y": 243,
@@ -254,9 +255,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(21, <StarSignModel>{
             "index": 21,
-            "name": "Miniature Game",
+            "name": new GameText("Miniature_Game"),
             "bonuses": [
-                "+30% minigame reward"
+                new GameText("+30%_minigame_reward")
             ],
             "x": 322,
             "y": 76,
@@ -265,11 +266,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(22, <StarSignModel>{
             "index": 22,
-            "name": "Mount Eaterest",
+            "name": new GameText("Mount_Eaterest"),
             "bonuses": [
-                "+10% chance to not",
-                "consume food",
-                "+15% All Food Effect"
+                new GameText("+10%_chance_to_not"),
+                new GameText("consume_food"),
+                new GameText("+15%_All_Food_Effect")
             ],
             "x": 498,
             "y": 288,
@@ -278,10 +279,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(23, <StarSignModel>{
             "index": 23,
-            "name": "Bob Build Guy",
+            "name": new GameText("Bob_Build_Guy"),
             "bonuses": [
-                "+10% Speed in Town",
-                "Skills"
+                new GameText("+10%_Speed_in_Town"),
+                new GameText("Skills")
             ],
             "x": 563,
             "y": 200,
@@ -290,9 +291,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(24, <StarSignModel>{
             "index": 24,
-            "name": "The Big Brain",
+            "name": new GameText("The_Big_Brain"),
             "bonuses": [
-                "+3% Class EXP gain"
+                new GameText("+3%_Class_EXP_gain")
             ],
             "x": 146,
             "y": 374,
@@ -301,11 +302,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(25, <StarSignModel>{
             "index": 25,
-            "name": "The OG Skiller",
+            "name": new GameText("The_OG_Skiller"),
             "bonuses": [
-                "+5% Carry Cap",
-                "+1% Skill AFK gain",
-                "+2% All Skill Prowess"
+                new GameText("+5%_Carry_Cap"),
+                new GameText("+1%_Skill_AFK_gain"),
+                new GameText("+2%_All_Skill_Prowess")
             ],
             "x": 163,
             "y": 326,
@@ -314,9 +315,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(26, <StarSignModel>{
             "index": 26,
-            "name": "Grim Reaper",
+            "name": new GameText("Grim_Reaper"),
             "bonuses": [
-                "+2% Mob Respawn rate"
+                new GameText("+2%_Mob_Respawn_rate")
             ],
             "x": 261,
             "y": 276,
@@ -325,10 +326,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(27, <StarSignModel>{
             "index": 27,
-            "name": "The Fallen Titan",
+            "name": new GameText("The_Fallen_Titan"),
             "bonuses": [
-                "+3% Boss Damage",
-                "+4% Crit Chance"
+                new GameText("+3%_Boss_Damage"),
+                new GameText("+4%_Crit_Chance")
             ],
             "x": 780,
             "y": 248,
@@ -337,11 +338,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(28, <StarSignModel>{
             "index": 28,
-            "name": "The Forsaken",
+            "name": new GameText("The_Forsaken"),
             "bonuses": [
-                "-80% Total HP",
-                "-50% Defence",
-                "+6% Fight AFK Gain"
+                new GameText("-80%_Total_HP"),
+                new GameText("-50%_Defence"),
+                new GameText("+6%_Fight_AFK_Gain")
             ],
             "x": 223,
             "y": 200,
@@ -350,10 +351,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(29, <StarSignModel>{
             "index": 29,
-            "name": "Mr No Sleep",
+            "name": new GameText("Mr_No_Sleep"),
             "bonuses": [
-                "-6% AFK Gain",
-                "+30% Carry Cap"
+                new GameText("-6%_AFK_Gain"),
+                new GameText("+30%_Carry_Cap")
             ],
             "x": 67,
             "y": 266,
@@ -362,9 +363,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(30, <StarSignModel>{
             "index": 30,
-            "name": "Sir Savvy",
+            "name": new GameText("Sir_Savvy"),
             "bonuses": [
-                "+3% Skill EXP gain"
+                new GameText("+3%_Skill_EXP_gain")
             ],
             "x": 441,
             "y": 342,
@@ -373,9 +374,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(31, <StarSignModel>{
             "index": 31,
-            "name": "All Rounder",
+            "name": new GameText("All_Rounder"),
             "bonuses": [
-                "+4 All Stats"
+                new GameText("+4_All_Stats")
             ],
             "x": 738,
             "y": 178,
@@ -384,11 +385,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(32, <StarSignModel>{
             "index": 32,
-            "name": "Fatty Doodoo",
+            "name": new GameText("Fatty_Doodoo"),
             "bonuses": [
-                "-3% Movement Speed",
-                "+5% Defence",
-                "+2% Total Damage"
+                new GameText("-3%_Movement_Speed"),
+                new GameText("+5%_Defence"),
+                new GameText("+2%_Total_Damage")
             ],
             "x": 818,
             "y": 206,
@@ -397,11 +398,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(33, <StarSignModel>{
             "index": 33,
-            "name": "Chronus Cosmos",
+            "name": new GameText("Chronus_Cosmos"),
             "bonuses": [
-                "All characters can",
-                "now align with 2",
-                "Star Signs at once"
+                new GameText("All_characters_can"),
+                new GameText("now_align_with_2"),
+                new GameText("Star_Signs_at_once")
             ],
             "x": 707,
             "y": 356,
@@ -410,10 +411,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(34, <StarSignModel>{
             "index": 34,
-            "name": "All Rounderi",
+            "name": new GameText("All_Rounderi"),
             "bonuses": [
-                "+1% All Stat",
-                "i.e. STR/AGI/WIS/LUK"
+                new GameText("+1%_All_Stat"),
+                new GameText("i.e._STR/AGI/WIS/LUK")
             ],
             "x": 445,
             "y": 384,
@@ -422,9 +423,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(35, <StarSignModel>{
             "index": 35,
-            "name": "Centaurii",
+            "name": new GameText("Centaurii"),
             "bonuses": [
-                "+10% Accuracy"
+                new GameText("+10%_Accuracy")
             ],
             "x": 258,
             "y": 374,
@@ -433,9 +434,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(36, <StarSignModel>{
             "index": 36,
-            "name": "Murmollio",
+            "name": new GameText("Murmollio"),
             "bonuses": [
-                "+10% Defence"
+                new GameText("+10%_Defence")
             ],
             "x": 129,
             "y": 307,
@@ -444,9 +445,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(37, <StarSignModel>{
             "index": 37,
-            "name": "Strandissi",
+            "name": new GameText("Strandissi"),
             "bonuses": [
-                "+3% STR"
+                new GameText("+3%_STR")
             ],
             "x": 71,
             "y": 220,
@@ -455,9 +456,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(38, <StarSignModel>{
             "index": 38,
-            "name": "Agitagi",
+            "name": new GameText("Agitagi"),
             "bonuses": [
-                "+3% AGI"
+                new GameText("+3%_AGI")
             ],
             "x": 50,
             "y": 93,
@@ -466,9 +467,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(39, <StarSignModel>{
             "index": 39,
-            "name": "Wispommo",
+            "name": new GameText("Wispommo"),
             "bonuses": [
-                "+3% WIS"
+                new GameText("+3%_WIS")
             ],
             "x": 97,
             "y": 136,
@@ -477,9 +478,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(40, <StarSignModel>{
             "index": 40,
-            "name": "Lukiris",
+            "name": new GameText("Lukiris"),
             "bonuses": [
-                "+3% LUK"
+                new GameText("+3%_LUK")
             ],
             "x": 121,
             "y": 89,
@@ -488,10 +489,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(41, <StarSignModel>{
             "index": 41,
-            "name": "Pokaminni",
+            "name": new GameText("Pokaminni"),
             "bonuses": [
-                "+15% Card Drop",
-                "(Outside of Dungeons)"
+                new GameText("+15%_Card_Drop"),
+                new GameText("(Outside_of_Dungeons)")
             ],
             "x": 213,
             "y": 82,
@@ -500,9 +501,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(42, <StarSignModel>{
             "index": 42,
-            "name": "Gor Bowzor",
+            "name": new GameText("Gor_Bowzor"),
             "bonuses": [
-                "+12% Boss Damage"
+                new GameText("+12%_Boss_Damage")
             ],
             "x": 582,
             "y": 58,
@@ -511,11 +512,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(43, <StarSignModel>{
             "index": 43,
-            "name": "Hydron Cosmos",
+            "name": new GameText("Hydron_Cosmos"),
             "bonuses": [
-                "All characters can",
-                "now align with 3",
-                "Star Signs at once"
+                new GameText("All_characters_can"),
+                new GameText("now_align_with_3"),
+                new GameText("Star_Signs_at_once")
             ],
             "x": 748,
             "y": 70,
@@ -524,10 +525,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(44, <StarSignModel>{
             "index": 44,
-            "name": "Trapezoidburg",
+            "name": new GameText("Trapezoidburg"),
             "bonuses": [
-                "+20% Critters/Trap",
-                "+10% Trap Efficiency"
+                new GameText("+20%_Critters/Trap"),
+                new GameText("+10%_Trap_Efficiency")
             ],
             "x": 868,
             "y": 94,
@@ -536,9 +537,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(45, <StarSignModel>{
             "index": 45,
-            "name": "Sawsaw Salala",
+            "name": new GameText("Sawsaw_Salala"),
             "bonuses": [
-                "+25% Construct Exp"
+                new GameText("+25%_Construct_Exp")
             ],
             "x": 818,
             "y": 140,
@@ -547,10 +548,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(46, <StarSignModel>{
             "index": 46,
-            "name": "Preys Bea",
+            "name": new GameText("Preys_Bea"),
             "bonuses": [
-                "+15% Worship Efficiency",
-                "+15% Worship EXP"
+                new GameText("+15%_Worship_Efficiency"),
+                new GameText("+15%_Worship_EXP")
             ],
             "x": 879,
             "y": 190,
@@ -559,9 +560,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(47, <StarSignModel>{
             "index": 47,
-            "name": "Cullingo",
+            "name": new GameText("Cullingo"),
             "bonuses": [
-                "+15% Total Multikill"
+                new GameText("+15%_Total_Multikill")
             ],
             "x": 835,
             "y": 231,
@@ -570,11 +571,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(48, <StarSignModel>{
             "index": 48,
-            "name": "Gum Drop Major",
+            "name": new GameText("Gum_Drop_Major"),
             "bonuses": [
-                "+40% to get a Time",
-                "Candy when claiming",
-                "40+ Hour AFK gains"
+                new GameText("+40%_to_get_a_Time"),
+                new GameText("Candy_when_claiming"),
+                new GameText("40+_Hour_AFK_gains")
             ],
             "x": 834,
             "y": 367,
@@ -583,10 +584,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(49, <StarSignModel>{
             "index": 49,
-            "name": "Grim Reaper Major",
+            "name": new GameText("Grim_Reaper_Major"),
             "bonuses": [
-                "+4% Mob Respawn rate",
-                "(If Lv&60)"
+                new GameText("+4%_Mob_Respawn_rate"),
+                new GameText("(If_Lv&60)")
             ],
             "x": 805,
             "y": 322,
@@ -595,10 +596,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(50, <StarSignModel>{
             "index": 50,
-            "name": "Sir Savvy Major",
+            "name": new GameText("Sir_Savvy_Major"),
             "bonuses": [
-                "+6% Skill EXP gain",
-                "(If Lv&70)"
+                new GameText("+6%_Skill_EXP_gain"),
+                new GameText("(If_Lv&70)")
             ],
             "x": 709,
             "y": 343,
@@ -607,10 +608,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(51, <StarSignModel>{
             "index": 51,
-            "name": "The Bulwark",
+            "name": new GameText("The_Bulwark"),
             "bonuses": [
-                "+20% Total Damage",
-                "-12% Movement Speed"
+                new GameText("+20%_Total_Damage"),
+                new GameText("-12%_Movement_Speed")
             ],
             "x": 529,
             "y": 334,
@@ -619,10 +620,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(52, <StarSignModel>{
             "index": 52,
-            "name": "Big Brain Major",
+            "name": new GameText("Big_Brain_Major"),
             "bonuses": [
-                "+6% Class EXP gain",
-                "(If Lv&80)"
+                new GameText("+6%_Class_EXP_gain"),
+                new GameText("(If_Lv&80)")
             ],
             "x": 287,
             "y": 286,
@@ -631,9 +632,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(53, <StarSignModel>{
             "index": 53,
-            "name": "The Fiesty",
+            "name": new GameText("The_Fiesty"),
             "bonuses": [
-                "+6% Total Damage"
+                new GameText("+6%_Total_Damage")
             ],
             "x": 217,
             "y": 238,
@@ -642,10 +643,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(54, <StarSignModel>{
             "index": 54,
-            "name": "The Overachiever",
+            "name": new GameText("The_Overachiever"),
             "bonuses": [
-                "+15% Total Damage",
-                "-7% Fight AFK Gain"
+                new GameText("+15%_Total_Damage"),
+                new GameText("-7%_Fight_AFK_Gain")
             ],
             "x": 159,
             "y": 177,
@@ -654,10 +655,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(55, <StarSignModel>{
             "index": 55,
-            "name": "Comatose Major",
+            "name": new GameText("Comatose_Major"),
             "bonuses": [
-                "+4% Skill AFK Gain",
-                "(If Lv&90)"
+                new GameText("+4%_Skill_AFK_Gain"),
+                new GameText("(If_Lv&90)")
             ],
             "x": 212,
             "y": 155,
@@ -666,10 +667,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(56, <StarSignModel>{
             "index": 56,
-            "name": "S. Snoozer Major",
+            "name": new GameText("S._Snoozer_Major"),
             "bonuses": [
-                "+4% Fight AFK Gain",
-                "(If Lv&100)"
+                new GameText("+4%_Fight_AFK_Gain"),
+                new GameText("(If_Lv&100)")
             ],
             "x": 347,
             "y": 105,
@@ -678,10 +679,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(57, <StarSignModel>{
             "index": 57,
-            "name": "Breedabilli",
+            "name": new GameText("Breedabilli"),
             "bonuses": [
-                "+35% Breedable Spd",
-                "+15% Shiny Mob LV spd"
+                new GameText("+35%_Breedable_Spd"),
+                new GameText("+15%_Shiny_Mob_LV_spd")
             ],
             "x": 623,
             "y": 135,
@@ -690,10 +691,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(58, <StarSignModel>{
             "index": 58,
-            "name": "Gordonius Major",
+            "name": new GameText("Gordonius_Major"),
             "bonuses": [
-                "+15% Cooking SPD",
-                "(Multiplicative!)"
+                new GameText("+15%_Cooking_SPD"),
+                new GameText("(Multiplicative!)")
             ],
             "x": 721,
             "y": 214,
@@ -702,10 +703,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(59, <StarSignModel>{
             "index": 59,
-            "name": "Power Bowower",
+            "name": new GameText("Power_Bowower"),
             "bonuses": [
-                "+30% Mob DMG for",
-                "Breeding Skill"
+                new GameText("+30%_Mob_DMG_for"),
+                new GameText("Breeding_Skill")
             ],
             "x": 748,
             "y": 271,
@@ -714,9 +715,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(60, <StarSignModel>{
             "index": 60,
-            "name": "Scienscion",
+            "name": new GameText("Scienscion"),
             "bonuses": [
-                "+20% Lab EXP Gain"
+                new GameText("+20%_Lab_EXP_Gain")
             ],
             "x": 685,
             "y": 297,
@@ -725,11 +726,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(61, <StarSignModel>{
             "index": 61,
-            "name": "Artifosho",
+            "name": new GameText("Artifosho"),
             "bonuses": [
-                "+15% Artifact Find",
-                "Chance",
-                "(Multiplicative)"
+                new GameText("+15%_Artifact_Find"),
+                new GameText("Chance"),
+                new GameText("(Multiplicative)")
             ],
             "x": 523,
             "y": 285,
@@ -738,9 +739,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(62, <StarSignModel>{
             "index": 62,
-            "name": "Divividov",
+            "name": new GameText("Divividov"),
             "bonuses": [
-                "+30% Divinity EXP"
+                new GameText("+30%_Divinity_EXP")
             ],
             "x": 349,
             "y": 208,
@@ -749,9 +750,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(63, <StarSignModel>{
             "index": 63,
-            "name": "C. Shanti Minor",
+            "name": new GameText("C._Shanti_Minor"),
             "bonuses": [
-                "+20% Sailing SPD"
+                new GameText("+20%_Sailing_SPD")
             ],
             "x": 443,
             "y": 173,
@@ -760,9 +761,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(64, <StarSignModel>{
             "index": 64,
-            "name": "Muscle Magnus",
+            "name": new GameText("Muscle_Magnus"),
             "bonuses": [
-                "+50 STR"
+                new GameText("+50_STR")
             ],
             "x": 459,
             "y": 392,
@@ -771,10 +772,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(65, <StarSignModel>{
             "index": 65,
-            "name": "Cropiovo Minor",
+            "name": new GameText("Cropiovo_Minor"),
             "bonuses": [
-                "+3% Crop Evo",
-                "chance per Farming LV"
+                new GameText("+3%_Crop_Evo"),
+                new GameText("chance_per_Farming_LV")
             ],
             "x": 347,
             "y": 338,
@@ -783,9 +784,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(66, <StarSignModel>{
             "index": 66,
-            "name": "Fabarmi",
+            "name": new GameText("Fabarmi"),
             "bonuses": [
-                "+20% Farming EXP"
+                new GameText("+20%_Farming_EXP")
             ],
             "x": 308,
             "y": 364,
@@ -794,9 +795,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(67, <StarSignModel>{
             "index": 67,
-            "name": "O.G. Signalais",
+            "name": new GameText("O.G._Signalais"),
             "bonuses": [
-                "+15% OG Chance"
+                new GameText("+15%_OG_Chance")
             ],
             "x": 183,
             "y": 353,
@@ -805,9 +806,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(68, <StarSignModel>{
             "index": 68,
-            "name": "Lightspeed Frog",
+            "name": new GameText("Lightspeed_Frog"),
             "bonuses": [
-                "+50 AGI"
+                new GameText("+50_AGI")
             ],
             "x": 127,
             "y": 292,
@@ -816,10 +817,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(69, <StarSignModel>{
             "index": 69,
-            "name": "Beanbie Major",
+            "name": new GameText("Beanbie_Major"),
             "bonuses": [
-                "+20% Golden Food",
-                "bonuses"
+                new GameText("+20%_Golden_Food"),
+                new GameText("bonuses")
             ],
             "x": 145,
             "y": 233,
@@ -828,9 +829,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(70, <StarSignModel>{
             "index": 70,
-            "name": "Damarian Major",
+            "name": new GameText("Damarian_Major"),
             "bonuses": [
-                "+25% Total Damage"
+                new GameText("+25%_Total_Damage")
             ],
             "x": 26,
             "y": 180,
@@ -839,9 +840,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(71, <StarSignModel>{
             "index": 71,
-            "name": "Lotto Larrinald",
+            "name": new GameText("Lotto_Larrinald"),
             "bonuses": [
-                "+50 LUK"
+                new GameText("+50_LUK")
             ],
             "x": 109,
             "y": 107,
@@ -850,9 +851,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(72, <StarSignModel>{
             "index": 72,
-            "name": "Intellostooge",
+            "name": new GameText("Intellostooge"),
             "bonuses": [
-                "+50 WIS"
+                new GameText("+50_WIS")
             ],
             "x": 190,
             "y": 194,
@@ -861,10 +862,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(73, <StarSignModel>{
             "index": 73,
-            "name": "S. Tealio",
+            "name": new GameText("S._Tealio"),
             "bonuses": [
-                "+12% Ninja Twin",
-                "Stealth"
+                new GameText("+12%_Ninja_Twin"),
+                new GameText("Stealth")
             ],
             "x": 250,
             "y": 322,
@@ -873,9 +874,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(74, <StarSignModel>{
             "index": 74,
-            "name": "Sneekee E. X.",
+            "name": new GameText("Sneekee_E._X."),
             "bonuses": [
-                "+15% Sneaking EXP"
+                new GameText("+15%_Sneaking_EXP")
             ],
             "x": 293,
             "y": 269,
@@ -884,10 +885,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(75, <StarSignModel>{
             "index": 75,
-            "name": "Jadaciussi",
+            "name": new GameText("Jadaciussi"),
             "bonuses": [
-                "+10% Jade Gain",
-                "(Multiplicative!)"
+                new GameText("+10%_Jade_Gain"),
+                new GameText("(Multiplicative!)")
             ],
             "x": 385,
             "y": 233,
@@ -896,9 +897,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(76, <StarSignModel>{
             "index": 76,
-            "name": "Druipi Major",
+            "name": new GameText("Druipi_Major"),
             "bonuses": [
-                "+12% Drop Rate"
+                new GameText("+12%_Drop_Rate")
             ],
             "x": 283,
             "y": 207,
@@ -907,9 +908,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(77, <StarSignModel>{
             "index": 77,
-            "name": "Sumo Magno",
+            "name": new GameText("Sumo_Magno"),
             "bonuses": [
-                "+20% Summoning EXP"
+                new GameText("+20%_Summoning_EXP")
             ],
             "x": 227,
             "y": 137,
@@ -918,9 +919,9 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(78, <StarSignModel>{
             "index": 78,
-            "name": "Killian Maximus",
+            "name": new GameText("Killian_Maximus"),
             "bonuses": [
-                "+3% Multikill Per Tier"
+                new GameText("+3%_Multikill_Per_Tier")
             ],
             "x": 305,
             "y": 87,
@@ -929,11 +930,11 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(79, <StarSignModel>{
             "index": 79,
-            "name": "Seraph Cosmos",
+            "name": new GameText("Seraph_Cosmos"),
             "bonuses": [
-                "All characters now get",
-                "1.10x Star Sign bonuses",
-                "per 20 Summoning LV"
+                new GameText("All_characters_now_get"),
+                new GameText("1.10x_Star_Sign_bonuses"),
+                new GameText("per_20_Summoning_LV")
             ],
             "x": 474,
             "y": 188,
@@ -942,10 +943,10 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(80, <StarSignModel>{
             "index": 80,
-            "name": "Glimmer of Beyond",
+            "name": new GameText("Glimmer_of_Beyond"),
             "bonuses": [
-                "This star sign is",
-                "unreachable for now..."
+                new GameText("This_star_sign_is"),
+                new GameText("unreachable_for_now...")
             ],
             "x": 679,
             "y": 344,
@@ -954,7 +955,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(81, <StarSignModel>{
             "index": 81,
-            "name": "Fillerz48",
+            "name": new GameText("Fillerz48"),
             "bonuses": [],
             "x": 859,
             "y": 386,
@@ -963,7 +964,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(82, <StarSignModel>{
             "index": 82,
-            "name": "Fillerz49",
+            "name": new GameText("Fillerz49"),
             "bonuses": [],
             "x": 891,
             "y": 290,
@@ -972,7 +973,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(83, <StarSignModel>{
             "index": 83,
-            "name": "Fillerz50",
+            "name": new GameText("Fillerz50"),
             "bonuses": [],
             "x": 813,
             "y": 321,
@@ -981,7 +982,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(84, <StarSignModel>{
             "index": 84,
-            "name": "Fillerz51",
+            "name": new GameText("Fillerz51"),
             "bonuses": [],
             "x": 749,
             "y": 276,
@@ -990,7 +991,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(85, <StarSignModel>{
             "index": 85,
-            "name": "Fillerz52",
+            "name": new GameText("Fillerz52"),
             "bonuses": [],
             "x": 855,
             "y": 234,
@@ -999,7 +1000,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(86, <StarSignModel>{
             "index": 86,
-            "name": "Fillerz53",
+            "name": new GameText("Fillerz53"),
             "bonuses": [],
             "x": 898,
             "y": 133,
@@ -1008,7 +1009,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(87, <StarSignModel>{
             "index": 87,
-            "name": "Fillerz54",
+            "name": new GameText("Fillerz54"),
             "bonuses": [],
             "x": 879,
             "y": 77,
@@ -1017,7 +1018,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(88, <StarSignModel>{
             "index": 88,
-            "name": "Fillerz55",
+            "name": new GameText("Fillerz55"),
             "bonuses": [],
             "x": 813,
             "y": 108,
@@ -1026,7 +1027,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(89, <StarSignModel>{
             "index": 89,
-            "name": "Fillerz56",
+            "name": new GameText("Fillerz56"),
             "bonuses": [],
             "x": 751,
             "y": 79,
@@ -1035,7 +1036,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(90, <StarSignModel>{
             "index": 90,
-            "name": "Fillerz57",
+            "name": new GameText("Fillerz57"),
             "bonuses": [],
             "x": 709,
             "y": 160,
@@ -1044,7 +1045,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(91, <StarSignModel>{
             "index": 91,
-            "name": "Fillerz58",
+            "name": new GameText("Fillerz58"),
             "bonuses": [],
             "x": 657,
             "y": 104,
@@ -1053,7 +1054,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(92, <StarSignModel>{
             "index": 92,
-            "name": "Fillerz59",
+            "name": new GameText("Fillerz59"),
             "bonuses": [],
             "x": 701,
             "y": 235,
@@ -1062,7 +1063,7 @@ export const initStarSignRepo = () => {
         }),
         new StarSignBase(93, <StarSignModel>{
             "index": 93,
-            "name": "Fillerz32",
+            "name": new GameText("Fillerz32"),
             "bonuses": [],
             "x": 618,
             "y": 247,

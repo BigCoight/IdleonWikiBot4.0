@@ -1,11 +1,13 @@
+import { GameText } from './gameText';
+
 export interface NinjaUpgradeModel {
     screenX: number,
     screenY: number,
     width: number,
     height: number,
-    name: string,
+    name: GameText,
     bonusPerLevel?: number,
-    bonus: string,
+    bonus: GameText,
     costBase: number,
     costExponent: number,
     unlockId: number,

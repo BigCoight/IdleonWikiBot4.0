@@ -6,10 +6,13 @@ export enum SourceKindEnum {
     GemShop = "GemShop",
     FlurboShop = "FlurboShop",
     SkullShop = "SkullShop",
+    WeeklyShop = "WeeklyShop",
+    Bundle = "Bundle",
     Refinery = "Refinery",
     Quest = "Quest",
     PostOffice = "PostOffice",
     TaskUnlock = "TaskUnlock",
     Keychain = "Keychain",
+    Code = "Code",
     Custom = "Custom"
 }

@@ -6,10 +6,9 @@
       "world": "Blunder Hills",
       "location": "Rats Nest",
       "kind": "",
-      "birthWeight": 1.31,
-      "starSign": "Leo",
-      "mothersMaidenName": "Perez",
-      "rolled": false
+      "birthWeight": 6.67,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Linde"
     },
     "dialogue": [
       {
@@ -230,6 +229,9 @@
           {"item": "Experience0", "quantity": 30000, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "SewerB", "name": "Rats Nest", "evidence": "both"}
     ]
   },
   "Secretkeeper": {
@@ -239,10 +241,9 @@
       "world": "",
       "location": "Tutorial",
       "kind": "Secret",
-      "birthWeight": 1.57,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Rodriguez",
-      "rolled": false
+      "birthWeight": 9.93,
+      "starSign": "Libra",
+      "mothersMaidenName": "Sweeney"
     },
     "dialogue": [
       {
@@ -325,20 +326,15 @@
           {"item": "COIN", "quantity": 1337, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "TutorialA", "name": "TutorialA", "evidence": "actor"}
     ]
   },
   "Game Message": {
     "internalName": "Game_Message",
     "name": "Game Message",
-    "head": {
-      "world": "",
-      "location": "",
-      "kind": "",
-      "birthWeight": 1.01,
-      "starSign": "Aries",
-      "mothersMaidenName": "Vanderpoel",
-      "rolled": false
-    },
+    "head": null,
     "dialogue": [
       {
         "index": 0,
@@ -351,20 +347,13 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": []
   },
   "Unmade Character": {
     "internalName": "Unmade_Character",
     "name": "Unmade Character",
-    "head": {
-      "world": "",
-      "location": "",
-      "kind": "",
-      "birthWeight": 1.37,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Reardon",
-      "rolled": false
-    },
+    "head": null,
     "dialogue": [
       {
         "index": 0,
@@ -477,7 +466,8 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": []
   },
   "Sprout": {
     "internalName": "Sprout",
@@ -486,10 +476,9 @@
       "world": "Blunder Hills",
       "location": "The Base Of The Bark",
       "kind": "",
-      "birthWeight": 4.51,
-      "starSign": "Virgo",
-      "mothersMaidenName": "Gonzalez",
-      "rolled": false
+      "birthWeight": 4.37,
+      "starSign": "Pisces",
+      "mothersMaidenName": "Rogers"
     },
     "dialogue": [
       {
@@ -732,6 +721,10 @@
           {"item": "Experience3", "quantity": 5000, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "TreeInteriorA", "name": "The Base Of The Bark", "evidence": "both"},
+      {"internalName": "TreeInteriorB", "name": "Hollowed Trunk", "evidence": "actor"}
     ]
   },
   "Town Marble": {
@@ -741,10 +734,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "",
-      "birthWeight": 7.1,
+      "birthWeight": 4.82,
       "starSign": "Taurus",
-      "mothersMaidenName": "Wilson",
-      "rolled": false
+      "mothersMaidenName": "Christensen"
     },
     "dialogue": [
       {
@@ -806,6 +798,9 @@
           {"item": "EquipmentStatues1", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandaTown", "name": "Blunder Hills", "evidence": "actor"}
     ]
   },
   "Obol Altar": {
@@ -815,10 +810,9 @@
       "world": "Yum-Yum Desert",
       "location": "Encroaching Forest Villas, YumYum Grotto",
       "kind": "",
-      "birthWeight": 9.07,
+      "birthWeight": 8.54,
       "starSign": "Gemini",
-      "mothersMaidenName": "Bauer",
-      "rolled": true
+      "mothersMaidenName": "Bauer"
     },
     "dialogue": [
       {
@@ -870,6 +864,9 @@
           {"item": "ObolBronzeDamage", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertaTown", "name": "YumYum Grotto", "evidence": "actor"}
     ]
   },
   "Woodsman": {
@@ -879,10 +876,9 @@
       "world": "Blunder Hills",
       "location": "Spore Meadows",
       "kind": "",
-      "birthWeight": 9.32,
-      "starSign": "Leo",
-      "mothersMaidenName": "Thompson",
-      "rolled": false
+      "birthWeight": 4.59,
+      "starSign": "Pisces",
+      "mothersMaidenName": "Sweeney"
     },
     "dialogue": [
       {
@@ -1110,6 +1106,9 @@
           {"item": "Experience3", "quantity": 1000, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandsA", "name": "Spore Meadows", "evidence": "both"}
     ]
   },
   "Scripticus": {
@@ -1119,10 +1118,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "",
-      "birthWeight": 1.54,
-      "starSign": "Pisces",
-      "mothersMaidenName": "Garcia",
-      "rolled": false
+      "birthWeight": 7.05,
+      "starSign": "Libra",
+      "mothersMaidenName": "Rice"
     },
     "dialogue": [
       {
@@ -1980,6 +1978,9 @@
           {"item": "PremiumGem", "quantity": 150, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandaTown", "name": "Blunder Hills", "evidence": "both"}
     ]
   },
   "Krunk": {
@@ -1989,10 +1990,9 @@
       "world": "Blunder Hills",
       "location": "Freefall Caverns",
       "kind": "",
-      "birthWeight": 9.31,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Thomas",
-      "rolled": false
+      "birthWeight": 1.41,
+      "starSign": "Leo",
+      "mothersMaidenName": "Mills"
     },
     "dialogue": [
       {
@@ -2218,6 +2218,9 @@
           {"item": "Experience0", "quantity": 1000, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "MininggB", "name": "Freefall Caverns", "evidence": "both"}
     ]
   },
   "Glumlee": {
@@ -2227,10 +2230,9 @@
       "world": "Blunder Hills",
       "location": "Tunnels Entrance",
       "kind": "",
-      "birthWeight": 6.45,
-      "starSign": "Gemini",
-      "mothersMaidenName": "Thomas",
-      "rolled": false
+      "birthWeight": 8.8,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "Wagle"
     },
     "dialogue": [
       {
@@ -2596,6 +2598,9 @@
           {"item": "Experience1", "quantity": 1000, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "MininggA", "name": "Tunnels Entrance", "evidence": "both"}
     ]
   },
   "Picnic Stowaway": {
@@ -2605,10 +2610,9 @@
       "world": "Blunder Hills",
       "location": "Froggy Fields",
       "kind": "",
-      "birthWeight": 3.7,
-      "starSign": "Libra",
-      "mothersMaidenName": "Jones",
-      "rolled": false
+      "birthWeight": 6.5,
+      "starSign": "Aries",
+      "mothersMaidenName": "Resnick"
     },
     "dialogue": [
       {
@@ -3353,6 +3357,9 @@
           {"item": "Trophy1", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandsB", "name": "Froggy Fields", "evidence": "both"}
     ]
   },
   "Hamish": {
@@ -3362,10 +3369,9 @@
       "world": "Blunder Hills",
       "location": "Froggy Fields",
       "kind": "",
-      "birthWeight": 6.82,
-      "starSign": "Leo",
-      "mothersMaidenName": "Johnson",
-      "rolled": false
+      "birthWeight": 5.02,
+      "starSign": "Libra",
+      "mothersMaidenName": "Irwin"
     },
     "dialogue": [
       {
@@ -3565,6 +3571,9 @@
           {"item": "Experience3", "quantity": 150, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandsB", "name": "Froggy Fields", "evidence": "actor"}
     ]
   },
   "Grasslands Gary": {
@@ -3574,10 +3583,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "",
-      "birthWeight": 1.56,
-      "starSign": "Capricorn",
-      "mothersMaidenName": "Woo",
-      "rolled": false
+      "birthWeight": 9.6,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Hesch"
     },
     "dialogue": [
       {
@@ -3641,7 +3649,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "GrasslandaTown", "name": "Blunder Hills", "evidence": "actor"}
+    ]
   },
   "Mr Pigibank": {
     "internalName": "Mr_Pigibank",
@@ -3650,10 +3661,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "",
-      "birthWeight": 1.09,
-      "starSign": "Cancer",
-      "mothersMaidenName": "Jackson",
-      "rolled": false
+      "birthWeight": 8.75,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "Jones"
     },
     "dialogue": [
       {
@@ -3800,6 +3810,9 @@
           {"item": "Experience0", "quantity": 150, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandaTown", "name": "Blunder Hills", "evidence": "actor"}
     ]
   },
   "Promotheus": {
@@ -3809,10 +3822,9 @@
       "world": "Blunder Hills",
       "location": "Valley Of The Beans",
       "kind": "",
-      "birthWeight": 2.29,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Lopez",
-      "rolled": false
+      "birthWeight": 1.41,
+      "starSign": "Pisces",
+      "mothersMaidenName": "Woo"
     },
     "dialogue": [
       {
@@ -4156,6 +4168,9 @@
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandsC", "name": "Valley Of The Beans", "evidence": "both"}
     ]
   },
   "Bushlyte": {
@@ -4165,10 +4180,9 @@
       "world": "Blunder Hills",
       "location": "Vegetable Patch",
       "kind": "Secret",
-      "birthWeight": 6.97,
-      "starSign": "Cancer",
-      "mothersMaidenName": "Rodriguez",
-      "rolled": false
+      "birthWeight": 1.34,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "Olson"
     },
     "dialogue": [
       {
@@ -4378,6 +4392,9 @@
           {"item": "COIN", "quantity": 2500, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "JungleC", "name": "Vegetable Patch", "evidence": "both"}
     ]
   },
   "Rocklyte": {
@@ -4387,10 +4404,9 @@
       "world": "Blunder Hills",
       "location": "Froggy Fields",
       "kind": "Secret",
-      "birthWeight": 3.32,
-      "starSign": "Aquarius",
-      "mothersMaidenName": "Ramirez",
-      "rolled": false
+      "birthWeight": 7.25,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Cannon"
     },
     "dialogue": [
       {
@@ -4564,6 +4580,9 @@
           {"item": "Trophy3", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandsB", "name": "Froggy Fields", "evidence": "actor"}
     ]
   },
   "Cactolyte": {
@@ -4573,10 +4592,9 @@
       "world": "Yum-Yum Desert",
       "location": "Djonnuttown",
       "kind": "Secret",
-      "birthWeight": 2.88,
-      "starSign": "Sagittarius",
-      "mothersMaidenName": "Hancock",
-      "rolled": false
+      "birthWeight": 8.09,
+      "starSign": "Virgo",
+      "mothersMaidenName": "Jones"
     },
     "dialogue": [
       {
@@ -4836,6 +4854,9 @@
           {"item": "Trophy13", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertNightD", "name": "Djonnuttown", "evidence": "actor"}
     ]
   },
   "Stiltzcho": {
@@ -4845,10 +4866,9 @@
       "world": "Blunder Hills",
       "location": "Jungle Perimeter",
       "kind": "",
-      "birthWeight": 2.73,
-      "starSign": "Capricorn",
-      "mothersMaidenName": "Wilson",
-      "rolled": false
+      "birthWeight": 1.8,
+      "starSign": "Gemini",
+      "mothersMaidenName": "Moore"
     },
     "dialogue": [
       {
@@ -5327,6 +5347,9 @@
           {"item": "Experience0", "quantity": 4000, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "JungleA", "name": "Jungle Perimeter", "evidence": "both"}
     ]
   },
   "Funguy": {
@@ -5336,10 +5359,9 @@
       "world": "Blunder Hills",
       "location": "Winding Willows",
       "kind": "",
-      "birthWeight": 7.6,
-      "starSign": "Sagittarius",
-      "mothersMaidenName": "Taylor",
-      "rolled": false
+      "birthWeight": 1.71,
+      "starSign": "Leo",
+      "mothersMaidenName": "Darnell"
     },
     "dialogue": [
       {
@@ -5610,6 +5632,9 @@
           {"item": "StoneW6", "quantity": 4, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "JungleB", "name": "Winding Willows", "evidence": "both"}
     ]
   },
   "Tiki Chief": {
@@ -5619,10 +5644,9 @@
       "world": "Blunder Hills",
       "location": "Encroaching Forest Villas",
       "kind": "",
-      "birthWeight": 6.35,
-      "starSign": "Scorpio",
-      "mothersMaidenName": "Taylor",
-      "rolled": false
+      "birthWeight": 9.8,
+      "starSign": "Sagittarius",
+      "mothersMaidenName": "Johnsen"
     },
     "dialogue": [
       {
@@ -5895,6 +5919,10 @@
           {"item": "COIN", "quantity": 5000, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ForestB", "name": "Encroaching Forest Villas", "evidence": "both"},
+      {"internalName": "ForestBOSS", "name": "End Of The Road", "evidence": "main"}
     ]
   },
   "Dog Bone": {
@@ -5902,12 +5930,11 @@
     "name": "Dog Bone",
     "head": {
       "world": "Blunder Hills",
-      "location": "",
+      "location": "Encroaching Forest Villas",
       "kind": "",
       "birthWeight": 9.61,
       "starSign": "Capricorn",
-      "mothersMaidenName": "Fietzer",
-      "rolled": true
+      "mothersMaidenName": "Fietzer"
     },
     "dialogue": [
       {
@@ -6127,6 +6154,9 @@
           {"item": "Key1", "quantity": 5, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ForestB", "name": "Encroaching Forest Villas", "evidence": "actor"}
     ]
   },
   "Builder Bird": {
@@ -6136,10 +6166,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "",
-      "birthWeight": 8.43,
-      "starSign": "Aries",
-      "mothersMaidenName": "Wilson",
-      "rolled": false
+      "birthWeight": 3.23,
+      "starSign": "Sagittarius",
+      "mothersMaidenName": "Ziegler"
     },
     "dialogue": [
       {
@@ -6193,6 +6222,9 @@
           {"item": "ResetCompletedS", "quantity": 3, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandaTown", "name": "Blunder Hills", "evidence": "actor"}
     ]
   },
   "Constructor Crow": {
@@ -6202,10 +6234,9 @@
       "world": "Yum-Yum Desert",
       "location": "YumYum Grotto",
       "kind": "",
-      "birthWeight": -1,
+      "birthWeight": 9.42,
       "starSign": "Aries",
-      "mothersMaidenName": "Zeaser",
-      "rolled": true
+      "mothersMaidenName": "Zeaser"
     },
     "dialogue": [
       {
@@ -6268,6 +6299,9 @@
           {"item": "COIN", "quantity": 250000, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertaTown", "name": "YumYum Grotto", "evidence": "actor"}
     ]
   },
   "Papua Piggea": {
@@ -6277,10 +6311,9 @@
       "world": "Blunder Hills",
       "location": "Tucked Away",
       "kind": "",
-      "birthWeight": 3.74,
-      "starSign": "Gemini",
-      "mothersMaidenName": "Stahl",
-      "rolled": true
+      "birthWeight": 7.37,
+      "starSign": "Leo",
+      "mothersMaidenName": "Stahl"
     },
     "dialogue": [
       {
@@ -6522,6 +6555,9 @@
           {"item": "EquipmentStatues2", "quantity": 8, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ForestC", "name": "Tucked Away", "evidence": "both"}
     ]
   },
   "Desert Davey": {
@@ -6531,10 +6567,9 @@
       "world": "Yum-Yum Desert",
       "location": "YumYum Grotto",
       "kind": "",
-      "birthWeight": 9.09,
-      "starSign": "Cancer",
-      "mothersMaidenName": "Harris",
-      "rolled": false
+      "birthWeight": 5.29,
+      "starSign": "Aries",
+      "mothersMaidenName": "Schuster"
     },
     "dialogue": [
       {
@@ -6630,6 +6665,9 @@
           {"item": "Timecandy1", "quantity": 3, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertaTown", "name": "YumYum Grotto", "evidence": "actor"}
     ]
   },
   "Mutton": {
@@ -6639,10 +6677,9 @@
       "world": "Blunder Hills",
       "location": "Freefall Caverns",
       "kind": "",
-      "birthWeight": 7.84,
-      "starSign": "Virgo",
-      "mothersMaidenName": "Martinez",
-      "rolled": false
+      "birthWeight": 5.76,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Lewis"
     },
     "dialogue": [
       {
@@ -6885,6 +6922,9 @@
           {"item": "StampA26", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "MininggB", "name": "Freefall Caverns", "evidence": "actor"}
     ]
   },
   "Speccius": {
@@ -6894,10 +6934,9 @@
       "world": "Yum-Yum Desert",
       "location": "Dessert Dunes",
       "kind": "",
-      "birthWeight": 5.14,
-      "starSign": "Gemini",
-      "mothersMaidenName": "Williams",
-      "rolled": false
+      "birthWeight": 4.57,
+      "starSign": "Scorpio",
+      "mothersMaidenName": "Jurgenson"
     },
     "dialogue": [
       {
@@ -7124,6 +7163,9 @@
           {"item": "COIN", "quantity": 10000, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertCalmC", "name": "Dessert Dunes", "evidence": "both"}
     ]
   },
   "Fishpaste97": {
@@ -7133,10 +7175,9 @@
       "world": "Yum-Yum Desert",
       "location": "Faraway Piers",
       "kind": "",
-      "birthWeight": 6.75,
-      "starSign": "Pisces",
-      "mothersMaidenName": "Hoffman",
-      "rolled": true
+      "birthWeight": 4.77,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Hoffman"
     },
     "dialogue": [
       {
@@ -7298,6 +7339,9 @@
           {"item": "StampC18", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zFishingB", "name": "Faraway Piers", "evidence": "both"}
     ]
   },
   "Scubidew": {
@@ -7307,10 +7351,9 @@
       "world": "Yum-Yum Desert",
       "location": "Faraway Piers",
       "kind": "",
-      "birthWeight": 1.67,
-      "starSign": "Sagittarius",
-      "mothersMaidenName": "Taylor",
-      "rolled": false
+      "birthWeight": 6.85,
+      "starSign": "Capricorn",
+      "mothersMaidenName": "Kassing"
     },
     "dialogue": [
       {
@@ -7523,6 +7566,9 @@
           {"item": "Experience4", "quantity": 10000, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zFishingB", "name": "Faraway Piers", "evidence": "actor"}
     ]
   },
   "Whattso": {
@@ -7532,10 +7578,9 @@
       "world": "Yum-Yum Desert",
       "location": "Salty Shores",
       "kind": "",
-      "birthWeight": 8.71,
-      "starSign": "Aquarius",
-      "mothersMaidenName": "Gonzalez",
-      "rolled": false
+      "birthWeight": 4.89,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Moore"
     },
     "dialogue": [
       {
@@ -7756,6 +7801,9 @@
           {"item": "Experience4", "quantity": 17500, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zFishingA", "name": "Salty Shores", "evidence": "both"}
     ]
   },
   "Postboy Pablob": {
@@ -7765,10 +7813,9 @@
       "world": "Yum-Yum Desert",
       "location": "YumYum Grotto",
       "kind": "",
-      "birthWeight": 1.2,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Clark",
-      "rolled": false
+      "birthWeight": 8.58,
+      "starSign": "Capricorn",
+      "mothersMaidenName": "Ory"
     },
     "dialogue": [
       {
@@ -7872,6 +7919,9 @@
           {"item": "Timecandy2", "quantity": 5, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertaTown", "name": "YumYum Grotto", "evidence": "actor"}
     ]
   },
   "Bandit Bob": {
@@ -7881,10 +7931,9 @@
       "world": "Yum-Yum Desert",
       "location": "Bandit Bob's Hideout",
       "kind": "",
-      "birthWeight": 5.09,
-      "starSign": "Aries",
-      "mothersMaidenName": "Sanchez",
-      "rolled": false
+      "birthWeight": 9.91,
+      "starSign": "Leo",
+      "mothersMaidenName": "Ingram"
     },
     "dialogue": [
       {
@@ -8206,6 +8255,9 @@
           {"item": "NPCtoken16", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertCavernA", "name": "Bandit Bob's Hideout", "evidence": "both"}
     ]
   },
   "Carpetiem": {
@@ -8215,10 +8267,9 @@
       "world": "Yum-Yum Desert",
       "location": "Slamabam Straightaway",
       "kind": "",
-      "birthWeight": 1.2,
-      "starSign": "Libra",
-      "mothersMaidenName": "Ramirez",
-      "rolled": false
+      "birthWeight": 4.92,
+      "starSign": "Leo",
+      "mothersMaidenName": "Johnson"
     },
     "dialogue": [
       {
@@ -8504,6 +8555,9 @@
           {"item": "Line2", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertMildD", "name": "Slamabam Straightaway", "evidence": "both"}
     ]
   },
   "Djonnut": {
@@ -8513,10 +8567,9 @@
       "world": "Yum-Yum Desert",
       "location": "Djonnuttown",
       "kind": "",
-      "birthWeight": 2.62,
-      "starSign": "Capricorn",
-      "mothersMaidenName": "Perez",
-      "rolled": false
+      "birthWeight": 8.88,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Schiebel"
     },
     "dialogue": [
       {
@@ -8763,6 +8816,9 @@
           {"item": "NPCtoken25", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertNightD", "name": "Djonnuttown", "evidence": "both"}
     ]
   },
   "Goldric": {
@@ -8772,10 +8828,9 @@
       "world": "Yum-Yum Desert",
       "location": "Shifty Sandbox",
       "kind": "",
-      "birthWeight": 3.11,
-      "starSign": "Libra",
-      "mothersMaidenName": "Anderson",
-      "rolled": false
+      "birthWeight": 8.5,
+      "starSign": "Cancer",
+      "mothersMaidenName": "DeLorenzo"
     },
     "dialogue": [
       {
@@ -9169,6 +9224,9 @@
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertMildB", "name": "Shifty Sandbox", "evidence": "both"}
     ]
   },
   "Omar Da Ogar": {
@@ -9178,10 +9236,9 @@
       "world": "Yum-Yum Desert",
       "location": "Deepwater Docks",
       "kind": "",
-      "birthWeight": 7.66,
-      "starSign": "Gemini",
-      "mothersMaidenName": "Duffman",
-      "rolled": false
+      "birthWeight": 4.37,
+      "starSign": "Pisces",
+      "mothersMaidenName": "Davis"
     },
     "dialogue": [
       {
@@ -9501,6 +9558,9 @@
           {"item": "Grasslands1", "quantity": 6, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zFishingC", "name": "Deepwater Docks", "evidence": "both"}
     ]
   },
   "Meel": {
@@ -9510,10 +9570,9 @@
       "world": "Blunder Hills",
       "location": "Secret",
       "kind": "Secret",
-      "birthWeight": 7.2,
-      "starSign": "Aries",
-      "mothersMaidenName": "Rodriguez",
-      "rolled": false
+      "birthWeight": 1.56,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Weiss"
     },
     "dialogue": [
       {
@@ -9643,6 +9702,9 @@
           {"item": "StoneA3b", "quantity": 6, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "SewerD", "name": "Meel's Crypt", "evidence": "both"}
     ]
   },
   "Clown": {
@@ -9652,10 +9714,9 @@
       "world": "Yum-Yum Desert",
       "location": "YumYum Grotto",
       "kind": "PC",
-      "birthWeight": 9.36,
-      "starSign": "Scorpio",
-      "mothersMaidenName": "Fletcher",
-      "rolled": false
+      "birthWeight": 6.18,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Haworth"
     },
     "dialogue": [
       {
@@ -9689,7 +9750,12 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "GrasslandaTown", "name": "Blunder Hills", "evidence": "actor"},
+      {"internalName": "zDesertaTown", "name": "YumYum Grotto", "evidence": "actor"},
+      {"internalName": "zFishingD", "name": "YumYum Islands", "evidence": "actor"}
+    ]
   },
   "Snake Jar": {
     "internalName": "Snake_Jar",
@@ -9698,10 +9764,9 @@
       "world": "Yum-Yum Desert",
       "location": "The Mimic Hole",
       "kind": "",
-      "birthWeight": 4.16,
-      "starSign": "Aries",
-      "mothersMaidenName": "Jones",
-      "rolled": false
+      "birthWeight": 3.78,
+      "starSign": "Virgo",
+      "mothersMaidenName": "Severson"
     },
     "dialogue": [
       {
@@ -9986,6 +10051,9 @@
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertCalmB", "name": "The Mimic Hole", "evidence": "actor"}
     ]
   },
   "Loominadi": {
@@ -9995,10 +10063,9 @@
       "world": "Yum-Yum Desert",
       "location": "Up Up Down Down",
       "kind": "",
-      "birthWeight": 3.03,
-      "starSign": "Libra",
-      "mothersMaidenName": "Thomas",
-      "rolled": false
+      "birthWeight": 4.9,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Ferro"
     },
     "dialogue": [
       {
@@ -10269,6 +10336,9 @@
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertNightB", "name": "Up Up Down Down", "evidence": "actor"}
     ]
   },
   "Wellington": {
@@ -10278,10 +10348,9 @@
       "world": "Yum-Yum Desert",
       "location": "Sands of Time",
       "kind": "",
-      "birthWeight": 1.69,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Brown",
-      "rolled": false
+      "birthWeight": 2.16,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "Sweeney"
     },
     "dialogue": [
       {
@@ -10544,6 +10613,9 @@
           {"item": "ExpBalloon3", "quantity": 3, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertNightC", "name": "Sands of Time", "evidence": "both"}
     ]
   },
   "Dazey": {
@@ -10553,10 +10625,9 @@
       "world": "Blunder Hills",
       "location": "Hollowed Trunk",
       "kind": "",
-      "birthWeight": 12,
-      "starSign": "Aquarius",
-      "mothersMaidenName": "Constantinople",
-      "rolled": false
+      "birthWeight": 5.75,
+      "starSign": "Leo",
+      "mothersMaidenName": "Keller"
     },
     "dialogue": [
       {
@@ -10719,6 +10790,9 @@
           {"item": "ExpBalloon2", "quantity": 5, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "TreeInteriorB", "name": "Hollowed Trunk", "evidence": "both"}
     ]
   },
   "Cowbo Jones": {
@@ -10728,10 +10802,9 @@
       "world": "Yum-Yum Desert",
       "location": "YumYum Grotto",
       "kind": "",
-      "birthWeight": 7.79,
-      "starSign": "Libra",
-      "mothersMaidenName": "Severson",
-      "rolled": true
+      "birthWeight": 1.16,
+      "starSign": "Pisces",
+      "mothersMaidenName": "Severson"
     },
     "dialogue": [
       {
@@ -11643,6 +11716,9 @@
           {"item": "Trophy11", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertaTown", "name": "YumYum Grotto", "evidence": "both"}
     ]
   },
   "Typhoon": {
@@ -11652,10 +11728,9 @@
       "world": "Blunder Hills",
       "location": "Froggy Fields",
       "kind": "",
-      "birthWeight": 5.01,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Williams",
-      "rolled": false
+      "birthWeight": 6.14,
+      "starSign": "Gemini",
+      "mothersMaidenName": "Hylan"
     },
     "dialogue": [
       {
@@ -11738,6 +11813,9 @@
           {"item": "Experience0", "quantity": 100, "kind": "Experience"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandsB", "name": "Froggy Fields", "evidence": "actor"}
     ]
   },
   "Centurion": {
@@ -11747,10 +11825,9 @@
       "world": "Yum-Yum Desert",
       "location": "The Mimic Hole",
       "kind": "",
-      "birthWeight": 3.06,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Garcia",
-      "rolled": false
+      "birthWeight": 7.23,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Rice"
     },
     "dialogue": [
       {
@@ -12256,6 +12333,9 @@
           {"item": "Trophy22", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertCalmB", "name": "The Mimic Hole", "evidence": "both"}
     ]
   },
   "XxX Cattleprod XxX": {
@@ -12265,10 +12345,9 @@
       "world": "Yum-Yum Desert",
       "location": "The Grandioso Canyon",
       "kind": "",
-      "birthWeight": 5.3,
-      "starSign": "Libra",
-      "mothersMaidenName": "Johnson",
-      "rolled": false
+      "birthWeight": 4.33,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Doran"
     },
     "dialogue": [
       {
@@ -12497,6 +12576,9 @@
           {"item": "COIN", "quantity": 20000, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertMildA", "name": "The Grandioso Canyon", "evidence": "both"}
     ]
   },
   "Giftmas Blobulyte": {
@@ -12506,10 +12588,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "Event",
-      "birthWeight": 2.4,
-      "starSign": "Capricorn",
-      "mothersMaidenName": "Taylor",
-      "rolled": false
+      "birthWeight": 3.01,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Jagtap"
     },
     "dialogue": [
       {
@@ -12709,7 +12790,8 @@
           {"item": "Quest64", "quantity": 6, "kind": "Item"}
         ]
       }
-    ]
+    ],
+    "derivedMaps": []
   },
   "Telescope": {
     "internalName": "Telescope",
@@ -12718,10 +12800,9 @@
       "world": "Blunder Hills",
       "location": "Where The Branches End",
       "kind": "",
-      "birthWeight": 8.82,
-      "starSign": "Sagittarius",
-      "mothersMaidenName": "Harris",
-      "rolled": false
+      "birthWeight": 6.72,
+      "starSign": "Libra",
+      "mothersMaidenName": "Woo"
     },
     "dialogue": [
       {
@@ -12815,6 +12896,9 @@
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "TreeInteriorC", "name": "Where the Branches End", "evidence": "both"}
     ]
   },
   "Loveulyte": {
@@ -12824,10 +12908,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "Event",
-      "birthWeight": 9.37,
-      "starSign": "Cancer",
-      "mothersMaidenName": "Williams",
-      "rolled": false
+      "birthWeight": 6.3,
+      "starSign": "Scorpio",
+      "mothersMaidenName": "Caswell"
     },
     "dialogue": [
       {
@@ -12963,7 +13046,8 @@
           {"item": "Timecandy2", "quantity": 1, "kind": "Item"}
         ]
       }
-    ]
+    ],
+    "derivedMaps": []
   },
   "Egggulyte": {
     "internalName": "Egggulyte",
@@ -12972,10 +13056,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "Event",
-      "birthWeight": 5.65,
-      "starSign": "Pisces",
-      "mothersMaidenName": "Sanchez",
-      "rolled": false
+      "birthWeight": 8.49,
+      "starSign": "Scorpio",
+      "mothersMaidenName": "Tapia"
     },
     "dialogue": [
       {
@@ -13118,7 +13201,8 @@
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"}
         ]
       }
-    ]
+    ],
+    "derivedMaps": []
   },
   "Iceland Irwin": {
     "internalName": "Iceland_Irwin",
@@ -13127,10 +13211,9 @@
       "world": "Frostbite Tundra",
       "location": "Frostbite Towndra",
       "kind": "",
-      "birthWeight": 3.35,
-      "starSign": "Virgo",
-      "mothersMaidenName": "Cast",
-      "rolled": false
+      "birthWeight": 7.44,
+      "starSign": "Pisces",
+      "mothersMaidenName": "Kalleg"
     },
     "dialogue": [
       {
@@ -13204,6 +13287,9 @@
           {"item": "Timecandy1", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowaTown", "name": "Frostbite Towndra", "evidence": "actor"}
     ]
   },
   "Hoggindaz": {
@@ -13213,10 +13299,9 @@
       "world": "Frostbite Tundra",
       "location": "Frostbite Towndra",
       "kind": "",
-      "birthWeight": 3.42,
-      "starSign": "Sagittarius",
-      "mothersMaidenName": "Jenson",
-      "rolled": false
+      "birthWeight": 1.54,
+      "starSign": "Gemini",
+      "mothersMaidenName": "Casal"
     },
     "dialogue": [
       {
@@ -13859,6 +13944,9 @@
           {"item": "Trophy15", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowaTown", "name": "Frostbite Towndra", "evidence": "both"}
     ]
   },
   "Bill Brr": {
@@ -13868,10 +13956,9 @@
       "world": "Frostbite Tundra",
       "location": "Overpass of Sound",
       "kind": "",
-      "birthWeight": 2.05,
-      "starSign": "Capricorn",
-      "mothersMaidenName": "Upson",
-      "rolled": false
+      "birthWeight": 7.49,
+      "starSign": "Scorpio",
+      "mothersMaidenName": "Aikin"
     },
     "dialogue": [
       {
@@ -14242,6 +14329,9 @@
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowC3", "name": "Overpass of Sound", "evidence": "both"}
     ]
   },
   "Bellows": {
@@ -14251,10 +14341,9 @@
       "world": "Frostbite Tundra",
       "location": "Crystal Basecamp",
       "kind": "",
-      "birthWeight": 1.06,
-      "starSign": "Leo",
-      "mothersMaidenName": "Lawless",
-      "rolled": false
+      "birthWeight": 6.19,
+      "starSign": "Capricorn",
+      "mothersMaidenName": "Hylan"
     },
     "dialogue": [
       {
@@ -14468,6 +14557,9 @@
           {"item": "NPCtoken33", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowC4", "name": "Crystal Basecamp", "evidence": "both"}
     ]
   },
   "Crystalswine": {
@@ -14477,10 +14569,9 @@
       "world": "Frostbite Tundra",
       "location": "Cryo Catacombs",
       "kind": "",
-      "birthWeight": 8.75,
+      "birthWeight": 1.85,
       "starSign": "Leo",
-      "mothersMaidenName": "Vogal",
-      "rolled": false
+      "mothersMaidenName": "Reyes"
     },
     "dialogue": [
       {
@@ -14705,6 +14796,9 @@
           {"item": "GemP16", "quantity": 5, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowC2", "name": "Cryo Catacombs", "evidence": "both"}
     ]
   },
   "Yondergreen": {
@@ -14714,10 +14808,9 @@
       "world": "Frostbite Tundra",
       "location": "Signature Slopes",
       "kind": "",
-      "birthWeight": 5.03,
-      "starSign": "Sagittarius",
-      "mothersMaidenName": "Napier",
-      "rolled": false
+      "birthWeight": 4.32,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Sagar"
     },
     "dialogue": [
       {
@@ -15095,6 +15188,9 @@
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowB4", "name": "Signature Slopes", "evidence": "both"}
     ]
   },
   "Worldo": {
@@ -15104,10 +15200,9 @@
       "world": "Frostbite Tundra",
       "location": "Inside the Igloo",
       "kind": "",
-      "birthWeight": 3.97,
-      "starSign": "Virgo",
-      "mothersMaidenName": "Rice",
-      "rolled": false
+      "birthWeight": 3.35,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Tandy"
     },
     "dialogue": [
       {
@@ -15248,6 +15343,10 @@
           {"item": "GemP16", "quantity": 4, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "Dungeon3", "name": "Igloo's Basement", "evidence": "both"},
+      {"internalName": "ySnowA4", "name": "Inside the Igloo", "evidence": "both"}
     ]
   },
   "Shuvelle": {
@@ -15257,10 +15356,9 @@
       "world": "Frostbite Tundra",
       "location": "Mamooooth Mountain",
       "kind": "",
-      "birthWeight": 6.48,
-      "starSign": "Leo",
-      "mothersMaidenName": "Chambers",
-      "rolled": false
+      "birthWeight": 2.45,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "Caswell"
     },
     "dialogue": [
       {
@@ -15633,6 +15731,9 @@
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowB2", "name": "Mamooooth Mountain", "evidence": "both"}
     ]
   },
   "Lonely Hunter": {
@@ -15642,10 +15743,9 @@
       "world": "Frostbite Tundra",
       "location": "Snowfield Outskirts",
       "kind": "",
-      "birthWeight": 7.48,
-      "starSign": "Gemini",
-      "mothersMaidenName": "Ziegler",
-      "rolled": false
+      "birthWeight": 6.38,
+      "starSign": "Virgo",
+      "mothersMaidenName": "Kassing"
     },
     "dialogue": [
       {
@@ -15822,6 +15922,9 @@
           {"item": "TixCol", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowA2", "name": "Snowfield Outskirts", "evidence": "both"}
     ]
   },
   "Carpenter Cardinal": {
@@ -15831,10 +15934,9 @@
       "world": "Frostbite Tundra",
       "location": "Frostbite Towndra",
       "kind": "",
-      "birthWeight": 5.57,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Uflann",
-      "rolled": false
+      "birthWeight": 2.63,
+      "starSign": "Virgo",
+      "mothersMaidenName": "Eastman"
     },
     "dialogue": [
       {
@@ -15897,6 +15999,9 @@
           {"item": "COIN", "quantity": 1500000000, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowaTown", "name": "Frostbite Towndra", "evidence": "actor"}
     ]
   },
   "Lord of the Hunt": {
@@ -15906,10 +16011,9 @@
       "world": "Frostbite Tundra",
       "location": "Trappers Folly",
       "kind": "",
-      "birthWeight": 5.64,
-      "starSign": "Leo",
-      "mothersMaidenName": "Aikin",
-      "rolled": false
+      "birthWeight": 5.88,
+      "starSign": "Capricorn",
+      "mothersMaidenName": "Frick"
     },
     "dialogue": [
       {
@@ -16499,6 +16603,9 @@
           {"item": "Trophy10", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowZ1", "name": "Trappers Folley", "evidence": "both"}
     ]
   },
   "Snouts": {
@@ -16509,9 +16616,8 @@
       "location": "The Stache Split",
       "kind": "",
       "birthWeight": 5.93,
-      "starSign": "Libra",
-      "mothersMaidenName": "Vanderpoel",
-      "rolled": false
+      "starSign": "Capricorn",
+      "mothersMaidenName": "Linde"
     },
     "dialogue": [
       {
@@ -16782,6 +16888,9 @@
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "ySnowA3", "name": "The Stache Split", "evidence": "both"}
     ]
   },
   "Coastiolyte": {
@@ -16791,10 +16900,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "Event",
-      "birthWeight": 6.99,
-      "starSign": "Pisces",
-      "mothersMaidenName": "Bateman",
-      "rolled": false
+      "birthWeight": 1.89,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "Severson"
     },
     "dialogue": [
       {
@@ -16931,7 +17039,8 @@
           {"item": "Quest50", "quantity": 1, "kind": "Item"}
         ]
       }
-    ]
+    ],
+    "derivedMaps": []
   },
   "Walupiggy": {
     "internalName": "Walupiggy",
@@ -16940,10 +17049,9 @@
       "world": "Yum-Yum Desert",
       "location": "YumYum Grotto",
       "kind": "",
-      "birthWeight": 1.74,
-      "starSign": "Cancer",
-      "mothersMaidenName": "Ingram",
-      "rolled": false
+      "birthWeight": 1.43,
+      "starSign": "Capricorn",
+      "mothersMaidenName": "Fletcher"
     },
     "dialogue": [
       {
@@ -17157,6 +17265,9 @@
           {"item": "CardPack1", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertaTown", "name": "YumYum Grotto", "evidence": "actor"}
     ]
   },
   "Toadstall": {
@@ -17166,10 +17277,9 @@
       "world": "Blunder Hills",
       "location": "Grandfrog's Backyard",
       "kind": "",
-      "birthWeight": 6.71,
-      "starSign": "Sagittarius",
-      "mothersMaidenName": "Soukup",
-      "rolled": false
+      "birthWeight": 3.56,
+      "starSign": "Leo",
+      "mothersMaidenName": "Ziegler"
     },
     "dialogue": [
       {
@@ -17363,6 +17473,11 @@
           {"item": "DungCredits1", "quantity": 20, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "GrasslandsE", "name": "Grandfrog's Backyard", "evidence": "both"},
+      {"internalName": "Dungeon1", "name": "Grandfrog's Gazebo", "evidence": "both"},
+      {"internalName": "ColosseumA", "name": "Dewdrop Colosseum", "evidence": "main"}
     ]
   },
   "Gangster Gus": {
@@ -17372,10 +17487,9 @@
       "world": "Yum-Yum Desert",
       "location": "Heaty Hole",
       "kind": "",
-      "birthWeight": 5.49,
-      "starSign": "Cancer",
-      "mothersMaidenName": "Darnell",
-      "rolled": false
+      "birthWeight": 3.3,
+      "starSign": "Leo",
+      "mothersMaidenName": "Dewalt"
     },
     "dialogue": [
       {
@@ -17574,6 +17688,10 @@
           {"item": "DungCredits1", "quantity": 25, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "zDesertCavernB", "name": "Heaty Hole", "evidence": "both"},
+      {"internalName": "Dungeon2", "name": "Gravel Tomb", "evidence": "actor"}
     ]
   },
   "Falloween Pumpkin": {
@@ -17583,10 +17701,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "Event",
-      "birthWeight": 4.14,
-      "starSign": "Pisces",
-      "mothersMaidenName": "Wagner",
-      "rolled": false
+      "birthWeight": 1.78,
+      "starSign": "Capricorn",
+      "mothersMaidenName": "Pettigrew"
     },
     "dialogue": [
       {
@@ -17882,7 +17999,8 @@
           {"item": "Timecandy8", "quantity": 6, "kind": "Item"}
         ]
       }
-    ]
+    ],
+    "derivedMaps": []
   },
   "Capital P": {
     "internalName": "Capital_P",
@@ -17891,10 +18009,9 @@
       "world": "Hyperion Nebula",
       "location": "Jelly Cube Bridge",
       "kind": "",
-      "birthWeight": 5.74,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Lewis",
-      "rolled": false
+      "birthWeight": 4.73,
+      "starSign": "Pisces",
+      "mothersMaidenName": "Keller"
     },
     "dialogue": [
       {
@@ -18063,6 +18180,10 @@
           {"item": "Ladle", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceB3", "name": "Jelly Cube Bridge", "evidence": "both"},
+      {"internalName": "xSpaceE1", "name": "", "evidence": "actor"}
     ]
   },
   "Oinkin": {
@@ -18072,10 +18193,9 @@
       "world": "Hyperion Nebula",
       "location": "Donut Drive-In",
       "kind": "",
-      "birthWeight": 1.83,
-      "starSign": "Aquarius",
-      "mothersMaidenName": "Reardon",
-      "rolled": false
+      "birthWeight": 5.1,
+      "starSign": "Virgo",
+      "mothersMaidenName": "Darnell"
     },
     "dialogue": [
       {
@@ -18264,6 +18384,9 @@
           {"item": "PetEgg", "quantity": 4, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceA3", "name": "Donut Drive-In", "evidence": "both"}
     ]
   },
   "Gobo": {
@@ -18273,10 +18396,9 @@
       "world": "Hyperion Nebula",
       "location": "Outer World Town",
       "kind": "",
-      "birthWeight": 4.26,
-      "starSign": "Pisces",
-      "mothersMaidenName": "Ramachandrann",
-      "rolled": false
+      "birthWeight": 4.25,
+      "starSign": "Leo",
+      "mothersMaidenName": "Valente"
     },
     "dialogue": [
       {
@@ -18586,6 +18708,9 @@
           {"item": "PetEgg", "quantity": 5, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceaaTown", "name": "Outer World Town", "evidence": "both"}
     ]
   },
   "Blobbo": {
@@ -18595,10 +18720,9 @@
       "world": "Hyperion Nebula",
       "location": "Cocoa Tunnel",
       "kind": "",
-      "birthWeight": 2.28,
+      "birthWeight": 9.12,
       "starSign": "Pisces",
-      "mothersMaidenName": "Resnick",
-      "rolled": false
+      "mothersMaidenName": "Weinstein"
     },
     "dialogue": [
       {
@@ -18711,6 +18835,9 @@
           {"item": "PetEgg", "quantity": 15, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceB4", "name": "Cocoa Tunnel", "evidence": "both"}
     ]
   },
   "Nebula Neddy": {
@@ -18720,10 +18847,9 @@
       "world": "Hyperion Nebula",
       "location": "Outer World Town",
       "kind": "",
-      "birthWeight": 2.73,
-      "starSign": "Cancer",
-      "mothersMaidenName": "Schiebel",
-      "rolled": false
+      "birthWeight": 7.44,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Ziegler"
     },
     "dialogue": [
       {
@@ -18799,6 +18925,9 @@
           {"item": "PureWater2", "quantity": 15, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceaaTown", "name": "Outer World Town", "evidence": "actor"}
     ]
   },
   "Eliteus": {
@@ -18808,10 +18937,9 @@
       "world": "Hyperion Nebula",
       "location": "Outskirts of Fallstar Isle",
       "kind": "",
-      "birthWeight": 4.46,
-      "starSign": "Libra",
-      "mothersMaidenName": "Darnell",
-      "rolled": false
+      "birthWeight": 1.13,
+      "starSign": "Aries",
+      "mothersMaidenName": "Bateman"
     },
     "dialogue": [
       {
@@ -18940,6 +19068,9 @@
           {"item": "COIN", "quantity": 150964823, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceA4", "name": "Outskirts of Fallstar Isle", "evidence": "both"}
     ]
   },
   "Masterius": {
@@ -18951,8 +19082,7 @@
       "kind": "",
       "birthWeight": 2.04,
       "starSign": "Cancer",
-      "mothersMaidenName": "Lewis",
-      "rolled": true
+      "mothersMaidenName": "Lewis"
     },
     "dialogue": [
       {
@@ -19081,6 +19211,9 @@
           {"item": "COIN", "quantity": 150964823, "kind": "Coin"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "vSpiritA4", "name": "Troll Playground", "evidence": "both"}
     ]
   },
   "Slargon": {
@@ -19090,10 +19223,9 @@
       "world": "Smolderin' Plateau",
       "location": "Naut Sake Perimeter",
       "kind": "",
-      "birthWeight": 7.11,
-      "starSign": "Capricorn",
-      "mothersMaidenName": "Moody",
-      "rolled": false
+      "birthWeight": 4.76,
+      "starSign": "Aries",
+      "mothersMaidenName": "Leisinger"
     },
     "dialogue": [
       {
@@ -19349,6 +19481,9 @@
           {"item": "Pearl6", "quantity": 5, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "wLavaA1", "name": "Naut Sake Perimeter", "evidence": "both"}
     ]
   },
   "Pirate Porkchop": {
@@ -19358,10 +19493,9 @@
       "world": "Smolderin' Plateau",
       "location": "Cracker Jack Lake",
       "kind": "",
-      "birthWeight": 6.77,
-      "starSign": "Cancer",
-      "mothersMaidenName": "Leisinger",
-      "rolled": false
+      "birthWeight": 8.1,
+      "starSign": "Leo",
+      "mothersMaidenName": "Ventotla"
     },
     "dialogue": [
       {
@@ -19604,6 +19738,9 @@
           {"item": "StampA36", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "wLavaA4", "name": "Cracker Jack Lake", "evidence": "both"}
     ]
   },
   "Poigu": {
@@ -19613,10 +19750,9 @@
       "world": "Smolderin' Plateau",
       "location": "Lampar Lake",
       "kind": "",
-      "birthWeight": 4.32,
-      "starSign": "Virgo",
-      "mothersMaidenName": "Irwin",
-      "rolled": false
+      "birthWeight": 4.59,
+      "starSign": "Libra",
+      "mothersMaidenName": "Ashwoon"
     },
     "dialogue": [
       {
@@ -19778,6 +19914,9 @@
           {"item": "Quest73", "quantity": 5, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "wLavaB4", "name": "Lampar Lake", "evidence": "both"}
     ]
   },
   "Muhmuguh": {
@@ -19787,10 +19926,9 @@
       "world": "Smolderin' Plateau",
       "location": "Magma Rivertown",
       "kind": "",
-      "birthWeight": 6.29,
-      "starSign": "Taurus",
-      "mothersMaidenName": "Hancock",
-      "rolled": false
+      "birthWeight": 5.48,
+      "starSign": "Capricorn",
+      "mothersMaidenName": "Johnson"
     },
     "dialogue": [
       {
@@ -19994,6 +20132,9 @@
           {"item": "Quest73", "quantity": 4, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "wLavaaTown", "name": "Magma Rivertown", "evidence": "actor"}
     ]
   },
   "Lava Larry": {
@@ -20003,10 +20144,9 @@
       "world": "Smolderin' Plateau",
       "location": "Magma Rivertown",
       "kind": "",
-      "birthWeight": 4.98,
-      "starSign": "Scorpio",
-      "mothersMaidenName": "Tapia",
-      "rolled": false
+      "birthWeight": 6.97,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Ostrander"
     },
     "dialogue": [
       {
@@ -20081,6 +20221,9 @@
           {"item": "Quest73", "quantity": 3, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "wLavaaTown", "name": "Magma Rivertown", "evidence": "actor"}
     ]
   },
   "Spirit Sungmin": {
@@ -20090,10 +20233,9 @@
       "world": "Spirited Valley",
       "location": "Spirit Village",
       "kind": "",
-      "birthWeight": 1.01,
-      "starSign": "Scorpio",
-      "mothersMaidenName": "Sawyer",
-      "rolled": false
+      "birthWeight": 6.86,
+      "starSign": "Virgo",
+      "mothersMaidenName": "Nuttle"
     },
     "dialogue": [
       {
@@ -20168,6 +20310,98 @@
           {"item": "Quest81", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "vSpiritaTown", "name": "Spirit Village", "evidence": "actor"}
+    ]
+  },
+  "Wavey Wayne": {
+    "internalName": "Wavey_Wayne",
+    "name": "Wavey Wayne",
+    "head": {
+      "world": "Shimmerfin Deep",
+      "location": "",
+      "kind": "",
+      "birthWeight": 5.04,
+      "starSign": "Taurus",
+      "mothersMaidenName": "Ortiz"
+    },
+    "dialogue": [
+      {
+        "index": 0,
+        "kind": "None",
+        "text": "Aye, ye took a right plunge there me boy! Welcome to the salty shores I be callin' home the last thirty years!",
+        "nextIndex": 1,
+        "levelRequirement": null,
+        "levelType": null,
+        "questIndex": null,
+        "name": ""
+      },
+      {
+        "index": 1,
+        "kind": "None",
+        "text": "Now I trust you come to me on business, as you did to Garry, Davey, Irwin, Neddy... what am I saying, a'course you did!",
+        "nextIndex": 2,
+        "levelRequirement": null,
+        "levelType": null,
+        "questIndex": null,
+        "name": ""
+      },
+      {
+        "index": 2,
+        "kind": "ItemsAndSpaceRequired",
+        "text": "Go on then, gather me mob drops from yonder salty shores! @ QUEST:Gather 100 Equinox Flesh, Earl Tails, and Scaled Fragments from World 7 monsters to unlock the World 7 tasks!",
+        "nextIndex": 4,
+        "levelRequirement": null,
+        "levelType": null,
+        "questIndex": 2,
+        "name": "Briny Tasks"
+      },
+      {
+        "index": 3,
+        "kind": "None",
+        "text": "Come on now ya landlubber, clear your inventory!",
+        "nextIndex": 2,
+        "levelRequirement": null,
+        "levelType": null,
+        "questIndex": null,
+        "name": ""
+      },
+      {
+        "index": 4,
+        "kind": "None",
+        "text": "Welcome aboard! Good luck with me tasks ye salty dawg!",
+        "nextIndex": 9999,
+        "levelRequirement": null,
+        "levelType": null,
+        "questIndex": null,
+        "name": ""
+      }
+    ],
+    "quests": [
+      {
+        "index": 2,
+        "internalName": "Wavey_Wayne1",
+        "name": "Briny Tasks",
+        "difficulty": 5,
+        "text": "Go on then, gather me mob drops from yonder salty shores! @ QUEST:Gather 100 Equinox Flesh, Earl Tails, and Scaled Fragments from World 7 monsters to unlock the World 7 tasks!",
+        "consumeItems": true,
+        "inventorySpacesNeeded": 2,
+        "noSpaceIndex": 3,
+        "itemRequirements": [
+          {"item": "w7A1", "quantity": 100, "kind": "Item"},
+          {"item": "w7A3", "quantity": 100, "kind": "Item"},
+          {"item": "w7A5", "quantity": 100, "kind": "Item"}
+        ],
+        "customRequirements": [],
+        "rewards": [
+          {"item": "Quest108", "quantity": 2, "kind": "Item"},
+          {"item": "Quest115", "quantity": 4, "kind": "Item"}
+        ]
+      }
+    ],
+    "derivedMaps": [
+      {"internalName": "uAquaaTown", "name": "Shimmerfin Grove", "evidence": "actor"}
     ]
   },
   "Rift Ripper": {
@@ -20177,10 +20411,9 @@
       "world": "Hyperion Nebula",
       "location": "The Untraveled Octopath",
       "kind": "",
-      "birthWeight": 6.87,
-      "starSign": "Capricorn",
-      "mothersMaidenName": "Ashwoon",
-      "rolled": false
+      "birthWeight": 2.63,
+      "starSign": "Scorpio",
+      "mothersMaidenName": "Tandy"
     },
     "dialogue": [
       {
@@ -20286,6 +20519,9 @@
           {"item": "Timecandy9", "quantity": 3, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceC2", "name": "The Untraveled Octopath", "evidence": "both"}
     ]
   },
   "Nebulyte": {
@@ -20295,10 +20531,9 @@
       "world": "Hyperion Nebula",
       "location": "Outer World Town",
       "kind": "Secret",
-      "birthWeight": 8.72,
-      "starSign": "Scorpio",
-      "mothersMaidenName": "Root",
-      "rolled": false
+      "birthWeight": 5.5,
+      "starSign": "Aries",
+      "mothersMaidenName": "Schwager"
     },
     "dialogue": [
       {
@@ -20544,6 +20779,9 @@
           {"item": "EquipmentNametag4", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceaaTown", "name": "Outer World Town", "evidence": "actor"}
     ]
   },
   "Bubbulyte": {
@@ -20553,10 +20791,9 @@
       "world": "Blunder Hills",
       "location": "Blunder Hills",
       "kind": "Event",
-      "birthWeight": 3.29,
-      "starSign": "Pisces",
-      "mothersMaidenName": "Trussel",
-      "rolled": false
+      "birthWeight": 9.88,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "Haworth"
     },
     "dialogue": [
       {
@@ -20634,7 +20871,8 @@
           {"item": "CardPack6", "quantity": 1, "kind": "Item"}
         ]
       }
-    ]
+    ],
+    "derivedMaps": []
   },
   "Tired Mole": {
     "internalName": "Tired_Mole",
@@ -20643,10 +20881,9 @@
       "world": "Smolderin' Plateau",
       "location": "Miner Mole Outskirts",
       "kind": "",
-      "birthWeight": 3.91,
-      "starSign": "Capricorn",
-      "mothersMaidenName": "Kalleg",
-      "rolled": false
+      "birthWeight": 9.78,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Zeller"
     },
     "dialogue": [
       {
@@ -20835,6 +21072,10 @@
           {"item": "Trophy17", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "wLavaB6", "name": "Miner Mole Outskirts", "evidence": "both"},
+      {"internalName": "zFishingD", "name": "YumYum Islands", "evidence": "actor"}
     ]
   },
   "Monolith": {
@@ -20844,10 +21085,9 @@
       "world": "Hyperion Nebula",
       "location": "Flamboyant Bayou",
       "kind": "",
-      "birthWeight": 2.77,
-      "starSign": "Aquarius",
-      "mothersMaidenName": "Sawyer",
-      "rolled": false
+      "birthWeight": 4.26,
+      "starSign": "Libra",
+      "mothersMaidenName": "Caswell"
     },
     "dialogue": [
       {
@@ -21019,6 +21259,9 @@
           {"item": "EquipmentStatues6", "quantity": 10000, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceC3", "name": "Flamboyant Bayou", "evidence": "both"}
     ]
   },
   "Royal Worm": {
@@ -21028,10 +21271,9 @@
       "world": "Hyperion Nebula",
       "location": "Wurm Highway",
       "kind": "",
-      "birthWeight": 1.1,
-      "starSign": "Scorpio",
-      "mothersMaidenName": "Mills",
-      "rolled": false
+      "birthWeight": 9.73,
+      "starSign": "Virgo",
+      "mothersMaidenName": "Ventotla"
     },
     "dialogue": [
       {
@@ -21582,6 +21824,9 @@
           {"item": "Pearl6", "quantity": 7, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "xSpaceB2", "name": "Wurm Highway", "evidence": "both"}
     ]
   },
   "Lafu Shi": {
@@ -21591,10 +21836,9 @@
       "world": "Spirited Valley",
       "location": "Spirit Village",
       "kind": "",
-      "birthWeight": 8.71,
-      "starSign": "Libra",
-      "mothersMaidenName": "Illingsworth",
-      "rolled": false
+      "birthWeight": 9.92,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Sonderling"
     },
     "dialogue": [
       {
@@ -21941,6 +22185,9 @@
           {"item": "Quest82", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "vSpiritaTown", "name": "Spirit Village", "evidence": "actor"}
     ]
   },
   "Hoov": {
@@ -21950,10 +22197,9 @@
       "world": "Spirited Valley",
       "location": "Picnic Bridgeways",
       "kind": "",
-      "birthWeight": 5.55,
-      "starSign": "Sagittarius",
-      "mothersMaidenName": "Ashwoon",
-      "rolled": false
+      "birthWeight": 5.34,
+      "starSign": "Leo",
+      "mothersMaidenName": "Norquist"
     },
     "dialogue": [
       {
@@ -22195,6 +22441,9 @@
           {"item": "Gfoodcoupon", "quantity": 1500, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "vSpiritA2", "name": "Picnic Bridgeways", "evidence": "both"}
     ]
   },
   "Woodlin Elder": {
@@ -22204,10 +22453,9 @@
       "world": "Spirited Valley",
       "location": "Edge of the Valley",
       "kind": "",
-      "birthWeight": 2.81,
+      "birthWeight": 6.44,
       "starSign": "Taurus",
-      "mothersMaidenName": "Hancock",
-      "rolled": false
+      "mothersMaidenName": "Miller"
     },
     "dialogue": [
       {
@@ -22474,6 +22722,9 @@
           {"item": "Gfoodcoupon", "quantity": 4000, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "vSpiritA5", "name": "Edge of the Valley", "evidence": "both"}
     ]
   },
   "Tribal Shaman": {
@@ -22483,10 +22734,9 @@
       "world": "Spirited Valley",
       "location": "Bamboo Laboredge",
       "kind": "",
-      "birthWeight": 2.54,
-      "starSign": "Virgo",
-      "mothersMaidenName": "Soukup",
-      "rolled": false
+      "birthWeight": 6.27,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "Hoffman"
     },
     "dialogue": [
       {
@@ -22540,7 +22790,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "vSpiritB1", "name": "Bamboo Laboredge", "evidence": "both"}
+    ]
   },
   "Sussy Gene": {
     "internalName": "Sussy_Gene",
@@ -22549,10 +22802,9 @@
       "world": "Spirited Valley",
       "location": "Above the Clouds",
       "kind": "",
-      "birthWeight": 6.52,
-      "starSign": "Gemini",
-      "mothersMaidenName": "Soloman",
-      "rolled": false
+      "birthWeight": 7.48,
+      "starSign": "Leo",
+      "mothersMaidenName": "Anderson"
     },
     "dialogue": [
       {
@@ -22738,6 +22990,9 @@
           {"item": "Gfoodcoupon", "quantity": 3000, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "vSpiritB4", "name": "Above the Clouds", "evidence": "actor"}
     ]
   },
   "Legumulyte": {
@@ -22747,10 +23002,9 @@
       "world": "Spirited Valley",
       "location": "Troll Broodnest",
       "kind": "",
-      "birthWeight": 8.61,
-      "starSign": "Scorpio",
-      "mothersMaidenName": "Tiernan",
-      "rolled": false
+      "birthWeight": 3.32,
+      "starSign": "Aquarius",
+      "mothersMaidenName": "DeLorenzo"
     },
     "dialogue": [
       {
@@ -22774,7 +23028,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "vSpiritB3", "name": "Troll Broodnest", "evidence": "both"}
+    ]
   },
   "Potti": {
     "internalName": "Potti",
@@ -22783,10 +23040,9 @@
       "world": "Spirited Valley",
       "location": "Sleepy Skyline",
       "kind": "",
-      "birthWeight": 6.14,
-      "starSign": "Leo",
-      "mothersMaidenName": "Dugelman",
-      "rolled": false
+      "birthWeight": 5.96,
+      "starSign": "Cancer",
+      "mothersMaidenName": "Vader"
     },
     "dialogue": [
       {
@@ -23171,6 +23427,9 @@
           {"item": "Trophy23", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "vSpiritC1", "name": "Sleepy Skyline", "evidence": "both"}
     ]
   },
   "Humble Hugh": {
@@ -23209,7 +23468,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaaTown", "name": "Shimmerfin Grove", "evidence": "actor"}
+    ]
   },
   "Coralcave Prince": {
     "internalName": "Coralcave_Prince",
@@ -23227,7 +23489,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaA12", "name": "Coralcave Perimeter", "evidence": "both"}
+    ]
   },
   "Sad Urie": {
     "internalName": "Sad_Urie",
@@ -23238,8 +23503,7 @@
       "kind": "",
       "birthWeight": 5.05,
       "starSign": "Gemini",
-      "mothersMaidenName": "Davidson",
-      "rolled": true
+      "mothersMaidenName": "Davidson"
     },
     "dialogue": [
       {
@@ -23331,6 +23595,9 @@
           {"item": "Quest106", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "uAquaA7", "name": "Plastic Basin", "evidence": "both"}
     ]
   },
   "Snootie": {
@@ -23342,8 +23609,7 @@
       "kind": "",
       "birthWeight": 1.09,
       "starSign": "Taurus",
-      "mothersMaidenName": "Dugelman",
-      "rolled": true
+      "mothersMaidenName": "Dugelman"
     },
     "dialogue": [
       {
@@ -23514,6 +23780,9 @@
           {"item": "StampA44", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "uAquaA3", "name": "Seaweed Street", "evidence": "both"}
     ]
   },
   "Bloo Radley": {
@@ -23525,8 +23794,7 @@
       "kind": "",
       "birthWeight": 5.01,
       "starSign": "Pisces",
-      "mothersMaidenName": "Davis",
-      "rolled": true
+      "mothersMaidenName": "Davis"
     },
     "dialogue": [
       {
@@ -23645,6 +23913,10 @@
           {"item": "StampC27", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "uAquaA8", "name": "Puffpuff Overpass", "evidence": "actor"},
+      {"internalName": "uAquaA9", "name": "Pinpoint Summit", "evidence": "actor"}
     ]
   },
   "Toobus Goobus": {
@@ -23656,8 +23928,7 @@
       "kind": "",
       "birthWeight": 9.49,
       "starSign": "Aries",
-      "mothersMaidenName": "McCormack",
-      "rolled": true
+      "mothersMaidenName": "McCormack"
     },
     "dialogue": [
       {
@@ -23904,6 +24175,9 @@
           {"item": "Quest115", "quantity": 2, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "uAquaaTown", "name": "Shimmerfin Grove", "evidence": "actor"}
     ]
   },
   "Bort": {
@@ -23942,7 +24216,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "GrasslandaTown", "name": "Blunder Hills", "evidence": "actor"}
+    ]
   },
   "Luckulyte": {
     "internalName": "Luckulyte",
@@ -23980,7 +24257,8 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": []
   },
   "Zenelith": {
     "internalName": "Zenelith",
@@ -23991,8 +24269,7 @@
       "kind": "",
       "birthWeight": 9.12,
       "starSign": "Gemini",
-      "mothersMaidenName": "Darnell",
-      "rolled": true
+      "mothersMaidenName": "Darnell"
     },
     "dialogue": [
       {
@@ -24074,6 +24351,9 @@
           {"item": "SmithingHammerChisel4", "quantity": 1, "kind": "Item"}
         ]
       }
+    ],
+    "derivedMaps": [
+      {"internalName": "uAquaA2", "name": "Doodle Reef", "evidence": "both"}
     ]
   },
   "Coral Kid": {
@@ -24092,7 +24372,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaA5", "name": "Balloon Bay", "evidence": "main"}
+    ]
   },
   "Musselini": {
     "internalName": "Musselini",
@@ -24110,7 +24393,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaA6", "name": "The Clamworks", "evidence": "main"}
+    ]
   },
   "Forest Soul": {
     "internalName": "Forest_Soul",
@@ -24128,7 +24414,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "ForestA", "name": "Forest Outskirts", "evidence": "main"}
+    ]
   },
   "Dune Soul": {
     "internalName": "Dune_Soul",
@@ -24146,7 +24435,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "zDesertNightB", "name": "Up Up Down Down", "evidence": "main"}
+    ]
   },
   "Root Soul": {
     "internalName": "Root_Soul",
@@ -24164,7 +24456,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "TreeInteriorD", "name": "The Roots", "evidence": "main"}
+    ]
   },
   "Frigid Soul": {
     "internalName": "Frigid_Soul",
@@ -24182,7 +24477,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "ySnowB3", "name": "Rollin' Tundra", "evidence": "main"}
+    ]
   },
   "Squish Soul": {
     "internalName": "Squish_Soul",
@@ -24200,7 +24498,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "xSpaceB1", "name": "Mountainous Deugh", "evidence": "main"}
+    ]
   },
   "Oozie Soul": {
     "internalName": "Oozie_Soul",
@@ -24218,7 +24519,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "wLavaB3", "name": "OJ Bay", "evidence": "main"}
+    ]
   },
   "Brezy Soul": {
     "internalName": "Brezy_Soul",
@@ -24236,7 +24540,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "vSpiritB4", "name": "Above the Clouds", "evidence": "main"}
+    ]
   },
   "Deeps Soul": {
     "internalName": "Deeps_Soul",
@@ -24254,7 +24561,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaA8", "name": "Puffpuff Overpass", "evidence": "main"}
+    ]
   },
   "Keymaster": {
     "internalName": "Keymaster",
@@ -24272,7 +24582,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "MininggE", "name": "Slip Slidy Ledges", "evidence": "main"}
+    ]
   },
   "Pet Dog": {
     "internalName": "Pet_Dog",
@@ -24290,7 +24603,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "GrasslandsF", "name": "Pet Park", "evidence": "main"}
+    ]
   },
   "Minehead": {
     "internalName": "Minehead",
@@ -24308,7 +24624,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaB2", "name": "Minefield", "evidence": "main"}
+    ]
   },
   "D. Coral": {
     "internalName": "D._Coral",
@@ -24326,7 +24645,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaA4", "name": "Barnacle Curb", "evidence": "main"}
+    ]
   },
   "Glimbo": {
     "internalName": "Glimbo",
@@ -24344,7 +24666,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaB3", "name": "Pirate Upper Deck", "evidence": "main"}
+    ]
   },
   "Sushi Station": {
     "internalName": "Sushi_Station",
@@ -24362,7 +24687,10 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaB4", "name": "Sushi Perimeter", "evidence": "main"}
+    ]
   },
   "The Button": {
     "internalName": "The_Button",
@@ -24380,6 +24708,9 @@
         "name": ""
       }
     ],
-    "quests": []
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaB7", "name": "Trench Precipice", "evidence": "main"}
+    ]
   }
 }

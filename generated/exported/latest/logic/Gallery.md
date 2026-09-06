@@ -1,6 +1,6 @@
 # Gallery
 
-15 rules, rewritten from the game bundle.
+16 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -12,6 +12,7 @@
 - [InitializeNametagBonuses](#initializenametagbonuses)
 - [InitializePremHatBonuses](#initializepremhatbonuses)
 - [InitializeTrophyBonuses](#initializetrophybonuses)
+- [NametagX_inTown](#nametagx_intown)
 - [PodiumsOwned](#podiumsowned)
 - [PodiumsOwned_Lv2](#podiumsowned_lv2)
 - [PodiumsOwned_Lv3](#podiumsowned_lv3)
@@ -245,6 +246,24 @@ return 1
 
 **Uses:** `Gallery`, `split`  
 **Reads:** `DNSM`, `ItemDefinitionsGET`, `Spelunk`  
+
+### NametagX_inTown
+
+**Inputs:** `t`
+
+```python
+GalleryDL_entry = cache.DNSM.GalleryDL[round(cache.DNSM.GalleryDN1)]
+return cache.DNSM.GalleryDL.splice(0, 0, 0), round(1940
+  + 16 * floor(max(0, Gallery("PodiumsOwned", 0, 0)
+  - 10) / 2) + (cache.DNSM.GalleryDN2
+  * (t - GalleryDL_entry) - cache.DNSM.GalleryDN2
+  / 2 * min(cache.DNSM.GalleryNametagsOwned
+  - GalleryDL_entry, cache.DNSM.GalleryDL[round(cache.DNSM.GalleryDN1 + 1)]
+  - GalleryDL_entry)))
+```
+
+**Uses:** `Gallery`, `splice`  
+**Reads:** `DNSM`  
 
 ### PodiumsOwned
 

@@ -1,12 +1,13 @@
 import { ComponentModel } from './componentModel';
+import { GameText } from './gameText';
 
 export interface JewelModel {
-    name: string,
+    name: GameText,
     x: number,
     y: number,
     reach: number,
-    effect: string,
-    description: string,
+    effect: GameText,
+    description: GameText,
     bonusGiven: number,
     requirements?: ComponentModel[]
 }

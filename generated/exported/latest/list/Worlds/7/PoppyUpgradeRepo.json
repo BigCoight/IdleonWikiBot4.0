@@ -4,6 +4,7 @@
     "x0": 4,
     "x1": 1.06,
     "unlock": 100,
+    "bonus": "{/minute",
     "description": "Catch { Fish every 30 seconds",
     "x2": 10
   },
@@ -12,6 +13,7 @@
     "x0": 150,
     "x1": 1.2,
     "unlock": 500,
+    "bonus": "+{% Fish Efficiency",
     "description": "Bluefin fishing speed is ]x Faster",
     "x2": 5
   },
@@ -20,6 +22,7 @@
     "x0": 500,
     "x1": 3.5,
     "unlock": 2500,
+    "bonus": "+{ Defence",
     "description": "Catch Shiny Fish at a rate of {%/hr",
     "x2": 50
   },
@@ -28,6 +31,7 @@
     "x0": 10000,
     "x1": 3,
     "unlock": 30000,
+    "bonus": "+{% Fishing XP",
     "description": "Gain a permanent bonus in the real game!",
     "x2": 10
   },
@@ -36,6 +40,7 @@
     "x0": 30000,
     "x1": 1.13,
     "unlock": 250000,
+    "bonus": "+{% Accuracy",
     "description": "All fish upgrades are ~% cheaper",
     "x2": 10
   },
@@ -44,6 +49,7 @@
     "x0": 150000,
     "x1": 1.07,
     "unlock": 3000000,
+    "bonus": "+{% Total DMG",
     "description": "Catch +{ more Bluefin Fish each time",
     "x2": 50
   },
@@ -52,6 +58,7 @@
     "x0": 40000000,
     "x1": 20,
     "unlock": 25000000,
+    "bonus": "+{% AFK Gains",
     "description": "Reset all upgrades and fish for bonuses!",
     "x2": 1
   },
@@ -60,6 +67,7 @@
     "x0": 1200000000,
     "x1": 7.5,
     "unlock": 600000000,
+    "bonus": "+{% Cash",
     "description": "Recruit a new Bluefin fisherman!",
     "x2": 1
   },
@@ -68,6 +76,7 @@
     "x0": 600000000,
     "x1": 1.12,
     "unlock": 4000000000,
+    "bonus": "",
     "description": "Shiny fishing speed is ]x faster",
     "x2": 5
   },
@@ -76,6 +85,7 @@
     "x0": 7500000000,
     "x1": 1.7,
     "unlock": 14000000000,
+    "bonus": "",
     "description": "Next Fisheroo Reset gives +{ more pts!",
     "x2": 1
   },
@@ -84,6 +94,7 @@
     "x0": 20000000000,
     "x1": 1.12,
     "unlock": 80000000000,
+    "bonus": "",
     "description": "Catch +{ more Bluefin Fish each time",
     "x2": 200
   },
@@ -92,6 +103,7 @@
     "x0": 1500000000000,
     "x1": 15,
     "unlock": 400000000000,
+    "bonus": "",
     "description": "Reset it all. Gain a permanent Megafish",
     "x2": 5
   },
@@ -100,6 +112,7 @@
     "x0": 1,
     "x1": 1.15,
     "unlock": 0,
+    "bonus": "+{% Accuracy",
     "description": "Catch +{ more Bluefin Fish each time",
     "x2": 100
   },
@@ -108,6 +121,7 @@
     "x0": 1,
     "x1": 1.1,
     "unlock": 0,
+    "bonus": "+{% Total DMG",
     "description": "+?% chance for extra shiny catches",
     "x2": 700
   },
@@ -116,6 +130,7 @@
     "x0": 1,
     "x1": 1.2,
     "unlock": 0,
+    "bonus": "+{% AFK Gains",
     "description": "Boosts the amount of Bluefin Fish caught by +{%",
     "x2": 8
   },
@@ -124,6 +139,7 @@
     "x0": 4,
     "x1": 1.15,
     "unlock": 0,
+    "bonus": "+{% Cash",
     "description": "All bluefin fish upgrades are ~% cheaper",
     "x2": 15
   },
@@ -132,6 +148,7 @@
     "x0": 2,
     "x1": 1.15,
     "unlock": 0,
+    "bonus": "",
     "description": "Catch Tartar Fish ]x faster",
     "x2": 5
   },
@@ -140,6 +157,7 @@
     "x0": 3,
     "x1": 2,
     "unlock": 0,
+    "bonus": "",
     "description": "Next Fisheroo Reset gives +{ more pts to spend!",
     "x2": 1
   },
@@ -148,6 +166,7 @@
     "x0": 2,
     "x1": 1.1,
     "unlock": 0,
+    "bonus": "",
     "description": "Multipliers in Shiny Fishing show up ?% more often!",
     "x2": 30
   },
@@ -156,6 +175,7 @@
     "x0": 5,
     "x1": 1.2,
     "unlock": 0,
+    "bonus": "",
     "description": "Catch +{ more Bluefin Fish every 100 seconds",
     "x2": 1000
   }

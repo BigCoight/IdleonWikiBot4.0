@@ -1,6 +1,6 @@
 # CauldronStats
 
-14 rules, rewritten from the game bundle.
+15 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -10,6 +10,7 @@
 - [CauldronCosts](#cauldroncosts)
 - [CauldronLvsBrewBonus](#cauldronlvsbrewbonus)
 - [CauldronLvsBrewREQ](#cauldronlvsbrewreq)
+- [ExpPerPtBrewed](#expperptbrewed)
 - [isBubbleSuperr](#isbubblesuperr)
 - [LiquidCap](#liquidcap)
 - [LiquidHRrate](#liquidhrrate)
@@ -166,6 +167,24 @@ return if t < 4
 
 **Uses:** `cauldronp2wbonuses`  
 **Reads:** `CauldronInfo`, `DNSM`  
+
+### ExpPerPtBrewed
+
+**Inputs:** `t`
+
+```python
+if save.CauldronJobs[1][floor(t)] == -1 then 0
+    else (
+        cache.DNSM.CauldStatDN1 = 1,
+        save.CauldronJobs[1][floor(t)] > 3
+        and cache.DNSM.CauldStatDN1 = 2, 15
+        * ExpMulti(5)
+        * cache.DNSM.CauldStatDN1
+    )
+```
+
+**Uses:** `ExpMulti`  
+**Reads:** `CauldronJobs`, `DNSM`  
 
 ### isBubbleSuperr
 
@@ -450,7 +469,7 @@ return 0
 **Uses:** `Companions`, `GuildBonuses`, `Labb`, `RunCodeOfTypeXforThingY`, `SkillStats`, `StampBonus`, `Talent`, `TotalStats`, `cauldronp2wbonuses`  
 **Reads:** `CauldronJobs`, `DNSM`, `DummyText3`, `GetPlayersUsernames`, `PixelHelperActor`, `PlayerDATABASE`, `UserInfo`  
 
-**Follows on to:** [TownProdSpeedPCT](SkillStats.md#townprodspeedpct)
+**Follows on to:** [TownProdSpeedPCT](SkillStats.md#townprodspeedpct), [WIS](TotalStats.md#wis)
 
 **Engine residue:** `engine-behavior`
 

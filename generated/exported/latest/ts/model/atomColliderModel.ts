@@ -1,8 +1,10 @@
+import { GameText } from './gameText';
+
 export interface AtomColliderModel {
-    name: string,
+    name: GameText,
     growthFactor: number,
     baseExponent: number,
     baseCost: number,
     bonusPerLv: number,
-    desc: string
+    desc: GameText
 }

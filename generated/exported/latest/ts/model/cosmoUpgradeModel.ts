@@ -1,7 +1,9 @@
+import { GameText } from './gameText';
+
 export interface CosmoUpgradeModel {
     group: number,
     index: number,
     bonusPerLevel: number,
-    name: string,
-    description: string
+    name: GameText,
+    description: GameText
 }

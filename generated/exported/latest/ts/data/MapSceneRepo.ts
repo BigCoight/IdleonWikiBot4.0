@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { MapSceneModel } from '../model/mapSceneModel';
 import { MapTransitionModel } from '../model/mapTransitionModel';
 
@@ -14,15 +15,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "MininggA"
+                    "scene": new GameText("MininggA")
                 },
                 {
                     "toMap": 6,
-                    "scene": "zDesertaTown"
+                    "scene": new GameText("zDesertaTown")
                 },
                 {
                     "toMap": 7,
-                    "scene": "GrasslandsA"
+                    "scene": new GameText("GrasslandsA")
                 }
             ],
             "npcNodes": [
@@ -43,11 +44,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "GrasslandaTown"
+                    "scene": new GameText("GrasslandaTown")
                 },
                 {
                     "toMap": 9,
-                    "scene": "GrasslandsB"
+                    "scene": new GameText("GrasslandsB")
                 }
             ],
             "npcNodes": []
@@ -59,15 +60,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "GrasslandsA"
+                    "scene": new GameText("GrasslandsA")
                 },
                 {
                     "toMap": 10,
-                    "scene": "GrasslandsC"
+                    "scene": new GameText("GrasslandsC")
                 },
                 {
                     "toMap": 15,
-                    "scene": "GrasslandsE"
+                    "scene": new GameText("GrasslandsE")
                 }
             ],
             "npcNodes": []
@@ -79,11 +80,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 10,
-                    "scene": "GrasslandaTown"
+                    "scene": new GameText("GrasslandaTown")
                 },
                 {
                     "toMap": 12,
-                    "scene": "GrasslandaTown"
+                    "scene": new GameText("GrasslandaTown")
                 }
             ],
             "npcNodes": []
@@ -95,7 +96,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": undefined,
-                    "scene": "GrasslandaTown"
+                    "scene": new GameText("GrasslandaTown")
                 }
             ],
             "npcNodes": []
@@ -107,7 +108,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": undefined,
-                    "scene": "GrasslandaTown"
+                    "scene": new GameText("GrasslandaTown")
                 }
             ],
             "npcNodes": []
@@ -119,11 +120,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "GrasslandaTown"
+                    "scene": new GameText("GrasslandaTown")
                 },
                 {
                     "toMap": 3,
-                    "scene": "MininggB"
+                    "scene": new GameText("MininggB")
                 }
             ],
             "npcNodes": [
@@ -137,15 +138,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 18,
-                    "scene": "MininggA"
+                    "scene": new GameText("MininggA")
                 },
                 {
                     "toMap": 19,
-                    "scene": "MininggC"
+                    "scene": new GameText("MininggC")
                 },
                 {
                     "toMap": 20,
-                    "scene": "GrasslandsH"
+                    "scene": new GameText("GrasslandsH")
                 }
             ],
             "npcNodes": []
@@ -157,11 +158,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "GrasslandaTown"
+                    "scene": new GameText("GrasslandaTown")
                 },
                 {
                     "toMap": 9,
-                    "scene": "SewerB"
+                    "scene": new GameText("SewerB")
                 }
             ],
             "npcNodes": []
@@ -173,11 +174,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "SewerB"
+                    "scene": new GameText("SewerB")
                 },
                 {
                     "toMap": 4,
-                    "scene": "SewerD"
+                    "scene": new GameText("SewerD")
                 }
             ],
             "npcNodes": []
@@ -189,11 +190,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "MininggB"
+                    "scene": new GameText("MininggB")
                 },
                 {
                     "toMap": 7,
-                    "scene": "MininggD"
+                    "scene": new GameText("MininggD")
                 }
             ],
             "npcNodes": []
@@ -205,15 +206,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 14,
-                    "scene": "MininggC"
+                    "scene": new GameText("MininggC")
                 },
                 {
                     "toMap": 99,
-                    "scene": "Miningg2"
+                    "scene": new GameText("Miningg2")
                 },
                 {
                     "toMap": 16,
-                    "scene": "MininggE"
+                    "scene": new GameText("MininggE")
                 }
             ],
             "npcNodes": []
@@ -225,11 +226,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": "MininggD"
+                    "scene": new GameText("MininggD")
                 },
                 {
                     "toMap": 14,
-                    "scene": "MininggF"
+                    "scene": new GameText("MininggF")
                 }
             ],
             "npcNodes": [
@@ -243,15 +244,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 15,
-                    "scene": "JungleA"
+                    "scene": new GameText("JungleA")
                 },
                 {
                     "toMap": 14,
-                    "scene": "TreeInteriorB"
+                    "scene": new GameText("TreeInteriorB")
                 },
                 {
                     "toMap": 16,
-                    "scene": "TreeInteriorD"
+                    "scene": new GameText("TreeInteriorD")
                 }
             ],
             "npcNodes": []
@@ -263,15 +264,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "GrasslandsB"
+                    "scene": new GameText("GrasslandsB")
                 },
                 {
                     "toMap": 9,
-                    "scene": "JungleA"
+                    "scene": new GameText("JungleA")
                 },
                 {
                     "toMap": 10,
-                    "scene": "GrasslandsD"
+                    "scene": new GameText("GrasslandsD")
                 }
             ],
             "npcNodes": []
@@ -283,11 +284,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 10,
-                    "scene": "SewerA"
+                    "scene": new GameText("SewerA")
                 },
                 {
                     "toMap": 11,
-                    "scene": "SewerC"
+                    "scene": new GameText("SewerC")
                 }
             ],
             "npcNodes": []
@@ -299,15 +300,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "GrasslandsC"
+                    "scene": new GameText("GrasslandsC")
                 },
                 {
                     "toMap": 10,
-                    "scene": "JungleB"
+                    "scene": new GameText("JungleB")
                 },
                 {
                     "toMap": 11,
-                    "scene": "TreeInteriorA"
+                    "scene": new GameText("TreeInteriorA")
                 }
             ],
             "npcNodes": []
@@ -319,7 +320,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "GrasslandsC"
+                    "scene": new GameText("GrasslandsC")
                 }
             ],
             "npcNodes": []
@@ -331,11 +332,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": "TreeInteriorA"
+                    "scene": new GameText("TreeInteriorA")
                 },
                 {
                     "toMap": 14,
-                    "scene": "TreeInteriorC"
+                    "scene": new GameText("TreeInteriorC")
                 }
             ],
             "npcNodes": []
@@ -347,11 +348,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "JungleA"
+                    "scene": new GameText("JungleA")
                 },
                 {
                     "toMap": 7,
-                    "scene": "JungleC"
+                    "scene": new GameText("JungleC")
                 }
             ],
             "npcNodes": []
@@ -363,11 +364,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 4,
-                    "scene": "TutorialA"
+                    "scene": new GameText("TutorialA")
                 },
                 {
                     "toMap": 2,
-                    "scene": "TutorialB"
+                    "scene": new GameText("TutorialB")
                 }
             ],
             "npcNodes": []
@@ -379,11 +380,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 4,
-                    "scene": "TutorialA"
+                    "scene": new GameText("TutorialA")
                 },
                 {
                     "toMap": 5,
-                    "scene": "TutorialC"
+                    "scene": new GameText("TutorialC")
                 }
             ],
             "npcNodes": []
@@ -395,7 +396,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": "TreeInteriorA"
+                    "scene": new GameText("TreeInteriorA")
                 }
             ],
             "npcNodes": []
@@ -407,7 +408,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": undefined,
-                    "scene": "JungleZ"
+                    "scene": new GameText("JungleZ")
                 }
             ],
             "npcNodes": []
@@ -419,15 +420,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": "JungleB"
+                    "scene": new GameText("JungleB")
                 },
                 {
                     "toMap": 14,
-                    "scene": "ForestA"
+                    "scene": new GameText("ForestA")
                 },
                 {
                     "toMap": 15,
-                    "scene": "JungleGAME"
+                    "scene": new GameText("JungleGAME")
                 }
             ],
             "npcNodes": []
@@ -439,7 +440,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": "TreeInteriorA"
+                    "scene": new GameText("TreeInteriorA")
                 }
             ],
             "npcNodes": []
@@ -451,11 +452,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "JungleC"
+                    "scene": new GameText("JungleC")
                 },
                 {
                     "toMap": 9,
-                    "scene": "ForestB"
+                    "scene": new GameText("ForestB")
                 }
             ],
             "npcNodes": []
@@ -467,15 +468,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "ForestA"
+                    "scene": new GameText("ForestA")
                 },
                 {
                     "toMap": 16,
-                    "scene": "JungleGAME"
+                    "scene": new GameText("JungleGAME")
                 },
                 {
                     "toMap": 11,
-                    "scene": "ForestC"
+                    "scene": new GameText("ForestC")
                 }
             ],
             "npcNodes": [
@@ -491,7 +492,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "ForestB"
+                    "scene": new GameText("ForestB")
                 }
             ],
             "npcNodes": []
@@ -503,7 +504,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "ForestB"
+                    "scene": new GameText("ForestB")
                 }
             ],
             "npcNodes": []
@@ -515,7 +516,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "TreeInteriorA"
+                    "scene": new GameText("TreeInteriorA")
                 }
             ],
             "npcNodes": []
@@ -527,7 +528,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "TreeInteriorB"
+                    "scene": new GameText("TreeInteriorB")
                 }
             ],
             "npcNodes": [
@@ -541,7 +542,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": "MininggE"
+                    "scene": new GameText("MininggE")
                 }
             ],
             "npcNodes": []
@@ -553,7 +554,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 99,
-                    "scene": "SewerC"
+                    "scene": new GameText("SewerC")
                 }
             ],
             "npcNodes": []
@@ -565,7 +566,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 99,
-                    "scene": "MininggB"
+                    "scene": new GameText("MininggB")
                 }
             ],
             "npcNodes": []
@@ -577,7 +578,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 99,
-                    "scene": "MininggD"
+                    "scene": new GameText("MininggD")
                 }
             ],
             "npcNodes": []
@@ -589,7 +590,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "GrasslandsB"
+                    "scene": new GameText("GrasslandsB")
                 }
             ],
             "npcNodes": []
@@ -601,7 +602,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 12,
-                    "scene": "PREVIOUSMAP"
+                    "scene": new GameText("PREVIOUSMAP")
                 }
             ],
             "npcNodes": []
@@ -613,7 +614,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "SewerC"
+                    "scene": new GameText("SewerC")
                 }
             ],
             "npcNodes": []
@@ -625,7 +626,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "GrasslandsB"
+                    "scene": new GameText("GrasslandsB")
                 }
             ],
             "npcNodes": [
@@ -653,7 +654,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 4,
-                    "scene": "GrasslandsD"
+                    "scene": new GameText("GrasslandsD")
                 }
             ],
             "npcNodes": []
@@ -665,7 +666,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "PREVIOUSMAP"
+                    "scene": new GameText("PREVIOUSMAP")
                 }
             ],
             "npcNodes": []
@@ -719,19 +720,19 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 4,
-                    "scene": "zFishingA"
+                    "scene": new GameText("zFishingA")
                 },
                 {
                     "toMap": 5,
-                    "scene": "ySnowaTown"
+                    "scene": new GameText("ySnowaTown")
                 },
                 {
                     "toMap": 6,
-                    "scene": "zDesertCalmA"
+                    "scene": new GameText("zDesertCalmA")
                 },
                 {
                     "toMap": 15,
-                    "scene": "GrasslandaTown"
+                    "scene": new GameText("GrasslandaTown")
                 }
             ],
             "npcNodes": [
@@ -751,11 +752,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "zDesertaTown"
+                    "scene": new GameText("zDesertaTown")
                 },
                 {
                     "toMap": 7,
-                    "scene": "zDesertCalmB"
+                    "scene": new GameText("zDesertCalmB")
                 }
             ],
             "npcNodes": []
@@ -767,15 +768,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "zDesertCalmA"
+                    "scene": new GameText("zDesertCalmA")
                 },
                 {
                     "toMap": 9,
-                    "scene": "zDesertCalmC"
+                    "scene": new GameText("zDesertCalmC")
                 },
                 {
                     "toMap": 10,
-                    "scene": "zDesertCavernA"
+                    "scene": new GameText("zDesertCavernA")
                 }
             ],
             "npcNodes": []
@@ -787,11 +788,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "zDesertCalmB"
+                    "scene": new GameText("zDesertCalmB")
                 },
                 {
                     "toMap": 9,
-                    "scene": "zDesertMildA"
+                    "scene": new GameText("zDesertMildA")
                 }
             ],
             "npcNodes": []
@@ -803,11 +804,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "zDesertaTown"
+                    "scene": new GameText("zDesertaTown")
                 },
                 {
                     "toMap": 7,
-                    "scene": "zFishingB"
+                    "scene": new GameText("zFishingB")
                 }
             ],
             "npcNodes": [
@@ -821,11 +822,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "zFishingA"
+                    "scene": new GameText("zFishingA")
                 },
                 {
                     "toMap": 10,
-                    "scene": "zFishingC"
+                    "scene": new GameText("zFishingC")
                 }
             ],
             "npcNodes": [
@@ -839,11 +840,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "zFishingA"
+                    "scene": new GameText("zFishingA")
                 },
                 {
                     "toMap": 10,
-                    "scene": "zFishingC"
+                    "scene": new GameText("zFishingC")
                 }
             ],
             "npcNodes": []
@@ -855,11 +856,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "zDesertCalmC"
+                    "scene": new GameText("zDesertCalmC")
                 },
                 {
                     "toMap": 6,
-                    "scene": "zDesertMildB"
+                    "scene": new GameText("zDesertMildB")
                 }
             ],
             "npcNodes": []
@@ -871,11 +872,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 4,
-                    "scene": "zDesertMildA"
+                    "scene": new GameText("zDesertMildA")
                 },
                 {
                     "toMap": 5,
-                    "scene": "zDesertMildC"
+                    "scene": new GameText("zDesertMildC")
                 }
             ],
             "npcNodes": []
@@ -887,11 +888,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 12,
-                    "scene": "zDesertMildB"
+                    "scene": new GameText("zDesertMildB")
                 },
                 {
                     "toMap": 13,
-                    "scene": "zDesertMildD"
+                    "scene": new GameText("zDesertMildD")
                 }
             ],
             "npcNodes": []
@@ -903,11 +904,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "zDesertMildC"
+                    "scene": new GameText("zDesertMildC")
                 },
                 {
                     "toMap": 6,
-                    "scene": "zDesertNightA"
+                    "scene": new GameText("zDesertNightA")
                 }
             ],
             "npcNodes": []
@@ -919,7 +920,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 1,
-                    "scene": "zFishingB"
+                    "scene": new GameText("zFishingB")
                 }
             ],
             "npcNodes": [
@@ -933,11 +934,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "zDesertMildD"
+                    "scene": new GameText("zDesertMildD")
                 },
                 {
                     "toMap": 10,
-                    "scene": "zDesertNightB"
+                    "scene": new GameText("zDesertNightB")
                 }
             ],
             "npcNodes": []
@@ -949,11 +950,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "zDesertNightA"
+                    "scene": new GameText("zDesertNightA")
                 },
                 {
                     "toMap": 10,
-                    "scene": "zDesertNightC"
+                    "scene": new GameText("zDesertNightC")
                 }
             ],
             "npcNodes": []
@@ -965,15 +966,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "zDesertNightB"
+                    "scene": new GameText("zDesertNightB")
                 },
                 {
                     "toMap": 10,
-                    "scene": "zDesertNightD"
+                    "scene": new GameText("zDesertNightD")
                 },
                 {
                     "toMap": 11,
-                    "scene": "zDesertMummy"
+                    "scene": new GameText("zDesertMummy")
                 }
             ],
             "npcNodes": []
@@ -985,7 +986,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "zDesertNightC"
+                    "scene": new GameText("zDesertNightC")
                 }
             ],
             "npcNodes": []
@@ -997,7 +998,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 16,
-                    "scene": "zDesertNightD"
+                    "scene": new GameText("zDesertNightD")
                 }
             ],
             "npcNodes": [
@@ -1011,11 +1012,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "zDesertCalmB"
+                    "scene": new GameText("zDesertCalmB")
                 },
                 {
                     "toMap": 6,
-                    "scene": "zDesertCavernB"
+                    "scene": new GameText("zDesertCavernB")
                 }
             ],
             "npcNodes": []
@@ -1027,7 +1028,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "zDesertCalmB"
+                    "scene": new GameText("zDesertCalmB")
                 }
             ],
             "npcNodes": []
@@ -1039,7 +1040,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "zDesertNightC"
+                    "scene": new GameText("zDesertNightC")
                 }
             ],
             "npcNodes": []
@@ -1051,7 +1052,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "zDesertCavernA"
+                    "scene": new GameText("zDesertCavernA")
                 }
             ],
             "npcNodes": [
@@ -1065,7 +1066,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 99,
-                    "scene": "zDesertCavernA"
+                    "scene": new GameText("zDesertCavernA")
                 }
             ],
             "npcNodes": []
@@ -1077,7 +1078,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 99,
-                    "scene": "zFishingD"
+                    "scene": new GameText("zFishingD")
                 }
             ],
             "npcNodes": [
@@ -1091,7 +1092,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "zDesertCalmC"
+                    "scene": new GameText("zDesertCalmC")
                 }
             ],
             "npcNodes": []
@@ -1285,23 +1286,23 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "ySnowA1"
+                    "scene": new GameText("ySnowA1")
                 },
                 {
                     "toMap": 9,
-                    "scene": "xSpaceaaTown"
+                    "scene": new GameText("xSpaceaaTown")
                 },
                 {
                     "toMap": 8,
-                    "scene": "ySnowZ1"
+                    "scene": new GameText("ySnowZ1")
                 },
                 {
                     "toMap": 10,
-                    "scene": "zDesertaTown"
+                    "scene": new GameText("zDesertaTown")
                 },
                 {
                     "toMap": 21,
-                    "scene": "ySnowA4"
+                    "scene": new GameText("ySnowA4")
                 }
             ],
             "npcNodes": [
@@ -1327,11 +1328,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "ySnowaTown"
+                    "scene": new GameText("ySnowaTown")
                 },
                 {
                     "toMap": 9,
-                    "scene": "ySnowA2"
+                    "scene": new GameText("ySnowA2")
                 }
             ],
             "npcNodes": []
@@ -1343,7 +1344,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 3,
-                    "scene": "ySnowaTown"
+                    "scene": new GameText("ySnowaTown")
                 }
             ],
             "npcNodes": []
@@ -1355,11 +1356,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "ySnowA1"
+                    "scene": new GameText("ySnowA1")
                 },
                 {
                     "toMap": 8,
-                    "scene": "ySnowA3"
+                    "scene": new GameText("ySnowA3")
                 }
             ],
             "npcNodes": []
@@ -1371,15 +1372,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "ySnowA2"
+                    "scene": new GameText("ySnowA2")
                 },
                 {
                     "toMap": 10,
-                    "scene": "ySnowB1"
+                    "scene": new GameText("ySnowB1")
                 },
                 {
                     "toMap": 11,
-                    "scene": "ySnowD1"
+                    "scene": new GameText("ySnowD1")
                 }
             ],
             "npcNodes": []
@@ -1391,11 +1392,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "ySnowA3"
+                    "scene": new GameText("ySnowA3")
                 },
                 {
                     "toMap": 9,
-                    "scene": "ySnowB2"
+                    "scene": new GameText("ySnowB2")
                 }
             ],
             "npcNodes": []
@@ -1407,11 +1408,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "ySnowB1"
+                    "scene": new GameText("ySnowB1")
                 },
                 {
                     "toMap": 9,
-                    "scene": "ySnowB3"
+                    "scene": new GameText("ySnowB3")
                 }
             ],
             "npcNodes": []
@@ -1423,11 +1424,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "ySnowB2"
+                    "scene": new GameText("ySnowB2")
                 },
                 {
                     "toMap": 7,
-                    "scene": "ySnowB4"
+                    "scene": new GameText("ySnowB4")
                 }
             ],
             "npcNodes": []
@@ -1439,11 +1440,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "ySnowB3"
+                    "scene": new GameText("ySnowB3")
                 },
                 {
                     "toMap": 10,
-                    "scene": "ySnowB5"
+                    "scene": new GameText("ySnowB5")
                 }
             ],
             "npcNodes": []
@@ -1455,11 +1456,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 10,
-                    "scene": "ySnowB4"
+                    "scene": new GameText("ySnowB4")
                 },
                 {
                     "toMap": 11,
-                    "scene": "ySnowC1"
+                    "scene": new GameText("ySnowC1")
                 }
             ],
             "npcNodes": []
@@ -1471,11 +1472,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 10,
-                    "scene": "ySnowB5"
+                    "scene": new GameText("ySnowB5")
                 },
                 {
                     "toMap": 11,
-                    "scene": "ySnowC2"
+                    "scene": new GameText("ySnowC2")
                 }
             ],
             "npcNodes": []
@@ -1487,11 +1488,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "ySnowC1"
+                    "scene": new GameText("ySnowC1")
                 },
                 {
                     "toMap": 10,
-                    "scene": "ySnowC3"
+                    "scene": new GameText("ySnowC3")
                 }
             ],
             "npcNodes": []
@@ -1503,11 +1504,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "ySnowC2"
+                    "scene": new GameText("ySnowC2")
                 },
                 {
                     "toMap": 9,
-                    "scene": "ySnowC4"
+                    "scene": new GameText("ySnowC4")
                 }
             ],
             "npcNodes": []
@@ -1519,7 +1520,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 10,
-                    "scene": "ySnowC3"
+                    "scene": new GameText("ySnowC3")
                 }
             ],
             "npcNodes": []
@@ -1531,7 +1532,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "ySnowC4"
+                    "scene": new GameText("ySnowC4")
                 }
             ],
             "npcNodes": []
@@ -1543,7 +1544,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "ySnowA2"
+                    "scene": new GameText("ySnowA2")
                 }
             ],
             "npcNodes": []
@@ -1555,11 +1556,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "ySnowA3"
+                    "scene": new GameText("ySnowA3")
                 },
                 {
                     "toMap": 7,
-                    "scene": "ySnowD2"
+                    "scene": new GameText("ySnowD2")
                 }
             ],
             "npcNodes": []
@@ -1571,7 +1572,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "ySnowD1"
+                    "scene": new GameText("ySnowD1")
                 }
             ],
             "npcNodes": []
@@ -1583,7 +1584,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 3,
-                    "scene": "ySnowaTown"
+                    "scene": new GameText("ySnowaTown")
                 }
             ],
             "npcNodes": [
@@ -1597,7 +1598,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 99,
-                    "scene": "ySnowA4"
+                    "scene": new GameText("ySnowA4")
                 }
             ],
             "npcNodes": []
@@ -1609,7 +1610,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 3,
-                    "scene": "ySnowD2"
+                    "scene": new GameText("ySnowD2")
                 }
             ],
             "npcNodes": []
@@ -1824,15 +1825,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 10,
-                    "scene": "ySnowaTown"
+                    "scene": new GameText("ySnowaTown")
                 },
                 {
                     "toMap": 12,
-                    "scene": "wLavaaTown"
+                    "scene": new GameText("wLavaaTown")
                 },
                 {
                     "toMap": 11,
-                    "scene": "xSpaceA1"
+                    "scene": new GameText("xSpaceA1")
                 }
             ],
             "npcNodes": [
@@ -1851,11 +1852,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "xSpaceaaTown"
+                    "scene": new GameText("xSpaceaaTown")
                 },
                 {
                     "toMap": 7,
-                    "scene": "xSpaceA2"
+                    "scene": new GameText("xSpaceA2")
                 }
             ],
             "npcNodes": []
@@ -1867,11 +1868,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "xSpaceA1"
+                    "scene": new GameText("xSpaceA1")
                 },
                 {
                     "toMap": 12,
-                    "scene": "xSpaceA3"
+                    "scene": new GameText("xSpaceA3")
                 }
             ],
             "npcNodes": []
@@ -1883,11 +1884,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 4,
-                    "scene": "xSpaceA2"
+                    "scene": new GameText("xSpaceA2")
                 },
                 {
                     "toMap": 5,
-                    "scene": "xSpaceA4"
+                    "scene": new GameText("xSpaceA4")
                 }
             ],
             "npcNodes": []
@@ -1899,11 +1900,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "xSpaceA3"
+                    "scene": new GameText("xSpaceA3")
                 },
                 {
                     "toMap": 12,
-                    "scene": "xSpaceB1"
+                    "scene": new GameText("xSpaceB1")
                 }
             ],
             "npcNodes": []
@@ -1915,11 +1916,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 15,
-                    "scene": "xSpaceA4"
+                    "scene": new GameText("xSpaceA4")
                 },
                 {
                     "toMap": 16,
-                    "scene": "xSpaceB2"
+                    "scene": new GameText("xSpaceB2")
                 }
             ],
             "npcNodes": []
@@ -1931,11 +1932,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "xSpaceB1"
+                    "scene": new GameText("xSpaceB1")
                 },
                 {
                     "toMap": 8,
-                    "scene": "xSpaceB3"
+                    "scene": new GameText("xSpaceB3")
                 }
             ],
             "npcNodes": []
@@ -1947,11 +1948,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "xSpaceB2"
+                    "scene": new GameText("xSpaceB2")
                 },
                 {
                     "toMap": 7,
-                    "scene": "xSpaceB4"
+                    "scene": new GameText("xSpaceB4")
                 }
             ],
             "npcNodes": []
@@ -1963,11 +1964,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "xSpaceB3"
+                    "scene": new GameText("xSpaceB3")
                 },
                 {
                     "toMap": 8,
-                    "scene": "xSpaceB5"
+                    "scene": new GameText("xSpaceB5")
                 }
             ],
             "npcNodes": []
@@ -1979,11 +1980,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": "xSpaceB4"
+                    "scene": new GameText("xSpaceB4")
                 },
                 {
                     "toMap": 14,
-                    "scene": "xSpaceC1"
+                    "scene": new GameText("xSpaceC1")
                 }
             ],
             "npcNodes": []
@@ -1995,11 +1996,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "xSpaceB5"
+                    "scene": new GameText("xSpaceB5")
                 },
                 {
                     "toMap": 7,
-                    "scene": "xSpaceC2"
+                    "scene": new GameText("xSpaceC2")
                 }
             ],
             "npcNodes": []
@@ -2011,11 +2012,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "xSpaceC1"
+                    "scene": new GameText("xSpaceC1")
                 },
                 {
                     "toMap": 12,
-                    "scene": "xSpaceC3"
+                    "scene": new GameText("xSpaceC3")
                 }
             ],
             "npcNodes": []
@@ -2027,11 +2028,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 10,
-                    "scene": "xSpaceC2"
+                    "scene": new GameText("xSpaceC2")
                 },
                 {
                     "toMap": 11,
-                    "scene": "xSpaceC4"
+                    "scene": new GameText("xSpaceC4")
                 }
             ],
             "npcNodes": []
@@ -2043,7 +2044,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "xSpaceC3"
+                    "scene": new GameText("xSpaceC3")
                 }
             ],
             "npcNodes": []
@@ -2055,7 +2056,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "xSpaceA2"
+                    "scene": new GameText("xSpaceA2")
                 }
             ],
             "npcNodes": []
@@ -2067,7 +2068,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 12,
-                    "scene": "xSpaceC4"
+                    "scene": new GameText("xSpaceC4")
                 }
             ],
             "npcNodes": []
@@ -2079,7 +2080,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 15,
-                    "scene": "xSpaceC2"
+                    "scene": new GameText("xSpaceC2")
                 }
             ],
             "npcNodes": []
@@ -2324,15 +2325,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 12,
-                    "scene": "xSpaceaaTown"
+                    "scene": new GameText("xSpaceaaTown")
                 },
                 {
                     "toMap": 13,
-                    "scene": "vSpiritaTown"
+                    "scene": new GameText("vSpiritaTown")
                 },
                 {
                     "toMap": 14,
-                    "scene": "wLavaA1"
+                    "scene": new GameText("wLavaA1")
                 }
             ],
             "npcNodes": [
@@ -2350,11 +2351,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "wLavaaTown"
+                    "scene": new GameText("wLavaaTown")
                 },
                 {
                     "toMap": 6,
-                    "scene": "wLavaA2"
+                    "scene": new GameText("wLavaA2")
                 }
             ],
             "npcNodes": []
@@ -2366,11 +2367,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "wLavaA1"
+                    "scene": new GameText("wLavaA1")
                 },
                 {
                     "toMap": 9,
-                    "scene": "wLavaA3"
+                    "scene": new GameText("wLavaA3")
                 }
             ],
             "npcNodes": []
@@ -2382,15 +2383,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "wLavaA2"
+                    "scene": new GameText("wLavaA2")
                 },
                 {
                     "toMap": 10,
-                    "scene": "wLavaA4"
+                    "scene": new GameText("wLavaA4")
                 },
                 {
                     "toMap": 12,
-                    "scene": "wLavaAhole"
+                    "scene": new GameText("wLavaAhole")
                 }
             ],
             "npcNodes": []
@@ -2402,11 +2403,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "wLavaA3"
+                    "scene": new GameText("wLavaA3")
                 },
                 {
                     "toMap": 9,
-                    "scene": "wLavaA5"
+                    "scene": new GameText("wLavaA5")
                 }
             ],
             "npcNodes": []
@@ -2418,11 +2419,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 16,
-                    "scene": "wLavaA4"
+                    "scene": new GameText("wLavaA4")
                 },
                 {
                     "toMap": 17,
-                    "scene": "wLavaB1"
+                    "scene": new GameText("wLavaB1")
                 }
             ],
             "npcNodes": []
@@ -2434,11 +2435,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "wLavaA5"
+                    "scene": new GameText("wLavaA5")
                 },
                 {
                     "toMap": 8,
-                    "scene": "wLavaB2"
+                    "scene": new GameText("wLavaB2")
                 }
             ],
             "npcNodes": []
@@ -2450,11 +2451,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "wLavaB1"
+                    "scene": new GameText("wLavaB1")
                 },
                 {
                     "toMap": 12,
-                    "scene": "wLavaB3"
+                    "scene": new GameText("wLavaB3")
                 }
             ],
             "npcNodes": []
@@ -2466,11 +2467,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 4,
-                    "scene": "wLavaB2"
+                    "scene": new GameText("wLavaB2")
                 },
                 {
                     "toMap": 5,
-                    "scene": "wLavaB4"
+                    "scene": new GameText("wLavaB4")
                 }
             ],
             "npcNodes": []
@@ -2482,11 +2483,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "wLavaB3"
+                    "scene": new GameText("wLavaB3")
                 },
                 {
                     "toMap": 7,
-                    "scene": "wLavaB5"
+                    "scene": new GameText("wLavaB5")
                 }
             ],
             "npcNodes": []
@@ -2498,11 +2499,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "wLavaB4"
+                    "scene": new GameText("wLavaB4")
                 },
                 {
                     "toMap": 10,
-                    "scene": "wLavaB6"
+                    "scene": new GameText("wLavaB6")
                 }
             ],
             "npcNodes": []
@@ -2514,11 +2515,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 10,
-                    "scene": "wLavaB5"
+                    "scene": new GameText("wLavaB5")
                 },
                 {
                     "toMap": 11,
-                    "scene": "wLavaC1"
+                    "scene": new GameText("wLavaC1")
                 }
             ],
             "npcNodes": []
@@ -2530,11 +2531,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": "wLavaB6"
+                    "scene": new GameText("wLavaB6")
                 },
                 {
                     "toMap": 14,
-                    "scene": "wLavaC2"
+                    "scene": new GameText("wLavaC2")
                 }
             ],
             "npcNodes": []
@@ -2546,7 +2547,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "wLavaC1"
+                    "scene": new GameText("wLavaC1")
                 }
             ],
             "npcNodes": []
@@ -2558,7 +2559,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 2,
-                    "scene": "wLavaB6"
+                    "scene": new GameText("wLavaB6")
                 }
             ],
             "npcNodes": []
@@ -2570,7 +2571,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "wLavaA2"
+                    "scene": new GameText("wLavaA2")
                 }
             ],
             "npcNodes": []
@@ -2582,7 +2583,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "wLavaA3"
+                    "scene": new GameText("wLavaA3")
                 }
             ],
             "npcNodes": []
@@ -2825,15 +2826,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 12,
-                    "scene": "wLavaaTown"
+                    "scene": new GameText("wLavaaTown")
                 },
                 {
                     "toMap": 13,
-                    "scene": "uAquaaTown"
+                    "scene": new GameText("uAquaaTown")
                 },
                 {
                     "toMap": 14,
-                    "scene": "vSpiritA1"
+                    "scene": new GameText("vSpiritA1")
                 }
             ],
             "npcNodes": [
@@ -2851,11 +2852,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "vSpiritaTown"
+                    "scene": new GameText("vSpiritaTown")
                 },
                 {
                     "toMap": 7,
-                    "scene": "vSpiritA2"
+                    "scene": new GameText("vSpiritA2")
                 }
             ],
             "npcNodes": []
@@ -2867,11 +2868,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "vSpiritA1"
+                    "scene": new GameText("vSpiritA1")
                 },
                 {
                     "toMap": 8,
-                    "scene": "vSpiritA3"
+                    "scene": new GameText("vSpiritA3")
                 }
             ],
             "npcNodes": []
@@ -2883,11 +2884,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "vSpiritA2"
+                    "scene": new GameText("vSpiritA2")
                 },
                 {
                     "toMap": 6,
-                    "scene": "vSpiritA4"
+                    "scene": new GameText("vSpiritA4")
                 }
             ],
             "npcNodes": []
@@ -2899,11 +2900,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "vSpiritA3"
+                    "scene": new GameText("vSpiritA3")
                 },
                 {
                     "toMap": 8,
-                    "scene": "vSpiritA5"
+                    "scene": new GameText("vSpiritA5")
                 }
             ],
             "npcNodes": []
@@ -2915,11 +2916,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 12,
-                    "scene": "vSpiritA4"
+                    "scene": new GameText("vSpiritA4")
                 },
                 {
                     "toMap": 13,
-                    "scene": "vSpiritB1"
+                    "scene": new GameText("vSpiritB1")
                 }
             ],
             "npcNodes": []
@@ -2931,11 +2932,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "vSpiritA5"
+                    "scene": new GameText("vSpiritA5")
                 },
                 {
                     "toMap": 8,
-                    "scene": "vSpiritB2"
+                    "scene": new GameText("vSpiritB2")
                 }
             ],
             "npcNodes": []
@@ -2947,11 +2948,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "vSpiritB1"
+                    "scene": new GameText("vSpiritB1")
                 },
                 {
                     "toMap": 6,
-                    "scene": "vSpiritB3"
+                    "scene": new GameText("vSpiritB3")
                 }
             ],
             "npcNodes": []
@@ -2963,11 +2964,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "vSpiritB2"
+                    "scene": new GameText("vSpiritB2")
                 },
                 {
                     "toMap": 12,
-                    "scene": "vSpiritB4"
+                    "scene": new GameText("vSpiritB4")
                 }
             ],
             "npcNodes": []
@@ -2979,11 +2980,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "vSpiritB3"
+                    "scene": new GameText("vSpiritB3")
                 },
                 {
                     "toMap": 12,
-                    "scene": "vSpiritC1"
+                    "scene": new GameText("vSpiritC1")
                 }
             ],
             "npcNodes": []
@@ -2995,11 +2996,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 15,
-                    "scene": "vSpiritB4"
+                    "scene": new GameText("vSpiritB4")
                 },
                 {
                     "toMap": 16,
-                    "scene": "vSpiritC2"
+                    "scene": new GameText("vSpiritC2")
                 }
             ],
             "npcNodes": []
@@ -3011,11 +3012,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "vSpiritC1"
+                    "scene": new GameText("vSpiritC1")
                 },
                 {
                     "toMap": 8,
-                    "scene": "vSpiritD1"
+                    "scene": new GameText("vSpiritD1")
                 }
             ],
             "npcNodes": []
@@ -3027,11 +3028,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 21,
-                    "scene": "vSpiritC2"
+                    "scene": new GameText("vSpiritC2")
                 },
                 {
                     "toMap": 22,
-                    "scene": "vSpiritD2"
+                    "scene": new GameText("vSpiritD2")
                 }
             ],
             "npcNodes": []
@@ -3043,11 +3044,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "vSpiritD1"
+                    "scene": new GameText("vSpiritD1")
                 },
                 {
                     "toMap": 9,
-                    "scene": "vSpiritD3"
+                    "scene": new GameText("vSpiritD3")
                 }
             ],
             "npcNodes": []
@@ -3059,7 +3060,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "vSpiritD2"
+                    "scene": new GameText("vSpiritD2")
                 }
             ],
             "npcNodes": []
@@ -3071,7 +3072,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 4,
-                    "scene": "vSpiritA2"
+                    "scene": new GameText("vSpiritA2")
                 }
             ],
             "npcNodes": []
@@ -3083,7 +3084,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "vSpiritD3"
+                    "scene": new GameText("vSpiritD3")
                 }
             ],
             "npcNodes": []
@@ -3326,15 +3327,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 12,
-                    "scene": "vSpiritaTown"
+                    "scene": new GameText("vSpiritaTown")
                 },
                 {
                     "toMap": 13,
-                    "scene": "NEXTWORLD"
+                    "scene": new GameText("NEXTWORLD")
                 },
                 {
                     "toMap": 14,
-                    "scene": "uAquaA1"
+                    "scene": new GameText("uAquaA1")
                 }
             ],
             "npcNodes": [
@@ -3354,11 +3355,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "uAquaaTown"
+                    "scene": new GameText("uAquaaTown")
                 },
                 {
                     "toMap": 7,
-                    "scene": "uAquaA2"
+                    "scene": new GameText("uAquaA2")
                 }
             ],
             "npcNodes": []
@@ -3370,11 +3371,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 15,
-                    "scene": "uAquaA1"
+                    "scene": new GameText("uAquaA1")
                 },
                 {
                     "toMap": 16,
-                    "scene": "uAquaA3"
+                    "scene": new GameText("uAquaA3")
                 }
             ],
             "npcNodes": []
@@ -3386,15 +3387,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "uAquaA2"
+                    "scene": new GameText("uAquaA2")
                 },
                 {
                     "toMap": 8,
-                    "scene": "uAquaA7"
+                    "scene": new GameText("uAquaA7")
                 },
                 {
                     "toMap": 7,
-                    "scene": "uAquaA4"
+                    "scene": new GameText("uAquaA4")
                 }
             ],
             "npcNodes": []
@@ -3406,11 +3407,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "uAquaA3"
+                    "scene": new GameText("uAquaA3")
                 },
                 {
                     "toMap": 8,
-                    "scene": "uAquaA5"
+                    "scene": new GameText("uAquaA5")
                 }
             ],
             "npcNodes": []
@@ -3422,15 +3423,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 27,
-                    "scene": "uAquaA4"
+                    "scene": new GameText("uAquaA4")
                 },
                 {
                     "toMap": 28,
-                    "scene": "uAquaB1"
+                    "scene": new GameText("uAquaB1")
                 },
                 {
                     "toMap": 29,
-                    "scene": "uAquaA6"
+                    "scene": new GameText("uAquaA6")
                 }
             ],
             "npcNodes": []
@@ -3442,7 +3443,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 3,
-                    "scene": "uAquaA5"
+                    "scene": new GameText("uAquaA5")
                 }
             ],
             "npcNodes": []
@@ -3454,15 +3455,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "uAquaA3"
+                    "scene": new GameText("uAquaA3")
                 },
                 {
                     "toMap": 12,
-                    "scene": "uAquaA10"
+                    "scene": new GameText("uAquaA10")
                 },
                 {
                     "toMap": 13,
-                    "scene": "uAquaA8"
+                    "scene": new GameText("uAquaA8")
                 }
             ],
             "npcNodes": []
@@ -3474,11 +3475,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 20,
-                    "scene": "uAquaA7"
+                    "scene": new GameText("uAquaA7")
                 },
                 {
                     "toMap": 21,
-                    "scene": "uAquaA9"
+                    "scene": new GameText("uAquaA9")
                 }
             ],
             "npcNodes": []
@@ -3490,7 +3491,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 16,
-                    "scene": "uAquaA8"
+                    "scene": new GameText("uAquaA8")
                 }
             ],
             "npcNodes": []
@@ -3502,15 +3503,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "uAquaA7"
+                    "scene": new GameText("uAquaA7")
                 },
                 {
                     "toMap": 9,
-                    "scene": "uAquaA11"
+                    "scene": new GameText("uAquaA11")
                 },
                 {
                     "toMap": 10,
-                    "scene": "uAquaA10"
+                    "scene": new GameText("uAquaA10")
                 }
             ],
             "npcNodes": []
@@ -3522,11 +3523,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 14,
-                    "scene": "uAquaA10"
+                    "scene": new GameText("uAquaA10")
                 },
                 {
                     "toMap": 15,
-                    "scene": "uAquaA12"
+                    "scene": new GameText("uAquaA12")
                 }
             ],
             "npcNodes": []
@@ -3538,7 +3539,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 5,
-                    "scene": "uAquaA11"
+                    "scene": new GameText("uAquaA11")
                 }
             ],
             "npcNodes": []
@@ -3550,7 +3551,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "uAquaA10"
+                    "scene": new GameText("uAquaA10")
                 }
             ],
             "npcNodes": []
@@ -3562,7 +3563,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "uAquaA2"
+                    "scene": new GameText("uAquaA2")
                 }
             ],
             "npcNodes": []
@@ -3574,11 +3575,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 14,
-                    "scene": "uAquaA5"
+                    "scene": new GameText("uAquaA5")
                 },
                 {
                     "toMap": 15,
-                    "scene": "uAquaB2"
+                    "scene": new GameText("uAquaB2")
                 }
             ],
             "npcNodes": []
@@ -3590,11 +3591,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 8,
-                    "scene": "uAquaB1"
+                    "scene": new GameText("uAquaB1")
                 },
                 {
                     "toMap": 9,
-                    "scene": "uAquaB3"
+                    "scene": new GameText("uAquaB3")
                 }
             ],
             "npcNodes": []
@@ -3606,15 +3607,15 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "uAquaB2"
+                    "scene": new GameText("uAquaB2")
                 },
                 {
                     "toMap": 12,
-                    "scene": "uAquaB11"
+                    "scene": new GameText("uAquaB11")
                 },
                 {
                     "toMap": 13,
-                    "scene": "uAquaB4"
+                    "scene": new GameText("uAquaB4")
                 }
             ],
             "npcNodes": []
@@ -3626,11 +3627,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "uAquaB3"
+                    "scene": new GameText("uAquaB3")
                 },
                 {
                     "toMap": 10,
-                    "scene": "uAquaB5"
+                    "scene": new GameText("uAquaB5")
                 }
             ],
             "npcNodes": [
@@ -3644,11 +3645,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "uAquaB4"
+                    "scene": new GameText("uAquaB4")
                 },
                 {
                     "toMap": 12,
-                    "scene": "uAquaB6"
+                    "scene": new GameText("uAquaB6")
                 }
             ],
             "npcNodes": []
@@ -3660,11 +3661,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 17,
-                    "scene": "uAquaB5"
+                    "scene": new GameText("uAquaB5")
                 },
                 {
                     "toMap": 18,
-                    "scene": "uAquaB7"
+                    "scene": new GameText("uAquaB7")
                 }
             ],
             "npcNodes": []
@@ -3676,11 +3677,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 7,
-                    "scene": "uAquaB6"
+                    "scene": new GameText("uAquaB6")
                 },
                 {
                     "toMap": 8,
-                    "scene": "uAquaB8"
+                    "scene": new GameText("uAquaB8")
                 }
             ],
             "npcNodes": []
@@ -3692,11 +3693,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 9,
-                    "scene": "uAquaB7"
+                    "scene": new GameText("uAquaB7")
                 },
                 {
                     "toMap": 10,
-                    "scene": "uAquaB9"
+                    "scene": new GameText("uAquaB9")
                 }
             ],
             "npcNodes": []
@@ -3708,11 +3709,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 12,
-                    "scene": "uAquaB8"
+                    "scene": new GameText("uAquaB8")
                 },
                 {
                     "toMap": 13,
-                    "scene": "uAquaB9"
+                    "scene": new GameText("uAquaB9")
                 }
             ],
             "npcNodes": []
@@ -3724,11 +3725,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 15,
-                    "scene": "uAquaB9"
+                    "scene": new GameText("uAquaB9")
                 },
                 {
                     "toMap": 16,
-                    "scene": "uAquaB10"
+                    "scene": new GameText("uAquaB10")
                 }
             ],
             "npcNodes": []
@@ -3740,11 +3741,11 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 11,
-                    "scene": "uAquaB3"
+                    "scene": new GameText("uAquaB3")
                 },
                 {
                     "toMap": 12,
-                    "scene": "uAquaB12"
+                    "scene": new GameText("uAquaB12")
                 }
             ],
             "npcNodes": []
@@ -3756,7 +3757,7 @@ export const initMapSceneRepo = () => {
             "transitions": [
                 {
                     "toMap": 6,
-                    "scene": "uAquaB11"
+                    "scene": new GameText("uAquaB11")
                 }
             ],
             "npcNodes": []

@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { LabBonusModel } from '../model/labBonusModel';
 
 export class LabBonusBase { constructor(public index: number, public data: LabBonusModel) { } }
@@ -13,8 +14,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 1,
-            "name": "Animal Farm",
-            "description": "+1% Total Damage for every different species you have bred within Mob Breeding. You just need to breed the Mob type one time for it to count! @ - @ Total Bonus: {%"
+            "name": new GameText("Animal_Farm"),
+            "description": new GameText("+1%_Total_Damage_for_every_different_species_you_have_bred_within_Mob_Breeding._You_just_need_to_breed_the_Mob_type_one_time_for_it_to_count!_@_-_@_Total_Bonus:_{%")
         }),
         new LabBonusBase(1, <LabBonusModel>{
             "number": 1,
@@ -23,8 +24,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 1,
             "bonusOn": 2,
-            "name": "Wired In",
-            "description": "All Uploaded Players print 2x more resources from their section of the 3D Printer. The displayed amount will NOT appear doubled, just to avoid confusion as to what your actual base Sampling Rate is, but it will be displayed in blue."
+            "name": new GameText("Wired_In"),
+            "description": new GameText("All_Uploaded_Players_print_2x_more_resources_from_their_section_of_the_3D_Printer._The_displayed_amount_will_NOT_appear_doubled,_just_to_avoid_confusion_as_to_what_your_actual_base_Sampling_Rate_is,_but_it_will_be_displayed_in_blue.")
         }),
         new LabBonusBase(2, <LabBonusModel>{
             "number": 2,
@@ -33,8 +34,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 1,
             "bonusOn": 3,
-            "name": "Gilded Cyclical Tubing",
-            "description": "All refinery cycles occur 3x faster. Faster cycles means more salts!"
+            "name": new GameText("Gilded_Cyclical_Tubing"),
+            "description": new GameText("All_refinery_cycles_occur_3x_faster._Faster_cycles_means_more_salts!")
         }),
         new LabBonusBase(3, <LabBonusModel>{
             "number": 3,
@@ -43,8 +44,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 1,
-            "name": "No Bubble Left Behind",
-            "description": "Every 24 hours, your 3 lowest level Alchemy Bubbles gets +1 Lv. This only applies to bubbles Lv 5 or higher, so it's more like 'your lowest level bubble that is at least level 5'. ALSO, it only works on the first 15 bubbles of each colour! @ Doesn't trigger on days that you don't login."
+            "name": new GameText("No_Bubble_Left_Behind"),
+            "description": new GameText("Every_24_hours,_your_3_lowest_level_Alchemy_Bubbles_gets_+1_Lv._This_only_applies_to_bubbles_Lv_5_or_higher,_so_it's_more_like_'your_lowest_level_bubble_that_is_at_least_level_5'._ALSO,_it_only_works_on_the_first_15_bubbles_of_each_colour!_@_Doesn't_trigger_on_days_that_you_don't_login.")
         }),
         new LabBonusBase(4, <LabBonusModel>{
             "number": 4,
@@ -53,8 +54,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 1,
             "bonusOn": 2,
-            "name": "Killer's Brightside",
-            "description": "All monster kills count for 2x more than normal for things like opening portals and Death Note. Doesn't increase resource drops or exp gain."
+            "name": new GameText("Killer's_Brightside"),
+            "description": new GameText("All_monster_kills_count_for_2x_more_than_normal_for_things_like_opening_portals_and_Death_Note._Doesn't_increase_resource_drops_or_exp_gain.")
         }),
         new LabBonusBase(5, <LabBonusModel>{
             "number": 5,
@@ -63,8 +64,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 1,
-            "name": "Shrine World Tour",
-            "description": "If a shrine is placed within town, instead of in a monster map, it will act as though it is placed in EVERY map in that entire world!"
+            "name": new GameText("Shrine_World_Tour"),
+            "description": new GameText("If_a_shrine_is_placed_within_town,_instead_of_in_a_monster_map,_it_will_act_as_though_it_is_placed_in_EVERY_map_in_that_entire_world!")
         }),
         new LabBonusBase(6, <LabBonusModel>{
             "number": 6,
@@ -73,8 +74,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 1,
             "bonusOn": 5,
-            "name": "Viaduct of the Gods",
-            "description": "All alchemy liquids have x5 higher max capacity. However, you regenerate alchemy liquids -30% slower."
+            "name": new GameText("Viaduct_of_the_Gods"),
+            "description": new GameText("All_alchemy_liquids_have_x5_higher_max_capacity._However,_you_regenerate_alchemy_liquids_-30%_slower.")
         }),
         new LabBonusBase(7, <LabBonusModel>{
             "number": 7,
@@ -83,8 +84,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 1,
             "bonusOn": 2,
-            "name": "Certified Stamp Book",
-            "description": "All Stamps, except for MISC tab stamps, give DOUBLE the bonus."
+            "name": new GameText("Certified_Stamp_Book"),
+            "description": new GameText("All_Stamps,_except_for_MISC_tab_stamps,_give_DOUBLE_the_bonus.")
         }),
         new LabBonusBase(8, <LabBonusModel>{
             "number": 8,
@@ -93,8 +94,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 1,
             "bonusOn": 1.5,
-            "name": "Spelunker Obol",
-            "description": "1.50x higher effects from all active Jewels within the Mainframe, and gives you +50% rememberance of the game Idle Skilling. @ This bonus always has a 80px connection range no matter what!"
+            "name": new GameText("Spelunker_Obol"),
+            "description": new GameText("1.50x_higher_effects_from_all_active_Jewels_within_the_Mainframe,_and_gives_you_+50%_rememberance_of_the_game_Idle_Skilling._@_This_bonus_always_has_a_80px_connection_range_no_matter_what!")
         }),
         new LabBonusBase(9, <LabBonusModel>{
             "number": 9,
@@ -103,8 +104,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 2,
-            "name": "Fungi Finger Pocketer",
-            "description": "+2% extra cash from monsters for every 1 million Green Mushroom kills your account has, which can be viewed at Death Note. @ - @ Total Bonus: {%"
+            "name": new GameText("Fungi_Finger_Pocketer"),
+            "description": new GameText("+2%_extra_cash_from_monsters_for_every_1_million_Green_Mushroom_kills_your_account_has,_which_can_be_viewed_at_Death_Note._@_-_@_Total_Bonus:_{%")
         }),
         new LabBonusBase(10, <LabBonusModel>{
             "number": 10,
@@ -113,8 +114,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 1,
             "bonusOn": 2,
-            "name": "My 1st Chemistry Set",
-            "description": "All Vials in Alchemy give DOUBLE the bonus. The bonus description will reflect this doubling."
+            "name": new GameText("My_1st_Chemistry_Set"),
+            "description": new GameText("All_Vials_in_Alchemy_give_DOUBLE_the_bonus._The_bonus_description_will_reflect_this_doubling.")
         }),
         new LabBonusBase(11, <LabBonusModel>{
             "number": 11,
@@ -123,8 +124,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 2,
-            "name": "Unadulterated Banking Fury",
-            "description": "+2% Total Damage for each 'green stack' of resources in your bank. A 'green stack' is a stack in your Storage Chest with 10 million or more items, since the number turns Green after 10M! @ - @ Total Bonus: {%"
+            "name": new GameText("Unadulterated_Banking_Fury"),
+            "description": new GameText("+2%_Total_Damage_for_each_'green_stack'_of_resources_in_your_bank._A_'green_stack'_is_a_stack_in_your_Storage_Chest_with_10_million_or_more_items,_since_the_number_turns_Green_after_10M!_@_-_@_Total_Bonus:_{%")
         }),
         new LabBonusBase(12, <LabBonusModel>{
             "number": 12,
@@ -133,8 +134,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 1,
-            "name": "Sigils of Olden Alchemy",
-            "description": "Allows you to level up Alchemy Sigils by assigning players in alchemy, at a base rate of 1 sigil xp per hour. @ Sigils can be leveled up just twice: Once to unlock their bonus, and once more to boost their bonus. Their bonuses are passive, and apply to all characters always."
+            "name": new GameText("Sigils_of_Olden_Alchemy"),
+            "description": new GameText("Allows_you_to_level_up_Alchemy_Sigils_by_assigning_players_in_alchemy,_at_a_base_rate_of_1_sigil_xp_per_hour._@_Sigils_can_be_leveled_up_just_twice:_Once_to_unlock_their_bonus,_and_once_more_to_boost_their_bonus._Their_bonuses_are_passive,_and_apply_to_all_characters_always.")
         }),
         new LabBonusBase(13, <LabBonusModel>{
             "number": 13,
@@ -143,8 +144,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 50,
-            "name": "Viral Connection",
-            "description": "All mainframe bonuses and jewels have a 50% larger connection range, unless it states otherwise. @ This bonus always has a 80px connection range no matter what!"
+            "name": new GameText("Viral_Connection"),
+            "description": new GameText("All_mainframe_bonuses_and_jewels_have_a_50%_larger_connection_range,_unless_it_states_otherwise._@_This_bonus_always_has_a_80px_connection_range_no_matter_what!")
         }),
         new LabBonusBase(14, <LabBonusModel>{
             "number": 14,
@@ -153,8 +154,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 50,
-            "name": "Artifact Attraction",
-            "description": "Artifact find chance is 1.5x higher! If you've found all artifacts at max rarity, then this bonus changes to 1,000x artifact find chance!"
+            "name": new GameText("Artifact_Attraction"),
+            "description": new GameText("Artifact_find_chance_is_1.5x_higher!_If_you've_found_all_artifacts_at_max_rarity,_then_this_bonus_changes_to_1,000x_artifact_find_chance!")
         }),
         new LabBonusBase(15, <LabBonusModel>{
             "number": 15,
@@ -163,8 +164,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 25,
-            "name": "Slab Sovereignty",
-            "description": "All bonuses given by the Slab are 1.25x higher!"
+            "name": new GameText("Slab_Sovereignty"),
+            "description": new GameText("All_bonuses_given_by_the_Slab_are_1.25x_higher!")
         }),
         new LabBonusBase(16, <LabBonusModel>{
             "number": 16,
@@ -173,8 +174,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 50,
-            "name": "Spiritual Growth",
-            "description": "Boosts EXP multi for all three World 6 skills by +50%!"
+            "name": new GameText("Spiritual_Growth"),
+            "description": new GameText("Boosts_EXP_multi_for_all_three_World_6_skills_by_+50%!")
         }),
         new LabBonusBase(17, <LabBonusModel>{
             "number": 17,
@@ -183,8 +184,8 @@ export const initLabBonusRepo = () => {
             "reach": 90,
             "bonusOff": 0,
             "bonusOn": 30,
-            "name": "Depot Studies PhD",
-            "description": "All bonuses given at the Crop Depot are 1.30x higher!"
+            "name": new GameText("Depot_Studies_PhD"),
+            "description": new GameText("All_bonuses_given_at_the_Crop_Depot_are_1.30x_higher!")
         })    
 ]
 }

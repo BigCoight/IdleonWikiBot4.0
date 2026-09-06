@@ -1,7 +1,9 @@
+import { GameText } from './gameText';
+
 export interface StarSignModel {
     index: number,
-    name: string,
-    bonuses?: string[],
+    name: GameText,
+    bonuses?: GameText[],
     x?: number,
     y?: number,
     previousRequired?: number,

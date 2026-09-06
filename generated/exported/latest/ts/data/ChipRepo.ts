@@ -1,6 +1,7 @@
 import { ComponentKindEnum } from '../enum/componentKindEnum';
 import { ChipModel } from '../model/chipModel';
 import { ComponentModel } from '../model/componentModel';
+import { GameText } from '../model/gameText';
 
 export class ChipBase { constructor(public index: number, public data: ChipModel) { } }
 
@@ -9,9 +10,9 @@ export class ChipBase { constructor(public index: number, public data: ChipModel
 export const initChipRepo = () => {
     return [    
         new ChipBase(0, <ChipModel>{
-            "name": "Grounded Nanochip",
-            "bonus": "+{% Total Defence",
-            "description": "Boosts total defence",
+            "name": new GameText("Grounded_Nanochip"),
+            "bonus": new GameText("+{%_Total_Defence"),
+            "description": new GameText("Boosts_total_defence"),
             "requirements": [
                 {
                     "item": "Copper",
@@ -30,13 +31,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "def",
+            "stat": new GameText("def"),
             "baseValue": 10
         }),
         new ChipBase(1, <ChipModel>{
-            "name": "Grounded Motherboard",
-            "bonus": "+{% Move Speed if total is less than 170%",
-            "description": "Boosts total movement speed",
+            "name": new GameText("Grounded_Motherboard"),
+            "bonus": new GameText("+{%_Move_Speed_if_total_is_less_than_170%"),
+            "description": new GameText("Boosts_total_movement_speed"),
             "requirements": [
                 {
                     "item": "OakTree",
@@ -55,13 +56,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "move",
+            "stat": new GameText("move"),
             "baseValue": 30
         }),
         new ChipBase(2, <ChipModel>{
-            "name": "Grounded Software",
-            "bonus": "+{% Total Accuracy",
-            "description": "Boosts total accuracy",
+            "name": new GameText("Grounded_Software"),
+            "bonus": new GameText("+{%_Total_Accuracy"),
+            "description": new GameText("Boosts_total_accuracy"),
             "requirements": [
                 {
                     "item": "Fish1",
@@ -80,13 +81,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "acc",
+            "stat": new GameText("acc"),
             "baseValue": 10
         }),
         new ChipBase(3, <ChipModel>{
-            "name": "Grounded Processor",
-            "bonus": "+{% Drop Rate if total is less than 5.00x",
-            "description": "Boosts total drop rate",
+            "name": new GameText("Grounded_Processor"),
+            "bonus": new GameText("+{%_Drop_Rate_if_total_is_less_than_5.00x"),
+            "description": new GameText("Boosts_total_drop_rate"),
             "requirements": [
                 {
                     "item": "DesertA1",
@@ -105,13 +106,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "dr",
+            "stat": new GameText("dr"),
             "baseValue": 60
         }),
         new ChipBase(4, <ChipModel>{
-            "name": "Potato Chip",
-            "bonus": "+{% Basic Attack spd. *Can Only Equip 1 per player*",
-            "description": "Boosts attack speed",
+            "name": new GameText("Potato_Chip"),
+            "bonus": new GameText("+{%_Basic_Attack_spd._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Boosts_attack_speed"),
             "requirements": [
                 {
                     "item": "Bug1",
@@ -130,13 +131,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "atkspd",
+            "stat": new GameText("atkspd"),
             "baseValue": 20
         }),
         new ChipBase(5, <ChipModel>{
-            "name": "Conductive Nanochip",
-            "bonus": "+{% Lab EXP Gain",
-            "description": "Boosts lab exp gain",
+            "name": new GameText("Conductive_Nanochip"),
+            "bonus": new GameText("+{%_Lab_EXP_Gain"),
+            "description": new GameText("Boosts_lab_exp_gain"),
             "requirements": [
                 {
                     "item": "StumpTree",
@@ -155,13 +156,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "labexp",
+            "stat": new GameText("labexp"),
             "baseValue": 30
         }),
         new ChipBase(6, <ChipModel>{
-            "name": "Conductive Motherboard",
-            "bonus": "+{% Line Width within Mainframe",
-            "description": "Boosts mainframe line width",
+            "name": new GameText("Conductive_Motherboard"),
+            "bonus": new GameText("+{%_Line_Width_within_Mainframe"),
+            "description": new GameText("Boosts_mainframe_line_width"),
             "requirements": [
                 {
                     "item": "Gold",
@@ -180,13 +181,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "linewidth",
+            "stat": new GameText("linewidth"),
             "baseValue": 12
         }),
         new ChipBase(7, <ChipModel>{
-            "name": "Conductive Software",
-            "bonus": "+{% Fighting AFK Gain Rate *Can Only Equip 1 per player*",
-            "description": "Boosts Fighting AFK gain rate",
+            "name": new GameText("Conductive_Software"),
+            "bonus": new GameText("+{%_Fighting_AFK_Gain_Rate_*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Boosts_Fighting_AFK_gain_rate"),
             "requirements": [
                 {
                     "item": "Critter2",
@@ -205,13 +206,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "fafk",
+            "stat": new GameText("fafk"),
             "baseValue": 15
         }),
         new ChipBase(8, <ChipModel>{
-            "name": "Conductive Processor",
-            "bonus": "+{% Skilling AFK Gain Rate *Can Only Equip 1 per player*",
-            "description": "Boosts Skilling AFK gain Rate",
+            "name": new GameText("Conductive_Processor"),
+            "bonus": new GameText("+{%_Skilling_AFK_Gain_Rate_*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Boosts_Skilling_AFK_gain_Rate"),
             "requirements": [
                 {
                     "item": "Bug5",
@@ -230,13 +231,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "safk",
+            "stat": new GameText("safk"),
             "baseValue": 15
         }),
         new ChipBase(9, <ChipModel>{
-            "name": "Chocolatey Chip",
-            "bonus": "{% chance to spawn a crystal mob when one dies. *Can Only Equip 1 per player*",
-            "description": "Chance for Crystal Mob revival",
+            "name": new GameText("Chocolatey_Chip"),
+            "bonus": new GameText("{%_chance_to_spawn_a_crystal_mob_when_one_dies._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Chance_for_Crystal_Mob_revival"),
             "requirements": [
                 {
                     "item": "CraftMat8",
@@ -255,13 +256,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "crys",
+            "stat": new GameText("crys"),
             "baseValue": 75
         }),
         new ChipBase(10, <ChipModel>{
-            "name": "Galvanic Nanochip",
-            "bonus": "+{% Monster Respawn Rate",
-            "description": "Boosts Mob respawn rate",
+            "name": new GameText("Galvanic_Nanochip"),
+            "bonus": new GameText("+{%_Monster_Respawn_Rate"),
+            "description": new GameText("Boosts_Mob_respawn_rate"),
             "requirements": [
                 {
                     "item": "SnowC1",
@@ -280,13 +281,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "resp",
+            "stat": new GameText("resp"),
             "baseValue": 10
         }),
         new ChipBase(11, <ChipModel>{
-            "name": "Galvanic Motherboard",
-            "bonus": "+{% Total Skilling Efficiency for all skills",
-            "description": "Boosts skilling efficiency",
+            "name": new GameText("Galvanic_Motherboard"),
+            "bonus": new GameText("+{%_Total_Skilling_Efficiency_for_all_skills"),
+            "description": new GameText("Boosts_skilling_efficiency"),
             "requirements": [
                 {
                     "item": "Fish5",
@@ -305,13 +306,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "toteff",
+            "stat": new GameText("toteff"),
             "baseValue": 20
         }),
         new ChipBase(12, <ChipModel>{
-            "name": "Galvanic Software",
-            "bonus": "+{% Total Damage",
-            "description": "Boosts total damage",
+            "name": new GameText("Galvanic_Software"),
+            "bonus": new GameText("+{%_Total_Damage"),
+            "description": new GameText("Boosts_total_damage"),
             "requirements": [
                 {
                     "item": "Dementia",
@@ -330,13 +331,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "dmg",
+            "stat": new GameText("dmg"),
             "baseValue": 10
         }),
         new ChipBase(13, <ChipModel>{
-            "name": "Galvanic Processor",
-            "bonus": "+{ Base Efficiency for all skills",
-            "description": "Boosts base skilling efficiency",
+            "name": new GameText("Galvanic_Processor"),
+            "bonus": new GameText("+{_Base_Efficiency_for_all_skills"),
+            "description": new GameText("Boosts_base_skilling_efficiency"),
             "requirements": [
                 {
                     "item": "GalaxyB2",
@@ -355,13 +356,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "eff",
+            "stat": new GameText("eff"),
             "baseValue": 250
         }),
         new ChipBase(14, <ChipModel>{
-            "name": "Wood Chip",
-            "bonus": "+{% Multikill per Damage Tier for all worlds",
-            "description": "Boosts multikill",
+            "name": new GameText("Wood_Chip"),
+            "bonus": new GameText("+{%_Multikill_per_Damage_Tier_for_all_worlds"),
+            "description": new GameText("Boosts_multikill"),
             "requirements": [
                 {
                     "item": "Tree8",
@@ -380,13 +381,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": false,
-            "stat": "mkill",
+            "stat": new GameText("mkill"),
             "baseValue": 15
         }),
         new ChipBase(15, <ChipModel>{
-            "name": "Silkrode Nanochip",
-            "bonus": "Doubles the bonuses of all active Star Signs. *Can Only Equip 1 per player*",
-            "description": "Bolsters active star signs",
+            "name": new GameText("Silkrode_Nanochip"),
+            "bonus": new GameText("Doubles_the_bonuses_of_all_active_Star_Signs._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Bolsters_active_star_signs"),
             "requirements": [
                 {
                     "item": "CraftMat10",
@@ -405,13 +406,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "star",
+            "stat": new GameText("star"),
             "baseValue": 1
         }),
         new ChipBase(16, <ChipModel>{
-            "name": "Silkrode Motherboard",
-            "bonus": "Doubles MISC bonuses of currently equipped Trophy. *Can Only Equip 1 per player*",
-            "description": "Bolsters equipped trophy",
+            "name": new GameText("Silkrode_Motherboard"),
+            "bonus": new GameText("Doubles_MISC_bonuses_of_currently_equipped_Trophy._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Bolsters_equipped_trophy"),
             "requirements": [
                 {
                     "item": "Soul5",
@@ -430,13 +431,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "troph",
+            "stat": new GameText("troph"),
             "baseValue": 1
         }),
         new ChipBase(17, <ChipModel>{
-            "name": "Silkrode Software",
-            "bonus": "Doubles MISC bonuses of keychain equipped in the upper keychain slot. *Can Only Equip 1 per player*",
-            "description": "Bolsters equipped keychain",
+            "name": new GameText("Silkrode_Software"),
+            "bonus": new GameText("Doubles_MISC_bonuses_of_keychain_equipped_in_the_upper_keychain_slot._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Bolsters_equipped_keychain"),
             "requirements": [
                 {
                     "item": "Bug8",
@@ -455,13 +456,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "key1",
+            "stat": new GameText("key1"),
             "baseValue": 1
         }),
         new ChipBase(18, <ChipModel>{
-            "name": "Silkrode Processor",
-            "bonus": "Doubles MISC bonuses of currently equipped Pendant. *Can Only Equip 1 per player*",
-            "description": "Bolsters equipped pendant",
+            "name": new GameText("Silkrode_Processor"),
+            "bonus": new GameText("Doubles_MISC_bonuses_of_currently_equipped_Pendant._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Bolsters_equipped_pendant"),
             "requirements": [
                 {
                     "item": "Critter10",
@@ -480,13 +481,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "pend",
+            "stat": new GameText("pend"),
             "baseValue": 1
         }),
         new ChipBase(19, <ChipModel>{
-            "name": "Poker Chip",
-            "bonus": "Your weapon gives 1.{x more Weapon Power. *Can Only Equip 1 per player*",
-            "description": "Bolsters equipped Weapon",
+            "name": new GameText("Poker_Chip"),
+            "bonus": new GameText("Your_weapon_gives_1.{x_more_Weapon_Power._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Bolsters_equipped_Weapon"),
             "requirements": [
                 {
                     "item": "CraftMat14",
@@ -505,13 +506,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "weppow",
+            "stat": new GameText("weppow"),
             "baseValue": 25
         }),
         new ChipBase(20, <ChipModel>{
-            "name": "Omega Nanochip",
-            "bonus": "Doubles bonus of card equipped in top left slot. *Can Only Equip 1 per player*",
-            "description": "Bolsters an equipped card",
+            "name": new GameText("Omega_Nanochip"),
+            "bonus": new GameText("Doubles_bonus_of_card_equipped_in_top_left_slot._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Bolsters_an_equipped_card"),
             "requirements": [
                 {
                     "item": "Bug8",
@@ -530,13 +531,13 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "card1",
+            "stat": new GameText("card1"),
             "baseValue": 1
         }),
         new ChipBase(21, <ChipModel>{
-            "name": "Omega Motherboard",
-            "bonus": "Doubles bonus of card equipped in bottom right slot. *Can Only Equip 1 per player*",
-            "description": "Bolsters an equipped card",
+            "name": new GameText("Omega_Motherboard"),
+            "bonus": new GameText("Doubles_bonus_of_card_equipped_in_bottom_right_slot._*Can_Only_Equip_1_per_player*"),
+            "description": new GameText("Bolsters_an_equipped_card"),
             "requirements": [
                 {
                     "item": "Fish8",
@@ -555,7 +556,7 @@ export const initChipRepo = () => {
                 }
             ],
             "bool1": true,
-            "stat": "card2",
+            "stat": new GameText("card2"),
             "baseValue": 1
         })    
 ]

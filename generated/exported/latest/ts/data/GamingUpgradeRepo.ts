@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { GamingUpgradeModel } from '../model/gamingUpgradeModel';
 
 export class GamingUpgradeBase { constructor(public index: number, public data: GamingUpgradeModel) { } }
@@ -7,28 +8,28 @@ export class GamingUpgradeBase { constructor(public index: number, public data: 
 export const initGamingUpgradeRepo = () => {
     return [    
         new GamingUpgradeBase(0, <GamingUpgradeModel>{
-            "name": "Sprout Value",
+            "name": new GameText("Sprout_Value"),
             "x1": 1,
             "x2": 1,
             "x3": 1,
             "x4": 1,
-            "desc": "Sprouts give { when collected. This is known as their 'base value'."
+            "desc": new GameText("Sprouts_give_{_when_collected._This_is_known_as_their_'base_value'.")
         }),
         new GamingUpgradeBase(1, <GamingUpgradeModel>{
-            "name": "Sprout Speed",
+            "name": new GameText("Sprout_Speed"),
             "x1": 1,
             "x2": 1,
             "x3": 1,
             "x4": 1,
-            "desc": "Sprouts grow back every { on average. This time is also 1 growth cycle."
+            "desc": new GameText("Sprouts_grow_back_every_{_on_average._This_time_is_also_1_growth_cycle.")
         }),
         new GamingUpgradeBase(2, <GamingUpgradeModel>{
-            "name": "Sprout Capacity",
+            "name": new GameText("Sprout_Capacity"),
             "x1": 1,
             "x2": 1,
             "x3": 1,
             "x4": 1,
-            "desc": "Your garden can hold up to { sprouts. Current storage shown in top left."
+            "desc": new GameText("Your_garden_can_hold_up_to_{_sprouts._Current_storage_shown_in_top_left.")
         })    
 ]
 }

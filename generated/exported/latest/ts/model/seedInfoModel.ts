@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface SeedInfoModel {
-    name: string,
+    name: GameText,
     seedId: number,
     cropIdMin: number,
     cropIdMax: number,

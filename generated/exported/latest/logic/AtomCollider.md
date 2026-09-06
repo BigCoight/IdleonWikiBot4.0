@@ -1,6 +1,6 @@
 # AtomCollider
 
-5 rules, rewritten from the game bundle.
+7 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -8,9 +8,11 @@
 
 - [AtomBonuses](#atombonuses)
 - [AtomBubbleUpgCost](#atombubbleupgcost)
+- [AtomCost](#atomcost)
 - [AtomMaxLv](#atommaxlv)
 - [AtomsAvailableAtAll](#atomsavailableatall)
 - [AtomsUnlocked](#atomsunlocked)
+- [AtomThreshold](#atomthreshold)
 
 ---
 
@@ -59,6 +61,49 @@ return cache.DNSM.AtomBonDN
 floor(i / 1000000000 * (t + 1) * pow(1.04, t) * 100)
 ```
 
+### AtomCost
+
+**Inputs:** `t`
+
+```python
+(
+    s = 1
+    / (
+        1
+        + (
+            GamingStatType("PaletteBonus", 35, 0)
+            + StampBonus("AtomCost")
+            + AtomCollider("AtomBonuses", 9, 0)
+            + (
+                10 * GamingStatType("SuperBitType", 21, 0)
+                + Summoning("GrimoireUpgBonus", 51, 0)
+                + Windwalker("CompassBonus", 50, 0)
+            )
+            + cache.DNSM.AlchBubbles.Y5
+            + save.TowerInfo[8] / 10
+            + 7 * save.Tasks[2][4][6]
+            + Bubbastuff("BubbaRoG_Bonuses", 7, 0)
+        ) / 100
+    )
+    * (
+        CustomLists.AtomInfo[floor(t)][3]
+        + CustomLists.AtomInfo[floor(t)][1]
+        * save.Atoms[floor(t)]
+    )
+    * pow(
+        CustomLists.AtomInfo[floor(t)][2],
+        save.Atoms[floor(t)]
+    ),
+    cache.DNSM.AtomCostDN = s,
+    if cache.DNSM.AtomCostDN < 1000000
+    then floor(cache.DNSM.AtomCostDN)
+    else cache.DNSM.AtomCostDN
+)
+```
+
+**Uses:** `AtomCollider`, `Bubbastuff`, `GamingStatType`, `StampBonus`, `Summoning`, `Windwalker`  
+**Reads:** `Atoms`, `CustomLists`, `DNSM`, `Tasks`, `TowerInfo`  
+
 ### AtomMaxLv
 
 ```python
@@ -96,3 +141,14 @@ if "Tutorial" in getCurrentSceneName() then 0
 **Reads:** `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`
+
+### AtomThreshold
+
+```python
+if save.OptionsListAccount[133] == 0 then 15000000
+    else if save.OptionsListAccount[133] == 1 then 25000000
+    else if save.OptionsListAccount[133] == 2 then 100000000
+    else if save.OptionsListAccount[133] == 3 then 250000000 else 1050000000
+```
+
+**Reads:** `OptionsListAccount`  

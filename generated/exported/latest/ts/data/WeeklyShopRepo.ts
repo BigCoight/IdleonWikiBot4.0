@@ -1,4 +1,5 @@
 import { WeeklyShopSectionEnum } from '../enum/weeklyShopSectionEnum';
+import { GameText } from '../model/gameText';
 import { WeeklyShopModel } from '../model/weeklyShopModel';
 
 export class WeeklyShopBase { constructor(public index: number, public data: WeeklyShopModel) { } }
@@ -8,170 +9,170 @@ export class WeeklyShopBase { constructor(public index: number, public data: Wee
 export const initWeeklyShopRepo = () => {
     return [    
         new WeeklyShopBase(0, <WeeklyShopModel>{
-            "name": "Galaxy UI",
+            "name": new GameText("Galaxy_UI"),
             "cost": 50,
             "internalName": "UImain_a",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(1, <WeeklyShopModel>{
-            "name": "Hardwood UI",
+            "name": new GameText("Hardwood_UI"),
             "cost": 15,
             "internalName": "UImain_b",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(2, <WeeklyShopModel>{
-            "name": "Deadwood UI",
+            "name": new GameText("Deadwood_UI"),
             "cost": 15,
             "internalName": "UImain_c",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(3, <WeeklyShopModel>{
-            "name": "Corkboard UI",
+            "name": new GameText("Corkboard_UI"),
             "cost": 25,
             "internalName": "UImain_d",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(4, <WeeklyShopModel>{
-            "name": "Catacomb UI",
+            "name": new GameText("Catacomb_UI"),
             "cost": 40,
             "internalName": "UImain_e",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(5, <WeeklyShopModel>{
-            "name": "Rift UI",
+            "name": new GameText("Rift_UI"),
             "cost": 35,
             "internalName": "UImain_f",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(6, <WeeklyShopModel>{
-            "name": "Magma UI",
+            "name": new GameText("Magma_UI"),
             "cost": 40,
             "internalName": "UImain_g",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(7, <WeeklyShopModel>{
-            "name": "Grassy UI",
+            "name": new GameText("Grassy_UI"),
             "cost": 30,
             "internalName": "UImain_h",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(8, <WeeklyShopModel>{
-            "name": "Sandburn UI",
+            "name": new GameText("Sandburn_UI"),
             "cost": 25,
             "internalName": "UImain_i",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(9, <WeeklyShopModel>{
-            "name": "Graveyard UI",
+            "name": new GameText("Graveyard_UI"),
             "cost": 20,
             "internalName": "UImain_j",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(10, <WeeklyShopModel>{
-            "name": "Goldwood UI",
+            "name": new GameText("Goldwood_UI"),
             "cost": 60,
             "internalName": "UImain_k",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(11, <WeeklyShopModel>{
-            "name": "Peachwood UI",
+            "name": new GameText("Peachwood_UI"),
             "cost": 20,
             "internalName": "UImain_l",
-            "description": "filler",
+            "description": new GameText("filler"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(12, <WeeklyShopModel>{
-            "name": "Pink Headband",
+            "name": new GameText("Pink_Headband"),
             "cost": 999,
             "internalName": "EquipmentHats10",
-            "description": "The legendary Pink Headband",
+            "description": new GameText("The_legendary_Pink_Headband"),
             "x1": 1,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(13, <WeeklyShopModel>{
-            "name": "Killroy Skulls",
+            "name": new GameText("Killroy_Skulls"),
             "cost": 14,
             "internalName": "Quest69",
-            "description": "25 Skulls for Killroy's Shop, deposited instantly for use",
+            "description": new GameText("25_Skulls_for_Killroy's_Shop,_deposited_instantly_for_use"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(14, <WeeklyShopModel>{
-            "name": "Trophy Starbook",
+            "name": new GameText("Trophy_Starbook"),
             "cost": 25,
             "internalName": "TalentBook1",
-            "description": "Trophy Star Talent book with random Max LV up to Lv 100",
+            "description": new GameText("Trophy_Star_Talent_book_with_random_Max_LV_up_to_Lv_100"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(15, <WeeklyShopModel>{
-            "name": "Death Starbook",
+            "name": new GameText("Death_Starbook"),
             "cost": 25,
             "internalName": "TalentBook1",
-            "description": "Death Star Talent book with random Max LV up to Lv 100",
+            "description": new GameText("Death_Star_Talent_book_with_random_Max_LV_up_to_Lv_100"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(16, <WeeklyShopModel>{
-            "name": "The Crow Perch",
+            "name": new GameText("The_Crow_Perch"),
             "cost": 125,
             "internalName": "EquipmentHats84",
-            "description": "A little crow on a hat, perfect for premiumify-ing",
+            "description": new GameText("A_little_crow_on_a_hat,_perfect_for_premiumify-ing"),
             "x1": 1,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(17, <WeeklyShopModel>{
-            "name": "Gold Food",
+            "name": new GameText("Gold_Food"),
             "cost": 12,
             "internalName": "FoodG",
-            "description": "100 Gold Food of the type shown to the left",
+            "description": new GameText("100_Gold_Food_of_the_type_shown_to_the_left"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(18, <WeeklyShopModel>{
-            "name": "Statues",
+            "name": new GameText("Statues"),
             "cost": 12,
             "internalName": "EquipmentStatues",
-            "description": "1000 Statues of the type shown to the left",
+            "description": new GameText("1000_Statues_of_the_type_shown_to_the_left"),
             "x1": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(19, <WeeklyShopModel>{
-            "name": "Silver Pocketwatch",
+            "name": new GameText("Silver_Pocketwatch"),
             "cost": 2,
             "internalName": "Quest76",
-            "description": "Alter your daily reset time forward or backward by 15 mins",
+            "description": new GameText("Alter_your_daily_reset_time_forward_or_backward_by_15_mins"),
             "x1": 1,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(20, <WeeklyShopModel>{
-            "name": "Gold Pocketwatch",
+            "name": new GameText("Gold_Pocketwatch"),
             "cost": 50,
             "internalName": "Quest77",
-            "description": "Shift time forward by 24 hours, triggering daily bonuses and resets",
+            "description": new GameText("Shift_time_forward_by_24_hours,_triggering_daily_bonuses_and_resets"),
             "x1": 1,
             "section": WeeklyShopSectionEnum.Items
         })    

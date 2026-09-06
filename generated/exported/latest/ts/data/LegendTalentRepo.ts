@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { LegendTalentModel } from '../model/legendTalentModel';
 
 export class LegendTalentBase { constructor(public index: number, public data: LegendTalentModel) { } }
@@ -7,404 +8,404 @@ export class LegendTalentBase { constructor(public index: number, public data: L
 export const initLegendTalentRepo = () => {
     return [    
         new LegendTalentBase(0, <LegendTalentModel>{
-            "name": "Coral Restoration",
+            "name": new GameText("Coral_Restoration"),
             "maxLevel": 2,
             "bonusValue": 30,
-            "x3": "filler",
-            "bonus": "+{% Daily Coral gain",
-            "description": "+{% more Daily Coral gained each and every day!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{%_Daily_Coral_gain"),
+            "description": new GameText("+{%_more_Daily_Coral_gained_each_and_every_day!")
         }),
         new LegendTalentBase(1, <LegendTalentModel>{
-            "name": "Greatest Drop Party Ever",
+            "name": new GameText("Greatest_Drop_Party_Ever"),
             "maxLevel": 4,
             "bonusValue": 500,
-            "x3": "filler",
-            "bonus": "+{% Drop Rate",
-            "description": "+{% Drop Rate for all players! @ This bonus is additive, not a multiplier."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{%_Drop_Rate"),
+            "description": new GameText("+{%_Drop_Rate_for_all_players!_@_This_bonus_is_additive,_not_a_multiplier.")
         }),
         new LegendTalentBase(2, <LegendTalentModel>{
-            "name": "Double Aint Enough",
+            "name": new GameText("Double_Aint_Enough"),
             "maxLevel": 3,
             "bonusValue": 100,
-            "x3": "filler",
-            "bonus": "$x Statue and Gold Food drops",
-            "description": "''2x Statue and Gold Food drops'' now drop in bundles of $x instead!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("$x_Statue_and_Gold_Food_drops"),
+            "description": new GameText("''2x_Statue_and_Gold_Food_drops''_now_drop_in_bundles_of_$x_instead!")
         }),
         new LegendTalentBase(3, <LegendTalentModel>{
-            "name": "Extended Database",
+            "name": new GameText("Extended_Database"),
             "maxLevel": 3,
             "bonusValue": 10,
-            "x3": "filler",
-            "bonus": "+{ Max LV for 5th column",
-            "description": "+{ Max LV for 5th column of Farming Land Rank Database"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{_Max_LV_for_5th_column"),
+            "description": new GameText("+{_Max_LV_for_5th_column_of_Farming_Land_Rank_Database")
         }),
         new LegendTalentBase(4, <LegendTalentModel>{
-            "name": "Familiar Firesale",
+            "name": new GameText("Familiar_Firesale"),
             "maxLevel": 2,
             "bonusValue": 40,
-            "x3": "filler",
-            "bonus": "{% chance for no Familiar cost increase",
-            "description": "Whenever you buy a Summoning Familiar, there's a {% chance for the cost to not go up at all... almost like it's free!)"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("{%_chance_for_no_Familiar_cost_increase"),
+            "description": new GameText("Whenever_you_buy_a_Summoning_Familiar,_there's_a_{%_chance_for_the_cost_to_not_go_up_at_all..._almost_like_it's_free!)")
         }),
         new LegendTalentBase(5, <LegendTalentModel>{
-            "name": "Kruk be Bubblin'",
+            "name": new GameText("Kruk_be_Bubblin'"),
             "maxLevel": 5,
             "bonusValue": 10,
-            "x3": "filler",
-            "bonus": "+{ LVs per day from Kattlekruk",
-            "description": "Kattlekruk gives +{ more Bubble LVs per day for each of his bubbles"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{_LVs_per_day_from_Kattlekruk"),
+            "description": new GameText("Kattlekruk_gives_+{_more_Bubble_LVs_per_day_for_each_of_his_bubbles")
         }),
         new LegendTalentBase(6, <LegendTalentModel>{
-            "name": "The Charms got Rizz",
+            "name": new GameText("The_Charms_got_Rizz"),
             "maxLevel": 2,
             "bonusValue": 25,
-            "x3": "filler",
-            "bonus": "}x higher bonuses",
-            "description": "All of your Gold Charms in Sneaking give }x higher bonuses"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_higher_bonuses"),
+            "description": new GameText("All_of_your_Gold_Charms_in_Sneaking_give_}x_higher_bonuses")
         }),
         new LegendTalentBase(7, <LegendTalentModel>{
-            "name": "Super Duper Talents",
+            "name": new GameText("Super_Duper_Talents"),
             "maxLevel": 5,
             "bonusValue": 10,
-            "x3": "filler",
-            "bonus": "+{ LVs",
-            "description": "Super Talent PTS give +{ more LVs to talents than they normally do"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{_LVs"),
+            "description": new GameText("Super_Talent_PTS_give_+{_more_LVs_to_talents_than_they_normally_do")
         }),
         new LegendTalentBase(8, <LegendTalentModel>{
-            "name": "Buy One Get One Free",
+            "name": new GameText("Buy_One_Get_One_Free"),
             "maxLevel": 2,
             "bonusValue": 100,
-            "x3": "filler",
-            "bonus": "}x more LVs",
-            "description": "Get }x more LVs when buying Exotic Market upgrades"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_more_LVs"),
+            "description": new GameText("Get_}x_more_LVs_when_buying_Exotic_Market_upgrades")
         }),
         new LegendTalentBase(9, <LegendTalentModel>{
-            "name": "Superb Gallerium",
+            "name": new GameText("Superb_Gallerium"),
             "maxLevel": 2,
             "bonusValue": 2,
-            "x3": "filler",
-            "bonus": "{ showcase slots are 1 grade higher",
-            "description": "The first { normal showcase slots in your Gallery are 1 grade higher (i.e. they become Featured, and give 150% bonuses)"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("{_showcase_slots_are_1_grade_higher"),
+            "description": new GameText("The_first_{_normal_showcase_slots_in_your_Gallery_are_1_grade_higher_(i.e._they_become_Featured,_and_give_150%_bonuses)")
         }),
         new LegendTalentBase(10, <LegendTalentModel>{
-            "name": "Picasso Gaming",
+            "name": new GameText("Picasso_Gaming"),
             "maxLevel": 5,
             "bonusValue": 25,
-            "x3": "filler",
-            "bonus": "}x higher Palette bonuses",
-            "description": "All the bonuses from your Gaming Palette colours are }x higher"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_higher_Palette_bonuses"),
+            "description": new GameText("All_the_bonuses_from_your_Gaming_Palette_colours_are_}x_higher")
         }),
         new LegendTalentBase(11, <LegendTalentModel>{
-            "name": "Davey Jones Returns",
+            "name": new GameText("Davey_Jones_Returns"),
             "maxLevel": 4,
             "bonusValue": 15,
-            "x3": "filler",
-            "bonus": "}x higher bonuses, and {% less minimum time",
-            "description": "}x bonus to all the same stats that 'Davey Jones Training' gives, check it in W5 Gemshop. Also, -{% Minimum Travel Time"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_higher_bonuses,_and_{%_less_minimum_time"),
+            "description": new GameText("}x_bonus_to_all_the_same_stats_that_'Davey_Jones_Training'_gives,_check_it_in_W5_Gemshop._Also,_-{%_Minimum_Travel_Time")
         }),
         new LegendTalentBase(12, <LegendTalentModel>{
-            "name": "Opa Opal Style",
+            "name": new GameText("Opa_Opal_Style"),
             "maxLevel": 3,
             "bonusValue": 100,
-            "x3": "filler",
-            "bonus": "}x Villager EXP gains",
-            "description": "Villagers at the Hole in World 5 gain }x more EXP"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_Villager_EXP_gains"),
+            "description": new GameText("Villagers_at_the_Hole_in_World_5_gain_}x_more_EXP")
         }),
         new LegendTalentBase(13, <LegendTalentModel>{
-            "name": "Blue Ribbon Certification",
+            "name": new GameText("Blue_Ribbon_Certification"),
             "maxLevel": 4,
             "bonusValue": 1,
-            "x3": "filler",
-            "bonus": "+{ more daily Ribbons",
-            "description": "Get +{ more Ribbons every day for your Ribbon Shelf in Cooking"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{_more_daily_Ribbons"),
+            "description": new GameText("Get_+{_more_Ribbons_every_day_for_your_Ribbon_Shelf_in_Cooking")
         }),
         new LegendTalentBase(14, <LegendTalentModel>{
-            "name": "Recycled Particle Upgrades",
+            "name": new GameText("Recycled_Particle_Upgrades"),
             "maxLevel": 1,
             "bonusValue": 100,
-            "x3": "filler",
-            "bonus": "{% of unspent upgrades are spent",
-            "description": "{% of Unspent 'Alternate Particle Upgrades' each day are spent equally across the 1st bubbles of each colour, for free!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("{%_of_unspent_upgrades_are_spent"),
+            "description": new GameText("{%_of_Unspent_'Alternate_Particle_Upgrades'_each_day_are_spent_equally_across_the_1st_bubbles_of_each_colour,_for_free!")
         }),
         new LegendTalentBase(15, <LegendTalentModel>{
-            "name": "Reduced Jail Sentence",
+            "name": new GameText("Reduced_Jail_Sentence"),
             "maxLevel": 2,
             "bonusValue": 150,
-            "x3": "filler",
-            "bonus": "}x Lab and Divinity EXP gain",
-            "description": "}x higher EXP gain for both Laboratory and Divinity"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_Lab_and_Divinity_EXP_gain"),
+            "description": new GameText("}x_higher_EXP_gain_for_both_Laboratory_and_Divinity")
         }),
         new LegendTalentBase(16, <LegendTalentModel>{
-            "name": "Thanatos's Teachings",
+            "name": new GameText("Thanatos's_Teachings"),
             "maxLevel": 2,
             "bonusValue": 200,
-            "x3": "filler",
-            "bonus": "+{% extra kills",
-            "description": "+{% extra kills, for opening portals and Deathnote. @ This bonus is additive, not a multiplier."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{%_extra_kills"),
+            "description": new GameText("+{%_extra_kills,_for_opening_portals_and_Deathnote._@_This_bonus_is_additive,_not_a_multiplier.")
         }),
         new LegendTalentBase(17, <LegendTalentModel>{
-            "name": "Yet Another Printer Multi",
+            "name": new GameText("Yet_Another_Printer_Multi"),
             "maxLevel": 2,
             "bonusValue": 5,
-            "x3": "filler",
-            "bonus": "+{% daily printer output, maxed out at 20 days",
-            "description": "+{% printer output every day for 20 days, resets when taking a new sample!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{%_daily_printer_output,_maxed_out_at_20_days"),
+            "description": new GameText("+{%_printer_output_every_day_for_20_days,_resets_when_taking_a_new_sample!")
         }),
         new LegendTalentBase(18, <LegendTalentModel>{
-            "name": "Cog Lover",
+            "name": new GameText("Cog_Lover"),
             "maxLevel": 2,
             "bonusValue": 2,
-            "x3": "filler",
-            "bonus": "+{ daily Jeweled Cog claims",
-            "description": "You can claim +{ more Jeweled Cogs every day, if you have them unlocked..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{_daily_Jeweled_Cog_claims"),
+            "description": new GameText("You_can_claim_+{_more_Jeweled_Cogs_every_day,_if_you_have_them_unlocked...")
         }),
         new LegendTalentBase(19, <LegendTalentModel>{
-            "name": "More Soot More Salt",
+            "name": new GameText("More_Soot_More_Salt"),
             "maxLevel": 2,
             "bonusValue": 75,
-            "x3": "filler",
-            "bonus": "}x faster Refinery cycles",
-            "description": "Refinery cycles are }x faster"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_faster_Refinery_cycles"),
+            "description": new GameText("Refinery_cycles_are_}x_faster")
         }),
         new LegendTalentBase(20, <LegendTalentModel>{
-            "name": "Skillium Fancyson",
+            "name": new GameText("Skillium_Fancyson"),
             "maxLevel": 4,
             "bonusValue": 75,
-            "x3": "filler",
-            "bonus": "}x Skill EXP gain",
-            "description": "}x higher EXP gain for all skills, except Research and W7 Skill 3!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_Skill_EXP_gain"),
+            "description": new GameText("}x_higher_EXP_gain_for_all_skills,_except_Research_and_W7_Skill_3!")
         }),
         new LegendTalentBase(21, <LegendTalentModel>{
-            "name": "Flopping a Full House",
+            "name": new GameText("Flopping_a_Full_House"),
             "maxLevel": 5,
             "bonusValue": 15,
-            "x3": "filler",
-            "bonus": "}x Active Card bonuses",
-            "description": "Actively equipped cards give }x higher bonuses, and this stacks with Lab chips!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_Active_Card_bonuses"),
+            "description": new GameText("Actively_equipped_cards_give_}x_higher_bonuses,_and_this_stacks_with_Lab_chips!")
         }),
         new LegendTalentBase(22, <LegendTalentModel>{
-            "name": "Democracy FTW",
+            "name": new GameText("Democracy_FTW"),
             "maxLevel": 1,
             "bonusValue": 25,
-            "x3": "filler",
-            "bonus": "+{% higher Ballot Bonus",
-            "description": "The Bonus Ballot gives a +{% higher bonus for the winning bonus of the week"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{%_higher_Ballot_Bonus"),
+            "description": new GameText("The_Bonus_Ballot_gives_a_+{%_higher_bonus_for_the_winning_bonus_of_the_week")
         }),
         new LegendTalentBase(23, <LegendTalentModel>{
-            "name": "Daily Shopping Spree",
+            "name": new GameText("Daily_Shopping_Spree"),
             "maxLevel": 3,
             "bonusValue": 8,
-            "x3": "filler",
-            "bonus": "+{ daily cheap upgrades",
-            "description": "The first { upgrades you buy each day for Masterclasses are 80% cheaper"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{_daily_cheap_upgrades"),
+            "description": new GameText("The_first_{_upgrades_you_buy_each_day_for_Masterclasses_are_80%_cheaper")
         }),
         new LegendTalentBase(24, <LegendTalentModel>{
-            "name": "May the Best Man Win",
+            "name": new GameText("May_the_Best_Man_Win"),
             "maxLevel": 1,
             "bonusValue": 20,
-            "x3": "filler",
-            "bonus": "+{% higher Meritocracy Multi",
-            "description": "The Multi Meritocracy gives a +{% higher multiplier for the winning bonus of the week"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{%_higher_Meritocracy_Multi"),
+            "description": new GameText("The_Multi_Meritocracy_gives_a_+{%_higher_multiplier_for_the_winning_bonus_of_the_week")
         }),
         new LegendTalentBase(25, <LegendTalentModel>{
-            "name": "Midusian Appetite",
+            "name": new GameText("Midusian_Appetite"),
             "maxLevel": 3,
             "bonusValue": 500,
-            "x3": "filler",
-            "bonus": "+{% Golden Food bonus",
-            "description": "+{% total Golden Food bonus. @ This bonus is additive, not a multiplier."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{%_Golden_Food_bonus"),
+            "description": new GameText("+{%_total_Golden_Food_bonus._@_This_bonus_is_additive,_not_a_multiplier.")
         }),
         new LegendTalentBase(26, <LegendTalentModel>{
-            "name": "Furry Friends Forever",
+            "name": new GameText("Furry_Friends_Forever"),
             "maxLevel": 2,
             "bonusValue": 200,
-            "x3": "filler",
-            "bonus": "}x bigger 'rest-of-the-game' bonuses",
-            "description": "The 'rest-of-the-game' bonuses from your friends Orion and Poppy are all }x bigger"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_bigger_'rest-of-the-game'_bonuses"),
+            "description": new GameText("The_'rest-of-the-game'_bonuses_from_your_friends_Orion_and_Poppy_are_all_}x_bigger")
         }),
         new LegendTalentBase(27, <LegendTalentModel>{
-            "name": "Best Story Ever Told",
+            "name": new GameText("Best_Story_Ever_Told"),
             "maxLevel": 3,
             "bonusValue": 50,
-            "x3": "filler",
-            "bonus": "}x higher Reward Multi",
-            "description": "}x higher Reward Multi for all Monument Stories in the W5 caverns. Also, reward multi's build up for an extra +{ hours!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_higher_Reward_Multi"),
+            "description": new GameText("}x_higher_Reward_Multi_for_all_Monument_Stories_in_the_W5_caverns._Also,_reward_multi's_build_up_for_an_extra_+{_hours!")
         }),
         new LegendTalentBase(28, <LegendTalentModel>{
-            "name": "+1 Slab",
+            "name": new GameText("+1_Slab"),
             "maxLevel": 2,
             "bonusValue": 15,
-            "x3": "filler",
-            "bonus": "}x bigger Slab bonuses",
-            "description": "The Slab in World 5 gives }x bigger bonuses"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_bigger_Slab_bonuses"),
+            "description": new GameText("The_Slab_in_World_5_gives_}x_bigger_bonuses")
         }),
         new LegendTalentBase(29, <LegendTalentModel>{
-            "name": "Whats in your Jar?",
+            "name": new GameText("Whats_in_your_Jar?"),
             "maxLevel": 2,
             "bonusValue": 20,
-            "x3": "filler",
-            "bonus": "}x collectible bonuses",
-            "description": "}x higher bonuses from all of your Jar Collectibles in Cavern 11"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_collectible_bonuses"),
+            "description": new GameText("}x_higher_bonuses_from_all_of_your_Jar_Collectibles_in_Cavern_11")
         }),
         new LegendTalentBase(30, <LegendTalentModel>{
-            "name": "Lightning Fast Naps",
+            "name": new GameText("Lightning_Fast_Naps"),
             "maxLevel": 2,
             "bonusValue": 25,
-            "x3": "filler",
-            "bonus": "}x faster Stamina Regen",
-            "description": "}x faster Stamina regeneration for Spelunking"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_faster_Stamina_Regen"),
+            "description": new GameText("}x_faster_Stamina_regeneration_for_Spelunking")
         }),
         new LegendTalentBase(31, <LegendTalentModel>{
-            "name": "Big Sig Fig",
+            "name": new GameText("Big_Sig_Fig"),
             "maxLevel": 3,
             "bonusValue": 150,
-            "x3": "filler",
-            "bonus": "}x Sigil level up speed",
-            "description": "All your Sigils in Alchemy level up }x faster than normal"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_Sigil_level_up_speed"),
+            "description": new GameText("All_your_Sigils_in_Alchemy_level_up_}x_faster_than_normal")
         }),
         new LegendTalentBase(32, <LegendTalentModel>{
-            "name": "Purebred Eggs",
+            "name": new GameText("Purebred_Eggs"),
             "maxLevel": 1,
             "bonusValue": 900,
-            "x3": "filler",
-            "bonus": "}x Breeding Egg luck",
-            "description": "The chance for eggs in Breeding to rank up, which remember gives higher Mob Power, is }x higher than normal!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_Breeding_Egg_luck"),
+            "description": new GameText("The_chance_for_eggs_in_Breeding_to_rank_up,_which_remember_gives_higher_Mob_Power,_is_}x_higher_than_normal!")
         }),
         new LegendTalentBase(33, <LegendTalentModel>{
-            "name": "Inevitable Builder",
+            "name": new GameText("Inevitable_Builder"),
             "maxLevel": 2,
             "bonusValue": 75,
-            "x3": "filler",
-            "bonus": "}x Trimmed slot build speed",
-            "description": "Gives 1 additional Trimmed Construction Slot, and makes them }x faster for a total bonus speed of $x!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_Trimmed_slot_build_speed"),
+            "description": new GameText("Gives_1_additional_Trimmed_Construction_Slot,_and_makes_them_}x_faster_for_a_total_bonus_speed_of_$x!")
         }),
         new LegendTalentBase(34, <LegendTalentModel>{
-            "name": "Blessed Be Thy Luck",
+            "name": new GameText("Blessed_Be_Thy_Luck"),
             "maxLevel": 2,
             "bonusValue": 100,
-            "x3": "filler",
-            "bonus": "}x better Blessing luck",
-            "description": "}x better luck when using Blessings in your Sneaking inventory"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_better_Blessing_luck"),
+            "description": new GameText("}x_better_luck_when_using_Blessings_in_your_Sneaking_inventory")
         }),
         new LegendTalentBase(35, <LegendTalentModel>{
-            "name": "Obsolete No More",
+            "name": new GameText("Obsolete_No_More"),
             "maxLevel": 1,
             "bonusValue": 1,
-            "x3": "filler",
-            "bonus": "All them big words above will become true",
-            "description": "The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("All_them_big_words_above_will_become_true"),
+            "description": new GameText("The_Metal_Detector_bonus_from_Equinox_Valley_no_longer_resets_when_you_find_a_new_best_nugget")
         }),
         new LegendTalentBase(36, <LegendTalentModel>{
-            "name": "Wowa Woowa",
+            "name": new GameText("Wowa_Woowa"),
             "maxLevel": 5,
             "bonusValue": 3,
-            "x3": "filler",
-            "bonus": "+{% higher Prisma and Exalted bonuses",
-            "description": "The bonus from Prisma Bubbles and Exalted Stamps is +{% higher"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("+{%_higher_Prisma_and_Exalted_bonuses"),
+            "description": new GameText("The_bonus_from_Prisma_Bubbles_and_Exalted_Stamps_is_+{%_higher")
         }),
         new LegendTalentBase(37, <LegendTalentModel>{
-            "name": "6 O'Clock Crystals",
+            "name": new GameText("6_O'Clock_Crystals"),
             "maxLevel": 1,
             "bonusValue": 300,
-            "x3": "filler",
-            "bonus": "}x more Daily Guaranteed Crystal Mobs",
-            "description": "}x more Guaranteed Crystal Mobs every day. You currently get $ daily guaranteed."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("}x_more_Daily_Guaranteed_Crystal_Mobs"),
+            "description": new GameText("}x_more_Guaranteed_Crystal_Mobs_every_day._You_currently_get_$_daily_guaranteed.")
         }),
         new LegendTalentBase(38, <LegendTalentModel>{
-            "name": "Shrine World Order Bill",
+            "name": new GameText("Shrine_World_Order_Bill"),
             "maxLevel": 1,
             "bonusValue": 1,
-            "x3": "filler",
-            "bonus": "All 7 Worlds will ratify this bill into the IdleOn constitution",
-            "description": "Introduces a bill to congress that will make Shrines gain EXP from AFK gains no matter what world you're in!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("All_7_Worlds_will_ratify_this_bill_into_the_IdleOn_constitution"),
+            "description": new GameText("Introduces_a_bill_to_congress_that_will_make_Shrines_gain_EXP_from_AFK_gains_no_matter_what_world_you're_in!")
         }),
         new LegendTalentBase(39, <LegendTalentModel>{
-            "name": "Super Talent Points",
+            "name": new GameText("Super_Talent_Points"),
             "maxLevel": 1,
             "bonusValue": 1,
-            "x3": "filler",
-            "bonus": "Unlocks this system for all characters!",
-            "description": "You get +1 Super Talent Point at Class LV 500, LV 600, LV 700 and so on. Spend these on Talents to give them +$ LV!"
+            "x3": new GameText("filler"),
+            "bonus": new GameText("Unlocks_this_system_for_all_characters!"),
+            "description": new GameText("You_get_+1_Super_Talent_Point_at_Class_LV_500,_LV_600,_LV_700_and_so_on._Spend_these_on_Talents_to_give_them_+$_LV!")
         }),
         new LegendTalentBase(40, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(41, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(42, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(43, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(44, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(45, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(46, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(47, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(48, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         }),
         new LegendTalentBase(49, <LegendTalentModel>{
-            "name": "filler",
+            "name": new GameText("filler"),
             "maxLevel": 1,
             "bonusValue": undefined,
-            "x3": "filler",
-            "bonus": "filler",
-            "description": "I have not yet considered this talent..."
+            "x3": new GameText("filler"),
+            "bonus": new GameText("filler"),
+            "description": new GameText("I_have_not_yet_considered_this_talent...")
         })    
 ]
 }

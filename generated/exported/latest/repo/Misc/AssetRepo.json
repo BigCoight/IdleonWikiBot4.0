@@ -65,7 +65,7 @@
     "kind": "IMAGE",
     "size": 12358,
     "preload": true,
-    "displayName": "^",
+    "displayName": "dez",
     "namedBy": "Resource",
     "family": "background-350-",
     "index": 0,
@@ -135,7 +135,7 @@
     "path": "assets/graphics/1x/font-106.fnt",
     "name": "font-106",
     "kind": "TEXT",
-    "size": 1626,
+    "size": 1624,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -207,7 +207,7 @@
     "path": "assets/graphics/1x/font-109.fnt",
     "name": "font-109",
     "kind": "TEXT",
-    "size": 2859,
+    "size": 3011,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -219,7 +219,7 @@
     "path": "assets/graphics/1x/font-109.png",
     "name": "font-109",
     "kind": "IMAGE",
-    "size": 32739,
+    "size": 38300,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -735,7 +735,7 @@
     "path": "assets/graphics/1x/font-316.fnt",
     "name": "font-316",
     "kind": "TEXT",
-    "size": 1485,
+    "size": 1520,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -747,7 +747,7 @@
     "path": "assets/graphics/1x/font-316.png",
     "name": "font-316",
     "kind": "IMAGE",
-    "size": 4570,
+    "size": 4781,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -759,7 +759,7 @@
     "path": "assets/graphics/1x/font-318.fnt",
     "name": "font-318",
     "kind": "TEXT",
-    "size": 1702,
+    "size": 1721,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -771,7 +771,7 @@
     "path": "assets/graphics/1x/font-318.png",
     "name": "font-318",
     "kind": "IMAGE",
-    "size": 53047,
+    "size": 53316,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -903,7 +903,7 @@
     "path": "assets/graphics/1x/font-336.fnt",
     "name": "font-336",
     "kind": "TEXT",
-    "size": 2179,
+    "size": 2202,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -915,7 +915,7 @@
     "path": "assets/graphics/1x/font-336.png",
     "name": "font-336",
     "kind": "IMAGE",
-    "size": 40963,
+    "size": 41101,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -1167,7 +1167,7 @@
     "path": "assets/graphics/1x/font-496.fnt",
     "name": "font-496",
     "kind": "TEXT",
-    "size": 1978,
+    "size": 2000,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -1731,7 +1731,7 @@
     "path": "assets/graphics/1x/font-707.png",
     "name": "font-707",
     "kind": "IMAGE",
-    "size": 56219,
+    "size": 56218,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -2247,7 +2247,7 @@
     "path": "assets/graphics/1x/font-784.fnt",
     "name": "font-784",
     "kind": "TEXT",
-    "size": 837,
+    "size": 913,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -2259,7 +2259,7 @@
     "path": "assets/graphics/1x/font-784.png",
     "name": "font-784",
     "kind": "IMAGE",
-    "size": 36613,
+    "size": 38486,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -2349,7 +2349,7 @@
     "namedBy": "Resource",
     "family": "sprite-11-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-113-0.png": {
     "path": "assets/graphics/1x/sprite-113-0.png",
@@ -2385,7 +2385,7 @@
     "namedBy": "Resource",
     "family": "sprite-115-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-117-0.png": {
     "path": "assets/graphics/1x/sprite-117-0.png",
@@ -2397,7 +2397,7 @@
     "namedBy": "Resource",
     "family": "sprite-117-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-120-0.png": {
     "path": "assets/graphics/1x/sprite-120-0.png",
@@ -2409,7 +2409,7 @@
     "namedBy": "Resource",
     "family": "sprite-120-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-123-0.png": {
     "path": "assets/graphics/1x/sprite-123-0.png",
@@ -2421,7 +2421,7 @@
     "namedBy": "Resource",
     "family": "sprite-123-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-125-0.png": {
     "path": "assets/graphics/1x/sprite-125-0.png",
@@ -2433,7 +2433,7 @@
     "namedBy": "Resource",
     "family": "sprite-125-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-13-0.png": {
     "path": "assets/graphics/1x/sprite-13-0.png",
@@ -2445,7 +2445,7 @@
     "namedBy": "Resource",
     "family": "sprite-13-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-132-0.png": {
     "path": "assets/graphics/1x/sprite-132-0.png",
@@ -2457,7 +2457,7 @@
     "namedBy": "Resource",
     "family": "sprite-132-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-141-0.png": {
     "path": "assets/graphics/1x/sprite-141-0.png",
@@ -2469,7 +2469,7 @@
     "namedBy": "Resource",
     "family": "sprite-141-",
     "index": 0,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-149-0.png": {
     "path": "assets/graphics/1x/sprite-149-0.png",
@@ -2481,7 +2481,7 @@
     "namedBy": "Resource",
     "family": "sprite-149-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-168-0.png": {
     "path": "assets/graphics/1x/sprite-168-0.png",
@@ -2493,7 +2493,7 @@
     "namedBy": "Resource",
     "family": "sprite-168-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-180-0.png": {
     "path": "assets/graphics/1x/sprite-180-0.png",
@@ -2505,7 +2505,7 @@
     "namedBy": "Resource",
     "family": "sprite-180-",
     "index": 0,
-    "frames": null
+    "frames": 2
   },
   "assets/graphics/1x/sprite-190-0.png": {
     "path": "assets/graphics/1x/sprite-190-0.png",
@@ -2517,7 +2517,7 @@
     "namedBy": "Resource",
     "family": "sprite-190-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-0.png": {
     "path": "assets/graphics/1x/sprite-199-0.png",
@@ -2529,7 +2529,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 0,
-    "frames": 6
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-1.png": {
     "path": "assets/graphics/1x/sprite-199-1.png",
@@ -2541,7 +2541,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 1,
-    "frames": 6
+    "frames": 7
   },
   "assets/graphics/1x/sprite-199-10.png": {
     "path": "assets/graphics/1x/sprite-199-10.png",
@@ -2553,7 +2553,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 10,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-11.png": {
     "path": "assets/graphics/1x/sprite-199-11.png",
@@ -2565,7 +2565,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 11,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-199-12.png": {
     "path": "assets/graphics/1x/sprite-199-12.png",
@@ -2577,7 +2577,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 12,
-    "frames": null
+    "frames": 21
   },
   "assets/graphics/1x/sprite-199-13.png": {
     "path": "assets/graphics/1x/sprite-199-13.png",
@@ -2589,7 +2589,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 13,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-199-14.png": {
     "path": "assets/graphics/1x/sprite-199-14.png",
@@ -2601,7 +2601,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 14,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-199-15.png": {
     "path": "assets/graphics/1x/sprite-199-15.png",
@@ -2613,7 +2613,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 15,
-    "frames": null
+    "frames": 4
   },
   "assets/graphics/1x/sprite-199-17.png": {
     "path": "assets/graphics/1x/sprite-199-17.png",
@@ -2625,7 +2625,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 17,
-    "frames": null
+    "frames": 9
   },
   "assets/graphics/1x/sprite-199-18.png": {
     "path": "assets/graphics/1x/sprite-199-18.png",
@@ -2637,7 +2637,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 18,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-19.png": {
     "path": "assets/graphics/1x/sprite-199-19.png",
@@ -2649,7 +2649,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 19,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-2.png": {
     "path": "assets/graphics/1x/sprite-199-2.png",
@@ -2661,7 +2661,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 2,
-    "frames": null
+    "frames": 15
   },
   "assets/graphics/1x/sprite-199-20.png": {
     "path": "assets/graphics/1x/sprite-199-20.png",
@@ -2673,7 +2673,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 20,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-3.png": {
     "path": "assets/graphics/1x/sprite-199-3.png",
@@ -2685,7 +2685,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 3,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-199-4.png": {
     "path": "assets/graphics/1x/sprite-199-4.png",
@@ -2697,7 +2697,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 4,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-199-5.png": {
     "path": "assets/graphics/1x/sprite-199-5.png",
@@ -2709,7 +2709,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 5,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-6.png": {
     "path": "assets/graphics/1x/sprite-199-6.png",
@@ -2721,7 +2721,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 6,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-7.png": {
     "path": "assets/graphics/1x/sprite-199-7.png",
@@ -2733,7 +2733,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 7,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-199-8.png": {
     "path": "assets/graphics/1x/sprite-199-8.png",
@@ -2745,7 +2745,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 8,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-199-9.png": {
     "path": "assets/graphics/1x/sprite-199-9.png",
@@ -2757,7 +2757,7 @@
     "namedBy": "Resource",
     "family": "sprite-199-",
     "index": 9,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-2-0.png": {
     "path": "assets/graphics/1x/sprite-2-0.png",
@@ -3713,8 +3713,8 @@
     "kind": "IMAGE",
     "size": 20196,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 17,
     "frames": 20
@@ -3845,11 +3845,11 @@
     "kind": "IMAGE",
     "size": 647,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 180,
-    "frames": 1
+    "frames": null
   },
   "assets/graphics/1x/sprite-2-181.png": {
     "path": "assets/graphics/1x/sprite-2-181.png",
@@ -3857,11 +3857,11 @@
     "kind": "IMAGE",
     "size": 111,
     "preload": true,
-    "displayName": "Trench Fish",
-    "namedBy": "Sprite",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 181,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-2-182.png": {
     "path": "assets/graphics/1x/sprite-2-182.png",
@@ -3941,8 +3941,8 @@
     "kind": "IMAGE",
     "size": 40515,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 188,
     "frames": null
@@ -4181,8 +4181,8 @@
     "kind": "IMAGE",
     "size": 34743,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 208,
     "frames": null
@@ -4253,11 +4253,11 @@
     "kind": "IMAGE",
     "size": 59243,
     "preload": true,
-    "displayName": "Boomy Mine",
+    "displayName": "Dreadnaught Captain",
     "namedBy": "Sprite",
     "family": "sprite-2-",
     "index": 214,
-    "frames": null
+    "frames": 29
   },
   "assets/graphics/1x/sprite-2-215.png": {
     "path": "assets/graphics/1x/sprite-2-215.png",
@@ -4265,11 +4265,11 @@
     "kind": "IMAGE",
     "size": 29881,
     "preload": true,
-    "displayName": "Dreadnaught Captain",
+    "displayName": "Boomy Mine",
     "namedBy": "Sprite",
     "family": "sprite-2-",
     "index": 215,
-    "frames": 29
+    "frames": 40
   },
   "assets/graphics/1x/sprite-2-216.png": {
     "path": "assets/graphics/1x/sprite-2-216.png",
@@ -4349,8 +4349,8 @@
     "kind": "IMAGE",
     "size": 40469,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 221,
     "frames": null
@@ -4433,8 +4433,8 @@
     "kind": "IMAGE",
     "size": 24935,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 228,
     "frames": null
@@ -4601,11 +4601,11 @@
     "kind": "IMAGE",
     "size": 95,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Trench Fish",
+    "namedBy": "Sprite",
     "family": "sprite-2-",
     "index": 240,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-2-241.png": {
     "path": "assets/graphics/1x/sprite-2-241.png",
@@ -4817,8 +4817,8 @@
     "kind": "IMAGE",
     "size": 1048,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 36,
     "frames": 5
@@ -4829,8 +4829,8 @@
     "kind": "IMAGE",
     "size": 98,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 37,
     "frames": 1
@@ -4949,8 +4949,8 @@
     "kind": "IMAGE",
     "size": 95,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 46,
     "frames": 1
@@ -5021,8 +5021,8 @@
     "kind": "IMAGE",
     "size": 2330,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 53,
     "frames": 6
@@ -5033,8 +5033,8 @@
     "kind": "IMAGE",
     "size": 2482,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 54,
     "frames": 6
@@ -5045,8 +5045,8 @@
     "kind": "IMAGE",
     "size": 2633,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 55,
     "frames": 6
@@ -5069,8 +5069,8 @@
     "kind": "IMAGE",
     "size": 9982,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 57,
     "frames": 14
@@ -5081,8 +5081,8 @@
     "kind": "IMAGE",
     "size": 93,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 58,
     "frames": 1
@@ -5117,8 +5117,8 @@
     "kind": "IMAGE",
     "size": 96,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 60,
     "frames": 1
@@ -5141,8 +5141,8 @@
     "kind": "IMAGE",
     "size": 4770,
     "preload": true,
-    "displayName": null,
-    "namedBy": "Unnamed",
+    "displayName": "Monster",
+    "namedBy": "Resource",
     "family": "sprite-2-",
     "index": 62,
     "frames": 12
@@ -5625,7 +5625,7 @@
     "namedBy": "Resource",
     "family": "sprite-202-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-204-0.png": {
     "path": "assets/graphics/1x/sprite-204-0.png",
@@ -5637,7 +5637,7 @@
     "namedBy": "Resource",
     "family": "sprite-204-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-21-0.png": {
     "path": "assets/graphics/1x/sprite-21-0.png",
@@ -5649,7 +5649,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 0,
-    "frames": 11
+    "frames": 6
   },
   "assets/graphics/1x/sprite-21-1.png": {
     "path": "assets/graphics/1x/sprite-21-1.png",
@@ -5661,7 +5661,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 1,
-    "frames": 13
+    "frames": 11
   },
   "assets/graphics/1x/sprite-21-10.png": {
     "path": "assets/graphics/1x/sprite-21-10.png",
@@ -5673,7 +5673,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 10,
-    "frames": null
+    "frames": 13
   },
   "assets/graphics/1x/sprite-21-12.png": {
     "path": "assets/graphics/1x/sprite-21-12.png",
@@ -5685,7 +5685,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 12,
-    "frames": null
+    "frames": 21
   },
   "assets/graphics/1x/sprite-21-13.png": {
     "path": "assets/graphics/1x/sprite-21-13.png",
@@ -5697,7 +5697,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 13,
-    "frames": null
+    "frames": 17
   },
   "assets/graphics/1x/sprite-21-14.png": {
     "path": "assets/graphics/1x/sprite-21-14.png",
@@ -5709,7 +5709,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 14,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-21-15.png": {
     "path": "assets/graphics/1x/sprite-21-15.png",
@@ -5721,7 +5721,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 15,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-21-2.png": {
     "path": "assets/graphics/1x/sprite-21-2.png",
@@ -5733,7 +5733,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 2,
-    "frames": 17
+    "frames": 7
   },
   "assets/graphics/1x/sprite-21-3.png": {
     "path": "assets/graphics/1x/sprite-21-3.png",
@@ -5745,7 +5745,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 3,
-    "frames": 10
+    "frames": 4
   },
   "assets/graphics/1x/sprite-21-4.png": {
     "path": "assets/graphics/1x/sprite-21-4.png",
@@ -5769,7 +5769,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 5,
-    "frames": 7
+    "frames": 5
   },
   "assets/graphics/1x/sprite-21-6.png": {
     "path": "assets/graphics/1x/sprite-21-6.png",
@@ -5781,7 +5781,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 6,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-21-7.png": {
     "path": "assets/graphics/1x/sprite-21-7.png",
@@ -5793,7 +5793,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 7,
-    "frames": null
+    "frames": 17
   },
   "assets/graphics/1x/sprite-21-8.png": {
     "path": "assets/graphics/1x/sprite-21-8.png",
@@ -5805,7 +5805,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 8,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-21-9.png": {
     "path": "assets/graphics/1x/sprite-21-9.png",
@@ -5817,7 +5817,7 @@
     "namedBy": "Resource",
     "family": "sprite-21-",
     "index": 9,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-210-0.png": {
     "path": "assets/graphics/1x/sprite-210-0.png",
@@ -6273,7 +6273,7 @@
     "namedBy": "Resource",
     "family": "sprite-230-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-233-0.png": {
     "path": "assets/graphics/1x/sprite-233-0.png",
@@ -6285,7 +6285,7 @@
     "namedBy": "Resource",
     "family": "sprite-233-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-246-0.png": {
     "path": "assets/graphics/1x/sprite-246-0.png",
@@ -6297,7 +6297,7 @@
     "namedBy": "Resource",
     "family": "sprite-246-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-25-0.png": {
     "path": "assets/graphics/1x/sprite-25-0.png",
@@ -6309,7 +6309,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-25-11.png": {
     "path": "assets/graphics/1x/sprite-25-11.png",
@@ -6321,7 +6321,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 11,
-    "frames": null
+    "frames": 176
   },
   "assets/graphics/1x/sprite-25-12.png": {
     "path": "assets/graphics/1x/sprite-25-12.png",
@@ -6333,7 +6333,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 12,
-    "frames": null
+    "frames": 221
   },
   "assets/graphics/1x/sprite-25-13.png": {
     "path": "assets/graphics/1x/sprite-25-13.png",
@@ -6345,7 +6345,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 13,
-    "frames": null
+    "frames": 132
   },
   "assets/graphics/1x/sprite-25-14.png": {
     "path": "assets/graphics/1x/sprite-25-14.png",
@@ -6357,7 +6357,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 14,
-    "frames": null
+    "frames": 169
   },
   "assets/graphics/1x/sprite-25-16.png": {
     "path": "assets/graphics/1x/sprite-25-16.png",
@@ -6369,7 +6369,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 16,
-    "frames": null
+    "frames": 189
   },
   "assets/graphics/1x/sprite-25-17.png": {
     "path": "assets/graphics/1x/sprite-25-17.png",
@@ -6381,7 +6381,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 17,
-    "frames": null
+    "frames": 153
   },
   "assets/graphics/1x/sprite-25-3.png": {
     "path": "assets/graphics/1x/sprite-25-3.png",
@@ -6393,7 +6393,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 3,
-    "frames": null
+    "frames": 58
   },
   "assets/graphics/1x/sprite-25-4.png": {
     "path": "assets/graphics/1x/sprite-25-4.png",
@@ -6405,7 +6405,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 4,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-25-5.png": {
     "path": "assets/graphics/1x/sprite-25-5.png",
@@ -6417,7 +6417,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 5,
-    "frames": null
+    "frames": 182
   },
   "assets/graphics/1x/sprite-25-8.png": {
     "path": "assets/graphics/1x/sprite-25-8.png",
@@ -6429,7 +6429,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 8,
-    "frames": null
+    "frames": 58
   },
   "assets/graphics/1x/sprite-25-9.png": {
     "path": "assets/graphics/1x/sprite-25-9.png",
@@ -6441,7 +6441,7 @@
     "namedBy": "Resource",
     "family": "sprite-25-",
     "index": 9,
-    "frames": null
+    "frames": 120
   },
   "assets/graphics/1x/sprite-263-10.png": {
     "path": "assets/graphics/1x/sprite-263-10.png",
@@ -6453,7 +6453,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 10,
-    "frames": 1
+    "frames": 18
   },
   "assets/graphics/1x/sprite-263-11.png": {
     "path": "assets/graphics/1x/sprite-263-11.png",
@@ -6465,7 +6465,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 11,
-    "frames": 8
+    "frames": 1
   },
   "assets/graphics/1x/sprite-263-12.png": {
     "path": "assets/graphics/1x/sprite-263-12.png",
@@ -6477,7 +6477,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 12,
-    "frames": 15
+    "frames": 1
   },
   "assets/graphics/1x/sprite-263-13.png": {
     "path": "assets/graphics/1x/sprite-263-13.png",
@@ -6489,7 +6489,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 13,
-    "frames": 18
+    "frames": 27
   },
   "assets/graphics/1x/sprite-263-14.png": {
     "path": "assets/graphics/1x/sprite-263-14.png",
@@ -6501,7 +6501,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 14,
-    "frames": 1
+    "frames": 16
   },
   "assets/graphics/1x/sprite-263-15.png": {
     "path": "assets/graphics/1x/sprite-263-15.png",
@@ -6513,7 +6513,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 15,
-    "frames": 1
+    "frames": 12
   },
   "assets/graphics/1x/sprite-263-16.png": {
     "path": "assets/graphics/1x/sprite-263-16.png",
@@ -6525,7 +6525,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 16,
-    "frames": 27
+    "frames": 11
   },
   "assets/graphics/1x/sprite-263-17.png": {
     "path": "assets/graphics/1x/sprite-263-17.png",
@@ -6537,7 +6537,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 17,
-    "frames": 16
+    "frames": 6
   },
   "assets/graphics/1x/sprite-263-18.png": {
     "path": "assets/graphics/1x/sprite-263-18.png",
@@ -6549,7 +6549,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 18,
-    "frames": 12
+    "frames": 1
   },
   "assets/graphics/1x/sprite-263-19.png": {
     "path": "assets/graphics/1x/sprite-263-19.png",
@@ -6561,7 +6561,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 19,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-263-7.png": {
     "path": "assets/graphics/1x/sprite-263-7.png",
@@ -6573,7 +6573,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 7,
-    "frames": 11
+    "frames": 1
   },
   "assets/graphics/1x/sprite-263-9.png": {
     "path": "assets/graphics/1x/sprite-263-9.png",
@@ -6585,7 +6585,7 @@
     "namedBy": "Resource",
     "family": "sprite-263-",
     "index": 9,
-    "frames": 6
+    "frames": 15
   },
   "assets/graphics/1x/sprite-267-0.png": {
     "path": "assets/graphics/1x/sprite-267-0.png",
@@ -6597,7 +6597,7 @@
     "namedBy": "Resource",
     "family": "sprite-267-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-291-0.png": {
     "path": "assets/graphics/1x/sprite-291-0.png",
@@ -6605,11 +6605,11 @@
     "kind": "IMAGE",
     "size": 80,
     "preload": true,
-    "displayName": "\"",
+    "displayName": "PlayerInfo",
     "namedBy": "Resource",
     "family": "sprite-291-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-294-0.png": {
     "path": "assets/graphics/1x/sprite-294-0.png",
@@ -6617,11 +6617,11 @@
     "kind": "IMAGE",
     "size": 80,
     "preload": true,
-    "displayName": "%",
+    "displayName": "Chatbox",
     "namedBy": "Resource",
     "family": "sprite-294-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-30-0.png": {
     "path": "assets/graphics/1x/sprite-30-0.png",
@@ -6633,7 +6633,7 @@
     "namedBy": "Resource",
     "family": "sprite-30-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-313-0.png": {
     "path": "assets/graphics/1x/sprite-313-0.png",
@@ -6641,11 +6641,11 @@
     "kind": "IMAGE",
     "size": 80,
     "preload": true,
-    "displayName": "8",
+    "displayName": "PixelHelper7",
     "namedBy": "Resource",
     "family": "sprite-313-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-32-0.png": {
     "path": "assets/graphics/1x/sprite-32-0.png",
@@ -6657,7 +6657,7 @@
     "namedBy": "Resource",
     "family": "sprite-32-",
     "index": 0,
-    "frames": null
+    "frames": 159
   },
   "assets/graphics/1x/sprite-32-1.png": {
     "path": "assets/graphics/1x/sprite-32-1.png",
@@ -6669,7 +6669,7 @@
     "namedBy": "Resource",
     "family": "sprite-32-",
     "index": 1,
-    "frames": null
+    "frames": 159
   },
   "assets/graphics/1x/sprite-341-0.png": {
     "path": "assets/graphics/1x/sprite-341-0.png",
@@ -6677,11 +6677,11 @@
     "kind": "IMAGE",
     "size": 80,
     "preload": true,
-    "displayName": "T",
+    "displayName": "PixelHelper8",
     "namedBy": "Resource",
     "family": "sprite-341-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-346-0.png": {
     "path": "assets/graphics/1x/sprite-346-0.png",
@@ -6689,11 +6689,11 @@
     "kind": "IMAGE",
     "size": 80,
     "preload": true,
-    "displayName": "Y",
+    "displayName": "StatManager5",
     "namedBy": "Resource",
     "family": "sprite-346-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-35-0.png": {
     "path": "assets/graphics/1x/sprite-35-0.png",
@@ -6705,7 +6705,7 @@
     "namedBy": "Resource",
     "family": "sprite-35-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-357-0.png": {
     "path": "assets/graphics/1x/sprite-357-0.png",
@@ -6713,7 +6713,7 @@
     "kind": "IMAGE",
     "size": 1699,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 0,
@@ -6725,7 +6725,7 @@
     "kind": "IMAGE",
     "size": 2475,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 1,
@@ -6737,7 +6737,7 @@
     "kind": "IMAGE",
     "size": 3392,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 10,
@@ -6749,7 +6749,7 @@
     "kind": "IMAGE",
     "size": 3341,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 11,
@@ -6761,7 +6761,7 @@
     "kind": "IMAGE",
     "size": 2176,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 2,
@@ -6773,7 +6773,7 @@
     "kind": "IMAGE",
     "size": 2608,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 3,
@@ -6785,7 +6785,7 @@
     "kind": "IMAGE",
     "size": 2360,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 5,
@@ -6797,7 +6797,7 @@
     "kind": "IMAGE",
     "size": 2737,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 6,
@@ -6809,7 +6809,7 @@
     "kind": "IMAGE",
     "size": 2919,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 7,
@@ -6821,7 +6821,7 @@
     "kind": "IMAGE",
     "size": 2838,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 8,
@@ -6833,7 +6833,7 @@
     "kind": "IMAGE",
     "size": 3396,
     "preload": true,
-    "displayName": "d",
+    "displayName": "TrapMob",
     "namedBy": "Resource",
     "family": "sprite-357-",
     "index": 9,
@@ -6845,7 +6845,7 @@
     "kind": "IMAGE",
     "size": 22009,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 0,
@@ -6857,7 +6857,7 @@
     "kind": "IMAGE",
     "size": 3675,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 1,
@@ -6869,7 +6869,7 @@
     "kind": "IMAGE",
     "size": 2363,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 10,
@@ -6881,7 +6881,7 @@
     "kind": "IMAGE",
     "size": 2029,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 11,
@@ -6893,7 +6893,7 @@
     "kind": "IMAGE",
     "size": 2873,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 12,
@@ -6905,7 +6905,7 @@
     "kind": "IMAGE",
     "size": 546,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 13,
@@ -6917,7 +6917,7 @@
     "kind": "IMAGE",
     "size": 3447,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 14,
@@ -6929,7 +6929,7 @@
     "kind": "IMAGE",
     "size": 885,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 15,
@@ -6941,7 +6941,7 @@
     "kind": "IMAGE",
     "size": 5851,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 16,
@@ -6953,7 +6953,7 @@
     "kind": "IMAGE",
     "size": 1397,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 17,
@@ -6965,7 +6965,7 @@
     "kind": "IMAGE",
     "size": 1595,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 18,
@@ -6977,7 +6977,7 @@
     "kind": "IMAGE",
     "size": 14622,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 19,
@@ -6989,7 +6989,7 @@
     "kind": "IMAGE",
     "size": 14157,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 2,
@@ -7001,7 +7001,7 @@
     "kind": "IMAGE",
     "size": 3455,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 20,
@@ -7013,11 +7013,11 @@
     "kind": "IMAGE",
     "size": 4010,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 21,
-    "frames": 1
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-22.png": {
     "path": "assets/graphics/1x/sprite-359-22.png",
@@ -7025,11 +7025,11 @@
     "kind": "IMAGE",
     "size": 80,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 22,
-    "frames": 12
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-23.png": {
     "path": "assets/graphics/1x/sprite-359-23.png",
@@ -7037,11 +7037,11 @@
     "kind": "IMAGE",
     "size": 3700,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 23,
-    "frames": 5
+    "frames": 7
   },
   "assets/graphics/1x/sprite-359-24.png": {
     "path": "assets/graphics/1x/sprite-359-24.png",
@@ -7049,11 +7049,11 @@
     "kind": "IMAGE",
     "size": 4397,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 24,
-    "frames": 1
+    "frames": 12
   },
   "assets/graphics/1x/sprite-359-25.png": {
     "path": "assets/graphics/1x/sprite-359-25.png",
@@ -7061,11 +7061,11 @@
     "kind": "IMAGE",
     "size": 2906,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 25,
-    "frames": 12
+    "frames": 5
   },
   "assets/graphics/1x/sprite-359-26.png": {
     "path": "assets/graphics/1x/sprite-359-26.png",
@@ -7073,7 +7073,7 @@
     "kind": "IMAGE",
     "size": 488,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 26,
@@ -7085,11 +7085,11 @@
     "kind": "IMAGE",
     "size": 7713,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 27,
-    "frames": 9
+    "frames": 12
   },
   "assets/graphics/1x/sprite-359-28.png": {
     "path": "assets/graphics/1x/sprite-359-28.png",
@@ -7097,7 +7097,7 @@
     "kind": "IMAGE",
     "size": 1124,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 28,
@@ -7109,7 +7109,7 @@
     "kind": "IMAGE",
     "size": 1985,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 29,
@@ -7121,7 +7121,7 @@
     "kind": "IMAGE",
     "size": 20398,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 3,
@@ -7133,11 +7133,11 @@
     "kind": "IMAGE",
     "size": 317,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 30,
-    "frames": 6
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-31.png": {
     "path": "assets/graphics/1x/sprite-359-31.png",
@@ -7145,11 +7145,11 @@
     "kind": "IMAGE",
     "size": 6802,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 31,
-    "frames": 8
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-32.png": {
     "path": "assets/graphics/1x/sprite-359-32.png",
@@ -7157,7 +7157,7 @@
     "kind": "IMAGE",
     "size": 4466,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 32,
@@ -7169,11 +7169,11 @@
     "kind": "IMAGE",
     "size": 1998,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 33,
-    "frames": 6
+    "frames": 8
   },
   "assets/graphics/1x/sprite-359-34.png": {
     "path": "assets/graphics/1x/sprite-359-34.png",
@@ -7181,11 +7181,11 @@
     "kind": "IMAGE",
     "size": 799,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 34,
-    "frames": 15
+    "frames": 6
   },
   "assets/graphics/1x/sprite-359-35.png": {
     "path": "assets/graphics/1x/sprite-359-35.png",
@@ -7193,11 +7193,11 @@
     "kind": "IMAGE",
     "size": 1133,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 35,
-    "frames": 13
+    "frames": 6
   },
   "assets/graphics/1x/sprite-359-36.png": {
     "path": "assets/graphics/1x/sprite-359-36.png",
@@ -7205,11 +7205,11 @@
     "kind": "IMAGE",
     "size": 24379,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 36,
-    "frames": 14
+    "frames": 15
   },
   "assets/graphics/1x/sprite-359-37.png": {
     "path": "assets/graphics/1x/sprite-359-37.png",
@@ -7217,11 +7217,11 @@
     "kind": "IMAGE",
     "size": 6445,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 37,
-    "frames": 7
+    "frames": 13
   },
   "assets/graphics/1x/sprite-359-38.png": {
     "path": "assets/graphics/1x/sprite-359-38.png",
@@ -7229,11 +7229,11 @@
     "kind": "IMAGE",
     "size": 9228,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 38,
-    "frames": 7
+    "frames": 14
   },
   "assets/graphics/1x/sprite-359-39.png": {
     "path": "assets/graphics/1x/sprite-359-39.png",
@@ -7241,11 +7241,11 @@
     "kind": "IMAGE",
     "size": 2650,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 39,
-    "frames": 1
+    "frames": 7
   },
   "assets/graphics/1x/sprite-359-4.png": {
     "path": "assets/graphics/1x/sprite-359-4.png",
@@ -7253,7 +7253,7 @@
     "kind": "IMAGE",
     "size": 16128,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 4,
@@ -7265,11 +7265,11 @@
     "kind": "IMAGE",
     "size": 4474,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 40,
-    "frames": 11
+    "frames": 6
   },
   "assets/graphics/1x/sprite-359-41.png": {
     "path": "assets/graphics/1x/sprite-359-41.png",
@@ -7277,11 +7277,11 @@
     "kind": "IMAGE",
     "size": 1574,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 41,
-    "frames": 5
+    "frames": 7
   },
   "assets/graphics/1x/sprite-359-42.png": {
     "path": "assets/graphics/1x/sprite-359-42.png",
@@ -7289,11 +7289,11 @@
     "kind": "IMAGE",
     "size": 1242,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 42,
-    "frames": 6
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-43.png": {
     "path": "assets/graphics/1x/sprite-359-43.png",
@@ -7301,11 +7301,11 @@
     "kind": "IMAGE",
     "size": 1476,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 43,
-    "frames": 1
+    "frames": 11
   },
   "assets/graphics/1x/sprite-359-44.png": {
     "path": "assets/graphics/1x/sprite-359-44.png",
@@ -7313,11 +7313,11 @@
     "kind": "IMAGE",
     "size": 7764,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 44,
-    "frames": 6
+    "frames": 5
   },
   "assets/graphics/1x/sprite-359-45.png": {
     "path": "assets/graphics/1x/sprite-359-45.png",
@@ -7325,11 +7325,11 @@
     "kind": "IMAGE",
     "size": 610,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 45,
-    "frames": 9
+    "frames": 6
   },
   "assets/graphics/1x/sprite-359-46.png": {
     "path": "assets/graphics/1x/sprite-359-46.png",
@@ -7337,11 +7337,11 @@
     "kind": "IMAGE",
     "size": 94,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 46,
-    "frames": 6
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-47.png": {
     "path": "assets/graphics/1x/sprite-359-47.png",
@@ -7349,11 +7349,11 @@
     "kind": "IMAGE",
     "size": 693,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 47,
-    "frames": 9
+    "frames": 6
   },
   "assets/graphics/1x/sprite-359-48.png": {
     "path": "assets/graphics/1x/sprite-359-48.png",
@@ -7361,11 +7361,11 @@
     "kind": "IMAGE",
     "size": 4955,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 48,
-    "frames": 6
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-49.png": {
     "path": "assets/graphics/1x/sprite-359-49.png",
@@ -7373,7 +7373,7 @@
     "kind": "IMAGE",
     "size": 634,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 49,
@@ -7385,7 +7385,7 @@
     "kind": "IMAGE",
     "size": 1688,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 5,
@@ -7397,11 +7397,11 @@
     "kind": "IMAGE",
     "size": 7414,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 50,
-    "frames": 1
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-51.png": {
     "path": "assets/graphics/1x/sprite-359-51.png",
@@ -7409,11 +7409,11 @@
     "kind": "IMAGE",
     "size": 2296,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 51,
-    "frames": 8
+    "frames": 6
   },
   "assets/graphics/1x/sprite-359-52.png": {
     "path": "assets/graphics/1x/sprite-359-52.png",
@@ -7421,11 +7421,11 @@
     "kind": "IMAGE",
     "size": 5060,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 52,
-    "frames": 11
+    "frames": 6
   },
   "assets/graphics/1x/sprite-359-53.png": {
     "path": "assets/graphics/1x/sprite-359-53.png",
@@ -7433,7 +7433,7 @@
     "kind": "IMAGE",
     "size": 373,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 53,
@@ -7445,11 +7445,11 @@
     "kind": "IMAGE",
     "size": 7588,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 54,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-359-55.png": {
     "path": "assets/graphics/1x/sprite-359-55.png",
@@ -7457,11 +7457,11 @@
     "kind": "IMAGE",
     "size": 7782,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 55,
-    "frames": null
+    "frames": 11
   },
   "assets/graphics/1x/sprite-359-56.png": {
     "path": "assets/graphics/1x/sprite-359-56.png",
@@ -7469,11 +7469,11 @@
     "kind": "IMAGE",
     "size": 443,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 56,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-57.png": {
     "path": "assets/graphics/1x/sprite-359-57.png",
@@ -7481,11 +7481,11 @@
     "kind": "IMAGE",
     "size": 6210,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 57,
-    "frames": null
+    "frames": 11
   },
   "assets/graphics/1x/sprite-359-58.png": {
     "path": "assets/graphics/1x/sprite-359-58.png",
@@ -7493,11 +7493,11 @@
     "kind": "IMAGE",
     "size": 4185,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 58,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-359-59.png": {
     "path": "assets/graphics/1x/sprite-359-59.png",
@@ -7505,11 +7505,11 @@
     "kind": "IMAGE",
     "size": 6338,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 59,
-    "frames": null
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-6.png": {
     "path": "assets/graphics/1x/sprite-359-6.png",
@@ -7517,7 +7517,7 @@
     "kind": "IMAGE",
     "size": 374,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 6,
@@ -7529,11 +7529,11 @@
     "kind": "IMAGE",
     "size": 8250,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 60,
-    "frames": null
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-61.png": {
     "path": "assets/graphics/1x/sprite-359-61.png",
@@ -7541,11 +7541,11 @@
     "kind": "IMAGE",
     "size": 3395,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 61,
-    "frames": null
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-62.png": {
     "path": "assets/graphics/1x/sprite-359-62.png",
@@ -7553,11 +7553,11 @@
     "kind": "IMAGE",
     "size": 5458,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 62,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-359-63.png": {
     "path": "assets/graphics/1x/sprite-359-63.png",
@@ -7565,11 +7565,11 @@
     "kind": "IMAGE",
     "size": 4535,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 63,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-359-64.png": {
     "path": "assets/graphics/1x/sprite-359-64.png",
@@ -7577,11 +7577,11 @@
     "kind": "IMAGE",
     "size": 1946,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 64,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-65.png": {
     "path": "assets/graphics/1x/sprite-359-65.png",
@@ -7589,11 +7589,11 @@
     "kind": "IMAGE",
     "size": 1078,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 65,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-66.png": {
     "path": "assets/graphics/1x/sprite-359-66.png",
@@ -7601,11 +7601,11 @@
     "kind": "IMAGE",
     "size": 2073,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 66,
-    "frames": null
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-67.png": {
     "path": "assets/graphics/1x/sprite-359-67.png",
@@ -7613,11 +7613,11 @@
     "kind": "IMAGE",
     "size": 17836,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 67,
-    "frames": null
+    "frames": 106
   },
   "assets/graphics/1x/sprite-359-69.png": {
     "path": "assets/graphics/1x/sprite-359-69.png",
@@ -7625,11 +7625,11 @@
     "kind": "IMAGE",
     "size": 7733,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 69,
-    "frames": null
+    "frames": 89
   },
   "assets/graphics/1x/sprite-359-7.png": {
     "path": "assets/graphics/1x/sprite-359-7.png",
@@ -7637,7 +7637,7 @@
     "kind": "IMAGE",
     "size": 238,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 7,
@@ -7649,11 +7649,11 @@
     "kind": "IMAGE",
     "size": 9082,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 70,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-359-71.png": {
     "path": "assets/graphics/1x/sprite-359-71.png",
@@ -7661,11 +7661,11 @@
     "kind": "IMAGE",
     "size": 2973,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 71,
-    "frames": null
+    "frames": 18
   },
   "assets/graphics/1x/sprite-359-72.png": {
     "path": "assets/graphics/1x/sprite-359-72.png",
@@ -7673,11 +7673,11 @@
     "kind": "IMAGE",
     "size": 8774,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 72,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-359-73.png": {
     "path": "assets/graphics/1x/sprite-359-73.png",
@@ -7685,11 +7685,11 @@
     "kind": "IMAGE",
     "size": 7895,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 73,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-74.png": {
     "path": "assets/graphics/1x/sprite-359-74.png",
@@ -7697,11 +7697,11 @@
     "kind": "IMAGE",
     "size": 3504,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 74,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-359-75.png": {
     "path": "assets/graphics/1x/sprite-359-75.png",
@@ -7709,11 +7709,11 @@
     "kind": "IMAGE",
     "size": 5998,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 75,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-359-76.png": {
     "path": "assets/graphics/1x/sprite-359-76.png",
@@ -7721,11 +7721,11 @@
     "kind": "IMAGE",
     "size": 60043,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 76,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-359-77.png": {
     "path": "assets/graphics/1x/sprite-359-77.png",
@@ -7733,11 +7733,11 @@
     "kind": "IMAGE",
     "size": 3730,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 77,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-359-78.png": {
     "path": "assets/graphics/1x/sprite-359-78.png",
@@ -7745,11 +7745,11 @@
     "kind": "IMAGE",
     "size": 1113,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 78,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-79.png": {
     "path": "assets/graphics/1x/sprite-359-79.png",
@@ -7757,11 +7757,11 @@
     "kind": "IMAGE",
     "size": 1941,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 79,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-359-80.png": {
     "path": "assets/graphics/1x/sprite-359-80.png",
@@ -7769,11 +7769,11 @@
     "kind": "IMAGE",
     "size": 735,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 80,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-359-81.png": {
     "path": "assets/graphics/1x/sprite-359-81.png",
@@ -7781,11 +7781,11 @@
     "kind": "IMAGE",
     "size": 4346,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 81,
-    "frames": null
+    "frames": 17
   },
   "assets/graphics/1x/sprite-359-82.png": {
     "path": "assets/graphics/1x/sprite-359-82.png",
@@ -7793,11 +7793,11 @@
     "kind": "IMAGE",
     "size": 718,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 82,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-359-83.png": {
     "path": "assets/graphics/1x/sprite-359-83.png",
@@ -7805,11 +7805,11 @@
     "kind": "IMAGE",
     "size": 95,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 83,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-84.png": {
     "path": "assets/graphics/1x/sprite-359-84.png",
@@ -7817,11 +7817,11 @@
     "kind": "IMAGE",
     "size": 95,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 84,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-85.png": {
     "path": "assets/graphics/1x/sprite-359-85.png",
@@ -7829,11 +7829,11 @@
     "kind": "IMAGE",
     "size": 5574,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 85,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-359-86.png": {
     "path": "assets/graphics/1x/sprite-359-86.png",
@@ -7841,11 +7841,11 @@
     "kind": "IMAGE",
     "size": 96,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 86,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-359-88.png": {
     "path": "assets/graphics/1x/sprite-359-88.png",
@@ -7853,11 +7853,11 @@
     "kind": "IMAGE",
     "size": 7894,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 88,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-359-89.png": {
     "path": "assets/graphics/1x/sprite-359-89.png",
@@ -7865,11 +7865,11 @@
     "kind": "IMAGE",
     "size": 3282,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 89,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-359-9.png": {
     "path": "assets/graphics/1x/sprite-359-9.png",
@@ -7877,7 +7877,7 @@
     "kind": "IMAGE",
     "size": 1064,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 9,
@@ -7889,11 +7889,11 @@
     "kind": "IMAGE",
     "size": 2373,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 90,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-359-91.png": {
     "path": "assets/graphics/1x/sprite-359-91.png",
@@ -7901,11 +7901,11 @@
     "kind": "IMAGE",
     "size": 1606,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 91,
-    "frames": null
+    "frames": 9
   },
   "assets/graphics/1x/sprite-359-92.png": {
     "path": "assets/graphics/1x/sprite-359-92.png",
@@ -7913,11 +7913,11 @@
     "kind": "IMAGE",
     "size": 1993,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 92,
-    "frames": null
+    "frames": 11
   },
   "assets/graphics/1x/sprite-359-93.png": {
     "path": "assets/graphics/1x/sprite-359-93.png",
@@ -7925,11 +7925,11 @@
     "kind": "IMAGE",
     "size": 11476,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 93,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-359-94.png": {
     "path": "assets/graphics/1x/sprite-359-94.png",
@@ -7937,11 +7937,11 @@
     "kind": "IMAGE",
     "size": 2447,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 94,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-359-95.png": {
     "path": "assets/graphics/1x/sprite-359-95.png",
@@ -7949,11 +7949,11 @@
     "kind": "IMAGE",
     "size": 2071,
     "preload": true,
-    "displayName": "f",
+    "displayName": "Scenery2",
     "namedBy": "Resource",
     "family": "sprite-359-",
     "index": 95,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-39-1.png": {
     "path": "assets/graphics/1x/sprite-39-1.png",
@@ -7965,7 +7965,7 @@
     "namedBy": "Resource",
     "family": "sprite-39-",
     "index": 1,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-41-1.png": {
     "path": "assets/graphics/1x/sprite-41-1.png",
@@ -7977,7 +7977,7 @@
     "namedBy": "Resource",
     "family": "sprite-41-",
     "index": 1,
-    "frames": 6
+    "frames": 18
   },
   "assets/graphics/1x/sprite-41-2.png": {
     "path": "assets/graphics/1x/sprite-41-2.png",
@@ -7989,7 +7989,7 @@
     "namedBy": "Resource",
     "family": "sprite-41-",
     "index": 2,
-    "frames": null
+    "frames": 28
   },
   "assets/graphics/1x/sprite-41-3.png": {
     "path": "assets/graphics/1x/sprite-41-3.png",
@@ -8001,7 +8001,7 @@
     "namedBy": "Resource",
     "family": "sprite-41-",
     "index": 3,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-41-4.png": {
     "path": "assets/graphics/1x/sprite-41-4.png",
@@ -8013,7 +8013,7 @@
     "namedBy": "Resource",
     "family": "sprite-41-",
     "index": 4,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-41-5.png": {
     "path": "assets/graphics/1x/sprite-41-5.png",
@@ -8025,7 +8025,7 @@
     "namedBy": "Resource",
     "family": "sprite-41-",
     "index": 5,
-    "frames": null
+    "frames": 20
   },
   "assets/graphics/1x/sprite-41-6.png": {
     "path": "assets/graphics/1x/sprite-41-6.png",
@@ -8037,7 +8037,7 @@
     "namedBy": "Resource",
     "family": "sprite-41-",
     "index": 6,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-41-7.png": {
     "path": "assets/graphics/1x/sprite-41-7.png",
@@ -8049,7 +8049,7 @@
     "namedBy": "Resource",
     "family": "sprite-41-",
     "index": 7,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-41-8.png": {
     "path": "assets/graphics/1x/sprite-41-8.png",
@@ -8061,7 +8061,7 @@
     "namedBy": "Resource",
     "family": "sprite-41-",
     "index": 8,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-45-0.png": {
     "path": "assets/graphics/1x/sprite-45-0.png",
@@ -8073,7 +8073,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-45-1.png": {
     "path": "assets/graphics/1x/sprite-45-1.png",
@@ -8085,7 +8085,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 1,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-11.png": {
     "path": "assets/graphics/1x/sprite-45-11.png",
@@ -8097,7 +8097,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 11,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-12.png": {
     "path": "assets/graphics/1x/sprite-45-12.png",
@@ -8109,7 +8109,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 12,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-13.png": {
     "path": "assets/graphics/1x/sprite-45-13.png",
@@ -8121,7 +8121,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 13,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-14.png": {
     "path": "assets/graphics/1x/sprite-45-14.png",
@@ -8133,7 +8133,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 14,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-15.png": {
     "path": "assets/graphics/1x/sprite-45-15.png",
@@ -8145,7 +8145,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 15,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-16.png": {
     "path": "assets/graphics/1x/sprite-45-16.png",
@@ -8157,7 +8157,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 16,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-17.png": {
     "path": "assets/graphics/1x/sprite-45-17.png",
@@ -8169,7 +8169,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 17,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-18.png": {
     "path": "assets/graphics/1x/sprite-45-18.png",
@@ -8181,7 +8181,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 18,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-19.png": {
     "path": "assets/graphics/1x/sprite-45-19.png",
@@ -8193,7 +8193,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 19,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-2.png": {
     "path": "assets/graphics/1x/sprite-45-2.png",
@@ -8205,7 +8205,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 2,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-20.png": {
     "path": "assets/graphics/1x/sprite-45-20.png",
@@ -8217,7 +8217,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 20,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-21.png": {
     "path": "assets/graphics/1x/sprite-45-21.png",
@@ -8229,7 +8229,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 21,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-22.png": {
     "path": "assets/graphics/1x/sprite-45-22.png",
@@ -8241,7 +8241,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 22,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-23.png": {
     "path": "assets/graphics/1x/sprite-45-23.png",
@@ -8253,7 +8253,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 23,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-24.png": {
     "path": "assets/graphics/1x/sprite-45-24.png",
@@ -8265,7 +8265,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 24,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-25.png": {
     "path": "assets/graphics/1x/sprite-45-25.png",
@@ -8277,7 +8277,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 25,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-26.png": {
     "path": "assets/graphics/1x/sprite-45-26.png",
@@ -8289,7 +8289,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 26,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-27.png": {
     "path": "assets/graphics/1x/sprite-45-27.png",
@@ -8301,7 +8301,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 27,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-28.png": {
     "path": "assets/graphics/1x/sprite-45-28.png",
@@ -8313,7 +8313,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 28,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-29.png": {
     "path": "assets/graphics/1x/sprite-45-29.png",
@@ -8325,7 +8325,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 29,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-3.png": {
     "path": "assets/graphics/1x/sprite-45-3.png",
@@ -8337,7 +8337,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 3,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-30.png": {
     "path": "assets/graphics/1x/sprite-45-30.png",
@@ -8349,7 +8349,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 30,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-4.png": {
     "path": "assets/graphics/1x/sprite-45-4.png",
@@ -8361,7 +8361,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 4,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-45-5.png": {
     "path": "assets/graphics/1x/sprite-45-5.png",
@@ -8373,7 +8373,7 @@
     "namedBy": "Resource",
     "family": "sprite-45-",
     "index": 5,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-479-0.png": {
     "path": "assets/graphics/1x/sprite-479-0.png",
@@ -8397,7 +8397,7 @@
     "namedBy": "Resource",
     "family": "sprite-479-",
     "index": 1,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-479-2.png": {
     "path": "assets/graphics/1x/sprite-479-2.png",
@@ -8409,7 +8409,7 @@
     "namedBy": "Resource",
     "family": "sprite-479-",
     "index": 2,
-    "frames": null
+    "frames": 15
   },
   "assets/graphics/1x/sprite-479-3.png": {
     "path": "assets/graphics/1x/sprite-479-3.png",
@@ -8421,7 +8421,7 @@
     "namedBy": "Resource",
     "family": "sprite-479-",
     "index": 3,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-479-4.png": {
     "path": "assets/graphics/1x/sprite-479-4.png",
@@ -8433,7 +8433,7 @@
     "namedBy": "Resource",
     "family": "sprite-479-",
     "index": 4,
-    "frames": null
+    "frames": 4
   },
   "assets/graphics/1x/sprite-479-5.png": {
     "path": "assets/graphics/1x/sprite-479-5.png",
@@ -8445,7 +8445,7 @@
     "namedBy": "Resource",
     "family": "sprite-479-",
     "index": 5,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-479-6.png": {
     "path": "assets/graphics/1x/sprite-479-6.png",
@@ -8457,7 +8457,7 @@
     "namedBy": "Resource",
     "family": "sprite-479-",
     "index": 6,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-479-7.png": {
     "path": "assets/graphics/1x/sprite-479-7.png",
@@ -8469,7 +8469,7 @@
     "namedBy": "Resource",
     "family": "sprite-479-",
     "index": 7,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-48-0.png": {
     "path": "assets/graphics/1x/sprite-48-0.png",
@@ -8505,7 +8505,7 @@
     "namedBy": "Resource",
     "family": "sprite-48-",
     "index": 10,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-48-12.png": {
     "path": "assets/graphics/1x/sprite-48-12.png",
@@ -8517,7 +8517,7 @@
     "namedBy": "Resource",
     "family": "sprite-48-",
     "index": 12,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-48-2.png": {
     "path": "assets/graphics/1x/sprite-48-2.png",
@@ -8589,7 +8589,7 @@
     "namedBy": "Resource",
     "family": "sprite-482-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-499-0.png": {
     "path": "assets/graphics/1x/sprite-499-0.png",
@@ -8601,7 +8601,7 @@
     "namedBy": "Resource",
     "family": "sprite-499-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-511-0.png": {
     "path": "assets/graphics/1x/sprite-511-0.png",
@@ -8613,7 +8613,7 @@
     "namedBy": "Resource",
     "family": "sprite-511-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-54-0.png": {
     "path": "assets/graphics/1x/sprite-54-0.png",
@@ -8937,7 +8937,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 38,
-    "frames": 8
+    "frames": 2
   },
   "assets/graphics/1x/sprite-54-39.png": {
     "path": "assets/graphics/1x/sprite-54-39.png",
@@ -8949,7 +8949,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 39,
-    "frames": 130
+    "frames": 8
   },
   "assets/graphics/1x/sprite-54-4.png": {
     "path": "assets/graphics/1x/sprite-54-4.png",
@@ -8973,7 +8973,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 41,
-    "frames": 38
+    "frames": 130
   },
   "assets/graphics/1x/sprite-54-42.png": {
     "path": "assets/graphics/1x/sprite-54-42.png",
@@ -8985,7 +8985,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 42,
-    "frames": 144
+    "frames": 38
   },
   "assets/graphics/1x/sprite-54-43.png": {
     "path": "assets/graphics/1x/sprite-54-43.png",
@@ -8997,7 +8997,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 43,
-    "frames": 1
+    "frames": 14
   },
   "assets/graphics/1x/sprite-54-44.png": {
     "path": "assets/graphics/1x/sprite-54-44.png",
@@ -9009,7 +9009,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 44,
-    "frames": 15
+    "frames": 144
   },
   "assets/graphics/1x/sprite-54-45.png": {
     "path": "assets/graphics/1x/sprite-54-45.png",
@@ -9021,7 +9021,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 45,
-    "frames": 14
+    "frames": 1
   },
   "assets/graphics/1x/sprite-54-46.png": {
     "path": "assets/graphics/1x/sprite-54-46.png",
@@ -9033,7 +9033,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 46,
-    "frames": 32
+    "frames": 15
   },
   "assets/graphics/1x/sprite-54-47.png": {
     "path": "assets/graphics/1x/sprite-54-47.png",
@@ -9045,7 +9045,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 47,
-    "frames": 2
+    "frames": 14
   },
   "assets/graphics/1x/sprite-54-48.png": {
     "path": "assets/graphics/1x/sprite-54-48.png",
@@ -9057,7 +9057,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 48,
-    "frames": 1
+    "frames": 32
   },
   "assets/graphics/1x/sprite-54-49.png": {
     "path": "assets/graphics/1x/sprite-54-49.png",
@@ -9069,7 +9069,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 49,
-    "frames": 1
+    "frames": 2
   },
   "assets/graphics/1x/sprite-54-5.png": {
     "path": "assets/graphics/1x/sprite-54-5.png",
@@ -9093,7 +9093,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 50,
-    "frames": 8
+    "frames": 10
   },
   "assets/graphics/1x/sprite-54-51.png": {
     "path": "assets/graphics/1x/sprite-54-51.png",
@@ -9129,7 +9129,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 53,
-    "frames": 15
+    "frames": 8
   },
   "assets/graphics/1x/sprite-54-54.png": {
     "path": "assets/graphics/1x/sprite-54-54.png",
@@ -9141,7 +9141,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 54,
-    "frames": 12
+    "frames": 1
   },
   "assets/graphics/1x/sprite-54-55.png": {
     "path": "assets/graphics/1x/sprite-54-55.png",
@@ -9153,7 +9153,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 55,
-    "frames": 9
+    "frames": 1
   },
   "assets/graphics/1x/sprite-54-56.png": {
     "path": "assets/graphics/1x/sprite-54-56.png",
@@ -9165,7 +9165,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 56,
-    "frames": 4
+    "frames": 15
   },
   "assets/graphics/1x/sprite-54-57.png": {
     "path": "assets/graphics/1x/sprite-54-57.png",
@@ -9177,7 +9177,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 57,
-    "frames": 15
+    "frames": 12
   },
   "assets/graphics/1x/sprite-54-58.png": {
     "path": "assets/graphics/1x/sprite-54-58.png",
@@ -9189,7 +9189,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 58,
-    "frames": null
+    "frames": 9
   },
   "assets/graphics/1x/sprite-54-59.png": {
     "path": "assets/graphics/1x/sprite-54-59.png",
@@ -9201,7 +9201,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 59,
-    "frames": null
+    "frames": 4
   },
   "assets/graphics/1x/sprite-54-60.png": {
     "path": "assets/graphics/1x/sprite-54-60.png",
@@ -9213,7 +9213,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 60,
-    "frames": null
+    "frames": 15
   },
   "assets/graphics/1x/sprite-54-62.png": {
     "path": "assets/graphics/1x/sprite-54-62.png",
@@ -9225,7 +9225,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 62,
-    "frames": null
+    "frames": 15
   },
   "assets/graphics/1x/sprite-54-63.png": {
     "path": "assets/graphics/1x/sprite-54-63.png",
@@ -9237,7 +9237,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 63,
-    "frames": null
+    "frames": 15
   },
   "assets/graphics/1x/sprite-54-64.png": {
     "path": "assets/graphics/1x/sprite-54-64.png",
@@ -9249,7 +9249,7 @@
     "namedBy": "Resource",
     "family": "sprite-54-",
     "index": 64,
-    "frames": null
+    "frames": 25
   },
   "assets/graphics/1x/sprite-54-7.png": {
     "path": "assets/graphics/1x/sprite-54-7.png",
@@ -9297,7 +9297,7 @@
     "namedBy": "Resource",
     "family": "sprite-549-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-0.png": {
     "path": "assets/graphics/1x/sprite-574-0.png",
@@ -9309,7 +9309,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-1.png": {
     "path": "assets/graphics/1x/sprite-574-1.png",
@@ -9321,7 +9321,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 1,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-10.png": {
     "path": "assets/graphics/1x/sprite-574-10.png",
@@ -9333,7 +9333,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 10,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-11.png": {
     "path": "assets/graphics/1x/sprite-574-11.png",
@@ -9345,7 +9345,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 11,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-12.png": {
     "path": "assets/graphics/1x/sprite-574-12.png",
@@ -9357,7 +9357,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 12,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-13.png": {
     "path": "assets/graphics/1x/sprite-574-13.png",
@@ -9369,7 +9369,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 13,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-14.png": {
     "path": "assets/graphics/1x/sprite-574-14.png",
@@ -9381,7 +9381,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 14,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-15.png": {
     "path": "assets/graphics/1x/sprite-574-15.png",
@@ -9393,7 +9393,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 15,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-16.png": {
     "path": "assets/graphics/1x/sprite-574-16.png",
@@ -9405,7 +9405,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 16,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-17.png": {
     "path": "assets/graphics/1x/sprite-574-17.png",
@@ -9417,7 +9417,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 17,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-574-18.png": {
     "path": "assets/graphics/1x/sprite-574-18.png",
@@ -9429,7 +9429,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 18,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-19.png": {
     "path": "assets/graphics/1x/sprite-574-19.png",
@@ -9441,7 +9441,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 19,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-2.png": {
     "path": "assets/graphics/1x/sprite-574-2.png",
@@ -9453,7 +9453,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 2,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-20.png": {
     "path": "assets/graphics/1x/sprite-574-20.png",
@@ -9465,7 +9465,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 20,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-21.png": {
     "path": "assets/graphics/1x/sprite-574-21.png",
@@ -9477,7 +9477,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 21,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-22.png": {
     "path": "assets/graphics/1x/sprite-574-22.png",
@@ -9489,7 +9489,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 22,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-23.png": {
     "path": "assets/graphics/1x/sprite-574-23.png",
@@ -9501,7 +9501,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 23,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-3.png": {
     "path": "assets/graphics/1x/sprite-574-3.png",
@@ -9513,7 +9513,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 3,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-4.png": {
     "path": "assets/graphics/1x/sprite-574-4.png",
@@ -9525,7 +9525,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 4,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-5.png": {
     "path": "assets/graphics/1x/sprite-574-5.png",
@@ -9537,7 +9537,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 5,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-6.png": {
     "path": "assets/graphics/1x/sprite-574-6.png",
@@ -9549,7 +9549,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 6,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-7.png": {
     "path": "assets/graphics/1x/sprite-574-7.png",
@@ -9561,7 +9561,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 7,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-574-8.png": {
     "path": "assets/graphics/1x/sprite-574-8.png",
@@ -9573,7 +9573,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 8,
-    "frames": null
+    "frames": 4
   },
   "assets/graphics/1x/sprite-574-9.png": {
     "path": "assets/graphics/1x/sprite-574-9.png",
@@ -9585,7 +9585,7 @@
     "namedBy": "Resource",
     "family": "sprite-574-",
     "index": 9,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-576-10.png": {
     "path": "assets/graphics/1x/sprite-576-10.png",
@@ -9597,7 +9597,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 10,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-576-11.png": {
     "path": "assets/graphics/1x/sprite-576-11.png",
@@ -9609,7 +9609,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 11,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-576-12.png": {
     "path": "assets/graphics/1x/sprite-576-12.png",
@@ -9621,7 +9621,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 12,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-576-13.png": {
     "path": "assets/graphics/1x/sprite-576-13.png",
@@ -9633,7 +9633,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 13,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-576-14.png": {
     "path": "assets/graphics/1x/sprite-576-14.png",
@@ -9645,7 +9645,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 14,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-576-15.png": {
     "path": "assets/graphics/1x/sprite-576-15.png",
@@ -9657,7 +9657,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 15,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-576-16.png": {
     "path": "assets/graphics/1x/sprite-576-16.png",
@@ -9669,7 +9669,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 16,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-576-17.png": {
     "path": "assets/graphics/1x/sprite-576-17.png",
@@ -9681,7 +9681,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 17,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-576-18.png": {
     "path": "assets/graphics/1x/sprite-576-18.png",
@@ -9693,7 +9693,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 18,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-576-19.png": {
     "path": "assets/graphics/1x/sprite-576-19.png",
@@ -9705,7 +9705,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 19,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-576-20.png": {
     "path": "assets/graphics/1x/sprite-576-20.png",
@@ -9717,7 +9717,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 20,
-    "frames": null
+    "frames": 13
   },
   "assets/graphics/1x/sprite-576-21.png": {
     "path": "assets/graphics/1x/sprite-576-21.png",
@@ -9729,7 +9729,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 21,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-576-22.png": {
     "path": "assets/graphics/1x/sprite-576-22.png",
@@ -9741,7 +9741,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 22,
-    "frames": null
+    "frames": 4
   },
   "assets/graphics/1x/sprite-576-23.png": {
     "path": "assets/graphics/1x/sprite-576-23.png",
@@ -9753,7 +9753,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 23,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-576-24.png": {
     "path": "assets/graphics/1x/sprite-576-24.png",
@@ -9765,7 +9765,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 24,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-576-25.png": {
     "path": "assets/graphics/1x/sprite-576-25.png",
@@ -9777,7 +9777,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 25,
-    "frames": null
+    "frames": 4
   },
   "assets/graphics/1x/sprite-576-26.png": {
     "path": "assets/graphics/1x/sprite-576-26.png",
@@ -9789,7 +9789,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 26,
-    "frames": null
+    "frames": 5
   },
   "assets/graphics/1x/sprite-576-27.png": {
     "path": "assets/graphics/1x/sprite-576-27.png",
@@ -9801,7 +9801,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 27,
-    "frames": null
+    "frames": 3
   },
   "assets/graphics/1x/sprite-576-28.png": {
     "path": "assets/graphics/1x/sprite-576-28.png",
@@ -9813,7 +9813,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 28,
-    "frames": null
+    "frames": 22
   },
   "assets/graphics/1x/sprite-576-29.png": {
     "path": "assets/graphics/1x/sprite-576-29.png",
@@ -9825,7 +9825,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 29,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-576-9.png": {
     "path": "assets/graphics/1x/sprite-576-9.png",
@@ -9837,7 +9837,7 @@
     "namedBy": "Resource",
     "family": "sprite-576-",
     "index": 9,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-578-0.png": {
     "path": "assets/graphics/1x/sprite-578-0.png",
@@ -9849,7 +9849,7 @@
     "namedBy": "Resource",
     "family": "sprite-578-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-580-0.png": {
     "path": "assets/graphics/1x/sprite-580-0.png",
@@ -9861,7 +9861,7 @@
     "namedBy": "Resource",
     "family": "sprite-580-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-624-0.png": {
     "path": "assets/graphics/1x/sprite-624-0.png",
@@ -9873,7 +9873,7 @@
     "namedBy": "Resource",
     "family": "sprite-624-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-671-0.png": {
     "path": "assets/graphics/1x/sprite-671-0.png",
@@ -9885,7 +9885,7 @@
     "namedBy": "Resource",
     "family": "sprite-671-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-673-0.png": {
     "path": "assets/graphics/1x/sprite-673-0.png",
@@ -10473,7 +10473,7 @@
     "namedBy": "Resource",
     "family": "sprite-673-",
     "index": 55,
-    "frames": 176
+    "frames": null
   },
   "assets/graphics/1x/sprite-673-56.png": {
     "path": "assets/graphics/1x/sprite-673-56.png",
@@ -10485,7 +10485,7 @@
     "namedBy": "Resource",
     "family": "sprite-673-",
     "index": 56,
-    "frames": 7
+    "frames": 176
   },
   "assets/graphics/1x/sprite-673-57.png": {
     "path": "assets/graphics/1x/sprite-673-57.png",
@@ -10497,7 +10497,7 @@
     "namedBy": "Resource",
     "family": "sprite-673-",
     "index": 57,
-    "frames": 8
+    "frames": 7
   },
   "assets/graphics/1x/sprite-673-58.png": {
     "path": "assets/graphics/1x/sprite-673-58.png",
@@ -10509,7 +10509,7 @@
     "namedBy": "Resource",
     "family": "sprite-673-",
     "index": 58,
-    "frames": 11
+    "frames": 8
   },
   "assets/graphics/1x/sprite-673-59.png": {
     "path": "assets/graphics/1x/sprite-673-59.png",
@@ -10521,7 +10521,7 @@
     "namedBy": "Resource",
     "family": "sprite-673-",
     "index": 59,
-    "frames": null
+    "frames": 11
   },
   "assets/graphics/1x/sprite-673-6.png": {
     "path": "assets/graphics/1x/sprite-673-6.png",
@@ -10581,7 +10581,7 @@
     "namedBy": "Resource",
     "family": "sprite-68-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-684-0.png": {
     "path": "assets/graphics/1x/sprite-684-0.png",
@@ -10593,7 +10593,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 0,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-684-1.png": {
     "path": "assets/graphics/1x/sprite-684-1.png",
@@ -10605,7 +10605,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 1,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-684-2.png": {
     "path": "assets/graphics/1x/sprite-684-2.png",
@@ -10617,7 +10617,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 2,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-684-3.png": {
     "path": "assets/graphics/1x/sprite-684-3.png",
@@ -10629,7 +10629,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 3,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-684-4.png": {
     "path": "assets/graphics/1x/sprite-684-4.png",
@@ -10641,7 +10641,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 4,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-684-5.png": {
     "path": "assets/graphics/1x/sprite-684-5.png",
@@ -10653,7 +10653,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 5,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-684-6.png": {
     "path": "assets/graphics/1x/sprite-684-6.png",
@@ -10665,7 +10665,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 6,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-684-7.png": {
     "path": "assets/graphics/1x/sprite-684-7.png",
@@ -10677,7 +10677,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 7,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-684-8.png": {
     "path": "assets/graphics/1x/sprite-684-8.png",
@@ -10689,7 +10689,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 8,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-684-9.png": {
     "path": "assets/graphics/1x/sprite-684-9.png",
@@ -10701,7 +10701,7 @@
     "namedBy": "Resource",
     "family": "sprite-684-",
     "index": 9,
-    "frames": null
+    "frames": 163
   },
   "assets/graphics/1x/sprite-70-0.png": {
     "path": "assets/graphics/1x/sprite-70-0.png",
@@ -10713,7 +10713,7 @@
     "namedBy": "Resource",
     "family": "sprite-70-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-714-0.png": {
     "path": "assets/graphics/1x/sprite-714-0.png",
@@ -10725,7 +10725,7 @@
     "namedBy": "Resource",
     "family": "sprite-714-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-742-0.png": {
     "path": "assets/graphics/1x/sprite-742-0.png",
@@ -10737,7 +10737,7 @@
     "namedBy": "Resource",
     "family": "sprite-742-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-8-0.png": {
     "path": "assets/graphics/1x/sprite-8-0.png",
@@ -11193,7 +11193,7 @@
     "namedBy": "Resource",
     "family": "sprite-82-",
     "index": 10,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-0.png": {
     "path": "assets/graphics/1x/sprite-84-0.png",
@@ -11241,7 +11241,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 100,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-84-101.png": {
     "path": "assets/graphics/1x/sprite-84-101.png",
@@ -11253,7 +11253,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 101,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-84-102.png": {
     "path": "assets/graphics/1x/sprite-84-102.png",
@@ -11265,7 +11265,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 102,
-    "frames": null
+    "frames": 8
   },
   "assets/graphics/1x/sprite-84-103.png": {
     "path": "assets/graphics/1x/sprite-84-103.png",
@@ -11277,7 +11277,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 103,
-    "frames": null
+    "frames": 13
   },
   "assets/graphics/1x/sprite-84-104.png": {
     "path": "assets/graphics/1x/sprite-84-104.png",
@@ -11289,7 +11289,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 104,
-    "frames": null
+    "frames": 11
   },
   "assets/graphics/1x/sprite-84-105.png": {
     "path": "assets/graphics/1x/sprite-84-105.png",
@@ -11301,7 +11301,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 105,
-    "frames": null
+    "frames": 11
   },
   "assets/graphics/1x/sprite-84-106.png": {
     "path": "assets/graphics/1x/sprite-84-106.png",
@@ -11313,7 +11313,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 106,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-84-107.png": {
     "path": "assets/graphics/1x/sprite-84-107.png",
@@ -11325,7 +11325,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 107,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-84-108.png": {
     "path": "assets/graphics/1x/sprite-84-108.png",
@@ -11337,7 +11337,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 108,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-109.png": {
     "path": "assets/graphics/1x/sprite-84-109.png",
@@ -11349,7 +11349,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 109,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-11.png": {
     "path": "assets/graphics/1x/sprite-84-11.png",
@@ -11373,7 +11373,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 110,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-111.png": {
     "path": "assets/graphics/1x/sprite-84-111.png",
@@ -11385,7 +11385,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 111,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-112.png": {
     "path": "assets/graphics/1x/sprite-84-112.png",
@@ -11397,7 +11397,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 112,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-113.png": {
     "path": "assets/graphics/1x/sprite-84-113.png",
@@ -11409,7 +11409,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 113,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-114.png": {
     "path": "assets/graphics/1x/sprite-84-114.png",
@@ -11421,7 +11421,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 114,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-115.png": {
     "path": "assets/graphics/1x/sprite-84-115.png",
@@ -11433,7 +11433,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 115,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-116.png": {
     "path": "assets/graphics/1x/sprite-84-116.png",
@@ -11445,7 +11445,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 116,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-117.png": {
     "path": "assets/graphics/1x/sprite-84-117.png",
@@ -11457,7 +11457,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 117,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-118.png": {
     "path": "assets/graphics/1x/sprite-84-118.png",
@@ -11469,7 +11469,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 118,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-119.png": {
     "path": "assets/graphics/1x/sprite-84-119.png",
@@ -11481,7 +11481,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 119,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-12.png": {
     "path": "assets/graphics/1x/sprite-84-12.png",
@@ -11505,7 +11505,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 120,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-121.png": {
     "path": "assets/graphics/1x/sprite-84-121.png",
@@ -11517,7 +11517,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 121,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-122.png": {
     "path": "assets/graphics/1x/sprite-84-122.png",
@@ -11529,7 +11529,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 122,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-123.png": {
     "path": "assets/graphics/1x/sprite-84-123.png",
@@ -11541,7 +11541,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 123,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-124.png": {
     "path": "assets/graphics/1x/sprite-84-124.png",
@@ -11553,7 +11553,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 124,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-84-126.png": {
     "path": "assets/graphics/1x/sprite-84-126.png",
@@ -11565,7 +11565,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 126,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-84-127.png": {
     "path": "assets/graphics/1x/sprite-84-127.png",
@@ -11577,7 +11577,19 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 127,
-    "frames": null
+    "frames": 1
+  },
+  "assets/graphics/1x/sprite-84-128.png": {
+    "path": "assets/graphics/1x/sprite-84-128.png",
+    "name": "sprite-84-128",
+    "kind": "IMAGE",
+    "size": 2924,
+    "preload": true,
+    "displayName": "NPCs",
+    "namedBy": "Resource",
+    "family": "sprite-84-",
+    "index": 128,
+    "frames": 4
   },
   "assets/graphics/1x/sprite-84-13.png": {
     "path": "assets/graphics/1x/sprite-84-13.png",
@@ -11921,8 +11933,8 @@
     "kind": "IMAGE",
     "size": 9240,
     "preload": true,
-    "displayName": "NPCs",
-    "namedBy": "Resource",
+    "displayName": "Bandit Bob",
+    "namedBy": "Sprite",
     "family": "sprite-84-",
     "index": 43,
     "frames": 26
@@ -12573,7 +12585,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 93,
-    "frames": null
+    "frames": 13
   },
   "assets/graphics/1x/sprite-84-94.png": {
     "path": "assets/graphics/1x/sprite-84-94.png",
@@ -12585,7 +12597,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 94,
-    "frames": null
+    "frames": 10
   },
   "assets/graphics/1x/sprite-84-95.png": {
     "path": "assets/graphics/1x/sprite-84-95.png",
@@ -12597,7 +12609,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 95,
-    "frames": null
+    "frames": 6
   },
   "assets/graphics/1x/sprite-84-96.png": {
     "path": "assets/graphics/1x/sprite-84-96.png",
@@ -12609,7 +12621,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 96,
-    "frames": null
+    "frames": 7
   },
   "assets/graphics/1x/sprite-84-97.png": {
     "path": "assets/graphics/1x/sprite-84-97.png",
@@ -12621,7 +12633,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 97,
-    "frames": null
+    "frames": 14
   },
   "assets/graphics/1x/sprite-84-98.png": {
     "path": "assets/graphics/1x/sprite-84-98.png",
@@ -12633,7 +12645,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 98,
-    "frames": null
+    "frames": 12
   },
   "assets/graphics/1x/sprite-84-99.png": {
     "path": "assets/graphics/1x/sprite-84-99.png",
@@ -12645,7 +12657,7 @@
     "namedBy": "Resource",
     "family": "sprite-84-",
     "index": 99,
-    "frames": null
+    "frames": 4
   },
   "assets/graphics/1x/sprite-92-0.png": {
     "path": "assets/graphics/1x/sprite-92-0.png",
@@ -12657,7 +12669,7 @@
     "namedBy": "Resource",
     "family": "sprite-92-",
     "index": 0,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/1x/sprite-94-1.png": {
     "path": "assets/graphics/1x/sprite-94-1.png",
@@ -12669,7 +12681,7 @@
     "namedBy": "Resource",
     "family": "sprite-94-",
     "index": 1,
-    "frames": null
+    "frames": 1
   },
   "assets/graphics/default-font.fnt": {
     "path": "assets/graphics/default-font.fnt",
@@ -12701,7 +12713,7 @@
     "kind": "MUSIC",
     "size": 2934596,
     "preload": true,
-    "displayName": "k",
+    "displayName": "GrassMaps",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 363,
@@ -12713,7 +12725,7 @@
     "kind": "MUSIC",
     "size": 768726,
     "preload": true,
-    "displayName": "l",
+    "displayName": "GrassBoss",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 364,
@@ -12725,7 +12737,7 @@
     "kind": "MUSIC",
     "size": 702171,
     "preload": true,
-    "displayName": "m",
+    "displayName": "SpaceA",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 365,
@@ -12737,7 +12749,7 @@
     "kind": "MUSIC",
     "size": 914808,
     "preload": true,
-    "displayName": "o",
+    "displayName": "Jungle",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 367,
@@ -12749,7 +12761,7 @@
     "kind": "MUSIC",
     "size": 1060205,
     "preload": true,
-    "displayName": "t",
+    "displayName": "Forest",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 372,
@@ -12761,7 +12773,7 @@
     "kind": "MUSIC",
     "size": 1210513,
     "preload": true,
-    "displayName": "u",
+    "displayName": "DesertA",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 373,
@@ -12965,7 +12977,7 @@
     "kind": "MUSIC",
     "size": 1069589,
     "preload": false,
-    "displayName": "k",
+    "displayName": "GrassMaps",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 363,
@@ -12977,7 +12989,7 @@
     "kind": "MUSIC",
     "size": 696355,
     "preload": false,
-    "displayName": "l",
+    "displayName": "GrassBoss",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 364,
@@ -12989,7 +13001,7 @@
     "kind": "MUSIC",
     "size": 648992,
     "preload": false,
-    "displayName": "m",
+    "displayName": "SpaceA",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 365,
@@ -13001,7 +13013,7 @@
     "kind": "MUSIC",
     "size": 696831,
     "preload": false,
-    "displayName": "o",
+    "displayName": "Jungle",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 367,
@@ -13013,7 +13025,7 @@
     "kind": "MUSIC",
     "size": 440940,
     "preload": false,
-    "displayName": "t",
+    "displayName": "Forest",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 372,
@@ -13025,7 +13037,7 @@
     "kind": "MUSIC",
     "size": 621858,
     "preload": false,
-    "displayName": "u",
+    "displayName": "DesertA",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 373,
@@ -13229,7 +13241,7 @@
     "kind": "SOUND",
     "size": 20113,
     "preload": true,
-    "displayName": "x",
+    "displayName": "aMonsDiejarSand",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 376,
@@ -13241,7 +13253,7 @@
     "kind": "SOUND",
     "size": 8881,
     "preload": true,
-    "displayName": "y",
+    "displayName": "aSword1",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 377,
@@ -13253,7 +13265,7 @@
     "kind": "SOUND",
     "size": 6791,
     "preload": true,
-    "displayName": "z",
+    "displayName": "aSword2",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 378,
@@ -13265,7 +13277,7 @@
     "kind": "SOUND",
     "size": 5224,
     "preload": true,
-    "displayName": "{",
+    "displayName": "aPunch1",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 379,
@@ -13277,7 +13289,7 @@
     "kind": "SOUND",
     "size": 4179,
     "preload": true,
-    "displayName": "|",
+    "displayName": "aPunch2",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 380,
@@ -13289,7 +13301,7 @@
     "kind": "SOUND",
     "size": 3134,
     "preload": true,
-    "displayName": "}",
+    "displayName": "aPunch3",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 381,
@@ -13301,7 +13313,7 @@
     "kind": "SOUND",
     "size": 7836,
     "preload": true,
-    "displayName": "~",
+    "displayName": "aBowShot1",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 382,
@@ -15593,7 +15605,7 @@
     "kind": "SOUND",
     "size": 6791,
     "preload": true,
-    "displayName": "0",
+    "displayName": "aTournyPow4",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 768,
@@ -15677,7 +15689,7 @@
     "kind": "SOUND",
     "size": 13994,
     "preload": false,
-    "displayName": "x",
+    "displayName": "aMonsDiejarSand",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 376,
@@ -15689,7 +15701,7 @@
     "kind": "SOUND",
     "size": 6458,
     "preload": false,
-    "displayName": "y",
+    "displayName": "aSword1",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 377,
@@ -15701,7 +15713,7 @@
     "kind": "SOUND",
     "size": 5329,
     "preload": false,
-    "displayName": "z",
+    "displayName": "aSword2",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 378,
@@ -15713,7 +15725,7 @@
     "kind": "SOUND",
     "size": 4850,
     "preload": false,
-    "displayName": "{",
+    "displayName": "aPunch1",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 379,
@@ -15725,7 +15737,7 @@
     "kind": "SOUND",
     "size": 4481,
     "preload": false,
-    "displayName": "|",
+    "displayName": "aPunch2",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 380,
@@ -15737,7 +15749,7 @@
     "kind": "SOUND",
     "size": 4303,
     "preload": false,
-    "displayName": "}",
+    "displayName": "aPunch3",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 381,
@@ -15749,7 +15761,7 @@
     "kind": "SOUND",
     "size": 7150,
     "preload": false,
-    "displayName": "~",
+    "displayName": "aBowShot1",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 382,
@@ -18041,7 +18053,7 @@
     "kind": "SOUND",
     "size": 7178,
     "preload": false,
-    "displayName": "0",
+    "displayName": "aTournyPow4",
     "namedBy": "Resource",
     "family": "sound-",
     "index": 768,
@@ -35811,7 +35823,7 @@
     "path": "assets/data/behaviors.mbs",
     "name": "behaviors",
     "kind": "BINARY",
-    "size": 55794,
+    "size": 55816,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -123167,6 +123179,30 @@
     "index": null,
     "frames": null
   },
+  "assets/data/JellyBG_0.png": {
+    "path": "assets/data/JellyBG_0.png",
+    "name": "JellyBG_0",
+    "kind": "IMAGE",
+    "size": 23460,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "JellyBG_",
+    "index": 0,
+    "frames": null
+  },
+  "assets/data/JellyCellBG.png": {
+    "path": "assets/data/JellyCellBG.png",
+    "name": "JellyCellBG",
+    "kind": "IMAGE",
+    "size": 826,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": null,
+    "index": null,
+    "frames": null
+  },
   "assets/data/JobApplication.png": {
     "path": "assets/data/JobApplication.png",
     "name": "JobApplication",
@@ -129363,7 +129399,7 @@
     "path": "assets/data/menubut6.png",
     "name": "menubut6",
     "kind": "IMAGE",
-    "size": 1177,
+    "size": 1237,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -129375,7 +129411,7 @@
     "path": "assets/data/menubut7.png",
     "name": "menubut7",
     "kind": "IMAGE",
-    "size": 1413,
+    "size": 1475,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -133155,7 +133191,7 @@
     "path": "assets/data/MfaceT174.png",
     "name": "MfaceT174",
     "kind": "IMAGE",
-    "size": 107,
+    "size": 954,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -133295,6 +133331,66 @@
     "index": 184,
     "frames": null
   },
+  "assets/data/MfaceT185.png": {
+    "path": "assets/data/MfaceT185.png",
+    "name": "MfaceT185",
+    "kind": "IMAGE",
+    "size": 107,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "MfaceT",
+    "index": 185,
+    "frames": null
+  },
+  "assets/data/MfaceT186.png": {
+    "path": "assets/data/MfaceT186.png",
+    "name": "MfaceT186",
+    "kind": "IMAGE",
+    "size": 107,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "MfaceT",
+    "index": 186,
+    "frames": null
+  },
+  "assets/data/MfaceT187.png": {
+    "path": "assets/data/MfaceT187.png",
+    "name": "MfaceT187",
+    "kind": "IMAGE",
+    "size": 107,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "MfaceT",
+    "index": 187,
+    "frames": null
+  },
+  "assets/data/MfaceT188.png": {
+    "path": "assets/data/MfaceT188.png",
+    "name": "MfaceT188",
+    "kind": "IMAGE",
+    "size": 107,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "MfaceT",
+    "index": 188,
+    "frames": null
+  },
+  "assets/data/MfaceT189.png": {
+    "path": "assets/data/MfaceT189.png",
+    "name": "MfaceT189",
+    "kind": "IMAGE",
+    "size": 107,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "MfaceT",
+    "index": 189,
+    "frames": null
+  },
   "assets/data/MfaceT19.png": {
     "path": "assets/data/MfaceT19.png",
     "name": "MfaceT19",
@@ -133305,6 +133401,18 @@
     "namedBy": "Unnamed",
     "family": "MfaceT",
     "index": 19,
+    "frames": null
+  },
+  "assets/data/MfaceT190.png": {
+    "path": "assets/data/MfaceT190.png",
+    "name": "MfaceT190",
+    "kind": "IMAGE",
+    "size": 107,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "MfaceT",
+    "index": 190,
     "frames": null
   },
   "assets/data/MfaceT2.png": {
@@ -149859,7 +149967,7 @@
     "path": "assets/data/PatchNotesIG.png",
     "name": "PatchNotesIG",
     "kind": "IMAGE",
-    "size": 4719,
+    "size": 4890,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -163575,7 +163683,7 @@
     "path": "assets/data/ResearchQuick2.png",
     "name": "ResearchQuick2",
     "kind": "IMAGE",
-    "size": 107,
+    "size": 2491,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -164739,7 +164847,7 @@
     "path": "assets/data/resources.mbs",
     "name": "resources",
     "kind": "BINARY",
-    "size": 61001,
+    "size": 61063,
     "preload": false,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -170343,7 +170451,7 @@
     "path": "assets/data/scene-137.mbs",
     "name": "scene-137",
     "kind": "BINARY",
-    "size": 1451,
+    "size": 1485,
     "preload": false,
     "displayName": "uAquaaTown",
     "namedBy": "Scene",
@@ -187803,7 +187911,7 @@
     "path": "assets/data/SushiUpg39.png",
     "name": "SushiUpg39",
     "kind": "IMAGE",
-    "size": 769,
+    "size": 1751,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -187881,6 +187989,18 @@
     "namedBy": "Unnamed",
     "family": "SushiUpg",
     "index": 44,
+    "frames": null
+  },
+  "assets/data/SushiUpg45.png": {
+    "path": "assets/data/SushiUpg45.png",
+    "name": "SushiUpg45",
+    "kind": "IMAGE",
+    "size": 769,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "SushiUpg",
+    "index": 45,
     "frames": null
   },
   "assets/data/SushiUpg5.png": {
@@ -190391,6 +190511,18 @@
     "index": 6,
     "frames": null
   },
+  "assets/data/TaskAchBoard7.png": {
+    "path": "assets/data/TaskAchBoard7.png",
+    "name": "TaskAchBoard7",
+    "kind": "IMAGE",
+    "size": 7451,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchBoard",
+    "index": 7,
+    "frames": null
+  },
   "assets/data/TaskAchBorder1.png": {
     "path": "assets/data/TaskAchBorder1.png",
     "name": "TaskAchBorder1",
@@ -190461,6 +190593,18 @@
     "namedBy": "Unnamed",
     "family": "TaskAchBorder",
     "index": 6,
+    "frames": null
+  },
+  "assets/data/TaskAchBorder7.png": {
+    "path": "assets/data/TaskAchBorder7.png",
+    "name": "TaskAchBorder7",
+    "kind": "IMAGE",
+    "size": 565,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchBorder",
+    "index": 7,
     "frames": null
   },
   "assets/data/TaskAchC1.png": {
@@ -192959,6 +193103,426 @@
     "index": 9,
     "frames": null
   },
+  "assets/data/TaskAchG1.png": {
+    "path": "assets/data/TaskAchG1.png",
+    "name": "TaskAchG1",
+    "kind": "IMAGE",
+    "size": 1592,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 1,
+    "frames": null
+  },
+  "assets/data/TaskAchG10.png": {
+    "path": "assets/data/TaskAchG10.png",
+    "name": "TaskAchG10",
+    "kind": "IMAGE",
+    "size": 730,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 10,
+    "frames": null
+  },
+  "assets/data/TaskAchG11.png": {
+    "path": "assets/data/TaskAchG11.png",
+    "name": "TaskAchG11",
+    "kind": "IMAGE",
+    "size": 1868,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 11,
+    "frames": null
+  },
+  "assets/data/TaskAchG12.png": {
+    "path": "assets/data/TaskAchG12.png",
+    "name": "TaskAchG12",
+    "kind": "IMAGE",
+    "size": 1625,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 12,
+    "frames": null
+  },
+  "assets/data/TaskAchG13.png": {
+    "path": "assets/data/TaskAchG13.png",
+    "name": "TaskAchG13",
+    "kind": "IMAGE",
+    "size": 1778,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 13,
+    "frames": null
+  },
+  "assets/data/TaskAchG14.png": {
+    "path": "assets/data/TaskAchG14.png",
+    "name": "TaskAchG14",
+    "kind": "IMAGE",
+    "size": 1583,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 14,
+    "frames": null
+  },
+  "assets/data/TaskAchG15.png": {
+    "path": "assets/data/TaskAchG15.png",
+    "name": "TaskAchG15",
+    "kind": "IMAGE",
+    "size": 1507,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 15,
+    "frames": null
+  },
+  "assets/data/TaskAchG16.png": {
+    "path": "assets/data/TaskAchG16.png",
+    "name": "TaskAchG16",
+    "kind": "IMAGE",
+    "size": 1556,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 16,
+    "frames": null
+  },
+  "assets/data/TaskAchG17.png": {
+    "path": "assets/data/TaskAchG17.png",
+    "name": "TaskAchG17",
+    "kind": "IMAGE",
+    "size": 1658,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 17,
+    "frames": null
+  },
+  "assets/data/TaskAchG18.png": {
+    "path": "assets/data/TaskAchG18.png",
+    "name": "TaskAchG18",
+    "kind": "IMAGE",
+    "size": 1410,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 18,
+    "frames": null
+  },
+  "assets/data/TaskAchG19.png": {
+    "path": "assets/data/TaskAchG19.png",
+    "name": "TaskAchG19",
+    "kind": "IMAGE",
+    "size": 1136,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 19,
+    "frames": null
+  },
+  "assets/data/TaskAchG2.png": {
+    "path": "assets/data/TaskAchG2.png",
+    "name": "TaskAchG2",
+    "kind": "IMAGE",
+    "size": 1515,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 2,
+    "frames": null
+  },
+  "assets/data/TaskAchG20.png": {
+    "path": "assets/data/TaskAchG20.png",
+    "name": "TaskAchG20",
+    "kind": "IMAGE",
+    "size": 790,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 20,
+    "frames": null
+  },
+  "assets/data/TaskAchG21.png": {
+    "path": "assets/data/TaskAchG21.png",
+    "name": "TaskAchG21",
+    "kind": "IMAGE",
+    "size": 1106,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 21,
+    "frames": null
+  },
+  "assets/data/TaskAchG22.png": {
+    "path": "assets/data/TaskAchG22.png",
+    "name": "TaskAchG22",
+    "kind": "IMAGE",
+    "size": 1661,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 22,
+    "frames": null
+  },
+  "assets/data/TaskAchG23.png": {
+    "path": "assets/data/TaskAchG23.png",
+    "name": "TaskAchG23",
+    "kind": "IMAGE",
+    "size": 1503,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 23,
+    "frames": null
+  },
+  "assets/data/TaskAchG24.png": {
+    "path": "assets/data/TaskAchG24.png",
+    "name": "TaskAchG24",
+    "kind": "IMAGE",
+    "size": 1638,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 24,
+    "frames": null
+  },
+  "assets/data/TaskAchG25.png": {
+    "path": "assets/data/TaskAchG25.png",
+    "name": "TaskAchG25",
+    "kind": "IMAGE",
+    "size": 2067,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 25,
+    "frames": null
+  },
+  "assets/data/TaskAchG26.png": {
+    "path": "assets/data/TaskAchG26.png",
+    "name": "TaskAchG26",
+    "kind": "IMAGE",
+    "size": 1530,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 26,
+    "frames": null
+  },
+  "assets/data/TaskAchG27.png": {
+    "path": "assets/data/TaskAchG27.png",
+    "name": "TaskAchG27",
+    "kind": "IMAGE",
+    "size": 1353,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 27,
+    "frames": null
+  },
+  "assets/data/TaskAchG28.png": {
+    "path": "assets/data/TaskAchG28.png",
+    "name": "TaskAchG28",
+    "kind": "IMAGE",
+    "size": 1337,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 28,
+    "frames": null
+  },
+  "assets/data/TaskAchG29.png": {
+    "path": "assets/data/TaskAchG29.png",
+    "name": "TaskAchG29",
+    "kind": "IMAGE",
+    "size": 1532,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 29,
+    "frames": null
+  },
+  "assets/data/TaskAchG3.png": {
+    "path": "assets/data/TaskAchG3.png",
+    "name": "TaskAchG3",
+    "kind": "IMAGE",
+    "size": 1230,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 3,
+    "frames": null
+  },
+  "assets/data/TaskAchG30.png": {
+    "path": "assets/data/TaskAchG30.png",
+    "name": "TaskAchG30",
+    "kind": "IMAGE",
+    "size": 1569,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 30,
+    "frames": null
+  },
+  "assets/data/TaskAchG31.png": {
+    "path": "assets/data/TaskAchG31.png",
+    "name": "TaskAchG31",
+    "kind": "IMAGE",
+    "size": 1845,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 31,
+    "frames": null
+  },
+  "assets/data/TaskAchG32.png": {
+    "path": "assets/data/TaskAchG32.png",
+    "name": "TaskAchG32",
+    "kind": "IMAGE",
+    "size": 1905,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 32,
+    "frames": null
+  },
+  "assets/data/TaskAchG33.png": {
+    "path": "assets/data/TaskAchG33.png",
+    "name": "TaskAchG33",
+    "kind": "IMAGE",
+    "size": 1178,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 33,
+    "frames": null
+  },
+  "assets/data/TaskAchG34.png": {
+    "path": "assets/data/TaskAchG34.png",
+    "name": "TaskAchG34",
+    "kind": "IMAGE",
+    "size": 1746,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 34,
+    "frames": null
+  },
+  "assets/data/TaskAchG35.png": {
+    "path": "assets/data/TaskAchG35.png",
+    "name": "TaskAchG35",
+    "kind": "IMAGE",
+    "size": 1154,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 35,
+    "frames": null
+  },
+  "assets/data/TaskAchG4.png": {
+    "path": "assets/data/TaskAchG4.png",
+    "name": "TaskAchG4",
+    "kind": "IMAGE",
+    "size": 1537,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 4,
+    "frames": null
+  },
+  "assets/data/TaskAchG5.png": {
+    "path": "assets/data/TaskAchG5.png",
+    "name": "TaskAchG5",
+    "kind": "IMAGE",
+    "size": 1444,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 5,
+    "frames": null
+  },
+  "assets/data/TaskAchG6.png": {
+    "path": "assets/data/TaskAchG6.png",
+    "name": "TaskAchG6",
+    "kind": "IMAGE",
+    "size": 1844,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 6,
+    "frames": null
+  },
+  "assets/data/TaskAchG7.png": {
+    "path": "assets/data/TaskAchG7.png",
+    "name": "TaskAchG7",
+    "kind": "IMAGE",
+    "size": 1491,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 7,
+    "frames": null
+  },
+  "assets/data/TaskAchG8.png": {
+    "path": "assets/data/TaskAchG8.png",
+    "name": "TaskAchG8",
+    "kind": "IMAGE",
+    "size": 1639,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 8,
+    "frames": null
+  },
+  "assets/data/TaskAchG9.png": {
+    "path": "assets/data/TaskAchG9.png",
+    "name": "TaskAchG9",
+    "kind": "IMAGE",
+    "size": 1222,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskAchG",
+    "index": 9,
+    "frames": null
+  },
   "assets/data/TaskBar1.png": {
     "path": "assets/data/TaskBar1.png",
     "name": "TaskBar1",
@@ -193029,6 +193593,18 @@
     "namedBy": "Unnamed",
     "family": "TaskBar",
     "index": 6,
+    "frames": null
+  },
+  "assets/data/TaskBar7.png": {
+    "path": "assets/data/TaskBar7.png",
+    "name": "TaskBar7",
+    "kind": "IMAGE",
+    "size": 99,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskBar",
+    "index": 7,
     "frames": null
   },
   "assets/data/TaskBGA1.png": {
@@ -193115,6 +193691,18 @@
     "index": 6,
     "frames": null
   },
+  "assets/data/TaskBGB7.png": {
+    "path": "assets/data/TaskBGB7.png",
+    "name": "TaskBGB7",
+    "kind": "IMAGE",
+    "size": 93,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskBGB",
+    "index": 7,
+    "frames": null
+  },
   "assets/data/TaskBGBb1.png": {
     "path": "assets/data/TaskBGBb1.png",
     "name": "TaskBGBb1",
@@ -193185,6 +193773,18 @@
     "namedBy": "Unnamed",
     "family": "TaskBGBb",
     "index": 6,
+    "frames": null
+  },
+  "assets/data/TaskBGBb7.png": {
+    "path": "assets/data/TaskBGBb7.png",
+    "name": "TaskBGBb7",
+    "kind": "IMAGE",
+    "size": 93,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskBGBb",
+    "index": 7,
     "frames": null
   },
   "assets/data/TaskBGC1.png": {
@@ -193259,6 +193859,18 @@
     "index": 6,
     "frames": null
   },
+  "assets/data/TaskBGC7.png": {
+    "path": "assets/data/TaskBGC7.png",
+    "name": "TaskBGC7",
+    "kind": "IMAGE",
+    "size": 54224,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskBGC",
+    "index": 7,
+    "frames": null
+  },
   "assets/data/TaskBGD1.png": {
     "path": "assets/data/TaskBGD1.png",
     "name": "TaskBGD1",
@@ -193329,6 +193941,18 @@
     "namedBy": "Unnamed",
     "family": "TaskBGD",
     "index": 6,
+    "frames": null
+  },
+  "assets/data/TaskBGD7.png": {
+    "path": "assets/data/TaskBGD7.png",
+    "name": "TaskBGD7",
+    "kind": "IMAGE",
+    "size": 486,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskBGD",
+    "index": 7,
     "frames": null
   },
   "assets/data/TaskBGE1.png": {
@@ -193403,6 +194027,18 @@
     "index": 6,
     "frames": null
   },
+  "assets/data/TaskBGE7.png": {
+    "path": "assets/data/TaskBGE7.png",
+    "name": "TaskBGE7",
+    "kind": "IMAGE",
+    "size": 6975,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskBGE",
+    "index": 7,
+    "frames": null
+  },
   "assets/data/TaskBoard1.png": {
     "path": "assets/data/TaskBoard1.png",
     "name": "TaskBoard1",
@@ -193473,6 +194109,18 @@
     "namedBy": "Unnamed",
     "family": "TaskBoard",
     "index": 6,
+    "frames": null
+  },
+  "assets/data/TaskBoard7.png": {
+    "path": "assets/data/TaskBoard7.png",
+    "name": "TaskBoard7",
+    "kind": "IMAGE",
+    "size": 1766,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskBoard",
+    "index": 7,
     "frames": null
   },
   "assets/data/TaskBorder1.png": {
@@ -193619,6 +194267,18 @@
     "index": 6,
     "frames": null
   },
+  "assets/data/TaskBuy7.png": {
+    "path": "assets/data/TaskBuy7.png",
+    "name": "TaskBuy7",
+    "kind": "IMAGE",
+    "size": 2117,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskBuy",
+    "index": 7,
+    "frames": null
+  },
   "assets/data/TaskCheck0.png": {
     "path": "assets/data/TaskCheck0.png",
     "name": "TaskCheck0",
@@ -193713,6 +194373,18 @@
     "namedBy": "Unnamed",
     "family": "TaskNPCshad",
     "index": 6,
+    "frames": null
+  },
+  "assets/data/TaskNPCshad7.png": {
+    "path": "assets/data/TaskNPCshad7.png",
+    "name": "TaskNPCshad7",
+    "kind": "IMAGE",
+    "size": 375,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskNPCshad",
+    "index": 7,
     "frames": null
   },
   "assets/data/TaskRank0.png": {
@@ -193917,6 +194589,18 @@
     "namedBy": "Unnamed",
     "family": "TaskRet",
     "index": 6,
+    "frames": null
+  },
+  "assets/data/TaskRet7.png": {
+    "path": "assets/data/TaskRet7.png",
+    "name": "TaskRet7",
+    "kind": "IMAGE",
+    "size": 2262,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskRet",
+    "index": 7,
     "frames": null
   },
   "assets/data/TaskSa1.png": {
@@ -194339,6 +195023,18 @@
     "index": 6,
     "frames": null
   },
+  "assets/data/TaskShopBoard7.png": {
+    "path": "assets/data/TaskShopBoard7.png",
+    "name": "TaskShopBoard7",
+    "kind": "IMAGE",
+    "size": 3908,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskShopBoard",
+    "index": 7,
+    "frames": null
+  },
   "assets/data/TaskShopButton1.png": {
     "path": "assets/data/TaskShopButton1.png",
     "name": "TaskShopButton1",
@@ -194411,6 +195107,78 @@
     "index": 6,
     "frames": null
   },
+  "assets/data/TaskShopButton7.png": {
+    "path": "assets/data/TaskShopButton7.png",
+    "name": "TaskShopButton7",
+    "kind": "IMAGE",
+    "size": 2905,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "TaskShopButton",
+    "index": 7,
+    "frames": null
+  },
+  "assets/data/Tasksy1.png": {
+    "path": "assets/data/Tasksy1.png",
+    "name": "Tasksy1",
+    "kind": "IMAGE",
+    "size": 1212,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "Tasksy",
+    "index": 1,
+    "frames": null
+  },
+  "assets/data/Tasksy2.png": {
+    "path": "assets/data/Tasksy2.png",
+    "name": "Tasksy2",
+    "kind": "IMAGE",
+    "size": 1440,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "Tasksy",
+    "index": 2,
+    "frames": null
+  },
+  "assets/data/Tasksy3.png": {
+    "path": "assets/data/Tasksy3.png",
+    "name": "Tasksy3",
+    "kind": "IMAGE",
+    "size": 882,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "Tasksy",
+    "index": 3,
+    "frames": null
+  },
+  "assets/data/Tasksy4.png": {
+    "path": "assets/data/Tasksy4.png",
+    "name": "Tasksy4",
+    "kind": "IMAGE",
+    "size": 1106,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "Tasksy",
+    "index": 4,
+    "frames": null
+  },
+  "assets/data/Tasksy5.png": {
+    "path": "assets/data/Tasksy5.png",
+    "name": "Tasksy5",
+    "kind": "IMAGE",
+    "size": 1272,
+    "preload": true,
+    "displayName": null,
+    "namedBy": "Unnamed",
+    "family": "Tasksy",
+    "index": 5,
+    "frames": null
+  },
   "assets/data/TaskSz1.png": {
     "path": "assets/data/TaskSz1.png",
     "name": "TaskSz1",
@@ -194475,7 +195243,7 @@
     "path": "assets/data/TaskTab10.png",
     "name": "TaskTab10",
     "kind": "IMAGE",
-    "size": 2628,
+    "size": 2542,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -194499,7 +195267,7 @@
     "path": "assets/data/TaskTab12.png",
     "name": "TaskTab12",
     "kind": "IMAGE",
-    "size": 2077,
+    "size": 1978,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -194559,7 +195327,7 @@
     "path": "assets/data/TaskTab6.png",
     "name": "TaskTab6",
     "kind": "IMAGE",
-    "size": 2569,
+    "size": 2564,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -194571,7 +195339,7 @@
     "path": "assets/data/TaskTab7.png",
     "name": "TaskTab7",
     "kind": "IMAGE",
-    "size": 106,
+    "size": 2360,
     "preload": true,
     "displayName": null,
     "namedBy": "Unnamed",
@@ -206849,7 +207617,7 @@
     "kind": "IMAGE",
     "size": 1973,
     "preload": true,
-    "displayName": "Fist Of Rage",
+    "displayName": "Fist of Rage",
     "namedBy": "Family",
     "family": "UISkillIcon",
     "index": 10,
@@ -207113,7 +207881,7 @@
     "kind": "IMAGE",
     "size": 1801,
     "preload": true,
-    "displayName": "Book Of The Wise",
+    "displayName": "Book of the Wise",
     "namedBy": "Family",
     "family": "UISkillIcon",
     "index": 12,
@@ -211109,7 +211877,7 @@
     "kind": "IMAGE",
     "size": 1241,
     "preload": true,
-    "displayName": "Left Hand Of Learning",
+    "displayName": "Left Hand of Learning",
     "namedBy": "Family",
     "family": "UISkillIcon",
     "index": 42,
@@ -211241,7 +212009,7 @@
     "kind": "IMAGE",
     "size": 1157,
     "preload": true,
-    "displayName": "Right Hand Of Action",
+    "displayName": "Right Hand of Action",
     "namedBy": "Family",
     "family": "UISkillIcon",
     "index": 43,
@@ -211493,7 +212261,7 @@
     "kind": "IMAGE",
     "size": 1024,
     "preload": true,
-    "displayName": "Active Afk'er",
+    "displayName": "Active Afk'Er",
     "namedBy": "Family",
     "family": "UISkillIcon",
     "index": 449,
@@ -214277,7 +215045,7 @@
     "kind": "IMAGE",
     "size": 1178,
     "preload": true,
-    "displayName": "Quest Kapow!",
+    "displayName": "Quest KAPOW!",
     "namedBy": "Family",
     "family": "UISkillIcon",
     "index": 658,
@@ -214865,7 +215633,7 @@
     "kind": "IMAGE",
     "size": 890,
     "preload": true,
-    "displayName": "Str Summore",
+    "displayName": "STR Summore",
     "namedBy": "Family",
     "family": "UISkillIcon",
     "index": 81,

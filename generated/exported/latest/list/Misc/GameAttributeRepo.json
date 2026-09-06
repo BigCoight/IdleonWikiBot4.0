@@ -1,0 +1,2584 @@
+[
+  {
+    "key": "dummyMonsterID",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NodeX",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 31,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NodeLength",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 31,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MonsterRespawnTime",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 12,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MonsterAlive",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 56,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "dummyMonsterNODE",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NodeY",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 36,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MapMonstersList",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MonsterHP",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "WeaponType",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "dummyDamageDealt",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "aa",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "WeaponID",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CurrentMap",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PlayerState",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Player",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Number2Letter",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 53,
+    "values": [
+      "_",
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "u",
+      "v",
+      "w",
+      "x",
+      "y",
+      "z",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "entries": []
+  },
+  {
+    "key": "NodeNeighbors",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PlayerDestination",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "_Queue",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "_Visited",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "_Parent",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "_Path",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "_Current",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NodeNeighborType",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NodeNeighborConnectorX",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "dummyDisplayPopup",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "_",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CharacterClass",
+    "kind": "number",
+    "startsNumber": 1,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "dummyActor",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MonsterWillDie",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DamagePixels",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "dummyCritDmgMulti",
+    "kind": "number",
+    "startsNumber": 1,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyPixelType",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MenuType",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "InventorySelected",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "InventorySlotsOwned",
+    "kind": "number",
+    "startsNumber": 16,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyNumber",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PopupType",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "InventoryOrder",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ItemQuantity",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Money",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PixelHelperActor",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DropDisplayCD",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ItemGetPixelQueue",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "SkillTabSelected",
+    "kind": "number",
+    "startsNumber": 1,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "SkillLevels",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DoOnce",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "KillsLeft2Advance",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "SceneEvents_n",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "0",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MonstersOnScreen",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MenuType2",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MenuType2TabSelected",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FurnaceLevels",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 12,
+    "values": [
+      "1.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "entries": []
+  },
+  {
+    "key": "BlockMovement",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ForgeItemOrder",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ForgeItemQuantity",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ForgeIntervalProgress",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Exp0",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Lv0",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ExpReq0",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ExpType",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "OriginPixelActor",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "EquipmentOrder",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "EquipmentQuantity",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ItemMap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "EquipmentMap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ShowItemDescriptionBox",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ItemToDisplayStats",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "_",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ItemMapToDisplayStats",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MiscText",
+    "kind": "map",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 103,
+    "values": [],
+    "entries": [
+      {"key": "a", "value": "1a"},
+      {"key": "b", "value": "1b"},
+      {"key": "c", "value": "1c"},
+      {"key": "d", "value": "1d"},
+      {"key": "e", "value": "1e"},
+      {"key": "f", "value": "1f"},
+      {"key": "g", "value": "1g"},
+      {"key": "h", "value": "1h"},
+      {"key": "i", "value": "1i"},
+      {"key": "j", "value": "1j"},
+      {"key": "k", "value": "1k"},
+      {"key": "l", "value": "1l"},
+      {"key": "m", "value": "1m"},
+      {"key": "n", "value": "1n"},
+      {"key": "o", "value": "1o"},
+      {"key": "p", "value": "1p"},
+      {"key": "q", "value": "1q"},
+      {"key": "r", "value": "1r"},
+      {"key": "s", "value": "1s"},
+      {"key": "t", "value": "1t"},
+      {"key": "u", "value": "1u"},
+      {"key": "v", "value": "1v"},
+      {"key": "w", "value": "1w"},
+      {"key": "x", "value": "1x"},
+      {"key": "y", "value": "1y"},
+      {"key": "z", "value": "1z"},
+      {"key": ":", "value": ";"},
+      {"key": ".", "value": "period"},
+      {"key": ",", "value": "comma"},
+      {"key": "'", "value": "apostrophe"},
+      {"key": "!", "value": "exclaim"},
+      {"key": "?", "value": "question"},
+      {"key": "-", "value": "hyphen"},
+      {"key": " _", "value": "_"},
+      {"key": "ExpType1", "value": "LevelReqMining"},
+      {"key": "ExpType2", "value": "LevelReqSmithing"},
+      {"key": "ExpType0", "value": "__w"},
+      {"key": " ", "value": "_"},
+      {"key": "&", "value": "_"},
+      {"key": "{", "value": "_"},
+      {"key": "[", "value": "_"},
+      {"key": "}", "value": "_"},
+      {"key": "]", "value": "_"},
+      {"key": "\"", "value": "_"},
+      {"key": "/", "value": "slash"},
+      {"key": "|", "value": "sickface"},
+      {"key": "\\", "value": "coolface"},
+      {"key": ">", "value": "_"},
+      {"key": "<", "value": "_"},
+      {"key": "+", "value": "{"},
+      {"key": "=", "value": "]"},
+      {"key": ")", "value": "parenthesisR"},
+      {"key": "(", "value": "parenthesisL"},
+      {"key": "^", "value": "shockface"},
+      {"key": "#", "value": "angryface"},
+      {"key": "@", "value": "}"},
+      {"key": "%", "value": "["},
+      {"key": "A", "value": "A"},
+      {"key": "B", "value": "B"},
+      {"key": "C", "value": "C"},
+      {"key": "D", "value": "D"},
+      {"key": "E", "value": "E"},
+      {"key": "F", "value": "F"},
+      {"key": "G", "value": "G"},
+      {"key": "H", "value": "H"},
+      {"key": "I", "value": "I"},
+      {"key": "J", "value": "J"},
+      {"key": "K", "value": "K"},
+      {"key": "L", "value": "L"},
+      {"key": "M", "value": "M"},
+      {"key": "N", "value": "N"},
+      {"key": "O", "value": "O"},
+      {"key": "P", "value": "P"},
+      {"key": "Q", "value": "Q"},
+      {"key": "R", "value": "R"},
+      {"key": "S", "value": "S"},
+      {"key": "T", "value": "T"},
+      {"key": "U", "value": "U"},
+      {"key": "V", "value": "V"},
+      {"key": "W", "value": "W"},
+      {"key": "X", "value": "X"},
+      {"key": "Y", "value": "Y"},
+      {"key": "Z", "value": "Z"},
+      {"key": "0", "value": "0"},
+      {"key": "1", "value": "1"},
+      {"key": "2", "value": "2"},
+      {"key": "3", "value": "3"},
+      {"key": "4", "value": "4"},
+      {"key": "5", "value": "5"},
+      {"key": "6", "value": "6"},
+      {"key": "7", "value": "7"},
+      {"key": "8", "value": "8"},
+      {"key": "9", "value": "9"},
+      {"key": "ExpType3", "value": "LevelReqWoodcutting"},
+      {"key": "ExpType2", "value": "LevelReqSmithing"},
+      {"key": "`", "value": "asterisk"},
+      {"key": "*", "value": "asteriskreal"},
+      {"key": "ExpType4", "value": "LevelReqFishing"},
+      {"key": "ExpType6", "value": "LevelReq6"},
+      {"key": "ExpType7", "value": "LevelReq7"},
+      {"key": "ExpType8", "value": "LevelReq8"},
+      {"key": "ExpType9", "value": "LevelReq9"},
+      {"key": "ExpType11", "value": "LevelReq11"}
+    ]
+  },
+  {
+    "key": "PlayerImgInst",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "UserInfo",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "OtherPlayers",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyText",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PlayerMoveMaps",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyList",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "displayData",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyList2",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyList3",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "dummyMonsterTYPE",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "Null",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "dummyDisplayEXPTYPE",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "Null",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NPCdialogue",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "StatueLevels",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AnvilCraftStatus",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyNumber2",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ShopStock",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ObolInventoryOrder",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ObolInventoryMap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ObolInventorySlotsOwned",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 4,
+    "values": ["5.0", "4.0", "3.0", "2.0"],
+    "entries": []
+  },
+  {
+    "key": "ObolEquippedOrder",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ObolEquippedMap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CurrenciesOwned",
+    "kind": "map",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 1,
+    "values": [],
+    "entries": [
+      {"key": "ObolFragments", "value": "0"}
+    ]
+  },
+  {
+    "key": "LvTotal0",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyNumber3",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PlayerHP",
+    "kind": "number",
+    "startsNumber": 20,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PlayerMP",
+    "kind": "number",
+    "startsNumber": 10,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyNumbersStatManager",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyMap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyListDMGpixel",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyNumber4",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PlayerAutoMoveTOGGLE",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CustomLists",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ItemDefinitionsGET",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MonsterDefinitionsGET",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PortalSelectedArrow",
+    "kind": "number",
+    "startsNumber": -1,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "OptionsList",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AttackLoadout",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AttackSelected",
+    "kind": "number",
+    "startsNumber": -1,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ActionTimer",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ChestOrder",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ChestQuantity",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ChestMap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyText2",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "_",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "TakeDmgTimer",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "TestList",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FoodSlotsOwned",
+    "kind": "number",
+    "startsNumber": 1,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FoodCooldowns",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Platforms",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MaxCarryCap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "QuestStatus",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "QuestHelperMenu",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "QuestComplete",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DialogueDefGET",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "SkillLevelsMAX",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NormalText",
+    "kind": "map",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 64,
+    "values": [],
+    "entries": [
+      {"key": "a", "value": "a"},
+      {"key": "b", "value": "b"},
+      {"key": "c", "value": "c"},
+      {"key": "d", "value": "d"},
+      {"key": "e", "value": "e"},
+      {"key": "f", "value": "f"},
+      {"key": "g", "value": "g"},
+      {"key": "h", "value": "h"},
+      {"key": "i", "value": "i"},
+      {"key": "j", "value": "j"},
+      {"key": "k", "value": "k"},
+      {"key": "l", "value": "l"},
+      {"key": "m", "value": "m"},
+      {"key": "n", "value": "n"},
+      {"key": "o", "value": "o"},
+      {"key": "p", "value": "p"},
+      {"key": "q", "value": "q"},
+      {"key": "r", "value": "r"},
+      {"key": "s", "value": "s"},
+      {"key": "t", "value": "t"},
+      {"key": "u", "value": "u"},
+      {"key": "v", "value": "v"},
+      {"key": "w", "value": "w"},
+      {"key": "x", "value": "x"},
+      {"key": "y", "value": "y"},
+      {"key": "z", "value": "z"},
+      {"key": "A", "value": "A"},
+      {"key": "B", "value": "B"},
+      {"key": "C", "value": "C"},
+      {"key": "D", "value": "D"},
+      {"key": "E", "value": "E"},
+      {"key": "F", "value": "F"},
+      {"key": "G", "value": "G"},
+      {"key": "H", "value": "H"},
+      {"key": "I", "value": "I"},
+      {"key": "J", "value": "J"},
+      {"key": "K", "value": "K"},
+      {"key": "L", "value": "L"},
+      {"key": "M", "value": "M"},
+      {"key": "N", "value": "N"},
+      {"key": "O", "value": "O"},
+      {"key": "P", "value": "P"},
+      {"key": "Q", "value": "Q"},
+      {"key": "R", "value": "R"},
+      {"key": "S", "value": "S"},
+      {"key": "T", "value": "T"},
+      {"key": "U", "value": "U"},
+      {"key": "V", "value": "V"},
+      {"key": "W", "value": "W"},
+      {"key": "X", "value": "X"},
+      {"key": "Y", "value": "Y"},
+      {"key": "Z", "value": "Z"},
+      {"key": "1", "value": "1"},
+      {"key": "2", "value": "2"},
+      {"key": "3", "value": "3"},
+      {"key": "4", "value": "4"},
+      {"key": "5", "value": "5"},
+      {"key": "6", "value": "6"},
+      {"key": "7", "value": "7"},
+      {"key": "8", "value": "8"},
+      {"key": "9", "value": "9"},
+      {"key": "0", "value": "0"},
+      {"key": " ", "value": "_"},
+      {"key": "_", "value": "_"}
+    ]
+  },
+  {
+    "key": "PlayerDATABASE",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "GetPlayersUsernames",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CustomMaps",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AttackMoveGET",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AttackCooldowns",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FamilyValuesMap",
+    "kind": "map",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 1,
+    "values": [],
+    "entries": [
+      {"key": "SwapPlayerStatus", "value": "Login"}
+    ]
+  },
+  {
+    "key": "MoneyBANK",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "StampLevel",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "StampLevelMAX",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "RespawnTime",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AFKtarget",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "Nothing",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "BribeStatus",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AttackQueue",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "BuffsActive",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "BossInfo",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "BossHP",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyText3",
+    "kind": "text",
+    "startsNumber": null,
+    "startsText": "null",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "TimeAway",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AnvilPA",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AnvilPAselect",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DNSM",
+    "kind": "map",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 1,
+    "values": [],
+    "entries": [
+      {"key": "ExtraEff", "value": "1"}
+    ]
+  },
+  {
+    "key": "AnvilPAstats",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "HintStatus",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "InvBagsUsed",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ChatBubbleActors",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PersonalValuesMap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PostOfficeInfo",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "BugInfo",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "BGunlocked",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 48,
+    "values": [
+      "1.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "entries": []
+  },
+  {
+    "key": "BGselected",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CauldronInfo",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CauldronJobs",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "GemsOwned",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "GemsPacksPurchased",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 1,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "GemItemsPurchased",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "InvStorageUsed",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ChestSlotsOwned",
+    "kind": "number",
+    "startsNumber": 24,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CauldronBubbles",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "OptionsListAccount",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MinimizeTime",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CloudsaveTimer",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "StarSignsUnlocked",
+    "kind": "map",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 4,
+    "values": [],
+    "entries": [
+      {"key": "The_Buff_Guy", "value": "1"},
+      {"key": "Flexo_Bendo", "value": "1"},
+      {"key": "The_Book_Worm", "value": "1"},
+      {"key": "The_Fuzzy_Dice", "value": "1"}
+    ]
+  },
+  {
+    "key": "CloudSaveCD",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 3,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MTXpreSelect",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 3,
+    "values": ["0.0", "-1.0", "-1.0"],
+    "entries": []
+  },
+  {
+    "key": "PreviousMap",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Chat",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NonCloudsave",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CauldronP2W",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ServerGemsReceived",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "BundlesReceived",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "gemshopCloudsave",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyMap2",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DoOnceREAL",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Tasks",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Cards",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "NONdummies",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyNumber5",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "GuildTasks",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "SuperDL",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "StarSignProg",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PlacedTraps",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Refinery",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "SteamAchieve",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PrayersActive",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PrayersUnlocked",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PlayerStuff",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "TotemInfo",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CogOrder",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CogMap",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FlagsPlaced",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FlagUnlock",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "TowerInfo",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ShrineInfo",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Printer",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "SaltLick",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "LockedSlots",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DummyNumberSafe",
+    "kind": "number",
+    "startsNumber": 0,
+    "startsText": "",
+    "startingLength": null,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "StatueG",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "TalPresetLISTS",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "TalPresetATTACKS",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CardPreset",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DungItems",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "DungUpg",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "AchieveReg",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ArcadeUpg",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "ArcUnclaim",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Cooking",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Meals",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Pets",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PetsStored",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Territory",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Breeding",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Lab",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Captains",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Boats",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Sailing",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "SailChests",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Gaming",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "GamingSprout",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Divinity",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Atoms",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "PrinterXtra",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Rift",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "WeeklyBoss",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Dream",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FarmPlot",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FarmCrop",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FarmUpg",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Ninja",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Summon",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "KRbest",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "FarmRank",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Holes",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Grimoire",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Ribbon",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "UpgVault",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Jars",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Compass",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Arcane",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "MapBon",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Tess",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Spelunk",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Bubba",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Research",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "Sushi",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "GreenStacks",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "CookMaster",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "RoyalG",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  {
+    "key": "RoyalMaps",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  }
+]

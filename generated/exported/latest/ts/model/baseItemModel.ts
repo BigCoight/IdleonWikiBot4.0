@@ -6,6 +6,7 @@ import { ChestItemModel } from './chestItemModel';
 import { DescItemModel } from './descItemModel';
 import { FishingToolkitItemModel } from './fishingToolkitItemModel';
 import { FoodItemModel } from './foodItemModel';
+import { GameText } from './gameText';
 import { GoldenFoodItemModel } from './goldenFoodItemModel';
 import { InvBagItemModel } from './invBagItemModel';
 import { KeychainItemModel } from './keychainItemModel';
@@ -21,10 +22,12 @@ import { WeaponItemModel } from './weaponItemModel';
 
 export interface BaseItemModel {
     internalName: string,
-    displayName: string,
+    displayName: GameText,
     sellPrice: number,
     typeGen: TypeGenEnum,
-    Type: string
+    Type: string,
+    kind?: string,
+    craftCategory?: string
 }
 
 export type AnyBaseItemModel = BaseItemModel | ArmourItemModel | CardItemModel | CarryBagItemModel | ChestItemModel | DescItemModel | FishingToolkitItemModel | FoodItemModel | GoldenFoodItemModel | InvBagItemModel | KeychainItemModel | ObolItemModel | OreItemModel | SkullItemModel | StampItemModel | StatueItemModel | StoneItemModel | ToolItemModel | TrapBoxItemModel | WeaponItemModel;

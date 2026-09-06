@@ -1,4 +1,5 @@
 import { FountainUpgradeModel } from '../model/fountainUpgradeModel';
+import { GameText } from '../model/gameText';
 
 export class FountainUpgradeBase { constructor(public index: number, public data: FountainUpgradeModel) { } }
 
@@ -9,722 +10,722 @@ export const initFountainUpgradeRepo = () => {
         new FountainUpgradeBase(0, <FountainUpgradeModel>{
             "group": 0,
             "index": 0,
-            "name": "Yellow Water",
+            "name": new GameText("Yellow_Water"),
             "unlockedBy": 6,
             "x1": "85,169",
             "currency": 2,
             "baseCost": 100000,
             "costMultiplier": 1.1,
             "bonusPerLevel": 1,
-            "description": "Unlock Yellow Water. Tap the Change Water button to toggle which water the Fountain is using. Also, }x Currency Value"
+            "description": new GameText("Unlock_Yellow_Water._Tap_the_Change_Water_button_to_toggle_which_water_the_Fountain_is_using._Also,_}x_Currency_Value")
         }),
         new FountainUpgradeBase(1, <FountainUpgradeModel>{
             "group": 0,
             "index": 1,
-            "name": "Currency Booster I",
+            "name": new GameText("Currency_Booster_I"),
             "unlockedBy": 4,
             "x1": "171,145",
             "currency": 2,
             "baseCost": 1500,
             "costMultiplier": 1.2,
             "bonusPerLevel": 10,
-            "description": "All currencies are worth +{% more. @ Currencies are ALL money types here at the Fountain, from coins to dollars and more!"
+            "description": new GameText("All_currencies_are_worth_+{%_more._@_Currencies_are_ALL_money_types_here_at_the_Fountain,_from_coins_to_dollars_and_more!")
         }),
         new FountainUpgradeBase(2, <FountainUpgradeModel>{
             "group": 0,
             "index": 2,
-            "name": "Penny Lane",
+            "name": new GameText("Penny_Lane"),
             "unlockedBy": 9,
             "x1": "390,86",
             "currency": 0,
             "baseCost": 1,
             "costMultiplier": 1.06,
             "bonusPerLevel": 1,
-            "description": "Increases the value of Bronze Coins. @ All bronze coins you find have a base value of $ @   @ Your total Currency multi: @ ^ @ (Affects value of all Fountain money)"
+            "description": new GameText("Increases_the_value_of_Bronze_Coins._@_All_bronze_coins_you_find_have_a_base_value_of_$_@___@_Your_total_Currency_multi:_@_^_@_(Affects_value_of_all_Fountain_money)")
         }),
         new FountainUpgradeBase(3, <FountainUpgradeModel>{
             "group": 0,
             "index": 3,
-            "name": "Nickel and Diming",
+            "name": new GameText("Nickel_and_Diming"),
             "unlockedBy": 12,
             "x1": "301,161",
             "currency": 1,
             "baseCost": 1,
             "costMultiplier": 1.12,
             "bonusPerLevel": 1,
-            "description": "You can now find Silver Coins. @ All silver coins you find have a base value of $"
+            "description": new GameText("You_can_now_find_Silver_Coins._@_All_silver_coins_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(4, <FountainUpgradeModel>{
             "group": 0,
             "index": 4,
-            "name": "Dubloon Desires",
+            "name": new GameText("Dubloon_Desires"),
             "unlockedBy": 8,
             "x1": "229,171",
             "currency": 2,
             "baseCost": 1,
             "costMultiplier": 1.13,
             "bonusPerLevel": 1,
-            "description": "You can now find Golden Coins. @ All golden coins you find have a base value of $"
+            "description": new GameText("You_can_now_find_Golden_Coins._@_All_golden_coins_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(5, <FountainUpgradeModel>{
             "group": 0,
             "index": 5,
-            "name": "Stackin' Silver",
+            "name": new GameText("Stackin'_Silver"),
             "unlockedBy": 3,
             "x1": "326,223",
             "currency": 0,
             "baseCost": 10,
             "costMultiplier": 1.1,
             "bonusPerLevel": 5,
-            "description": "Silver coins are worth }x more."
+            "description": new GameText("Silver_coins_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(6, <FountainUpgradeModel>{
             "group": 0,
             "index": 6,
-            "name": "Stackin' Gold",
+            "name": new GameText("Stackin'_Gold"),
             "unlockedBy": 19,
             "x1": "101,232",
             "currency": 1,
             "baseCost": 15,
             "costMultiplier": 1.1,
             "bonusPerLevel": 5,
-            "description": "Golden coins are worth }x more."
+            "description": new GameText("Golden_coins_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(7, <FountainUpgradeModel>{
             "group": 0,
             "index": 7,
-            "name": "Stackin' Dollars",
+            "name": new GameText("Stackin'_Dollars"),
             "unlockedBy": 6,
             "x1": "24,183",
             "currency": 2,
             "baseCost": 25,
             "costMultiplier": 1.1,
             "bonusPerLevel": 5,
-            "description": "Dollar Bills are worth }x more."
+            "description": new GameText("Dollar_Bills_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(8, <FountainUpgradeModel>{
             "group": 0,
             "index": 8,
-            "name": "Money Back Guarantee",
+            "name": new GameText("Money_Back_Guarantee"),
             "unlockedBy": 5,
             "x1": "260,228",
             "currency": 1,
             "baseCost": 25,
             "costMultiplier": 1.15,
             "bonusPerLevel": 1,
-            "description": "Currency generated while at maximum capacity aren't wasted, and instead auto collected at $% of their value."
+            "description": new GameText("Currency_generated_while_at_maximum_capacity_aren't_wasted,_and_instead_auto_collected_at_$%_of_their_value.")
         }),
         new FountainUpgradeBase(9, <FountainUpgradeModel>{
             "group": 0,
             "index": 9,
-            "name": "Fountain Filling",
+            "name": new GameText("Fountain_Filling"),
             "unlockedBy": -1,
             "x1": "457,110",
             "currency": 0,
             "baseCost": 1,
             "costMultiplier": 1.1,
             "bonusPerLevel": 2,
-            "description": "Every time the fountain fills up, it creates a new coin. @ This will happen in $ @   @ From empty, it takes: @ # to fill"
+            "description": new GameText("Every_time_the_fountain_fills_up,_it_creates_a_new_coin._@_This_will_happen_in_$_@___@_From_empty,_it_takes:_@_#_to_fill")
         }),
         new FountainUpgradeBase(10, <FountainUpgradeModel>{
             "group": 0,
             "index": 10,
-            "name": "Extra Space",
+            "name": new GameText("Extra_Space"),
             "unlockedBy": 2,
             "x1": "328,63",
             "currency": 0,
             "baseCost": 5,
             "costMultiplier": 20,
             "bonusPerLevel": 1,
-            "description": "Coins can appear in $ different areas on the ground. @ This means your current max coin capacity is # coins"
+            "description": new GameText("Coins_can_appear_in_$_different_areas_on_the_ground._@_This_means_your_current_max_coin_capacity_is_#_coins")
         }),
         new FountainUpgradeBase(11, <FountainUpgradeModel>{
             "group": 0,
             "index": 11,
-            "name": "Taller Stacks",
+            "name": new GameText("Taller_Stacks"),
             "unlockedBy": 3,
             "x1": "267,104",
             "currency": 1,
             "baseCost": 25,
             "costMultiplier": 4,
             "bonusPerLevel": 1,
-            "description": "Each area can stack up to $ coins, this upgrade increases it by +{. @ This means your current max coin capacity is # coins"
+            "description": new GameText("Each_area_can_stack_up_to_$_coins,_this_upgrade_increases_it_by_+{._@_This_means_your_current_max_coin_capacity_is_#_coins")
         }),
         new FountainUpgradeBase(12, <FountainUpgradeModel>{
             "group": 0,
             "index": 12,
-            "name": "Water Bender",
+            "name": new GameText("Water_Bender"),
             "unlockedBy": 2,
             "x1": "364,147",
             "currency": 0,
             "baseCost": 10,
             "costMultiplier": 1.3,
             "bonusPerLevel": 10,
-            "description": "The fountain fills up $x faster while you are actively standing in this cavern specifically. @"
+            "description": new GameText("The_fountain_fills_up_$x_faster_while_you_are_actively_standing_in_this_cavern_specifically._@_")
         }),
         new FountainUpgradeBase(13, <FountainUpgradeModel>{
             "group": 0,
             "index": 13,
-            "name": "Monumental Boost",
+            "name": new GameText("Monumental_Boost"),
             "unlockedBy": 18,
             "x1": "698,225",
             "currency": 2,
             "baseCost": 250,
             "costMultiplier": 2.5,
             "bonusPerLevel": 1,
-            "description": "All Bravery Monument bonuses are }x larger."
+            "description": new GameText("All_Bravery_Monument_bonuses_are_}x_larger.")
         }),
         new FountainUpgradeBase(14, <FountainUpgradeModel>{
             "group": 0,
             "index": 14,
-            "name": "Cosmological Boost",
+            "name": new GameText("Cosmological_Boost"),
             "unlockedBy": 9,
             "x1": "520,83",
             "currency": 0,
             "baseCost": 5,
             "costMultiplier": 1.15,
             "bonusPerLevel": 1,
-            "description": "Cosmo the Villager gains }x more EXP than normal."
+            "description": new GameText("Cosmo_the_Villager_gains_}x_more_EXP_than_normal.")
         }),
         new FountainUpgradeBase(15, <FountainUpgradeModel>{
             "group": 0,
             "index": 15,
-            "name": "Golden Bucket Boost",
+            "name": new GameText("Golden_Bucket_Boost"),
             "unlockedBy": 16,
             "x1": "644,78",
             "currency": 1,
             "baseCost": 25,
             "costMultiplier": 1.1,
             "bonusPerLevel": 5,
-            "description": "Your 1st bucket at The Well cavern is golden. Golden buckets have }x fill rate."
+            "description": new GameText("Your_1st_bucket_at_The_Well_cavern_is_golden._Golden_buckets_have_}x_fill_rate.")
         }),
         new FountainUpgradeBase(16, <FountainUpgradeModel>{
             "group": 0,
             "index": 16,
-            "name": "Class EXP Boost",
+            "name": new GameText("Class_EXP_Boost"),
             "unlockedBy": 14,
             "x1": "581,64",
             "currency": 0,
             "baseCost": 50,
             "costMultiplier": 1.12,
             "bonusPerLevel": 1,
-            "description": "Boosts Class EXP gain by }x"
+            "description": new GameText("Boosts_Class_EXP_gain_by_}x")
         }),
         new FountainUpgradeBase(17, <FountainUpgradeModel>{
             "group": 0,
             "index": 17,
-            "name": "Treasure Boost",
+            "name": new GameText("Treasure_Boost"),
             "unlockedBy": 15,
             "x1": "709,112",
             "currency": 1,
             "baseCost": 100,
             "costMultiplier": 1.2,
             "bonusPerLevel": 3,
-            "description": "All Sailing Chests you open contain }x more Treasure to upgrade your Boats with!"
+            "description": new GameText("All_Sailing_Chests_you_open_contain_}x_more_Treasure_to_upgrade_your_Boats_with!")
         }),
         new FountainUpgradeBase(18, <FountainUpgradeModel>{
             "group": 0,
             "index": 18,
-            "name": "Orion Boost",
+            "name": new GameText("Orion_Boost"),
             "unlockedBy": 17,
             "x1": "670,167",
             "currency": 2,
             "baseCost": 150,
             "costMultiplier": 1.12,
             "bonusPerLevel": 5,
-            "description": "Permanently boost Feather Generation rate at Orion the Horned Owl by }x"
+            "description": new GameText("Permanently_boost_Feather_Generation_rate_at_Orion_the_Horned_Owl_by_}x")
         }),
         new FountainUpgradeBase(19, <FountainUpgradeModel>{
             "group": 0,
             "index": 19,
-            "name": "Mythril Transience",
+            "name": new GameText("Mythril_Transience"),
             "unlockedBy": 4,
             "x1": "159,205",
             "currency": 2,
             "baseCost": 800,
             "costMultiplier": 1.2,
             "bonusPerLevel": 1,
-            "description": "Bronze, silver, and gold coins are worth +{% more per POW 10 Mythril you have, over at The Well cavern. @ Total Bonus:$x"
+            "description": new GameText("Bronze,_silver,_and_gold_coins_are_worth_+{%_more_per_POW_10_Mythril_you_have,_over_at_The_Well_cavern._@_Total_Bonus:$x")
         }),
         new FountainUpgradeBase(20, <FountainUpgradeModel>{
             "group": 1,
             "index": 0,
-            "name": "Green Water",
+            "name": new GameText("Green_Water"),
             "unlockedBy": 1,
             "x1": "104,239",
             "currency": 5,
             "baseCost": 1000000,
             "costMultiplier": 1.1,
             "bonusPerLevel": 2,
-            "description": "Unlock Green Water. Also, }x Currency Value."
+            "description": new GameText("Unlock_Green_Water._Also,_}x_Currency_Value.")
         }),
         new FountainUpgradeBase(21, <FountainUpgradeModel>{
             "group": 1,
             "index": 1,
-            "name": "Currency Booster II",
+            "name": new GameText("Currency_Booster_II"),
             "unlockedBy": 4,
             "x1": "166,218",
             "currency": 5,
             "baseCost": 10000,
             "costMultiplier": 1.2,
             "bonusPerLevel": 20,
-            "description": "All currencies are worth +{% more."
+            "description": new GameText("All_currencies_are_worth_+{%_more.")
         }),
         new FountainUpgradeBase(22, <FountainUpgradeModel>{
             "group": 1,
             "index": 2,
-            "name": "Dolla Dolla Bills",
+            "name": new GameText("Dolla_Dolla_Bills"),
             "unlockedBy": 10,
             "x1": "404,145",
             "currency": 3,
             "baseCost": 1,
             "costMultiplier": 1.13,
             "bonusPerLevel": 1,
-            "description": "You can now find Dollar Bills. @ All dollar bills you find have a base value of $"
+            "description": new GameText("You_can_now_find_Dollar_Bills._@_All_dollar_bills_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(23, <FountainUpgradeModel>{
             "group": 1,
             "index": 3,
-            "name": "Credit Swisse",
+            "name": new GameText("Credit_Swisse"),
             "unlockedBy": 12,
             "x1": "328,140",
             "currency": 4,
             "baseCost": 1,
             "costMultiplier": 1.14,
             "bonusPerLevel": 1,
-            "description": "You can now find Credit Bills. @ All credit bills you find have a base value of $"
+            "description": new GameText("You_can_now_find_Credit_Bills._@_All_credit_bills_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(24, <FountainUpgradeModel>{
             "group": 1,
             "index": 4,
-            "name": "In Gov We Trust",
+            "name": new GameText("In_Gov_We_Trust"),
             "unlockedBy": 9,
             "x1": "190,160",
             "currency": 5,
             "baseCost": 1,
             "costMultiplier": 1.15,
             "bonusPerLevel": 1,
-            "description": "You can now find Treasury Bills. @ All treasury bills you find have a base value of $"
+            "description": new GameText("You_can_now_find_Treasury_Bills._@_All_treasury_bills_you_find_have_a_base_value_of_$")
         }),
         new FountainUpgradeBase(25, <FountainUpgradeModel>{
             "group": 1,
             "index": 5,
-            "name": "Stackin' Creds",
+            "name": new GameText("Stackin'_Creds"),
             "unlockedBy": 3,
             "x1": "300,80",
             "currency": 3,
             "baseCost": 50,
             "costMultiplier": 1.1,
             "bonusPerLevel": 5,
-            "description": "Credit bills are worth }x more."
+            "description": new GameText("Credit_bills_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(26, <FountainUpgradeModel>{
             "group": 1,
             "index": 6,
-            "name": "Stackin' T-Bills",
+            "name": new GameText("Stackin'_T-Bills"),
             "unlockedBy": 4,
             "x1": "134,146",
             "currency": 4,
             "baseCost": 100,
             "costMultiplier": 1.1,
             "bonusPerLevel": 5,
-            "description": "Treasury bills are worth }x more."
+            "description": new GameText("Treasury_bills_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(27, <FountainUpgradeModel>{
             "group": 1,
             "index": 7,
-            "name": "Stackin' Monayy",
+            "name": new GameText("Stackin'_Monayy"),
             "unlockedBy": 0,
             "x1": "41,227",
             "currency": 5,
             "baseCost": 250,
             "costMultiplier": 1.1,
             "bonusPerLevel": 1,
-            "description": "Moolah Stacks are worth }x more."
+            "description": new GameText("Moolah_Stacks_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(28, <FountainUpgradeModel>{
             "group": 1,
             "index": 8,
-            "name": "Royal Stacks",
+            "name": new GameText("Royal_Stacks"),
             "unlockedBy": 5,
             "x1": "238,97",
             "currency": 3,
             "baseCost": 100,
             "costMultiplier": 1.15,
             "bonusPerLevel": 1,
-            "description": "There's a 1 in $ chance for a currency stack to become 'royal' when the fountain fills. @ All coins in a royal stack are worth more."
+            "description": new GameText("There's_a_1_in_$_chance_for_a_currency_stack_to_become_'royal'_when_the_fountain_fills._@_All_coins_in_a_royal_stack_are_worth_more.")
         }),
         new FountainUpgradeBase(29, <FountainUpgradeModel>{
             "group": 1,
             "index": 9,
-            "name": "Regal Riches",
+            "name": new GameText("Regal_Riches"),
             "unlockedBy": 8,
             "x1": "249,153",
             "currency": 4,
             "baseCost": 250,
             "costMultiplier": 1.25,
             "bonusPerLevel": 10,
-            "description": "Royal stacks are worth $x more, to be specific."
+            "description": new GameText("Royal_stacks_are_worth_$x_more,_to_be_specific.")
         }),
         new FountainUpgradeBase(30, <FountainUpgradeModel>{
             "group": 1,
             "index": 10,
-            "name": "Marble Filling",
+            "name": new GameText("Marble_Filling"),
             "unlockedBy": -1,
             "x1": "463,113",
             "currency": 2,
             "baseCost": 50000,
             "costMultiplier": 1.1,
             "bonusPerLevel": 5,
-            "description": "Adds a new fountain bar, which when filled creates $ marble. @ Spend these on upgrades to multiply their bonuses via Marbleization."
+            "description": new GameText("Adds_a_new_fountain_bar,_which_when_filled_creates_$_marble._@_Spend_these_on_upgrades_to_multiply_their_bonuses_via_Marbleization.")
         }),
         new FountainUpgradeBase(31, <FountainUpgradeModel>{
             "group": 1,
             "index": 11,
-            "name": "Greatest Desire",
+            "name": new GameText("Greatest_Desire"),
             "unlockedBy": 9,
             "x1": "274,210",
             "currency": 4,
             "baseCost": 500,
             "costMultiplier": 1.15,
             "bonusPerLevel": 5,
-            "description": "You can now click and HOLD on a currency at the top of the screen to DESIRE it, making them worth }x more when collected."
+            "description": new GameText("You_can_now_click_and_HOLD_on_a_currency_at_the_top_of_the_screen_to_DESIRE_it,_making_them_worth_}x_more_when_collected.")
         }),
         new FountainUpgradeBase(32, <FountainUpgradeModel>{
             "group": 1,
             "index": 12,
-            "name": "Turn and Push",
+            "name": new GameText("Turn_and_Push"),
             "unlockedBy": 2,
             "x1": "374,85",
             "currency": 3,
             "baseCost": 250,
             "costMultiplier": 1.15,
             "bonusPerLevel": 10,
-            "description": "You can now click a currency at the top to IGNORE it, so it's never created. Click again to undo this at any time. @ Also, +{% all currency"
+            "description": new GameText("You_can_now_click_a_currency_at_the_top_to_IGNORE_it,_so_it's_never_created._Click_again_to_undo_this_at_any_time._@_Also,_+{%_all_currency")
         }),
         new FountainUpgradeBase(33, <FountainUpgradeModel>{
             "group": 1,
             "index": 13,
-            "name": "Judicial Boost",
+            "name": new GameText("Judicial_Boost"),
             "unlockedBy": 18,
             "x1": "653,64",
             "currency": 5,
             "baseCost": 5000,
             "costMultiplier": 2.5,
             "bonusPerLevel": 1,
-            "description": "All Justice Monument bonuses are }x larger."
+            "description": new GameText("All_Justice_Monument_bonuses_are_}x_larger.")
         }),
         new FountainUpgradeBase(34, <FountainUpgradeModel>{
             "group": 1,
             "index": 14,
-            "name": "Skim Reading",
+            "name": new GameText("Skim_Reading"),
             "unlockedBy": 10,
             "x1": "524,98",
             "currency": 3,
             "baseCost": 25,
             "costMultiplier": 1.2,
             "bonusPerLevel": 3,
-            "description": "Boost the Study Rate for Bolaia the Villager by }x"
+            "description": new GameText("Boost_the_Study_Rate_for_Bolaia_the_Villager_by_}x")
         }),
         new FountainUpgradeBase(35, <FountainUpgradeModel>{
             "group": 1,
             "index": 15,
-            "name": "Fine Tuning",
+            "name": new GameText("Fine_Tuning"),
             "unlockedBy": 16,
             "x1": "642,139",
             "currency": 4,
             "baseCost": 250,
             "costMultiplier": 1.15,
             "bonusPerLevel": 2,
-            "description": "All your Harp Strings gain }x more exp than normal"
+            "description": new GameText("All_your_Harp_Strings_gain_}x_more_exp_than_normal")
         }),
         new FountainUpgradeBase(36, <FountainUpgradeModel>{
             "group": 1,
             "index": 16,
-            "name": "Swingy O' Sword",
+            "name": new GameText("Swingy_O'_Sword"),
             "unlockedBy": 14,
             "x1": "582,117",
             "currency": 3,
             "baseCost": 100,
             "costMultiplier": 1.13,
             "bonusPerLevel": 1,
-            "description": "Boosts Damage for all characters by }x"
+            "description": new GameText("Boosts_Damage_for_all_characters_by_}x")
         }),
         new FountainUpgradeBase(37, <FountainUpgradeModel>{
             "group": 1,
             "index": 17,
-            "name": "Summoneer",
+            "name": new GameText("Summoneer"),
             "unlockedBy": 15,
             "x1": "702,149",
             "currency": 4,
             "baseCost": 500,
             "costMultiplier": 1.15,
             "bonusPerLevel": 3,
-            "description": "All Summoning Essence generation is }x greater than before"
+            "description": new GameText("All_Summoning_Essence_generation_is_}x_greater_than_before")
         }),
         new FountainUpgradeBase(38, <FountainUpgradeModel>{
             "group": 1,
             "index": 18,
-            "name": "Better Poppy",
+            "name": new GameText("Better_Poppy"),
             "unlockedBy": 17,
             "x1": "711,92",
             "currency": 5,
             "baseCost": 1500,
             "costMultiplier": 1.1,
             "bonusPerLevel": 5,
-            "description": "Permanently boost Fish Generation rate at Poppy the Kangaroo Mouse by }x"
+            "description": new GameText("Permanently_boost_Fish_Generation_rate_at_Poppy_the_Kangaroo_Mouse_by_}x")
         }),
         new FountainUpgradeBase(39, <FountainUpgradeModel>{
             "group": 1,
             "index": 19,
-            "name": "Sharp Surrogate",
+            "name": new GameText("Sharp_Surrogate"),
             "unlockedBy": 6,
             "x1": "79,157",
             "currency": 5,
             "baseCost": 10000,
             "costMultiplier": 1.2,
             "bonusPerLevel": 1,
-            "description": "Dollar, Credit, and Treasury bills are worth +{% more per POW 10 Sharp Notes you have, over at The Harp cavern. @ Total Bonus:$x"
+            "description": new GameText("Dollar,_Credit,_and_Treasury_bills_are_worth_+{%_more_per_POW_10_Sharp_Notes_you_have,_over_at_The_Harp_cavern._@_Total_Bonus:$x")
         }),
         new FountainUpgradeBase(40, <FountainUpgradeModel>{
             "group": 2,
             "index": 0,
-            "name": "Red Water",
+            "name": new GameText("Red_Water"),
             "unlockedBy": 6,
             "x1": "53,142",
             "currency": 8,
             "baseCost": 1000000000,
             "costMultiplier": 1.5,
             "bonusPerLevel": 3,
-            "description": "Unlock Red Water... well, it will in the future. Also, }x Currency Value, at least THAT'S here in the present!"
+            "description": new GameText("Unlock_Red_Water..._well,_it_will_in_the_future._Also,_}x_Currency_Value,_at_least_THAT'S_here_in_the_present!")
         }),
         new FountainUpgradeBase(41, <FountainUpgradeModel>{
             "group": 2,
             "index": 1,
-            "name": "Currency Booster III",
+            "name": new GameText("Currency_Booster_III"),
             "unlockedBy": 5,
             "x1": "154,209",
             "currency": 6,
             "baseCost": 10000000,
             "costMultiplier": 1.7,
             "bonusPerLevel": 30,
-            "description": "All currencies are worth +{% more."
+            "description": new GameText("All_currencies_are_worth_+{%_more.")
         }),
         new FountainUpgradeBase(42, <FountainUpgradeModel>{
             "group": 2,
             "index": 2,
-            "name": "Moolahleluja",
+            "name": new GameText("Moolahleluja"),
             "unlockedBy": 12,
             "x1": "390,151",
             "currency": 6,
             "baseCost": 5000,
             "costMultiplier": 1.4,
             "bonusPerLevel": 1,
-            "description": "You can now find Moolah Stacks. @ All moolah stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^"
+            "description": new GameText("You_can_now_find_Moolah_Stacks._@_All_moolah_stacks_you_find_have_a_base_value_of_$,_but_only_get_鉢(Total_Currency_Multi)_which_is:_@_^")
         }),
         new FountainUpgradeBase(43, <FountainUpgradeModel>{
             "group": 2,
             "index": 3,
-            "name": "Shillin Grillin",
+            "name": new GameText("Shillin_Grillin"),
             "unlockedBy": 8,
             "x1": "275,209",
             "currency": 7,
             "baseCost": 20000,
             "costMultiplier": 1.6,
             "bonusPerLevel": 1,
-            "description": "You can now find Shilling Stacks. @ All shilling stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^"
+            "description": new GameText("You_can_now_find_Shilling_Stacks._@_All_shilling_stacks_you_find_have_a_base_value_of_$,_but_only_get_鉢(Total_Currency_Multi)_which_is:_@_^")
         }),
         new FountainUpgradeBase(44, <FountainUpgradeModel>{
             "group": 2,
             "index": 4,
-            "name": "Rob Greane",
+            "name": new GameText("Rob_Greane"),
             "unlockedBy": 1,
             "x1": "95,230",
             "currency": 8,
             "baseCost": 100000,
             "costMultiplier": 1.8,
             "bonusPerLevel": 1,
-            "description": "You can now find Greane Stacks. @ All greane stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^"
+            "description": new GameText("You_can_now_find_Greane_Stacks._@_All_greane_stacks_you_find_have_a_base_value_of_$,_but_only_get_鉢(Total_Currency_Multi)_which_is:_@_^")
         }),
         new FountainUpgradeBase(45, <FountainUpgradeModel>{
             "group": 2,
             "index": 5,
-            "name": "Stackin' Shillin",
+            "name": new GameText("Stackin'_Shillin"),
             "unlockedBy": 3,
             "x1": "217,225",
             "currency": 6,
             "baseCost": 50000,
             "costMultiplier": 1.3,
             "bonusPerLevel": 1,
-            "description": "Shilling Stacks are worth }x more."
+            "description": new GameText("Shilling_Stacks_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(46, <FountainUpgradeModel>{
             "group": 2,
             "index": 6,
-            "name": "Stackin' Gbacks",
+            "name": new GameText("Stackin'_Gbacks"),
             "unlockedBy": 4,
             "x1": "33,199",
             "currency": 7,
             "baseCost": 200000,
             "costMultiplier": 1.5,
             "bonusPerLevel": 1,
-            "description": "Greane Stacks are worth }x more."
+            "description": new GameText("Greane_Stacks_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(47, <FountainUpgradeModel>{
             "group": 2,
             "index": 7,
-            "name": "Stackin' Funds",
+            "name": new GameText("Stackin'_Funds"),
             "unlockedBy": 19,
             "x1": "121,142",
             "currency": 8,
             "baseCost": 1000000,
             "costMultiplier": 1.7,
             "bonusPerLevel": 1,
-            "description": "Oldmoney Stacks are worth }x more."
+            "description": new GameText("Oldmoney_Stacks_are_worth_}x_more.")
         }),
         new FountainUpgradeBase(48, <FountainUpgradeModel>{
             "group": 2,
             "index": 8,
-            "name": "Luck fo' REAL",
+            "name": new GameText("Luck_fo'_REAL"),
             "unlockedBy": 2,
             "x1": "333,181",
             "currency": 6,
             "baseCost": 10000,
             "costMultiplier": 1.5,
             "bonusPerLevel": 1,
-            "description": "All currencies collected have a 1 in $ of being LUCKY, multiplying the value of that currency type forever! @ Each additional one is 4x rarer"
+            "description": new GameText("All_currencies_collected_have_a_1_in_$_of_being_LUCKY,_multiplying_the_value_of_that_currency_type_forever!_@_Each_additional_one_is_4x_rarer")
         }),
         new FountainUpgradeBase(49, <FountainUpgradeModel>{
             "group": 2,
             "index": 9,
-            "name": "Skilluck",
+            "name": new GameText("Skilluck"),
             "unlockedBy": 11,
             "x1": "364,64",
             "currency": 8,
             "baseCost": 350000,
             "costMultiplier": 1.9,
             "bonusPerLevel": 1,
-            "description": "Boosts bonus of each LUCKY coin to +$%. @ Also, you can see how many LUCKY coins of each type you have from the number of dots above them."
+            "description": new GameText("Boosts_bonus_of_each_LUCKY_coin_to_+$%._@_Also,_you_can_see_how_many_LUCKY_coins_of_each_type_you_have_from_the_number_of_dots_above_them.")
         }),
         new FountainUpgradeBase(50, <FountainUpgradeModel>{
             "group": 2,
             "index": 10,
-            "name": "Lucky Ducky",
+            "name": new GameText("Lucky_Ducky"),
             "unlockedBy": 11,
             "x1": "247,127",
             "currency": 8,
             "baseCost": 100000,
             "costMultiplier": 1.7,
             "bonusPerLevel": 1,
-            "description": "Boost Rubber Ducky chance and LUCKY coin chance by +{%"
+            "description": new GameText("Boost_Rubber_Ducky_chance_and_LUCKY_coin_chance_by_+{%")
         }),
         new FountainUpgradeBase(51, <FountainUpgradeModel>{
             "group": 2,
             "index": 11,
-            "name": "Ducktactular",
+            "name": new GameText("Ducktactular"),
             "unlockedBy": 8,
             "x1": "309,106",
             "currency": 7,
             "baseCost": 10000,
             "costMultiplier": 1.5,
             "bonusPerLevel": 1,
-            "description": "Your Rubber Duckies each boost the value of all coins you find by }x. @ Total Ducky Bonus: $x"
+            "description": new GameText("Your_Rubber_Duckies_each_boost_the_value_of_all_coins_you_find_by_}x._@_Total_Ducky_Bonus:_$x")
         }),
         new FountainUpgradeBase(52, <FountainUpgradeModel>{
             "group": 2,
             "index": 12,
-            "name": "Rubber Ducky",
+            "name": new GameText("Rubber_Ducky"),
             "unlockedBy": -1,
             "x1": "447,117",
             "currency": 5,
             "baseCost": 10000000,
             "costMultiplier": 10,
             "bonusPerLevel": 5,
-            "description": "Adds a new fountain bar, which when filled has a 1 in $ chance of giving +1 Rubber Ducky stack."
+            "description": new GameText("Adds_a_new_fountain_bar,_which_when_filled_has_a_1_in_$_chance_of_giving_+1_Rubber_Ducky_stack.")
         }),
         new FountainUpgradeBase(53, <FountainUpgradeModel>{
             "group": 2,
             "index": 13,
-            "name": "Wisdom Boost",
+            "name": new GameText("Wisdom_Boost"),
             "unlockedBy": 18,
             "x1": "640,136",
             "currency": 7,
             "baseCost": 10000,
             "costMultiplier": 50,
             "bonusPerLevel": 1,
-            "description": "All Wisdom Monument bonuses are }x larger."
+            "description": new GameText("All_Wisdom_Monument_bonuses_are_}x_larger.")
         }),
         new FountainUpgradeBase(54, <FountainUpgradeModel>{
             "group": 2,
             "index": 14,
-            "name": "Minaus Costs",
+            "name": new GameText("Minaus_Costs"),
             "unlockedBy": 12,
             "x1": "505,82",
             "currency": 6,
             "baseCost": 15000,
             "costMultiplier": 8.5,
             "bonusPerLevel": 1,
-            "description": "Minau the Villager's upgrades all are }x cheaper than before"
+            "description": new GameText("Minau_the_Villager's_upgrades_all_are_}x_cheaper_than_before")
         }),
         new FountainUpgradeBase(55, <FountainUpgradeModel>{
             "group": 2,
             "index": 15,
-            "name": "Enchanterest",
+            "name": new GameText("Enchanterest"),
             "unlockedBy": 17,
             "x1": "685,74",
             "currency": 7,
             "baseCost": 25000,
             "costMultiplier": 4,
             "bonusPerLevel": 1,
-            "description": "Your Enchant chance over at The Jar cavern is }x larger than before"
+            "description": new GameText("Your_Enchant_chance_over_at_The_Jar_cavern_is_}x_larger_than_before")
         }),
         new FountainUpgradeBase(56, <FountainUpgradeModel>{
             "group": 2,
             "index": 16,
-            "name": "Pen N Paper",
+            "name": new GameText("Pen_N_Paper"),
             "unlockedBy": 14,
             "x1": "565,94",
             "currency": 6,
             "baseCost": 50000,
             "costMultiplier": 20,
             "bonusPerLevel": 1,
-            "description": "Boosts Research EXP gain by }x"
+            "description": new GameText("Boosts_Research_EXP_gain_by_}x")
         }),
         new FountainUpgradeBase(57, <FountainUpgradeModel>{
             "group": 2,
             "index": 17,
-            "name": "Cook Maxxing",
+            "name": new GameText("Cook_Maxxing"),
             "unlockedBy": 16,
             "x1": "623,61",
             "currency": 8,
             "baseCost": 100000,
             "costMultiplier": 6.2,
             "bonusPerLevel": 1,
-            "description": "Boosts Cooking Mastery EXP gain by }x. Note that Cooking Mastery is unlocked at Rift 61."
+            "description": new GameText("Boosts_Cooking_Mastery_EXP_gain_by_}x._Note_that_Cooking_Mastery_is_unlocked_at_Rift_61.")
         }),
         new FountainUpgradeBase(58, <FountainUpgradeModel>{
             "group": 2,
             "index": 18,
-            "name": "Bubba Forever",
+            "name": new GameText("Bubba_Forever"),
             "unlockedBy": 15,
             "x1": "706,133",
             "currency": 7,
             "baseCost": 250000,
             "costMultiplier": 5.4,
             "bonusPerLevel": 2,
-            "description": "Permanently boost Meat Slice Production rate at Bubba the Seal by }x"
+            "description": new GameText("Permanently_boost_Meat_Slice_Production_rate_at_Bubba_the_Seal_by_}x")
         }),
         new FountainUpgradeBase(59, <FountainUpgradeModel>{
             "group": 2,
             "index": 19,
-            "name": "Rupie Monie",
+            "name": new GameText("Rupie_Monie"),
             "unlockedBy": 1,
             "x1": "185,149",
             "currency": 7,
             "baseCost": 1000000,
             "costMultiplier": 2.5,
             "bonusPerLevel": 1,
-            "description": "Moolah, Shilling, and Greane stacks are worth +{% more per POW 10 basic Red Rupie you have, over at The Jar cavern."
+            "description": new GameText("Moolah,_Shilling,_and_Greane_stacks_are_worth_+{%_more_per_POW_10_basic_Red_Rupie_you_have,_over_at_The_Jar_cavern.")
         })    
 ]
 }

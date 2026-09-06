@@ -1,8 +1,9 @@
+import { GameText } from './gameText';
+import { ScalingModel } from './scalingModel';
+
 export interface ArcadeBonusModel {
-    effect: string,
-    x1: number,
-    x2: number,
-    func: string,
-    type: string,
-    lvlUpText: string
+    effect: GameText,
+    scaling?: ScalingModel,
+    type: GameText,
+    lvlUpText: GameText
 }

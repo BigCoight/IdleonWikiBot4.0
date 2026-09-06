@@ -1,6 +1,6 @@
 # CookingR
 
-11 rules, rewritten from the game bundle.
+17 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -9,14 +9,20 @@
 - [CookingFIRE](#cookingfire)
 - [CookingFireREQ](#cookingfirereq)
 - [CookingFireREQlv](#cookingfirereqlv)
+- [CookingFireREQlvMULTI](#cookingfirereqlvmulti)
 - [CookingLUCK](#cookingluck)
 - [CookingMealBonusMultioo](#cookingmealbonusmultioo)
+- [CookingMealMaxLVlol](#cookingmealmaxlvlol)
+- [CookingMenuMealCosts](#cookingmenumealcosts)
+- [CookingNewKitchenCoinCost](#cookingnewkitchencoincost)
+- [CookingNewRecipeOdds](#cookingnewrecipeodds)
 - [CookingReqToCook](#cookingreqtocook)
 - [CookingSPEED](#cookingspeed)
 - [CookingUpgSpiceCostQty](#cookingupgspicecostqty)
 - [CookingUpgSpiceCostType](#cookingupgspicecosttype)
 - [PossibleRecipes](#possiblerecipes)
 - [PossibleRecipes2](#possiblerecipes2)
+- [RibbonsMaxLV](#ribbonsmaxlv)
 
 ---
 
@@ -96,6 +102,12 @@ return cache.DNSM.CookinPossibleRecpsDN2
 
 **Engine residue:** `post-increment`, `uncounted-loop`
 
+### CookingFireREQlvMULTI
+
+```python
+3
+```
+
 ### CookingLUCK
 
 **Inputs:** `t`
@@ -121,6 +133,69 @@ return cache.DNSM.CookinPossibleRecpsDN2
 ```
 
 **Uses:** `Breeding`, `Companions`, `MainframeBonus`, `Summoning`  
+
+### CookingMealMaxLVlol
+
+```python
+round(
+    30
+    + Sailing("ArtifactBonus", 17, 0)
+    + 10 * Ninja("EmporiumBonus", 20, 0)
+    + (
+        10
+        * Ninja("EmporiumBonus", 21, 0) + 30
+        * Spelunk("DoWeHaveLoreN1", 5, 0)
+    )
+    + min(20, Summoning("GrimoireUpgBonus", 26, 0))
+)
+```
+
+**Uses:** `Ninja`, `Sailing`, `Spelunk`, `Summoning`  
+
+### CookingMenuMealCosts
+
+**Inputs:** `t`
+
+```python
+Meals_entry = save.Meals[0][floor(t)]
+return max(0.001, 1 / max(1, 5 * Companions(162 = Wickerlight Spirit)))
+  * pow(10, 22 * floor((Meals_entry + 1000) / 1111))
+    * (1 / min(5, max(1, 1 + 10 * AchieveStatus(233 = Best Plate) / 100)))
+    * max(0.001, pow(max(0.58, 0.8
+      - 0.22 * Dreamstuff("CloudBonus", 33)), min(save.OptionsListAccount[193], save.Dream[11])))
+      * (10 + (Meals_entry + pow(Meals_entry, 2)))
+      * pow(1.2 + 0.05 * Meals_entry, Meals_entry)
+      * pow(1 + 0.4 * floor((Meals_entry
+      + 1000) / 1111), Meals_entry)
+```
+
+**Uses:** `AchieveStatus`, `Companions`, `Dreamstuff`  
+**Reads:** `Dream`, `Meals`, `OptionsListAccount`  
+
+### CookingNewKitchenCoinCost
+
+**Inputs:** `t`
+
+```python
+if t == 1 then 8200000 else if t == 2 then 75000000 else if t == 3 then 400000000 else if t == 4 then 8000000000 else if t == 5 then 50000000000 else if t == 6 then 2130000000000 else if t == 7 then 60000000000000 else if t == 8 then 2000000000000000 else 100000000000000000
+```
+
+### CookingNewRecipeOdds
+
+**Inputs:** `t`, `i`
+
+```python
+if save.Meals[0][floor(save.PixelHelperActor[21].ActorEvents_510._GenINFO[69][floor(t)])] <= 0
+    then CustomLists.RANDOlist[50 = CookingR][floor(t)]
+    * CookingR("CookingLUCK", i, 0)
+    * pow(1.5, CookingR("CookingFireREQlv", i, 0))
+    else CustomLists.RANDOlist[50 = CookingR][floor(t)]
+```
+
+**Uses:** `CookingR`  
+**Reads:** `CustomLists`, `Meals`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
 
 ### CookingReqToCook
 
@@ -318,3 +393,9 @@ return 0
 **Reads:** `Cooking`, `CustomLists`, `DNSM`, `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`, `uncounted-loop`
+
+### RibbonsMaxLV
+
+```python
+25
+```

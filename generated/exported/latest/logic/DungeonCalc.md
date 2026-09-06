@@ -1,6 +1,6 @@
 # DungeonCalc
 
-18 rules, rewritten from the game bundle.
+21 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -11,9 +11,12 @@
 - [DungeonCredit_Bonus](#dungeoncredit_bonus)
 - [DungeonCredit_Bonus2](#dungeoncredit_bonus2)
 - [DungeonKeychainFrag_Bonus](#dungeonkeychainfrag_bonus)
+- [DungeonScoreAdd](#dungeonscoreadd)
+- [DungeonScoreDivide](#dungeonscoredivide)
 - [DungShop_WepMaxLV](#dungshop_wepmaxlv)
 - [Enhance_DRcost](#enhance_drcost)
 - [EquipRarityUPchance](#equiprarityupchance)
+- [mafdistance](#mafdistance)
 - [NpcShopCost](#npcshopcost)
 - [PassiveStatCost](#passivestatcost)
 - [PassiveStatCost2](#passivestatcost2)
@@ -232,6 +235,32 @@ max(
 
 **Follows on to:** [DungeonPassesUsedAtOnce](DungeonStat.md#dungeonpassesusedatonce)
 
+### DungeonScoreAdd
+
+**Inputs:** `t`
+
+```python
+save.PixelHelperActor[9].ActorEvents_498._GenINFO[54] = round(save.PixelHelperActor[9].ActorEvents_498._GenINFO[54]
+  + t)
+```
+
+**Reads:** `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
+
+### DungeonScoreDivide
+
+**Inputs:** `t`
+
+```python
+save.PixelHelperActor[9].ActorEvents_498._GenINFO[54] = ceil(save.PixelHelperActor[9].ActorEvents_498._GenINFO[54]
+  / max(t, 0.01))
+```
+
+**Reads:** `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
+
 ### DungShop_WepMaxLV
 
 ```python
@@ -264,6 +293,14 @@ if t < 4 then 0.35
 ```
 
 **Reads:** `DNSM`  
+
+### mafdistance
+
+**Inputs:** `t`
+
+```python
+if t == 0 then 2300 else if t == 1 then 1965 else if t == 3 then 1440 else if t == 2 then 1100 else if t == 4 then 650 else 1
+```
 
 ### NpcShopCost
 
@@ -443,6 +480,8 @@ round(15 * max(1, DungeonStat("sellPrice")))
 
 **Uses:** `DungeonStat`  
 
+**Follows on to:** [sellPrice](DungeonStat.md#sellprice)
+
 ### Sellprice_Equipment
 
 **Inputs:** `t`
@@ -453,6 +492,8 @@ round(10 * pow(t + 1, 1.5) * max(1, DungeonStat("sellPrice")))
 
 **Uses:** `DungeonStat`  
 
+**Follows on to:** [sellPrice](DungeonStat.md#sellprice)
+
 ### Sellprice_Weapon
 
 **Inputs:** `t`
@@ -462,6 +503,8 @@ round((10 + 2 * (t + 1)) * max(1, DungeonStat("sellPrice")))
 ```
 
 **Uses:** `DungeonStat`  
+
+**Follows on to:** [sellPrice](DungeonStat.md#sellprice)
 
 ### TraitBonus
 

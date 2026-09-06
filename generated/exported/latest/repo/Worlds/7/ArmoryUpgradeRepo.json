@@ -159,7 +159,7 @@
     "name": "Hyperion Outpost PTS",
     "baseCost": 1,
     "costScaling": 1.65,
-    "x1": 2,
+    "x1": 4,
     "maxLevel": 999999,
     "value": 1,
     "unlockRequirement": 80,

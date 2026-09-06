@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface ShinyBonusModel {
     index: number,
-    description: string,
+    description: GameText,
     perLevel: number
 }

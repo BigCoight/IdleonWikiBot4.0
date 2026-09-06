@@ -1,0 +1,13 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Quest Name}}
+{{patchnote/bold|Wavey Wayne2|0}}
+{{patchnote|Npc| |Wavey Wayne|1}}
+{{patchnote|Dialogue index| |2|1}}
+{{patchnote|Internal name| |Wavey_Wayne1|1}}
+{{patchnote|Difficulty| |5|1}}
+|}
+
+</div></div>

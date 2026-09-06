@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { SummonUpgradeModel } from '../model/summonUpgradeModel';
 
 export class SummonUpgradeBase { constructor(public index: number, public data: SummonUpgradeModel) { } }
@@ -10,1067 +11,1067 @@ export const initSummonUpgradeRepo = () => {
             "screenX": 427,
             "screenY": 171,
             "colour": 0,
-            "name": "White Essence Champ",
+            "name": new GameText("White_Essence_Champ"),
             "cost": 10,
             "costExponent": 1.12,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": -1,
-            "bonus": "+{% White Essence generated per hour for each win across all colours. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_White_Essence_generated_per_hour_for_each_win_across_all_colours._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(1, <SummonUpgradeModel>{
             "screenX": 374,
             "screenY": 158,
             "colour": 0,
-            "name": "Unit Health",
+            "name": new GameText("Unit_Health"),
             "cost": 10,
             "costExponent": 1.3,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 0,
-            "bonus": "Increases the HP of all summoned units in competition by +{"
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{")
         }),
         new SummonUpgradeBase(2, <SummonUpgradeModel>{
             "screenX": 479,
             "screenY": 145,
             "colour": 0,
-            "name": "Familiar",
+            "name": new GameText("Familiar"),
             "cost": 100,
             "costExponent": 10,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 25,
             "idReq": 0,
-            "bonus": "Summons a slime familiar to chill in your sanctuary, generating 10 Summoning EXP every hour. @ Cost resets in"
+            "bonus": new GameText("Summons_a_slime_familiar_to_chill_in_your_sanctuary,_generating_10_Summoning_EXP_every_hour._@_Cost_resets_in_|")
         }),
         new SummonUpgradeBase(3, <SummonUpgradeModel>{
             "screenX": 391,
             "screenY": 113,
             "colour": 0,
-            "name": "Unit Damage",
+            "name": new GameText("Unit_Damage"),
             "cost": 20,
             "costExponent": 1.35,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 1,
-            "bonus": "Increases the DMG of all summoned units in competition by +{"
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{")
         }),
         new SummonUpgradeBase(4, <SummonUpgradeModel>{
             "screenX": 389,
             "screenY": 59,
             "colour": 0,
-            "name": "Green Summoning",
+            "name": new GameText("Green_Summoning"),
             "cost": 4000,
             "costExponent": 1.2,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 3,
-            "bonus": "Unlocks the Green Summoning Stone, and begins generating Green Essence. @ Also, +{% Green Essence per hour"
+            "bonus": new GameText("Unlocks_the_Green_Summoning_Stone,_and_begins_generating_Green_Essence._@_Also,_+{%_Green_Essence_per_hour")
         }),
         new SummonUpgradeBase(5, <SummonUpgradeModel>{
             "screenX": 449,
             "screenY": 80,
             "colour": 0,
-            "name": "Mana Generation",
+            "name": new GameText("Mana_Generation"),
             "cost": 40,
             "costExponent": 1.35,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 3,
-            "bonus": "During competition, mana generation is +{% higher than normal."
+            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal.")
         }),
         new SummonUpgradeBase(6, <SummonUpgradeModel>{
             "screenX": 536,
             "screenY": 126,
             "colour": 0,
-            "name": "Familiar Merging",
+            "name": new GameText("Familiar_Merging"),
             "cost": 2500,
             "costExponent": 1.2,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 9,
-            "bonus": "3 Slime Familiars merge into a Vrumbi Familiar which gives 4x Summoning Exp. 4 Vrumbies then merge and give 5x exp. This repeats many times."
+            "bonus": new GameText("3_Slime_Familiars_merge_into_a_Vrumbi_Familiar_which_gives_4x_Summoning_Exp._4_Vrumbies_then_merge_and_give_5x_exp._This_repeats_many_times.")
         }),
         new SummonUpgradeBase(7, <SummonUpgradeModel>{
             "screenX": 499,
             "screenY": 58,
             "colour": 0,
-            "name": "Dodge Roll",
+            "name": new GameText("Dodge_Roll"),
             "cost": 80,
             "costExponent": 1.3,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 5,
-            "bonus": "All your units get a +{% chance to dodge damage when colliding with an enemy"
+            "bonus": new GameText("All_your_units_get_a_+{%_chance_to_dodge_damage_when_colliding_with_an_enemy")
         }),
         new SummonUpgradeBase(8, <SummonUpgradeModel>{
             "screenX": 554,
             "screenY": 66,
             "colour": 0,
-            "name": "Multi-Number Cards",
+            "name": new GameText("Multi-Number_Cards"),
             "cost": 7500,
             "costExponent": 1.5,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 7,
-            "bonus": "There's a chance cards can played multiple times, indicated by the number in the top-left corner. These cards also come with a smaller cost!"
+            "bonus": new GameText("There's_a_chance_cards_can_played_multiple_times,_indicated_by_the_number_in_the_top-left_corner._These_cards_also_come_with_a_smaller_cost!")
         }),
         new SummonUpgradeBase(9, <SummonUpgradeModel>{
             "screenX": 356,
             "screenY": 226,
             "colour": 1,
-            "name": "Vrumbi",
+            "name": new GameText("Vrumbi"),
             "cost": 10,
             "costExponent": 7.5,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 10,
             "idReq": 4,
-            "bonus": "7% chance to draw a Vrumbi during competition. They have 1.5x SPD, 2.0x DMG, and +{% Dodge Chance"
+            "bonus": new GameText("7%_chance_to_draw_a_Vrumbi_during_competition._They_have_1.5x_SPD,_2.0x_DMG,_and_+{%_Dodge_Chance")
         }),
         new SummonUpgradeBase(10, <SummonUpgradeModel>{
             "screenX": 301,
             "screenY": 209,
             "colour": 1,
-            "name": "Unit Wellness",
+            "name": new GameText("Unit_Wellness"),
             "cost": 25,
             "costExponent": 1.3,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 9,
-            "bonus": "Increases the HP of all summoned units in competition by +{"
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{")
         }),
         new SummonUpgradeBase(11, <SummonUpgradeModel>{
             "screenX": 306,
             "screenY": 154,
             "colour": 1,
-            "name": "Green Essence Victor",
+            "name": new GameText("Green_Essence_Victor"),
             "cost": 50,
             "costExponent": 1.12,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 10,
-            "bonus": "+{% Green Essence generated per hour for each Green circuit win. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Green_Essence_generated_per_hour_for_each_Green_circuit_win._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(12, <SummonUpgradeModel>{
             "screenX": 252,
             "screenY": 137,
             "colour": 1,
-            "name": "Powerful Units",
+            "name": new GameText("Powerful_Units"),
             "cost": 70,
             "costExponent": 1.35,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 11,
-            "bonus": "Increases the DMG of all summoned units in competition by +{"
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{")
         }),
         new SummonUpgradeBase(13, <SummonUpgradeModel>{
             "screenX": 274,
             "screenY": 86,
             "colour": 1,
-            "name": "Yellow Summoning",
+            "name": new GameText("Yellow_Summoning"),
             "cost": 15000,
             "costExponent": 1.2,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 12,
-            "bonus": "Unlocks the Yellow Summoning Stone, and begins generating Yellow Essence. @ Also, +{% Yellow Essence per hour"
+            "bonus": new GameText("Unlocks_the_Yellow_Summoning_Stone,_and_begins_generating_Yellow_Essence._@_Also,_+{%_Yellow_Essence_per_hour")
         }),
         new SummonUpgradeBase(14, <SummonUpgradeModel>{
             "screenX": 200,
             "screenY": 152,
             "colour": 1,
-            "name": "Mana Overflow",
+            "name": new GameText("Mana_Overflow"),
             "cost": 4000,
             "costExponent": 1.5,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 12,
-            "bonus": "During competition, when your mana pool is full, expand max mana by 1.5x and boost mana generation by +15%"
+            "bonus": new GameText("During_competition,_when_your_mana_pool_is_full,_expand_max_mana_by_1.5x_and_boost_mana_generation_by_+15%")
         }),
         new SummonUpgradeBase(15, <SummonUpgradeModel>{
             "screenX": 215,
             "screenY": 94,
             "colour": 1,
-            "name": "Spiked Placement",
+            "name": new GameText("Spiked_Placement"),
             "cost": 250,
             "costExponent": 1.4,
             "bonusQuantity": 4,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 12,
-            "bonus": "When summoning any unit, deal { damage to all enemies within 100 pixels of where you click... You don't have to click in your spawn!"
+            "bonus": new GameText("When_summoning_any_unit,_deal_{_damage_to_all_enemies_within_100_pixels_of_where_you_click..._You_don't_have_to_click_in_your_spawn!")
         }),
         new SummonUpgradeBase(16, <SummonUpgradeModel>{
             "screenX": 169,
             "screenY": 62,
             "colour": 1,
-            "name": "Starting Mana frfr",
+            "name": new GameText("Starting_Mana_frfr"),
             "cost": 750,
             "costExponent": 1.6,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 15,
-            "bonus": "Start each competition with +{ more mana"
+            "bonus": new GameText("Start_each_competition_with_+{_more_mana")
         }),
         new SummonUpgradeBase(17, <SummonUpgradeModel>{
             "screenX": 509,
             "screenY": 201,
             "colour": 2,
-            "name": "Bloomy",
+            "name": new GameText("Bloomy"),
             "cost": 20,
             "costExponent": 25,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 10,
             "idReq": 13,
-            "bonus": "4% chance to draw a Bloomy during competition. They sit in the backline and give +{% Mana Generation while alive."
+            "bonus": new GameText("4%_chance_to_draw_a_Bloomy_during_competition._They_sit_in_the_backline_and_give_+{%_Mana_Generation_while_alive.")
         }),
         new SummonUpgradeBase(18, <SummonUpgradeModel>{
             "screenX": 566,
             "screenY": 188,
             "colour": 2,
-            "name": "Yellow Essence Winnin'",
+            "name": new GameText("Yellow_Essence_Winnin'"),
             "cost": 50,
             "costExponent": 1.12,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 17,
-            "bonus": "+{% Yellow Essence generated per hour for each Yellow circuit win. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Yellow_Essence_generated_per_hour_for_each_Yellow_circuit_win._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(19, <SummonUpgradeModel>{
             "screenX": 622,
             "screenY": 159,
             "colour": 2,
-            "name": "Luck of the Draw",
+            "name": new GameText("Luck_of_the_Draw"),
             "cost": 130,
             "costExponent": 3,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 10,
             "idReq": 18,
-            "bonus": "All special units are >x more likely to be drawn instead of slime."
+            "bonus": new GameText("All_special_units_are_>x_more_likely_to_be_drawn_instead_of_slime.")
         }),
         new SummonUpgradeBase(20, <SummonUpgradeModel>{
             "screenX": 607,
             "screenY": 106,
             "colour": 2,
-            "name": "Unit Constitution",
+            "name": new GameText("Unit_Constitution"),
             "cost": 250,
             "costExponent": 1.3,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 19,
-            "bonus": "Increases the HP of all summoned units in competition by +{%"
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{%")
         }),
         new SummonUpgradeBase(21, <SummonUpgradeModel>{
             "screenX": 661,
             "screenY": 70,
             "colour": 2,
-            "name": "Stronger Units",
+            "name": new GameText("Stronger_Units"),
             "cost": 525,
             "costExponent": 1.35,
             "bonusQuantity": 4,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 20,
-            "bonus": "Increases the DMG of all summoned units in competition by +{"
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{")
         }),
         new SummonUpgradeBase(22, <SummonUpgradeModel>{
             "screenX": 714,
             "screenY": 89,
             "colour": 2,
-            "name": "Slime Cellsplit",
+            "name": new GameText("Slime_Cellsplit"),
             "cost": 900,
             "costExponent": 1.15,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 21,
-            "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!"
+            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!")
         }),
         new SummonUpgradeBase(23, <SummonUpgradeModel>{
             "screenX": 747,
             "screenY": 137,
             "colour": 2,
-            "name": "Blue Summoning",
+            "name": new GameText("Blue_Summoning"),
             "cost": 50000,
             "costExponent": 1.2,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 22,
-            "bonus": "Unlocks the Blue Summoning Stone, and begins generating Blue Essence. @ Also, +{% Blue Essence per hour"
+            "bonus": new GameText("Unlocks_the_Blue_Summoning_Stone,_and_begins_generating_Blue_Essence._@_Also,_+{%_Blue_Essence_per_hour")
         }),
         new SummonUpgradeBase(24, <SummonUpgradeModel>{
             "screenX": 769,
             "screenY": 78,
             "colour": 2,
-            "name": "Re-Draw",
+            "name": new GameText("Re-Draw"),
             "cost": 2000,
             "costExponent": 5,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 3,
             "idReq": 22,
-            "bonus": "Unlocks the Re-Draw button, allowing you to instantly redraw all your cards for a cost... but you get the first { for free!"
+            "bonus": new GameText("Unlocks_the_Re-Draw_button,_allowing_you_to_instantly_redraw_all_your_cards_for_a_cost..._but_you_get_the_first_{_for_free!")
         }),
         new SummonUpgradeBase(25, <SummonUpgradeModel>{
             "screenX": 826,
             "screenY": 88,
             "colour": 2,
-            "name": "Another Slot",
+            "name": new GameText("Another_Slot"),
             "cost": 10000,
             "costExponent": 1.5,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 24,
-            "bonus": "Adds +1 Card Slot, letting you hold more cards at once!"
+            "bonus": new GameText("Adds_+1_Card_Slot,_letting_you_hold_more_cards_at_once!")
         }),
         new SummonUpgradeBase(26, <SummonUpgradeModel>{
             "screenX": 367,
             "screenY": 295,
             "colour": 3,
-            "name": "Tonka",
+            "name": new GameText("Tonka"),
             "cost": 30,
             "costExponent": 1.85,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 20,
             "idReq": 23,
-            "bonus": "5% chance to draw a Tonka during competition. They have 0.75x SPD, 0.75x DMG, and 8.0x HP. Your upgrades here boost its HP by a further +{%."
+            "bonus": new GameText("5%_chance_to_draw_a_Tonka_during_competition._They_have_0.75x_SPD,_0.75x_DMG,_and_8.0x_HP._Your_upgrades_here_boost_its_HP_by_a_further_+{%.")
         }),
         new SummonUpgradeBase(27, <SummonUpgradeModel>{
             "screenX": 312,
             "screenY": 285,
             "colour": 3,
-            "name": "Blue Essence Ballin'",
+            "name": new GameText("Blue_Essence_Ballin'"),
             "cost": 70,
             "costExponent": 1.12,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 26,
-            "bonus": "+{% Blue Essence generated per hour for each Blue circuit win. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Blue_Essence_generated_per_hour_for_each_Blue_circuit_win._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(28, <SummonUpgradeModel>{
             "screenX": 258,
             "screenY": 300,
             "colour": 3,
-            "name": "Slime Mitosis",
+            "name": new GameText("Slime_Mitosis"),
             "cost": 200,
             "costExponent": 1.5,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 27,
-            "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!"
+            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!")
         }),
         new SummonUpgradeBase(29, <SummonUpgradeModel>{
             "screenX": 207,
             "screenY": 275,
             "colour": 3,
-            "name": "Manaranarr",
+            "name": new GameText("Manaranarr"),
             "cost": 450,
             "costExponent": 1.5,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 28,
-            "bonus": "During competition, mana generation is +{% higher than normal."
+            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal.")
         }),
         new SummonUpgradeBase(30, <SummonUpgradeModel>{
             "screenX": 220,
             "screenY": 224,
             "colour": 3,
-            "name": "Blue Knowledge",
+            "name": new GameText("Blue_Knowledge"),
             "cost": 750,
             "costExponent": 1.15,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 29,
-            "bonus": "+{% Blue Essence generation per Summoning LV you have. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Blue_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(31, <SummonUpgradeModel>{
             "screenX": 168,
             "screenY": 214,
             "colour": 3,
-            "name": "Beefier Units",
+            "name": new GameText("Beefier_Units"),
             "cost": 1500,
             "costExponent": 1.35,
             "bonusQuantity": 6,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 30,
-            "bonus": "Increases the DMG of all summoned units in competition by +{"
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{")
         }),
         new SummonUpgradeBase(32, <SummonUpgradeModel>{
             "screenX": 117,
             "screenY": 183,
             "colour": 3,
-            "name": "Jeweled Cards",
+            "name": new GameText("Jeweled_Cards"),
             "cost": 6000,
             "costExponent": 170,
             "bonusQuantity": 6,
             "summonLevelReq": 0,
             "maxLevel": 3,
             "idReq": 31,
-            "bonus": "{% chance to draw a Jeweled variant of any card, which costs 2x Mana but spawns 4x Units!"
+            "bonus": new GameText("{%_chance_to_draw_a_Jeweled_variant_of_any_card,_which_costs_2x_Mana_but_spawns_4x_Units!")
         }),
         new SummonUpgradeBase(33, <SummonUpgradeModel>{
             "screenX": 62,
             "screenY": 208,
             "colour": 3,
-            "name": "Purple Summoning",
+            "name": new GameText("Purple_Summoning"),
             "cost": 250000,
             "costExponent": 1.2,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 32,
-            "bonus": "Unlocks the Purple Summoning Stone, and begins generating Purple Essence. @ Also, +{% Purple Essence per hour"
+            "bonus": new GameText("Unlocks_the_Purple_Summoning_Stone,_and_begins_generating_Purple_Essence._@_Also,_+{%_Purple_Essence_per_hour")
         }),
         new SummonUpgradeBase(34, <SummonUpgradeModel>{
             "screenX": 78,
             "screenY": 129,
             "colour": 3,
-            "name": "Another Slot",
+            "name": new GameText("Another_Slot"),
             "cost": 15000,
             "costExponent": 1.5,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 32,
-            "bonus": "Adds +1 Card Slot! Or as an AI might say, this upgrade further substantiates the incremental improvement to the quantity of cards you hold by 1"
+            "bonus": new GameText("Adds_+1_Card_Slot!_Or_as_an_AI_might_say,_this_upgrade_further_substantiates_the_incremental_improvement_to_the_quantity_of_cards_you_hold_by_1")
         }),
         new SummonUpgradeBase(35, <SummonUpgradeModel>{
             "screenX": 58,
             "screenY": 77,
             "colour": 3,
-            "name": "Unit Ache Pea",
+            "name": new GameText("Unit_Ache_Pea"),
             "cost": 5000,
             "costExponent": 1.3,
             "bonusQuantity": 9,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 34,
-            "bonus": "Increases the HP of all summoned units in competition by +{"
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{")
         }),
         new SummonUpgradeBase(36, <SummonUpgradeModel>{
             "screenX": 530,
             "screenY": 263,
             "colour": 4,
-            "name": "Regalis",
+            "name": new GameText("Regalis"),
             "cost": 50,
             "costExponent": 1.7,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 33,
-            "bonus": "3% chance to draw a Regalis during competition. They spawn a Slime Unit every 1 sec. Upgrading this boosts slime unit spawn rate by +{%"
+            "bonus": new GameText("3%_chance_to_draw_a_Regalis_during_competition._They_spawn_a_Slime_Unit_every_1_sec._Upgrading_this_boosts_slime_unit_spawn_rate_by_+{%")
         }),
         new SummonUpgradeBase(37, <SummonUpgradeModel>{
             "screenX": 588,
             "screenY": 238,
             "colour": 4,
-            "name": "Unit Hitpoints",
+            "name": new GameText("Unit_Hitpoints"),
             "cost": 100,
             "costExponent": 1.25,
             "bonusQuantity": 13,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 36,
-            "bonus": "Increases the HP of all summoned units in competition by +{"
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{")
         }),
         new SummonUpgradeBase(38, <SummonUpgradeModel>{
             "screenX": 644,
             "screenY": 228,
             "colour": 4,
-            "name": "Purp Essence Pumpin'",
+            "name": new GameText("Purp_Essence_Pumpin'"),
             "cost": 250,
             "costExponent": 1.12,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 37,
-            "bonus": "+{% Purple Essence generated per hour for each Purple circuit win. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Purple_Essence_generated_per_hour_for_each_Purple_circuit_win._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(39, <SummonUpgradeModel>{
             "screenX": 693,
             "screenY": 256,
             "colour": 4,
-            "name": "Familiar Skipping",
+            "name": new GameText("Familiar_Skipping"),
             "cost": 600,
             "costExponent": 1.25,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 100,
             "idReq": 38,
-            "bonus": "When summoning a Slime Familiar, there's a 1 in 8 to get a Vrumbi instead of Slime, and 1 in 50 to get a Bloomy. Upgrading this boosts this chance by +{%"
+            "bonus": new GameText("When_summoning_a_Slime_Familiar,_there's_a_1_in_8_to_get_a_Vrumbi_instead_of_Slime,_and_1_in_50_to_get_a_Bloomy._Upgrading_this_boosts_this_chance_by_+{%")
         }),
         new SummonUpgradeBase(40, <SummonUpgradeModel>{
             "screenX": 747,
             "screenY": 262,
             "colour": 4,
-            "name": "Purple Knowledge",
+            "name": new GameText("Purple_Knowledge"),
             "cost": 1000,
             "costExponent": 1.15,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 39,
-            "bonus": "+{% Purple Essence generation per Summoning LV you have. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Purple_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(41, <SummonUpgradeModel>{
             "screenX": 705,
             "screenY": 207,
             "colour": 4,
-            "name": "Final Card",
+            "name": new GameText("Final_Card"),
             "cost": 2000,
             "costExponent": 2500,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 3,
             "idReq": 38,
-            "bonus": "If you play every card in your hand, get +{% Mana Regen per card played. Playing Multi-Number cards counts multiple times for this!"
+            "bonus": new GameText("If_you_play_every_card_in_your_hand,_get_+{%_Mana_Regen_per_card_played._Playing_Multi-Number_cards_counts_multiple_times_for_this!")
         }),
         new SummonUpgradeBase(42, <SummonUpgradeModel>{
             "screenX": 764,
             "screenY": 204,
             "colour": 4,
-            "name": "Mana Dividends",
+            "name": new GameText("Mana_Dividends"),
             "cost": 4500,
             "costExponent": 1.5,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 41,
-            "bonus": "During competition, mana generation is +{% higher than normal."
+            "bonus": new GameText("During_competition,_mana_generation_is_+{%_higher_than_normal.")
         }),
         new SummonUpgradeBase(43, <SummonUpgradeModel>{
             "screenX": 821,
             "screenY": 165,
             "colour": 4,
-            "name": "Brutal Units",
+            "name": new GameText("Brutal_Units"),
             "cost": 9000,
             "costExponent": 1.25,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 42,
-            "bonus": "Increases the DMG of all summoned units in competition by +{%"
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{%")
         }),
         new SummonUpgradeBase(44, <SummonUpgradeModel>{
             "screenX": 875,
             "screenY": 186,
             "colour": 4,
-            "name": "Red Summoning",
+            "name": new GameText("Red_Summoning"),
             "cost": 1000000,
             "costExponent": 1.2,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 43,
-            "bonus": "Unlocks the Red Summoning Stone, and begins generating Red Essence. @ Also, +{% Red Essence per hour"
+            "bonus": new GameText("Unlocks_the_Red_Summoning_Stone,_and_begins_generating_Red_Essence._@_Also,_+{%_Red_Essence_per_hour")
         }),
         new SummonUpgradeBase(45, <SummonUpgradeModel>{
             "screenX": 404,
             "screenY": 353,
             "colour": 5,
-            "name": "Sparkie",
+            "name": new GameText("Sparkie"),
             "cost": 75,
             "costExponent": 1.75,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 44,
-            "bonus": "5% chance to draw a Sparkie during competition. They have 3.0X DMG and explode on death. Your upgrades here boost it's DMG by a further +{%."
+            "bonus": new GameText("5%_chance_to_draw_a_Sparkie_during_competition._They_have_3.0X_DMG_and_explode_on_death._Your_upgrades_here_boost_it's_DMG_by_a_further_+{%.")
         }),
         new SummonUpgradeBase(46, <SummonUpgradeModel>{
             "screenX": 349,
             "screenY": 391,
             "colour": 5,
-            "name": "Red Essence Ragin'",
+            "name": new GameText("Red_Essence_Ragin'"),
             "cost": 200,
             "costExponent": 1.15,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 45,
-            "bonus": "+{% Red Essence generated per hour for each Red circuit win. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Red_Essence_generated_per_hour_for_each_Red_circuit_win._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(47, <SummonUpgradeModel>{
             "screenX": 293,
             "screenY": 362,
             "colour": 5,
-            "name": "Seeing Red",
+            "name": new GameText("Seeing_Red"),
             "cost": 750,
             "costExponent": 1.8,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 10,
             "idReq": 46,
-            "bonus": "When an enemy crosses your line and damages you, all units get {% DMG for the rest of the fight. This stacks every time an enemy crosses your line."
+            "bonus": new GameText("When_an_enemy_crosses_your_line_and_damages_you,_all_units_get_{%_DMG_for_the_rest_of_the_fight._This_stacks_every_time_an_enemy_crosses_your_line.")
         }),
         new SummonUpgradeBase(48, <SummonUpgradeModel>{
             "screenX": 230,
             "screenY": 370,
             "colour": 5,
-            "name": "Slime Duplication",
+            "name": new GameText("Slime_Duplication"),
             "cost": 2000,
             "costExponent": 1.5,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 40,
             "idReq": 47,
-            "bonus": "When spawning any unit during competition, +{% chance to also spawn an exact duplicate, free of charge!"
+            "bonus": new GameText("When_spawning_any_unit_during_competition,_+{%_chance_to_also_spawn_an_exact_duplicate,_free_of_charge!")
         }),
         new SummonUpgradeBase(49, <SummonUpgradeModel>{
             "screenX": 164,
             "screenY": 377,
             "colour": 5,
-            "name": "Cost Crashing",
+            "name": new GameText("Cost_Crashing"),
             "cost": 4000,
             "costExponent": 1.25,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 48,
-            "bonus": "All Summoning upgrades cost }% less Essence."
+            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence.")
         }),
         new SummonUpgradeBase(50, <SummonUpgradeModel>{
             "screenX": 146,
             "screenY": 322,
             "colour": 5,
-            "name": "Unit Blood",
+            "name": new GameText("Unit_Blood"),
             "cost": 8000,
             "costExponent": 1.4,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 49,
-            "bonus": "Increases the HP of all summoned units in competition by a brand new multiplier of +{%"
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_a_brand_new_multiplier_of_+{%")
         }),
         new SummonUpgradeBase(51, <SummonUpgradeModel>{
             "screenX": 100,
             "screenY": 276,
             "colour": 5,
-            "name": "Merciless Units",
+            "name": new GameText("Merciless_Units"),
             "cost": 15000,
             "costExponent": 1.41,
             "bonusQuantity": 8,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 50,
-            "bonus": "Increases the DMG of all summoned units in competition by a brand new multiplier of +{%"
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_a_brand_new_multiplier_of_+{%")
         }),
         new SummonUpgradeBase(52, <SummonUpgradeModel>{
             "screenX": 48,
             "screenY": 302,
             "colour": 5,
-            "name": "Red Knowledge",
+            "name": new GameText("Red_Knowledge"),
             "cost": 30000,
             "costExponent": 1.52,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 51,
-            "bonus": "+{% Red Essence generation per Summoning LV you have. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Red_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(53, <SummonUpgradeModel>{
             "screenX": 108,
             "screenY": 391,
             "colour": 5,
-            "name": "Cyan Summoning",
+            "name": new GameText("Cyan_Summoning"),
             "cost": 3000000,
             "costExponent": 1.21,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 49,
-            "bonus": "Unlocks the Cyan Summoning Stone, and begins generating Cyan Essence. @ Also, +{% Cyan Essence per hour"
+            "bonus": new GameText("Unlocks_the_Cyan_Summoning_Stone,_and_begins_generating_Cyan_Essence._@_Also,_+{%_Cyan_Essence_per_hour")
         }),
         new SummonUpgradeBase(54, <SummonUpgradeModel>{
             "screenX": 477,
             "screenY": 374,
             "colour": 6,
-            "name": "Cyan Essence King",
+            "name": new GameText("Cyan_Essence_King"),
             "cost": 150,
             "costExponent": 1.15,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 69,
-            "bonus": "+{% Cyan Essence generated per hour for each Cyan circuit win. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Cyan_Essence_generated_per_hour_for_each_Cyan_circuit_win._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(55, <SummonUpgradeModel>{
             "screenX": 534,
             "screenY": 384,
             "colour": 6,
-            "name": "I Frames",
+            "name": new GameText("I_Frames"),
             "cost": 400,
             "costExponent": 1.5,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 54,
-            "bonus": "All your units get a +{% chance to dodge damage when colliding with an enemy"
+            "bonus": new GameText("All_your_units_get_a_+{%_chance_to_dodge_damage_when_colliding_with_an_enemy")
         }),
         new SummonUpgradeBase(56, <SummonUpgradeModel>{
             "screenX": 598,
             "screenY": 390,
             "colour": 6,
-            "name": "Units of Destruction",
+            "name": new GameText("Units_of_Destruction"),
             "cost": 2000,
             "costExponent": 1.43,
             "bonusQuantity": 10,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 55,
-            "bonus": "Increases the DMG of all summoned units in competition by +{%"
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_competition_by_+{%")
         }),
         new SummonUpgradeBase(57, <SummonUpgradeModel>{
             "screenX": 574,
             "screenY": 322,
             "colour": 6,
-            "name": "Cost Deflation",
+            "name": new GameText("Cost_Deflation"),
             "cost": 1200,
             "costExponent": 1.21,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 69,
-            "bonus": "All Summoning upgrades cost }% less Essence."
+            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence.")
         }),
         new SummonUpgradeBase(58, <SummonUpgradeModel>{
             "screenX": 630,
             "screenY": 339,
             "colour": 6,
-            "name": "Cyan Knowledge",
+            "name": new GameText("Cyan_Knowledge"),
             "cost": 5000,
             "costExponent": 1.55,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 57,
-            "bonus": "+{% Cyan Essence generation per Summoning LV you have. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Cyan_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(59, <SummonUpgradeModel>{
             "screenX": 683,
             "screenY": 373,
             "colour": 6,
-            "name": "Undying Units",
+            "name": new GameText("Undying_Units"),
             "cost": 10000,
             "costExponent": 1.41,
             "bonusQuantity": 14,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 58,
-            "bonus": "Increases the HP of all summoned units in competition by +{%"
+            "bonus": new GameText("Increases_the_HP_of_all_summoned_units_in_competition_by_+{%")
         }),
         new SummonUpgradeBase(60, <SummonUpgradeModel>{
             "screenX": 739,
             "screenY": 385,
             "colour": 6,
-            "name": "DMG Laundering",
+            "name": new GameText("DMG_Laundering"),
             "cost": 20000,
             "costExponent": 1.79,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 59,
-            "bonus": "Boosts the DMG of all summoned units by +{% for every 100 total summoning upgrades purchased. @ Total bonus: +}%"
+            "bonus": new GameText("Boosts_the_DMG_of_all_summoned_units_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(61, <SummonUpgradeModel>{
             "screenX": 795,
             "screenY": 394,
             "colour": 6,
-            "name": "HP Laundering",
+            "name": new GameText("HP_Laundering"),
             "cost": 50000,
             "costExponent": 1.78,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 60,
-            "bonus": "Boosts the HP of all summoned units by +{% for every 100 total summoning upgrades purchased. @ Total bonus: +}%"
+            "bonus": new GameText("Boosts_the_HP_of_all_summoned_units_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(62, <SummonUpgradeModel>{
             "screenX": 736,
             "screenY": 320,
             "colour": 6,
-            "name": "Infinite Essence",
+            "name": new GameText("Infinite_Essence"),
             "cost": 100000,
             "costExponent": 1.35,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 70,
-            "bonus": "The generation of all essence colours is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%"
+            "bonus": new GameText("The_generation_of_all_essence_colours_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(63, <SummonUpgradeModel>{
             "screenX": 792,
             "screenY": 312,
             "colour": 6,
-            "name": "Infinite Health",
+            "name": new GameText("Infinite_Health"),
             "cost": 300000,
             "costExponent": 1.38,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 62,
-            "bonus": "The HP of all summoned units is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%"
+            "bonus": new GameText("The_HP_of_all_summoned_units_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(64, <SummonUpgradeModel>{
             "screenX": 834,
             "screenY": 266,
             "colour": 6,
-            "name": "Infinite Damage",
+            "name": new GameText("Infinite_Damage"),
             "cost": 600000,
             "costExponent": 1.41,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 63,
-            "bonus": "The DMG of all summoned units is increased by +{% for every Endless Summoning victory you have. @ Total bonus: +}%"
+            "bonus": new GameText("The_DMG_of_all_summoned_units_is_increased_by_+{%_for_every_Endless_Summoning_victory_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(65, <SummonUpgradeModel>{
             "screenX": 340,
             "screenY": 76,
             "colour": 0,
-            "name": "White Knowledge",
+            "name": new GameText("White_Knowledge"),
             "cost": 1500,
             "costExponent": 1.15,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 4,
-            "bonus": "+{% White Essence generation per Summoning LV you have. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_White_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(66, <SummonUpgradeModel>{
             "screenX": 148,
             "screenY": 109,
             "colour": 1,
-            "name": "Green Knowledge",
+            "name": new GameText("Green_Knowledge"),
             "cost": 1200,
             "costExponent": 1.15,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 16,
-            "bonus": "+{% Green Essence generation per Summoning LV you have. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Green_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(67, <SummonUpgradeModel>{
             "screenX": 678,
             "screenY": 153,
             "colour": 2,
-            "name": "Yellow Knowledge",
+            "name": new GameText("Yellow_Knowledge"),
             "cost": 300,
             "costExponent": 1.15,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 19,
-            "bonus": "+{% Yellow Essence generation per Summoning LV you have. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Yellow_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(68, <SummonUpgradeModel>{
             "screenX": 874,
             "screenY": 122,
             "colour": 2,
-            "name": "Sharpened Spikes",
+            "name": new GameText("Sharpened_Spikes"),
             "cost": 12000,
             "costExponent": 1.65,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 20,
             "idReq": 25,
-            "bonus": "Spike damage is increased by {% of your base unit damage. @ Total Bonus Spike DMG: +}"
+            "bonus": new GameText("Spike_damage_is_increased_by_{%_of_your_base_unit_damage._@_Total_Bonus_Spike_DMG:_+}")
         }),
         new SummonUpgradeBase(69, <SummonUpgradeModel>{
             "screenX": 514,
             "screenY": 327,
             "colour": 6,
-            "name": "Guardio",
+            "name": new GameText("Guardio"),
             "cost": 100,
             "costExponent": 3.5,
             "bonusQuantity": 8,
             "summonLevelReq": 0,
             "maxLevel": 30,
             "idReq": 53,
-            "bonus": "4% chance to draw a Guardio! They sit in midfield, do 0 DMG, have 12x HP, and aren't knocked back. Your upgrades here boost its HP by a further +{%."
+            "bonus": new GameText("4%_chance_to_draw_a_Guardio!_They_sit_in_midfield,_do_0_DMG,_have_12x_HP,_and_aren't_knocked_back._Your_upgrades_here_boost_its_HP_by_a_further_+{%.")
         }),
         new SummonUpgradeBase(70, <SummonUpgradeModel>{
             "screenX": 680,
             "screenY": 315,
             "colour": 6,
-            "name": "Endless Summoning",
+            "name": new GameText("Endless_Summoning"),
             "cost": 2500,
             "costExponent": 1.55,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 58,
-            "bonus": "Unlocks the Endless Summoning feature, accessed in the Top Right when selecting an opponent! Go to the Summoner's Table, you can't miss it!"
+            "bonus": new GameText("Unlocks_the_Endless_Summoning_feature,_accessed_in_the_Top_Right_when_selecting_an_opponent!_Go_to_the_Summoner's_Table,_you_can't_miss_it!")
         }),
         new SummonUpgradeBase(71, <SummonUpgradeModel>{
             "screenX": 408,
             "screenY": 344,
             "colour": 7,
-            "name": "Muddah",
+            "name": new GameText("Muddah"),
             "cost": 100000,
             "costExponent": 1.55,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 1,
             "idReq": 71,
-            "bonus": "2% chance to draw a Muddah during competition. They have 25x HP, 5x DMG, and spawn 2 to 3 random units on death."
+            "bonus": new GameText("2%_chance_to_draw_a_Muddah_during_competition._They_have_25x_HP,_5x_DMG,_and_spawn_2_to_3_random_units_on_death.")
         }),
         new SummonUpgradeBase(72, <SummonUpgradeModel>{
             "screenX": 395,
             "screenY": 392,
             "colour": 7,
-            "name": "Sell Sell Sell",
+            "name": new GameText("Sell_Sell_Sell"),
             "cost": 500000,
             "costExponent": 1.2,
             "bonusQuantity": 3,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 71,
-            "bonus": "All Summoning upgrades cost }% less Essence."
+            "bonus": new GameText("All_Summoning_upgrades_cost_}%_less_Essence.")
         }),
         new SummonUpgradeBase(73, <SummonUpgradeModel>{
             "screenX": 349,
             "screenY": 360,
             "colour": 7,
-            "name": "Teal Tirade",
+            "name": new GameText("Teal_Tirade"),
             "cost": 1000000,
             "costExponent": 1.15,
             "bonusQuantity": 5,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 72,
-            "bonus": "+{% Teal Essence generated per hour for each Teal circuit win. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Teal_Essence_generated_per_hour_for_each_Teal_circuit_win._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(74, <SummonUpgradeModel>{
             "screenX": 298,
             "screenY": 387,
             "colour": 7,
-            "name": "Unit Obliteration",
+            "name": new GameText("Unit_Obliteration"),
             "cost": 5000000,
             "costExponent": 1.4,
             "bonusQuantity": 50,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 73,
-            "bonus": "Increases the DMG of all summoned units in compeition by +{%"
+            "bonus": new GameText("Increases_the_DMG_of_all_summoned_units_in_compeition_by_+{%")
         }),
         new SummonUpgradeBase(75, <SummonUpgradeModel>{
             "screenX": 247,
             "screenY": 369,
             "colour": 7,
-            "name": "Cost Laundering",
+            "name": new GameText("Cost_Laundering"),
             "cost": 10000000,
             "costExponent": 50000,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 74,
-            "bonus": "Reduces the cost of all Summoning Upgrades by +{% for every 100 total summoning upgrades purchased. @ Total bonus: }% cost reduction"
+            "bonus": new GameText("Reduces_the_cost_of_all_Summoning_Upgrades_by_+{%_for_every_100_total_summoning_upgrades_purchased._@_Total_bonus:_}%_cost_reduction")
         }),
         new SummonUpgradeBase(76, <SummonUpgradeModel>{
             "screenX": 198,
             "screenY": 398,
             "colour": 7,
-            "name": "Hundredaire",
+            "name": new GameText("Hundredaire"),
             "cost": 40000000,
             "costExponent": 2.8,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 75,
-            "bonus": "If you have 100x the mana cost of a unit when summoned, you'll multiply Unit Damage by +{% for the rest of the match!"
+            "bonus": new GameText("If_you_have_100x_the_mana_cost_of_a_unit_when_summoned,_you'll_multiply_Unit_Damage_by_+{%_for_the_rest_of_the_match!")
         }),
         new SummonUpgradeBase(77, <SummonUpgradeModel>{
             "screenX": 177,
             "screenY": 348,
             "colour": 7,
-            "name": "Serrated Spikes",
+            "name": new GameText("Serrated_Spikes"),
             "cost": 90000000,
             "costExponent": 1.35,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 76,
-            "bonus": "Spike damage is increased by {%"
+            "bonus": new GameText("Spike_damage_is_increased_by_{%")
         }),
         new SummonUpgradeBase(78, <SummonUpgradeModel>{
             "screenX": 129,
             "screenY": 384,
             "colour": 7,
-            "name": "Allstar",
+            "name": new GameText("Allstar"),
             "cost": 200000000,
             "costExponent": 170,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 50,
             "idReq": 77,
-            "bonus": "Hey now, all your Summoning Doublers give +{% Extra multiplier to their attached bonuses!"
+            "bonus": new GameText("Hey_now,_all_your_Summoning_Doublers_give_+{%_Extra_multiplier_to_their_attached_bonuses!")
         }),
         new SummonUpgradeBase(79, <SummonUpgradeModel>{
             "screenX": 109,
             "screenY": 335,
             "colour": 7,
-            "name": "Whims of the Tide",
+            "name": new GameText("Whims_of_the_Tide"),
             "cost": 550000000,
             "costExponent": 12,
             "bonusQuantity": 2,
             "summonLevelReq": 0,
             "maxLevel": 250,
             "idReq": 78,
-            "bonus": "+{% Total pla... player damage? Am I looking at this right...? Seems like it! @ +{% Total Player Damage Multiplier!"
+            "bonus": new GameText("+{%_Total_pla..._player_damage?_Am_I_looking_at_this_right...?_Seems_like_it!_@_+{%_Total_Player_Damage_Multiplier!")
         }),
         new SummonUpgradeBase(80, <SummonUpgradeModel>{
             "screenX": 51,
             "screenY": 332,
             "colour": 7,
-            "name": "Teal Knowledge",
+            "name": new GameText("Teal_Knowledge"),
             "cost": 1000000000,
             "costExponent": 1.15,
             "bonusQuantity": 1,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 79,
-            "bonus": "+{% Teal Essence generation per Summoning LV you have. @ Total bonus: +}%"
+            "bonus": new GameText("+{%_Teal_Essence_generation_per_Summoning_LV_you_have._@_Total_bonus:_+}%")
         }),
         new SummonUpgradeBase(81, <SummonUpgradeModel>{
             "screenX": 48,
             "screenY": 388,
             "colour": 7,
-            "name": "Glombolic Units",
+            "name": new GameText("Glombolic_Units"),
             "cost": 2000000000,
             "costExponent": 1.42,
             "bonusQuantity": 100,
             "summonLevelReq": 0,
             "maxLevel": 9999,
             "idReq": 80,
-            "bonus": "Embiggens your units, glombolicizing their health by a homogonic +{% emulcified pediatrician."
+            "bonus": new GameText("Embiggens_your_units,_glombolicizing_their_health_by_a_homogonic_+{%_emulcified_pediatrician.")
         })    
 ]
 }

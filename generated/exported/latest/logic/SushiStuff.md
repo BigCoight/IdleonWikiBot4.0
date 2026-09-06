@@ -1,6 +1,6 @@
 # SushiStuff
 
-36 rules, rewritten from the game bundle.
+39 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -8,6 +8,8 @@
 
 - [BonusCookTierPCT](#bonuscooktierpct)
 - [CanWeBuyUpg](#canwebuyupg)
+- [ComboMulti](#combomulti)
+- [ComboSysUnlocked](#combosysunlocked)
 - [CurrencyGain](#currencygain)
 - [CurrencyMulti](#currencymulti)
 - [CurrencyperHR](#currencyperhr)
@@ -34,6 +36,7 @@
 - [OrangeFireSum](#orangefiresum)
 - [OvertunedMulti](#overtunedmulti)
 - [PerfectOdds](#perfectodds)
+- [RoG_BonusQTY](#rog_bonusqty)
 - [SaffronHRS](#saffronhrs)
 - [SlotEffect](#sloteffect)
 - [SlotsOwned](#slotsowned)
@@ -72,6 +75,26 @@ return if (
 **Uses:** `SushiStuff`  
 **Reads:** `CustomLists`, `Sushi`  
 
+### ComboMulti
+
+```python
+1 + (
+    min(10, pow(save.Sushi[4][8], 0.3))
+    + max(0, save.Sushi[4][8] - 1500)
+    / (20000 + max(0, save.Sushi[4][8] - 1500)) * 90
+)
+```
+
+**Reads:** `Sushi`  
+
+### ComboSysUnlocked
+
+```python
+if SushiStuff("UpgradeQTY", 39, 0) > 0 then 1 else 0
+```
+
+**Uses:** `SushiStuff`  
+
 ### CurrencyGain
 
 ```python
@@ -85,6 +108,7 @@ SushiStuff("CurrencyperHR", 0, 0)
 ```python
 (1 + ArcadeBonus(67 = +{% Sushi Bucks) / 100)
     * (1 + 100 * Summoning("EventShopOwned", 45, 0) / 100)
+    * SushiStuff("ComboMulti", 0, 0)
     * pow(1.1, SushiStuff("UniqueSushi", 0, 0))
     * (1 + min(1, save.BundlesReceived.bon_v))
     * (
@@ -451,6 +475,18 @@ return cache.DNSM.OrngSushSumz
 ```
 
 **Uses:** `SushiStuff`  
+
+### RoG_BonusQTY
+
+**Inputs:** `t`, `i`
+
+```python
+if SushiStuff("UniqueSushi", 0, 0) > t or i == 99
+    then CustomLists.Research[37 = SushiStuff][floor(t)] else 0
+```
+
+**Uses:** `SushiStuff`  
+**Reads:** `CustomLists`  
 
 ### SaffronHRS
 

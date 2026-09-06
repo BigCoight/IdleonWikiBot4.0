@@ -1,793 +1,757 @@
+import { NinjaItemKindEnum } from '../enum/ninjaItemKindEnum';
+import { GameText } from '../model/gameText';
+import { NinjaCharmModel } from '../model/ninjaCharmModel';
+import { NinjaGemstoneModel } from '../model/ninjaGemstoneModel';
+import { NinjaHandItemModel } from '../model/ninjaHandItemModel';
+import { NinjaHatModel } from '../model/ninjaHatModel';
 import { NinjaItemModel } from '../model/ninjaItemModel';
+import { NinjaPristineCharmModel } from '../model/ninjaPristineCharmModel';
+import { NinjaSymbolModel } from '../model/ninjaSymbolModel';
 
-export class NinjaItemBase { constructor(public index: number, public data: NinjaItemModel) { } }
+export class NinjaItemBase { constructor(public index: number, public data: AnyNinjaItemModel) { } }
 
 
 
 export const initNinjaItemRepo = () => {
     return [    
-        new NinjaItemBase(0, <NinjaItemModel>{
+        new NinjaItemBase(0, <NinjaHatModel>{
             "internalName": "NjItem0",
-            "kind": 0,
-            "x1": "0",
-            "name": "Straw Hat",
-            "x2": "A_basic_hat_made_of_straw_held_together_by_string!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Straw_Hat"),
+            "picture": 0,
+            "description": new GameText("A_basic_hat_made_of_straw_held_together_by_string!")
         }),
-        new NinjaItemBase(1, <NinjaItemModel>{
+        new NinjaItemBase(1, <NinjaHatModel>{
             "internalName": "NjItem1",
-            "kind": 0,
-            "x1": "1",
-            "name": "Wig Bandana",
-            "x2": "Really_makes_you_FEEL_like_you_have_cool_ninja_hair!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Wig_Bandana"),
+            "picture": 1,
+            "description": new GameText("Really_makes_you_FEEL_like_you_have_cool_ninja_hair!")
         }),
-        new NinjaItemBase(2, <NinjaItemModel>{
+        new NinjaItemBase(2, <NinjaHatModel>{
             "internalName": "NjItem2",
-            "kind": 0,
-            "x1": "2",
-            "name": "Funky Hat",
-            "x2": "Woah_what_the_heck_is_this?_What_does_this_have_to_do_with_ninjas?",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Funky_Hat"),
+            "picture": 2,
+            "description": new GameText("Woah_what_the_heck_is_this?_What_does_this_have_to_do_with_ninjas?")
         }),
-        new NinjaItemBase(3, <NinjaItemModel>{
+        new NinjaItemBase(3, <NinjaHatModel>{
             "internalName": "NjItem3",
-            "kind": 0,
-            "x1": "3",
-            "name": "Reinforced Headband",
-            "x2": "The_metal_plate_protects_against_downward_strikes_from_opponents!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Reinforced_Headband"),
+            "picture": 3,
+            "description": new GameText("The_metal_plate_protects_against_downward_strikes_from_opponents!")
         }),
-        new NinjaItemBase(4, <NinjaItemModel>{
+        new NinjaItemBase(4, <NinjaHatModel>{
             "internalName": "NjItem4",
-            "kind": 0,
-            "x1": "4",
-            "name": "Shogun Helmet",
-            "x2": "Symbolizes_the_leader_of_feudalism_itself!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Shogun_Helmet"),
+            "picture": 4,
+            "description": new GameText("Symbolizes_the_leader_of_feudalism_itself!")
         }),
-        new NinjaItemBase(5, <NinjaItemModel>{
+        new NinjaItemBase(5, <NinjaHatModel>{
             "internalName": "NjItem5",
-            "kind": 0,
-            "x1": "5",
-            "name": "Gilded Headband",
-            "x2": "It's_like_the_other_headband,_but_recoloured_to_save_time...",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Gilded_Headband"),
+            "picture": 5,
+            "description": new GameText("It's_like_the_other_headband,_but_recoloured_to_save_time...")
         }),
-        new NinjaItemBase(6, <NinjaItemModel>{
+        new NinjaItemBase(6, <NinjaHatModel>{
             "internalName": "NjItem6",
-            "kind": 0,
-            "x1": "6",
-            "name": "Bamboo Hat",
-            "x2": "Shaved_bamboo_held_together_by_a_collective_desire_to_be_a_hat!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Bamboo_Hat"),
+            "picture": 6,
+            "description": new GameText("Shaved_bamboo_held_together_by_a_collective_desire_to_be_a_hat!")
         }),
-        new NinjaItemBase(7, <NinjaItemModel>{
+        new NinjaItemBase(7, <NinjaHatModel>{
             "internalName": "NjItem7",
-            "kind": 0,
-            "x1": "7",
-            "name": "Festive Beast Mask",
-            "x2": "Calm_down_it's_not_real,_everyone_knows_masks_aren't_real!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Festive_Beast_Mask"),
+            "picture": 7,
+            "description": new GameText("Calm_down_it's_not_real,_everyone_knows_masks_aren't_real!")
         }),
-        new NinjaItemBase(8, <NinjaItemModel>{
+        new NinjaItemBase(8, <NinjaHatModel>{
             "internalName": "NjItem8",
-            "kind": 0,
-            "x1": "8",
-            "name": "Heiress Headdress",
-            "x2": "It's_blue,_it's_ugly,_and_it_doesn't_deserve_a_full_descri",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Heiress_Headdress"),
+            "picture": 8,
+            "description": new GameText("It's_blue,_it's_ugly,_and_it_doesn't_deserve_a_full_descri")
         }),
-        new NinjaItemBase(9, <NinjaItemModel>{
+        new NinjaItemBase(9, <NinjaHatModel>{
             "internalName": "NjItem9",
-            "kind": 0,
-            "x1": "9",
-            "name": "Spirited Mane",
-            "x2": "Elicits_a_sense_of_awe_in_all_who_gaze_upon_it.",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Spirited_Mane"),
+            "picture": 9,
+            "description": new GameText("Elicits_a_sense_of_awe_in_all_who_gaze_upon_it.")
         }),
-        new NinjaItemBase(10, <NinjaItemModel>{
+        new NinjaItemBase(10, <NinjaHatModel>{
             "internalName": "NjItem10",
-            "kind": 0,
-            "x1": "10",
-            "name": "Fiery Mane",
-            "x2": "Elicits_a_sense_of_awe_in_all_who_gaze_upon_it,_but_like,_red.",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Fiery_Mane"),
+            "picture": 10,
+            "description": new GameText("Elicits_a_sense_of_awe_in_all_who_gaze_upon_it,_but_like,_red.")
         }),
-        new NinjaItemBase(11, <NinjaItemModel>{
+        new NinjaItemBase(11, <NinjaHatModel>{
             "internalName": "NjItem11",
-            "kind": 0,
-            "x1": "11",
-            "name": "Guardian Mane",
-            "x2": "Really_makes_you_FEEL_like_you_have_endgame_monster_hair!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Guardian_Mane"),
+            "picture": 11,
+            "description": new GameText("Really_makes_you_FEEL_like_you_have_endgame_monster_hair!")
         }),
-        new NinjaItemBase(12, <NinjaItemModel>{
+        new NinjaItemBase(12, <NinjaHatModel>{
             "internalName": "NjItem12",
-            "kind": 0,
-            "x1": "12",
-            "name": "Fanned Blossomage",
-            "x2": "Bowing_to_someone_with_this_on_will_really_blow_them_away!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Fanned_Blossomage"),
+            "picture": 12,
+            "description": new GameText("Bowing_to_someone_with_this_on_will_really_blow_them_away!")
         }),
-        new NinjaItemBase(13, <NinjaItemModel>{
+        new NinjaItemBase(13, <NinjaHatModel>{
             "internalName": "NjItem13",
-            "kind": 0,
-            "x1": "13",
-            "name": "Dainty Brim",
-            "x2": "Fancy_a_spot_of_tea_daaahling?_Be_a_dear_and_pass_the_crumpets!",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Dainty_Brim"),
+            "picture": 13,
+            "description": new GameText("Fancy_a_spot_of_tea_daaahling?_Be_a_dear_and_pass_the_crumpets!")
         }),
-        new NinjaItemBase(14, <NinjaItemModel>{
+        new NinjaItemBase(14, <NinjaHatModel>{
             "internalName": "NjItem14",
-            "kind": 0,
-            "x1": "14",
-            "name": "Charcoal Hat",
-            "x2": "A_basic_hat_made_of_straw,_with_some_charcoal_tossed_in.",
-            "x3": "filler",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Charcoal_Hat"),
+            "picture": 14,
+            "description": new GameText("A_basic_hat_made_of_straw,_with_some_charcoal_tossed_in.")
         }),
-        new NinjaItemBase(15, <NinjaItemModel>{
+        new NinjaItemBase(15, <NinjaHatModel>{
             "internalName": "Blank",
-            "kind": 0,
-            "x1": "0",
-            "name": "Nothing",
-            "x2": "0",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hat,
+            "name": new GameText("Nothing"),
+            "picture": 0,
+            "description": new GameText("0")
         }),
-        new NinjaItemBase(16, <NinjaItemModel>{
+        new NinjaItemBase(16, <NinjaHandItemModel>{
             "internalName": "NjWep0",
-            "kind": 1,
-            "x1": "1",
-            "name": "Wood Nunchaku",
-            "x2": "10",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Wood_Nunchaku"),
+            "handKind": 1,
+            "baseValue": 10,
+            "x1": "0"
         }),
-        new NinjaItemBase(17, <NinjaItemModel>{
+        new NinjaItemBase(17, <NinjaHandItemModel>{
             "internalName": "NjWep5",
-            "kind": 1,
-            "x1": "1",
-            "name": "Bamboo Nunchaku",
-            "x2": "23",
-            "x3": "1",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Bamboo_Nunchaku"),
+            "handKind": 1,
+            "baseValue": 23,
+            "x1": "1"
         }),
-        new NinjaItemBase(18, <NinjaItemModel>{
+        new NinjaItemBase(18, <NinjaHandItemModel>{
             "internalName": "NjWep6",
-            "kind": 1,
-            "x1": "1",
-            "name": "Charcoal Nunchaku",
-            "x2": "45",
-            "x3": "2",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Charcoal_Nunchaku"),
+            "handKind": 1,
+            "baseValue": 45,
+            "x1": "2"
         }),
-        new NinjaItemBase(19, <NinjaItemModel>{
+        new NinjaItemBase(19, <NinjaHandItemModel>{
             "internalName": "NjWep7",
-            "kind": 1,
-            "x1": "1",
-            "name": "Ignited Nunchaku",
-            "x2": "80",
-            "x3": "3",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Ignited_Nunchaku"),
+            "handKind": 1,
+            "baseValue": 80,
+            "x1": "3"
         }),
-        new NinjaItemBase(20, <NinjaItemModel>{
+        new NinjaItemBase(20, <NinjaHandItemModel>{
             "internalName": "NjWep8",
-            "kind": 1,
-            "x1": "1",
-            "name": "Spiral Nunchaku",
-            "x2": "110",
-            "x3": "4",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Spiral_Nunchaku"),
+            "handKind": 1,
+            "baseValue": 110,
+            "x1": "4"
         }),
-        new NinjaItemBase(21, <NinjaItemModel>{
+        new NinjaItemBase(21, <NinjaHandItemModel>{
             "internalName": "NjWep1",
-            "kind": 1,
-            "x1": "2",
-            "name": "Basic Kunai",
-            "x2": "5",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Basic_Kunai"),
+            "handKind": 2,
+            "baseValue": 5,
+            "x1": "0"
         }),
-        new NinjaItemBase(22, <NinjaItemModel>{
+        new NinjaItemBase(22, <NinjaHandItemModel>{
             "internalName": "NjWep2",
-            "kind": 1,
-            "x1": "2",
-            "name": "Jagged Kunai",
-            "x2": "9",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Jagged_Kunai"),
+            "handKind": 2,
+            "baseValue": 9,
+            "x1": "0"
         }),
-        new NinjaItemBase(23, <NinjaItemModel>{
+        new NinjaItemBase(23, <NinjaHandItemModel>{
             "internalName": "NjWep3",
-            "kind": 1,
-            "x1": "2",
-            "name": "Serrated Kunai",
-            "x2": "16",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Serrated_Kunai"),
+            "handKind": 2,
+            "baseValue": 16,
+            "x1": "0"
         }),
-        new NinjaItemBase(24, <NinjaItemModel>{
+        new NinjaItemBase(24, <NinjaHandItemModel>{
             "internalName": "NjWep4",
-            "kind": 1,
-            "x1": "2",
-            "name": "Damascus Kunai",
-            "x2": "28",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Damascus_Kunai"),
+            "handKind": 2,
+            "baseValue": 28,
+            "x1": "0"
         }),
-        new NinjaItemBase(25, <NinjaItemModel>{
+        new NinjaItemBase(25, <NinjaHandItemModel>{
             "internalName": "NjGl0",
-            "kind": 1,
-            "x1": "0",
-            "name": "Leather Gloves",
-            "x2": "5",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Leather_Gloves"),
+            "handKind": 0,
+            "baseValue": 5,
+            "x1": "0"
         }),
-        new NinjaItemBase(26, <NinjaItemModel>{
+        new NinjaItemBase(26, <NinjaHandItemModel>{
             "internalName": "NjGl1",
-            "kind": 1,
-            "x1": "0",
-            "name": "Chainmail Gloves",
-            "x2": "7",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Chainmail_Gloves"),
+            "handKind": 0,
+            "baseValue": 7,
+            "x1": "0"
         }),
-        new NinjaItemBase(27, <NinjaItemModel>{
+        new NinjaItemBase(27, <NinjaHandItemModel>{
             "internalName": "NjGl2",
-            "kind": 1,
-            "x1": "0",
-            "name": "Thundergloves",
-            "x2": "10",
-            "x3": "0",
-            "x4": undefined
+            "kind": NinjaItemKindEnum.Hand,
+            "name": new GameText("Thundergloves"),
+            "handKind": 0,
+            "baseValue": 10,
+            "x1": "0"
         }),
-        new NinjaItemBase(28, <NinjaItemModel>{
+        new NinjaItemBase(28, <NinjaCharmModel>{
             "internalName": "NjTr0",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Ninja_Log"),
             "x1": "0",
-            "name": "Ninja Log",
-            "x2": "8",
-            "x3": "If_detected,_+{%_chance_to_not_be_knocked_out",
-            "x4": "13"
+            "baseValue": 8,
+            "bonus": new GameText("If_detected,_+{%_chance_to_not_be_knocked_out"),
+            "growth": 13
         }),
-        new NinjaItemBase(29, <NinjaItemModel>{
+        new NinjaItemBase(29, <NinjaCharmModel>{
             "internalName": "NjTr1",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Taunting_Mark"),
             "x1": "1",
-            "name": "Taunting Mark",
-            "x2": "10",
-            "x3": "If_another_ninja_on_this_floor_is_detected,_you_are_instead_(if_youre_not_already_KO'd)_Also,_-{%_KO_time",
-            "x4": "40"
+            "baseValue": 10,
+            "bonus": new GameText("If_another_ninja_on_this_floor_is_detected,_you_are_instead_(if_youre_not_already_KO'd)_Also,_-{%_KO_time"),
+            "growth": 40
         }),
-        new NinjaItemBase(30, <NinjaItemModel>{
+        new NinjaItemBase(30, <NinjaCharmModel>{
             "internalName": "NjTr2",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Yellow_Belt"),
             "x1": "2",
-            "name": "Yellow Belt",
-            "x2": "5",
-            "x3": "Performs_actions_+{%_faster._If_there_are_no_other_ninjas_on_floor,_this_bonus_is_doubled",
-            "x4": "30"
+            "baseValue": 5,
+            "bonus": new GameText("Performs_actions_+{%_faster._If_there_are_no_other_ninjas_on_floor,_this_bonus_is_doubled"),
+            "growth": 30
         }),
-        new NinjaItemBase(31, <NinjaItemModel>{
+        new NinjaItemBase(31, <NinjaCharmModel>{
             "internalName": "NjTr3",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Strange_Comb"),
             "x1": "3",
-            "name": "Strange Comb",
-            "x2": "5",
-            "x3": "Gives_all_EXP_earned_to_ninja_with_highest_Sneak_LV._Also,_+{%_Sneaking_EXP",
-            "x4": "50"
+            "baseValue": 5,
+            "bonus": new GameText("Gives_all_EXP_earned_to_ninja_with_highest_Sneak_LV._Also,_+{%_Sneaking_EXP"),
+            "growth": 50
         }),
-        new NinjaItemBase(32, <NinjaItemModel>{
+        new NinjaItemBase(32, <NinjaCharmModel>{
             "internalName": "NjTr4",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Silk_Veil"),
             "x1": "4",
-            "name": "Silk Veil",
-            "x2": "20",
-            "x3": "Gives_you_}x_Total_Stealth",
-            "x4": "1000"
+            "baseValue": 20,
+            "bonus": new GameText("Gives_you_}x_Total_Stealth"),
+            "growth": 1000
         }),
-        new NinjaItemBase(33, <NinjaItemModel>{
+        new NinjaItemBase(33, <NinjaCharmModel>{
             "internalName": "NjTr5",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Meteorite"),
             "x1": "5",
-            "name": "Meteorite",
-            "x2": "15",
-            "x3": "Boosts_Item_Find_Chance_by_+{%,_but_you_gain_no_Sneaking_Exp",
-            "x4": "50"
+            "baseValue": 15,
+            "bonus": new GameText("Boosts_Item_Find_Chance_by_+{%,_but_you_gain_no_Sneaking_Exp"),
+            "growth": 50
         }),
-        new NinjaItemBase(34, <NinjaItemModel>{
+        new NinjaItemBase(34, <NinjaCharmModel>{
             "internalName": "NjTr6",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Shiny_Smoke"),
             "x1": "6",
-            "name": "Shiny Smoke",
-            "x2": "20",
-            "x3": "Find_+{%_more_Jade_coins._If_you_have_0%_Detection_Rate,_this_bonus_is_doubled",
-            "x4": "200"
+            "baseValue": 20,
+            "bonus": new GameText("Find_+{%_more_Jade_coins._If_you_have_0%_Detection_Rate,_this_bonus_is_doubled"),
+            "growth": 200
         }),
-        new NinjaItemBase(35, <NinjaItemModel>{
+        new NinjaItemBase(35, <NinjaCharmModel>{
             "internalName": "NjTr7",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Scroll_of_Power"),
             "x1": "7",
-            "name": "Scroll of Power",
-            "x2": "30",
-            "x3": "+{%_Sneaking_EXP,_Jade_Coins,_and_Total_Stealth._Can_only_be_equipped_by_one_ninja_at_a_time",
-            "x4": "300"
+            "baseValue": 30,
+            "bonus": new GameText("+{%_Sneaking_EXP,_Jade_Coins,_and_Total_Stealth._Can_only_be_equipped_by_one_ninja_at_a_time"),
+            "growth": 300
         }),
-        new NinjaItemBase(36, <NinjaItemModel>{
+        new NinjaItemBase(36, <NinjaCharmModel>{
             "internalName": "NjTr8",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Smoke_Bomb"),
             "x1": "8",
-            "name": "Smoke Bomb",
-            "x2": "15",
-            "x3": "All_other_Ninjas_on_same_floor_get_+{%_Stealth",
-            "x4": "400"
+            "baseValue": 15,
+            "bonus": new GameText("All_other_Ninjas_on_same_floor_get_+{%_Stealth"),
+            "growth": 400
         }),
-        new NinjaItemBase(37, <NinjaItemModel>{
+        new NinjaItemBase(37, <NinjaCharmModel>{
             "internalName": "NjTr9",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Coin"),
             "x1": "9",
-            "name": "Gold Coin",
-            "x2": "5",
-            "x3": "If_in_Inventory,_all_ninjas_find_}x_Jade_Coins._Doesn't_stack_with_other_Gold_Coins",
-            "x4": "100"
+            "baseValue": 5,
+            "bonus": new GameText("If_in_Inventory,_all_ninjas_find_}x_Jade_Coins._Doesn't_stack_with_other_Gold_Coins"),
+            "growth": 100
         }),
-        new NinjaItemBase(38, <NinjaItemModel>{
+        new NinjaItemBase(38, <NinjaCharmModel>{
             "internalName": "NjTr10",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Eye"),
             "x1": "10",
-            "name": "Gold Eye",
-            "x2": "3",
-            "x3": "If_in_Inventory,_all_ninjas_get_+{%_Sneaking_EXP._Doesn't_stack_with_other_Gold_Eyes",
-            "x4": "200"
+            "baseValue": 3,
+            "bonus": new GameText("If_in_Inventory,_all_ninjas_get_+{%_Sneaking_EXP._Doesn't_stack_with_other_Gold_Eyes"),
+            "growth": 200
         }),
-        new NinjaItemBase(39, <NinjaItemModel>{
+        new NinjaItemBase(39, <NinjaCharmModel>{
             "internalName": "NjTr11",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Coupon"),
             "x1": "11",
-            "name": "Gold Coupon",
-            "x2": "3",
-            "x3": "If_in_Inventory,_all_Ninja_Knowledge_is_{%_cheaper._Doesn't_stack_with_other_Gold_Coupons",
-            "x4": "60"
+            "baseValue": 3,
+            "bonus": new GameText("If_in_Inventory,_all_Ninja_Knowledge_is_{%_cheaper._Doesn't_stack_with_other_Gold_Coupons"),
+            "growth": 60
         }),
-        new NinjaItemBase(40, <NinjaItemModel>{
+        new NinjaItemBase(40, <NinjaCharmModel>{
             "internalName": "NjTr12",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Scroll"),
             "x1": "12",
-            "name": "Gold Scroll",
-            "x2": "3",
-            "x3": "If_in_Inventory,_most_charms_give_}x_higher_bonus_than_displayed._Doesn't_stack_with_other_Gold_Scrolls",
-            "x4": "125"
+            "baseValue": 3,
+            "bonus": new GameText("If_in_Inventory,_most_charms_give_}x_higher_bonus_than_displayed._Doesn't_stack_with_other_Gold_Scrolls"),
+            "growth": 125
         }),
-        new NinjaItemBase(41, <NinjaItemModel>{
+        new NinjaItemBase(41, <NinjaCharmModel>{
             "internalName": "NjTr13",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Blue_Belt"),
             "x1": "13",
-            "name": "Blue Belt",
-            "x2": "10",
-            "x3": "Gives_+{%_Sneaking_EXP._If_there_are_no_other_ninjas_on_floor,_this_bonus_is_tripled",
-            "x4": "200"
+            "baseValue": 10,
+            "bonus": new GameText("Gives_+{%_Sneaking_EXP._If_there_are_no_other_ninjas_on_floor,_this_bonus_is_tripled"),
+            "growth": 200
         }),
-        new NinjaItemBase(42, <NinjaItemModel>{
+        new NinjaItemBase(42, <NinjaCharmModel>{
             "internalName": "NjTr14",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Green_Belt"),
             "x1": "14",
-            "name": "Green Belt",
-            "x2": "10",
-            "x3": "Find_+{%_more_Jade_Coins._If_there_are_no_other_ninjas_on_floor,_this_bonus_is_tripled.",
-            "x4": "200"
+            "baseValue": 10,
+            "bonus": new GameText("Find_+{%_more_Jade_Coins._If_there_are_no_other_ninjas_on_floor,_this_bonus_is_tripled."),
+            "growth": 200
         }),
-        new NinjaItemBase(43, <NinjaItemModel>{
+        new NinjaItemBase(43, <NinjaCharmModel>{
             "internalName": "NjTr15",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Goodie_Bag"),
             "x1": "15",
-            "name": "Goodie Bag",
-            "x2": "25",
-            "x3": "Find_+{%_more_Jade_Coins.",
-            "x4": "250"
+            "baseValue": 25,
+            "bonus": new GameText("Find_+{%_more_Jade_Coins."),
+            "growth": 250
         }),
-        new NinjaItemBase(44, <NinjaItemModel>{
+        new NinjaItemBase(44, <NinjaCharmModel>{
             "internalName": "NjTr16",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Lotus_Flower"),
             "x1": "16",
-            "name": "Lotus Flower",
-            "x2": "25",
-            "x3": "All_other_Ninjas_on_same_floor_get_+{%_Stealth",
-            "x4": "700"
+            "baseValue": 25,
+            "bonus": new GameText("All_other_Ninjas_on_same_floor_get_+{%_Stealth"),
+            "growth": 700
         }),
-        new NinjaItemBase(45, <NinjaItemModel>{
+        new NinjaItemBase(45, <NinjaCharmModel>{
             "internalName": "NjTr17",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Rosaries"),
             "x1": "17",
-            "name": "Rosaries",
-            "x2": "35",
-            "x3": "Gives_you_}x_Total_Stealth",
-            "x4": "1700"
+            "baseValue": 35,
+            "bonus": new GameText("Gives_you_}x_Total_Stealth"),
+            "growth": 1700
         }),
-        new NinjaItemBase(46, <NinjaItemModel>{
+        new NinjaItemBase(46, <NinjaCharmModel>{
             "internalName": "NjTr18",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Dagger"),
             "x1": "18",
-            "name": "Gold Dagger",
-            "x2": "5",
-            "x3": "If_in_Inventory,_all_ninjas_get_+{%_Nunchaku_Damage._Doesn't_stack_with_other_Gold_Daggers",
-            "x4": "200"
+            "baseValue": 5,
+            "bonus": new GameText("If_in_Inventory,_all_ninjas_get_+{%_Nunchaku_Damage._Doesn't_stack_with_other_Gold_Daggers"),
+            "growth": 200
         }),
-        new NinjaItemBase(47, <NinjaItemModel>{
+        new NinjaItemBase(47, <NinjaCharmModel>{
             "internalName": "NjTr19",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Black_Belt"),
             "x1": "19",
-            "name": "Black Belt",
-            "x2": "20",
-            "x3": "+{%_Sneaking_EXP_and_Jade_coins._If_there_are_no_other_ninjas_on_floor,_this_bonus_is_tripled.",
-            "x4": "400"
+            "baseValue": 20,
+            "bonus": new GameText("+{%_Sneaking_EXP_and_Jade_coins._If_there_are_no_other_ninjas_on_floor,_this_bonus_is_tripled."),
+            "growth": 400
         }),
-        new NinjaItemBase(48, <NinjaItemModel>{
+        new NinjaItemBase(48, <NinjaCharmModel>{
             "internalName": "NjTr20",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Beads"),
             "x1": "20",
-            "name": "Gold Beads",
-            "x2": "25",
-            "x3": "If_in_Inventory,_all_ninjas_get_+{%_Total_Stealth._Doesn't_stack_with_other_Gold_Beads",
-            "x4": "500"
+            "baseValue": 25,
+            "bonus": new GameText("If_in_Inventory,_all_ninjas_get_+{%_Total_Stealth._Doesn't_stack_with_other_Gold_Beads"),
+            "growth": 500
         }),
-        new NinjaItemBase(49, <NinjaItemModel>{
+        new NinjaItemBase(49, <NinjaCharmModel>{
             "internalName": "NjTr21",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Star"),
             "x1": "21",
-            "name": "Gold Star",
-            "x2": "2",
-            "x3": "If_in_Inventory,_charms_found_have_a_+{_higher_Max_LV._Doesn't_stack_with_other_Gold_Stars",
-            "x4": "25"
+            "baseValue": 2,
+            "bonus": new GameText("If_in_Inventory,_charms_found_have_a_+{_higher_Max_LV._Doesn't_stack_with_other_Gold_Stars"),
+            "growth": 25
         }),
-        new NinjaItemBase(50, <NinjaItemModel>{
+        new NinjaItemBase(50, <NinjaCharmModel>{
             "internalName": "NjTr22",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Sai"),
             "x1": "22",
-            "name": "Gold Sai",
-            "x2": "4",
-            "x3": "If_in_Inventory,_all_ninjas_get_+{%_Nunchaku_Dmg_Per_10_Sneak_LV._Doesn't_stack_with_other_Gold_Sais",
-            "x4": "25"
+            "baseValue": 4,
+            "bonus": new GameText("If_in_Inventory,_all_ninjas_get_+{%_Nunchaku_Dmg_Per_10_Sneak_LV._Doesn't_stack_with_other_Gold_Sais"),
+            "growth": 25
         }),
-        new NinjaItemBase(51, <NinjaItemModel>{
+        new NinjaItemBase(51, <NinjaCharmModel>{
             "internalName": "NjTr23",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Envelope"),
             "x1": "23",
-            "name": "Gold Envelope",
-            "x2": "5",
-            "x3": "If_in_Inventory,_all_ninjas_find_+{%_Jade_Per_10_Sneak_LV._Doesn't_stack_with_other_Gold_Envelope",
-            "x4": "50"
+            "baseValue": 5,
+            "bonus": new GameText("If_in_Inventory,_all_ninjas_find_+{%_Jade_Per_10_Sneak_LV._Doesn't_stack_with_other_Gold_Envelope"),
+            "growth": 50
         }),
-        new NinjaItemBase(52, <NinjaItemModel>{
+        new NinjaItemBase(52, <NinjaCharmModel>{
             "internalName": "NjTr24",
-            "kind": 2,
+            "kind": NinjaItemKindEnum.Charm,
+            "name": new GameText("Gold_Q_Mark"),
             "x1": "24",
-            "name": "Gold Q Mark",
-            "x2": "3",
-            "x3": "If_in_Inventory,_all_ninjas_perform_actions_+{%_faster._Doesn't_stack_with_other_Gold_Q_Marks",
-            "x4": "30"
+            "baseValue": 3,
+            "bonus": new GameText("If_in_Inventory,_all_ninjas_perform_actions_+{%_faster._Doesn't_stack_with_other_Gold_Q_Marks"),
+            "growth": 30
         }),
-        new NinjaItemBase(53, <NinjaItemModel>{
+        new NinjaItemBase(53, <NinjaGemstoneModel>{
             "internalName": "NjGem0",
-            "kind": 4,
+            "kind": NinjaItemKindEnum.Gemstone,
+            "name": new GameText("Aquamarine"),
             "x1": "130",
-            "name": "Aquamarine",
-            "x2": "40",
-            "x3": "Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge.",
-            "x4": "10000"
+            "baseValue": 40,
+            "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
+            "scale": 10000
         }),
-        new NinjaItemBase(54, <NinjaItemModel>{
+        new NinjaItemBase(54, <NinjaGemstoneModel>{
             "internalName": "NjGem1",
-            "kind": 4,
+            "kind": NinjaItemKindEnum.Gemstone,
+            "name": new GameText("Malachite"),
             "x1": "70",
-            "name": "Malachite",
-            "x2": "15",
-            "x3": "Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge.",
-            "x4": "5000"
+            "baseValue": 15,
+            "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
+            "scale": 5000
         }),
-        new NinjaItemBase(55, <NinjaItemModel>{
+        new NinjaItemBase(55, <NinjaGemstoneModel>{
             "internalName": "NjGem2",
-            "kind": 4,
+            "kind": NinjaItemKindEnum.Gemstone,
+            "name": new GameText("Garnet"),
             "x1": "285",
-            "name": "Garnet",
-            "x2": "12",
-            "x3": "Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge.",
-            "x4": "2500"
+            "baseValue": 12,
+            "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
+            "scale": 2500
         }),
-        new NinjaItemBase(56, <NinjaItemModel>{
+        new NinjaItemBase(56, <NinjaGemstoneModel>{
             "internalName": "NjGem3",
-            "kind": 4,
+            "kind": NinjaItemKindEnum.Gemstone,
+            "name": new GameText("Starite"),
             "x1": "0",
-            "name": "Starite",
-            "x2": "5",
-            "x3": "Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge.",
-            "x4": "200"
+            "baseValue": 5,
+            "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
+            "scale": 200
         }),
-        new NinjaItemBase(57, <NinjaItemModel>{
+        new NinjaItemBase(57, <NinjaGemstoneModel>{
             "internalName": "NjGem4",
-            "kind": 4,
+            "kind": NinjaItemKindEnum.Gemstone,
+            "name": new GameText("Topaz"),
             "x1": "-35",
-            "name": "Topaz",
-            "x2": "10",
-            "x3": "Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge.",
-            "x4": "1000"
+            "baseValue": 10,
+            "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
+            "scale": 1000
         }),
-        new NinjaItemBase(58, <NinjaItemModel>{
+        new NinjaItemBase(58, <NinjaGemstoneModel>{
             "internalName": "NjGem5",
-            "kind": 4,
+            "kind": NinjaItemKindEnum.Gemstone,
+            "name": new GameText("Moissanite"),
             "x1": "230",
-            "name": "Moissanite",
-            "x2": "3",
-            "x3": "Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge.",
-            "x4": "300"
+            "baseValue": 3,
+            "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
+            "scale": 300
         }),
-        new NinjaItemBase(59, <NinjaItemModel>{
+        new NinjaItemBase(59, <NinjaGemstoneModel>{
             "internalName": "NjGem6",
-            "kind": 4,
+            "kind": NinjaItemKindEnum.Gemstone,
+            "name": new GameText("Emerald"),
             "x1": "70",
-            "name": "Emerald",
-            "x2": "1",
-            "x3": "Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge.",
-            "x4": "2500"
+            "baseValue": 1,
+            "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
+            "scale": 2500
         }),
-        new NinjaItemBase(60, <NinjaItemModel>{
+        new NinjaItemBase(60, <NinjaGemstoneModel>{
             "internalName": "NjGem7",
-            "kind": 4,
+            "kind": NinjaItemKindEnum.Gemstone,
+            "name": new GameText("Firefrost"),
             "x1": "290",
-            "name": "Firefrost",
-            "x2": "1",
-            "x3": "Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge.",
-            "x4": "30"
+            "baseValue": 1,
+            "description": new GameText("Hold_down_to_add_this_Gemstone_to_your_collection._View_collection_and_bonuses_in_Ninja_Knowledge."),
+            "scale": 30
         }),
-        new NinjaItemBase(61, <NinjaItemModel>{
+        new NinjaItemBase(61, <NinjaSymbolModel>{
             "internalName": "NjSym0",
-            "kind": 5,
+            "kind": NinjaItemKindEnum.Symbol,
+            "name": new GameText("Lesser_Symbol"),
             "x1": "4",
-            "name": "Lesser Symbol",
             "x2": "1",
-            "x3": "Hold_down_for_a_{_chance_to_boost_this_slot_to_Lv_}._Charms_here_will_then_give_a_$x_higher_bonus!",
-            "x4": "1"
+            "description": new GameText("Hold_down_for_a_{_chance_to_boost_this_slot_to_Lv_}._Charms_here_will_then_give_a_$x_higher_bonus!"),
+            "x3": "1"
         }),
-        new NinjaItemBase(62, <NinjaItemModel>{
+        new NinjaItemBase(62, <NinjaSymbolModel>{
             "internalName": "NjSym1",
-            "kind": 5,
+            "kind": NinjaItemKindEnum.Symbol,
+            "name": new GameText("Modest_Symbol"),
             "x1": "4",
-            "name": "Modest Symbol",
             "x2": "5",
-            "x3": "Hold_down_for_a_{_chance_to_boost_this_slot_to_Lv_}._Charms_here_will_then_give_a_$x_higher_bonus!",
-            "x4": "1"
+            "description": new GameText("Hold_down_for_a_{_chance_to_boost_this_slot_to_Lv_}._Charms_here_will_then_give_a_$x_higher_bonus!"),
+            "x3": "1"
         }),
-        new NinjaItemBase(63, <NinjaItemModel>{
+        new NinjaItemBase(63, <NinjaSymbolModel>{
             "internalName": "NjSym2",
-            "kind": 5,
+            "kind": NinjaItemKindEnum.Symbol,
+            "name": new GameText("Grand_Symbol"),
             "x1": "4",
-            "name": "Grand Symbol",
             "x2": "20",
-            "x3": "Hold_down_for_a_{_chance_to_boost_this_slot_to_Lv_}._Charms_here_will_then_give_a_$x_higher_bonus!",
-            "x4": "1"
+            "description": new GameText("Hold_down_for_a_{_chance_to_boost_this_slot_to_Lv_}._Charms_here_will_then_give_a_$x_higher_bonus!"),
+            "x3": "1"
         }),
-        new NinjaItemBase(64, <NinjaItemModel>{
+        new NinjaItemBase(64, <NinjaPristineCharmModel>{
             "internalName": "NjTrP0",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Sparkle_Log"),
             "x1": "0",
-            "name": "Sparkle Log",
-            "x2": "20",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Total_DMG"
+            "bonusValue": 20,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Total_DMG")
         }),
-        new NinjaItemBase(65, <NinjaItemModel>{
+        new NinjaItemBase(65, <NinjaPristineCharmModel>{
             "internalName": "NjTrP1",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Fruit_Rolle"),
             "x1": "1",
-            "name": "Fruit Rolle",
-            "x2": "20",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_AGI"
+            "bonusValue": 20,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_AGI")
         }),
-        new NinjaItemBase(66, <NinjaItemModel>{
+        new NinjaItemBase(66, <NinjaPristineCharmModel>{
             "internalName": "NjTrP2",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Glowing_Veil"),
             "x1": "2",
-            "name": "Glowing Veil",
-            "x2": "40",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Artifact_Find_Chance"
+            "bonusValue": 40,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Artifact_Find_Chance")
         }),
-        new NinjaItemBase(67, <NinjaItemModel>{
+        new NinjaItemBase(67, <NinjaPristineCharmModel>{
             "internalName": "NjTrP3",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Cotton_Candy"),
             "x1": "3",
-            "name": "Cotton Candy",
-            "x2": "15",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Drop_Rate"
+            "bonusValue": 15,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Drop_Rate")
         }),
-        new NinjaItemBase(68, <NinjaItemModel>{
+        new NinjaItemBase(68, <NinjaPristineCharmModel>{
             "internalName": "NjTrP4",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Sugar_Bomb"),
             "x1": "4",
-            "name": "Sugar Bomb",
-            "x2": "20",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_STR"
+            "bonusValue": 20,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_STR")
         }),
-        new NinjaItemBase(69, <NinjaItemModel>{
+        new NinjaItemBase(69, <NinjaPristineCharmModel>{
             "internalName": "NjTrP5",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Gumm_Eye"),
             "x1": "5",
-            "name": "Gumm Eye",
-            "x2": "20",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_LUK"
+            "bonusValue": 20,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_LUK")
         }),
-        new NinjaItemBase(70, <NinjaItemModel>{
+        new NinjaItemBase(70, <NinjaPristineCharmModel>{
             "internalName": "NjTrP6",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Bubblegum_Law"),
             "x1": "6",
-            "name": "Bubblegum Law",
-            "x2": "25",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Kill_per_Kill"
+            "bonusValue": 25,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Kill_per_Kill")
         }),
-        new NinjaItemBase(71, <NinjaItemModel>{
+        new NinjaItemBase(71, <NinjaPristineCharmModel>{
             "internalName": "NjTrP7",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Sour_Wowzer"),
             "x1": "7",
-            "name": "Sour Wowzer",
-            "x2": "50",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_Sneaking_EXP_gain"
+            "bonusValue": 50,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_Sneaking_EXP_gain")
         }),
-        new NinjaItemBase(72, <NinjaItemModel>{
+        new NinjaItemBase(72, <NinjaPristineCharmModel>{
             "internalName": "NjTrP8",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Crystal_Comb"),
             "x1": "8",
-            "name": "Crystal Comb",
-            "x2": "30",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Bigger_Summoning_Winner_Bonuses"
+            "bonusValue": 30,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Bigger_Summoning_Winner_Bonuses")
         }),
-        new NinjaItemBase(73, <NinjaItemModel>{
+        new NinjaItemBase(73, <NinjaPristineCharmModel>{
             "internalName": "NjTrP9",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Rock_Candy"),
             "x1": "9",
-            "name": "Rock Candy",
-            "x2": "50",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_Farming_EXP_gain"
+            "bonusValue": 50,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_Farming_EXP_gain")
         }),
-        new NinjaItemBase(74, <NinjaItemModel>{
+        new NinjaItemBase(74, <NinjaPristineCharmModel>{
             "internalName": "NjTrP10",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Lollipop_Law"),
             "x1": "10",
-            "name": "Lollipop Law",
-            "x2": "20",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_WIS"
+            "bonusValue": 20,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_WIS")
         }),
-        new NinjaItemBase(75, <NinjaItemModel>{
+        new NinjaItemBase(75, <NinjaPristineCharmModel>{
             "internalName": "NjTrP11",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Taffy_Disc"),
             "x1": "11",
-            "name": "Taffy Disc",
-            "x2": "50",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Higher_Overgrowth_Chance"
+            "bonusValue": 50,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Higher_Overgrowth_Chance")
         }),
-        new NinjaItemBase(76, <NinjaItemModel>{
+        new NinjaItemBase(76, <NinjaPristineCharmModel>{
             "internalName": "NjTrP12",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Stick_of_Chew"),
             "x1": "12",
-            "name": "Stick of Chew",
-            "x2": "30",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_All_Essence_Generation"
+            "bonusValue": 30,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_All_Essence_Generation")
         }),
-        new NinjaItemBase(77, <NinjaItemModel>{
+        new NinjaItemBase(77, <NinjaPristineCharmModel>{
             "internalName": "NjTrP13",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Treat_Sack"),
             "x1": "13",
-            "name": "Treat Sack",
-            "x2": "40",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Jade_Coin_gain"
+            "bonusValue": 40,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Jade_Coin_gain")
         }),
-        new NinjaItemBase(78, <NinjaItemModel>{
+        new NinjaItemBase(78, <NinjaPristineCharmModel>{
             "internalName": "NjTrP14",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Gumm_Stick"),
             "x1": "14",
-            "name": "Gumm Stick",
-            "x2": "50",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_Golden_Food_bonus"
+            "bonusValue": 50,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_Golden_Food_bonus")
         }),
-        new NinjaItemBase(79, <NinjaItemModel>{
+        new NinjaItemBase(79, <NinjaPristineCharmModel>{
             "internalName": "NjTrP15",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Lolly_Flower"),
             "x1": "15",
-            "name": "Lolly Flower",
-            "x2": "25",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_Printer_Output"
+            "bonusValue": 25,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_Printer_Output")
         }),
-        new NinjaItemBase(80, <NinjaItemModel>{
+        new NinjaItemBase(80, <NinjaPristineCharmModel>{
             "internalName": "NjTrP16",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Gumball_Necklace"),
             "x1": "16",
-            "name": "Gumball Necklace",
-            "x2": "40",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Money_from_Monsters"
+            "bonusValue": 40,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Money_from_Monsters")
         }),
-        new NinjaItemBase(81, <NinjaItemModel>{
+        new NinjaItemBase(81, <NinjaPristineCharmModel>{
             "internalName": "NjTrP17",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Liqorice_Rolle"),
             "x1": "17",
-            "name": "Liqorice Rolle",
-            "x2": "25",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Bigger_Bonuses_of_Non_Misc_Stamps"
+            "bonusValue": 25,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Bigger_Bonuses_of_Non_Misc_Stamps")
         }),
-        new NinjaItemBase(82, <NinjaItemModel>{
+        new NinjaItemBase(82, <NinjaPristineCharmModel>{
             "internalName": "NjTrP18",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Glimmerchain"),
             "x1": "18",
-            "name": "Glimmerchain",
-            "x2": "30",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Extra_Deathbringer_Bones"
+            "bonusValue": 30,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Extra_Deathbringer_Bones")
         }),
-        new NinjaItemBase(83, <NinjaItemModel>{
+        new NinjaItemBase(83, <NinjaPristineCharmModel>{
             "internalName": "NjTrP19",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Twinkle_Taffy"),
             "x1": "19",
-            "name": "Twinkle Taffy",
-            "x2": "30",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Extra_Windwalker_Dust"
+            "bonusValue": 30,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Extra_Windwalker_Dust")
         }),
-        new NinjaItemBase(84, <NinjaItemModel>{
+        new NinjaItemBase(84, <NinjaPristineCharmModel>{
             "internalName": "NjTrP20",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Jellypick"),
             "x1": "20",
-            "name": "Jellypick",
-            "x2": "20",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "+{%_Stamp_Doubler_Bonus"
+            "bonusValue": 20,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("+{%_Stamp_Doubler_Bonus")
         }),
-        new NinjaItemBase(85, <NinjaItemModel>{
+        new NinjaItemBase(85, <NinjaPristineCharmModel>{
             "internalName": "NjTrP21",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Candy_Cache"),
             "x1": "21",
-            "name": "Candy Cache",
-            "x2": "40",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Villager_EXP"
+            "bonusValue": 40,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Villager_EXP")
         }),
-        new NinjaItemBase(86, <NinjaItemModel>{
+        new NinjaItemBase(86, <NinjaPristineCharmModel>{
             "internalName": "NjTrP22",
-            "kind": 3,
+            "kind": NinjaItemKindEnum.PristineCharm,
+            "name": new GameText("Mystery_Fizz"),
             "x1": "22",
-            "name": "Mystery Fizz",
-            "x2": "30",
-            "x3": "Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus.",
-            "x4": "}x_Extra_Arcane_Cultist_Tachyons"
+            "bonusValue": 30,
+            "description": new GameText("Hold_down_to_add_this_Pristine_Charm_to_your_collection_in_the_Lobby._Click_it_there_to_see_its_bonus."),
+            "bonus": new GameText("}x_Extra_Arcane_Cultist_Tachyons")
         })    
 ]
 }

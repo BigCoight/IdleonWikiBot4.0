@@ -1,14 +1,16 @@
+import { GameText } from './gameText';
+
 export interface GameClassModel {
     index: number,
-    name: string,
-    familyBonus: string,
+    name: GameText,
+    familyBonus: GameText,
     x1?: number,
     x2?: number,
-    familyScaling: string,
-    x3: string,
-    x4: string,
-    x5: string,
-    accountBonus?: string,
+    familyScaling: GameText,
+    x3: GameText,
+    x4: GameText,
+    x5: GameText,
+    accountBonus?: GameText,
     accountBonusLevel?: number,
     promotions?: number[]
 }

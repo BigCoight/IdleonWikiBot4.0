@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { QuestNameModel } from '../model/questNameModel';
 
 export class QuestNameBase { constructor(public index: number, public data: QuestNameModel) { } }
@@ -11,7 +12,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "TP_Pete1",
             "reclaimable": false,
-            "name": "Roll of Anger",
+            "name": new GameText("Roll_of_Anger"),
             "difficulty": 4
         }),
         new QuestNameBase(1, <QuestNameModel>{
@@ -19,7 +20,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Town_Marble1",
             "reclaimable": false,
-            "name": "Visualizing the Sculpture Within...",
+            "name": new GameText("Visualizing_the_Sculpture_Within..."),
             "difficulty": 3
         }),
         new QuestNameBase(2, <QuestNameModel>{
@@ -27,7 +28,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Obol_Altar1",
             "reclaimable": false,
-            "name": "Bad Kitty, get off that altar!",
+            "name": new GameText("Bad_Kitty,_get_off_that_altar!"),
             "difficulty": 6
         }),
         new QuestNameBase(3, <QuestNameModel>{
@@ -35,7 +36,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Woodsman1",
             "reclaimable": false,
-            "name": "A noob's first swing",
+            "name": new GameText("A_noob's_first_swing"),
             "difficulty": 1
         }),
         new QuestNameBase(4, <QuestNameModel>{
@@ -43,7 +44,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Woodsman2",
             "reclaimable": false,
-            "name": "A noob's 2nd first swing",
+            "name": new GameText("A_noob's_2nd_first_swing"),
             "difficulty": 2
         }),
         new QuestNameBase(5, <QuestNameModel>{
@@ -51,7 +52,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Woodsman3",
             "reclaimable": false,
-            "name": "It's Just a Plank, Bro!",
+            "name": new GameText("It's_Just_a_Plank,_Bro!"),
             "difficulty": 3
         }),
         new QuestNameBase(6, <QuestNameModel>{
@@ -59,7 +60,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Scripticus1",
             "reclaimable": false,
-            "name": "The Journey Begins!",
+            "name": new GameText("The_Journey_Begins!"),
             "difficulty": 1
         }),
         new QuestNameBase(7, <QuestNameModel>{
@@ -67,7 +68,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Scripticus2",
             "reclaimable": true,
-            "name": "Hardcore Gamer Status, Here I Come!",
+            "name": new GameText("Hardcore_Gamer_Status,_Here_I_Come!"),
             "difficulty": 2
         }),
         new QuestNameBase(8, <QuestNameModel>{
@@ -75,7 +76,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Krunk1",
             "reclaimable": false,
-            "name": "A Plot to be Perfect",
+            "name": new GameText("A_Plot_to_be_Perfect"),
             "difficulty": 2
         }),
         new QuestNameBase(9, <QuestNameModel>{
@@ -83,7 +84,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Glumlee1",
             "reclaimable": false,
-            "name": "Learning to Swing",
+            "name": new GameText("Learning_to_Swing"),
             "difficulty": 1
         }),
         new QuestNameBase(10, <QuestNameModel>{
@@ -91,7 +92,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Picnic_Stowaway1",
             "reclaimable": false,
-            "name": "The Hungry Stowaway",
+            "name": new GameText("The_Hungry_Stowaway"),
             "difficulty": 2
         }),
         new QuestNameBase(11, <QuestNameModel>{
@@ -99,7 +100,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Scripticus3",
             "reclaimable": false,
-            "name": "Gear Up, Gamer!",
+            "name": new GameText("Gear_Up,_Gamer!"),
             "difficulty": 1
         }),
         new QuestNameBase(12, <QuestNameModel>{
@@ -107,7 +108,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 13,
             "internalName": "Scripticus4",
             "reclaimable": false,
-            "name": "Mr. Worldwide",
+            "name": new GameText("Mr._Worldwide"),
             "difficulty": 3
         }),
         new QuestNameBase(13, <QuestNameModel>{
@@ -115,7 +116,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Glumlee2",
             "reclaimable": false,
-            "name": "Learning to Smelt",
+            "name": new GameText("Learning_to_Smelt"),
             "difficulty": 2
         }),
         new QuestNameBase(14, <QuestNameModel>{
@@ -123,7 +124,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 17,
             "internalName": "Scripticus5",
             "reclaimable": false,
-            "name": "The Choice is Yours!",
+            "name": new GameText("The_Choice_is_Yours!"),
             "difficulty": 1
         }),
         new QuestNameBase(15, <QuestNameModel>{
@@ -131,7 +132,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Hamish1",
             "reclaimable": false,
-            "name": "The Hamazing Plot Twist",
+            "name": new GameText("The_Hamazing_Plot_Twist"),
             "difficulty": 2
         }),
         new QuestNameBase(16, <QuestNameModel>{
@@ -139,7 +140,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Mr_Pigibank1",
             "reclaimable": false,
-            "name": "A Pig and his Stamps",
+            "name": new GameText("A_Pig_and_his_Stamps"),
             "difficulty": 2
         }),
         new QuestNameBase(17, <QuestNameModel>{
@@ -147,7 +148,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Secretkeeper1",
             "reclaimable": false,
-            "name": "The Few, the Proud",
+            "name": new GameText("The_Few,_the_Proud"),
             "difficulty": 1
         }),
         new QuestNameBase(18, <QuestNameModel>{
@@ -155,7 +156,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Promotheus1",
             "reclaimable": false,
-            "name": "I'm Ready, Promotion!",
+            "name": new GameText("I'm_Ready,_Promotion!"),
             "difficulty": 2
         }),
         new QuestNameBase(19, <QuestNameModel>{
@@ -163,7 +164,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Promotheus2",
             "reclaimable": true,
-            "name": "Three Right Answers",
+            "name": new GameText("Three_Right_Answers"),
             "difficulty": 1
         }),
         new QuestNameBase(20, <QuestNameModel>{
@@ -171,7 +172,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Bushlyte1",
             "reclaimable": false,
-            "name": "A Peanut for your Thoughts",
+            "name": new GameText("A_Peanut_for_your_Thoughts"),
             "difficulty": 1
         }),
         new QuestNameBase(21, <QuestNameModel>{
@@ -179,7 +180,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Bushlyte2",
             "reclaimable": false,
-            "name": "Honk if you Love Peanuts!",
+            "name": new GameText("Honk_if_you_Love_Peanuts!"),
             "difficulty": 2
         }),
         new QuestNameBase(22, <QuestNameModel>{
@@ -187,7 +188,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Bushlyte3",
             "reclaimable": false,
-            "name": "A Peanut Saved is a Peanut not Eaten!",
+            "name": new GameText("A_Peanut_Saved_is_a_Peanut_not_Eaten!"),
             "difficulty": 3
         }),
         new QuestNameBase(23, <QuestNameModel>{
@@ -195,7 +196,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Rocklyte1",
             "reclaimable": true,
-            "name": "How It's Made, Episode 7. The Super Peanut",
+            "name": new GameText("How_It's_Made,_Episode_7._The_Super_Peanut"),
             "difficulty": 3
         }),
         new QuestNameBase(24, <QuestNameModel>{
@@ -203,7 +204,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Rocklyte2",
             "reclaimable": false,
-            "name": "If Life Gives you Peanuts, make Shiny Peanuts!",
+            "name": new GameText("If_Life_Gives_you_Peanuts,_make_Shiny_Peanuts!"),
             "difficulty": 4
         }),
         new QuestNameBase(25, <QuestNameModel>{
@@ -211,7 +212,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Rocklyte3",
             "reclaimable": true,
-            "name": "Becoming the Best Beginner",
+            "name": new GameText("Becoming_the_Best_Beginner"),
             "difficulty": 1
         }),
         new QuestNameBase(26, <QuestNameModel>{
@@ -219,7 +220,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 20,
             "internalName": "Scripticus6",
             "reclaimable": false,
-            "name": "Certified Swinger, of Pickaxes of course!",
+            "name": new GameText("Certified_Swinger,_of_Pickaxes_of_course!"),
             "difficulty": 3
         }),
         new QuestNameBase(27, <QuestNameModel>{
@@ -227,7 +228,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Picnic_Stowaway2",
             "reclaimable": false,
-            "name": "Beating Up Frogs for some Sauce",
+            "name": new GameText("Beating_Up_Frogs_for_some_Sauce"),
             "difficulty": 3
         }),
         new QuestNameBase(28, <QuestNameModel>{
@@ -235,7 +236,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Picnic_Stowaway3",
             "reclaimable": false,
-            "name": "Live-Action Entertainment",
+            "name": new GameText("Live-Action_Entertainment"),
             "difficulty": 3
         }),
         new QuestNameBase(29, <QuestNameModel>{
@@ -243,7 +244,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 23,
             "internalName": "Scripticus7",
             "reclaimable": false,
-            "name": "The Smithing Grind",
+            "name": new GameText("The_Smithing_Grind"),
             "difficulty": 2
         }),
         new QuestNameBase(30, <QuestNameModel>{
@@ -251,7 +252,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 25,
             "internalName": "Scripticus8",
             "reclaimable": true,
-            "name": "Warrior, Archer or Mage?",
+            "name": new GameText("Warrior,_Archer_or_Mage?"),
             "difficulty": 4
         }),
         new QuestNameBase(31, <QuestNameModel>{
@@ -259,7 +260,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Glumlee3",
             "reclaimable": true,
-            "name": "Literally Burning your Money",
+            "name": new GameText("Literally_Burning_your_Money"),
             "difficulty": 1
         }),
         new QuestNameBase(32, <QuestNameModel>{
@@ -267,7 +268,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Stiltzcho1",
             "reclaimable": false,
-            "name": "Outta the Way Slimes",
+            "name": new GameText("Outta_the_Way_Slimes"),
             "difficulty": 3
         }),
         new QuestNameBase(33, <QuestNameModel>{
@@ -275,7 +276,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Stiltzcho2",
             "reclaimable": false,
-            "name": "No Stone Unturned",
+            "name": new GameText("No_Stone_Unturned"),
             "difficulty": 3
         }),
         new QuestNameBase(34, <QuestNameModel>{
@@ -283,7 +284,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 16,
             "internalName": "Stiltzcho3",
             "reclaimable": true,
-            "name": "Investigator by Day, Prankster by Night",
+            "name": new GameText("Investigator_by_Day,_Prankster_by_Night"),
             "difficulty": 4
         }),
         new QuestNameBase(35, <QuestNameModel>{
@@ -291,7 +292,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 33,
             "internalName": "Scripticus9",
             "reclaimable": false,
-            "name": "Stiltzcho, the Leaf Scout",
+            "name": new GameText("Stiltzcho,_the_Leaf_Scout"),
             "difficulty": 5
         }),
         new QuestNameBase(36, <QuestNameModel>{
@@ -299,7 +300,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 21,
             "internalName": "Picnic_Stowaway4",
             "reclaimable": false,
-            "name": "The Most Important Meal of the Day",
+            "name": new GameText("The_Most_Important_Meal_of_the_Day"),
             "difficulty": 2
         }),
         new QuestNameBase(37, <QuestNameModel>{
@@ -307,7 +308,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 24,
             "internalName": "Picnic_Stowaway5",
             "reclaimable": false,
-            "name": "Brunchin' with the Blobs",
+            "name": new GameText("Brunchin'_with_the_Blobs"),
             "difficulty": 3
         }),
         new QuestNameBase(38, <QuestNameModel>{
@@ -315,7 +316,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 27,
             "internalName": "Picnic_Stowaway6",
             "reclaimable": false,
-            "name": "Luncheon with the Inlaws",
+            "name": new GameText("Luncheon_with_the_Inlaws"),
             "difficulty": 4
         }),
         new QuestNameBase(39, <QuestNameModel>{
@@ -323,7 +324,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 30,
             "internalName": "Picnic_Stowaway7",
             "reclaimable": false,
-            "name": "Afternoon Tea in a Jiffy",
+            "name": new GameText("Afternoon_Tea_in_a_Jiffy"),
             "difficulty": 4
         }),
         new QuestNameBase(40, <QuestNameModel>{
@@ -331,7 +332,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 33,
             "internalName": "Picnic_Stowaway8",
             "reclaimable": false,
-            "name": "Early Evening Eating Endeavor",
+            "name": new GameText("Early_Evening_Eating_Endeavor"),
             "difficulty": 5
         }),
         new QuestNameBase(41, <QuestNameModel>{
@@ -339,7 +340,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 37,
             "internalName": "Picnic_Stowaway9",
             "reclaimable": false,
-            "name": "The Last Supper, at Least for Today!",
+            "name": new GameText("The_Last_Supper,_at_Least_for_Today!"),
             "difficulty": 5
         }),
         new QuestNameBase(42, <QuestNameModel>{
@@ -347,7 +348,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 40,
             "internalName": "Picnic_Stowaway10",
             "reclaimable": false,
-            "name": "Don't Desert the Dessert",
+            "name": new GameText("Don't_Desert_the_Dessert"),
             "difficulty": 5
         }),
         new QuestNameBase(43, <QuestNameModel>{
@@ -355,7 +356,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 44,
             "internalName": "Picnic_Stowaway11",
             "reclaimable": false,
-            "name": "A Midnight Snack",
+            "name": new GameText("A_Midnight_Snack"),
             "difficulty": 6
         }),
         new QuestNameBase(44, <QuestNameModel>{
@@ -363,7 +364,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 47,
             "internalName": "Picnic_Stowaway12",
             "reclaimable": false,
-            "name": "King of Food",
+            "name": new GameText("King_of_Food"),
             "difficulty": 8
         }),
         new QuestNameBase(45, <QuestNameModel>{
@@ -371,7 +372,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Tiki_Chief1",
             "reclaimable": false,
-            "name": "Brochure Building",
+            "name": new GameText("Brochure_Building"),
             "difficulty": 3
         }),
         new QuestNameBase(46, <QuestNameModel>{
@@ -379,7 +380,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Tiki_Chief2",
             "reclaimable": false,
-            "name": "Three Strikes, you're Out!",
+            "name": new GameText("Three_Strikes,_you're_Out!"),
             "difficulty": 3
         }),
         new QuestNameBase(47, <QuestNameModel>{
@@ -387,7 +388,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Tiki_Chief3",
             "reclaimable": false,
-            "name": "Blame it on the Glublins",
+            "name": new GameText("Blame_it_on_the_Glublins"),
             "difficulty": 4
         }),
         new QuestNameBase(48, <QuestNameModel>{
@@ -395,7 +396,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 39,
             "internalName": "Scripticus10",
             "reclaimable": false,
-            "name": "What Lies at the Heart of the Forest",
+            "name": new GameText("What_Lies_at_the_Heart_of_the_Forest"),
             "difficulty": 2
         }),
         new QuestNameBase(49, <QuestNameModel>{
@@ -403,7 +404,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 42,
             "internalName": "Scripticus11",
             "reclaimable": false,
-            "name": "The Bigger they are, the Bigger they Fall!",
+            "name": new GameText("The_Bigger_they_are,_the_Bigger_they_Fall!"),
             "difficulty": 3
         }),
         new QuestNameBase(50, <QuestNameModel>{
@@ -411,7 +412,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 47,
             "internalName": "Scripticus12",
             "reclaimable": false,
-            "name": "Champion of the Grasslands",
+            "name": new GameText("Champion_of_the_Grasslands"),
             "difficulty": 9
         }),
         new QuestNameBase(51, <QuestNameModel>{
@@ -419,7 +420,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Builder_Bird1",
             "reclaimable": false,
-            "name": "Restoring Power to the Portal",
+            "name": new GameText("Restoring_Power_to_the_Portal"),
             "difficulty": 4
         }),
         new QuestNameBase(52, <QuestNameModel>{
@@ -427,7 +428,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Mutton1",
             "reclaimable": false,
-            "name": "Beatboxing Starterpack",
+            "name": new GameText("Beatboxing_Starterpack"),
             "difficulty": 4
         }),
         new QuestNameBase(53, <QuestNameModel>{
@@ -435,7 +436,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Hamish2",
             "reclaimable": false,
-            "name": "Should We Tell Him?",
+            "name": new GameText("Should_We_Tell_Him?"),
             "difficulty": 2
         }),
         new QuestNameBase(54, <QuestNameModel>{
@@ -443,7 +444,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Funguy1",
             "reclaimable": false,
-            "name": "Mushroom Munchies",
+            "name": new GameText("Mushroom_Munchies"),
             "difficulty": 3
         }),
         new QuestNameBase(55, <QuestNameModel>{
@@ -451,7 +452,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Funguy2",
             "reclaimable": false,
-            "name": "Videogame Highscores are COOL!",
+            "name": new GameText("Videogame_Highscores_are_COOL!"),
             "difficulty": 3
         }),
         new QuestNameBase(56, <QuestNameModel>{
@@ -459,7 +460,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Dog_Bone1",
             "reclaimable": false,
-            "name": "Why he Die???",
+            "name": new GameText("Why_he_Die???"),
             "difficulty": 2
         }),
         new QuestNameBase(57, <QuestNameModel>{
@@ -467,7 +468,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Speccius1",
             "reclaimable": false,
-            "name": "More like 'Sleepius' lmao",
+            "name": new GameText("More_like_'Sleepius'_lmao"),
             "difficulty": 3
         }),
         new QuestNameBase(58, <QuestNameModel>{
@@ -475,7 +476,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Speccius2",
             "reclaimable": false,
-            "name": "Specialization Station",
+            "name": new GameText("Specialization_Station"),
             "difficulty": 1
         }),
         new QuestNameBase(59, <QuestNameModel>{
@@ -483,7 +484,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Whattso1",
             "reclaimable": false,
-            "name": "Mopey Dick",
+            "name": new GameText("Mopey_Dick"),
             "difficulty": 1
         }),
         new QuestNameBase(60, <QuestNameModel>{
@@ -491,7 +492,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Whattso2",
             "reclaimable": false,
-            "name": "The Whaley Hard Minigame",
+            "name": new GameText("The_Whaley_Hard_Minigame"),
             "difficulty": 3
         }),
         new QuestNameBase(61, <QuestNameModel>{
@@ -499,7 +500,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Scubidew1",
             "reclaimable": false,
-            "name": "Don't Step to Me, Bro!",
+            "name": new GameText("Don't_Step_to_Me,_Bro!"),
             "difficulty": 2
         }),
         new QuestNameBase(62, <QuestNameModel>{
@@ -507,7 +508,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Fishpaste971",
             "reclaimable": false,
-            "name": "'Accidental' Exploit",
+            "name": new GameText("'Accidental'_Exploit"),
             "difficulty": 3
         }),
         new QuestNameBase(63, <QuestNameModel>{
@@ -515,7 +516,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Postboy_Pablob1",
             "reclaimable": false,
-            "name": "Signed, Sealed and Lost in the Post",
+            "name": new GameText("Signed,_Sealed_and_Lost_in_the_Post"),
             "difficulty": 6
         }),
         new QuestNameBase(64, <QuestNameModel>{
@@ -523,7 +524,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "TP_Pete2",
             "reclaimable": false,
-            "name": "The Rats are to Blame!",
+            "name": new GameText("The_Rats_are_to_Blame!"),
             "difficulty": 3
         }),
         new QuestNameBase(65, <QuestNameModel>{
@@ -531,7 +532,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "TP_Pete3",
             "reclaimable": false,
-            "name": "Fired for BS Reasons!",
+            "name": new GameText("Fired_for_BS_Reasons!"),
             "difficulty": 5
         }),
         new QuestNameBase(66, <QuestNameModel>{
@@ -539,7 +540,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Sprout1",
             "reclaimable": false,
-            "name": "Sticks and Stone Something Something Bones...",
+            "name": new GameText("Sticks_and_Stone_Something_Something_Bones..."),
             "difficulty": 5
         }),
         new QuestNameBase(67, <QuestNameModel>{
@@ -547,7 +548,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Sprout2",
             "reclaimable": false,
-            "name": "Justice Wears No Clothes",
+            "name": new GameText("Justice_Wears_No_Clothes"),
             "difficulty": 4
         }),
         new QuestNameBase(68, <QuestNameModel>{
@@ -555,7 +556,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Sprout3",
             "reclaimable": false,
-            "name": "Shoe Shopping with Sprout",
+            "name": new GameText("Shoe_Shopping_with_Sprout"),
             "difficulty": 3
         }),
         new QuestNameBase(69, <QuestNameModel>{
@@ -563,7 +564,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Sprout4",
             "reclaimable": false,
-            "name": "Frisbee Fanatic",
+            "name": new GameText("Frisbee_Fanatic"),
             "difficulty": 7
         }),
         new QuestNameBase(70, <QuestNameModel>{
@@ -571,7 +572,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Krunk2",
             "reclaimable": false,
-            "name": "The Scientific Method, According to a Rock",
+            "name": new GameText("The_Scientific_Method,_According_to_a_Rock"),
             "difficulty": 4
         }),
         new QuestNameBase(71, <QuestNameModel>{
@@ -579,7 +580,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Krunk3",
             "reclaimable": false,
-            "name": "King of the Cavern",
+            "name": new GameText("King_of_the_Cavern"),
             "difficulty": 5
         }),
         new QuestNameBase(72, <QuestNameModel>{
@@ -587,7 +588,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 17,
             "internalName": "Glumlee4",
             "reclaimable": false,
-            "name": "The Impossible Task",
+            "name": new GameText("The_Impossible_Task"),
             "difficulty": 7
         }),
         new QuestNameBase(73, <QuestNameModel>{
@@ -595,7 +596,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Desert_Davey1",
             "reclaimable": false,
-            "name": "More Tasks Pls",
+            "name": new GameText("More_Tasks_Pls"),
             "difficulty": 1
         }),
         new QuestNameBase(74, <QuestNameModel>{
@@ -603,7 +604,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Cowbo_Jones1",
             "reclaimable": false,
-            "name": "The Grind Begins...?",
+            "name": new GameText("The_Grind_Begins...?"),
             "difficulty": 1
         }),
         new QuestNameBase(75, <QuestNameModel>{
@@ -611,7 +612,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Cowbo_Jones2",
             "reclaimable": false,
-            "name": "The Hatless Howerhouse!",
+            "name": new GameText("The_Hatless_Howerhouse!"),
             "difficulty": 3
         }),
         new QuestNameBase(76, <QuestNameModel>{
@@ -619,7 +620,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Cowbo_Jones3",
             "reclaimable": false,
-            "name": "No Country for One Character",
+            "name": new GameText("No_Country_for_One_Character"),
             "difficulty": 4
         }),
         new QuestNameBase(77, <QuestNameModel>{
@@ -627,7 +628,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Cowbo_Jones4",
             "reclaimable": false,
-            "name": "Say Goodbye to your Dubloon!",
+            "name": new GameText("Say_Goodbye_to_your_Dubloon!"),
             "difficulty": 2
         }),
         new QuestNameBase(78, <QuestNameModel>{
@@ -635,7 +636,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 19,
             "internalName": "Cowbo_Jones5",
             "reclaimable": false,
-            "name": "Alchemial Apprentice",
+            "name": new GameText("Alchemial_Apprentice"),
             "difficulty": 3
         }),
         new QuestNameBase(79, <QuestNameModel>{
@@ -643,7 +644,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 22,
             "internalName": "Cowbo_Jones6",
             "reclaimable": false,
-            "name": "Three Vials? Those are Rookie Numbers!",
+            "name": new GameText("Three_Vials?_Those_are_Rookie_Numbers!"),
             "difficulty": 2
         }),
         new QuestNameBase(80, <QuestNameModel>{
@@ -651,7 +652,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 24,
             "internalName": "Cowbo_Jones7",
             "reclaimable": false,
-            "name": "The Notorious B.O.B",
+            "name": new GameText("The_Notorious_B.O.B"),
             "difficulty": 4
         }),
         new QuestNameBase(81, <QuestNameModel>{
@@ -659,7 +660,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 27,
             "internalName": "Cowbo_Jones8",
             "reclaimable": false,
-            "name": "Bake Him Away, Toys",
+            "name": new GameText("Bake_Him_Away,_Toys"),
             "difficulty": 5
         }),
         new QuestNameBase(82, <QuestNameModel>{
@@ -667,7 +668,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 33,
             "internalName": "Cowbo_Jones9",
             "reclaimable": false,
-            "name": "A Hat in Crime",
+            "name": new GameText("A_Hat_in_Crime"),
             "difficulty": 4
         }),
         new QuestNameBase(83, <QuestNameModel>{
@@ -675,7 +676,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 38,
             "internalName": "Cowbo_Jones10",
             "reclaimable": false,
-            "name": "Commence Criminal Crimes!",
+            "name": new GameText("Commence_Criminal_Crimes!"),
             "difficulty": 6
         }),
         new QuestNameBase(84, <QuestNameModel>{
@@ -683,7 +684,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Loominadi1",
             "reclaimable": false,
-            "name": "Rhyming is Key!",
+            "name": new GameText("Rhyming_is_Key!"),
             "difficulty": 4
         }),
         new QuestNameBase(85, <QuestNameModel>{
@@ -691,7 +692,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Loominadi2",
             "reclaimable": false,
-            "name": "Uh, Something About Vials?",
+            "name": new GameText("Uh,_Something_About_Vials?"),
             "difficulty": 5
         }),
         new QuestNameBase(86, <QuestNameModel>{
@@ -699,7 +700,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Loominadi3",
             "reclaimable": false,
-            "name": "Journey to the Center of the Blundermines",
+            "name": new GameText("Journey_to_the_Center_of_the_Blundermines"),
             "difficulty": 5
         }),
         new QuestNameBase(87, <QuestNameModel>{
@@ -707,7 +708,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Goldric1",
             "reclaimable": false,
-            "name": "Trickle Down Economics",
+            "name": new GameText("Trickle_Down_Economics"),
             "difficulty": 2
         }),
         new QuestNameBase(88, <QuestNameModel>{
@@ -715,7 +716,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Djonnut1",
             "reclaimable": false,
-            "name": "Genie Dieting",
+            "name": new GameText("Genie_Dieting"),
             "difficulty": 4
         }),
         new QuestNameBase(89, <QuestNameModel>{
@@ -723,7 +724,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Bandit_Bob1",
             "reclaimable": false,
-            "name": "Bullets for Bandit Bob!",
+            "name": new GameText("Bullets_for_Bandit_Bob!"),
             "difficulty": 3
         }),
         new QuestNameBase(90, <QuestNameModel>{
@@ -731,7 +732,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Bandit_Bob2",
             "reclaimable": false,
-            "name": "Bob's Brand New Bandana",
+            "name": new GameText("Bob's_Brand_New_Bandana"),
             "difficulty": 2
         }),
         new QuestNameBase(91, <QuestNameModel>{
@@ -739,7 +740,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 14,
             "internalName": "Bandit_Bob3",
             "reclaimable": true,
-            "name": "Bringing Bob's Boxes",
+            "name": new GameText("Bringing_Bob's_Boxes"),
             "difficulty": 3
         }),
         new QuestNameBase(92, <QuestNameModel>{
@@ -747,7 +748,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Hamish3",
             "reclaimable": false,
-            "name": "Slime for Storage",
+            "name": new GameText("Slime_for_Storage"),
             "difficulty": 4
         }),
         new QuestNameBase(93, <QuestNameModel>{
@@ -755,7 +756,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 17,
             "internalName": "Promotheus3",
             "reclaimable": false,
-            "name": "Slovakian Scare",
+            "name": new GameText("Slovakian_Scare"),
             "difficulty": 5
         }),
         new QuestNameBase(94, <QuestNameModel>{
@@ -763,7 +764,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 20,
             "internalName": "Promotheus4",
             "reclaimable": true,
-            "name": "The Witcher, but not Really",
+            "name": new GameText("The_Witcher,_but_not_Really"),
             "difficulty": 5
         }),
         new QuestNameBase(95, <QuestNameModel>{
@@ -771,7 +772,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Funguy3",
             "reclaimable": false,
-            "name": "Partycrastination",
+            "name": new GameText("Partycrastination"),
             "difficulty": 6
         }),
         new QuestNameBase(96, <QuestNameModel>{
@@ -779,7 +780,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Funguy4",
             "reclaimable": false,
-            "name": "Party Crashin'",
+            "name": new GameText("Party_Crashin'"),
             "difficulty": 4
         }),
         new QuestNameBase(97, <QuestNameModel>{
@@ -787,7 +788,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 14,
             "internalName": "Funguy5",
             "reclaimable": false,
-            "name": "Wicked Party Cleanup",
+            "name": new GameText("Wicked_Party_Cleanup"),
             "difficulty": 5
         }),
         new QuestNameBase(98, <QuestNameModel>{
@@ -795,7 +796,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 14,
             "internalName": "Tiki_Chief4",
             "reclaimable": false,
-            "name": "Hotel? Tikivago. Sorry, couldn't Help It!",
+            "name": new GameText("Hotel?_Tikivago._Sorry,_couldn't_Help_It!"),
             "difficulty": 4
         }),
         new QuestNameBase(99, <QuestNameModel>{
@@ -803,7 +804,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Papua_Piggea2",
             "reclaimable": false,
-            "name": "Crystal Crime Stopper",
+            "name": new GameText("Crystal_Crime_Stopper"),
             "difficulty": 4
         }),
         new QuestNameBase(100, <QuestNameModel>{
@@ -811,7 +812,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Papua_Piggea3",
             "reclaimable": false,
-            "name": "Stamp Collecting",
+            "name": new GameText("Stamp_Collecting"),
             "difficulty": 6
         }),
         new QuestNameBase(101, <QuestNameModel>{
@@ -819,7 +820,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 13,
             "internalName": "Papua_Piggea4",
             "reclaimable": false,
-            "name": "This Little Piggy Felt Remorse",
+            "name": new GameText("This_Little_Piggy_Felt_Remorse"),
             "difficulty": 5
         }),
         new QuestNameBase(102, <QuestNameModel>{
@@ -827,7 +828,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Mutton2",
             "reclaimable": false,
-            "name": "Clout Chasin'",
+            "name": new GameText("Clout_Chasin'"),
             "difficulty": 3
         }),
         new QuestNameBase(103, <QuestNameModel>{
@@ -835,7 +836,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Mutton3",
             "reclaimable": false,
-            "name": "Cross Platform Promotion",
+            "name": new GameText("Cross_Platform_Promotion"),
             "difficulty": 5
         }),
         new QuestNameBase(104, <QuestNameModel>{
@@ -843,7 +844,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Mutton4",
             "reclaimable": false,
-            "name": "7 Figure Followers",
+            "name": new GameText("7_Figure_Followers"),
             "difficulty": 8
         }),
         new QuestNameBase(105, <QuestNameModel>{
@@ -851,7 +852,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Papua_Piggea1",
             "reclaimable": false,
-            "name": "Oinko Boinko",
+            "name": new GameText("Oinko_Boinko"),
             "difficulty": 3
         }),
         new QuestNameBase(106, <QuestNameModel>{
@@ -859,7 +860,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Goldric2",
             "reclaimable": false,
-            "name": "Hoopsies",
+            "name": new GameText("Hoopsies"),
             "difficulty": 2
         }),
         new QuestNameBase(107, <QuestNameModel>{
@@ -867,7 +868,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Goldric3",
             "reclaimable": false,
-            "name": "Only Winners have Portraits",
+            "name": new GameText("Only_Winners_have_Portraits"),
             "difficulty": 3
         }),
         new QuestNameBase(108, <QuestNameModel>{
@@ -875,7 +876,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 14,
             "internalName": "Goldric4",
             "reclaimable": false,
-            "name": "Criminal Code of Conduct",
+            "name": new GameText("Criminal_Code_of_Conduct"),
             "difficulty": 5
         }),
         new QuestNameBase(109, <QuestNameModel>{
@@ -883,7 +884,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 17,
             "internalName": "Goldric5",
             "reclaimable": true,
-            "name": "Dress to Impress",
+            "name": new GameText("Dress_to_Impress"),
             "difficulty": 4
         }),
         new QuestNameBase(110, <QuestNameModel>{
@@ -891,7 +892,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 44,
             "internalName": "Cowbo_Jones11",
             "reclaimable": false,
-            "name": "The Worst Trade Deal in History",
+            "name": new GameText("The_Worst_Trade_Deal_in_History"),
             "difficulty": 3
         }),
         new QuestNameBase(111, <QuestNameModel>{
@@ -899,7 +900,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 47,
             "internalName": "Cowbo_Jones12",
             "reclaimable": false,
-            "name": "Children? What'd they ever do for Me...",
+            "name": new GameText("Children?_What'd_they_ever_do_for_Me..."),
             "difficulty": 4
         }),
         new QuestNameBase(112, <QuestNameModel>{
@@ -907,7 +908,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 50,
             "internalName": "Cowbo_Jones13",
             "reclaimable": false,
-            "name": "Oh No, not the Elderly!",
+            "name": new GameText("Oh_No,_not_the_Elderly!"),
             "difficulty": 6
         }),
         new QuestNameBase(113, <QuestNameModel>{
@@ -915,7 +916,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Carpetiem1",
             "reclaimable": false,
-            "name": "Darn Lazy Gamers!",
+            "name": new GameText("Darn_Lazy_Gamers!"),
             "difficulty": 3
         }),
         new QuestNameBase(114, <QuestNameModel>{
@@ -923,7 +924,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Carpetiem2",
             "reclaimable": false,
-            "name": "Old Timey Craftin'",
+            "name": new GameText("Old_Timey_Craftin'"),
             "difficulty": 4
         }),
         new QuestNameBase(115, <QuestNameModel>{
@@ -931,7 +932,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 13,
             "internalName": "Carpetiem3",
             "reclaimable": false,
-            "name": "Be like Buster!",
+            "name": new GameText("Be_like_Buster!"),
             "difficulty": 3
         }),
         new QuestNameBase(116, <QuestNameModel>{
@@ -939,7 +940,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Typhoon1",
             "reclaimable": false,
-            "name": "Surprise Attack!",
+            "name": new GameText("Surprise_Attack!"),
             "difficulty": 2
         }),
         new QuestNameBase(117, <QuestNameModel>{
@@ -947,7 +948,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Scubidew2",
             "reclaimable": false,
-            "name": "Uncovering the Deep Sea State!!!",
+            "name": new GameText("Uncovering_the_Deep_Sea_State!!!"),
             "difficulty": 3
         }),
         new QuestNameBase(118, <QuestNameModel>{
@@ -955,7 +956,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Desert_Davey2",
             "reclaimable": false,
-            "name": "U Cool?",
+            "name": new GameText("U_Cool?"),
             "difficulty": 4
         }),
         new QuestNameBase(119, <QuestNameModel>{
@@ -963,7 +964,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Giftmas_Blobulyte1",
             "reclaimable": false,
-            "name": "Boo, Headshot!",
+            "name": new GameText("Boo,_Headshot!"),
             "difficulty": 2
         }),
         new QuestNameBase(120, <QuestNameModel>{
@@ -971,7 +972,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Giftmas_Blobulyte2",
             "reclaimable": false,
-            "name": "You Shouldn't Have! No, really.",
+            "name": new GameText("You_Shouldn't_Have!_No,_really."),
             "difficulty": 2
         }),
         new QuestNameBase(121, <QuestNameModel>{
@@ -979,7 +980,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Meel1",
             "reclaimable": false,
-            "name": "Spooky Scary Skelepoops",
+            "name": new GameText("Spooky_Scary_Skelepoops"),
             "difficulty": 3
         }),
         new QuestNameBase(122, <QuestNameModel>{
@@ -987,7 +988,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Meel2",
             "reclaimable": false,
-            "name": "Waitin' for the Cards to Drop",
+            "name": new GameText("Waitin'_for_the_Cards_to_Drop"),
             "difficulty": 7
         }),
         new QuestNameBase(123, <QuestNameModel>{
@@ -995,7 +996,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Wellington1",
             "reclaimable": false,
-            "name": "Platforms in Disguise, Platsformers!",
+            "name": new GameText("Platforms_in_Disguise,_Platsformers!"),
             "difficulty": 4
         }),
         new QuestNameBase(124, <QuestNameModel>{
@@ -1003,7 +1004,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Wellington2",
             "reclaimable": false,
-            "name": "Findin' Fingerprints",
+            "name": new GameText("Findin'_Fingerprints"),
             "difficulty": 4
         }),
         new QuestNameBase(125, <QuestNameModel>{
@@ -1011,7 +1012,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Wellington3",
             "reclaimable": false,
-            "name": "You Can't Run, but you Can Hide",
+            "name": new GameText("You_Can't_Run,_but_you_Can_Hide"),
             "difficulty": 1
         }),
         new QuestNameBase(126, <QuestNameModel>{
@@ -1019,7 +1020,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "XxX_Cattleprod_XxX1",
             "reclaimable": false,
-            "name": "Peak Gaming",
+            "name": new GameText("Peak_Gaming"),
             "difficulty": 3
         }),
         new QuestNameBase(127, <QuestNameModel>{
@@ -1027,7 +1028,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "XxX_Cattleprod_XxX2",
             "reclaimable": false,
-            "name": "Wait No, I meant Pathetic Gaming",
+            "name": new GameText("Wait_No,_I_meant_Pathetic_Gaming"),
             "difficulty": 5
         }),
         new QuestNameBase(128, <QuestNameModel>{
@@ -1035,7 +1036,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "XxX_Cattleprod_XxX3",
             "reclaimable": false,
-            "name": "Ok, NOW it's Peak Gaming!",
+            "name": new GameText("Ok,_NOW_it's_Peak_Gaming!"),
             "difficulty": 5
         }),
         new QuestNameBase(129, <QuestNameModel>{
@@ -1043,7 +1044,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Djonnut2",
             "reclaimable": false,
-            "name": "I'm Blue Dabadedada",
+            "name": new GameText("I'm_Blue_Dabadedada"),
             "difficulty": 4
         }),
         new QuestNameBase(130, <QuestNameModel>{
@@ -1051,7 +1052,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Snake_Jar1",
             "reclaimable": false,
-            "name": "Lookin' Like a Snack",
+            "name": new GameText("Lookin'_Like_a_Snack"),
             "difficulty": 3
         }),
         new QuestNameBase(131, <QuestNameModel>{
@@ -1059,7 +1060,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Snake_Jar2",
             "reclaimable": false,
-            "name": "Red Stuff Bad!",
+            "name": new GameText("Red_Stuff_Bad!"),
             "difficulty": 3
         }),
         new QuestNameBase(132, <QuestNameModel>{
@@ -1067,7 +1068,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Snake_Jar3",
             "reclaimable": false,
-            "name": "PSA. You Are Being Eaten!",
+            "name": new GameText("PSA._You_Are_Being_Eaten!"),
             "difficulty": 4
         }),
         new QuestNameBase(133, <QuestNameModel>{
@@ -1075,7 +1076,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 52,
             "internalName": "Scripticus13",
             "reclaimable": false,
-            "name": "Can't somebody else do it?",
+            "name": new GameText("Can't_somebody_else_do_it?"),
             "difficulty": 2
         }),
         new QuestNameBase(134, <QuestNameModel>{
@@ -1083,7 +1084,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Centurion1",
             "reclaimable": false,
-            "name": "Down The Mimic Hole!",
+            "name": new GameText("Down_The_Mimic_Hole!"),
             "difficulty": 3
         }),
         new QuestNameBase(135, <QuestNameModel>{
@@ -1091,7 +1092,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Centurion2",
             "reclaimable": false,
-            "name": "Which one of yous is the Mafia?",
+            "name": new GameText("Which_one_of_yous_is_the_Mafia?"),
             "difficulty": 3
         }),
         new QuestNameBase(136, <QuestNameModel>{
@@ -1099,7 +1100,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Centurion3",
             "reclaimable": false,
-            "name": "High Scorer",
+            "name": new GameText("High_Scorer"),
             "difficulty": 4
         }),
         new QuestNameBase(137, <QuestNameModel>{
@@ -1107,7 +1108,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Centurion4",
             "reclaimable": false,
-            "name": "Colosseum Champ!",
+            "name": new GameText("Colosseum_Champ!"),
             "difficulty": 5
         }),
         new QuestNameBase(138, <QuestNameModel>{
@@ -1115,7 +1116,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 19,
             "internalName": "Centurion5",
             "reclaimable": false,
-            "name": "Colosseum GDQ",
+            "name": new GameText("Colosseum_GDQ"),
             "difficulty": 6
         }),
         new QuestNameBase(139, <QuestNameModel>{
@@ -1123,7 +1124,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Telescope1",
             "reclaimable": false,
-            "name": "I'm Seeing Stars!",
+            "name": new GameText("I'm_Seeing_Stars!"),
             "difficulty": 2
         }),
         new QuestNameBase(140, <QuestNameModel>{
@@ -1131,7 +1132,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Loveulyte1",
             "reclaimable": false,
-            "name": "Heart Hogger",
+            "name": new GameText("Heart_Hogger"),
             "difficulty": 2
         }),
         new QuestNameBase(141, <QuestNameModel>{
@@ -1139,7 +1140,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Loveulyte2",
             "reclaimable": false,
-            "name": "Heartbreaker",
+            "name": new GameText("Heartbreaker"),
             "difficulty": 4
         }),
         new QuestNameBase(142, <QuestNameModel>{
@@ -1147,7 +1148,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Constructor_Crow1",
             "reclaimable": false,
-            "name": "Restoring Power to another Portal",
+            "name": new GameText("Restoring_Power_to_another_Portal"),
             "difficulty": 7
         }),
         new QuestNameBase(143, <QuestNameModel>{
@@ -1155,7 +1156,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Iceland_Irwin1",
             "reclaimable": false,
-            "name": "Crikey, it's cold out!",
+            "name": new GameText("Crikey,_it's_cold_out!"),
             "difficulty": 4
         }),
         new QuestNameBase(144, <QuestNameModel>{
@@ -1163,7 +1164,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Woodsman4",
             "reclaimable": false,
-            "name": "Exotic Pranks... I mean Logs!",
+            "name": new GameText("Exotic_Pranks..._I_mean_Logs!"),
             "difficulty": 5
         }),
         new QuestNameBase(145, <QuestNameModel>{
@@ -1171,7 +1172,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 24,
             "internalName": "Glumlee5",
             "reclaimable": false,
-            "name": "He's Havin' a Bad Day",
+            "name": new GameText("He's_Havin'_a_Bad_Day"),
             "difficulty": 2
         }),
         new QuestNameBase(146, <QuestNameModel>{
@@ -1179,7 +1180,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 23,
             "internalName": "Stiltzcho4",
             "reclaimable": false,
-            "name": "Time Crime Episode 1",
+            "name": new GameText("Time_Crime_Episode_1"),
             "difficulty": 2
         }),
         new QuestNameBase(147, <QuestNameModel>{
@@ -1187,7 +1188,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 26,
             "internalName": "Stiltzcho5",
             "reclaimable": false,
-            "name": "Time Crime Episode 2",
+            "name": new GameText("Time_Crime_Episode_2"),
             "difficulty": 2
         }),
         new QuestNameBase(148, <QuestNameModel>{
@@ -1195,7 +1196,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 29,
             "internalName": "Stiltzcho6",
             "reclaimable": false,
-            "name": "Time Crime Season Finale",
+            "name": new GameText("Time_Crime_Season_Finale"),
             "difficulty": 3
         }),
         new QuestNameBase(149, <QuestNameModel>{
@@ -1203,7 +1204,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Dazey1",
             "reclaimable": false,
-            "name": "Dressing like a Dork",
+            "name": new GameText("Dressing_like_a_Dork"),
             "difficulty": 5
         }),
         new QuestNameBase(150, <QuestNameModel>{
@@ -1211,7 +1212,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Dazey2",
             "reclaimable": false,
-            "name": "Literally Physics",
+            "name": new GameText("Literally_Physics"),
             "difficulty": 4
         }),
         new QuestNameBase(151, <QuestNameModel>{
@@ -1219,7 +1220,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 14,
             "internalName": "Dog_Bone2",
             "reclaimable": false,
-            "name": "Bow Wow going Dow..n!",
+            "name": new GameText("Bow_Wow_going_Dow..n!"),
             "difficulty": 3
         }),
         new QuestNameBase(152, <QuestNameModel>{
@@ -1227,7 +1228,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Egggulyte1",
             "reclaimable": false,
-            "name": "Egg Shaped Lootboxes!",
+            "name": new GameText("Egg_Shaped_Lootboxes!"),
             "difficulty": 2
         }),
         new QuestNameBase(153, <QuestNameModel>{
@@ -1235,7 +1236,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Egggulyte2",
             "reclaimable": false,
-            "name": "I've Got a Golden Tickegg!",
+            "name": new GameText("I've_Got_a_Golden_Tickegg!"),
             "difficulty": 4
         }),
         new QuestNameBase(154, <QuestNameModel>{
@@ -1243,7 +1244,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Lord_of_the_Hunt1",
             "reclaimable": false,
-            "name": "Pelt for the Pelt God",
+            "name": new GameText("Pelt_for_the_Pelt_God"),
             "difficulty": 2
         }),
         new QuestNameBase(155, <QuestNameModel>{
@@ -1251,7 +1252,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Lord_of_the_Hunt2",
             "reclaimable": false,
-            "name": "Frogecoin to the MOON!",
+            "name": new GameText("Frogecoin_to_the_MOON!"),
             "difficulty": 2
         }),
         new QuestNameBase(156, <QuestNameModel>{
@@ -1259,7 +1260,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Lord_of_the_Hunt3",
             "reclaimable": false,
-            "name": "Yet another Cartoon Reference",
+            "name": new GameText("Yet_another_Cartoon_Reference"),
             "difficulty": 3
         }),
         new QuestNameBase(157, <QuestNameModel>{
@@ -1267,7 +1268,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 13,
             "internalName": "Lord_of_the_Hunt4",
             "reclaimable": false,
-            "name": "Small Stingers, Big Owie",
+            "name": new GameText("Small_Stingers,_Big_Owie"),
             "difficulty": 4
         }),
         new QuestNameBase(158, <QuestNameModel>{
@@ -1275,7 +1276,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 16,
             "internalName": "Lord_of_the_Hunt5",
             "reclaimable": false,
-            "name": "The Mouse n the Molerat",
+            "name": new GameText("The_Mouse_n_the_Molerat"),
             "difficulty": 4
         }),
         new QuestNameBase(159, <QuestNameModel>{
@@ -1283,7 +1284,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 19,
             "internalName": "Lord_of_the_Hunt6",
             "reclaimable": false,
-            "name": "Happy Tree Friend",
+            "name": new GameText("Happy_Tree_Friend"),
             "difficulty": 5
         }),
         new QuestNameBase(160, <QuestNameModel>{
@@ -1291,7 +1292,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 22,
             "internalName": "Lord_of_the_Hunt7",
             "reclaimable": false,
-            "name": "Noot Noot!",
+            "name": new GameText("Noot_Noot!"),
             "difficulty": 6
         }),
         new QuestNameBase(161, <QuestNameModel>{
@@ -1299,7 +1300,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 25,
             "internalName": "Lord_of_the_Hunt8",
             "reclaimable": false,
-            "name": "Bunny you Should Say That!",
+            "name": new GameText("Bunny_you_Should_Say_That!"),
             "difficulty": 7
         }),
         new QuestNameBase(162, <QuestNameModel>{
@@ -1307,7 +1308,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 28,
             "internalName": "Lord_of_the_Hunt9",
             "reclaimable": false,
-            "name": "Rollin' Thunder!",
+            "name": new GameText("Rollin'_Thunder!"),
             "difficulty": 7
         }),
         new QuestNameBase(163, <QuestNameModel>{
@@ -1315,7 +1316,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 31,
             "internalName": "Lord_of_the_Hunt10",
             "reclaimable": false,
-            "name": "Untitled Quest",
+            "name": new GameText("Untitled_Quest"),
             "difficulty": 7
         }),
         new QuestNameBase(164, <QuestNameModel>{
@@ -1323,7 +1324,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 35,
             "internalName": "Lord_of_the_Hunt11",
             "reclaimable": false,
-            "name": "To Trap or not to Trap",
+            "name": new GameText("To_Trap_or_not_to_Trap"),
             "difficulty": 7
         }),
         new QuestNameBase(165, <QuestNameModel>{
@@ -1331,7 +1332,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Hoggindaz1",
             "reclaimable": false,
-            "name": "Turn ON for what???",
+            "name": new GameText("Turn_ON_for_what???"),
             "difficulty": 1
         }),
         new QuestNameBase(166, <QuestNameModel>{
@@ -1339,7 +1340,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Hoggindaz2",
             "reclaimable": false,
-            "name": "Trapping with the Lord",
+            "name": new GameText("Trapping_with_the_Lord"),
             "difficulty": 4
         }),
         new QuestNameBase(167, <QuestNameModel>{
@@ -1347,7 +1348,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Hoggindaz3",
             "reclaimable": false,
-            "name": "Constructing a Tower",
+            "name": new GameText("Constructing_a_Tower"),
             "difficulty": 3
         }),
         new QuestNameBase(168, <QuestNameModel>{
@@ -1355,7 +1356,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Hoggindaz4",
             "reclaimable": false,
-            "name": "Monke Tower Time!",
+            "name": new GameText("Monke_Tower_Time!"),
             "difficulty": 2
         }),
         new QuestNameBase(169, <QuestNameModel>{
@@ -1363,7 +1364,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 19,
             "internalName": "Hoggindaz5",
             "reclaimable": false,
-            "name": "Taking Samples",
+            "name": new GameText("Taking_Samples"),
             "difficulty": 1
         }),
         new QuestNameBase(170, <QuestNameModel>{
@@ -1371,7 +1372,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Lonely_Hunter1",
             "reclaimable": false,
-            "name": "Leaf Him Alone!",
+            "name": new GameText("Leaf_Him_Alone!"),
             "difficulty": 3
         }),
         new QuestNameBase(171, <QuestNameModel>{
@@ -1379,7 +1380,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Lonely_Hunter2",
             "reclaimable": false,
-            "name": "Skeleton? Skelegone!",
+            "name": new GameText("Skeleton?_Skelegone!"),
             "difficulty": 4
         }),
         new QuestNameBase(172, <QuestNameModel>{
@@ -1387,7 +1388,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Snouts1",
             "reclaimable": false,
-            "name": "A Salty Fall",
+            "name": new GameText("A_Salty_Fall"),
             "difficulty": 4
         }),
         new QuestNameBase(173, <QuestNameModel>{
@@ -1395,7 +1396,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Snouts2",
             "reclaimable": false,
-            "name": "Gravity VS Salt",
+            "name": new GameText("Gravity_VS_Salt"),
             "difficulty": 5
         }),
         new QuestNameBase(174, <QuestNameModel>{
@@ -1403,7 +1404,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Snouts3",
             "reclaimable": false,
-            "name": "Big Ol Chonker",
+            "name": new GameText("Big_Ol_Chonker"),
             "difficulty": 5
         }),
         new QuestNameBase(175, <QuestNameModel>{
@@ -1411,7 +1412,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 17,
             "internalName": "Carpetiem4",
             "reclaimable": false,
-            "name": "Helping 100 times over",
+            "name": new GameText("Helping_100_times_over"),
             "difficulty": 2
         }),
         new QuestNameBase(176, <QuestNameModel>{
@@ -1419,7 +1420,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 54,
             "internalName": "Cowbo_Jones14",
             "reclaimable": false,
-            "name": "Tomb Raid",
+            "name": new GameText("Tomb_Raid"),
             "difficulty": 5
         }),
         new QuestNameBase(177, <QuestNameModel>{
@@ -1427,7 +1428,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 59,
             "internalName": "Cowbo_Jones15",
             "reclaimable": false,
-            "name": "The New Sheriff",
+            "name": new GameText("The_New_Sheriff"),
             "difficulty": 9
         }),
         new QuestNameBase(178, <QuestNameModel>{
@@ -1435,7 +1436,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 19,
             "internalName": "Bandit_Bob4",
             "reclaimable": false,
-            "name": "The Desert Dungeon Prequest",
+            "name": new GameText("The_Desert_Dungeon_Prequest"),
             "difficulty": 2
         }),
         new QuestNameBase(179, <QuestNameModel>{
@@ -1443,7 +1444,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 16,
             "internalName": "Snake_Jar4",
             "reclaimable": false,
-            "name": "A Noob, served Medium Rare!",
+            "name": new GameText("A_Noob,_served_Medium_Rare!"),
             "difficulty": 2
         }),
         new QuestNameBase(180, <QuestNameModel>{
@@ -1451,7 +1452,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Whattso3",
             "reclaimable": false,
-            "name": "Bobbin' Bobbers",
+            "name": new GameText("Bobbin'_Bobbers"),
             "difficulty": 4
         }),
         new QuestNameBase(181, <QuestNameModel>{
@@ -1459,7 +1460,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Whattso4",
             "reclaimable": false,
-            "name": "The Biggest Fish in the Sea...?",
+            "name": new GameText("The_Biggest_Fish_in_the_Sea...?"),
             "difficulty": 6
         }),
         new QuestNameBase(182, <QuestNameModel>{
@@ -1467,7 +1468,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 24,
             "internalName": "Goldric6",
             "reclaimable": false,
-            "name": "Dont lay a finger on my Sheepies!!!",
+            "name": new GameText("Dont_lay_a_finger_on_my_Sheepies!!!"),
             "difficulty": 4
         }),
         new QuestNameBase(183, <QuestNameModel>{
@@ -1475,7 +1476,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Loominadi4",
             "reclaimable": false,
-            "name": "The Mummy of Mystery",
+            "name": new GameText("The_Mummy_of_Mystery"),
             "difficulty": 7
         }),
         new QuestNameBase(184, <QuestNameModel>{
@@ -1483,7 +1484,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 13,
             "internalName": "Djonnut3",
             "reclaimable": false,
-            "name": "The Blue New World",
+            "name": new GameText("The_Blue_New_World"),
             "difficulty": 4
         }),
         new QuestNameBase(185, <QuestNameModel>{
@@ -1491,7 +1492,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Wellington4",
             "reclaimable": false,
-            "name": "Puzzles and Math, a Winning Combination!",
+            "name": new GameText("Puzzles_and_Math,_a_Winning_Combination!"),
             "difficulty": 5
         }),
         new QuestNameBase(186, <QuestNameModel>{
@@ -1499,7 +1500,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Scubidew3",
             "reclaimable": false,
-            "name": "A Normal Quest.",
+            "name": new GameText("A_Normal_Quest."),
             "difficulty": 1
         }),
         new QuestNameBase(187, <QuestNameModel>{
@@ -1507,7 +1508,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Fishpaste972",
             "reclaimable": false,
-            "name": "Can you do the Can Can?",
+            "name": new GameText("Can_you_do_the_Can_Can?"),
             "difficulty": 4
         }),
         new QuestNameBase(188, <QuestNameModel>{
@@ -1515,7 +1516,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Cactolyte1",
             "reclaimable": false,
-            "name": "Super Skillage",
+            "name": new GameText("Super_Skillage"),
             "difficulty": 4
         }),
         new QuestNameBase(189, <QuestNameModel>{
@@ -1523,7 +1524,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Cactolyte2",
             "reclaimable": false,
-            "name": "Top Skillage",
+            "name": new GameText("Top_Skillage"),
             "difficulty": 6
         }),
         new QuestNameBase(190, <QuestNameModel>{
@@ -1531,7 +1532,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Cactolyte3",
             "reclaimable": false,
-            "name": "Peanut De-Aging",
+            "name": new GameText("Peanut_De-Aging"),
             "difficulty": 5
         }),
         new QuestNameBase(191, <QuestNameModel>{
@@ -1539,7 +1540,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Cactolyte4",
             "reclaimable": true,
-            "name": "Maestro! The Stro! Mman!",
+            "name": new GameText("Maestro!_The_Stro!_Mman!"),
             "difficulty": 1
         }),
         new QuestNameBase(192, <QuestNameModel>{
@@ -1547,7 +1548,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Coastiolyte1",
             "reclaimable": false,
-            "name": "Cooler than a Cooler!",
+            "name": new GameText("Cooler_than_a_Cooler!"),
             "difficulty": 2
         }),
         new QuestNameBase(193, <QuestNameModel>{
@@ -1555,7 +1556,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Coastiolyte2",
             "reclaimable": false,
-            "name": "Vibe Check",
+            "name": new GameText("Vibe_Check"),
             "difficulty": 2
         }),
         new QuestNameBase(194, <QuestNameModel>{
@@ -1563,7 +1564,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Walupiggy1",
             "reclaimable": false,
-            "name": "Treasure Hunt 1",
+            "name": new GameText("Treasure_Hunt_1"),
             "difficulty": 2
         }),
         new QuestNameBase(195, <QuestNameModel>{
@@ -1571,7 +1572,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Walupiggy2",
             "reclaimable": false,
-            "name": "Treasure Hunt 2",
+            "name": new GameText("Treasure_Hunt_2"),
             "difficulty": 3
         }),
         new QuestNameBase(196, <QuestNameModel>{
@@ -1579,7 +1580,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Walupiggy3",
             "reclaimable": false,
-            "name": "Treasure Hunt 3",
+            "name": new GameText("Treasure_Hunt_3"),
             "difficulty": 4
         }),
         new QuestNameBase(197, <QuestNameModel>{
@@ -1587,7 +1588,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Walupiggy4",
             "reclaimable": false,
-            "name": "Treasure Hunt 4",
+            "name": new GameText("Treasure_Hunt_4"),
             "difficulty": 5
         }),
         new QuestNameBase(198, <QuestNameModel>{
@@ -1595,7 +1596,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Toadstall1",
             "reclaimable": false,
-            "name": "Creating a Party!",
+            "name": new GameText("Creating_a_Party!"),
             "difficulty": 1
         }),
         new QuestNameBase(199, <QuestNameModel>{
@@ -1603,7 +1604,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Toadstall2",
             "reclaimable": false,
-            "name": "Bigger Party Better Party!",
+            "name": new GameText("Bigger_Party_Better_Party!"),
             "difficulty": 1
         }),
         new QuestNameBase(200, <QuestNameModel>{
@@ -1611,7 +1612,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Toadstall3",
             "reclaimable": false,
-            "name": "Bother the Frogger!",
+            "name": new GameText("Bother_the_Frogger!"),
             "difficulty": 1
         }),
         new QuestNameBase(201, <QuestNameModel>{
@@ -1619,7 +1620,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Gangster_Gus1",
             "reclaimable": false,
-            "name": "Plunderin Down Yonder",
+            "name": new GameText("Plunderin_Down_Yonder"),
             "difficulty": 1
         }),
         new QuestNameBase(202, <QuestNameModel>{
@@ -1627,7 +1628,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Gangster_Gus2",
             "reclaimable": false,
-            "name": "Perfect Progress Score",
+            "name": new GameText("Perfect_Progress_Score"),
             "difficulty": 3
         }),
         new QuestNameBase(203, <QuestNameModel>{
@@ -1635,7 +1636,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Gangster_Gus3",
             "reclaimable": false,
-            "name": "Sanke Revival Denial",
+            "name": new GameText("Sanke_Revival_Denial"),
             "difficulty": 5
         }),
         new QuestNameBase(204, <QuestNameModel>{
@@ -1643,7 +1644,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Falloween_Pumpkin1",
             "reclaimable": false,
-            "name": "The Spookyness",
+            "name": new GameText("The_Spookyness"),
             "difficulty": 1
         }),
         new QuestNameBase(205, <QuestNameModel>{
@@ -1651,7 +1652,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Falloween_Pumpkin2",
             "reclaimable": false,
-            "name": "The Scaryness",
+            "name": new GameText("The_Scaryness"),
             "difficulty": 3
         }),
         new QuestNameBase(206, <QuestNameModel>{
@@ -1659,7 +1660,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Falloween_Pumpkin3",
             "reclaimable": false,
-            "name": "The Horroriness",
+            "name": new GameText("The_Horroriness"),
             "difficulty": 5
         }),
         new QuestNameBase(207, <QuestNameModel>{
@@ -1667,7 +1668,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Falloween_Pumpkin4",
             "reclaimable": false,
-            "name": "The Booeyness",
+            "name": new GameText("The_Booeyness"),
             "difficulty": 7
         }),
         new QuestNameBase(208, <QuestNameModel>{
@@ -1675,7 +1676,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Falloween_Pumpkin5",
             "reclaimable": false,
-            "name": "The Afterparty",
+            "name": new GameText("The_Afterparty"),
             "difficulty": 7
         }),
         new QuestNameBase(209, <QuestNameModel>{
@@ -1683,7 +1684,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Lonely_Hunter3",
             "reclaimable": false,
-            "name": "Opening Chests",
+            "name": new GameText("Opening_Chests"),
             "difficulty": 4
         }),
         new QuestNameBase(210, <QuestNameModel>{
@@ -1691,7 +1692,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 16,
             "internalName": "Snouts4",
             "reclaimable": false,
-            "name": "Mana Plox",
+            "name": new GameText("Mana_Plox"),
             "difficulty": 5
         }),
         new QuestNameBase(211, <QuestNameModel>{
@@ -1699,7 +1700,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 25,
             "internalName": "Hoggindaz6",
             "reclaimable": false,
-            "name": "Voter Recognition",
+            "name": new GameText("Voter_Recognition"),
             "difficulty": 3
         }),
         new QuestNameBase(212, <QuestNameModel>{
@@ -1707,7 +1708,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 28,
             "internalName": "Hoggindaz7",
             "reclaimable": false,
-            "name": "Voter Appeasement",
+            "name": new GameText("Voter_Appeasement"),
             "difficulty": 5
         }),
         new QuestNameBase(213, <QuestNameModel>{
@@ -1715,7 +1716,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 31,
             "internalName": "Hoggindaz8",
             "reclaimable": false,
-            "name": "Voter Apathy",
+            "name": new GameText("Voter_Apathy"),
             "difficulty": 6
         }),
         new QuestNameBase(214, <QuestNameModel>{
@@ -1723,7 +1724,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 36,
             "internalName": "Hoggindaz9",
             "reclaimable": false,
-            "name": "Chizoar No More",
+            "name": new GameText("Chizoar_No_More"),
             "difficulty": 5
         }),
         new QuestNameBase(215, <QuestNameModel>{
@@ -1731,7 +1732,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 39,
             "internalName": "Hoggindaz10",
             "reclaimable": false,
-            "name": "The Fresh Prince of the Tundra",
+            "name": new GameText("The_Fresh_Prince_of_the_Tundra"),
             "difficulty": 10
         }),
         new QuestNameBase(216, <QuestNameModel>{
@@ -1739,7 +1740,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Shuvelle1",
             "reclaimable": false,
-            "name": "Mayoral Luck",
+            "name": new GameText("Mayoral_Luck"),
             "difficulty": 3
         }),
         new QuestNameBase(217, <QuestNameModel>{
@@ -1747,7 +1748,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Shuvelle2",
             "reclaimable": false,
-            "name": "Mayoral Skill",
+            "name": new GameText("Mayoral_Skill"),
             "difficulty": 4
         }),
         new QuestNameBase(218, <QuestNameModel>{
@@ -1755,7 +1756,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Shuvelle3",
             "reclaimable": false,
-            "name": "Mayoral Sack Size",
+            "name": new GameText("Mayoral_Sack_Size"),
             "difficulty": 6
         }),
         new QuestNameBase(219, <QuestNameModel>{
@@ -1763,7 +1764,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Shuvelle4",
             "reclaimable": true,
-            "name": "Mayoral Movie Taste",
+            "name": new GameText("Mayoral_Movie_Taste"),
             "difficulty": 5
         }),
         new QuestNameBase(220, <QuestNameModel>{
@@ -1771,7 +1772,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Shuvelle5",
             "reclaimable": false,
-            "name": "Diggy Hole!",
+            "name": new GameText("Diggy_Hole!"),
             "difficulty": 3
         }),
         new QuestNameBase(221, <QuestNameModel>{
@@ -1779,7 +1780,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 18,
             "internalName": "Shuvelle6",
             "reclaimable": false,
-            "name": "Diggy Diggy Hole!",
+            "name": new GameText("Diggy_Diggy_Hole!"),
             "difficulty": 4
         }),
         new QuestNameBase(222, <QuestNameModel>{
@@ -1787,7 +1788,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 21,
             "internalName": "Shuvelle7",
             "reclaimable": false,
-            "name": "Dig Diggily Diggy Dig Dig Hole!",
+            "name": new GameText("Dig_Diggily_Diggy_Dig_Dig_Hole!"),
             "difficulty": 5
         }),
         new QuestNameBase(223, <QuestNameModel>{
@@ -1795,7 +1796,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Yondergreen1",
             "reclaimable": false,
-            "name": "Infrastructure Plan",
+            "name": new GameText("Infrastructure_Plan"),
             "difficulty": 2
         }),
         new QuestNameBase(224, <QuestNameModel>{
@@ -1803,7 +1804,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Yondergreen2",
             "reclaimable": false,
-            "name": "Economic Policy",
+            "name": new GameText("Economic_Policy"),
             "difficulty": 3
         }),
         new QuestNameBase(225, <QuestNameModel>{
@@ -1811,7 +1812,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Yondergreen3",
             "reclaimable": false,
-            "name": "Stance on Big Tech",
+            "name": new GameText("Stance_on_Big_Tech"),
             "difficulty": 4
         }),
         new QuestNameBase(226, <QuestNameModel>{
@@ -1819,7 +1820,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Yondergreen4",
             "reclaimable": true,
-            "name": "Legislative Action",
+            "name": new GameText("Legislative_Action"),
             "difficulty": 5
         }),
         new QuestNameBase(227, <QuestNameModel>{
@@ -1827,7 +1828,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 16,
             "internalName": "Yondergreen5",
             "reclaimable": false,
-            "name": "No Snapping Contract",
+            "name": new GameText("No_Snapping_Contract"),
             "difficulty": 2
         }),
         new QuestNameBase(228, <QuestNameModel>{
@@ -1835,7 +1836,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 19,
             "internalName": "Yondergreen6",
             "reclaimable": false,
-            "name": "Keep Away Contract",
+            "name": new GameText("Keep_Away_Contract"),
             "difficulty": 4
         }),
         new QuestNameBase(229, <QuestNameModel>{
@@ -1843,7 +1844,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 22,
             "internalName": "Yondergreen7",
             "reclaimable": false,
-            "name": "Ad Solidarity Contract",
+            "name": new GameText("Ad_Solidarity_Contract"),
             "difficulty": 7
         }),
         new QuestNameBase(230, <QuestNameModel>{
@@ -1851,7 +1852,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Bill_Brr1",
             "reclaimable": false,
-            "name": "Fairly Odd Damage",
+            "name": new GameText("Fairly_Odd_Damage"),
             "difficulty": 4
         }),
         new QuestNameBase(231, <QuestNameModel>{
@@ -1859,7 +1860,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Bill_Brr2",
             "reclaimable": false,
-            "name": "Laughin' Amphibian",
+            "name": new GameText("Laughin'_Amphibian"),
             "difficulty": 2
         }),
         new QuestNameBase(232, <QuestNameModel>{
@@ -1867,7 +1868,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Bill_Brr3",
             "reclaimable": false,
-            "name": "The Spores are a Bore",
+            "name": new GameText("The_Spores_are_a_Bore"),
             "difficulty": 3
         }),
         new QuestNameBase(233, <QuestNameModel>{
@@ -1875,7 +1876,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Bill_Brr4",
             "reclaimable": true,
-            "name": "Coin Shenanigans",
+            "name": new GameText("Coin_Shenanigans"),
             "difficulty": 3
         }),
         new QuestNameBase(234, <QuestNameModel>{
@@ -1883,7 +1884,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Bill_Brr5",
             "reclaimable": false,
-            "name": "Have a Candy",
+            "name": new GameText("Have_a_Candy"),
             "difficulty": 3
         }),
         new QuestNameBase(235, <QuestNameModel>{
@@ -1891,7 +1892,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 18,
             "internalName": "Bill_Brr6",
             "reclaimable": false,
-            "name": "Duckin' and Shatterin'",
+            "name": new GameText("Duckin'_and_Shatterin'"),
             "difficulty": 5
         }),
         new QuestNameBase(236, <QuestNameModel>{
@@ -1899,7 +1900,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 21,
             "internalName": "Bill_Brr7",
             "reclaimable": false,
-            "name": "Hatin' on the Green One",
+            "name": new GameText("Hatin'_on_the_Green_One"),
             "difficulty": 8
         }),
         new QuestNameBase(237, <QuestNameModel>{
@@ -1907,7 +1908,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Bellows1",
             "reclaimable": false,
-            "name": "Poking Some Eyes Out",
+            "name": new GameText("Poking_Some_Eyes_Out"),
             "difficulty": 2
         }),
         new QuestNameBase(238, <QuestNameModel>{
@@ -1915,7 +1916,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Bellows2",
             "reclaimable": false,
-            "name": "Eyexperience",
+            "name": new GameText("Eyexperience"),
             "difficulty": 5
         }),
         new QuestNameBase(239, <QuestNameModel>{
@@ -1923,7 +1924,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Bellows3",
             "reclaimable": false,
-            "name": "Veyebing",
+            "name": new GameText("Veyebing"),
             "difficulty": 4
         }),
         new QuestNameBase(240, <QuestNameModel>{
@@ -1931,7 +1932,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Bellows4",
             "reclaimable": false,
-            "name": "Optometric Hoarder",
+            "name": new GameText("Optometric_Hoarder"),
             "difficulty": 6
         }),
         new QuestNameBase(241, <QuestNameModel>{
@@ -1939,7 +1940,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Crystalswine4",
             "reclaimable": false,
-            "name": "Melting the Snakes",
+            "name": new GameText("Melting_the_Snakes"),
             "difficulty": 4
         }),
         new QuestNameBase(242, <QuestNameModel>{
@@ -1947,7 +1948,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Crystalswine5",
             "reclaimable": false,
-            "name": "Sunrunning to Chizoar",
+            "name": new GameText("Sunrunning_to_Chizoar"),
             "difficulty": 6
         }),
         new QuestNameBase(243, <QuestNameModel>{
@@ -1955,7 +1956,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Crystalswine6",
             "reclaimable": false,
-            "name": "Global Warming",
+            "name": new GameText("Global_Warming"),
             "difficulty": 7
         }),
         new QuestNameBase(244, <QuestNameModel>{
@@ -1963,7 +1964,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Worldo1",
             "reclaimable": false,
-            "name": "Odd Jobs for Cold Hard Cash",
+            "name": new GameText("Odd_Jobs_for_Cold_Hard_Cash"),
             "difficulty": 3
         }),
         new QuestNameBase(245, <QuestNameModel>{
@@ -1971,7 +1972,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Worldo2",
             "reclaimable": false,
-            "name": "Can't Guard if you're Dead!",
+            "name": new GameText("Can't_Guard_if_you're_Dead!"),
             "difficulty": 6
         }),
         new QuestNameBase(246, <QuestNameModel>{
@@ -1979,7 +1980,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Giftmas_Blobulyte3",
             "reclaimable": false,
-            "name": "Giftmas Time!",
+            "name": new GameText("Giftmas_Time!"),
             "difficulty": 2
         }),
         new QuestNameBase(247, <QuestNameModel>{
@@ -1987,7 +1988,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Carpenter_Cardinal1",
             "reclaimable": false,
-            "name": "Restoring Power, once again, to a Portal",
+            "name": new GameText("Restoring_Power,_once_again,_to_a_Portal"),
             "difficulty": 8
         }),
         new QuestNameBase(248, <QuestNameModel>{
@@ -1995,7 +1996,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Gobo1",
             "reclaimable": false,
-            "name": "Breeding in Outer Space",
+            "name": new GameText("Breeding_in_Outer_Space"),
             "difficulty": 1
         }),
         new QuestNameBase(249, <QuestNameModel>{
@@ -2003,7 +2004,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Gobo2",
             "reclaimable": false,
-            "name": "Intense Mob Fighting",
+            "name": new GameText("Intense_Mob_Fighting"),
             "difficulty": 1
         }),
         new QuestNameBase(250, <QuestNameModel>{
@@ -2011,7 +2012,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Gobo3",
             "reclaimable": false,
-            "name": "Squirrel Tactics",
+            "name": new GameText("Squirrel_Tactics"),
             "difficulty": 1
         }),
         new QuestNameBase(251, <QuestNameModel>{
@@ -2019,7 +2020,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Gobo4",
             "reclaimable": false,
-            "name": "Spicy Cooking",
+            "name": new GameText("Spicy_Cooking"),
             "difficulty": 1
         }),
         new QuestNameBase(252, <QuestNameModel>{
@@ -2027,7 +2028,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 16,
             "internalName": "Gobo5",
             "reclaimable": false,
-            "name": "Lab Experimentation, Ft. You",
+            "name": new GameText("Lab_Experimentation,_Ft._You"),
             "difficulty": 1
         }),
         new QuestNameBase(253, <QuestNameModel>{
@@ -2035,7 +2036,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Oinkin1",
             "reclaimable": true,
-            "name": "Filling the Menu",
+            "name": new GameText("Filling_the_Menu"),
             "difficulty": 1
         }),
         new QuestNameBase(254, <QuestNameModel>{
@@ -2043,7 +2044,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Oinkin2",
             "reclaimable": true,
-            "name": "Diner Deliverer",
+            "name": new GameText("Diner_Deliverer"),
             "difficulty": 1
         }),
         new QuestNameBase(255, <QuestNameModel>{
@@ -2051,7 +2052,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Oinkin3",
             "reclaimable": true,
-            "name": "Recipe for Fattening Pastry",
+            "name": new GameText("Recipe_for_Fattening_Pastry"),
             "difficulty": 1
         }),
         new QuestNameBase(256, <QuestNameModel>{
@@ -2059,7 +2060,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Capital_P1",
             "reclaimable": true,
-            "name": "Right side wrong side!",
+            "name": new GameText("Right_side_wrong_side!"),
             "difficulty": 3
         }),
         new QuestNameBase(257, <QuestNameModel>{
@@ -2067,7 +2068,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Capital_P2",
             "reclaimable": true,
-            "name": "No room on the Dance Floor!",
+            "name": new GameText("No_room_on_the_Dance_Floor!"),
             "difficulty": 4
         }),
         new QuestNameBase(258, <QuestNameModel>{
@@ -2075,7 +2076,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Capital_P3",
             "reclaimable": true,
-            "name": "Everybody move it move it!",
+            "name": new GameText("Everybody_move_it_move_it!"),
             "difficulty": 6
         }),
         new QuestNameBase(259, <QuestNameModel>{
@@ -2083,7 +2084,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Blobbo1",
             "reclaimable": false,
-            "name": "A Honker Took mah Baby!",
+            "name": new GameText("A_Honker_Took_mah_Baby!"),
             "difficulty": 4
         }),
         new QuestNameBase(260, <QuestNameModel>{
@@ -2091,7 +2092,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Blobbo2",
             "reclaimable": false,
-            "name": "Glitter Critter",
+            "name": new GameText("Glitter_Critter"),
             "difficulty": 5
         }),
         new QuestNameBase(261, <QuestNameModel>{
@@ -2099,7 +2100,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Nebula_Neddy1",
             "reclaimable": false,
-            "name": "Task Requirement Affirmative",
+            "name": new GameText("Task_Requirement_Affirmative"),
             "difficulty": 4
         }),
         new QuestNameBase(262, <QuestNameModel>{
@@ -2107,7 +2108,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Eliteus1",
             "reclaimable": false,
-            "name": "The Greenie Gucci Gang",
+            "name": new GameText("The_Greenie_Gucci_Gang"),
             "difficulty": 5
         }),
         new QuestNameBase(263, <QuestNameModel>{
@@ -2115,7 +2116,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Eliteus2",
             "reclaimable": false,
-            "name": "Elite Class for the Elites in Class",
+            "name": new GameText("Elite_Class_for_the_Elites_in_Class"),
             "difficulty": 5
         }),
         new QuestNameBase(264, <QuestNameModel>{
@@ -2123,7 +2124,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Slargon1",
             "reclaimable": false,
-            "name": "Shut up the Namecallers!",
+            "name": new GameText("Shut_up_the_Namecallers!"),
             "difficulty": 2
         }),
         new QuestNameBase(265, <QuestNameModel>{
@@ -2131,7 +2132,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Slargon2",
             "reclaimable": false,
-            "name": "Smack the meanies!",
+            "name": new GameText("Smack_the_meanies!"),
             "difficulty": 4
         }),
         new QuestNameBase(266, <QuestNameModel>{
@@ -2139,7 +2140,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Slargon3",
             "reclaimable": false,
-            "name": "Mess with the Misters!",
+            "name": new GameText("Mess_with_the_Misters!"),
             "difficulty": 5
         }),
         new QuestNameBase(267, <QuestNameModel>{
@@ -2147,7 +2148,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Slargon4",
             "reclaimable": false,
-            "name": "Assert Dominance over the Meek!",
+            "name": new GameText("Assert_Dominance_over_the_Meek!"),
             "difficulty": 7
         }),
         new QuestNameBase(268, <QuestNameModel>{
@@ -2155,7 +2156,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Pirate_Porkchop1",
             "reclaimable": true,
-            "name": "Bring me the Booty",
+            "name": new GameText("Bring_me_the_Booty"),
             "difficulty": 2
         }),
         new QuestNameBase(269, <QuestNameModel>{
@@ -2163,7 +2164,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Pirate_Porkchop2",
             "reclaimable": true,
-            "name": "Sailing for some Sparks",
+            "name": new GameText("Sailing_for_some_Sparks"),
             "difficulty": 3
         }),
         new QuestNameBase(270, <QuestNameModel>{
@@ -2171,7 +2172,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Pirate_Porkchop3",
             "reclaimable": true,
-            "name": "Seeking Treasure Shrooms",
+            "name": new GameText("Seeking_Treasure_Shrooms"),
             "difficulty": 6
         }),
         new QuestNameBase(271, <QuestNameModel>{
@@ -2179,7 +2180,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Pirate_Porkchop4",
             "reclaimable": true,
-            "name": "Ye finest treasure at once!",
+            "name": new GameText("Ye_finest_treasure_at_once!"),
             "difficulty": 8
         }),
         new QuestNameBase(272, <QuestNameModel>{
@@ -2187,7 +2188,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Poigu1",
             "reclaimable": true,
-            "name": "Think twice speak once",
+            "name": new GameText("Think_twice_speak_once"),
             "difficulty": 3
         }),
         new QuestNameBase(273, <QuestNameModel>{
@@ -2195,7 +2196,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Poigu2",
             "reclaimable": true,
-            "name": "Speak from the heart not the mind",
+            "name": new GameText("Speak_from_the_heart_not_the_mind"),
             "difficulty": 5
         }),
         new QuestNameBase(274, <QuestNameModel>{
@@ -2203,7 +2204,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Poigu3",
             "reclaimable": false,
-            "name": "Learn the Language of the Universe",
+            "name": new GameText("Learn_the_Language_of_the_Universe"),
             "difficulty": 8
         }),
         new QuestNameBase(275, <QuestNameModel>{
@@ -2211,7 +2212,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Muhmuguh1",
             "reclaimable": false,
-            "name": "Wave after wave slowly Sailing",
+            "name": new GameText("Wave_after_wave_slowly_Sailing"),
             "difficulty": 1
         }),
         new QuestNameBase(276, <QuestNameModel>{
@@ -2219,7 +2220,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Muhmuguh2",
             "reclaimable": false,
-            "name": "Rising up and Growing as a Gamer",
+            "name": new GameText("Rising_up_and_Growing_as_a_Gamer"),
             "difficulty": 1
         }),
         new QuestNameBase(277, <QuestNameModel>{
@@ -2227,7 +2228,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Muhmuguh3",
             "reclaimable": false,
-            "name": "Learn the Language of the Universe",
+            "name": new GameText("Learn_the_Language_of_the_Universe"),
             "difficulty": 2
         }),
         new QuestNameBase(278, <QuestNameModel>{
@@ -2235,7 +2236,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Lava_Larry1",
             "reclaimable": false,
-            "name": "W5 Task Req Check",
+            "name": new GameText("W5_Task_Req_Check"),
             "difficulty": 4
         }),
         new QuestNameBase(279, <QuestNameModel>{
@@ -2243,7 +2244,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Rift_Ripper1",
             "reclaimable": false,
-            "name": "Entering The Rift...",
+            "name": new GameText("Entering_The_Rift..."),
             "difficulty": 3
         }),
         new QuestNameBase(280, <QuestNameModel>{
@@ -2251,7 +2252,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Nebulyte1",
             "reclaimable": false,
-            "name": "Species Slayer",
+            "name": new GameText("Species_Slayer"),
             "difficulty": 7
         }),
         new QuestNameBase(281, <QuestNameModel>{
@@ -2259,7 +2260,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Nebulyte2",
             "reclaimable": false,
-            "name": "Chizoar Slayer",
+            "name": new GameText("Chizoar_Slayer"),
             "difficulty": 7
         }),
         new QuestNameBase(282, <QuestNameModel>{
@@ -2267,7 +2268,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Nebulyte3",
             "reclaimable": false,
-            "name": "Oh Geez Lets Not Think About This One...",
+            "name": new GameText("Oh_Geez_Lets_Not_Think_About_This_One..."),
             "difficulty": 7
         }),
         new QuestNameBase(283, <QuestNameModel>{
@@ -2275,7 +2276,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Nebulyte4",
             "reclaimable": true,
-            "name": "VMAN ACHIEVED!",
+            "name": new GameText("VMAN_ACHIEVED!"),
             "difficulty": 1
         }),
         new QuestNameBase(284, <QuestNameModel>{
@@ -2283,7 +2284,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Bubbulyte1",
             "reclaimable": false,
-            "name": "Spring Splendor",
+            "name": new GameText("Spring_Splendor"),
             "difficulty": 5
         }),
         new QuestNameBase(285, <QuestNameModel>{
@@ -2291,7 +2292,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Tired_Mole1",
             "reclaimable": false,
-            "name": "Establishing Order among Molekind",
+            "name": new GameText("Establishing_Order_among_Molekind"),
             "difficulty": 3
         }),
         new QuestNameBase(286, <QuestNameModel>{
@@ -2299,7 +2300,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Tired_Mole2",
             "reclaimable": false,
-            "name": "Like taking Keys from a Crawler",
+            "name": new GameText("Like_taking_Keys_from_a_Crawler"),
             "difficulty": 5
         }),
         new QuestNameBase(287, <QuestNameModel>{
@@ -2307,7 +2308,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Tired_Mole3",
             "reclaimable": false,
-            "name": "Divine Endeavor",
+            "name": new GameText("Divine_Endeavor"),
             "difficulty": 10
         }),
         new QuestNameBase(288, <QuestNameModel>{
@@ -2315,7 +2316,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Omar_Da_Ogar1",
             "reclaimable": false,
-            "name": "Helping Omar",
+            "name": new GameText("Helping_Omar"),
             "difficulty": 2
         }),
         new QuestNameBase(289, <QuestNameModel>{
@@ -2323,7 +2324,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Omar_Da_Ogar2",
             "reclaimable": false,
-            "name": "Helping Omar Again",
+            "name": new GameText("Helping_Omar_Again"),
             "difficulty": 3
         }),
         new QuestNameBase(290, <QuestNameModel>{
@@ -2331,7 +2332,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Omar_Da_Ogar3",
             "reclaimable": false,
-            "name": "Helping Omar A 3rd Time",
+            "name": new GameText("Helping_Omar_A_3rd_Time"),
             "difficulty": 4
         }),
         new QuestNameBase(291, <QuestNameModel>{
@@ -2339,7 +2340,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Omar_Da_Ogar4",
             "reclaimable": false,
-            "name": "Helping Omar Some More",
+            "name": new GameText("Helping_Omar_Some_More"),
             "difficulty": 5
         }),
         new QuestNameBase(292, <QuestNameModel>{
@@ -2347,7 +2348,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 14,
             "internalName": "Omar_Da_Ogar5",
             "reclaimable": false,
-            "name": "Helping Omar Yet Again Deja Vu",
+            "name": new GameText("Helping_Omar_Yet_Again_Deja_Vu"),
             "difficulty": 6
         }),
         new QuestNameBase(293, <QuestNameModel>{
@@ -2355,7 +2356,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 17,
             "internalName": "Omar_Da_Ogar6",
             "reclaimable": false,
-            "name": "Helping Omar For the Final Time",
+            "name": new GameText("Helping_Omar_For_the_Final_Time"),
             "difficulty": 7
         }),
         new QuestNameBase(294, <QuestNameModel>{
@@ -2363,7 +2364,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Monolith1",
             "reclaimable": false,
-            "name": "Surface Level Jealousy",
+            "name": new GameText("Surface_Level_Jealousy"),
             "difficulty": 2
         }),
         new QuestNameBase(295, <QuestNameModel>{
@@ -2371,7 +2372,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Monolith2",
             "reclaimable": true,
-            "name": "Onyx Statue Crafting",
+            "name": new GameText("Onyx_Statue_Crafting"),
             "difficulty": 6
         }),
         new QuestNameBase(296, <QuestNameModel>{
@@ -2379,7 +2380,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Monolith3",
             "reclaimable": false,
-            "name": "A Lack of Modesty",
+            "name": new GameText("A_Lack_of_Modesty"),
             "difficulty": 9
         }),
         new QuestNameBase(297, <QuestNameModel>{
@@ -2387,7 +2388,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Royal_Worm1",
             "reclaimable": false,
-            "name": "Let the Tails Hit the Floor",
+            "name": new GameText("Let_the_Tails_Hit_the_Floor"),
             "difficulty": 2
         }),
         new QuestNameBase(298, <QuestNameModel>{
@@ -2395,7 +2396,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Royal_Worm2",
             "reclaimable": false,
-            "name": "Bothering Mutants",
+            "name": new GameText("Bothering_Mutants"),
             "difficulty": 4
         }),
         new QuestNameBase(299, <QuestNameModel>{
@@ -2403,7 +2404,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Royal_Worm3",
             "reclaimable": false,
-            "name": "Royal Score",
+            "name": new GameText("Royal_Score"),
             "difficulty": 5
         }),
         new QuestNameBase(300, <QuestNameModel>{
@@ -2411,7 +2412,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 13,
             "internalName": "Royal_Worm4",
             "reclaimable": false,
-            "name": "Downfall of the Hammer Things",
+            "name": new GameText("Downfall_of_the_Hammer_Things"),
             "difficulty": 4
         }),
         new QuestNameBase(301, <QuestNameModel>{
@@ -2419,7 +2420,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 16,
             "internalName": "Royal_Worm5",
             "reclaimable": false,
-            "name": "Kickin' the Can",
+            "name": new GameText("Kickin'_the_Can"),
             "difficulty": 6
         }),
         new QuestNameBase(302, <QuestNameModel>{
@@ -2427,7 +2428,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 19,
             "internalName": "Royal_Worm6",
             "reclaimable": false,
-            "name": "A Royal Gift",
+            "name": new GameText("A_Royal_Gift"),
             "difficulty": 7
         }),
         new QuestNameBase(303, <QuestNameModel>{
@@ -2435,7 +2436,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 22,
             "internalName": "Royal_Worm7",
             "reclaimable": false,
-            "name": "Bossin' the Boss",
+            "name": new GameText("Bossin'_the_Boss"),
             "difficulty": 8
         }),
         new QuestNameBase(304, <QuestNameModel>{
@@ -2443,7 +2444,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 28,
             "internalName": "Royal_Worm8",
             "reclaimable": false,
-            "name": "Normie Bidding",
+            "name": new GameText("Normie_Bidding"),
             "difficulty": 7
         }),
         new QuestNameBase(305, <QuestNameModel>{
@@ -2451,7 +2452,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 32,
             "internalName": "Royal_Worm9",
             "reclaimable": false,
-            "name": "Royal Bidding",
+            "name": new GameText("Royal_Bidding"),
             "difficulty": 10
         }),
         new QuestNameBase(306, <QuestNameModel>{
@@ -2459,7 +2460,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Lafu_Shi1",
             "reclaimable": false,
-            "name": "Seed Planting",
+            "name": new GameText("Seed_Planting"),
             "difficulty": 1
         }),
         new QuestNameBase(307, <QuestNameModel>{
@@ -2467,7 +2468,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Lafu_Shi2",
             "reclaimable": false,
-            "name": "Visiting the Farmer's Market",
+            "name": new GameText("Visiting_the_Farmer's_Market"),
             "difficulty": 1
         }),
         new QuestNameBase(308, <QuestNameModel>{
@@ -2475,7 +2476,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Lafu_Shi3",
             "reclaimable": false,
-            "name": "Climbing the Ninja Hotel",
+            "name": new GameText("Climbing_the_Ninja_Hotel"),
             "difficulty": 1
         }),
         new QuestNameBase(309, <QuestNameModel>{
@@ -2483,7 +2484,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Lafu_Shi4",
             "reclaimable": false,
-            "name": "Emporium Investing",
+            "name": new GameText("Emporium_Investing"),
             "difficulty": 1
         }),
         new QuestNameBase(310, <QuestNameModel>{
@@ -2491,7 +2492,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 14,
             "internalName": "Lafu_Shi5",
             "reclaimable": false,
-            "name": "Summoning Debut",
+            "name": new GameText("Summoning_Debut"),
             "difficulty": 1
         }),
         new QuestNameBase(311, <QuestNameModel>{
@@ -2499,7 +2500,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 17,
             "internalName": "Lafu_Shi6",
             "reclaimable": false,
-            "name": "Essence Juicing",
+            "name": new GameText("Essence_Juicing"),
             "difficulty": 1
         }),
         new QuestNameBase(312, <QuestNameModel>{
@@ -2507,7 +2508,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Hoov1",
             "reclaimable": true,
-            "name": "Sneak Dropout",
+            "name": new GameText("Sneak_Dropout"),
             "difficulty": 1
         }),
         new QuestNameBase(313, <QuestNameModel>{
@@ -2515,7 +2516,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Hoov2",
             "reclaimable": true,
-            "name": "Stealth Check 1 2 3",
+            "name": new GameText("Stealth_Check_1_2_3"),
             "difficulty": 3
         }),
         new QuestNameBase(314, <QuestNameModel>{
@@ -2523,7 +2524,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Hoov3",
             "reclaimable": false,
-            "name": "Sneak Registration",
+            "name": new GameText("Sneak_Registration"),
             "difficulty": 5
         }),
         new QuestNameBase(315, <QuestNameModel>{
@@ -2531,7 +2532,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Hoov4",
             "reclaimable": false,
-            "name": "Sneak Graduate",
+            "name": new GameText("Sneak_Graduate"),
             "difficulty": 8
         }),
         new QuestNameBase(316, <QuestNameModel>{
@@ -2539,7 +2540,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Woodlin_Elder1",
             "reclaimable": false,
-            "name": "Portal Issues",
+            "name": new GameText("Portal_Issues"),
             "difficulty": 2
         }),
         new QuestNameBase(317, <QuestNameModel>{
@@ -2547,7 +2548,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Woodlin_Elder2",
             "reclaimable": false,
-            "name": "Big Lock Picking",
+            "name": new GameText("Big_Lock_Picking"),
             "difficulty": 3
         }),
         new QuestNameBase(318, <QuestNameModel>{
@@ -2555,7 +2556,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Woodlin_Elder3",
             "reclaimable": false,
-            "name": "Fiddy",
+            "name": new GameText("Fiddy"),
             "difficulty": 1
         }),
         new QuestNameBase(319, <QuestNameModel>{
@@ -2563,7 +2564,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 11,
             "internalName": "Woodlin_Elder4",
             "reclaimable": false,
-            "name": "Hunned Fiddy",
+            "name": new GameText("Hunned_Fiddy"),
             "difficulty": 4
         }),
         new QuestNameBase(320, <QuestNameModel>{
@@ -2571,7 +2572,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 14,
             "internalName": "Woodlin_Elder5",
             "reclaimable": false,
-            "name": "Triple Tre",
+            "name": new GameText("Triple_Tre"),
             "difficulty": 7
         }),
         new QuestNameBase(321, <QuestNameModel>{
@@ -2579,7 +2580,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Sussy_Gene1",
             "reclaimable": true,
-            "name": "Goofin' Around",
+            "name": new GameText("Goofin'_Around"),
             "difficulty": 3
         }),
         new QuestNameBase(322, <QuestNameModel>{
@@ -2587,7 +2588,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Sussy_Gene2",
             "reclaimable": true,
-            "name": "Messin' Around",
+            "name": new GameText("Messin'_Around"),
             "difficulty": 5
         }),
         new QuestNameBase(323, <QuestNameModel>{
@@ -2595,7 +2596,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Sussy_Gene3",
             "reclaimable": true,
-            "name": "Loiterin' Around",
+            "name": new GameText("Loiterin'_Around"),
             "difficulty": 8
         }),
         new QuestNameBase(324, <QuestNameModel>{
@@ -2603,7 +2604,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Spirit_Sungmin1",
             "reclaimable": false,
-            "name": "Mind, Body, Soul, Tasks",
+            "name": new GameText("Mind,_Body,_Soul,_Tasks"),
             "difficulty": 5
         }),
         new QuestNameBase(325, <QuestNameModel>{
@@ -2611,7 +2612,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 25,
             "internalName": "Centurion6",
             "reclaimable": false,
-            "name": "Centurio Rank",
+            "name": new GameText("Centurio_Rank"),
             "difficulty": 6
         }),
         new QuestNameBase(326, <QuestNameModel>{
@@ -2619,7 +2620,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 28,
             "internalName": "Centurion7",
             "reclaimable": false,
-            "name": "Legatus Rank",
+            "name": new GameText("Legatus_Rank"),
             "difficulty": 7
         }),
         new QuestNameBase(327, <QuestNameModel>{
@@ -2627,7 +2628,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 31,
             "internalName": "Centurion8",
             "reclaimable": false,
-            "name": "Glorious Gladiator",
+            "name": new GameText("Glorious_Gladiator"),
             "difficulty": 9
         }),
         new QuestNameBase(328, <QuestNameModel>{
@@ -2635,7 +2636,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Masterius1",
             "reclaimable": false,
-            "name": "Mastering the Vibe Check",
+            "name": new GameText("Mastering_the_Vibe_Check"),
             "difficulty": 5
         }),
         new QuestNameBase(329, <QuestNameModel>{
@@ -2643,7 +2644,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Masterius2",
             "reclaimable": false,
-            "name": "Mastering the Class",
+            "name": new GameText("Mastering_the_Class"),
             "difficulty": 5
         }),
         new QuestNameBase(330, <QuestNameModel>{
@@ -2651,7 +2652,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 3,
             "internalName": "Potti1",
             "reclaimable": false,
-            "name": "First Showdown...",
+            "name": new GameText("First_Showdown..."),
             "difficulty": 5
         }),
         new QuestNameBase(331, <QuestNameModel>{
@@ -2659,7 +2660,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 6,
             "internalName": "Potti2",
             "reclaimable": false,
-            "name": "Castle Cleanup",
+            "name": new GameText("Castle_Cleanup"),
             "difficulty": 6
         }),
         new QuestNameBase(332, <QuestNameModel>{
@@ -2667,7 +2668,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 9,
             "internalName": "Potti3",
             "reclaimable": false,
-            "name": "Glory to the Crop Depot",
+            "name": new GameText("Glory_to_the_Crop_Depot"),
             "difficulty": 6
         }),
         new QuestNameBase(333, <QuestNameModel>{
@@ -2675,7 +2676,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 12,
             "internalName": "Potti4",
             "reclaimable": false,
-            "name": "Star Master",
+            "name": new GameText("Star_Master"),
             "difficulty": 7
         }),
         new QuestNameBase(334, <QuestNameModel>{
@@ -2683,7 +2684,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 15,
             "internalName": "Potti5",
             "reclaimable": false,
-            "name": "15 Time Champion",
+            "name": new GameText("15_Time_Champion"),
             "difficulty": 8
         }),
         new QuestNameBase(335, <QuestNameModel>{
@@ -2691,7 +2692,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 18,
             "internalName": "Potti6",
             "reclaimable": false,
-            "name": "Armor of the Gods",
+            "name": new GameText("Armor_of_the_Gods"),
             "difficulty": 9
         }),
         new QuestNameBase(336, <QuestNameModel>{
@@ -2699,7 +2700,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 21,
             "internalName": "Potti7",
             "reclaimable": false,
-            "name": "Spirit of the Hero",
+            "name": new GameText("Spirit_of_the_Hero"),
             "difficulty": 8
         }),
         new QuestNameBase(337, <QuestNameModel>{
@@ -2707,7 +2708,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Sad_Urie1",
             "reclaimable": true,
-            "name": "Urie Wants to be a Millionaire",
+            "name": new GameText("Urie_Wants_to_be_a_Millionaire"),
             "difficulty": 7
         }),
         new QuestNameBase(338, <QuestNameModel>{
@@ -2715,7 +2716,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 2,
             "internalName": "Snootie1",
             "reclaimable": true,
-            "name": "Lost Possum",
+            "name": new GameText("Lost_Possum"),
             "difficulty": 2
         }),
         new QuestNameBase(339, <QuestNameModel>{
@@ -2723,7 +2724,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 5,
             "internalName": "Snootie2",
             "reclaimable": true,
-            "name": "Lost Amber",
+            "name": new GameText("Lost_Amber"),
             "difficulty": 4
         }),
         new QuestNameBase(340, <QuestNameModel>{
@@ -2731,7 +2732,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 8,
             "internalName": "Snootie3",
             "reclaimable": true,
-            "name": "Lost Doll",
+            "name": new GameText("Lost_Doll"),
             "difficulty": 9
         }),
         new QuestNameBase(341, <QuestNameModel>{
@@ -2739,7 +2740,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Bloo_Radley1",
             "reclaimable": true,
-            "name": "To Guide a Shypig",
+            "name": new GameText("To_Guide_a_Shypig"),
             "difficulty": 2
         }),
         new QuestNameBase(342, <QuestNameModel>{
@@ -2747,7 +2748,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Bloo_Radley2",
             "reclaimable": true,
-            "name": "The Hero's Journey",
+            "name": new GameText("The_Hero's_Journey"),
             "difficulty": 4
         }),
         new QuestNameBase(343, <QuestNameModel>{
@@ -2755,7 +2756,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 4,
             "internalName": "Toobus_Goobus1",
             "reclaimable": false,
-            "name": "TUNNEL EXPLORING",
+            "name": new GameText("TUNNEL_EXPLORING"),
             "difficulty": 2
         }),
         new QuestNameBase(344, <QuestNameModel>{
@@ -2763,7 +2764,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 7,
             "internalName": "Toobus_Goobus2",
             "reclaimable": false,
-            "name": "FEAR HOLE! FEAR HOLE!",
+            "name": new GameText("FEAR_HOLE!_FEAR_HOLE!"),
             "difficulty": 1
         }),
         new QuestNameBase(345, <QuestNameModel>{
@@ -2771,7 +2772,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 10,
             "internalName": "Toobus_Goobus3",
             "reclaimable": false,
-            "name": "READING CHALLENGE",
+            "name": new GameText("READING_CHALLENGE"),
             "difficulty": 3
         }),
         new QuestNameBase(346, <QuestNameModel>{
@@ -2779,7 +2780,7 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 1,
             "internalName": "Zenelith1",
             "reclaimable": true,
-            "name": "1 Million Statues",
+            "name": new GameText("1_Million_Statues"),
             "difficulty": 9
         }),
         new QuestNameBase(347, <QuestNameModel>{
@@ -2787,8 +2788,16 @@ export const initQuestNameRepo = () => {
             "dialogueIndex": 13,
             "internalName": "Toobus_Goobus4",
             "reclaimable": false,
-            "name": "RESEARCH STUDIES",
+            "name": new GameText("RESEARCH_STUDIES"),
             "difficulty": 1
+        }),
+        new QuestNameBase(348, <QuestNameModel>{
+            "npc": "Wavey Wayne",
+            "dialogueIndex": 2,
+            "internalName": "Wavey_Wayne1",
+            "reclaimable": false,
+            "name": new GameText("Briny_Tasks"),
+            "difficulty": 5
         })    
 ]
 }

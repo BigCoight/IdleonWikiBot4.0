@@ -1,12 +1,14 @@
+import { GameText } from './gameText';
+
 export interface GodInfoModel {
-    name: string,
-    majorBonus: string,
-    passiveBonus: string,
+    name: GameText,
+    majorBonus: GameText,
+    passiveBonus: GameText,
     passiveMax: number,
     blessingBaseCost: number,
     blessingIncrement: number,
-    blessingBonus: string,
-    preUnlockMessage: string,
+    blessingBonus: GameText,
+    preUnlockMessage: GameText,
     x: number,
     y: number,
     linkX: number,

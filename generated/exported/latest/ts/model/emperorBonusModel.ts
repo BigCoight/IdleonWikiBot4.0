@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface EmperorBonusModel {
     id: number,
-    bonus: string,
+    bonus: GameText,
     value: number,
     awardedAt: number[]
 }

@@ -2,9 +2,57 @@
  "AFKcode.AnvilPA": [
   "engine-behavior"
  ],
+ "AFKcode.Cauldron": [
+  "engine-behavior"
+ ],
+ "AFKcode.Construction": [
+  "engine-behavior"
+ ],
+ "AFKcode.Cooking": [
+  "engine-behavior"
+ ],
+ "AFKcode.Forge": [
+  "engine-behavior"
+ ],
+ "AFKcode.Pets": [
+  "engine-behavior"
+ ],
+ "AFKgainrates.Fighting": [
+  "index-search"
+ ],
+ "ActionBlock.AddDPSDummyDmg": [
+  "engine-behavior"
+ ],
+ "ActionBlock.AutoUseAllEggies": [
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "ActionBlock.GiveAllEZaccessFR": [
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "ActionBlock.GiveIdleSkillingReward": [
+  "index-search"
+ ],
  "ActionBlock.InitItemDefinitions": [
   "post-increment",
   "uncounted-loop"
+ ],
+ "ActionBlock.ReSync_Skill_Type_N1": [
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "ActionBlock.RecalcChipBonuses": [
+  "index-search"
+ ],
+ "ActionBlock.ShimmerTrial": [
+  "engine-behavior"
+ ],
+ "ActionBlock.WormholeMob": [
+  "engine-behavior"
+ ],
+ "AdjustImgInst.width": [
+  "engine-namespace"
  ],
  "AnvilProduceStats.QuickDespositALLautoALL": [
   "post-increment",
@@ -22,11 +70,29 @@
  "ArbitraryCode.ShowOffscreenPortals": [
   "engine-behavior"
  ],
+ "ArbitraryCode.TotalQuestsComplete": [
+  "engine-behavior"
+ ],
+ "ArcaneType.PrismaBubDropChance": [
+  "engine-behavior"
+ ],
  "ArcaneType.TesseractArcanist": [
   "engine-behavior",
   "index-search"
  ],
  "AtomCollider.AtomsUnlocked": [
+  "engine-behavior"
+ ],
+ "Breeding.2ndMulti": [
+  "engine-behavior"
+ ],
+ "Breeding.3rdMulti": [
+  "engine-behavior"
+ ],
+ "Breeding.4thMulti": [
+  "engine-behavior"
+ ],
+ "Breeding.5thMulti": [
   "engine-behavior"
  ],
  "Breeding.BaseBreedChance": [
@@ -67,6 +133,9 @@
   "post-increment",
   "uncounted-loop"
  ],
+ "CookingR.CookingNewRecipeOdds": [
+  "engine-behavior"
+ ],
  "CookingR.PossibleRecipes": [
   "engine-behavior"
  ],
@@ -84,6 +153,9 @@
  "Divinity.Bonus_Minor": [
   "index-search"
  ],
+ "Divinity.DivMinorBonus": [
+  "index-search"
+ ],
  "Divinity.DivPerHr": [
   "index-search"
  ],
@@ -92,6 +164,13 @@
  ],
  "DungAction.ChopTree": [
   "engine-behavior"
+ ],
+ "DungAction.Dungeon3": [
+  "engine-behavior"
+ ],
+ "DungAction.SwitchActivated": [
+  "engine-behavior",
+  "uncounted-loop"
  ],
  "DungeonCalc.BonusCalcs": [
   "post-increment",
@@ -103,11 +182,26 @@
  "DungeonCalc.DungeonCredit_Bonus2": [
   "engine-behavior"
  ],
+ "DungeonCalc.DungeonScoreAdd": [
+  "engine-behavior"
+ ],
+ "DungeonCalc.DungeonScoreDivide": [
+  "engine-behavior"
+ ],
  "DungeonCalc.RNGdropID": [
   "post-increment",
   "uncounted-loop"
  ],
+ "DungeonStat.DMG": [
+  "engine-behavior"
+ ],
  "DungeonStat.PartySize": [
+  "engine-behavior"
+ ],
+ "DungeonStat.SPEED": [
+  "engine-behavior"
+ ],
+ "FarmingStuffs.BasketUpgQTY": [
   "engine-behavior"
  ],
  "FarmingStuffs.BeanTradeQTY": [
@@ -124,6 +218,9 @@
   "uncounted-loop"
  ],
  "GamingStatType.MSA_Bonus": [
+  "engine-behavior"
+ ],
+ "GamingStatType.PongScore": [
   "engine-behavior"
  ],
  "GamingStatType.SproutValueNonPlantMulti": [
@@ -225,6 +322,10 @@
  "Ninja.coin": [
   "index-search"
  ],
+ "OfficeboxOrders.Change": [
+  "post-increment",
+  "uncounted-loop"
+ ],
  "PetStuff.BasicAttackCDreq": [
   "engine-behavior"
  ],
@@ -275,6 +376,9 @@
  "PetStuff.TotalTrekkingHR": [
   "post-increment",
   "uncounted-loop"
+ ],
+ "PetStuff.Xoffset_PetDisplay": [
+  "engine-behavior"
  ],
  "RandomEvent.BossKilledNice": [
   "engine-behavior",
@@ -328,6 +432,9 @@
  "RunCodeOfType.COMP_foodtypeOdds": [
   "engine-behavior"
  ],
+ "RunCodeOfType.CanWeSpawnMobs": [
+  "engine-behavior"
+ ],
  "RunCodeOfType.Justice_EnemyName": [
   "engine-behavior"
  ],
@@ -351,6 +458,9 @@
  ],
  "SkillStats.AllSkillxpz": [
   "index-search"
+ ],
+ "SkillStats.CatchingEfficiency": [
+  "engine-behavior"
  ],
  "Spelunk.AmberDropChance2nd": [
   "engine-behavior"
@@ -453,6 +563,24 @@
   "engine-behavior",
   "index-search"
  ],
+ "Summoning2.EnemyDMG": [
+  "engine-behavior"
+ ],
+ "Summoning2.EnemyHP": [
+  "engine-behavior"
+ ],
+ "Summoning2.EnemySpd": [
+  "engine-behavior"
+ ],
+ "Summoning2.OpponentDifficulty": [
+  "engine-behavior"
+ ],
+ "Summoning2.OwlNextUpgReq": [
+  "engine-behavior"
+ ],
+ "Summoning2.VotingBonusz": [
+  "engine-behavior"
+ ],
  "SushiStuff.KnowledgeBonusTOT": [
   "uncounted-loop"
  ],
@@ -468,6 +596,9 @@
  "Thingies.AccountLV": [
   "post-increment",
   "uncounted-loop"
+ ],
+ "Thingies.CanExitEventMinigame": [
+  "engine-behavior"
  ],
  "Thingies.FriendBonusStatz": [
   "uncounted-loop"
@@ -485,13 +616,43 @@
  "Thingies.TomeWish_chance": [
   "engine-behavior"
  ],
+ "TotalStats.Defence": [
+  "index-search"
+ ],
+ "TotalStats.Drop_Rarity": [
+  "index-search"
+ ],
  "TowerStats.damage": [
+  "engine-behavior"
+ ],
+ "TrappingStuffs.CurrentMapADJ": [
+  "engine-behavior"
+ ],
+ "TrappingStuffs.TrapEXPBonus": [
+  "engine-behavior"
+ ],
+ "TrappingStuffs.TrapQtyBonus": [
+  "engine-behavior"
+ ],
+ "TrappingStuffs.TrapRareBonus": [
+  "engine-behavior"
+ ],
+ "Trigg.cos": [
+  "engine-behavior"
+ ],
+ "Trigg.sin": [
   "engine-behavior"
  ],
  "WeeklyBoss.BossID": [
   "engine-behavior"
  ],
  "WeeklyBoss.BossTask": [
+  "engine-behavior"
+ ],
+ "WeeklyBoss.Choice": [
+  "engine-behavior"
+ ],
+ "Windwalker.CanWeEnterPortal": [
   "engine-behavior"
  ],
  "Windwalker.CompassTempest": [
@@ -527,11 +688,43 @@
  "WorkbenchStuff.PlayerBuildSpd": [
   "engine-behavior"
  ],
+ "WorshipStuff.NewTowerCost": [
+  "engine-behavior"
+ ],
+ "WorshipStuff.SkullCurrency": [
+  "engine-behavior"
+ ],
+ "WorshipStuff.TrialType": [
+  "engine-behavior"
+ ],
+ "WorshipStuff.waveAdjustment": [
+  "engine-behavior"
+ ],
+ "WorshipStuff.waveAdjustmentTIER": [
+  "engine-behavior"
+ ],
+ "cauldronp2wbonuses.CauldronLvMAX": [
+  "engine-behavior"
+ ],
  "createPolygon.MbsWireframe": [
   "engine-namespace",
   "uncounted-loop"
  ],
  "performETCaction.DisableAutoMove": [
+  "engine-behavior"
+ ],
+ "performETCaction.MonsterRespawnTimeReset": [
+  "index-search",
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "skillstats2.LaboratoryEXPmulti": [
+  "index-search"
+ ],
+ "skillstats2.LaboratoryEXPmulti_DispA": [
+  "index-search"
+ ],
+ "skillstats2.WorshipEfficiency": [
   "engine-behavior"
  ]
 }

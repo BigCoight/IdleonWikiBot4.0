@@ -1,7 +1,9 @@
+import { GameText } from './gameText';
+
 export interface JadeUpgradeModel {
-    name: string,
+    name: GameText,
     cost: number,
     costMultiplier: number,
     imageId: number,
-    bonus: string
+    bonus: GameText
 }

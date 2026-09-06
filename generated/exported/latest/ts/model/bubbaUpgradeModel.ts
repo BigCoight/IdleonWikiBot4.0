@@ -1,10 +1,12 @@
+import { GameText } from './gameText';
+
 export interface BubbaUpgradeModel {
-    name: string,
+    name: GameText,
     x0: number,
     costExponent: number,
     bonus: number,
     maxLevel: number,
     x2: number,
     x3: number,
-    description: string
+    description: GameText
 }

@@ -1,8 +1,9 @@
+import { GameText } from './gameText';
+import { ScalingModel } from './scalingModel';
+
 export interface PostOfficeUpgradeModel {
-    bonus: string,
-    x1: number,
-    x2: number,
-    func: string,
+    bonus: GameText,
+    scaling?: ScalingModel,
     bonusKey: string,
     investmentReq: number
 }

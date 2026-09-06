@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface GamingBoxModel {
-    name: string,
+    name: GameText,
     costA: number,
     costB: number,
     drawX: number,
@@ -8,7 +10,7 @@ export interface GamingBoxModel {
     clickHeight: number,
     clipboardWidth: number,
     clipboardHeight: number,
-    desc: string,
+    desc: GameText,
     itemX: number,
     itemY: number,
     backgroundX: number,

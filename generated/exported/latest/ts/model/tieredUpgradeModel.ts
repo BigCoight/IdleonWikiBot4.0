@@ -1,7 +1,8 @@
+import { GameText } from './gameText';
 import { VaultUpgradeModel } from './vaultUpgradeModel';
 
 export interface TieredUpgradeModel {
-    name: string,
+    name: GameText,
     baseCost: number,
     costScaling: number,
     x1: number,
@@ -10,7 +11,7 @@ export interface TieredUpgradeModel {
     unlockRequirement: number,
     x2: number,
     x3: number,
-    description: string,
+    description: GameText,
     hasTooltip?: boolean
 }
 

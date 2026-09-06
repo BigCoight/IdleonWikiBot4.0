@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { JadeUpgradeModel } from '../model/jadeUpgradeModel';
 
 export class JadeUpgradeBase { constructor(public index: number, public data: JadeUpgradeModel) { } }
@@ -7,354 +8,354 @@ export class JadeUpgradeBase { constructor(public index: number, public data: Ja
 export const initJadeUpgradeRepo = () => {
     return [    
         new JadeUpgradeBase(0, <JadeUpgradeModel>{
-            "name": "Quick Ref Access",
+            "name": new GameText("Quick_Ref_Access"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 0,
-            "bonus": "Adds the Sneaking skill to your QuickRef menu! Manage your Ninja Twins from anywhere!"
+            "bonus": new GameText("Adds_the_Sneaking_skill_to_your_QuickRef_menu!_Manage_your_Ninja_Twins_from_anywhere!")
         }),
         new JadeUpgradeBase(1, <JadeUpgradeModel>{
-            "name": "Gold Food Beanstalk",
+            "name": new GameText("Gold_Food_Beanstalk"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 1,
-            "bonus": "Grows a giant beanstalk behind the ninja castle! Drop a stack of 10,000 Gold Food to add it with the beanstalk and permanently gain its bonus!"
+            "bonus": new GameText("Grows_a_giant_beanstalk_behind_the_ninja_castle!_Drop_a_stack_of_10,000_Gold_Food_to_add_it_with_the_beanstalk_and_permanently_gain_its_bonus!")
         }),
         new JadeUpgradeBase(2, <JadeUpgradeModel>{
-            "name": "Supersized Gold Beanstacking",
+            "name": new GameText("Supersized_Gold_Beanstacking"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 2,
-            "bonus": "You can now drop a stack of 100,000 Gold Food to supersize it! This will obviously give a bigger bonus, and will even enlargen the food on the stalk!"
+            "bonus": new GameText("You_can_now_drop_a_stack_of_100,000_Gold_Food_to_supersize_it!_This_will_obviously_give_a_bigger_bonus,_and_will_even_enlargen_the_food_on_the_stalk!")
         }),
         new JadeUpgradeBase(3, <JadeUpgradeModel>{
-            "name": "Charmed, I'm Sure",
+            "name": new GameText("Charmed,_I'm_Sure"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 3,
-            "bonus": "All your Ninja Twins can now equip two of the same charm at once!"
+            "bonus": new GameText("All_your_Ninja_Twins_can_now_equip_two_of_the_same_charm_at_once!")
         }),
         new JadeUpgradeBase(4, <JadeUpgradeModel>{
-            "name": "Mob Cosplay Craze",
+            "name": new GameText("Mob_Cosplay_Craze"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 4,
-            "bonus": "Certain monsters in World 6 will now have a rare chance to drop Ninja Hats, but only the ones you've found already from the Ninja Castle!"
+            "bonus": new GameText("Certain_monsters_in_World_6_will_now_have_a_rare_chance_to_drop_Ninja_Hats,_but_only_the_ones_you've_found_already_from_the_Ninja_Castle!")
         }),
         new JadeUpgradeBase(5, <JadeUpgradeModel>{
-            "name": "Level Exemption",
+            "name": new GameText("Level_Exemption"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 5,
-            "bonus": "Completely and utterly removes the UNDER-LEVELED bonus reduction of all stamps in your collection, now and forever. Amen."
+            "bonus": new GameText("Completely_and_utterly_removes_the_UNDER-LEVELED_bonus_reduction_of_all_stamps_in_your_collection,_now_and_forever._Amen.")
         }),
         new JadeUpgradeBase(6, <JadeUpgradeModel>{
-            "name": "Gaming to the MAX",
+            "name": new GameText("Gaming_to_the_MAX"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 6,
-            "bonus": "All plant types in Gaming have +1 Max Evolution, but this one is 50,000x rarer than normal and will make you wonder if evolution is even real (it is)"
+            "bonus": new GameText("All_plant_types_in_Gaming_have_+1_Max_Evolution,_but_this_one_is_50,000x_rarer_than_normal_and_will_make_you_wonder_if_evolution_is_even_real_(it_is)")
         }),
         new JadeUpgradeBase(7, <JadeUpgradeModel>{
-            "name": "Revenge of the Pickle",
+            "name": new GameText("Revenge_of_the_Pickle"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 7,
-            "bonus": "Adds a new boss page to the left of World 1 in Deathnote. Each BoneJoePickle in your inventory counts as +1 Boss Deathnote Kill!"
+            "bonus": new GameText("Adds_a_new_boss_page_to_the_left_of_World_1_in_Deathnote._Each_BoneJoePickle_in_your_inventory_counts_as_+1_Boss_Deathnote_Kill!")
         }),
         new JadeUpgradeBase(8, <JadeUpgradeModel>{
-            "name": "The Artifact Matrix",
+            "name": new GameText("The_Artifact_Matrix"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 8,
-            "bonus": "Extends the Laboratory Event Horizon, adding another bonus to connect to! In particular, a boost to Artifact Find Chance!"
+            "bonus": new GameText("Extends_the_Laboratory_Event_Horizon,_adding_another_bonus_to_connect_to!_In_particular,_a_boost_to_Artifact_Find_Chance!")
         }),
         new JadeUpgradeBase(9, <JadeUpgradeModel>{
-            "name": "The Slab Matrix",
+            "name": new GameText("The_Slab_Matrix"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 9,
-            "bonus": "Further extends the Laboratory Event Horizon, adding another bonus to connect to! In particular, a boost to all bonuses from the Slab!"
+            "bonus": new GameText("Further_extends_the_Laboratory_Event_Horizon,_adding_another_bonus_to_connect_to!_In_particular,_a_boost_to_all_bonuses_from_the_Slab!")
         }),
         new JadeUpgradeBase(10, <JadeUpgradeModel>{
-            "name": "The Spirit Matrix",
+            "name": new GameText("The_Spirit_Matrix"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 10,
-            "bonus": "Even further extends the Laboratory Event Horizon, adding another bonus to connect to! In particular, a boost to W6 Skill exp gain!"
+            "bonus": new GameText("Even_further_extends_the_Laboratory_Event_Horizon,_adding_another_bonus_to_connect_to!_In_particular,_a_boost_to_W6_Skill_exp_gain!")
         }),
         new JadeUpgradeBase(11, <JadeUpgradeModel>{
-            "name": "The Crop Matrix",
+            "name": new GameText("The_Crop_Matrix"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 11,
-            "bonus": "Yet again even further extends the Laboratory Event Horizon, adding another bonus to connect to! In particular, a boost to Crop Depot!"
+            "bonus": new GameText("Yet_again_even_further_extends_the_Laboratory_Event_Horizon,_adding_another_bonus_to_connect_to!_In_particular,_a_boost_to_Crop_Depot!")
         }),
         new JadeUpgradeBase(12, <JadeUpgradeModel>{
-            "name": "MSA Expander I",
+            "name": new GameText("MSA_Expander_I"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 12,
-            "bonus": "Adds a new bonus type to the Miniature Soul Apparatus in World 3, specifically Farming EXP!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_the_Miniature_Soul_Apparatus_in_World_3,_specifically_Farming_EXP!")
         }),
         new JadeUpgradeBase(13, <JadeUpgradeModel>{
-            "name": "MSA Expander II",
+            "name": new GameText("MSA_Expander_II"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 13,
-            "bonus": "Adds a new bonus type to the Miniature Soul Apparatus in World 3, specifically Jade Coin Gain!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_the_Miniature_Soul_Apparatus_in_World_3,_specifically_Jade_Coin_Gain!")
         }),
         new JadeUpgradeBase(14, <JadeUpgradeModel>{
-            "name": "MSA Expander III",
+            "name": new GameText("MSA_Expander_III"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 14,
-            "bonus": "Adds a new bonus type to the Miniature Soul Apparatus in World 3, specifically All Essence Gain!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_the_Miniature_Soul_Apparatus_in_World_3,_specifically_All_Essence_Gain!")
         }),
         new JadeUpgradeBase(15, <JadeUpgradeModel>{
-            "name": "Deal Sweetening",
+            "name": new GameText("Deal_Sweetening"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 15,
-            "bonus": "Earn +25% more Magic Beans from the mysterious Legumulyte bean merchant found in the Troll Broodnest map."
+            "bonus": new GameText("Earn_+25%_more_Magic_Beans_from_the_mysterious_Legumulyte_bean_merchant_found_in_the_Troll_Broodnest_map.")
         }),
         new JadeUpgradeBase(16, <JadeUpgradeModel>{
-            "name": "No Meal Left Behind",
+            "name": new GameText("No_Meal_Left_Behind"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 16,
-            "bonus": "Every 24 hours, your lowest level Meal gets +1 Lv. This only works on Meals Lv 2 or higher, and doesn't trigger on days you don't play."
+            "bonus": new GameText("Every_24_hours,_your_lowest_level_Meal_gets_+1_Lv._This_only_works_on_Meals_Lv_2_or_higher,_and_doesn't_trigger_on_days_you_don't_play.")
         }),
         new JadeUpgradeBase(17, <JadeUpgradeModel>{
-            "name": "Jade Coin Magnetism",
+            "name": new GameText("Jade_Coin_Magnetism"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 17,
-            "bonus": "Adds a new bonus of +5% Jade Coin Gain per 10 items found after 1000 items, as shown at The Slab in World 5."
+            "bonus": new GameText("Adds_a_new_bonus_of_+5%_Jade_Coin_Gain_per_10_items_found_after_1000_items,_as_shown_at_The_Slab_in_World_5.")
         }),
         new JadeUpgradeBase(18, <JadeUpgradeModel>{
-            "name": "Essence Confetti",
+            "name": new GameText("Essence_Confetti"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 18,
-            "bonus": "Adds a new bonus of +3% All Essence Gain per 10 items found after 1000 items, as shown at The Slab in World 5."
+            "bonus": new GameText("Adds_a_new_bonus_of_+3%_All_Essence_Gain_per_10_items_found_after_1000_items,_as_shown_at_The_Slab_in_World_5.")
         }),
         new JadeUpgradeBase(19, <JadeUpgradeModel>{
-            "name": "Shrine Collective Bargaining Agreement",
+            "name": new GameText("Shrine_Collective_Bargaining_Agreement"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 19,
-            "bonus": "Shrines no longer lose EXP when moved around, so you can finally bring those baddies out of retirement!"
+            "bonus": new GameText("Shrines_no_longer_lose_EXP_when_moved_around,_so_you_can_finally_bring_those_baddies_out_of_retirement!")
         }),
         new JadeUpgradeBase(20, <JadeUpgradeModel>{
-            "name": "Papa Blob's Quality Guarantee",
+            "name": new GameText("Papa_Blob's_Quality_Guarantee"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 20,
-            "bonus": "Increases the Max Level of all cooking meals by +10. Better meals, better levels, Papa Blob's."
+            "bonus": new GameText("Increases_the_Max_Level_of_all_cooking_meals_by_+10._Better_meals,_better_levels,_Papa_Blob's.")
         }),
         new JadeUpgradeBase(21, <JadeUpgradeModel>{
-            "name": "Chef Geustloaf's Cutting Edge Philosophy",
+            "name": new GameText("Chef_Geustloaf's_Cutting_Edge_Philosophy"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 21,
-            "bonus": "Increases the Max Level of all cooking meals by +10 again! But oh hoho, you sir are no Chef Geustloaf! Good luck cooking to these LVs!"
+            "bonus": new GameText("Increases_the_Max_Level_of_all_cooking_meals_by_+10_again!_But_oh_hoho,_you_sir_are_no_Chef_Geustloaf!_Good_luck_cooking_to_these_LVs!")
         }),
         new JadeUpgradeBase(22, <JadeUpgradeModel>{
-            "name": "Crop Depot Scientist",
+            "name": new GameText("Crop_Depot_Scientist"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 22,
-            "bonus": "Employs a friendly scientist blobulyte to keep a Data Sheet of all the crops you've ever found!"
+            "bonus": new GameText("Employs_a_friendly_scientist_blobulyte_to_keep_a_Data_Sheet_of_all_the_crops_you've_ever_found!")
         }),
         new JadeUpgradeBase(23, <JadeUpgradeModel>{
-            "name": "Science Environmentally Sourced Pencil",
+            "name": new GameText("Science_Environmentally_Sourced_Pencil"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 23,
-            "bonus": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '+15% Cash from Mobs' per crop found!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist's_Data_Sheet!_Specifically_'+15%_Cash_from_Mobs'_per_crop_found!")
         }),
         new JadeUpgradeBase(24, <JadeUpgradeModel>{
-            "name": "Science Pen",
+            "name": new GameText("Science_Pen"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 24,
-            "bonus": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '1.02x Plant Evolution Chance in Gaming (multiplicative)' per Crop!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist's_Data_Sheet!_Specifically_'1.02x_Plant_Evolution_Chance_in_Gaming_(multiplicative)'_per_Crop!")
         }),
         new JadeUpgradeBase(25, <JadeUpgradeModel>{
-            "name": "Science Marker",
+            "name": new GameText("Science_Marker"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 25,
-            "bonus": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '+8% Jade Coin Gain' per Crop!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist's_Data_Sheet!_Specifically_'+8%_Jade_Coin_Gain'_per_Crop!")
         }),
         new JadeUpgradeBase(26, <JadeUpgradeModel>{
-            "name": "Science Featherpen",
+            "name": new GameText("Science_Featherpen"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 26,
-            "bonus": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '1.10x Cooking Speed (multiplicative)' per Crop!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist's_Data_Sheet!_Specifically_'1.10x_Cooking_Speed_(multiplicative)'_per_Crop!")
         }),
         new JadeUpgradeBase(27, <JadeUpgradeModel>{
-            "name": "Reinforced Science Pencil",
+            "name": new GameText("Reinforced_Science_Pencil"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 27,
-            "bonus": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '+20% Total Damage' per Crop!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist's_Data_Sheet!_Specifically_'+20%_Total_Damage'_per_Crop!")
         }),
         new JadeUpgradeBase(28, <JadeUpgradeModel>{
-            "name": "Science Crayon",
+            "name": new GameText("Science_Crayon"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 28,
-            "bonus": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '+7% Shiny Mob Lv Up Rate and Mob Breeding Rate' per Crop!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist's_Data_Sheet!_Specifically_'+7%_Shiny_Mob_Lv_Up_Rate_and_Mob_Breeding_Rate'_per_Crop!")
         }),
         new JadeUpgradeBase(29, <JadeUpgradeModel>{
-            "name": "Science Paintbrush",
+            "name": new GameText("Science_Paintbrush"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 29,
-            "bonus": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '+0.1 Base Critter caught in Trapping' per Crop!"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist's_Data_Sheet!_Specifically_'+0.1_Base_Critter_caught_in_Trapping'_per_Crop!")
         }),
         new JadeUpgradeBase(30, <JadeUpgradeModel>{
-            "name": "New Critter",
+            "name": new GameText("New_Critter"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 30,
-            "bonus": "Unlocks a new critter type to capture! These have their own very special vial in Alchemy."
+            "bonus": new GameText("Unlocks_a_new_critter_type_to_capture!_These_have_their_own_very_special_vial_in_Alchemy.")
         }),
         new JadeUpgradeBase(31, <JadeUpgradeModel>{
-            "name": "Ionized Sigils",
+            "name": new GameText("Ionized_Sigils"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 31,
-            "bonus": "Sigils can now be upgraded a 3rd time. Push past lame ol' yellow, and further increasing those sigil boosts!"
+            "bonus": new GameText("Sigils_can_now_be_upgraded_a_3rd_time._Push_past_lame_ol'_yellow,_and_further_increasing_those_sigil_boosts!")
         }),
         new JadeUpgradeBase(32, <JadeUpgradeModel>{
-            "name": "The Endercaptain",
+            "name": new GameText("The_Endercaptain"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 32,
-            "bonus": "Adds the Endercaptain to Recruitment pool. They're very rare, and have a hidden account-wide +25% Loot Multi and Artifact Find."
+            "bonus": new GameText("Adds_the_Endercaptain_to_Recruitment_pool._They're_very_rare,_and_have_a_hidden_account-wide_+25%_Loot_Multi_and_Artifact_Find.")
         }),
         new JadeUpgradeBase(33, <JadeUpgradeModel>{
-            "name": "True Godly Blessings",
+            "name": new GameText("True_Godly_Blessings"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 33,
-            "bonus": "All Divinity Gods give 1.05x higher Blessing bonus per God Rank. Whats a Blessing bonus? Select a god, it's the one on the bottom, go look."
+            "bonus": new GameText("All_Divinity_Gods_give_1.05x_higher_Blessing_bonus_per_God_Rank._Whats_a_Blessing_bonus?_Select_a_god,_it's_the_one_on_the_bottom,_go_look.")
         }),
         new JadeUpgradeBase(34, <JadeUpgradeModel>{
-            "name": "Brighter Lighthouse Bulb",
+            "name": new GameText("Brighter_Lighthouse_Bulb"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 34,
-            "bonus": "You can now find 3 additional Artifacts from The Edge island."
+            "bonus": new GameText("You_can_now_find_3_additional_Artifacts_from_The_Edge_island.")
         }),
         new JadeUpgradeBase(35, <JadeUpgradeModel>{
-            "name": "Sovereign Artifacts",
+            "name": new GameText("Sovereign_Artifacts"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 35,
-            "bonus": "You can now find Sovereign Artifacts from sailing, but only if you've found the Eldritch form first."
+            "bonus": new GameText("You_can_now_find_Sovereign_Artifacts_from_sailing,_but_only_if_you've_found_the_Eldritch_form_first.")
         }),
         new JadeUpgradeBase(36, <JadeUpgradeModel>{
-            "name": "New Bribes",
+            "name": new GameText("New_Bribes"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 36,
-            "bonus": "Mr. Pigibank is up to no good once again, and he's looking to get some funding from his favorite patron... you. Well, your wallet specifically."
+            "bonus": new GameText("Mr._Pigibank_is_up_to_no_good_once_again,_and_he's_looking_to_get_some_funding_from_his_favorite_patron..._you._Well,_your_wallet_specifically.")
         }),
         new JadeUpgradeBase(37, <JadeUpgradeModel>{
-            "name": "Laboratory Bling",
+            "name": new GameText("Laboratory_Bling"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 37,
-            "bonus": "Adds 3 new Jewels to unlock at the Jewel Spinner in W4 Town. Or, get one for free every 700 total Lab LV as shown in Rift Skill Mastery."
+            "bonus": new GameText("Adds_3_new_Jewels_to_unlock_at_the_Jewel_Spinner_in_W4_Town._Or,_get_one_for_free_every_700_total_Lab_LV_as_shown_in_Rift_Skill_Mastery.")
         }),
         new JadeUpgradeBase(38, <JadeUpgradeModel>{
-            "name": "Science Highlighter",
+            "name": new GameText("Science_Highlighter"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 38,
-            "bonus": "Adds a new bonus type to your crop scientist! Specifically '+1% Drop Rate' per Crop after 100! So having 105 crops would only give +5%"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist!_Specifically_'+1%_Drop_Rate'_per_Crop_after_100!_So_having_105_crops_would_only_give_+5%")
         }),
         new JadeUpgradeBase(39, <JadeUpgradeModel>{
-            "name": "Emperor Season Pass",
+            "name": new GameText("Emperor_Season_Pass"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 39,
-            "bonus": "There is now a 50% chance to get +2 visits to the Emperor every day, and your maximum visits goes up from 6 to 11"
+            "bonus": new GameText("There_is_now_a_50%_chance_to_get_+2_visits_to_the_Emperor_every_day,_and_your_maximum_visits_goes_up_from_6_to_11")
         }),
         new JadeUpgradeBase(40, <JadeUpgradeModel>{
-            "name": "Science Fancy Pen",
+            "name": new GameText("Science_Fancy_Pen"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 40,
-            "bonus": "Adds the 'Spelunky' bonus to your scientist, which boosts both POW and Amber gain by 5% per Crop after 200! So having 210 crops only gives +50%"
+            "bonus": new GameText("Adds_the_'Spelunky'_bonus_to_your_scientist,_which_boosts_both_POW_and_Amber_gain_by_5%_per_Crop_after_200!_So_having_210_crops_only_gives_+50%")
         }),
         new JadeUpgradeBase(41, <JadeUpgradeModel>{
-            "name": "Palette Slot",
+            "name": new GameText("Palette_Slot"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 41,
-            "bonus": "Unlocks +1 Palette Slot in Gaming! This would be kinda pointless on it's own... so it comes with +100% Palette Luck!"
+            "bonus": new GameText("Unlocks_+1_Palette_Slot_in_Gaming!_This_would_be_kinda_pointless_on_it's_own..._so_it_comes_with_+100%_Palette_Luck!")
         }),
         new JadeUpgradeBase(42, <JadeUpgradeModel>{
-            "name": "Another Gallery Podium",
+            "name": new GameText("Another_Gallery_Podium"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 42,
-            "bonus": "Pardon my interruption sir, but I must urge you to buy this upgrade... another podium slot for your Gallery would be most becoming indeed!"
+            "bonus": new GameText("Pardon_my_interruption_sir,_but_I_must_urge_you_to_buy_this_upgrade..._another_podium_slot_for_your_Gallery_would_be_most_becoming_indeed!")
         }),
         new JadeUpgradeBase(43, <JadeUpgradeModel>{
-            "name": "Coral Conservationism",
+            "name": new GameText("Coral_Conservationism"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 43,
-            "bonus": "Boosts daily coral gain at the Coral Reef in World 7 in Shimmerfin Deep Town in the game IdleOn on the Left side of the map by +20%"
+            "bonus": new GameText("Boosts_daily_coral_gain_at_the_Coral_Reef_in_World_7_in_Shimmerfin_Deep_Town_in_the_game_IdleOn_on_the_Left_side_of_the_map_by_+20%")
         }),
         new JadeUpgradeBase(44, <JadeUpgradeModel>{
-            "name": "Science Chalk",
+            "name": new GameText("Science_Chalk"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 44,
-            "bonus": "Adds a new bonus type to your crop scientist! Specifically '+1% Research EXP' per 10 Crops after 200! So 240 crops would only give +4%"
+            "bonus": new GameText("Adds_a_new_bonus_type_to_your_crop_scientist!_Specifically_'+1%_Research_EXP'_per_10_Crops_after_200!_So_240_crops_would_only_give_+4%")
         }),
         new JadeUpgradeBase(45, <JadeUpgradeModel>{
-            "name": "Depth Charge Disposal",
+            "name": new GameText("Depth_Charge_Disposal"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 45,
-            "bonus": "All Minehead opponents in Mr. Minehead's Depth Charge game have 1 less Depth Charge to deploy! Less mines means less booms!"
+            "bonus": new GameText("All_Minehead_opponents_in_Mr._Minehead's_Depth_Charge_game_have_1_less_Depth_Charge_to_deploy!_Less_mines_means_less_booms!")
         }),
         new JadeUpgradeBase(46, <JadeUpgradeModel>{
-            "name": "Optimal Optometry",
+            "name": new GameText("Optimal_Optometry"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 46,
-            "bonus": "Your Optical Monocles give 1.35x more Insight EXP/hr, and your Kaleidoscopes have a 1.06x larger boost to adjacent magnifiers!"
+            "bonus": new GameText("Your_Optical_Monocles_give_1.35x_more_Insight_EXP/hr,_and_your_Kaleidoscopes_have_a_1.06x_larger_boost_to_adjacent_magnifiers!")
         }),
         new JadeUpgradeBase(47, <JadeUpgradeModel>{
-            "name": "UNDER CONSTRUCTION",
+            "name": new GameText("UNDER_CONSTRUCTION"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 47,
-            "bonus": "This bonus isn't out yet, so you cant buy it! Please come back in a few updates, since this isn't out yet!"
+            "bonus": new GameText("This_bonus_isn't_out_yet,_so_you_cant_buy_it!_Please_come_back_in_a_few_updates,_since_this_isn't_out_yet!")
         }),
         new JadeUpgradeBase(48, <JadeUpgradeModel>{
-            "name": "UNDER CONSTRUCTION",
+            "name": new GameText("UNDER_CONSTRUCTION"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 48,
-            "bonus": "This bonus isn't out yet, so you cant buy it! Please come back in a few updates, I made myself clear before!"
+            "bonus": new GameText("This_bonus_isn't_out_yet,_so_you_cant_buy_it!_Please_come_back_in_a_few_updates,_I_made_myself_clear_before!")
         }),
         new JadeUpgradeBase(49, <JadeUpgradeModel>{
-            "name": "UNDER CONSTRUCTION",
+            "name": new GameText("UNDER_CONSTRUCTION"),
             "cost": 500,
             "costMultiplier": 1,
             "imageId": 49,
-            "bonus": "This bonus isn't out yet. 'nuff said."
+            "bonus": new GameText("This_bonus_isn't_out_yet._'nuff_said.")
         })    
 ]
 }

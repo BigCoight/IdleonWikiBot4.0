@@ -1,5 +1,6 @@
 import { ComponentKindEnum } from '../enum/componentKindEnum';
 import { ComponentModel } from '../model/componentModel';
+import { GameText } from '../model/gameText';
 import { JewelModel } from '../model/jewelModel';
 
 export class JewelBase { constructor(public index: number, public data: JewelModel) { } }
@@ -9,12 +10,12 @@ export class JewelBase { constructor(public index: number, public data: JewelMod
 export const initJewelRepo = () => {
     return [    
         new JewelBase(0, <JewelModel>{
-            "name": "Amethyst Rhinestone",
+            "name": new GameText("Amethyst_Rhinestone"),
             "x": 76,
             "y": 134,
             "reach": 90,
-            "effect": "Meal cooking is }x faster. This bonus is applied TWICE if all 3 purple jewels are active.",
-            "description": "Boosts Meal Cooking speed",
+            "effect": new GameText("Meal_cooking_is_}x_faster._This_bonus_is_applied_TWICE_if_all_3_purple_jewels_are_active."),
+            "description": new GameText("Boosts_Meal_Cooking_speed"),
             "bonusGiven": 1.5,
             "requirements": [
                 {
@@ -35,12 +36,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(1, <JewelModel>{
-            "name": "Purple Navette",
+            "name": new GameText("Purple_Navette"),
             "x": 164,
             "y": 412,
             "reach": 90,
-            "effect": "'Animal Farm' mainframe bonus gives an additional +}% per species. If Animal Farm is not active, then this does nothing.",
-            "description": "Bolsters 'Animal Farm'",
+            "effect": new GameText("'Animal_Farm'_mainframe_bonus_gives_an_additional_+}%_per_species._If_Animal_Farm_is_not_active,_then_this_does_nothing."),
+            "description": new GameText("Bolsters_'Animal_Farm'"),
             "bonusGiven": 0.5,
             "requirements": [
                 {
@@ -61,12 +62,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(2, <JewelModel>{
-            "name": "Purple Rhombol",
+            "name": new GameText("Purple_Rhombol"),
             "x": 163,
             "y": 218,
             "reach": 90,
-            "effect": "All players get +}% Lab EXP gain.",
-            "description": "Boosts Lab EXP gain",
+            "effect": new GameText("All_players_get_+}%_Lab_EXP_gain."),
+            "description": new GameText("Boosts_Lab_EXP_gain"),
             "bonusGiven": 40,
             "requirements": [
                 {
@@ -87,12 +88,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(3, <JewelModel>{
-            "name": "Sapphire Rhinestone",
+            "name": new GameText("Sapphire_Rhinestone"),
             "x": 246,
             "y": 110,
             "reach": 90,
-            "effect": "Construction slot 1 is now trimmed up, and has }x building Speed. Also trims slot 2 if all 4 blue jewels are active.",
-            "description": "Trims up a construction slot",
+            "effect": new GameText("Construction_slot_1_is_now_trimmed_up,_and_has_}x_building_Speed._Also_trims_slot_2_if_all_4_blue_jewels_are_active."),
+            "description": new GameText("Trims_up_a_construction_slot"),
             "bonusGiven": 3,
             "requirements": [
                 {
@@ -113,12 +114,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(4, <JewelModel>{
-            "name": "Sapphire Navette",
+            "name": new GameText("Sapphire_Navette"),
             "x": 277,
             "y": 394,
             "reach": 90,
-            "effect": "All players get +}% All Stat. STR, AGI, WIS, and LUCK to boot.",
-            "description": "Boosts all stats",
+            "effect": new GameText("All_players_get_+}%_All_Stat._STR,_AGI,_WIS,_and_LUCK_to_boot."),
+            "description": new GameText("Boosts_all_stats"),
             "bonusGiven": 3,
             "requirements": [
                 {
@@ -139,12 +140,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(5, <JewelModel>{
-            "name": "Sapphire Rhombol",
+            "name": new GameText("Sapphire_Rhombol"),
             "x": 470,
             "y": 294,
             "reach": 90,
-            "effect": "Even if this jewel is off, all players within a 150px radius of this jewel, shown by the circle, have +25% Line Width. @ Also gives +}% Breeding EXP, but only when active.",
-            "description": "Emits a 'Line Width' Aura",
+            "effect": new GameText("Even_if_this_jewel_is_off,_all_players_within_a_150px_radius_of_this_jewel,_shown_by_the_circle,_have_+25%_Line_Width._@_Also_gives_+}%_Breeding_EXP,_but_only_when_active."),
+            "description": new GameText("Emits_a_'Line_Width'_Aura"),
             "bonusGiven": 25,
             "requirements": [
                 {
@@ -165,12 +166,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(6, <JewelModel>{
-            "name": "Sapphire Pyramite",
+            "name": new GameText("Sapphire_Pyramite"),
             "x": 490,
             "y": 112,
             "reach": 90,
-            "effect": "Every 24 hours, the } lowest level Kitchen Upgrades across all owned kitchens gain +1 Lv.",
-            "description": "Automatically levels up kitchens",
+            "effect": new GameText("Every_24_hours,_the_}_lowest_level_Kitchen_Upgrades_across_all_owned_kitchens_gain_+1_Lv."),
+            "description": new GameText("Automatically_levels_up_kitchens"),
             "bonusGiven": 2,
             "requirements": [
                 {
@@ -191,12 +192,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(7, <JewelModel>{
-            "name": "Pyrite Rhinestone",
+            "name": new GameText("Pyrite_Rhinestone"),
             "x": 552,
             "y": 163,
             "reach": 90,
-            "effect": "'No Bubble Left Behind' mainframe bonus gives +} levels instead of +1, and does so for the lowest 4 bubbles instead of 3.",
-            "description": "Bolsters 'No Bubble Left Behind'",
+            "effect": new GameText("'No_Bubble_Left_Behind'_mainframe_bonus_gives_+}_levels_instead_of_+1,_and_does_so_for_the_lowest_4_bubbles_instead_of_3."),
+            "description": new GameText("Bolsters_'No_Bubble_Left_Behind'"),
             "bonusGiven": 2,
             "requirements": [
                 {
@@ -217,12 +218,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(8, <JewelModel>{
-            "name": "Pyrite Navette",
+            "name": new GameText("Pyrite_Navette"),
             "x": 646,
             "y": 407,
             "reach": 90,
-            "effect": "All players get }x 'non-consume' chance, and raises the max chance from 90% to 98%, allowing for longer AFK with food.",
-            "description": "Boosts 'non-consume' chance",
+            "effect": new GameText("All_players_get_}x_'non-consume'_chance,_and_raises_the_max_chance_from_90%_to_98%,_allowing_for_longer_AFK_with_food."),
+            "description": new GameText("Boosts_'non-consume'_chance"),
             "bonusGiven": 3,
             "requirements": [
                 {
@@ -243,12 +244,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(9, <JewelModel>{
-            "name": "Pyrite Rhombol",
+            "name": new GameText("Pyrite_Rhombol"),
             "x": 680,
             "y": 319,
             "reach": 90,
-            "effect": "All mainframe bonuses and jewels have a }% larger connection range, except for this jewel. This jewel has an 80px connection range no matter what!",
-            "description": "Boosts mainframe connection range",
+            "effect": new GameText("All_mainframe_bonuses_and_jewels_have_a_}%_larger_connection_range,_except_for_this_jewel._This_jewel_has_an_80px_connection_range_no_matter_what!"),
+            "description": new GameText("Boosts_mainframe_connection_range"),
             "bonusGiven": 30,
             "requirements": [
                 {
@@ -269,12 +270,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(10, <JewelModel>{
-            "name": "Pyrite Pyramite",
+            "name": new GameText("Pyrite_Pyramite"),
             "x": 847,
             "y": 105,
             "reach": 90,
-            "effect": "All players deal 1.}x more damage. This bonus is applied TWICE if all 4 Orange Jewels are active.",
-            "description": "Boosts player damage",
+            "effect": new GameText("All_players_deal_1.}x_more_damage._This_bonus_is_applied_TWICE_if_all_4_Orange_Jewels_are_active."),
+            "description": new GameText("Boosts_player_damage"),
             "bonusGiven": 10,
             "requirements": [
                 {
@@ -295,12 +296,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(11, <JewelModel>{
-            "name": "Emerald Rhinestone",
+            "name": new GameText("Emerald_Rhinestone"),
             "x": 998,
             "y": 404,
             "reach": 90,
-            "effect": "}% reduced incubation egg time. Mo eggs mo problems tho, fo sho.",
-            "description": "Reduces egg incubation time",
+            "effect": new GameText("}%_reduced_incubation_egg_time._Mo_eggs_mo_problems_tho,_fo_sho."),
+            "description": new GameText("Reduces_egg_incubation_time"),
             "bonusGiven": 28,
             "requirements": [
                 {
@@ -321,12 +322,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(12, <JewelModel>{
-            "name": "Emerald Navette",
+            "name": new GameText("Emerald_Navette"),
             "x": 1079,
             "y": 233,
             "reach": 90,
-            "effect": "All players have } higher base efficiency in all skills, and +10% skill action speed. This bonus is applied TWICE if all 5 Green Jewels are active.",
-            "description": "Boosts player efficiency",
+            "effect": new GameText("All_players_have_}_higher_base_efficiency_in_all_skills,_and_+10%_skill_action_speed._This_bonus_is_applied_TWICE_if_all_5_Green_Jewels_are_active."),
+            "description": new GameText("Boosts_player_efficiency"),
             "bonusGiven": 200,
             "requirements": [
                 {
@@ -347,12 +348,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(13, <JewelModel>{
-            "name": "Emerald Rhombol",
+            "name": new GameText("Emerald_Rhombol"),
             "x": 1085,
             "y": 121,
             "reach": 90,
-            "effect": "'Fungi Finger Pocketer' mainframe bonus gives an additional +}% cash bonus per million mushroom kills",
-            "description": "Bolsters 'Fungi Finger Pocketer'",
+            "effect": new GameText("'Fungi_Finger_Pocketer'_mainframe_bonus_gives_an_additional_+}%_cash_bonus_per_million_mushroom_kills"),
+            "description": new GameText("Bolsters_'Fungi_Finger_Pocketer'"),
             "bonusGiven": 1,
             "requirements": [
                 {
@@ -373,12 +374,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(14, <JewelModel>{
-            "name": "Emerald Pyramite",
+            "name": new GameText("Emerald_Pyramite"),
             "x": 1167,
             "y": 390,
             "reach": 90,
-            "effect": "Meal cooking is }% faster for every 25 total upgrade levels across all kitchens. @ Total Bonus: {% speed",
-            "description": "Boosts Meal Cooking speed",
+            "effect": new GameText("Meal_cooking_is_}%_faster_for_every_25_total_upgrade_levels_across_all_kitchens._@_Total_Bonus:_{%_speed"),
+            "description": new GameText("Boosts_Meal_Cooking_speed"),
             "bonusGiven": 1,
             "requirements": [
                 {
@@ -399,12 +400,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(15, <JewelModel>{
-            "name": "Emerald Ulthurite",
+            "name": new GameText("Emerald_Ulthurite"),
             "x": 1300,
             "y": 208,
             "reach": 90,
-            "effect": "Shiny Mobs in the Fenceyard level up their Passive Bonuses +}% faster",
-            "description": "Boosts Shiny Mob level up rate",
+            "effect": new GameText("Shiny_Mobs_in_the_Fenceyard_level_up_their_Passive_Bonuses_+}%_faster"),
+            "description": new GameText("Boosts_Shiny_Mob_level_up_rate"),
             "bonusGiven": 30,
             "requirements": [
                 {
@@ -425,12 +426,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(16, <JewelModel>{
-            "name": "Black Diamond Rhinestone",
+            "name": new GameText("Black_Diamond_Rhinestone"),
             "x": 1365,
             "y": 100,
             "reach": 90,
-            "effect": "All meals now give a 1.}x higher bonus! Go ahead and check it out at the Dinner Menu! @ Doesn't apply to the meal that gives Line Width bonus.",
-            "description": "Bolsters meals",
+            "effect": new GameText("All_meals_now_give_a_1.}x_higher_bonus!_Go_ahead_and_check_it_out_at_the_Dinner_Menu!_@_Doesn't_apply_to_the_meal_that_gives_Line_Width_bonus."),
+            "description": new GameText("Bolsters_meals"),
             "bonusGiven": 16,
             "requirements": [
                 {
@@ -451,12 +452,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(17, <JewelModel>{
-            "name": "Black Diamond Ulthurite",
+            "name": new GameText("Black_Diamond_Ulthurite"),
             "x": 1389,
             "y": 408,
             "reach": 90,
-            "effect": "'Unadulterated Banking Fury' gives an additional +}% Total Damage per greened stack.",
-            "description": "Bolsters 'Unadulterated Banking Fury'",
+            "effect": new GameText("'Unadulterated_Banking_Fury'_gives_an_additional_+}%_Total_Damage_per_greened_stack."),
+            "description": new GameText("Bolsters_'Unadulterated_Banking_Fury'"),
             "bonusGiven": 1,
             "requirements": [
                 {
@@ -477,12 +478,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(18, <JewelModel>{
-            "name": "Pure Opal Rhinestone",
+            "name": new GameText("Pure_Opal_Rhinestone"),
             "x": 1619,
             "y": 203,
             "reach": 90,
-            "effect": "'Slab Sovereignty' gives an additional }% boost to all Slab Bonuses!",
-            "description": "Bolsters 'Slab Sovereignty'",
+            "effect": new GameText("'Slab_Sovereignty'_gives_an_additional_}%_boost_to_all_Slab_Bonuses!"),
+            "description": new GameText("Bolsters_'Slab_Sovereignty'"),
             "bonusGiven": 20,
             "requirements": [
                 {
@@ -503,12 +504,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(19, <JewelModel>{
-            "name": "Pure Opal Navette",
+            "name": new GameText("Pure_Opal_Navette"),
             "x": 1846,
             "y": 410,
             "reach": 80,
-            "effect": "+}% higher effects from all active bonuses and jewels within the Mainframe, except for Spelunker Obol. @ This is a multiplier, so +10% would be 1.10x, ya feel me? @ This bonus always has a 80px connection range no matter what!",
-            "description": "Boosts entire Lab",
+            "effect": new GameText("+}%_higher_effects_from_all_active_bonuses_and_jewels_within_the_Mainframe,_except_for_Spelunker_Obol._@_This_is_a_multiplier,_so_+10%_would_be_1.10x,_ya_feel_me?_@_This_bonus_always_has_a_80px_connection_range_no_matter_what!"),
+            "description": new GameText("Boosts_entire_Lab"),
             "bonusGiven": 10,
             "requirements": [
                 {
@@ -529,12 +530,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(20, <JewelModel>{
-            "name": "Pure Opal Rhombol",
+            "name": new GameText("Pure_Opal_Rhombol"),
             "x": 2040,
             "y": 96,
             "reach": 90,
-            "effect": "'Depot Studies PhD' gives an additional }% boost to all Crop Depot bonuses!",
-            "description": "Bolsters 'Depot Studies PhD'",
+            "effect": new GameText("'Depot_Studies_PhD'_gives_an_additional_}%_boost_to_all_Crop_Depot_bonuses!"),
+            "description": new GameText("Bolsters_'Depot_Studies_PhD'"),
             "bonusGiven": 10,
             "requirements": [
                 {
@@ -555,12 +556,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(21, <JewelModel>{
-            "name": "Deadly Wrath Jewel",
+            "name": new GameText("Deadly_Wrath_Jewel"),
             "x": 1815,
             "y": 96,
             "reach": 100,
-            "effect": "+}% extra Deathbringer Bones. @ This bonus always has a 100px connection range no matter what!",
-            "description": "Boosts entire Lab",
+            "effect": new GameText("+}%_extra_Deathbringer_Bones._@_This_bonus_always_has_a_100px_connection_range_no_matter_what!"),
+            "description": new GameText("Boosts_entire_Lab"),
             "bonusGiven": 50,
             "requirements": [
                 {
@@ -581,12 +582,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(22, <JewelModel>{
-            "name": "North Winds Jewel",
+            "name": new GameText("North_Winds_Jewel"),
             "x": 1728,
             "y": 421,
             "reach": 100,
-            "effect": "+}% extra Windwalker Dust. @ This bonus always has a 100px connection range no matter what!",
-            "description": "Boosts entire Lab",
+            "effect": new GameText("+}%_extra_Windwalker_Dust._@_This_bonus_always_has_a_100px_connection_range_no_matter_what!"),
+            "description": new GameText("Boosts_entire_Lab"),
             "bonusGiven": 50,
             "requirements": [
                 {
@@ -607,12 +608,12 @@ export const initJewelRepo = () => {
             ]
         }),
         new JewelBase(23, <JewelModel>{
-            "name": "Eternal Energy Jewel",
+            "name": new GameText("Eternal_Energy_Jewel"),
             "x": 2042,
             "y": 410,
             "reach": 100,
-            "effect": "+}% extra Arcane Cultist Tachyons. @ This bonus always has a 100px connection range no matter what!",
-            "description": "Boosts entire Lab",
+            "effect": new GameText("+}%_extra_Arcane_Cultist_Tachyons._@_This_bonus_always_has_a_100px_connection_range_no_matter_what!"),
+            "description": new GameText("Boosts_entire_Lab"),
             "bonusGiven": 50,
             "requirements": [
                 {

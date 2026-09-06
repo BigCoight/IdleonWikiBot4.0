@@ -1,8 +1,10 @@
+import { GameText } from './gameText';
+
 export interface PrayerModel {
-    name: string,
+    name: GameText,
     id: number,
-    bonus: string,
-    curse: string,
+    bonus: GameText,
+    curse: GameText,
     x1: number,
     x2: number,
     soul: string,

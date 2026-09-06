@@ -1,0 +1,12 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Npc Head}}
+{{patchnote/bold|Wavey Wayne|0}}
+{{patchnote|Birth weight| |5.04|1}}
+{{patchnote|Star sign| |Taurus|1}}
+{{patchnote|Mothers maiden name| |Ortiz|1}}
+|}
+
+</div></div>

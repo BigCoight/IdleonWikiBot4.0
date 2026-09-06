@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface ActiveTalentModel {
-    name: string,
+    name: GameText,
     k?: number,
     d?: number,
     s?: number,

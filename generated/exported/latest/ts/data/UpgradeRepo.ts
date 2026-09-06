@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { SpelunkingUpgradeModel } from '../model/spelunkingUpgradeModel';
 
 export class SpelunkingUpgradeBase { constructor(public index: number, public data: SpelunkingUpgradeModel) { } }
@@ -7,7 +8,7 @@ export class SpelunkingUpgradeBase { constructor(public index: number, public da
 export const initUpgradeRepo = () => {
     return [    
         new SpelunkingUpgradeBase(0, <SpelunkingUpgradeModel>{
-            "name": "Learning the POW",
+            "name": new GameText("Learning_the_POW"),
             "costBase": 0.07,
             "costIncrement": 1.5,
             "maxLevel": 99999,
@@ -17,13 +18,13 @@ export const initUpgradeRepo = () => {
             "column": 0,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{ POW per total Spelunking LV of all players. @ POW is needed to destroy tougher objects in Tunnels! @ Total Bonus:+$ POW",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{_POW_per_total_Spelunking_LV_of_all_players._@_POW_is_needed_to_destroy_tougher_objects_in_Tunnels!_@_Total_Bonus:+$_POW"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(1, <SpelunkingUpgradeModel>{
-            "name": "Discovering the POW",
+            "name": new GameText("Discovering_the_POW"),
             "costBase": 10,
             "costIncrement": 1.11,
             "maxLevel": 99999,
@@ -33,13 +34,13 @@ export const initUpgradeRepo = () => {
             "column": 0,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% POW. This is multiplied by 1.05x for every Discovery made as seen in your Lore! (You have ^ Discoveries) @ Total Bonus:+$% POW",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_POW._This_is_multiplied_by_1.05x_for_every_Discovery_made_as_seen_in_your_Lore!_(You_have_^_Discoveries)_@_Total_Bonus:+$%_POW"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(2, <SpelunkingUpgradeModel>{
-            "name": "Depthing the POW",
+            "name": new GameText("Depthing_the_POW"),
             "costBase": 600,
             "costIncrement": 1.13,
             "maxLevel": 99999,
@@ -49,13 +50,13 @@ export const initUpgradeRepo = () => {
             "column": 0,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% POW. This is multiplied by 1.02x for every Depth of your Best Depth reached, added up across every Tunnel! (You have ^ Depths) @ Total Bonus:+$% POW",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_POW._This_is_multiplied_by_1.02x_for_every_Depth_of_your_Best_Depth_reached,_added_up_across_every_Tunnel!_(You_have_^_Depths)_@_Total_Bonus:+$%_POW"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(3, <SpelunkingUpgradeModel>{
-            "name": "Hauling the POW",
+            "name": new GameText("Hauling_the_POW"),
             "costBase": 15000,
             "costIncrement": 1.12,
             "maxLevel": 99999,
@@ -65,13 +66,13 @@ export const initUpgradeRepo = () => {
             "column": 0,
             "x2": 3,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% POW. This is multiplied by 1.03x for every digit of your Biggest Haul, added up across every Tunnel! (You have ^ Digits) @ Total Bonus:+$% POW",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_POW._This_is_multiplied_by_1.03x_for_every_digit_of_your_Biggest_Haul,_added_up_across_every_Tunnel!_(You_have_^_Digits)_@_Total_Bonus:+$%_POW"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(4, <SpelunkingUpgradeModel>{
-            "name": "Big Time Stamina",
+            "name": new GameText("Big_Time_Stamina"),
             "costBase": 0.3,
             "costIncrement": 2.8,
             "maxLevel": 50,
@@ -81,13 +82,13 @@ export const initUpgradeRepo = () => {
             "column": 1,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Each player gets +{ Max Stamina for every 10 LV of their Spelunking Skill! @ (INFO: Players also get +1 Max Stamina per Spelunking Skill LV)",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Each_player_gets_+{_Max_Stamina_for_every_10_LV_of_their_Spelunking_Skill!_@_(INFO:_Players_also_get_+1_Max_Stamina_per_Spelunking_Skill_LV)"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(5, <SpelunkingUpgradeModel>{
-            "name": "Stamina Resurgence",
+            "name": new GameText("Stamina_Resurgence"),
             "costBase": 0.4,
             "costIncrement": 1.9,
             "maxLevel": 150,
@@ -97,13 +98,13 @@ export const initUpgradeRepo = () => {
             "column": 1,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "All players regenerate Stamina +{% faster, and get +{ Max Stamina. @ The current regen rate is $/hr",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("All_players_regenerate_Stamina_+{%_faster,_and_get_+{_Max_Stamina._@_The_current_regen_rate_is_$/hr"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(6, <SpelunkingUpgradeModel>{
-            "name": "Overstim Meter",
+            "name": new GameText("Overstim_Meter"),
             "costBase": 5,
             "costIncrement": 1.4,
             "maxLevel": 99999,
@@ -113,13 +114,13 @@ export const initUpgradeRepo = () => {
             "column": 1,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Unlocks the Overstimmed Meter. This meter fills up when players generate stamina while at max stamina, and boosts Amber gain of your next Delve. @ Each Overstim LV gives +$% bonus Amber!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Unlocks_the_Overstimmed_Meter._This_meter_fills_up_when_players_generate_stamina_while_at_max_stamina,_and_boosts_Amber_gain_of_your_next_Delve._@_Each_Overstim_LV_gives_+$%_bonus_Amber!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(7, <SpelunkingUpgradeModel>{
-            "name": "Amber on the Rocks",
+            "name": new GameText("Amber_on_the_Rocks"),
             "costBase": 0.034,
             "costIncrement": 1.08,
             "maxLevel": 99999,
@@ -129,13 +130,13 @@ export const initUpgradeRepo = () => {
             "column": 2,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "All objects in Tunnels have a ~% chance of dropping Amber. @ When they do drop Amber, they drop +{% more!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("All_objects_in_Tunnels_have_a_~%_chance_of_dropping_Amber._@_When_they_do_drop_Amber,_they_drop_+{%_more!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(8, <SpelunkingUpgradeModel>{
-            "name": "Amber on the Brain",
+            "name": new GameText("Amber_on_the_Brain"),
             "costBase": 1,
             "costIncrement": 1.11,
             "maxLevel": 99999,
@@ -145,13 +146,13 @@ export const initUpgradeRepo = () => {
             "column": 2,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% more Amber. This is multiplied by 1.01x for each Spelunking LV added up across all players! (You have ^ Spelunking LVs) @ Total Bonus:+$% Amber",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_more_Amber._This_is_multiplied_by_1.01x_for_each_Spelunking_LV_added_up_across_all_players!_(You_have_^_Spelunking_LVs)_@_Total_Bonus:+$%_Amber"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(9, <SpelunkingUpgradeModel>{
-            "name": "Amber from the Depths",
+            "name": new GameText("Amber_from_the_Depths"),
             "costBase": 1000,
             "costIncrement": 1.15,
             "maxLevel": 99999,
@@ -161,13 +162,13 @@ export const initUpgradeRepo = () => {
             "column": 2,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% more Amber. This is multiplied by 1.01x for every Depth of your Best Depth reached, added up across every Tunnel! (^ Depths) @ Total Bonus:+$% Amber",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_more_Amber._This_is_multiplied_by_1.01x_for_every_Depth_of_your_Best_Depth_reached,_added_up_across_every_Tunnel!_(^_Depths)_@_Total_Bonus:+$%_Amber"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(10, <SpelunkingUpgradeModel>{
-            "name": "Amber from 'Em All",
+            "name": new GameText("Amber_from_'Em_All"),
             "costBase": 150000,
             "costIncrement": 1.14,
             "maxLevel": 99999,
@@ -177,13 +178,13 @@ export const initUpgradeRepo = () => {
             "column": 2,
             "x2": 3,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% more Amber. This is multiplied by 1.05x for every Discovery made as seen in your Lore! (You have ^ Discoveries) @ Total Bonus:+$% Amber",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_more_Amber._This_is_multiplied_by_1.05x_for_every_Discovery_made_as_seen_in_your_Lore!_(You_have_^_Discoveries)_@_Total_Bonus:+$%_Amber"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(11, <SpelunkingUpgradeModel>{
-            "name": "The Biggest Haul",
+            "name": new GameText("The_Biggest_Haul"),
             "costBase": 0.5,
             "costIncrement": 1.999,
             "maxLevel": 1,
@@ -193,13 +194,13 @@ export const initUpgradeRepo = () => {
             "column": 3,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Tunnels now track and display the most Amber you've found in a single delve, called the Biggest Haul!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Tunnels_now_track_and_display_the_most_Amber_you've_found_in_a_single_delve,_called_the_Biggest_Haul!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(12, <SpelunkingUpgradeModel>{
-            "name": "Auto Button",
+            "name": new GameText("Auto_Button"),
             "costBase": 0.08,
             "costIncrement": 1.999,
             "maxLevel": 1,
@@ -209,13 +210,13 @@ export const initUpgradeRepo = () => {
             "column": 3,
             "x2": 2,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Adds the AUTO button. Enable it during a Delve and the rocks will click themselves! If you buy the upgrade from the Gemshop, you can click AUTO multiple times to make it go faster!!!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Adds_the_AUTO_button._Enable_it_during_a_Delve_and_the_rocks_will_click_themselves!_If_you_buy_the_upgrade_from_the_Gemshop,_you_can_click_AUTO_multiple_times_to_make_it_go_faster!!!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(13, <SpelunkingUpgradeModel>{
-            "name": "Unexplainable daily Amber Gains to satiate the playerbase",
+            "name": new GameText("Unexplainable_daily_Amber_Gains_to_satiate_the_playerbase"),
             "costBase": 0.05,
             "costIncrement": 2.4,
             "maxLevel": 50,
@@ -225,13 +226,13 @@ export const initUpgradeRepo = () => {
             "column": 3,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Every day you play IdleOn, each Tunnel gives you amber equal to {% of its Biggest Haul! I don't know how this is possible either, but let's not question it!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Every_day_you_play_IdleOn,_each_Tunnel_gives_you_amber_equal_to_{%_of_its_Biggest_Haul!_I_don't_know_how_this_is_possible_either,_but_let's_not_question_it!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(14, <SpelunkingUpgradeModel>{
-            "name": "The Reliable Mace",
+            "name": new GameText("The_Reliable_Mace"),
             "costBase": 0.14,
             "costIncrement": 1.15,
             "maxLevel": 99999,
@@ -241,13 +242,13 @@ export const initUpgradeRepo = () => {
             "column": 4,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Adds the Mace to your Toolkit, which has a 40 pixel radius, does 2x DMG, but uses 2 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help smash rocks!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Adds_the_Mace_to_your_Toolkit,_which_has_a_40_pixel_radius,_does_2x_DMG,_but_uses_2_Stamina._Equip_it_at_any_time_during_your_next_Delve!_@_Also,_+{%_Total_POW_to_help_smash_rocks!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(15, <SpelunkingUpgradeModel>{
-            "name": "The Sturdy Mallet",
+            "name": new GameText("The_Sturdy_Mallet"),
             "costBase": 50,
             "costIncrement": 1.25,
             "maxLevel": 99999,
@@ -257,13 +258,13 @@ export const initUpgradeRepo = () => {
             "column": 4,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Adds the Mallet to your Toolkit, which has a 50 pixel radius, does 4x DMG, but uses 3 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help bash rocks!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Adds_the_Mallet_to_your_Toolkit,_which_has_a_50_pixel_radius,_does_4x_DMG,_but_uses_3_Stamina._Equip_it_at_any_time_during_your_next_Delve!_@_Also,_+{%_Total_POW_to_help_bash_rocks!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(16, <SpelunkingUpgradeModel>{
-            "name": "The Risque Flail",
+            "name": new GameText("The_Risque_Flail"),
             "costBase": 5000,
             "costIncrement": 1.33,
             "maxLevel": 99999,
@@ -273,13 +274,13 @@ export const initUpgradeRepo = () => {
             "column": 4,
             "x2": 2,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Adds the Flail to your Toolkit, which has a 60 pixel radius, does 7x DMG, but uses 4 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help gash rocks!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Adds_the_Flail_to_your_Toolkit,_which_has_a_60_pixel_radius,_does_7x_DMG,_but_uses_4_Stamina._Equip_it_at_any_time_during_your_next_Delve!_@_Also,_+{%_Total_POW_to_help_gash_rocks!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(17, <SpelunkingUpgradeModel>{
-            "name": "The Unaffiliated Warhammer",
+            "name": new GameText("The_Unaffiliated_Warhammer"),
             "costBase": 1000000,
             "costIncrement": 1.45,
             "maxLevel": 99999,
@@ -289,13 +290,13 @@ export const initUpgradeRepo = () => {
             "column": 4,
             "x2": 3,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Adds the Warhammer to your Toolkit, which has a 85 pixel radius, does 15x DMG, but uses 7 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help gnash rocks!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Adds_the_Warhammer_to_your_Toolkit,_which_has_a_85_pixel_radius,_does_15x_DMG,_but_uses_7_Stamina._Equip_it_at_any_time_during_your_next_Delve!_@_Also,_+{%_Total_POW_to_help_gnash_rocks!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(18, <SpelunkingUpgradeModel>{
-            "name": "Uncanny Ability to Find Narrow Passages",
+            "name": new GameText("Uncanny_Ability_to_Find_Narrow_Passages"),
             "costBase": 0.3,
             "costIncrement": 7500,
             "maxLevel": 10,
@@ -305,13 +306,13 @@ export const initUpgradeRepo = () => {
             "column": 5,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "You are now }x more likely to find the hole to the next Depth, making it easier to descend! Most of these are barely big enough to squeeze into... which is PERFECT!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("You_are_now_}x_more_likely_to_find_the_hole_to_the_next_Depth,_making_it_easier_to_descend!_Most_of_these_are_barely_big_enough_to_squeeze_into..._which_is_PERFECT!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(19, <SpelunkingUpgradeModel>{
-            "name": "Less Taxes",
+            "name": new GameText("Less_Taxes"),
             "costBase": 0.4,
             "costIncrement": 7.2,
             "maxLevel": 20,
@@ -321,13 +322,13 @@ export const initUpgradeRepo = () => {
             "column": 5,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Lose only $% of your loot when taking the emergency Toll Tunnel exit, instead of the normal 50% rate!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Lose_only_$%_of_your_loot_when_taking_the_emergency_Toll_Tunnel_exit,_instead_of_the_normal_50%_rate!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(20, <SpelunkingUpgradeModel>{
-            "name": "Blue Amber Exclusivity Agreement",
+            "name": new GameText("Blue_Amber_Exclusivity_Agreement"),
             "costBase": 0.2,
             "costIncrement": 1.22,
             "maxLevel": 99999,
@@ -337,13 +338,13 @@ export const initUpgradeRepo = () => {
             "column": 6,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "You now deal in Blue Amber, worth 1000 Orange Amber each. As a reward for this agreement, you get +{% more amber.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("You_now_deal_in_Blue_Amber,_worth_1000_Orange_Amber_each._As_a_reward_for_this_agreement,_you_get_+{%_more_amber."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(21, <SpelunkingUpgradeModel>{
-            "name": "Deep Pockets",
+            "name": new GameText("Deep_Pockets"),
             "costBase": 2,
             "costIncrement": 6,
             "maxLevel": 40,
@@ -353,13 +354,13 @@ export const initUpgradeRepo = () => {
             "column": 6,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% more amber per current Depth you are on during a delve. For example, on Depth 7, objects will drop $x more amber!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_more_amber_per_current_Depth_you_are_on_during_a_delve._For_example,_on_Depth_7,_objects_will_drop_$x_more_amber!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(22, <SpelunkingUpgradeModel>{
-            "name": "Rope Subsidy",
+            "name": new GameText("Rope_Subsidy"),
             "costBase": 1,
             "costIncrement": 1.85,
             "maxLevel": 99999,
@@ -369,13 +370,13 @@ export const initUpgradeRepo = () => {
             "column": 6,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Taking the Escape Rope exit will get you }x more amber than you actually found!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Taking_the_Escape_Rope_exit_will_get_you_}x_more_amber_than_you_actually_found!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(23, <SpelunkingUpgradeModel>{
-            "name": "New Brand of Elixir",
+            "name": new GameText("New_Brand_of_Elixir"),
             "costBase": 0.2,
             "costIncrement": 12,
             "maxLevel": 12,
@@ -385,13 +386,13 @@ export const initUpgradeRepo = () => {
             "column": 7,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Unlock a new Elixir type to bring with you! You can equip these at the new Elixir Belt.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Unlock_a_new_Elixir_type_to_bring_with_you!_You_can_equip_these_at_the_new_Elixir_Belt."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(24, <SpelunkingUpgradeModel>{
-            "name": "Elixir Slot",
+            "name": new GameText("Elixir_Slot"),
             "costBase": 1,
             "costIncrement": 400000,
             "maxLevel": 4,
@@ -401,13 +402,13 @@ export const initUpgradeRepo = () => {
             "column": 7,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Add another slot to your Elixir Belt, letting you equip another elixir!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Add_another_slot_to_your_Elixir_Belt,_letting_you_equip_another_elixir!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(25, <SpelunkingUpgradeModel>{
-            "name": "Duplicate Elixirs",
+            "name": new GameText("Duplicate_Elixirs"),
             "costBase": 1,
             "costIncrement": 25000,
             "maxLevel": 4,
@@ -417,13 +418,13 @@ export const initUpgradeRepo = () => {
             "column": 7,
             "x2": 2,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "You can now equip $ of the same elixir at the same time!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("You_can_now_equip_$_of_the_same_elixir_at_the_same_time!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(26, <SpelunkingUpgradeModel>{
-            "name": "Free Refills",
+            "name": new GameText("Free_Refills"),
             "costBase": 1,
             "costIncrement": 7,
             "maxLevel": 50,
@@ -433,13 +434,13 @@ export const initUpgradeRepo = () => {
             "column": 7,
             "x2": 3,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% chance to get an instant refill when using an elixir! In other words, a FREE use!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_chance_to_get_an_instant_refill_when_using_an_elixir!_In_other_words,_a_FREE_use!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(27, <SpelunkingUpgradeModel>{
-            "name": "A Truly Exalted Find",
+            "name": new GameText("A_Truly_Exalted_Find"),
             "costBase": 0.8,
             "costIncrement": 1.25,
             "maxLevel": 99999,
@@ -449,13 +450,13 @@ export const initUpgradeRepo = () => {
             "column": 8,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Objects have a 1 in $ chance of dropping Exalted Stamp Fragments, which boost Exalt Bonus by +0.01x. @ You've found # of these so far.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Objects_have_a_1_in_$_chance_of_dropping_Exalted_Stamp_Fragments,_which_boost_Exalt_Bonus_by_+0.01x._@_You've_found_#_of_these_so_far."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(28, <SpelunkingUpgradeModel>{
-            "name": "A Scintillatingly Prismatic Find",
+            "name": new GameText("A_Scintillatingly_Prismatic_Find"),
             "costBase": 1,
             "costIncrement": 1.25,
             "maxLevel": 99999,
@@ -465,13 +466,13 @@ export const initUpgradeRepo = () => {
             "column": 8,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Objects have a 1 in $ chance of dropping a Prisma Bubble! @ You've found # of these so far.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Objects_have_a_1_in_$_chance_of_dropping_a_Prisma_Bubble!_@_You've_found_#_of_these_so_far."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(29, <SpelunkingUpgradeModel>{
-            "name": "A Bunch-of-Random-Junk-ly Find",
+            "name": new GameText("A_Bunch-of-Random-Junk-ly_Find"),
             "costBase": 1,
             "costIncrement": 1.25,
             "maxLevel": 99999,
@@ -481,13 +482,13 @@ export const initUpgradeRepo = () => {
             "column": 8,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Objects can drop snail mail, blinding lanterns, sigil syrup (used within Alchemy, give 24hrs of Sigil EXP), and peace offerings! This upgrade gives a +{% chance for these to drop.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Objects_can_drop_snail_mail,_blinding_lanterns,_sigil_syrup_(used_within_Alchemy,_give_24hrs_of_Sigil_EXP),_and_peace_offerings!_This_upgrade_gives_a_+{%_chance_for_these_to_drop."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(30, <SpelunkingUpgradeModel>{
-            "name": "由[申由?-由申~[申",
+            "name": new GameText("由[申由?-由申~[申"),
             "costBase": 1,
             "costIncrement": 1.4,
             "maxLevel": 99999,
@@ -497,13 +498,13 @@ export const initUpgradeRepo = () => {
             "column": 8,
             "x2": 3,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Objects can drop a... well, I'm not actually sure. @ The wiki does say it's in the game, but who knows. I've never gotten it, but seeing that I'm a description I haven't really tried to.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Objects_can_drop_a..._well,_I'm_not_actually_sure._@_The_wiki_does_say_it's_in_the_game,_but_who_knows._I've_never_gotten_it,_but_seeing_that_I'm_a_description_I_haven't_really_tried_to."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(31, <SpelunkingUpgradeModel>{
-            "name": "Shadow Strike",
+            "name": new GameText("Shadow_Strike"),
             "costBase": 1,
             "costIncrement": 5,
             "maxLevel": 60,
@@ -513,13 +514,13 @@ export const initUpgradeRepo = () => {
             "column": 9,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "When striking an object, {% chance for a Shadow Strike to trigger. These mimick your strike on nearby objects without using any Stamina!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("When_striking_an_object,_{%_chance_for_a_Shadow_Strike_to_trigger._These_mimick_your_strike_on_nearby_objects_without_using_any_Stamina!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(32, <SpelunkingUpgradeModel>{
-            "name": "More Shadow Strikes",
+            "name": new GameText("More_Shadow_Strikes"),
             "costBase": 1,
             "costIncrement": 2.5,
             "maxLevel": 100,
@@ -529,13 +530,13 @@ export const initUpgradeRepo = () => {
             "column": 9,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Shadow strikes have a {% chance of triggering multiple times instead of just once",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Shadow_strikes_have_a_{%_chance_of_triggering_multiple_times_instead_of_just_once"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(33, <SpelunkingUpgradeModel>{
-            "name": "Critical Impact",
+            "name": new GameText("Critical_Impact"),
             "costBase": 1,
             "costIncrement": 1.2,
             "maxLevel": 99999,
@@ -545,13 +546,13 @@ export const initUpgradeRepo = () => {
             "column": 10,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "You now deal +{% more damage to objects",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("You_now_deal_+{%_more_damage_to_objects"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(34, <SpelunkingUpgradeModel>{
-            "name": "Overpow Technique",
+            "name": new GameText("Overpow_Technique"),
             "costBase": 1,
             "costIncrement": 1.999,
             "maxLevel": 1,
@@ -561,13 +562,13 @@ export const initUpgradeRepo = () => {
             "column": 10,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "You now deal 2x damage to objects if you have 10x their POW Required, 3x damage if you have 100x POW, 4x damage if 1000x POW, and so on...",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("You_now_deal_2x_damage_to_objects_if_you_have_10x_their_POW_Required,_3x_damage_if_you_have_100x_POW,_4x_damage_if_1000x_POW,_and_so_on..."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(35, <SpelunkingUpgradeModel>{
-            "name": "Jobs All Done",
+            "name": new GameText("Jobs_All_Done"),
             "costBase": 1,
             "costIncrement": 1.35,
             "maxLevel": 99999,
@@ -577,13 +578,13 @@ export const initUpgradeRepo = () => {
             "column": 10,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Clearing an entire Depth of all objects gives a +{% bonus multiplier to amber found for the rest of the delve. @ So yea, this bonus resets at the start of every new delve.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Clearing_an_entire_Depth_of_all_objects_gives_a_+{%_bonus_multiplier_to_amber_found_for_the_rest_of_the_delve._@_So_yea,_this_bonus_resets_at_the_start_of_every_new_delve."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(36, <SpelunkingUpgradeModel>{
-            "name": "Hidden Elixirs",
+            "name": new GameText("Hidden_Elixirs"),
             "costBase": 1,
             "costIncrement": 1.999,
             "maxLevel": 1,
@@ -593,13 +594,13 @@ export const initUpgradeRepo = () => {
             "column": 12,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Every 5th Depth, there will always be one object that drops an elixir! So you can find an elixir somewhere on Depth 5, 10, 15, 20, and so on.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Every_5th_Depth,_there_will_always_be_one_object_that_drops_an_elixir!_So_you_can_find_an_elixir_somewhere_on_Depth_5,_10,_15,_20,_and_so_on."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(37, <SpelunkingUpgradeModel>{
-            "name": "Partaking in Skull Fluid",
+            "name": new GameText("Partaking_in_Skull_Fluid"),
             "costBase": 1,
             "costIncrement": 25000,
             "maxLevel": 3,
@@ -609,13 +610,13 @@ export const initUpgradeRepo = () => {
             "column": 12,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Defeating the lore boss now drops { elixirs! This can only happen once per run though...",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Defeating_the_lore_boss_now_drops_{_elixirs!_This_can_only_happen_once_per_run_though..."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(38, <SpelunkingUpgradeModel>{
-            "name": "Nova Blast",
+            "name": new GameText("Nova_Blast"),
             "costBase": 1,
             "costIncrement": 1.75,
             "maxLevel": 30,
@@ -625,13 +626,13 @@ export const initUpgradeRepo = () => {
             "column": 13,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Trigger a Nova Blast when running out of stamina on any player except the last. These have a $% chance of hitting each object!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Trigger_a_Nova_Blast_when_running_out_of_stamina_on_any_player_except_the_last._These_have_a_$%_chance_of_hitting_each_object!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(39, <SpelunkingUpgradeModel>{
-            "name": "Nova X Elixir Crossover Events",
+            "name": new GameText("Nova_X_Elixir_Crossover_Events"),
             "costBase": 1,
             "costIncrement": 1.5,
             "maxLevel": 30,
@@ -641,13 +642,13 @@ export const initUpgradeRepo = () => {
             "column": 13,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "When using an elixir, you have a {% chance of triggering a Nova Blast!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("When_using_an_elixir,_you_have_a_{%_chance_of_triggering_a_Nova_Blast!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(40, <SpelunkingUpgradeModel>{
-            "name": "Min-Maxed Nova Blasts",
+            "name": new GameText("Min-Maxed_Nova_Blasts"),
             "costBase": 1,
             "costIncrement": 1.999,
             "maxLevel": 1,
@@ -657,13 +658,13 @@ export const initUpgradeRepo = () => {
             "column": 13,
             "x2": 2,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Nova Blasts now deal damage equal to that of the best tool you've unlocked, which is the $ that does #x Damage!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Nova_Blasts_now_deal_damage_equal_to_that_of_the_best_tool_you've_unlocked,_which_is_the_$_that_does_#x_Damage!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(41, <SpelunkingUpgradeModel>{
-            "name": "The Green Amber Clause of the Contract",
+            "name": new GameText("The_Green_Amber_Clause_of_the_Contract"),
             "costBase": 1,
             "costIncrement": 1.13,
             "maxLevel": 99999,
@@ -673,13 +674,13 @@ export const initUpgradeRepo = () => {
             "column": 11,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Forget Blue, you now deal in Green Amber, worth 1M Blue Amber (or 1B Orange Amber) each. As a reward for staying committed to our agreements, you get +{% more amber.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Forget_Blue,_you_now_deal_in_Green_Amber,_worth_1M_Blue_Amber_(or_1B_Orange_Amber)_each._As_a_reward_for_staying_committed_to_our_agreements,_you_get_+{%_more_amber."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(42, <SpelunkingUpgradeModel>{
-            "name": "Amber Mitosis",
+            "name": new GameText("Amber_Mitosis"),
             "costBase": 1,
             "costIncrement": 1.8,
             "maxLevel": 40,
@@ -689,13 +690,13 @@ export const initUpgradeRepo = () => {
             "column": 11,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Objects now have a {% chance to drop DOUBLE amber when being destroyed",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Objects_now_have_a_{%_chance_to_drop_DOUBLE_amber_when_being_destroyed"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(43, <SpelunkingUpgradeModel>{
-            "name": "Grand Discoveries",
+            "name": new GameText("Grand_Discoveries"),
             "costBase": 50,
             "costIncrement": 1.15,
             "maxLevel": 800,
@@ -705,13 +706,13 @@ export const initUpgradeRepo = () => {
             "column": 14,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "When destroying the final object type of a tunnel, there is a 1 in $ chance of making a Grand Discovery. This can be done 10 times per tunnel, with each additional Grand Discovery being 2x rarer than the last...",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("When_destroying_the_final_object_type_of_a_tunnel,_there_is_a_1_in_$_chance_of_making_a_Grand_Discovery._This_can_be_done_10_times_per_tunnel,_with_each_additional_Grand_Discovery_being_2x_rarer_than_the_last..."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(44, <SpelunkingUpgradeModel>{
-            "name": "Grandiose Amber",
+            "name": new GameText("Grandiose_Amber"),
             "costBase": 200,
             "costIncrement": 1.8,
             "maxLevel": 100,
@@ -721,13 +722,13 @@ export const initUpgradeRepo = () => {
             "column": 14,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Each Grand Discovery you make boosts amber by +{%. This is a new multiplier, so it's super great! @ Total Bonus:+$% Amber",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Each_Grand_Discovery_you_make_boosts_amber_by_+{%._This_is_a_new_multiplier,_so_it's_super_great!_@_Total_Bonus:+$%_Amber"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(45, <SpelunkingUpgradeModel>{
-            "name": "Grandiose EXP",
+            "name": new GameText("Grandiose_EXP"),
             "costBase": 4000,
             "costIncrement": 1.5,
             "maxLevel": 100,
@@ -737,13 +738,13 @@ export const initUpgradeRepo = () => {
             "column": 14,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Each Grand Discovery you make boosts Spelunking EXP Gain by +{%. This is an additive bonus, so it's super mid! @ Total Bonus:+$% Spelunking EXP",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Each_Grand_Discovery_you_make_boosts_Spelunking_EXP_Gain_by_+{%._This_is_an_additive_bonus,_so_it's_super_mid!_@_Total_Bonus:+$%_Spelunking_EXP"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(46, <SpelunkingUpgradeModel>{
-            "name": "Grandiose POW",
+            "name": new GameText("Grandiose_POW"),
             "costBase": 80000,
             "costIncrement": 2.5,
             "maxLevel": 100,
@@ -753,13 +754,13 @@ export const initUpgradeRepo = () => {
             "column": 14,
             "x2": 3,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Each Grand Discovery you make boots POW by +{%. This is a new multiplier, so it's super great! @ Total Bonus:+$% Total POW",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Each_Grand_Discovery_you_make_boots_POW_by_+{%._This_is_a_new_multiplier,_so_it's_super_great!_@_Total_Bonus:+$%_Total_POW"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(47, <SpelunkingUpgradeModel>{
-            "name": "Mirage Hardhat",
+            "name": new GameText("Mirage_Hardhat"),
             "costBase": 1000,
             "costIncrement": 1.6,
             "maxLevel": 100,
@@ -769,13 +770,13 @@ export const initUpgradeRepo = () => {
             "column": 15,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Kattlekruk gives +{% more LVs to his bubbles every day.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Kattlekruk_gives_+{%_more_LVs_to_his_bubbles_every_day."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(48, <SpelunkingUpgradeModel>{
-            "name": "Grey Hardhat",
+            "name": new GameText("Grey_Hardhat"),
             "costBase": 6000,
             "costIncrement": 1.32,
             "maxLevel": 200,
@@ -785,13 +786,13 @@ export const initUpgradeRepo = () => {
             "column": 15,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "When a '2x Statue Drop' occurs, it comes with an additional +{% Statues. This of course stacks with Whallamus's Yellow 6 Legend Talent... @ Imagine explaining that last part to a player back in 2021...",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("When_a_'2x_Statue_Drop'_occurs,_it_comes_with_an_additional_+{%_Statues._This_of_course_stacks_with_Whallamus's_Yellow_6_Legend_Talent..._@_Imagine_explaining_that_last_part_to_a_player_back_in_2021..."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(49, <SpelunkingUpgradeModel>{
-            "name": "Turquoise Hardhat",
+            "name": new GameText("Turquoise_Hardhat"),
             "costBase": 30000,
             "costIncrement": 1.4,
             "maxLevel": 250,
@@ -801,13 +802,13 @@ export const initUpgradeRepo = () => {
             "column": 15,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "}x more resources dropped for all W6 Masterclasses! Bones, Dust, Tachyons, what more could you ask for?",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("}x_more_resources_dropped_for_all_W6_Masterclasses!_Bones,_Dust,_Tachyons,_what_more_could_you_ask_for?"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(50, <SpelunkingUpgradeModel>{
-            "name": "Golden Hardhat",
+            "name": new GameText("Golden_Hardhat"),
             "costBase": 400000,
             "costIncrement": 1.25,
             "maxLevel": 500,
@@ -817,13 +818,13 @@ export const initUpgradeRepo = () => {
             "column": 15,
             "x2": 3,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% Drop Rate. For all characters, all the time, except for the past. Only works starting now!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_Drop_Rate._For_all_characters,_all_the_time,_except_for_the_past._Only_works_starting_now!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(51, <SpelunkingUpgradeModel>{
-            "name": "The Red Amber Fine Print of the Contract",
+            "name": new GameText("The_Red_Amber_Fine_Print_of_the_Contract"),
             "costBase": 3000000,
             "costIncrement": 1.15,
             "maxLevel": 99999,
@@ -833,13 +834,13 @@ export const initUpgradeRepo = () => {
             "column": 16,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Green was yesterday's news. Now, you deal in Red Amber, worth 1T Green Amber (or 1000QQ Orange Amber) each. As a reward for not suing over these contract changes, you get +{% more amber.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Green_was_yesterday's_news._Now,_you_deal_in_Red_Amber,_worth_1T_Green_Amber_(or_1000QQ_Orange_Amber)_each._As_a_reward_for_not_suing_over_these_contract_changes,_you_get_+{%_more_amber."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(52, <SpelunkingUpgradeModel>{
-            "name": "Amber Be Here",
+            "name": new GameText("Amber_Be_Here"),
             "costBase": 1,
             "costIncrement": 29.5,
             "maxLevel": 10,
@@ -849,13 +850,13 @@ export const initUpgradeRepo = () => {
             "column": 16,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Amber now drops +{% more often from destroying rocks, moving you ever closer to your childhood dreams of having 100% Amber Drop Chance!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Amber_now_drops_+{%_more_often_from_destroying_rocks,_moving_you_ever_closer_to_your_childhood_dreams_of_having_100%_Amber_Drop_Chance!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(53, <SpelunkingUpgradeModel>{
-            "name": "Manic Mode",
+            "name": new GameText("Manic_Mode"),
             "costBase": 1,
             "costIncrement": 29.5,
             "maxLevel": 1,
@@ -865,13 +866,13 @@ export const initUpgradeRepo = () => {
             "column": 17,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "You can now toggle Manic Mode ON and OFF before entering a tunnel. When ON, Stamina Costs are 30x higher, but you get credited with a new 'Manic Best Depth' for the tunnel!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("You_can_now_toggle_Manic_Mode_ON_and_OFF_before_entering_a_tunnel._When_ON,_Stamina_Costs_are_30x_higher,_but_you_get_credited_with_a_new_'Manic_Best_Depth'_for_the_tunnel!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(54, <SpelunkingUpgradeModel>{
-            "name": "Manic POW",
+            "name": new GameText("Manic_POW"),
             "costBase": 10,
             "costIncrement": 2.15,
             "maxLevel": 100,
@@ -881,13 +882,13 @@ export const initUpgradeRepo = () => {
             "column": 17,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% POW. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels, which is currently ^! @ Total Bonus:+$% POW",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_POW._This_bonus_is_increased_by_1.05x_for_every_Manic_Depth_you've_reached_across_all_tunnels,_which_is_currently_^!_@_Total_Bonus:+$%_POW"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(55, <SpelunkingUpgradeModel>{
-            "name": "Manic Discoveries",
+            "name": new GameText("Manic_Discoveries"),
             "costBase": 25,
             "costIncrement": 2.2,
             "maxLevel": 100,
@@ -897,13 +898,13 @@ export const initUpgradeRepo = () => {
             "column": 17,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% Grand Discovery Chance. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels, which is currently ^! @ Total Bonus:+$% Grand Discovery Chance",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_Grand_Discovery_Chance._This_bonus_is_increased_by_1.05x_for_every_Manic_Depth_you've_reached_across_all_tunnels,_which_is_currently_^!_@_Total_Bonus:+$%_Grand_Discovery_Chance"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(56, <SpelunkingUpgradeModel>{
-            "name": "Manic Efficiency",
+            "name": new GameText("Manic_Efficiency"),
             "costBase": 200,
             "costIncrement": 2.3,
             "maxLevel": 100,
@@ -913,13 +914,13 @@ export const initUpgradeRepo = () => {
             "column": 17,
             "x2": 3,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% Spelunking Efficiency. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels, which is currently ^! @ Total Bonus:+$% Spelunking Efficiency",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_Spelunking_Efficiency._This_bonus_is_increased_by_1.05x_for_every_Manic_Depth_you've_reached_across_all_tunnels,_which_is_currently_^!_@_Total_Bonus:+$%_Spelunking_Efficiency"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(57, <SpelunkingUpgradeModel>{
-            "name": "Elixir Memorization",
+            "name": new GameText("Elixir_Memorization"),
             "costBase": 1200,
             "costIncrement": 300000000,
             "maxLevel": 5,
@@ -929,13 +930,13 @@ export const initUpgradeRepo = () => {
             "column": 18,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Hold down on an Elixir Option (the 12 on the left-side) to memorize it. You start every run with one usage of each memorize elixir! @ You can memorize up to { different elixirs.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Hold_down_on_an_Elixir_Option_(the_12_on_the_left-side)_to_memorize_it._You_start_every_run_with_one_usage_of_each_memorize_elixir!_@_You_can_memorize_up_to_{_different_elixirs."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(58, <SpelunkingUpgradeModel>{
-            "name": "Doublethink Memory",
+            "name": new GameText("Doublethink_Memory"),
             "costBase": 4000,
             "costIncrement": 2.4,
             "maxLevel": 100,
@@ -945,13 +946,13 @@ export const initUpgradeRepo = () => {
             "column": 18,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "There's a {% chance to get TWO elixir usages from your Memorized Elixirs, instead of just one!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("There's_a_{%_chance_to_get_TWO_elixir_usages_from_your_Memorized_Elixirs,_instead_of_just_one!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(59, <SpelunkingUpgradeModel>{
-            "name": "Stamina Trackometer",
+            "name": new GameText("Stamina_Trackometer"),
             "costBase": 20000,
             "costIncrement": 3.5,
             "maxLevel": 50,
@@ -961,13 +962,13 @@ export const initUpgradeRepo = () => {
             "column": 19,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Unlocks the Stamina Trackometer. This meter fills up whenever you use stamina during a delve, and levels up when you've used enough! @ Each Trackometer LV gives +{% Stamina EXP Gain",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Unlocks_the_Stamina_Trackometer._This_meter_fills_up_whenever_you_use_stamina_during_a_delve,_and_levels_up_when_you've_used_enough!_@_Each_Trackometer_LV_gives_+{%_Stamina_EXP_Gain"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(60, <SpelunkingUpgradeModel>{
-            "name": "Amber-Track",
+            "name": new GameText("Amber-Track"),
             "costBase": 75000,
             "costIncrement": 3.6,
             "maxLevel": 50,
@@ -977,13 +978,13 @@ export const initUpgradeRepo = () => {
             "column": 19,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Your Trackometer now gives +{% Amber per LV! @ Total Bonus: +$% Amber Gains",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Your_Trackometer_now_gives_+{%_Amber_per_LV!_@_Total_Bonus:_+$%_Amber_Gains"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(61, <SpelunkingUpgradeModel>{
-            "name": "Maxima-Track",
+            "name": new GameText("Maxima-Track"),
             "costBase": 200000,
             "costIncrement": 100,
             "maxLevel": 25,
@@ -993,13 +994,13 @@ export const initUpgradeRepo = () => {
             "column": 19,
             "x2": 2,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Your Trackometer now gives +{ Max Stamina per LV! @ Total Bonus: +$ Max Stamina for all characters",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Your_Trackometer_now_gives_+{_Max_Stamina_per_LV!_@_Total_Bonus:_+$_Max_Stamina_for_all_characters"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(62, <SpelunkingUpgradeModel>{
-            "name": "Royal Hardhat",
+            "name": new GameText("Royal_Hardhat"),
             "costBase": 1000000,
             "costIncrement": 5.5,
             "maxLevel": 50,
@@ -1009,13 +1010,13 @@ export const initUpgradeRepo = () => {
             "column": 20,
             "x2": 0,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{ Talent PTS for your Royal Guardians!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{_Talent_PTS_for_your_Royal_Guardians!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(63, <SpelunkingUpgradeModel>{
-            "name": "Paper Hardhat",
+            "name": new GameText("Paper_Hardhat"),
             "costBase": 5000000,
             "costIncrement": 2.2,
             "maxLevel": 200,
@@ -1025,13 +1026,13 @@ export const initUpgradeRepo = () => {
             "column": 20,
             "x2": 1,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% Research EXP gain!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_Research_EXP_gain!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(64, <SpelunkingUpgradeModel>{
-            "name": "Fire Hardhat",
+            "name": new GameText("Fire_Hardhat"),
             "costBase": 60000000,
             "costIncrement": 1.85,
             "maxLevel": 250,
@@ -1041,13 +1042,13 @@ export const initUpgradeRepo = () => {
             "column": 20,
             "x2": 2,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "+{% Total Damage for all characters for like, fighting monsters and stuff and things!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("+{%_Total_Damage_for_all_characters_for_like,_fighting_monsters_and_stuff_and_things!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(65, <SpelunkingUpgradeModel>{
-            "name": "Striped Hardhat",
+            "name": new GameText("Striped_Hardhat"),
             "costBase": 125000000,
             "costIncrement": 1.7,
             "maxLevel": 300,
@@ -1057,13 +1058,13 @@ export const initUpgradeRepo = () => {
             "column": 20,
             "x2": 3,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Your Priest units generate }x more Purity EXP, so you can purify maps that much faster!",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Your_Priest_units_generate_}x_more_Purity_EXP,_so_you_can_purify_maps_that_much_faster!"),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(66, <SpelunkingUpgradeModel>{
-            "name": "The Pink Amber Purposefully-Misleading-Part of the Contract",
+            "name": new GameText("The_Pink_Amber_Purposefully-Misleading-Part_of_the_Contract"),
             "costBase": 1,
             "costIncrement": 1.25,
             "maxLevel": 99999,
@@ -1073,13 +1074,13 @@ export const initUpgradeRepo = () => {
             "column": 21,
             "x2": 0,
             "x3": 0,
-            "dash1": "",
-            "dash2": "",
-            "description": "Red was never part of the agreement, clearly!! We only work with Pink Amber, worth 1Q Red Amber (or 1e24 Orange Amber) each. As a show of good faith despite your misunderstanding, you get +{% more amber.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Red_was_never_part_of_the_agreement,_clearly!!_We_only_work_with_Pink_Amber,_worth_1Q_Red_Amber_(or_1e24_Orange_Amber)_each._As_a_show_of_good_faith_despite_your_misunderstanding,_you_get_+{%_more_amber."),
+            "dash3": new GameText("_")
         }),
         new SpelunkingUpgradeBase(67, <SpelunkingUpgradeModel>{
-            "name": "Amber Supply Swap",
+            "name": new GameText("Amber_Supply_Swap"),
             "costBase": 2,
             "costIncrement": 29.5,
             "maxLevel": 1,
@@ -1089,10 +1090,10 @@ export const initUpgradeRepo = () => {
             "column": 21,
             "x2": 1,
             "x3": 1,
-            "dash1": "",
-            "dash2": "",
-            "description": "Amber is worth 25x more but now drops 20x less often, utterly destroying your naive childhood fantasy of achieving 100% Amber Drop Chance. Oh, what a shame.",
-            "dash3": ""
+            "dash1": new GameText("_"),
+            "dash2": new GameText("_"),
+            "description": new GameText("Amber_is_worth_15x_more_but_now_drops_10x_less_often,_utterly_destroying_your_naive_childhood_fantasy_of_achieving_100%_Amber_Drop_Chance._Oh,_what_a_shame."),
+            "dash3": new GameText("_")
         })    
 ]
 }

@@ -1,8 +1,9 @@
+import { GameText } from './gameText';
+import { ScalingModel } from './scalingModel';
+
 export interface ChapterBonusModel {
-    name: string,
-    x1: number,
-    x2: number,
-    scaling: string,
+    name: GameText,
+    scaling?: ScalingModel,
     x3: number,
     x4: number,
     x5: number,

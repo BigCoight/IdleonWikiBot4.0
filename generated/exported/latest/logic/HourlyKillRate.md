@@ -27,6 +27,8 @@ round(
 
 **Uses:** `RunCodeOfTypeXforThingY`, `SkillStats`  
 
+**Follows on to:** [CatchingSpeed](SkillStats.md#catchingspeed)
+
 ### Choppin
 
 ```python
@@ -39,6 +41,8 @@ round(
 
 **Uses:** `RunCodeOfTypeXforThingY`, `SkillStats`  
 
+**Follows on to:** [ChoppinSpeed](SkillStats.md#choppinspeed)
+
 ### Fishing
 
 ```python
@@ -50,6 +54,8 @@ round(
 ```
 
 **Uses:** `SkillStats`, `afkAttackBonses`  
+
+**Follows on to:** [FishingSpeed](SkillStats.md#fishingspeed)
 
 ### Mining
 
@@ -187,3 +193,5 @@ else:
 
 **Uses:** `AutoRespawnTime`, `Dungon`, `FishingToolkit`, `FoodBonuses`, `MonsterDamage`, `PlayerHPmax`, `SkillStats`, `Talent`  
 **Reads:** `AFKtarget`, `CurrentMap`, `CustomLists`, `CustomMaps`, `DNSM`, `DummyMap`, `DummyNumbersStatManager`, `EquipmentOrder`, `FoodSlotsOwned`, `ItemDefinitionsGET`, `MapMonstersList`, `MonsterDefinitionsGET`  
+
+**Follows on to:** [FishingSpeed](SkillStats.md#fishingspeed)

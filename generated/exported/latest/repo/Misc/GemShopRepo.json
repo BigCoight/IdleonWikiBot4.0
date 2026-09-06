@@ -8,7 +8,9 @@
     "maxPurchases": 8,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 1
   },
   "PARALLEL VILLAGERS": {
     "item": "GemP40",
@@ -19,7 +21,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 2
   },
   "RESOURCE BOOST": {
     "item": "GemP41",
@@ -30,7 +34,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 15,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 3
   },
   "CONJUROR PTS": {
     "item": "GemP42",
@@ -41,7 +47,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 15,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 5
   },
   "OPAL": {
     "item": "GemP43",
@@ -52,7 +60,9 @@
     "maxPurchases": 60,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 6
   },
   "BOTTLED WIND": {
     "item": "Quest72",
@@ -63,7 +73,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 1
   },
   "GAMING FERTILIZER": {
     "item": "Quest73",
@@ -74,7 +86,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 2
   },
   "SAND OF TIME": {
     "item": "GemP30",
@@ -85,7 +99,9 @@
     "maxPurchases": 6,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 3
   },
   "COMPOST BAG": {
     "item": "Quest81",
@@ -96,7 +112,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 4
   },
   "SUMMONER STONE": {
     "item": "Quest82",
@@ -107,7 +125,9 @@
     "maxPurchases": 9,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 5
   },
   "STAMINA BATTERY": {
     "item": "Quest108",
@@ -118,7 +138,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 6
   },
   "STR STONE": {
     "item": "StonePremSTR",
@@ -129,7 +151,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 1
   },
   "AGI STONE": {
     "item": "StonePremAGI",
@@ -140,7 +164,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 2
   },
   "WIS STONE": {
     "item": "StonePremWIS",
@@ -151,7 +177,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 3
   },
   "LUK STONE": {
     "item": "StonePremLUK",
@@ -162,7 +190,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 4
   },
   "HAT PREMIUMIFIER": {
     "item": "Ht",
@@ -173,7 +203,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 6
   },
   "PREMIUM HAT SWAPPER": {
     "item": "StonePremStatswap",
@@ -184,7 +216,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 7
   },
   "PREMIUM STONE REFUND": {
     "item": "StonePremRestore",
@@ -195,7 +229,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 8
   },
   "LOVERS CHAT RING": {
     "item": "EquipmentRingsChat1",
@@ -206,7 +242,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 1
   },
   "ALL NATURAL CHAT RING": {
     "item": "EquipmentRingsChat2",
@@ -217,7 +255,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 2
   },
   "BANDIT BOB CHAT RING": {
     "item": "EquipmentRingsChat4",
@@ -228,7 +268,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 3
   },
   "BUBBLE POP CHAT RING": {
     "item": "EquipmentRingsChat5",
@@ -239,7 +281,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 4
   },
   "EYES OF CTHULU CHAT RING": {
     "item": "EquipmentRingsChat6",
@@ -250,7 +294,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 5
   },
   "MONEY TALKS CHAT RING": {
     "item": "EquipmentRingsChat3",
@@ -261,7 +307,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 6
   },
   "HONK RING": {
     "item": "EquipmentRingsChat9",
@@ -272,7 +320,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 7
   },
   "JUST ONE, PLEASE": {
     "item": "Timecandy1",
@@ -283,7 +333,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 1
   },
   "BABY'S FIRST LOLLY": {
     "item": "Timecandy2",
@@ -294,7 +346,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 2
   },
   "KID IN A CANDY STORE": {
     "item": "Timecandy3",
@@ -305,7 +359,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 3
   },
   "ABSOLUTE SUGAR MANIAC": {
     "item": "Timecandy4",
@@ -316,7 +372,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 4
   },
   "COSMIC CANDY": {
     "item": "Blank",
@@ -327,7 +385,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 8
   },
   "ITEM BACKPACK SPACE": {
     "item": "InvBag21",
@@ -338,7 +398,9 @@
     "maxPurchases": 6,
     "quantity": 1,
     "costIncrement": 25,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 1
   },
   "STORAGE CHEST SPACE": {
     "item": "InvStorage31",
@@ -349,7 +411,9 @@
     "maxPurchases": 12,
     "quantity": 1,
     "costIncrement": 25,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 2
   },
   "CARRY CAPACITY": {
     "item": "GemP2",
@@ -360,7 +424,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 25,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 3
   },
   "FOOD SLOT": {
     "item": "GemP8",
@@ -371,7 +437,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 300,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 4
   },
   "MORE STORAGE SPACE": {
     "item": "InvStorage99",
@@ -382,7 +450,9 @@
     "maxPurchases": 10,
     "quantity": 1,
     "costIncrement": 12,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 6
   },
   "CARD PRESETS": {
     "item": "GemQ9",
@@ -393,7 +463,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 160,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 7
   },
   "DAILY TELEPORTS": {
     "item": "Pdaily0",
@@ -404,7 +476,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 1
   },
   "DAILY MINIGAME PLAYS": {
     "item": "Pdaily1",
@@ -415,7 +489,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 50,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 2
   },
   "REGULAR TALENT RESET": {
     "item": "ResetCompleted",
@@ -426,7 +502,9 @@
     "maxPurchases": 10,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 3
   },
   "STAR TALENT RESET": {
     "item": "ResetCompletedS",
@@ -437,7 +515,9 @@
     "maxPurchases": 3,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 4
   },
   "SUBCLASS SWAP TOKEN": {
     "item": "ClassSwap",
@@ -448,7 +528,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 250,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 5
   },
   "PANDORAS OFFICE BOX": {
     "item": "ResetBox",
@@ -459,7 +541,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 6
   },
   "COMPLETE CLASS REDO": {
     "item": "ClassSwapC",
@@ -470,7 +554,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 8
   },
   "NEWBIE CARD PACK": {
     "item": "CardPack1",
@@ -481,7 +567,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 1
   },
   "ANCIENT CARD PACK": {
     "item": "CardPack2",
@@ -492,7 +580,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 2
   },
   "ETERNAL CARD PACK": {
     "item": "CardPack3",
@@ -503,7 +593,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 3
   },
   "GALAXY CARD PACK": {
     "item": "CardPack5",
@@ -514,7 +606,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 4
   },
   "EXTRA CARD SLOT": {
     "item": "GemP3",
@@ -525,7 +619,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 5
   },
   "4 STAR CARDIFIER": {
     "item": "GemQ17",
@@ -536,7 +632,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 6
   },
   "SMOLDERIN CARD PACK": {
     "item": "CardPack6",
@@ -547,7 +645,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 7
   },
   "SPIRIT CARD PACK": {
     "item": "CardPack7",
@@ -558,7 +658,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 8
   },
   "SMOL ARCADE BALLS": {
     "item": "GemP11",
@@ -569,7 +671,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 1
   },
   "MED ARCADE BALLS": {
     "item": "GemP12",
@@ -580,7 +684,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 2
   },
   "BIGGY ARCADE BALLS": {
     "item": "GemP13",
@@ -591,7 +697,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 3
   },
   "WEEKLY DUNGEON BOOSTERS": {
     "item": "GemP15",
@@ -602,7 +710,9 @@
     "maxPurchases": 11,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 5
   },
   "TIER 1 KEYCHAIN": {
     "item": "EquipmentKeychain0",
@@ -613,7 +723,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 6
   },
   "TIER 2 KEYCHAIN": {
     "item": "EquipmentKeychain8",
@@ -624,7 +736,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 7
   },
   "TIER 3 KEYCHAIN": {
     "item": "EquipmentKeychain17",
@@ -635,7 +749,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 8
   },
   "LEGION COMMANDER HAT": {
     "item": "EquipmentHats140",
@@ -646,7 +762,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 1
   },
   "COSMIC TIME CANDY": {
     "item": "Timecandy9",
@@ -657,7 +775,9 @@
     "maxPurchases": 20,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 2
   },
   "WORLD 6 KILLS RING": {
     "item": "EquipmentRings37",
@@ -668,7 +788,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 3
   },
   "LEGEND TIER RIBBON": {
     "item": "RibbonBig16",
@@ -679,7 +801,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 4
   },
   "5 STAR CARDIFIER": {
     "item": "GemQ18",
@@ -690,7 +814,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 5
   },
   "6 STAR CARDIFIER": {
     "item": "GemQ19",
@@ -701,7 +827,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 6
   },
   "EXALTED STAMPS": {
     "item": "GemP39",
@@ -712,7 +840,9 @@
     "maxPurchases": 1,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 7
   },
   "DEATHBLOSSOM PENDANT": {
     "item": "Blank",
@@ -723,7 +853,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 8
   },
   "INFINITY HAMMER": {
     "item": "GemP1",
@@ -734,7 +866,9 @@
     "maxPurchases": 1,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 1
   },
   "BRIMSTONE FORGE SLOT": {
     "item": "GemP4",
@@ -745,7 +879,9 @@
     "maxPurchases": 16,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 2
   },
   "IVORY BUBBLE CAULDRONS": {
     "item": "GemP6",
@@ -756,7 +892,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 3
   },
   "BLEACH LIQUID CAULDRONS": {
     "item": "GemP7",
@@ -767,7 +905,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 4
   },
   "OBOL STORAGE SPACE": {
     "item": "GemP5",
@@ -778,7 +918,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 5
   },
   "QUALITY OBOL STACK": {
     "item": "GemP9",
@@ -789,7 +931,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 6
   },
   "MARVELOUS OBOL STACK": {
     "item": "GemP10",
@@ -800,7 +944,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 7
   },
   "SIGIL SUPERCHARGE": {
     "item": "GemP17",
@@ -811,7 +957,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 8
   },
   "CRYSTAL 3D PRINTER": {
     "item": "GemQ1",
@@ -822,7 +970,9 @@
     "maxPurchases": 1,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 1
   },
   "MORE SAMPLE SPACES": {
     "item": "GemQ2",
@@ -833,7 +983,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 2
   },
   "BURNING BAD BOOKS": {
     "item": "GemQ3",
@@ -844,7 +996,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 75,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 3
   },
   "PRAYER SLOTS": {
     "item": "GemQ4",
@@ -855,7 +1009,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 75,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 4
   },
   "ZEN COGS": {
     "item": "GemQ5",
@@ -866,7 +1022,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 125,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 5
   },
   "COG INVENTORY SPACE": {
     "item": "GemQ6",
@@ -877,7 +1035,9 @@
     "maxPurchases": 20,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 6
   },
   "TOWER BUILDING SLOTS": {
     "item": "GemQ7",
@@ -888,7 +1048,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 100,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 7
   },
   "FLUORESCENT FLAGGIES": {
     "item": "GemQ8",
@@ -899,7 +1061,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 75,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 8
   },
   "ROYAL EGG CAP": {
     "item": "GemQ10",
@@ -910,7 +1074,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 50,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 1
   },
   "RICHELIN KITCHEN": {
     "item": "GemQ11",
@@ -921,7 +1087,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 2
   },
   "CONSOLE CHIP": {
     "item": "GemQ12",
@@ -932,7 +1100,9 @@
     "maxPurchases": 7,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 3
   },
   "MAINFRAME JEWEL": {
     "item": "GemQ13",
@@ -943,7 +1113,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 4
   },
   "SOUPED UP TUBE": {
     "item": "GemQ14",
@@ -954,7 +1126,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 65,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 5
   },
   "MOB STORAGE": {
     "item": "GemQ15",
@@ -965,7 +1139,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 55,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 6
   },
   "FENCEYARD SPACE": {
     "item": "GemQ16",
@@ -976,7 +1152,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 45,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 7
   },
   "NEW MEAL": {
     "item": "GemP56",
@@ -987,7 +1165,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 8
   },
   "MIRACLE CHEST": {
     "item": "GemP20",
@@ -998,7 +1178,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 1
   },
   "DAVEY JONES TRAINING": {
     "item": "GemP53",
@@ -1009,7 +1191,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 10,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 2
   },
   "CHEST SLUGGO": {
     "item": "GemP21",
@@ -1020,7 +1204,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 30,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 3
   },
   "ANCIENT ARTIFACT": {
     "item": "GemP26",
@@ -1031,7 +1217,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 4
   },
   "DIVINITY SPARKIE": {
     "item": "GemP22",
@@ -1042,7 +1230,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 50,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 5
   },
   "GOLDEN SPRINKLER": {
     "item": "GemP23",
@@ -1053,7 +1243,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 25,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 6
   },
   "LAVA SPROUTS": {
     "item": "GemP24",
@@ -1064,7 +1256,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 7
   },
   "SNEHEBATU LINK": {
     "item": "GemP57",
@@ -1075,7 +1269,9 @@
     "maxPurchases": 1,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 8
   },
   "PLOT OF LAND": {
     "item": "GemP27",
@@ -1086,7 +1282,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 1
   },
   "PRISTINE CHARM": {
     "item": "GemP28",
@@ -1097,7 +1295,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 2
   },
   "SHROOM FAMILIAR": {
     "item": "GemP29",
@@ -1108,7 +1308,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 10,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 3
   },
   "NOVELTY JADE COINS": {
     "item": "GemP54",
@@ -1119,7 +1321,9 @@
     "maxPurchases": 7,
     "quantity": 0,
     "costIncrement": 20,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 4
   },
   "INSTAGROW GENERATOR": {
     "item": "GemP31",
@@ -1130,7 +1334,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 50,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 5
   },
   "LIFE REFILL": {
     "item": "GemP32",
@@ -1141,7 +1347,9 @@
     "maxPurchases": 15,
     "quantity": 0,
     "costIncrement": 9,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 6
   },
   "KING OF ALL WINNERS": {
     "item": "GemP55",
@@ -1152,7 +1360,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 20,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 7
   },
   "GALLERY SHOWCASES": {
     "item": "GemP48",
@@ -1163,7 +1373,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 20,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 1
   },
   "MORE CORAL": {
     "item": "GemP49",
@@ -1174,7 +1386,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 15,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 2
   },
   "LEGEND TALENT PTS": {
     "item": "GemP50",
@@ -1185,7 +1399,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 3
   },
   "SUPER AUTO MODE": {
     "item": "GemP51",
@@ -1196,7 +1412,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 4
   },
   "BLING BAGS": {
     "item": "GemP52",
@@ -1207,7 +1425,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 5
   },
   "PROFESSIONAL PAPERS": {
     "item": "Quest116",
@@ -1218,6 +1438,8 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 30,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 6
   }
 }

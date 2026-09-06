@@ -1,14 +1,16 @@
+import { GameText } from './gameText';
+
 export interface PetUpgradeModel {
-    upgradeName: string,
-    filler: string,
-    material: string,
+    upgradeName: GameText,
+    filler: GameText,
+    material: GameText,
     cost?: number,
     baseMatCost: number,
     costMatScale: number,
     baseCost: number,
     costScale: number,
     maxLevel: number,
-    description: string,
-    boostEffect: string,
+    description: GameText,
+    boostEffect: GameText,
     bonusQty: number
 }

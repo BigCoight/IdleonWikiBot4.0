@@ -1,3 +1,4 @@
+import { GameText } from './gameText';
 import { TerritoryEnemyModel } from './territoryEnemyModel';
 
 export interface TerritoryFightModel {
@@ -5,6 +6,6 @@ export interface TerritoryFightModel {
     trekReq: number,
     fightPower: number,
     enemyAttack: number,
-    battleName: string,
+    battleName: GameText,
     enemies?: TerritoryEnemyModel[]
 }

@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface SkillModel {
     index: number,
-    name: string,
-    statistics?: string[]
+    name: GameText,
+    statistics?: GameText[]
 }

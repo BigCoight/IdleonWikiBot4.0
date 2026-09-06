@@ -94,8 +94,13 @@
   "w7b1": {"world": 7, "position": 12, "monster": "w7b1", "displayName": "Trench Fish"},
   "w7b2": {"world": 7, "position": 13, "monster": "w7b2", "displayName": "Boomy Mine"},
   "w7b3": {"world": 7, "position": 14, "monster": "w7b3", "displayName": "Pirate Underling"},
-  "w7b4": {"world": 7, "position": 15, "monster": "w7b4", "displayName": "Eggroll"},
-  "w7b5": {"world": 7, "position": 16, "monster": "w7b5", "displayName": "Jellofish"},
-  "w7b6": {"world": 7, "position": 17, "monster": "w7b6", "displayName": "Kelpfish"},
-  "w7b7": {"world": 7, "position": 18, "monster": "w7b7", "displayName": "Mantaray"}
+  "w7b11": {"world": 7, "position": 15, "monster": "w7b11", "displayName": "Pirate Deckhand"},
+  "w7b12": {"world": 7, "position": 16, "monster": "w7b12", "displayName": "Dreadnaught Captain"},
+  "w7b4": {"world": 7, "position": 17, "monster": "w7b4", "displayName": "Eggroll"},
+  "w7b5": {"world": 7, "position": 18, "monster": "w7b5", "displayName": "Jellofish"},
+  "w7b6": {"world": 7, "position": 19, "monster": "w7b6", "displayName": "Kelpfish"},
+  "w7b7": {"world": 7, "position": 20, "monster": "w7b7", "displayName": "Mantaray"},
+  "w7b8": {"world": 7, "position": 21, "monster": "w7b8", "displayName": "Glowfish"},
+  "w7b9": {"world": 7, "position": 22, "monster": "w7b9", "displayName": "Ancientfish"},
+  "w7b10": {"world": 7, "position": 23, "monster": "w7b10", "displayName": "Magni Pufferfin"}
 }

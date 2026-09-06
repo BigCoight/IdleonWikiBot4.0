@@ -1,9 +1,11 @@
+import { GameText } from './gameText';
+
 export interface TaskDescriptionModel {
-    name: string,
-    description: string,
-    x1: string,
+    name: GameText,
+    description: GameText,
+    x1: GameText,
     x2: number,
-    secondLine: string,
+    secondLine: GameText,
     thresholds?: number[],
     group?: number
 }

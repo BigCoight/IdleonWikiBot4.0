@@ -1,6 +1,6 @@
 # Holes
 
-102 rules, rewritten from the game bundle.
+105 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -67,8 +67,11 @@
 - [JarNewJar_Cost](#jarnewjar_cost)
 - [JarOpalChance](#jaropalchance)
 - [JarPosition](#jarposition)
+- [JarProductionPerHR](#jarproductionperhr)
 - [JarProductionREQ](#jarproductionreq)
 - [JarProductionSlots](#jarproductionslots)
+- [JarRupieExtraChance](#jarrupieextrachance)
+- [JarRupieValue](#jarrupievalue)
 - [JarTypesOwned](#jartypesowned)
 - [Justice_BlueChestChanceDEC](#justice_bluechestchancedec)
 - [Justice_OpalRewardChanceDEC](#justice_opalrewardchancedec)
@@ -1113,6 +1116,29 @@ else:
 
 **Engine residue:** `uncounted-loop`
 
+### JarProductionPerHR
+
+```python
+36000
+    * (
+        1
+        + (
+            Holes("JarCollectibleBonus", 1, 0)
+            + Holes("JarCollectibleBonus", 15, 0)
+            + Holes("JarCollectibleBonus", 24, 0)
+            + Holes("MeasurementBonusTOTAL", 12, 0)
+        ) / 100
+    )
+    * (
+        1
+        + Holes("B_UPG", 72, 10)
+        * getLOG(save.Holes[11][38]) / 100
+    )
+```
+
+**Uses:** `Holes`, `getLOG`  
+**Reads:** `Holes`  
+
 ### JarProductionREQ
 
 **Inputs:** `t`
@@ -1140,6 +1166,63 @@ if Holes("B_UPG", 66, 1) == 1 then 3
 ```
 
 **Uses:** `Holes`  
+
+### JarRupieExtraChance
+
+```python
+(
+    Holes("BellBonuss", 4, 0)
+    + Holes("CosmoBonusQTY", 0, 3)
+    + Holes("B_UPG", 64, 50)
+) / 100
+```
+
+**Uses:** `Holes`  
+
+### JarRupieValue
+
+```python
+(
+    1
+    + Holes("B_UPG", 62, 1)
+    + Holes("B_UPG", 65, 2)
+    + Holes("B_UPG", 68, 4)
+)
+    * max(1, pow(1.5, save.OptionsListAccount[355]))
+    * (1 + Holes("LampBonuses", 99, 0) / 400)
+    * (1 + Holes("MonumentROGbonuses", 2, 1) / 100)
+    * (
+        1
+        + (
+            Holes("MeasurementBonusTOTAL", 10, 0)
+            + Holes("MeasurementBonusTOTAL", 14, 0)
+        ) / 100
+    )
+    * max(
+        1,
+        Holes("B_UPG", 80, 1)
+        * pow(1.1, save.Holes[11][5])
+    )
+    * (1 + save.Holes[11][60] / 100)
+    * (1 + Holes("JarCollectibleBonus", 3, 0) / 100)
+    * (1 + Holes("JarCollectibleBonus", 17, 0) / 100)
+    * (1 + Holes("JarCollectibleBonus", 28, 0) / 100)
+    * (
+        1
+        + (
+            Holes("JarCollectibleBonus", 0, 0)
+            + Holes("JarCollectibleBonus", 6, 0)
+            + Holes("JarCollectibleBonus", 13, 0)
+            + Holes("JarCollectibleBonus", 21, 0)
+            + Holes("JarCollectibleBonus", 33, 0)
+        ) / 100
+    )
+    * (1 + StampBonus("CavernRes") / 100)
+    * (1 + Holes2("Cglunko_upgBon", 14, 0) / 100)
+```
+
+**Uses:** `Holes`, `Holes2`, `StampBonus`  
+**Reads:** `Holes`, `OptionsListAccount`  
 
 ### JarTypesOwned
 

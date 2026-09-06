@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface MonsterModel {
     internalName: string,
-    name: string,
+    name: GameText,
     afkType: string,
     monsterFace: number,
     monsterOffsetX: number,

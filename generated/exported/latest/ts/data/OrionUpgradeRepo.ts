@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { OwlUpgradeModel } from '../model/owlUpgradeModel';
 
 export class OwlUpgradeBase { constructor(public index: number, public data: OwlUpgradeModel) { } }
@@ -7,75 +8,84 @@ export class OwlUpgradeBase { constructor(public index: number, public data: Owl
 export const initOrionUpgradeRepo = () => {
     return [    
         new OwlUpgradeBase(0, <OwlUpgradeModel>{
-            "name": "Feather Generation",
+            "name": new GameText("Feather Generation"),
             "x0": 5,
             "x1": 1.1,
             "unlock": 100,
-            "description": "Generates } feather per second",
+            "bonus": new GameText("{/sec"),
+            "description": new GameText("Generates_}_feather_per_second"),
             "x2": 0
         }),
         new OwlUpgradeBase(1, <OwlUpgradeModel>{
-            "name": "Bonuses of Orion",
+            "name": new GameText("Bonuses_of Orion"),
             "x0": 350,
             "x1": 25,
             "unlock": 1000,
-            "description": "Gain a permanent bonus in the real game! This upgrade never resets.",
+            "bonus": new GameText("+{%_Class_XP"),
+            "description": new GameText("Gain_a_permanent_bonus_in_the_real_game!_This_upgrade_never_resets."),
             "x2": 0
         }),
         new OwlUpgradeBase(2, <OwlUpgradeModel>{
-            "name": "Feather Multiplier",
+            "name": new GameText("Feather Multiplier"),
             "x0": 500,
             "x1": 1.11,
             "unlock": 2500,
-            "description": "Boosts feather generation by +}%",
+            "bonus": new GameText("+{_Base_DMG"),
+            "description": new GameText("Boosts_feather_generation_by_+}%"),
             "x2": 0
         }),
         new OwlUpgradeBase(3, <OwlUpgradeModel>{
-            "name": "Feather Cheapener",
+            "name": new GameText("Feather Cheapener"),
             "x0": 3000,
             "x1": 1.16,
             "unlock": 30000,
-            "description": "All feather upgrades are @% cheaper",
+            "bonus": new GameText("+{%_Total_DMG"),
+            "description": new GameText("All_feather_upgrades_are_@%_cheaper"),
             "x2": 0
         }),
         new OwlUpgradeBase(4, <OwlUpgradeModel>{
-            "name": "Feather Restart",
+            "name": new GameText("Feather Restart"),
             "x0": 1000000,
             "x1": 14,
             "unlock": 750000,
-            "description": "Reset almost all Upgrades and Feathers. Generate {x Feathers",
+            "bonus": new GameText("+{%_Skill_XP"),
+            "description": new GameText("Reset_almost_all_Upgrades_and_Feathers._Generate_{x_Feathers"),
             "x2": 0
         }),
         new OwlUpgradeBase(5, <OwlUpgradeModel>{
-            "name": "Super Feather Production",
+            "name": new GameText("Super_Feather Production"),
             "x0": 2000000,
             "x1": 1.12,
             "unlock": 10000000,
-            "description": "Generates +} more feathers per second",
+            "bonus": new GameText("+{%_Drop_Rate"),
+            "description": new GameText("Generates_+}_more_feathers_per_second"),
             "x2": 0
         }),
         new OwlUpgradeBase(6, <OwlUpgradeModel>{
-            "name": "Shiny Feathers",
+            "name": new GameText("Shiny Feathers"),
             "x0": 5000000,
             "x1": 1.4,
             "unlock": 250000000,
-            "description": "Rare chance for a Shiny Feather, each one gives +}% feather generation",
+            "bonus": new GameText("+{_All_Stat"),
+            "description": new GameText("Rare_chance_for_a_Shiny_Feather,_each_one_gives_+}%_feather_generation"),
             "x2": 0
         }),
         new OwlUpgradeBase(7, <OwlUpgradeModel>{
-            "name": "Super Feather Cheapener",
+            "name": new GameText("Super_Feather Cheapener"),
             "x0": 50000000,
             "x1": 1.27,
             "unlock": 5000000000,
-            "description": "All feather upgrades are }% cheaper",
+            "bonus": new GameText("{"),
+            "description": new GameText("All_feather_upgrades_are_}%_cheaper"),
             "x2": 0
         }),
         new OwlUpgradeBase(8, <OwlUpgradeModel>{
-            "name": "The Great Mega Reset",
+            "name": new GameText("The_Great Mega_Reset"),
             "x0": 250000000000,
             "x1": 20,
             "unlock": 100000000000,
-            "description": "Reset almost everything. Gain a permanent Megafeather",
+            "bonus": new GameText(""),
+            "description": new GameText("Reset_almost_everything._Gain_a_permanent_Megafeather"),
             "x2": 0
         })    
 ]

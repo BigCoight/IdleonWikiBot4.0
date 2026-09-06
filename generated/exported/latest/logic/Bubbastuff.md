@@ -1,11 +1,12 @@
 # Bubbastuff
 
-27 rules, rewritten from the game bundle.
+38 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
+- [BubbaRoG_Bonuses](#bubbarog_bonuses)
 - [CharismaBonus](#charismabonus)
 - [CharismaTraitREQ](#charismatraitreq)
 - [CharismaTraitSPD](#charismatraitspd)
@@ -26,15 +27,53 @@
 - [HappinessRank](#happinessrank)
 - [MeatProdREQ](#meatprodreq)
 - [MeatsliceRate](#meatslicerate)
+- [MegafleshOwned](#megafleshowned)
 - [RealLV](#reallv)
+- [SmokeMeat_10xChancePCT](#smokemeat_10xchancepct)
+- [SmokeMeat_2xChancePCT](#smokemeat_2xchancepct)
 - [SmokeMeat_Multi](#smokemeat_multi)
+- [SmokeMeat_QTYproduced](#smokemeat_qtyproduced)
+- [SpareCoins_FindChance](#sparecoins_findchance)
+- [SpareCoins_FoundOne](#sparecoins_foundone)
+- [SpareCoins_Multi](#sparecoins_multi)
+- [SpareCoins_QTYfound](#sparecoins_qtyfound)
+- [T_FeatureUnlocked](#t_featureunlocked)
 - [TotalQTYofLVs](#totalqtyoflvs)
 - [TotalUpgTypesAvailable](#totalupgtypesavailable)
+- [TotUpgBonus](#totupgbonus)
 - [UpgCost](#upgcost)
 - [Xupg](#xupg)
 - [Yupg](#yupg)
 
 ---
+
+### BubbaRoG_Bonuses
+
+**Inputs:** `t`
+
+```python
+(
+    i = 20
+    * Bubbastuff("MegafleshOwned", 1, 0)
+    + (
+        20 * Bubbastuff("MegafleshOwned", 3, 0)
+        + 20 * Bubbastuff("MegafleshOwned", 6, 0)
+        + 20 * Bubbastuff("MegafleshOwned", 9, 0)
+        + 20 * Bubbastuff("MegafleshOwned", 11, 0)
+    ),
+    cache.DNSM.Bubba_RoG_all = i,
+    max(
+        0,
+        (1 + cache.DNSM.Bubba_RoG_all / 100)
+        * (1 + Companions(51 = Santas Little Helper))
+        * CustomLists.Spelunky[33 = Bubbastuff][round(t)]
+        * ceil((save.Bubba[1][3] - (t - 1)) / 7)
+    )
+)
+```
+
+**Uses:** `Bubbastuff`, `Companions`  
+**Reads:** `Bubba`, `CustomLists`, `DNSM`  
 
 ### CharismaBonus
 
@@ -324,6 +363,17 @@ if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
 **Uses:** `Bubbastuff`, `Holes2`, `Summoning`, `SushiStuff`, `getLOG`  
 **Reads:** `OptionsListAccount`  
 
+### MegafleshOwned
+
+**Inputs:** `t`
+
+```python
+if save.Bubba[1][8] > t then if t == 11
+    then save.Bubba[1][8] - 11 else 1 else 0
+```
+
+**Reads:** `Bubba`  
+
 ### RealLV
 
 **Inputs:** `t`
@@ -336,6 +386,22 @@ round(
 ```
 
 **Reads:** `Bubba`  
+
+### SmokeMeat_10xChancePCT
+
+```python
+Bubbastuff("GiftPassiveBonus", 4, 999)
+```
+
+**Uses:** `Bubbastuff`  
+
+### SmokeMeat_2xChancePCT
+
+```python
+Bubbastuff("TotUpgBonus", 25, 0)
+```
+
+**Uses:** `Bubbastuff`  
 
 ### SmokeMeat_Multi
 
@@ -352,6 +418,86 @@ return cache.DNSM.Bubba_SM
 ```
 
 **Reads:** `Bubba`, `CustomLists`, `DNSM`  
+
+### SmokeMeat_QTYproduced
+
+```python
+(1 + floor(randomFloat() + Bubbastuff("SmokeMeat_2xChancePCT", 0, 0) / 100))
+    * (1 + 9 * min(1, floor(randomFloat()
+      + Bubbastuff("SmokeMeat_10xChancePCT", 0, 0)
+      / 100)))
+```
+
+**Uses:** `Bubbastuff`  
+
+### SpareCoins_FindChance
+
+```python
+Bubbastuff("TotUpgBonus", 21, 0) / 100
+```
+
+**Uses:** `Bubbastuff`  
+
+### SpareCoins_FoundOne
+
+```python
+(
+    if randomFloat() < 0.001 * (1
+      + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][12] = save.Bubba[0][12]
+    + Bubbastuff("SpareCoins_QTYfound", 0, 0) else if randomFloat() < 0.02
+      * (1 + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][11] = save.Bubba[0][11]
+    + Bubbastuff("SpareCoins_QTYfound", 0, 0) else if randomFloat() < 0.25
+      * (1 + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][10] = save.Bubba[0][10]
+    + Bubbastuff("SpareCoins_QTYfound", 0, 0) else save.Bubba[0][9] = save.Bubba[0][9]
+    + Bubbastuff("SpareCoins_QTYfound", 0, 0), 0
+)
+```
+
+**Uses:** `Bubbastuff`  
+**Reads:** `Bubba`  
+
+### SpareCoins_Multi
+
+```python
+1 + (
+    save.Bubba[0][9]
+    + 5 * save.Bubba[0][10]
+    + 25 * save.Bubba[0][11]
+    + 100 * save.Bubba[0][12]
+) / 100
+```
+
+**Reads:** `Bubba`  
+
+### SpareCoins_QTYfound
+
+```python
+floor(
+    1
+    + (
+        Bubbastuff("TotUpgBonus", 27, 0)
+        + Bubbastuff("CharismaBonus", 5, 0)
+    ) / 100 + randomFloat()
+)
+```
+
+**Uses:** `Bubbastuff`  
+
+### T_FeatureUnlocked
+
+**Inputs:** `t`
+
+```python
+if t == 0
+    then if Bubbastuff("TotUpgBonus", 1, 0) >= 0.1 then 1 else 0 else if t == 1
+    then if Bubbastuff("TotUpgBonus", 6, 0) >= 0.1 then 1 else 0 else if t == 2
+    then if Bubbastuff("TotUpgBonus", 9, 0) >= 0.1 then 1 else 0 else if t == 3
+    then if Bubbastuff("TotUpgBonus", 12, 0) >= 0.1 then 1 else 0 else if t == 4
+    then if Bubbastuff("TotUpgBonus", 15, 0) >= 0.1 then 1 else 0
+    else if t == 5 and Bubbastuff("TotUpgBonus", 21, 0) >= 0.1 then 1 else 0
+```
+
+**Uses:** `Bubbastuff`  
 
 ### TotalQTYofLVs
 
@@ -380,6 +526,18 @@ round(save.PixelHelperActor[26].ActorEvents_713._GenINFO[150])
 **Reads:** `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`
+
+### TotUpgBonus
+
+**Inputs:** `t`
+
+```python
+Bubbastuff("RealLV", t, 0)
+    * CustomLists.BubbaUpg[floor(t)][3]
+```
+
+**Uses:** `Bubbastuff`  
+**Reads:** `CustomLists`  
 
 ### UpgCost
 

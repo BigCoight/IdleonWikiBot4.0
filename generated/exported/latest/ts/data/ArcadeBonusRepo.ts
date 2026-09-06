@@ -1,4 +1,6 @@
 import { ArcadeBonusModel } from '../model/arcadeBonusModel';
+import { GameText } from '../model/gameText';
+import { ScalingModel } from '../model/scalingModel';
 
 export class ArcadeBonusBase { constructor(public index: number, public data: ArcadeBonusModel) { } }
 
@@ -7,580 +9,724 @@ export class ArcadeBonusBase { constructor(public index: number, public data: Ar
 export const initArcadeBonusRepo = () => {
     return [    
         new ArcadeBonusBase(0, <ArcadeBonusModel>{
-            "effect": "+{ Base Damage",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "",
-            "lvlUpText": "+{ Dmg"
+            "effect": new GameText("+{_Base_Damage"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_Dmg")
         }),
         new ArcadeBonusBase(1, <ArcadeBonusModel>{
-            "effect": "+{ Base Defence",
-            "x1": 0.2,
-            "x2": 0,
-            "func": "add",
-            "type": "",
-            "lvlUpText": "+{ Def"
+            "effect": new GameText("+{_Base_Defence"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.2,
+                "x2": 0
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_Def")
         }),
         new ArcadeBonusBase(2, <ArcadeBonusModel>{
-            "effect": "+{% Total Accuracy",
-            "x1": 60,
-            "x2": 100,
-            "func": "decay",
-            "type": "",
-            "lvlUpText": "+{% Acc"
+            "effect": new GameText("+{%_Total_Accuracy"),
+            "scaling": {
+                "func": "decay",
+                "x1": 60,
+                "x2": 100
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{%_Acc")
         }),
         new ArcadeBonusBase(3, <ArcadeBonusModel>{
-            "effect": "+{% Mining EXP gain",
-            "x1": 60,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Min EXP"
+            "effect": new GameText("+{%_Mining_EXP_gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 60,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Min_EXP")
         }),
         new ArcadeBonusBase(4, <ArcadeBonusModel>{
-            "effect": "+{% Fishing EXP gain",
-            "x1": 60,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Fish EXP"
+            "effect": new GameText("+{%_Fishing_EXP_gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 60,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Fish_EXP")
         }),
         new ArcadeBonusBase(5, <ArcadeBonusModel>{
-            "effect": "+{% Sample Size",
-            "x1": 4,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Size"
+            "effect": new GameText("+{%_Sample_Size"),
+            "scaling": {
+                "func": "decay",
+                "x1": 4,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Size")
         }),
         new ArcadeBonusBase(6, <ArcadeBonusModel>{
-            "effect": "+{% AFK Gains Rate",
-            "x1": 4,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Rate"
+            "effect": new GameText("+{%_AFK_Gains_Rate"),
+            "scaling": {
+                "func": "decay",
+                "x1": 4,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Rate")
         }),
         new ArcadeBonusBase(7, <ArcadeBonusModel>{
-            "effect": "+{ Cap for all Liquids",
-            "x1": 25,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{ Cap"
+            "effect": new GameText("+{_Cap_for_all_Liquids"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{_Cap")
         }),
         new ArcadeBonusBase(8, <ArcadeBonusModel>{
-            "effect": "+{% Multikill per Tier",
-            "x1": 10,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Multikill"
+            "effect": new GameText("+{%_Multikill_per_Tier"),
+            "scaling": {
+                "func": "decay",
+                "x1": 10,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Multikill")
         }),
         new ArcadeBonusBase(9, <ArcadeBonusModel>{
-            "effect": "+{% Catching EXP gain",
-            "x1": 50,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Catch EXP"
+            "effect": new GameText("+{%_Catching_EXP_gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Catch_EXP")
         }),
         new ArcadeBonusBase(10, <ArcadeBonusModel>{
-            "effect": "+{% Cash from Mobs",
-            "x1": 20,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Cash"
+            "effect": new GameText("+{%_Cash_from_Mobs"),
+            "scaling": {
+                "func": "decay",
+                "x1": 20,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Cash")
         }),
         new ArcadeBonusBase(11, <ArcadeBonusModel>{
-            "effect": "+{% Cash from Mobs",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Cash"
+            "effect": new GameText("+{%_Cash_from_Mobs"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Cash")
         }),
         new ArcadeBonusBase(12, <ArcadeBonusModel>{
-            "effect": "+{% Class EXP gain",
-            "x1": 20,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% EXP"
+            "effect": new GameText("+{%_Class_EXP_gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 20,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_EXP")
         }),
         new ArcadeBonusBase(13, <ArcadeBonusModel>{
-            "effect": "+{% Shiny Chance",
-            "x1": 100,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Chance"
+            "effect": new GameText("+{%_Shiny_Chance"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Chance")
         }),
         new ArcadeBonusBase(14, <ArcadeBonusModel>{
-            "effect": "+{% Trapping EXP",
-            "x1": 50,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Trap EXP"
+            "effect": new GameText("+{%_Trapping_EXP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Trap_EXP")
         }),
         new ArcadeBonusBase(15, <ArcadeBonusModel>{
-            "effect": "+{ Starting TD Pts",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "",
-            "lvlUpText": "+{ Worship Pts"
+            "effect": new GameText("+{_Starting_TD_Pts"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_Worship_Pts")
         }),
         new ArcadeBonusBase(16, <ArcadeBonusModel>{
-            "effect": "+{ Tab 1 Talent Pt",
-            "x1": 1,
-            "x2": 10,
-            "func": "intervalAdd",
-            "type": "",
-            "lvlUpText": "+1 Pt per 10 LVs"
+            "effect": new GameText("+{_Tab_1_Talent_Pt"),
+            "scaling": {
+                "func": "intervalAdd",
+                "x1": 1,
+                "x2": 10
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+1_Pt_per_10_LVs")
         }),
         new ArcadeBonusBase(17, <ArcadeBonusModel>{
-            "effect": "+{ Weapon Power",
-            "x1": 0.07,
-            "x2": 0,
-            "func": "add",
-            "type": "",
-            "lvlUpText": "+{ Wep POW"
+            "effect": new GameText("+{_Weapon_Power"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.07,
+                "x2": 0
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_Wep_POW")
         }),
         new ArcadeBonusBase(18, <ArcadeBonusModel>{
-            "effect": "+{% Skill EXP gain",
-            "x1": 20,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% EXP"
+            "effect": new GameText("+{%_Skill_EXP_gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 20,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_EXP")
         }),
         new ArcadeBonusBase(19, <ArcadeBonusModel>{
-            "effect": "+{ Base STR",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "",
-            "lvlUpText": "+{ STR"
+            "effect": new GameText("+{_Base_STR"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_STR")
         }),
         new ArcadeBonusBase(20, <ArcadeBonusModel>{
-            "effect": "+{ Base AGI",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "",
-            "lvlUpText": "+{ AGI"
+            "effect": new GameText("+{_Base_AGI"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_AGI")
         }),
         new ArcadeBonusBase(21, <ArcadeBonusModel>{
-            "effect": "+{ Base WIS",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "",
-            "lvlUpText": "+{ WIS"
+            "effect": new GameText("+{_Base_WIS"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_WIS")
         }),
         new ArcadeBonusBase(22, <ArcadeBonusModel>{
-            "effect": "+{ Base LUK",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "",
-            "lvlUpText": "+{ LUK"
+            "effect": new GameText("+{_Base_LUK"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_LUK")
         }),
         new ArcadeBonusBase(23, <ArcadeBonusModel>{
-            "effect": "+{% Trapping Critters",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Critters"
+            "effect": new GameText("+{%_Trapping_Critters"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Critters")
         }),
         new ArcadeBonusBase(24, <ArcadeBonusModel>{
-            "effect": "+{% Worship Souls",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Souls"
+            "effect": new GameText("+{%_Worship_Souls"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Souls")
         }),
         new ArcadeBonusBase(25, <ArcadeBonusModel>{
-            "effect": "+{% Refinery Speed",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Speed"
+            "effect": new GameText("+{%_Refinery_Speed"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Speed")
         }),
         new ArcadeBonusBase(26, <ArcadeBonusModel>{
-            "effect": "+{% Forge Capacity",
-            "x1": 100,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Cap"
+            "effect": new GameText("+{%_Forge_Capacity"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Cap")
         }),
         new ArcadeBonusBase(27, <ArcadeBonusModel>{
-            "effect": "+{% Drop Rate",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Drop"
+            "effect": new GameText("+{%_Drop_Rate"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Drop")
         }),
         new ArcadeBonusBase(28, <ArcadeBonusModel>{
-            "effect": "+{% Cook SPD multi",
-            "x1": 40,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% SPD"
+            "effect": new GameText("+{%_Cook_SPD_multi"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_SPD")
         }),
         new ArcadeBonusBase(29, <ArcadeBonusModel>{
-            "effect": "+{% Lab EXP gain",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% EXP"
+            "effect": new GameText("+{%_Lab_EXP_gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_EXP")
         }),
         new ArcadeBonusBase(30, <ArcadeBonusModel>{
-            "effect": "+{% Breed Mob DMG",
-            "x1": 40,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% DMG"
+            "effect": new GameText("+{%_Breed_Mob_DMG"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_DMG")
         }),
         new ArcadeBonusBase(31, <ArcadeBonusModel>{
-            "effect": "+{% Nugget Regen",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Regen"
+            "effect": new GameText("+{%_Nugget_Regen"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Regen")
         }),
         new ArcadeBonusBase(32, <ArcadeBonusModel>{
-            "effect": "+{% Artifact Find",
-            "x1": 50,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Chance"
+            "effect": new GameText("+{%_Artifact_Find"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Chance")
         }),
         new ArcadeBonusBase(33, <ArcadeBonusModel>{
-            "effect": "+{% Sailing Loot",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Loot"
+            "effect": new GameText("+{%_Sailing_Loot"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Loot")
         }),
         new ArcadeBonusBase(34, <ArcadeBonusModel>{
-            "effect": "+{% W Ess gain",
-            "x1": 40,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% W Ess"
+            "effect": new GameText("+{%_W_Ess_gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_W_Ess")
         }),
         new ArcadeBonusBase(35, <ArcadeBonusModel>{
-            "effect": "+{% Jade gain",
-            "x1": 50,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Jade"
+            "effect": new GameText("+{%_Jade_gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Jade")
         }),
         new ArcadeBonusBase(36, <ArcadeBonusModel>{
-            "effect": "+{% Farming EXP",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% EXP"
+            "effect": new GameText("+{%_Farming_EXP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_EXP")
         }),
         new ArcadeBonusBase(37, <ArcadeBonusModel>{
-            "effect": "+{% Divinity EXP",
-            "x1": 40,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% EXP"
+            "effect": new GameText("+{%_Divinity_EXP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_EXP")
         }),
         new ArcadeBonusBase(38, <ArcadeBonusModel>{
-            "effect": "+{% Villager XP multi",
-            "x1": 40,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% XP multi"
+            "effect": new GameText("+{%_Villager_XP_multi"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_XP_multi")
         }),
         new ArcadeBonusBase(39, <ArcadeBonusModel>{
-            "effect": "+{% Gold Ball Gain",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Balls"
+            "effect": new GameText("+{%_Gold_Ball_Gain"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Balls")
         }),
         new ArcadeBonusBase(40, <ArcadeBonusModel>{
-            "effect": "+{% Deathbringer Bones",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Bones"
+            "effect": new GameText("+{%_Deathbringer_Bones"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Bones")
         }),
         new ArcadeBonusBase(41, <ArcadeBonusModel>{
-            "effect": "+{% Equinox Fill Rate",
-            "x1": 0.75,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Fill Rate"
+            "effect": new GameText("+{%_Equinox_Fill_Rate"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.75,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Fill_Rate")
         }),
         new ArcadeBonusBase(42, <ArcadeBonusModel>{
-            "effect": "+{% Monument AFK",
-            "x1": 0.5,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% AFK"
+            "effect": new GameText("+{%_Monument_AFK"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.5,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_AFK")
         }),
         new ArcadeBonusBase(43, <ArcadeBonusModel>{
-            "effect": "+{% Sigil Speed",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Speed"
+            "effect": new GameText("+{%_Sigil_Speed"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Speed")
         }),
         new ArcadeBonusBase(44, <ArcadeBonusModel>{
-            "effect": "+{% Construction Build",
-            "x1": 2,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Build Rate"
+            "effect": new GameText("+{%_Construction_Build"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Build_Rate")
         }),
         new ArcadeBonusBase(45, <ArcadeBonusModel>{
-            "effect": "+{% Burger",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Burger"
+            "effect": new GameText("+{%_Burger"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Burger")
         }),
         new ArcadeBonusBase(46, <ArcadeBonusModel>{
-            "effect": "+{% Total Damage",
-            "x1": 2,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Damage"
+            "effect": new GameText("+{%_Total_Damage"),
+            "scaling": {
+                "func": "add",
+                "x1": 2,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Damage")
         }),
         new ArcadeBonusBase(47, <ArcadeBonusModel>{
-            "effect": "+{% Windwalker Dust",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Dust"
+            "effect": new GameText("+{%_Windwalker_Dust"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Dust")
         }),
         new ArcadeBonusBase(48, <ArcadeBonusModel>{
-            "effect": "+{% Medallion Chance",
-            "x1": 0.5,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Chance"
+            "effect": new GameText("+{%_Medallion_Chance"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.5,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Chance")
         }),
         new ArcadeBonusBase(49, <ArcadeBonusModel>{
-            "effect": "+{% Breedability Rate",
-            "x1": 100,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Breed Rate"
+            "effect": new GameText("+{%_Breedability_Rate"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Breed_Rate")
         }),
         new ArcadeBonusBase(50, <ArcadeBonusModel>{
-            "effect": "+{% Arcane Tachyons",
-            "x1": 1,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Tachyons"
+            "effect": new GameText("+{%_Arcane_Tachyons"),
+            "scaling": {
+                "func": "add",
+                "x1": 1,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Tachyons")
         }),
         new ArcadeBonusBase(51, <ArcadeBonusModel>{
-            "effect": "+{% Emperor Bonuses",
-            "x1": 0.2,
-            "x2": 0,
-            "func": "add",
-            "type": "%",
-            "lvlUpText": "+{% Bonus"
+            "effect": new GameText("+{%_Emperor_Bonuses"),
+            "scaling": {
+                "func": "add",
+                "x1": 0.2,
+                "x2": 0
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Bonus")
         }),
         new ArcadeBonusBase(52, <ArcadeBonusModel>{
-            "effect": "+{% Sneaking XP multi",
-            "x1": 100,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% XP multi"
+            "effect": new GameText("+{%_Sneaking_XP_multi"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_XP_multi")
         }),
         new ArcadeBonusBase(53, <ArcadeBonusModel>{
-            "effect": "+{% Summon XP multi",
-            "x1": 100,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% XP multi"
+            "effect": new GameText("+{%_Summon_XP_multi"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_XP_multi")
         }),
         new ArcadeBonusBase(54, <ArcadeBonusModel>{
-            "effect": "+{% Prisma Bonuses",
-            "x1": 10,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Bonus"
+            "effect": new GameText("+{%_Prisma_Bonuses"),
+            "scaling": {
+                "func": "decay",
+                "x1": 10,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Bonus")
         }),
         new ArcadeBonusBase(55, <ArcadeBonusModel>{
-            "effect": "+{% Spelunking Amber",
-            "x1": 50,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Amber"
+            "effect": new GameText("+{%_Spelunking_Amber"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Amber")
         }),
         new ArcadeBonusBase(56, <ArcadeBonusModel>{
-            "effect": "+{% Spelunk XP multi",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% XP multi"
+            "effect": new GameText("+{%_Spelunk_XP_multi"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_XP_multi")
         }),
         new ArcadeBonusBase(57, <ArcadeBonusModel>{
-            "effect": "+{% Daily Coral",
-            "x1": 10,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Coral"
+            "effect": new GameText("+{%_Daily_Coral"),
+            "scaling": {
+                "func": "decay",
+                "x1": 10,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Coral")
         }),
         new ArcadeBonusBase(58, <ArcadeBonusModel>{
-            "effect": "+{% Palette Luck",
-            "x1": 50,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Luck"
+            "effect": new GameText("+{%_Palette_Luck"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Luck")
         }),
         new ArcadeBonusBase(59, <ArcadeBonusModel>{
-            "effect": "+{% Meritocracy Bonus",
-            "x1": 10,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Bonus"
+            "effect": new GameText("+{%_Meritocracy_Bonus"),
+            "scaling": {
+                "func": "decay",
+                "x1": 10,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Bonus")
         }),
         new ArcadeBonusBase(60, <ArcadeBonusModel>{
-            "effect": "+{% Class XP multi",
-            "x1": 50,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% XP multi"
+            "effect": new GameText("+{%_Class_XP_multi"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_XP_multi")
         }),
         new ArcadeBonusBase(61, <ArcadeBonusModel>{
-            "effect": "+{% Kruk Bubble LVs",
-            "x1": 40,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Bubble LV"
+            "effect": new GameText("+{%_Kruk_Bubble_LVs"),
+            "scaling": {
+                "func": "decay",
+                "x1": 40,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Bubble_LV")
         }),
         new ArcadeBonusBase(62, <ArcadeBonusModel>{
-            "effect": "+{% Minehead Currency",
-            "x1": 25,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Currency"
+            "effect": new GameText("+{%_Minehead_Currency"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Currency")
         }),
         new ArcadeBonusBase(63, <ArcadeBonusModel>{
-            "effect": "+{% Research XP",
-            "x1": 20,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% XP"
+            "effect": new GameText("+{%_Research_XP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 20,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_XP")
         }),
         new ArcadeBonusBase(64, <ArcadeBonusModel>{
-            "effect": "+{% Megacrop Chance",
-            "x1": 50,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Chance"
+            "effect": new GameText("+{%_Megacrop_Chance"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Chance")
         }),
         new ArcadeBonusBase(65, <ArcadeBonusModel>{
-            "effect": "+{% New Crown Chance",
-            "x1": 15,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Chance"
+            "effect": new GameText("+{%_New_Crown_Chance"),
+            "scaling": {
+                "func": "decay",
+                "x1": 15,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Chance")
         }),
         new ArcadeBonusBase(66, <ArcadeBonusModel>{
-            "effect": "+{% Artifact Find",
-            "x1": 60,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Chance"
+            "effect": new GameText("+{%_Artifact_Find"),
+            "scaling": {
+                "func": "decay",
+                "x1": 60,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Chance")
         }),
         new ArcadeBonusBase(67, <ArcadeBonusModel>{
-            "effect": "+{% Sushi Bucks",
-            "x1": 25,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Bucks"
+            "effect": new GameText("+{%_Sushi_Bucks"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Bucks")
         }),
         new ArcadeBonusBase(68, <ArcadeBonusModel>{
-            "effect": "+{% Fountain Speed",
-            "x1": 30,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Fill Spd"
+            "effect": new GameText("+{%_Fountain_Speed"),
+            "scaling": {
+                "func": "decay",
+                "x1": 30,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Fill_Spd")
         }),
         new ArcadeBonusBase(69, <ArcadeBonusModel>{
-            "effect": "+{% Cook Mastery EXP",
-            "x1": 100,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% EXP"
+            "effect": new GameText("+{%_Cook_Mastery_EXP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_EXP")
         }),
         new ArcadeBonusBase(70, <ArcadeBonusModel>{
-            "effect": "+{% Kingdom Resources",
-            "x1": 6,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Resources"
+            "effect": new GameText("+{%_Kingdom_Resources"),
+            "scaling": {
+                "func": "decay",
+                "x1": 6,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Resources")
         }),
         new ArcadeBonusBase(71, <ArcadeBonusModel>{
-            "effect": "+{% Marble Drop Rate",
-            "x1": 3,
-            "x2": 100,
-            "func": "decay",
-            "type": "%",
-            "lvlUpText": "+{% Marble DR"
+            "effect": new GameText("+{%_Marble_Drop_Rate"),
+            "scaling": {
+                "func": "decay",
+                "x1": 3,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Marble_DR")
         })    
 ]
 }

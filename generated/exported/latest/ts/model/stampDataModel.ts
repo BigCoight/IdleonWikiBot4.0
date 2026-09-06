@@ -1,10 +1,9 @@
 import { ComponentModel } from './componentModel';
+import { ScalingModel } from './scalingModel';
 
 export interface StampDataModel {
     effect: string,
-    function: string,
-    x1: number,
-    x2: number,
+    scaling?: ScalingModel,
     upgradeInterval: number,
     material: ComponentModel,
     startValue: number,

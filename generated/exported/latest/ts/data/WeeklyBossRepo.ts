@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { WeeklyBossModel } from '../model/weeklyBossModel';
 
 export class WeeklyBossBase { constructor(public index: number, public data: WeeklyBossModel) { } }
@@ -7,7 +8,7 @@ export class WeeklyBossBase { constructor(public index: number, public data: Wee
 export const initWeeklyBossRepo = () => {
     return [    
         new WeeklyBossBase(0, <WeeklyBossModel>{
-            "name": "Eclectic Lazlo",
+            "name": new GameText("Eclectic_Lazlo"),
             "taskIndices": [
                 2,
                 3,
@@ -20,7 +21,7 @@ export const initWeeklyBossRepo = () => {
             "xOffset": 0
         }),
         new WeeklyBossBase(1, <WeeklyBossModel>{
-            "name": "Decibop Box",
+            "name": new GameText("Decibop_Box"),
             "taskIndices": [
                 1,
                 21,
@@ -33,7 +34,7 @@ export const initWeeklyBossRepo = () => {
             "xOffset": -5
         }),
         new WeeklyBossBase(2, <WeeklyBossModel>{
-            "name": "Mutalius Cuboid",
+            "name": new GameText("Mutalius_Cuboid"),
             "taskIndices": [
                 5,
                 19,
@@ -46,7 +47,7 @@ export const initWeeklyBossRepo = () => {
             "xOffset": -15
         }),
         new WeeklyBossBase(3, <WeeklyBossModel>{
-            "name": "Jupiteye Major",
+            "name": new GameText("Jupiteye_Major"),
             "taskIndices": [
                 6,
                 24,
@@ -59,7 +60,7 @@ export const initWeeklyBossRepo = () => {
             "xOffset": -10
         }),
         new WeeklyBossBase(4, <WeeklyBossModel>{
-            "name": "The Nugenator",
+            "name": new GameText("The_Nugenator"),
             "taskIndices": [
                 17,
                 7,
@@ -72,7 +73,7 @@ export const initWeeklyBossRepo = () => {
             "xOffset": -5
         }),
         new WeeklyBossBase(5, <WeeklyBossModel>{
-            "name": "Fat Eggplonk",
+            "name": new GameText("Fat_Eggplonk"),
             "taskIndices": [
                 4,
                 18,
@@ -85,7 +86,7 @@ export const initWeeklyBossRepo = () => {
             "xOffset": -1
         }),
         new WeeklyBossBase(6, <WeeklyBossModel>{
-            "name": "Mollo Gomm",
+            "name": new GameText("Mollo_Gomm"),
             "taskIndices": [
                 0,
                 15,
@@ -98,7 +99,7 @@ export const initWeeklyBossRepo = () => {
             "xOffset": -11
         }),
         new WeeklyBossBase(7, <WeeklyBossModel>{
-            "name": "Unit T-31",
+            "name": new GameText("Unit_T-31"),
             "taskIndices": [
                 8,
                 9,
@@ -111,7 +112,7 @@ export const initWeeklyBossRepo = () => {
             "xOffset": -3
         }),
         new WeeklyBossBase(8, <WeeklyBossModel>{
-            "name": "SWR Containment",
+            "name": new GameText("SWR_Containment"),
             "taskIndices": [
                 7,
                 23,

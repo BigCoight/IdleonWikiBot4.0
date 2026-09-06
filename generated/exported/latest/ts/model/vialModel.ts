@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface VialModel {
     index: number,
-    name: string,
+    name: GameText,
     item: string,
     chance: number
 }

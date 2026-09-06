@@ -1,11 +1,12 @@
+import { GameText } from './gameText';
+import { ScalingModel } from './scalingModel';
+
 export interface GuildBonusModel {
-    name: string,
+    name: GameText,
     xPos: number,
     yPos: number,
-    bonus: string,
-    x1: number,
-    x2: number,
-    func: string,
+    bonus: GameText,
+    scaling?: ScalingModel,
     maxLevel: number,
     reqIndex: number,
     reqLevel: number,

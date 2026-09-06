@@ -1,6 +1,7 @@
 import { ComponentKindEnum } from '../enum/componentKindEnum';
 import { BuildingModel } from '../model/buildingModel';
 import { ComponentModel } from '../model/componentModel';
+import { GameText } from '../model/gameText';
 
 export class BuildingBase { constructor(public index: number, public data: BuildingModel) { } }
 
@@ -9,9 +10,9 @@ export class BuildingBase { constructor(public index: number, public data: Build
 export const initBuildingRepo = () => {
     return [    
         new BuildingBase(0, <BuildingModel>{
-            "name": "3D Printer",
-            "description": "Using the new Star Talent (on the 2nd tab of Star Talents), you can collect samples to start printing resources! @ Current Bonuses: @ $ Player Slots Unlocked",
-            "bonus": "",
+            "name": new GameText("3D_Printer"),
+            "description": new GameText("Using_the_new_Star_Talent_(on_the_2nd_tab_of_Star_Talents),_you_can_collect_samples_to_start_printing_resources!_"),
+            "bonus": new GameText("_$_Player_Slots_Unlocked"),
             "levelUpReq": [
                 {
                     "item": "Refinery1",
@@ -28,9 +29,9 @@ export const initBuildingRepo = () => {
             "misc": 10
         }),
         new BuildingBase(1, <BuildingModel>{
-            "name": "Talent Book Library",
-            "description": "Relive your youth by checking out books, and further relive your youth by never returning them! Instead, use them to boost your talent max levels. @ Current Bonuses: @ +{% Checkout Refresh Speed",
-            "bonus": "",
+            "name": new GameText("Talent_Book_Library"),
+            "description": new GameText("Relive_your_youth_by_checking_out_books,_and_further_relive_your_youth_by_never_returning_them!_Instead,_use_them_to_boost_your_talent_max_levels._"),
+            "bonus": new GameText("_+{%_Checkout_Refresh_Speed"),
             "levelUpReq": [
                 {
                     "item": "Refinery1",
@@ -47,9 +48,9 @@ export const initBuildingRepo = () => {
             "misc": 201
         }),
         new BuildingBase(2, <BuildingModel>{
-            "name": "Death Note",
-            "description": "Defeat TONS of monsters to boost your Multikill Rate for each world. Upgrading this tower also boosts your base Multikill Bonus in all worlds. @ Current Bonuses: @ +{% Multikill Bonus",
-            "bonus": "",
+            "name": new GameText("Death_Note"),
+            "description": new GameText("Defeat_TONS_of_monsters_to_boost_your_Multikill_Rate_for_each_world._Upgrading_this_tower_also_boosts_your_base_Multikill_Bonus_in_all_worlds._"),
+            "bonus": new GameText("_+{%_Multikill_Bonus"),
             "levelUpReq": [
                 {
                     "item": "Refinery2",
@@ -66,9 +67,9 @@ export const initBuildingRepo = () => {
             "misc": 51
         }),
         new BuildingBase(3, <BuildingModel>{
-            "name": "Salt Lick",
-            "description": "Spend refinery salts and other World 3 Resources in return for bonuses from the hungry blobulytes! @ Current Bonuses: @ $ Available Upgrades",
-            "bonus": "",
+            "name": new GameText("Salt_Lick"),
+            "description": new GameText("Spend_refinery_salts_and_other_World_3_Resources_in_return_for_bonuses_from_the_hungry_blobulytes!_"),
+            "bonus": new GameText("_$_Available_Upgrades"),
             "levelUpReq": [
                 {
                     "item": "Refinery2",
@@ -85,9 +86,9 @@ export const initBuildingRepo = () => {
             "misc": 10
         }),
         new BuildingBase(4, <BuildingModel>{
-            "name": "Chest Space",
-            "description": "Just gives more Storage Chest slots, straight up. I gotchu dawg, yeh. (Passive Upgrade) @ Current Bonuses: @ +2 Storage Chest Slots @ +{ more Storage Chest Slots",
-            "bonus": "",
+            "name": new GameText("Chest_Space"),
+            "description": new GameText("Just_gives_more_Storage_Chest_slots,_straight_up._I_gotchu_dawg,_yeh._(Passive_Upgrade)_"),
+            "bonus": new GameText("_+2_Storage_Chest_Slots_@_+{_more_Storage_Chest_Slots"),
             "levelUpReq": [
                 {
                     "item": "Refinery2",
@@ -104,9 +105,9 @@ export const initBuildingRepo = () => {
             "misc": 25
         }),
         new BuildingBase(5, <BuildingModel>{
-            "name": "Cost Cruncher",
-            "description": "Reduces the resource costs of upgrading buildings. Doesn't affect 'building' phase cost (Passive Upgrade) @ Current Bonuses: @ -10% Resource Cost @ -{% more Resource Cost",
-            "bonus": "",
+            "name": new GameText("Cost_Cruncher"),
+            "description": new GameText("Reduces_the_resource_costs_of_upgrading_buildings._Doesn't_affect_'building'_phase_cost_(Passive_Upgrade)_"),
+            "bonus": new GameText("_-10%_Resource_Cost_@_-{%_more_Resource_Cost"),
             "levelUpReq": [
                 {
                     "item": "Refinery3",
@@ -123,9 +124,9 @@ export const initBuildingRepo = () => {
             "misc": 60
         }),
         new BuildingBase(6, <BuildingModel>{
-            "name": "Trapper Drone",
-            "description": "Remotely deploy AND collect traps to and from any discovered critter location! Collect-all is based on Hunter's Eagle Eye Talent. @ Current Bonuses: @ +{% Extra critters from all traps",
-            "bonus": "",
+            "name": new GameText("Trapper_Drone"),
+            "description": new GameText("Remotely_deploy_AND_collect_traps_to_and_from_any_discovered_critter_location!_Collect-all_is_based_on_Hunter's_Eagle_Eye_Talent._"),
+            "bonus": new GameText("_+{%_Extra_critters_from_all_traps"),
             "levelUpReq": [
                 {
                     "item": "Refinery3",
@@ -142,9 +143,9 @@ export const initBuildingRepo = () => {
             "misc": 50
         }),
         new BuildingBase(7, <BuildingModel>{
-            "name": "Automation Arm",
-            "description": "Automate some of the more tedious actions with the flip of a switch! Let the robots do the dirty work! @ Current Bonuses: @ +{ Automated System, controlled via @ the Robotic Arm.",
-            "bonus": "",
+            "name": new GameText("Automation_Arm"),
+            "description": new GameText("Automate_some_of_the_more_tedious_actions_with_the_flip_of_a_switch!_Let_the_robots_do_the_dirty_work!_"),
+            "bonus": new GameText("_+{_Automated_System,_controlled_via_@_the_Robotic_Arm."),
             "levelUpReq": [
                 {
                     "item": "Refinery3",
@@ -161,9 +162,9 @@ export const initBuildingRepo = () => {
             "misc": 5
         }),
         new BuildingBase(8, <BuildingModel>{
-            "name": "Atom Collider",
-            "description": "Accelerate enough material to high speeds, and you can create the first physical atoms in this pixellated world! @ Current Bonuses: @ Upgrade costs for atoms are {% cheaper (Increases every 10 lvs).",
-            "bonus": "",
+            "name": new GameText("Atom_Collider"),
+            "description": new GameText("Accelerate_enough_material_to_high_speeds,_and_you_can_create_the_first_physical_atoms_in_this_pixellated_world!_"),
+            "bonus": new GameText("_Upgrade_costs_for_atoms_are_{%_cheaper_(Increases_every_10_lvs)."),
             "levelUpReq": [
                 {
                     "item": "Refinery6",
@@ -180,9 +181,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(9, <BuildingModel>{
-            "name": "Pulse Mage",
-            "description": "Zaps a single nearby monster. @ Has fast speed, and low damage. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Pulse_Mage"),
+            "description": new GameText("Zaps_a_single_nearby_monster._@_Has_fast_speed,_and_low_damage._"),
+            "bonus": new GameText("_+{%_Damage_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery1",
@@ -199,9 +200,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(10, <BuildingModel>{
-            "name": "Fireball Lobber",
-            "description": "Lobs exploding fireballs. @ Has medium speed, and medium damage. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Fireball_Lobber"),
+            "description": new GameText("Lobs_exploding_fireballs._@_Has_medium_speed,_and_medium_damage._"),
+            "bonus": new GameText("_+{%_Damage_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery1",
@@ -218,9 +219,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(11, <BuildingModel>{
-            "name": "Boulder Roller",
-            "description": "Rolls a boulder forward. @ Has slow speed, and medium damage, but reliably hits multiple enemies. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Boulder_Roller"),
+            "description": new GameText("Rolls_a_boulder_forward._@_Has_slow_speed,_and_medium_damage,_but_reliably_hits_multiple_enemies._"),
+            "bonus": new GameText("_+{%_Damage_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery2",
@@ -237,9 +238,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(12, <BuildingModel>{
-            "name": "Frozone Malone",
-            "description": "Casts a wave of freezing snow. @ Has slow speed, but can stack it's effect with other Freeze Towers. @ Current Bonuses: @ +{% Range @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Frozone_Malone"),
+            "description": new GameText("Casts_a_wave_of_freezing_snow._@_Has_slow_speed,_but_can_stack_it's_effect_with_other_Freeze_Towers._"),
+            "bonus": new GameText("_+{%_Range_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery2",
@@ -256,9 +257,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(13, <BuildingModel>{
-            "name": "Stormcaller",
-            "description": "Smites enemies with lightning @ Has super slow speed, but high damage. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Stormcaller"),
+            "description": new GameText("Smites_enemies_with_lightning_@_Has_super_slow_speed,_but_high_damage._"),
+            "bonus": new GameText("_+{%_Damage_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery3",
@@ -275,9 +276,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(14, <BuildingModel>{
-            "name": "Party Starter",
-            "description": "Confetti! @ Has no function other than its Trait Boosts. @ Current Bonuses: @ +{% Range @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Party_Starter"),
+            "description": new GameText("Confetti!_@_Has_no_function_other_than_its_Trait_Boosts._"),
+            "bonus": new GameText("_+{%_Range_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery3",
@@ -294,9 +295,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(15, <BuildingModel>{
-            "name": "Kraken Cosplayer",
-            "description": "Summons eyeball defenders. @ Has slow speed, and just keeps monsters away. @ Current Bonuses: @ +{% Spawn Rate @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Kraken_Cosplayer"),
+            "description": new GameText("Summons_eyeball_defenders._@_Has_slow_speed,_and_just_keeps_monsters_away._"),
+            "bonus": new GameText("_+{%_Spawn_Rate_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery4",
@@ -313,9 +314,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(16, <BuildingModel>{
-            "name": "Poisonic Elder",
-            "description": "Poisons enemies. @ Has slow speed, but great AoE for hitting large crowds of mobs. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Poisonic_Elder"),
+            "description": new GameText("Poisons_enemies._@_Has_slow_speed,_but_great_AoE_for_hitting_large_crowds_of_mobs._"),
+            "bonus": new GameText("_+{%_Damage_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery5",
@@ -332,9 +333,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(17, <BuildingModel>{
-            "name": "Voidinator",
-            "description": "Casts a wave of null and void, removing enemy colours. @ Current Bonuses: @ +{% Range @ +}% Lower Upgrade Costs in Worship",
-            "bonus": "",
+            "name": new GameText("Voidinator"),
+            "description": new GameText("Casts_a_wave_of_null_and_void,_removing_enemy_colours._"),
+            "bonus": new GameText("_+{%_Range_@_+}%_Lower_Upgrade_Costs_in_Worship"),
             "levelUpReq": [
                 {
                     "item": "Refinery6",
@@ -351,9 +352,9 @@ export const initBuildingRepo = () => {
             "misc": 130
         }),
         new BuildingBase(18, <BuildingModel>{
-            "name": "Woodular Shrine",
-            "description": "This shrine increases the Total Damage of all characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Woodular_Shrine"),
+            "description": new GameText("This_shrine_increases_the_Total_Damage_of_all_characters_on_the_same_map._Level_it_up_by_claiming_AFK_Gains_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery1",
@@ -370,9 +371,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(19, <BuildingModel>{
-            "name": "Isaccian Shrine",
-            "description": "This shrine increases the Max HP and Total Defence of characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Isaccian_Shrine"),
+            "description": new GameText("This_shrine_increases_the_Max_HP_and_Total_Defence_of_characters_on_the_same_map._Level_it_up_by_claiming_AFK_Gains_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery1",
@@ -389,9 +390,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(20, <BuildingModel>{
-            "name": "Crystal Shrine",
-            "description": "This shrine increases Shrine Level Up Rate for all other shrines on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Crystal_Shrine"),
+            "description": new GameText("This_shrine_increases_Shrine_Level_Up_Rate_for_all_other_shrines_on_the_same_map._Level_it_up_by_claiming_AFK_Gains_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery2",
@@ -408,9 +409,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(21, <BuildingModel>{
-            "name": "Pantheon Shrine",
-            "description": "This shrine increases the Carry Capacity of all characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Pantheon_Shrine"),
+            "description": new GameText("This_shrine_increases_the_Carry_Capacity_of_all_characters_on_the_same_map._Level_it_up_by_claiming_AFK_Gains_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery2",
@@ -427,9 +428,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(22, <BuildingModel>{
-            "name": "Clover Shrine",
-            "description": "This shrine increases the Drop Rate of all characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Clover_Shrine"),
+            "description": new GameText("This_shrine_increases_the_Drop_Rate_of_all_characters_on_the_same_map._Level_it_up_by_claiming_AFK_Gains_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery3",
@@ -446,9 +447,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(23, <BuildingModel>{
-            "name": "Summereading Shrine",
-            "description": "This shrine increases all EXP gain for all characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Summereading_Shrine"),
+            "description": new GameText("This_shrine_increases_all_EXP_gain_for_all_characters_on_the_same_map._Level_it_up_by_claiming_AFK_Gains_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery3",
@@ -465,9 +466,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(24, <BuildingModel>{
-            "name": "Crescent Shrine",
-            "description": "This shrine increases Crystal and Giant Spawn chance, and Active EXP gain, of all characters on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Crescent_Shrine"),
+            "description": new GameText("This_shrine_increases_Crystal_and_Giant_Spawn_chance,_and_Active_EXP_gain,_of_all_characters_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery4",
@@ -484,9 +485,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(25, <BuildingModel>{
-            "name": "Undead Shrine",
-            "description": "This shrine increases the Respawn rate of all monsters on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Undead_Shrine"),
+            "description": new GameText("This_shrine_increases_the_Respawn_rate_of_all_monsters_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery5",
@@ -503,9 +504,9 @@ export const initBuildingRepo = () => {
             "misc": 200
         }),
         new BuildingBase(26, <BuildingModel>{
-            "name": "Primordial Shrine",
-            "description": "This shrine increases the AFK Gain Rate of all characters on the same map. @ Current Bonuses: @ +{% Level Up Rate",
-            "bonus": "",
+            "name": new GameText("Primordial_Shrine"),
+            "description": new GameText("This_shrine_increases_the_AFK_Gain_Rate_of_all_characters_on_the_same_map._"),
+            "bonus": new GameText("_+{%_Level_Up_Rate"),
             "levelUpReq": [
                 {
                     "item": "Refinery6",

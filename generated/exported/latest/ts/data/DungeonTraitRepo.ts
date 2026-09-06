@@ -1,4 +1,5 @@
 import { DungeonTraitSetModel } from '../model/dungeonTraitSetModel';
+import { GameText } from '../model/gameText';
 
 export class DungeonTraitSetBase { constructor(public index: number, public data: DungeonTraitSetModel) { } }
 
@@ -10,82 +11,82 @@ export const initDungeonTraitRepo = () => {
             "name": "Beginner Traits",
             "rank": 5,
             "traits": [
-                "+5 Max HP",
-                "+3 Base Damage",
-                "+5 Max MP"
+                new GameText("+5_Max_HP"),
+                new GameText("+3_Base_Damage"),
+                new GameText("+5_Max_MP")
             ]
         }),
         new DungeonTraitSetBase(1, <DungeonTraitSetModel>{
             "name": "Kinda Cool Traits",
             "rank": 10,
             "traits": [
-                "Start each dungeon run with 2 grey RNG items",
-                "Start each dungeon run with 1 green RNG item",
-                "50% to start each dungeon run with 1 blue RNG item"
+                new GameText("Start_each_dungeon_run_with_2_grey_RNG_items"),
+                new GameText("Start_each_dungeon_run_with_1_green_RNG_item"),
+                new GameText("50%_to_start_each_dungeon_run_with_1_blue_RNG_item")
             ]
         }),
         new DungeonTraitSetBase(2, <DungeonTraitSetModel>{
             "name": "Strategery Traits",
             "rank": 15,
             "traits": [
-                "Each grey RNG item also gives +1% drop chance",
-                "Each green RNG items also gives +1 base dmg",
-                "Each Blue RNG item also gives +3 base mana",
-                "Each purple RNG item also gives +5 base dmg"
+                new GameText("Each_grey_RNG_item_also_gives_+1%_drop_chance"),
+                new GameText("Each_green_RNG_items_also_gives_+1_base_dmg"),
+                new GameText("Each_Blue_RNG_item_also_gives_+3_base_mana"),
+                new GameText("Each_purple_RNG_item_also_gives_+5_base_dmg")
             ]
         }),
         new DungeonTraitSetBase(3, <DungeonTraitSetModel>{
             "name": "Da Cred Traits",
             "rank": 20,
             "traits": [
-                "Dungeon Credits drop +30% more often from mobs and bosses",
-                "Dungeon Flurbos, the pink ones, drop +30% more often from mobs and bosses"
+                new GameText("Dungeon_Credits_drop_+30%_more_often_from_mobs_and_bosses"),
+                new GameText("Dungeon_Flurbos,_the_pink_ones,_drop_+30%_more_often_from_mobs_and_bosses")
             ]
         }),
         new DungeonTraitSetBase(4, <DungeonTraitSetModel>{
             "name": "Drop Drip Traits",
             "rank": 25,
             "traits": [
-                "Enhancers drop from mobs instead of equipment 25% more often",
-                "Equipment drop from mobs instead of enhancers 25% more often",
-                "Weapons drop instead of armor ~ jewelry 25% more often",
-                "Armor ~ jewelry drop instead of weapons 25% more often"
+                new GameText("Enhancers_drop_from_mobs_instead_of_equipment_25%_more_often"),
+                new GameText("Equipment_drop_from_mobs_instead_of_enhancers_25%_more_often"),
+                new GameText("Weapons_drop_instead_of_armor_~_jewelry_25%_more_often"),
+                new GameText("Armor_~_jewelry_drop_instead_of_weapons_25%_more_often")
             ]
         }),
         new DungeonTraitSetBase(5, <DungeonTraitSetModel>{
             "name": "Cash Money Traits",
             "rank": 30,
             "traits": [
-                "Shop prices of Equipment scales up 30% slower",
-                "Shop prices of enhancers scales up 40% slower",
-                "Shop prices of RNG items scale up 15% slower"
+                new GameText("Shop_prices_of_Equipment_scales_up_30%_slower"),
+                new GameText("Shop_prices_of_enhancers_scales_up_40%_slower"),
+                new GameText("Shop_prices_of_RNG_items_scale_up_15%_slower")
             ]
         }),
         new DungeonTraitSetBase(6, <DungeonTraitSetModel>{
             "name": "ChOiIiCe Traits",
             "rank": 35,
             "traits": [
-                "RNG items from shops sometimes have +1 choices",
-                "RNG items from anywhere but shops sometimes have +1 choices",
-                "Higher rarity RNG items, aka green or better, are 25% more likely"
+                new GameText("RNG_items_from_shops_sometimes_have_+1_choices"),
+                new GameText("RNG_items_from_anywhere_but_shops_sometimes_have_+1_choices"),
+                new GameText("Higher_rarity_RNG_items,_aka_green_or_better,_are_25%_more_likely")
             ]
         }),
         new DungeonTraitSetBase(7, <DungeonTraitSetModel>{
             "name": "Royale Traits",
             "rank": 40,
             "traits": [
-                "100% chance to start each dungeon with 1 purple RNG item of 4 choices.",
-                "Start each dungeon with 2 green, 2 grey, and 2 blue RNG item"
+                new GameText("100%_chance_to_start_each_dungeon_with_1_purple_RNG_item_of_4_choices."),
+                new GameText("Start_each_dungeon_with_2_green,_2_grey,_and_2_blue_RNG_item")
             ]
         }),
         new DungeonTraitSetBase(8, <DungeonTraitSetModel>{
             "name": "Endothelium Traits",
             "rank": 50,
             "traits": [
-                "Max HP is 2, mobs deal 1 dmg, but you start with 5 Blue RNG items.",
-                "Buying RNG items from shop gives 2 instead of 1, but only 40% of the time.",
-                "Max MP is 1. Also +150% basic attack spd and start with 1 purple RNG item of 4 choices",
-                "Each RNG item gives +1% Dungeon Credits (Other Endothelium Traits give this bonus too!)"
+                new GameText("Max_HP_is_2,_mobs_deal_1_dmg,_but_you_start_with_5_Blue_RNG_items."),
+                new GameText("Buying_RNG_items_from_shop_gives_2_instead_of_1,_but_only_40%_of_the_time."),
+                new GameText("Max_MP_is_1._Also_+150%_basic_attack_spd_and_start_with_1_purple_RNG_item_of_4_choices"),
+                new GameText("Each_RNG_item_gives_+1%_Dungeon_Credits_(Other_Endothelium_Traits_give_this_bonus_too!)")
             ]
         })    
 ]

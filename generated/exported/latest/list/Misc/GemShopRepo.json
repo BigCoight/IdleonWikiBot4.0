@@ -8,7 +8,9 @@
     "maxPurchases": 8,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 1
   },
   {
     "item": "GemP40",
@@ -19,7 +21,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 2
   },
   {
     "item": "GemP41",
@@ -30,7 +34,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 15,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 3
   },
   {
     "item": "Blank",
@@ -41,7 +47,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 4
   },
   {
     "item": "GemP42",
@@ -52,7 +60,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 15,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 5
   },
   {
     "item": "GemP43",
@@ -63,7 +73,9 @@
     "maxPurchases": 60,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 6
   },
   {
     "item": "Blank",
@@ -74,7 +86,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 7
   },
   {
     "item": "Blank",
@@ -85,7 +99,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Hats"
+    "tab": "Oddities",
+    "section": "Caverns",
+    "slot": 8
   },
   {
     "item": "Quest72",
@@ -96,7 +112,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 1
   },
   {
     "item": "Quest73",
@@ -107,7 +125,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 2
   },
   {
     "item": "GemP30",
@@ -118,7 +138,9 @@
     "maxPurchases": 6,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 3
   },
   {
     "item": "Quest81",
@@ -129,7 +151,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 4
   },
   {
     "item": "Quest82",
@@ -140,7 +164,9 @@
     "maxPurchases": 9,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 5
   },
   {
     "item": "Quest108",
@@ -151,7 +177,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 6
   },
   {
     "item": "Blank",
@@ -162,7 +190,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 7
   },
   {
     "item": "Blank",
@@ -173,7 +203,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Chat Rings"
+    "tab": "Oddities",
+    "section": "Time Skips",
+    "slot": 8
   },
   {
     "item": "StonePremSTR",
@@ -184,7 +216,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 1
   },
   {
     "item": "StonePremAGI",
@@ -195,7 +229,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 2
   },
   {
     "item": "StonePremWIS",
@@ -206,7 +242,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 3
   },
   {
     "item": "StonePremLUK",
@@ -217,7 +255,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 4
   },
   {
     "item": "Blank",
@@ -228,7 +268,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 5
   },
   {
     "item": "Ht",
@@ -239,7 +281,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 6
   },
   {
     "item": "StonePremStatswap",
@@ -250,7 +294,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 7
   },
   {
     "item": "StonePremRestore",
@@ -261,7 +307,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Premium Stones",
+    "slot": 8
   },
   {
     "item": "EquipmentHats1",
@@ -272,7 +320,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 1
   },
   {
     "item": "EquipmentHats1",
@@ -283,7 +333,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 2
   },
   {
     "item": "EquipmentHats1",
@@ -294,7 +346,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 3
   },
   {
     "item": "EquipmentHats1",
@@ -305,7 +359,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 4
   },
   {
     "item": "EquipmentHats1",
@@ -316,7 +372,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 5
   },
   {
     "item": "EquipmentHats1",
@@ -327,7 +385,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 6
   },
   {
     "item": "EquipmentHats1",
@@ -338,7 +398,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 7
   },
   {
     "item": "EquipmentHats1",
@@ -349,7 +411,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 8
   },
   {
     "item": "EquipmentHats1",
@@ -360,7 +424,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 1
   },
   {
     "item": "EquipmentHats1",
@@ -371,7 +437,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 2
   },
   {
     "item": "EquipmentHats1",
@@ -382,7 +450,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 3
   },
   {
     "item": "EquipmentHats1",
@@ -393,7 +463,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 4
   },
   {
     "item": "EquipmentHats1",
@@ -404,7 +476,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 5
   },
   {
     "item": "EquipmentHats1",
@@ -415,7 +489,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 6
   },
   {
     "item": "EquipmentHats1",
@@ -426,7 +502,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 7
   },
   {
     "item": "EquipmentHats1",
@@ -437,7 +515,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "",
+    "slot": 8
   },
   {
     "item": "EquipmentRingsChat1",
@@ -448,7 +528,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 1
   },
   {
     "item": "EquipmentRingsChat2",
@@ -459,7 +541,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 2
   },
   {
     "item": "EquipmentRingsChat4",
@@ -470,7 +554,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 3
   },
   {
     "item": "EquipmentRingsChat5",
@@ -481,7 +567,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 4
   },
   {
     "item": "EquipmentRingsChat6",
@@ -492,7 +580,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 5
   },
   {
     "item": "EquipmentRingsChat3",
@@ -503,7 +593,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 6
   },
   {
     "item": "EquipmentRingsChat9",
@@ -514,7 +606,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 7
   },
   {
     "item": "Blank",
@@ -525,7 +619,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": ""
+    "tab": "Oddities",
+    "section": "Chat Rings",
+    "slot": 8
   },
   {
     "item": "Timecandy1",
@@ -536,7 +632,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 1
   },
   {
     "item": "Timecandy2",
@@ -547,7 +645,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 2
   },
   {
     "item": "Timecandy3",
@@ -558,7 +658,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 3
   },
   {
     "item": "Timecandy4",
@@ -569,7 +671,9 @@
     "maxPurchases": 4,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 4
   },
   {
     "item": "Blank",
@@ -580,7 +684,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 5
   },
   {
     "item": "Blank",
@@ -591,7 +697,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 6
   },
   {
     "item": "Blank",
@@ -602,7 +710,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 7
   },
   {
     "item": "Blank",
@@ -613,7 +723,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Time Candy"
+    "tab": "Usables",
+    "section": "Time Candy",
+    "slot": 8
   },
   {
     "item": "InvBag21",
@@ -624,7 +736,9 @@
     "maxPurchases": 6,
     "quantity": 1,
     "costIncrement": 25,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 1
   },
   {
     "item": "InvStorage31",
@@ -635,7 +749,9 @@
     "maxPurchases": 12,
     "quantity": 1,
     "costIncrement": 25,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 2
   },
   {
     "item": "GemP2",
@@ -646,7 +762,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 25,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 3
   },
   {
     "item": "GemP8",
@@ -657,7 +775,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 300,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 4
   },
   {
     "item": "Blank",
@@ -668,7 +788,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 5
   },
   {
     "item": "InvStorage99",
@@ -679,7 +801,9 @@
     "maxPurchases": 10,
     "quantity": 1,
     "costIncrement": 12,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 6
   },
   {
     "item": "GemQ9",
@@ -690,7 +814,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 160,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 7
   },
   {
     "item": "Blank",
@@ -701,7 +827,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Inventory & Storage"
+    "tab": "Usables",
+    "section": "Inventory & Storage",
+    "slot": 8
   },
   {
     "item": "Pdaily0",
@@ -712,7 +840,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 1
   },
   {
     "item": "Pdaily1",
@@ -723,7 +853,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 50,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 2
   },
   {
     "item": "ResetCompleted",
@@ -734,7 +866,9 @@
     "maxPurchases": 10,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 3
   },
   {
     "item": "ResetCompletedS",
@@ -745,7 +879,9 @@
     "maxPurchases": 3,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 4
   },
   {
     "item": "ClassSwap",
@@ -756,7 +892,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 250,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 5
   },
   {
     "item": "ResetBox",
@@ -767,7 +905,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 6
   },
   {
     "item": "Blank",
@@ -778,7 +918,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 7
   },
   {
     "item": "ClassSwapC",
@@ -789,7 +931,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Dailies N' Resets"
+    "tab": "Usables",
+    "section": "Dailies N' Resets",
+    "slot": 8
   },
   {
     "item": "CardPack1",
@@ -800,7 +944,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 1
   },
   {
     "item": "CardPack2",
@@ -811,7 +957,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 2
   },
   {
     "item": "CardPack3",
@@ -822,7 +970,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 3
   },
   {
     "item": "CardPack5",
@@ -833,7 +983,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 4
   },
   {
     "item": "GemP3",
@@ -844,7 +996,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 5
   },
   {
     "item": "GemQ17",
@@ -855,7 +1009,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 6
   },
   {
     "item": "CardPack6",
@@ -866,7 +1022,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 7
   },
   {
     "item": "CardPack7",
@@ -877,7 +1035,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Cards"
+    "tab": "Usables",
+    "section": "Cards",
+    "slot": 8
   },
   {
     "item": "GemP11",
@@ -888,7 +1048,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 1
   },
   {
     "item": "GemP12",
@@ -899,7 +1061,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 2
   },
   {
     "item": "GemP13",
@@ -910,7 +1074,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 3
   },
   {
     "item": "Blank",
@@ -921,7 +1087,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 4
   },
   {
     "item": "GemP15",
@@ -932,7 +1100,9 @@
     "maxPurchases": 11,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 5
   },
   {
     "item": "EquipmentKeychain0",
@@ -943,7 +1113,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 6
   },
   {
     "item": "EquipmentKeychain8",
@@ -954,7 +1126,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 7
   },
   {
     "item": "EquipmentKeychain17",
@@ -965,7 +1139,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Goods & Services"
+    "tab": "Usables",
+    "section": "Goods & Services",
+    "slot": 8
   },
   {
     "item": "EquipmentHats140",
@@ -976,7 +1152,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 1
   },
   {
     "item": "Timecandy9",
@@ -987,7 +1165,9 @@
     "maxPurchases": 20,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 2
   },
   {
     "item": "EquipmentRings37",
@@ -998,7 +1178,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 3
   },
   {
     "item": "RibbonBig16",
@@ -1009,7 +1191,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 4
   },
   {
     "item": "GemQ18",
@@ -1020,7 +1204,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 5
   },
   {
     "item": "GemQ19",
@@ -1031,7 +1217,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 6
   },
   {
     "item": "GemP39",
@@ -1042,7 +1230,9 @@
     "maxPurchases": 1,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 7
   },
   {
     "item": "Blank",
@@ -1053,7 +1243,9 @@
     "maxPurchases": 2,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Limited Specials"
+    "tab": "Usables",
+    "section": "Limited Specials",
+    "slot": 8
   },
   {
     "item": "GemP1",
@@ -1064,7 +1256,9 @@
     "maxPurchases": 1,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 1
   },
   {
     "item": "GemP4",
@@ -1075,7 +1269,9 @@
     "maxPurchases": 16,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 2
   },
   {
     "item": "GemP6",
@@ -1086,7 +1282,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 3
   },
   {
     "item": "GemP7",
@@ -1097,7 +1295,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 4
   },
   {
     "item": "GemP5",
@@ -1108,7 +1308,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 5
   },
   {
     "item": "GemP9",
@@ -1119,7 +1321,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 6
   },
   {
     "item": "GemP10",
@@ -1130,7 +1334,9 @@
     "maxPurchases": 100000,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 7
   },
   {
     "item": "GemP17",
@@ -1141,7 +1347,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "Premium Stones"
+    "tab": "Bonuses",
+    "section": "World 1&2",
+    "slot": 8
   },
   {
     "item": "GemQ1",
@@ -1152,7 +1360,9 @@
     "maxPurchases": 1,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 1
   },
   {
     "item": "GemQ2",
@@ -1163,7 +1373,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 2
   },
   {
     "item": "GemQ3",
@@ -1174,7 +1386,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 75,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 3
   },
   {
     "item": "GemQ4",
@@ -1185,7 +1399,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 75,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 4
   },
   {
     "item": "GemQ5",
@@ -1196,7 +1412,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 125,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 5
   },
   {
     "item": "GemQ6",
@@ -1207,7 +1425,9 @@
     "maxPurchases": 20,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 6
   },
   {
     "item": "GemQ7",
@@ -1218,7 +1438,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 100,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 7
   },
   {
     "item": "GemQ8",
@@ -1229,7 +1451,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 75,
-    "section": "World 1&2"
+    "tab": "Bonuses",
+    "section": "World 3",
+    "slot": 8
   },
   {
     "item": "GemQ10",
@@ -1240,7 +1464,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 50,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 1
   },
   {
     "item": "GemQ11",
@@ -1251,7 +1477,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 2
   },
   {
     "item": "GemQ12",
@@ -1262,7 +1490,9 @@
     "maxPurchases": 7,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 3
   },
   {
     "item": "GemQ13",
@@ -1273,7 +1503,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 4
   },
   {
     "item": "GemQ14",
@@ -1284,7 +1516,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 65,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 5
   },
   {
     "item": "GemQ15",
@@ -1295,7 +1529,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 55,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 6
   },
   {
     "item": "GemQ16",
@@ -1306,7 +1542,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 45,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 7
   },
   {
     "item": "GemP56",
@@ -1317,7 +1555,9 @@
     "maxPurchases": 100000,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 3"
+    "tab": "Bonuses",
+    "section": "World 4",
+    "slot": 8
   },
   {
     "item": "GemP20",
@@ -1328,7 +1568,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 1
   },
   {
     "item": "GemP53",
@@ -1339,7 +1581,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 10,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 2
   },
   {
     "item": "GemP21",
@@ -1350,7 +1594,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 30,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 3
   },
   {
     "item": "GemP26",
@@ -1361,7 +1607,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 4
   },
   {
     "item": "GemP22",
@@ -1372,7 +1620,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 50,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 5
   },
   {
     "item": "GemP23",
@@ -1383,7 +1633,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 25,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 6
   },
   {
     "item": "GemP24",
@@ -1394,7 +1646,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 7
   },
   {
     "item": "GemP57",
@@ -1405,7 +1659,9 @@
     "maxPurchases": 1,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 4"
+    "tab": "Bonuses",
+    "section": "World 5",
+    "slot": 8
   },
   {
     "item": "GemP27",
@@ -1416,7 +1672,9 @@
     "maxPurchases": 12,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 1
   },
   {
     "item": "GemP28",
@@ -1427,7 +1685,9 @@
     "maxPurchases": 2,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 2
   },
   {
     "item": "GemP29",
@@ -1438,7 +1698,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 10,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 3
   },
   {
     "item": "GemP54",
@@ -1449,7 +1711,9 @@
     "maxPurchases": 7,
     "quantity": 0,
     "costIncrement": 20,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 4
   },
   {
     "item": "GemP31",
@@ -1460,7 +1724,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 50,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 5
   },
   {
     "item": "GemP32",
@@ -1471,7 +1737,9 @@
     "maxPurchases": 15,
     "quantity": 0,
     "costIncrement": 9,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 6
   },
   {
     "item": "GemP55",
@@ -1482,7 +1750,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 20,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 7
   },
   {
     "item": "Blank",
@@ -1493,7 +1763,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "World 5"
+    "tab": "Bonuses",
+    "section": "World 6",
+    "slot": 8
   },
   {
     "item": "GemP48",
@@ -1504,7 +1776,9 @@
     "maxPurchases": 6,
     "quantity": 0,
     "costIncrement": 20,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 1
   },
   {
     "item": "GemP49",
@@ -1515,7 +1789,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 15,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 2
   },
   {
     "item": "GemP50",
@@ -1526,7 +1802,9 @@
     "maxPurchases": 5,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 3
   },
   {
     "item": "GemP51",
@@ -1537,7 +1815,9 @@
     "maxPurchases": 4,
     "quantity": 0,
     "costIncrement": 40,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 4
   },
   {
     "item": "GemP52",
@@ -1548,7 +1828,9 @@
     "maxPurchases": 8,
     "quantity": 0,
     "costIncrement": 0,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 5
   },
   {
     "item": "Quest116",
@@ -1559,7 +1841,9 @@
     "maxPurchases": 10,
     "quantity": 0,
     "costIncrement": 30,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 6
   },
   {
     "item": "Blank",
@@ -1570,7 +1854,9 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 7
   },
   {
     "item": "Blank",
@@ -1581,6 +1867,8 @@
     "maxPurchases": 1,
     "quantity": 1,
     "costIncrement": 0,
-    "section": "World 6"
+    "tab": "Bonuses",
+    "section": "World 7",
+    "slot": 8
   }
 ]

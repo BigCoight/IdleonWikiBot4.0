@@ -1,7 +1,9 @@
+import { GameText } from './gameText';
+
 export interface FlurboShopModel {
-    intId: string,
+    intId: GameText,
     cost: number,
     noPurchases: number,
-    displayName: string,
-    description: string
+    displayName: GameText,
+    description: GameText
 }

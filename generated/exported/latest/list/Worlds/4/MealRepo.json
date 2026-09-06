@@ -529,7 +529,7 @@
   },
   {
     "name": "Nyanborgir",
-    "cookingReq": 50000000000000000,
+    "cookingReq": 5e+16,
     "bonusQty": 9,
     "bonusText": "+{% Crop Evo Chance",
     "description": "It's the greatest meal ever! Bonus DOUBLES at Summoning Lv 50, Triples at 100, etc",
@@ -537,7 +537,7 @@
   },
   {
     "name": "Tempura Shrimp",
-    "cookingReq": 25000000000000002205340351326605660175466496,
+    "cookingReq": 2.5e+43,
     "bonusQty": 0.07,
     "bonusText": "+{% Spelunking EXP",
     "description": "Ah yes, the Chicken Wings of the sea... Shrimply delicious.",
@@ -545,7 +545,7 @@
   },
   {
     "name": "Woahtermelon",
-    "cookingReq": 4999999999999999732451384737740896598436207394816,
+    "cookingReq": 5e+48,
     "bonusQty": 0.03,
     "bonusText": "+{% lower Spelunk costs",
     "description": "IMPORTANT, this bonus DOUBLES once your first character reaches Lv 50 Spelunking!",
@@ -553,7 +553,7 @@
   },
   {
     "name": "Cookies",
-    "cookingReq": 888880000000000067985651662970679679001260516284825600,
+    "cookingReq": 8.8888e+53,
     "bonusQty": 0.3,
     "bonusText": "+{% Spelunking POW",
     "description": "They're pipin' hot, fresh outta the oven... wait, what oven?",
@@ -561,7 +561,7 @@
   },
   {
     "name": "Singing Seed",
-    "cookingReq": 99999999999999997168788049560464200849936328366177157906432,
+    "cookingReq": 1e+59,
     "bonusQty": 0.2,
     "bonusText": "+{% Amber from Spelunking",
     "description": "You're asking me will my love grow? Pistachioooooh ohhh, Pishaaaaaaachio!!!",
@@ -569,7 +569,7 @@
   },
   {
     "name": "Tasty Treat",
-    "cookingReq": 9999999999999999493871352970740188669636450110134100730839040,
+    "cookingReq": 1e+61,
     "bonusQty": 0.01,
     "bonusText": "+{% Polymer Refinery Spd",
     "description": "Hey look! It's... wait, where's this from? I know I recognize it from somewhere...",
@@ -577,7 +577,7 @@
   },
   {
     "name": "Giga Chip",
-    "cookingReq": 10000000000000000213204190094543968723012578712679649467743338496,
+    "cookingReq": 1e+64,
     "bonusQty": 0.01,
     "bonusText": "+{% Research EXP",
     "description": "People always say 'That's Not Yo chip' for some reason... This is YES yo chip!",
@@ -585,7 +585,7 @@
   },
   {
     "name": "Divorce Cake",
-    "cookingReq": 999999999999999945322333868247445125709646570021247924665841614848,
+    "cookingReq": 1e+66,
     "bonusQty": 0.02,
     "bonusText": "+{% Mine Currency gain",
     "description": "Mine Currency is used in Mr. Minehead's Depth Charge shop in World 7!",

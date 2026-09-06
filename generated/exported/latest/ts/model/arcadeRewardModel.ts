@@ -1,6 +1,8 @@
+import { GameText } from './gameText';
+
 export interface ArcadeRewardModel {
     tier: number,
-    id: string,
+    id: GameText,
     amount: string,
     chance: number
 }

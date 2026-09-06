@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { GamingSuperbitModel } from '../model/gamingSuperbitModel';
 
 export class GamingSuperbitBase { constructor(public index: number, public data: GamingSuperbitModel) { } }
@@ -7,436 +8,436 @@ export class GamingSuperbitBase { constructor(public index: number, public data:
 export const initGamingSuperbitsRepo = () => {
     return [    
         new GamingSuperbitBase(0, <GamingSuperbitModel>{
-            "description": "x1.03₣ per Achievement you've unlocked (}).   Total bonus: x{₣",
+            "description": new GameText("x1.03₣_per_Achievement_you've_unlocked_(}).___Total_bonus:_x{₣"),
             "x1": 1,
             "x2": 9,
-            "name": "Bits Per Achievement"
+            "name": new GameText("Bits_Per|Achievement")
         }),
         new GamingSuperbitBase(1, <GamingSuperbitModel>{
-            "description": "+1 Max Evolution for all plants. This is 20x rarer than normal evolutions",
+            "description": new GameText("+1_Max_Evolution_for_all_plants._This_is_20x_rarer_than_normal_evolutions"),
             "x1": 3,
             "x2": 10,
-            "name": "Plant evo"
+            "name": new GameText("Plant|evo")
         }),
         new GamingSuperbitBase(2, <GamingSuperbitModel>{
-            "description": "All obols give +40% more STR/AGI/WIS/LUK than what they say they do!",
+            "description": new GameText("All_obols_give_+40%_more_STR/AGI/WIS/LUK_than_what_they_say_they_do!"),
             "x1": 2,
             "x2": 12,
-            "name": "obol stat booster"
+            "name": new GameText("obol_stat|booster")
         }),
         new GamingSuperbitBase(3, <GamingSuperbitModel>{
-            "description": "MSA now gives +1% bonus Sailing Speed per 10 total Waves",
+            "description": new GameText("MSA_now_gives_+1%_bonus_Sailing_Speed_per_10_total_Waves"),
             "x1": 5,
             "x2": 16,
-            "name": "MSA Sailing"
+            "name": new GameText("MSA|Sailing")
         }),
         new GamingSuperbitBase(4, <GamingSuperbitModel>{
-            "description": "+20% chance for +1 more bubble boosted by No Bubble Left Behind",
+            "description": new GameText("+20%_chance_for_+1_more_bubble_boosted_by_No_Bubble_Left_Behind"),
             "x1": 1,
             "x2": 22,
-            "name": "Moar Bubbles"
+            "name": new GameText("Moar|Bubbles")
         }),
         new GamingSuperbitBase(5, <GamingSuperbitModel>{
-            "description": "+1 Max Evolution for all plants. This one is 5000x rarer than normal",
+            "description": new GameText("+1_Max_Evolution_for_all_plants._This_one_is_5000x_rarer_than_normal"),
             "x1": 3,
             "x2": 44,
-            "name": "Plant evo"
+            "name": new GameText("Plant|evo")
         }),
         new GamingSuperbitBase(6, <GamingSuperbitModel>{
-            "description": "+5 Max HP for Worship Totem during Tower Defence summon battle",
+            "description": new GameText("+5_Max_HP_for_Worship_Totem_during_Tower_Defence_summon_battle"),
             "x1": 2,
             "x2": 11,
-            "name": "Worship Totem HP"
+            "name": new GameText("Worship|Totem_HP")
         }),
         new GamingSuperbitBase(7, <GamingSuperbitModel>{
-            "description": "Unlock the Totalizer for the Miniature Soul Apparatus (MSA) in World 3",
+            "description": new GameText("Unlock_the_Totalizer_for_the_Miniature_Soul_Apparatus_(MSA)_in_World_3"),
             "x1": 5,
             "x2": 13,
-            "name": "MSA Totalizer"
+            "name": new GameText("MSA|Totalizer")
         }),
         new GamingSuperbitBase(8, <GamingSuperbitModel>{
-            "description": "All shrines level up +50% faster than normal",
+            "description": new GameText("All_shrines_level_up_+50%_faster_than_normal"),
             "x1": 5,
             "x2": 14,
-            "name": "Shrine Speed"
+            "name": new GameText("Shrine|Speed")
         }),
         new GamingSuperbitBase(9, <GamingSuperbitModel>{
-            "description": "If no Prayers equipped, get 1/5th bonus of all prayers, and no curses",
+            "description": new GameText("If_no_Prayers_equipped,_get_1/5th_bonus_of_all_prayers,_and_no_curses"),
             "x1": 3,
             "x2": 17,
-            "name": "No more Praying"
+            "name": new GameText("No_more|Praying")
         }),
         new GamingSuperbitBase(10, <GamingSuperbitModel>{
-            "description": "+15% chance for Double Exp whenever claiming AFK gains",
+            "description": new GameText("+15%_chance_for_Double_Exp_whenever_claiming_AFK_gains"),
             "x1": 2,
             "x2": 23,
-            "name": "Double Exp"
+            "name": new GameText("Double|Exp")
         }),
         new GamingSuperbitBase(11, <GamingSuperbitModel>{
-            "description": "MSA now gives +1% bonus Class EXP per 10 total Waves",
+            "description": new GameText("MSA_now_gives_+1%_bonus_Class_EXP_per_10_total_Waves"),
             "x1": 4,
             "x2": 38,
-            "name": "MSA Class EXP"
+            "name": new GameText("MSA|Class_EXP")
         }),
         new GamingSuperbitBase(12, <GamingSuperbitModel>{
-            "description": "+1% Library Checkout Speed per Gaming Lv.   Total Bonus: +{% Spd",
+            "description": new GameText("+1%_Library_Checkout_Speed_per_Gaming_Lv.___Total_Bonus:_+{%_Spd"),
             "x1": 4,
             "x2": 19,
-            "name": "Library Checkouts"
+            "name": new GameText("Library|Checkouts")
         }),
         new GamingSuperbitBase(13, <GamingSuperbitModel>{
-            "description": "MSA now gives +10% bonus Meal Cooking speed per 10 total Waves",
+            "description": new GameText("MSA_now_gives_+10%_bonus_Meal_Cooking_speed_per_10_total_Waves"),
             "x1": 2,
             "x2": 20,
-            "name": "MSA Mealing"
+            "name": new GameText("MSA|Mealing")
         }),
         new GamingSuperbitBase(14, <GamingSuperbitModel>{
-            "description": "All spice claimed, either manually or automatically, is worth 1.5x more.",
+            "description": new GameText("All_spice_claimed,_either_manually_or_automatically,_is_worth_1.5x_more."),
             "x1": 4,
             "x2": 25,
-            "name": "Spice Is Nice"
+            "name": new GameText("Spice|Is_Nice")
         }),
         new GamingSuperbitBase(15, <GamingSuperbitModel>{
-            "description": "+10 Max HP for Worship Totem during Tower Defence summon battle",
+            "description": new GameText("+10_Max_HP_for_Worship_Totem_during_Tower_Defence_summon_battle"),
             "x1": 4,
             "x2": 31,
-            "name": "Worship Totem HPr"
+            "name": new GameText("Worship|Totem_HPr")
         }),
         new GamingSuperbitBase(16, <GamingSuperbitModel>{
-            "description": "MSA now gives +1% bonus Skill Exp per 10 total Waves",
+            "description": new GameText("MSA_now_gives_+1%_bonus_Skill_Exp_per_10_total_Waves"),
             "x1": 4,
             "x2": 41,
-            "name": "MSA Skill EXP"
+            "name": new GameText("MSA|Skill_EXP")
         }),
         new GamingSuperbitBase(17, <GamingSuperbitModel>{
-            "description": "All spice claimed, either manually or automatically, is worth 2x more.",
+            "description": new GameText("All_spice_claimed,_either_manually_or_automatically,_is_worth_2x_more."),
             "x1": 5,
             "x2": 47,
-            "name": "Spice Is Nicer"
+            "name": new GameText("Spice|Is_Nicer")
         }),
         new GamingSuperbitBase(18, <GamingSuperbitModel>{
-            "description": "+1 Max Evolution for all plants. This one is 250x rarer than normal",
+            "description": new GameText("+1_Max_Evolution_for_all_plants._This_one_is_250x_rarer_than_normal"),
             "x1": 2,
             "x2": 27,
-            "name": "Plant evo"
+            "name": new GameText("Plant|evo")
         }),
         new GamingSuperbitBase(19, <GamingSuperbitModel>{
-            "description": "Your lowest Leveled character gets 1.5x Class EXP",
+            "description": new GameText("Your_lowest_Leveled_character_gets_1.5x_Class_EXP"),
             "x1": 4,
             "x2": 29,
-            "name": "Noobie Gains"
+            "name": new GameText("Noobie|Gains")
         }),
         new GamingSuperbitBase(20, <GamingSuperbitModel>{
-            "description": "MSA now gives +50% Bits for Gaming per 10 total Waves",
+            "description": new GameText("MSA_now_gives_+50%_Bits_for_Gaming_per_10_total_Waves"),
             "x1": 5,
             "x2": 33,
-            "name": "MSA Big Bits"
+            "name": new GameText("MSA|Big_Bits")
         }),
         new GamingSuperbitBase(21, <GamingSuperbitModel>{
-            "description": "All atom upgrading is now 10% cheaper",
+            "description": new GameText("All_atom_upgrading_is_now_10%_cheaper"),
             "x1": 2,
             "x2": 36,
-            "name": "Atom Redux"
+            "name": new GameText("Atom|Redux")
         }),
         new GamingSuperbitBase(22, <GamingSuperbitModel>{
-            "description": "+30% chance for +1 more bubble boosted by No Bubble Left Behind",
+            "description": new GameText("+30%_chance_for_+1_more_bubble_boosted_by_No_Bubble_Left_Behind"),
             "x1": 4,
             "x2": 45,
-            "name": "Even Moar Bubbles"
+            "name": new GameText("Even_Moar|Bubbles")
         }),
         new GamingSuperbitBase(23, <GamingSuperbitModel>{
-            "description": "All atoms now have +10 Max LV",
+            "description": new GameText("All_atoms_now_have_+10_Max_LV"),
             "x1": 2,
             "x2": 50,
-            "name": "Isotope Discovery"
+            "name": new GameText("Isotope|Discovery")
         }),
         new GamingSuperbitBase(24, <GamingSuperbitModel>{
-            "description": "1.01x Class EXP per Spelunk Discovery.           Total Bonus: {x EXP",
+            "description": new GameText("1.01x_Class_EXP_per_Spelunk_Discovery.___________Total_Bonus:_{x_EXP"),
             "x1": 5,
             "x2": 51,
-            "name": "Classy Discoveries"
+            "name": new GameText("Classy|Discoveries")
         }),
         new GamingSuperbitBase(25, <GamingSuperbitModel>{
-            "description": "Adds a new bonus to The Slab: +% Total Spelunking POW",
+            "description": new GameText("Adds_a_new_bonus_to_The_Slab:_+%_Total_Spelunking_POW"),
             "x1": 2,
             "x2": 53,
-            "name": "Slabby Spelunking"
+            "name": new GameText("Slabby|Spelunking")
         }),
         new GamingSuperbitBase(26, <GamingSuperbitModel>{
-            "description": "1.02x Artifact chance per Spelunk Discovery.          Total Bonus: {x",
+            "description": new GameText("1.02x_Artifact_chance_per_Spelunk_Discovery.__________Total_Bonus:_{x"),
             "x1": 6,
             "x2": 55,
-            "name": "Artifacto Discoveries"
+            "name": new GameText("Artifacto|Discoveries")
         }),
         new GamingSuperbitBase(27, <GamingSuperbitModel>{
-            "description": "MSA now gives +2.5% Spelunking POW per 10 Waves over 300",
+            "description": new GameText("MSA_now_gives_+2.5%_Spelunking_POW_per_10_Waves_over_300"),
             "x1": 6,
             "x2": 58,
-            "name": "MSA Spelunking"
+            "name": new GameText("MSA|Spelunking")
         }),
         new GamingSuperbitBase(28, <GamingSuperbitModel>{
-            "description": "+20% Palette Luck per Snail LV over 25.        Total Bonus: +{% Luck",
+            "description": new GameText("+20%_Palette_Luck_per_Snail_LV_over_25.________Total_Bonus:_+{%_Luck"),
             "x1": 6,
             "x2": 65,
-            "name": "Lucky Snail"
+            "name": new GameText("Lucky|Snail")
         }),
         new GamingSuperbitBase(29, <GamingSuperbitModel>{
-            "description": "The Immortal Snail now has +10 Max LV",
+            "description": new GameText("The_Immortal_Snail_now_has_+10_Max_LV"),
             "x1": 5,
             "x2": 71,
-            "name": "Snail Genesis"
+            "name": new GameText("Snail|Genesis")
         }),
         new GamingSuperbitBase(30, <GamingSuperbitModel>{
-            "description": "The Immortal Snail now has +5 Max LV",
+            "description": new GameText("The_Immortal_Snail_now_has_+5_Max_LV"),
             "x1": 3,
             "x2": 52,
-            "name": "Snail Omega"
+            "name": new GameText("Snail|Omega")
         }),
         new GamingSuperbitBase(31, <GamingSuperbitModel>{
-            "description": "Monument reward multi increases normally for +10 more days",
+            "description": new GameText("Monument_reward_multi_increases_normally_for_+10_more_days"),
             "x1": 9,
             "x2": 54,
-            "name": "Monument Infimulti"
+            "name": new GameText("Monument|Infimulti")
         }),
         new GamingSuperbitBase(32, <GamingSuperbitModel>{
-            "description": "1.05x Collectible chance per Spelunk Discovery.       Total Bonus: {x",
+            "description": new GameText("1.05x_Collectible_chance_per_Spelunk_Discovery._______Total_Bonus:_{x"),
             "x1": 8,
             "x2": 57,
-            "name": "Jar Jar Collectible"
+            "name": new GameText("Jar_Jar|Collectible")
         }),
         new GamingSuperbitBase(33, <GamingSuperbitModel>{
-            "description": "Collect Ultimate Cogs while there are 5+ left to get a Jewel Cog (1/day)",
+            "description": new GameText("Collect_Ultimate_Cogs_while_there_are_5+_left_to_get_a_Jewel_Cog_(1/day)"),
             "x1": 2,
             "x2": 59,
-            "name": "Jewel Cogs"
+            "name": new GameText("Jewel|Cogs")
         }),
         new GamingSuperbitBase(34, <GamingSuperbitModel>{
-            "description": "Adds a new bonus to The Slab: +% Research EXP gain",
+            "description": new GameText("Adds_a_new_bonus_to_The_Slab:_+%_Research_EXP_gain"),
             "x1": 3,
             "x2": 67,
-            "name": "Slabby Research"
+            "name": new GameText("Slabby|Research")
         }),
         new GamingSuperbitBase(35, <GamingSuperbitModel>{
-            "description": "+10 Max LV for Equinox upgrades",
+            "description": new GameText("+10_Max_LV_for_Equinox_upgrades"),
             "x1": 4,
             "x2": 73,
-            "name": "Equinox Unending"
+            "name": new GameText("Equinox|Unending")
         }),
         new GamingSuperbitBase(36, <GamingSuperbitModel>{
-            "description": "Can use Spelunking tools you don't have enough stamina for",
+            "description": new GameText("Can_use_Spelunking_tools_you_don't_have_enough_stamina_for"),
             "x1": 6,
             "x2": 58,
-            "name": "Any tool Any time"
+            "name": new GameText("Any_tool|Any_time")
         }),
         new GamingSuperbitBase(37, <GamingSuperbitModel>{
-            "description": "The Squirrel now has a new 3rd upgrade to spend acorns on",
+            "description": new GameText("The_Squirrel_now_has_a_new_3rd_upgrade_to_spend_acorns_on"),
             "x1": 7,
             "x2": 61,
-            "name": "Squirrel Triad"
+            "name": new GameText("Squirrel|Triad")
         }),
         new GamingSuperbitBase(38, <GamingSuperbitModel>{
-            "description": "+1% Palette Luck per Total Colour LVs.        Total Bonus: +{% Luck",
+            "description": new GameText("+1%_Palette_Luck_per_Total_Colour_LVs.________Total_Bonus:_+{%_Luck"),
             "x1": 6,
             "x2": 64,
-            "name": "Colourful Luck"
+            "name": new GameText("Colourful|Luck")
         }),
         new GamingSuperbitBase(39, <GamingSuperbitModel>{
-            "description": "If no Prayers equipped, get 2/5th bonus of all prayers, and no curses",
+            "description": new GameText("If_no_Prayers_equipped,_get_2/5th_bonus_of_all_prayers,_and_no_curses"),
             "x1": 2,
             "x2": 69,
-            "name": "Prayers Begone"
+            "name": new GameText("Prayers|Begone")
         }),
         new GamingSuperbitBase(40, <GamingSuperbitModel>{
-            "description": "The Immortal Snail now has +10 Max LV",
+            "description": new GameText("The_Immortal_Snail_now_has_+10_Max_LV"),
             "x1": 5,
             "x2": 70,
-            "name": "Snail Zenith"
+            "name": new GameText("Snail|Zenith")
         }),
         new GamingSuperbitBase(41, <GamingSuperbitModel>{
-            "description": "Adds a new bonus to slab when W7 Skill 3 comes out",
+            "description": new GameText("Adds_a_new_bonus_to_slab_when_W7_Skill_3_comes_out"),
             "x1": 7,
             "x2": 76,
-            "name": "Slabby Something"
+            "name": new GameText("Slabby|Something")
         }),
         new GamingSuperbitBase(42, <GamingSuperbitModel>{
-            "description": "+1 Palette Colour Slot, and 2x total Palette Luck!",
+            "description": new GameText("+1_Palette_Colour_Slot,_and_2x_total_Palette_Luck!"),
             "x1": 3,
             "x2": 60,
-            "name": "Bigger Palette"
+            "name": new GameText("Bigger|Palette")
         }),
         new GamingSuperbitBase(43, <GamingSuperbitModel>{
-            "description": "Bolaia studies ALSO adjacent caverns, not just the selected one!",
+            "description": new GameText("Bolaia_studies_ALSO_adjacent_caverns,_not_just_the_selected_one!"),
             "x1": 6,
             "x2": 63,
-            "name": "Peripheral Vision"
+            "name": new GameText("Peripheral|Vision")
         }),
         new GamingSuperbitBase(44, <GamingSuperbitModel>{
-            "description": "MSA now gives +0.3% Research EXP per 10 Waves over 300",
+            "description": new GameText("MSA_now_gives_+0.3%_Research_EXP_per_10_Waves_over_300"),
             "x1": 1,
             "x2": 68,
-            "name": "MSA Research"
+            "name": new GameText("MSA|Research")
         }),
         new GamingSuperbitBase(45, <GamingSuperbitModel>{
-            "description": "+3% Palette Luck per Gaming LV over 200.       Total Bonus: +{% Luck",
+            "description": new GameText("+3%_Palette_Luck_per_Gaming_LV_over_200._______Total_Bonus:_+{%_Luck"),
             "x1": 3,
             "x2": 72,
-            "name": "Gamer Luck"
+            "name": new GameText("Gamer|Luck")
         }),
         new GamingSuperbitBase(46, <GamingSuperbitModel>{
-            "description": "MSA will give a bonus for W7 skill 3 when released...",
+            "description": new GameText("MSA_will_give_a_bonus_for_W7_skill_3_when_released..."),
             "x1": 6,
             "x2": 74,
-            "name": "MSA Something"
+            "name": new GameText("MSA|Something")
         }),
         new GamingSuperbitBase(47, <GamingSuperbitModel>{
-            "description": "+1 LV for all Talents per 100 Class LV over 500.      Total Bonus: +{ LV",
+            "description": new GameText("+1_LV_for_all_Talents_per_100_Class_LV_over_500.______Total_Bonus:_+{_LV"),
             "x1": 8,
             "x2": 78,
-            "name": "Timmy Talented"
+            "name": new GameText("Timmy|Talented")
         }),
         new GamingSuperbitBase(48, <GamingSuperbitModel>{
-            "description": "+1 Max Evolution for all plants. This is 250Kx rarer than normal evolutions",
+            "description": new GameText("+1_Max_Evolution_for_all_plants._This_is_250Kx_rarer_than_normal_evolutions"),
             "x1": 1,
             "x2": 70,
-            "name": "Plant evo"
+            "name": new GameText("Plant|evo")
         }),
         new GamingSuperbitBase(49, <GamingSuperbitModel>{
-            "description": "The Palette bonus from 'Peachy Pink' is 2x bigger now",
+            "description": new GameText("The_Palette_bonus_from_'Peachy_Pink'_is_2x_bigger_now"),
             "x1": 3,
             "x2": 73,
-            "name": "Peachier Peach"
+            "name": new GameText("Peachier|Peach")
         }),
         new GamingSuperbitBase(50, <GamingSuperbitModel>{
-            "description": "Earn 1.50x more King Tokens to spend on King Rat's upgrades",
+            "description": new GameText("Earn_1.50x_more_King_Tokens_to_spend_on_King_Rat's_upgrades"),
             "x1": 5,
             "x2": 76,
-            "name": "A Kings Ransom"
+            "name": new GameText("A_Kings|Ransom")
         }),
         new GamingSuperbitBase(51, <GamingSuperbitModel>{
-            "description": "The Palette bonus from 'Ocean Blue' is 2x bigger now",
+            "description": new GameText("The_Palette_bonus_from_'Ocean_Blue'_is_2x_bigger_now"),
             "x1": 6,
             "x2": 79,
-            "name": "Bluer Ocean"
+            "name": new GameText("Bluer|Ocean")
         }),
         new GamingSuperbitBase(52, <GamingSuperbitModel>{
-            "description": "The Palette bonus from 'Red Orange' is 2x bigger now",
+            "description": new GameText("The_Palette_bonus_from_'Red_Orange'_is_2x_bigger_now"),
             "x1": 8,
             "x2": 83,
-            "name": "Redder Orange"
+            "name": new GameText("Redder|Orange")
         }),
         new GamingSuperbitBase(53, <GamingSuperbitModel>{
-            "description": "If no Prayers equipped, get 3/5th bonus of all prayers, and no curses",
+            "description": new GameText("If_no_Prayers_equipped,_get_3/5th_bonus_of_all_prayers,_and_no_curses"),
             "x1": 4,
             "x2": 87,
-            "name": "Prayers Aint Meta"
+            "name": new GameText("Prayers|Aint_Meta")
         }),
         new GamingSuperbitBase(54, <GamingSuperbitModel>{
-            "description": "The Palette bonus from 'Offwhite' is 2x bigger now",
+            "description": new GameText("The_Palette_bonus_from_'Offwhite'_is_2x_bigger_now"),
             "x1": 2,
             "x2": 72,
-            "name": "Further Offcolour"
+            "name": new GameText("Further|Offcolour")
         }),
         new GamingSuperbitBase(55, <GamingSuperbitModel>{
-            "description": "+2% Megacrop chance per Farming LV over 300  Total Bonus: {x Chance",
+            "description": new GameText("+2%_Megacrop_chance_per_Farming_LV_over_300__Total_Bonus:_{x_Chance"),
             "x1": 6,
             "x2": 77,
-            "name": "Mo Stickers Mo Bonusers"
+            "name": new GameText("Mo_Stickers|Mo_Bonusers")
         }),
         new GamingSuperbitBase(56, <GamingSuperbitModel>{
-            "description": "Adds a new Bits Gain multi based on best Log Minigame highscore",
+            "description": new GameText("Adds_a_new_Bits_Gain_multi_based_on_best_Log_Minigame_highscore"),
             "x1": 1,
             "x2": 84,
-            "name": "Pro Log Flipper"
+            "name": new GameText("Pro_Log|Flipper")
         }),
         new GamingSuperbitBase(57, <GamingSuperbitModel>{
-            "description": "+1 Max Evolution for all plants. This is 10Mx rarer than normal evolutions",
+            "description": new GameText("+1_Max_Evolution_for_all_plants._This_is_10Mx_rarer_than_normal_evolutions"),
             "x1": 8,
             "x2": 86,
-            "name": "Plant evo"
+            "name": new GameText("Plant|evo")
         }),
         new GamingSuperbitBase(58, <GamingSuperbitModel>{
-            "description": "The Palette bonus from 'Neon Tree' is 2x bigger now",
+            "description": new GameText("The_Palette_bonus_from_'Neon_Tree'_is_2x_bigger_now"),
             "x1": 5,
             "x2": 90,
-            "name": "Everybody Talks"
+            "name": new GameText("Everybody|Talks")
         }),
         new GamingSuperbitBase(59, <GamingSuperbitModel>{
-            "description": "All the '2x Palette bonus from specific colours' upgrades now give 2.5x",
+            "description": new GameText("All_the_'2x_Palette_bonus_from_specific_colours'_upgrades_now_give_2.5x"),
             "x1": 4,
             "x2": 93,
-            "name": "Colourier Colours"
+            "name": new GameText("Colourier|Colours")
         }),
         new GamingSuperbitBase(60, <GamingSuperbitModel>{
-            "description": "Boosts odds of finding one of King Rat's Crowns by 1.50x",
+            "description": new GameText("Boosts_odds_of_finding_one_of_King_Rat's_Crowns_by_1.50x"),
             "x1": 9,
             "x2": 75,
-            "name": "Royal Flora"
+            "name": new GameText("Royal|Flora")
         }),
         new GamingSuperbitBase(61, <GamingSuperbitModel>{
-            "description": "The Palette bonus from 'Babby Blue' is 2x bigger now",
+            "description": new GameText("The_Palette_bonus_from_'Babby_Blue'_is_2x_bigger_now"),
             "x1": 1,
             "x2": 86,
-            "name": "Babbiest Blue"
+            "name": new GameText("Babbiest|Blue")
         }),
         new GamingSuperbitBase(62, <GamingSuperbitModel>{
-            "description": "All Farming Stickers give 1.20x higher bonuses now and forever",
+            "description": new GameText("All_Farming_Stickers_give_1.20x_higher_bonuses_now_and_forever"),
             "x1": 1,
             "x2": 92,
-            "name": "Bettah Stickahs"
+            "name": new GameText("Bettah|Stickahs")
         }),
         new GamingSuperbitBase(63, <GamingSuperbitModel>{
-            "description": "1.10x Class EXP for all players",
+            "description": new GameText("1.10x_Class_EXP_for_all_players"),
             "x1": 3,
             "x2": 96,
-            "name": "Experienced Gamer"
+            "name": new GameText("Experienced|Gamer")
         }),
         new GamingSuperbitBase(64, <GamingSuperbitModel>{
-            "description": "1.10x Damage Multi for all players, unaffected by DMG scaling",
+            "description": new GameText("1.10x_Damage_Multi_for_all_players,_unaffected_by_DMG_scaling"),
             "x1": 7,
             "x2": 98,
-            "name": "Destructive Gamer"
+            "name": new GameText("Destructive|Gamer")
         }),
         new GamingSuperbitBase(65, <GamingSuperbitModel>{
-            "description": "1.30x Palette Luck, straight up multiplier for your colouring needs",
+            "description": new GameText("1.30x_Palette_Luck,_straight_up_multiplier_for_your_colouring_needs"),
             "x1": 1,
             "x2": 100,
-            "name": "Artistic Gamer"
+            "name": new GameText("Artistic|Gamer")
         }),
         new GamingSuperbitBase(66, <GamingSuperbitModel>{
-            "description": "Opponents in Mr. Minehead's Depth Charge always have 1 less mine.",
+            "description": new GameText("Opponents_in_Mr._Minehead's_Depth_Charge_always_have_1_less_mine."),
             "x1": 1,
             "x2": 80,
-            "name": "Less Charge"
+            "name": new GameText("Less|Charge")
         }),
         new GamingSuperbitBase(67, <GamingSuperbitModel>{
-            "description": "Your sushi generate +100% more Bucks at the Sushi Station!",
+            "description": new GameText("Your_sushi_generate_+100%_more_Bucks_at_the_Sushi_Station!"),
             "x1": 2,
             "x2": 89,
-            "name": "Small Gratuity"
+            "name": new GameText("Small|Gratuity")
         }),
         new GamingSuperbitBase(68, <GamingSuperbitModel>{
-            "description": "Boosts your Cooking Mastery EXP gain rate by 1.40x",
+            "description": new GameText("Boosts_your_Cooking_Mastery_EXP_gain_rate_by_1.40x"),
             "x1": 4,
             "x2": 100,
-            "name": "Cooking Master"
+            "name": new GameText("Cooking|Master")
         }),
         new GamingSuperbitBase(69, <GamingSuperbitModel>{
-            "description": "You? Buying THIS?? YOU'RE BROOOOKE!!!",
+            "description": new GameText("You?_Buying_THIS??_YOU'RE_BROOOOKE!!!"),
             "x1": 2,
             "x2": 150,
-            "name": "Not Happening"
+            "name": new GameText("Not|Happening")
         }),
         new GamingSuperbitBase(70, <GamingSuperbitModel>{
-            "description": "Aint no way I'm lettin' ya buy this here upgrade, no way no how.",
+            "description": new GameText("Aint_no_way_I'm_lettin'_ya_buy_this_here_upgrade,_no_way_no_how."),
             "x1": 2,
             "x2": 150,
-            "name": "No Way"
+            "name": new GameText("No|Way")
         }),
         new GamingSuperbitBase(71, <GamingSuperbitModel>{
-            "description": "Yea, what he said.",
+            "description": new GameText("Yea,_what_he_said."),
             "x1": 2,
             "x2": 150,
-            "name": "No How"
+            "name": new GameText("No|How")
         })    
 ]
 }

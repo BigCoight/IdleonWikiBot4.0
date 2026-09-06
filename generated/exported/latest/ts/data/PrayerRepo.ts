@@ -1,3 +1,4 @@
+import { GameText } from '../model/gameText';
 import { PrayerModel } from '../model/prayerModel';
 
 export class PrayerBase { constructor(public index: number, public data: PrayerModel) { } }
@@ -7,10 +8,10 @@ export class PrayerBase { constructor(public index: number, public data: PrayerM
 export const initPrayerRepo = () => {
     return [    
         new PrayerBase(0, <PrayerModel>{
-            "name": "Big Brain Time",
+            "name": new GameText("Big_Brain_Time"),
             "id": 1,
-            "bonus": "+{% Class EXP",
-            "curse": "+{% Max HP for all monsters",
+            "bonus": new GameText("+{%_Class_EXP"),
+            "curse": new GameText("+{%_Max_HP_for_all_monsters"),
             "x1": 30,
             "x2": 250,
             "soul": "Soul1",
@@ -20,10 +21,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(1, <PrayerModel>{
-            "name": "Skilled Dimwit",
+            "name": new GameText("Skilled_Dimwit"),
             "id": 1,
-            "bonus": "+{% Skill Efficiency",
-            "curse": "-{% Skill EXP Gain",
+            "bonus": new GameText("+{%_Skill_Efficiency"),
+            "curse": new GameText("-{%_Skill_EXP_Gain"),
             "x1": 30,
             "x2": 20,
             "soul": "Soul1",
@@ -33,10 +34,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(2, <PrayerModel>{
-            "name": "Unending Energy",
+            "name": new GameText("Unending_Energy"),
             "id": 1,
-            "bonus": "+{% Class and Skill EXP",
-            "curse": "Max AFK time is now 10 hours. Use with caution",
+            "bonus": new GameText("+{%_Class_and_Skill_EXP"),
+            "curse": new GameText("Max_AFK_time_is_now_10_hours._Use_with_caution"),
             "x1": 25,
             "x2": 10,
             "soul": "Soul1",
@@ -46,10 +47,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(3, <PrayerModel>{
-            "name": "Shiny Snitch",
+            "name": new GameText("Shiny_Snitch"),
             "id": 1,
-            "bonus": "Shiny Critters drop in bundles of { instead of 1.",
-            "curse": "Your Shiny chance is now x{ lower.",
+            "bonus": new GameText("Shiny_Critters_drop_in_bundles_of_{_instead_of_1."),
+            "curse": new GameText("Your_Shiny_chance_is_now_x{_lower."),
             "x1": 20,
             "x2": 15,
             "soul": "Soul1",
@@ -59,10 +60,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(4, <PrayerModel>{
-            "name": "Zerg Rushogen",
+            "name": new GameText("Zerg_Rushogen"),
             "id": 1,
-            "bonus": "+{% AFK Gain Rate",
-            "curse": "-{% Carry Capacity",
+            "bonus": new GameText("+{%_AFK_Gain_Rate"),
+            "curse": new GameText("-{%_Carry_Capacity"),
             "x1": 5,
             "x2": 12,
             "soul": "Soul1",
@@ -72,10 +73,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 20
         }),
         new PrayerBase(5, <PrayerModel>{
-            "name": "Tachion of the Titans",
+            "name": new GameText("Tachion_of_the_Titans"),
             "id": 2,
-            "bonus": "Giant Monsters can now spawn on Monster Kill",
-            "curse": "Giant Monsters can now spawn...",
+            "bonus": new GameText("Giant_Monsters_can_now_spawn_on_Monster_Kill"),
+            "curse": new GameText("Giant_Monsters_can_now_spawn..."),
             "x1": 10,
             "x2": 10,
             "soul": "Soul2",
@@ -85,10 +86,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 2
         }),
         new PrayerBase(6, <PrayerModel>{
-            "name": "Balance of Precision",
+            "name": new GameText("Balance_of_Precision"),
             "id": 2,
-            "bonus": "+{% Total Accuracy",
-            "curse": "-{% Total Damage",
+            "bonus": new GameText("+{%_Total_Accuracy"),
+            "curse": new GameText("-{%_Total_Damage"),
             "x1": 30,
             "x2": 5,
             "soul": "Soul2",
@@ -98,10 +99,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(7, <PrayerModel>{
-            "name": "Midas Minded",
+            "name": new GameText("Midas_Minded"),
             "id": 2,
-            "bonus": "+{% Drop Rate",
-            "curse": "+{% Max HP for all monsters",
+            "bonus": new GameText("+{%_Drop_Rate"),
+            "curse": new GameText("+{%_Max_HP_for_all_monsters"),
             "x1": 20,
             "x2": 250,
             "soul": "Soul2",
@@ -111,10 +112,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(8, <PrayerModel>{
-            "name": "Jawbreaker",
+            "name": new GameText("Jawbreaker"),
             "id": 2,
-            "bonus": "+{% Coins from Monsters",
-            "curse": "+{% Max HP for all monsters",
+            "bonus": new GameText("+{%_Coins_from_Monsters"),
+            "curse": new GameText("+{%_Max_HP_for_all_monsters"),
             "x1": 40,
             "x2": 200,
             "soul": "Soul2",
@@ -124,10 +125,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(9, <PrayerModel>{
-            "name": "The Royal Sampler",
+            "name": new GameText("The_Royal_Sampler"),
             "id": 3,
-            "bonus": "+{% 3d Printer Sample Size",
-            "curse": "-{% All Exp Gain. Remove all samples to Unequip.",
+            "bonus": new GameText("+{%_3d_Printer_Sample_Size"),
+            "curse": new GameText("-{%_All_Exp_Gain._Remove_all_samples_to_Unequip."),
             "x1": 15,
             "x2": 30,
             "soul": "Soul3",
@@ -137,10 +138,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 20
         }),
         new PrayerBase(10, <PrayerModel>{
-            "name": "Antifun Spirit",
+            "name": new GameText("Antifun_Spirit"),
             "id": 3,
-            "bonus": "+{% Minigame Reward Multi",
-            "curse": "Minigames cost { plays per attempt.",
+            "bonus": new GameText("+{%_Minigame_Reward_Multi"),
+            "curse": new GameText("Minigames_cost_{_plays_per_attempt."),
             "x1": 700,
             "x2": 9,
             "soul": "Soul3",
@@ -150,10 +151,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 10
         }),
         new PrayerBase(11, <PrayerModel>{
-            "name": "Circular Criticals",
+            "name": new GameText("Circular_Criticals"),
             "id": 3,
-            "bonus": "+{% Critical Hit Chance",
-            "curse": "-{% Critical Damage",
+            "bonus": new GameText("+{%_Critical_Hit_Chance"),
+            "curse": new GameText("-{%_Critical_Damage"),
             "x1": 10,
             "x2": 15,
             "soul": "Soul3",
@@ -163,10 +164,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 20
         }),
         new PrayerBase(12, <PrayerModel>{
-            "name": "Ruck Sack",
+            "name": new GameText("Ruck_Sack"),
             "id": 3,
-            "bonus": "+{% Carry Capacity",
-            "curse": "-{% AFK Gain Rate",
+            "bonus": new GameText("+{%_Carry_Capacity"),
+            "curse": new GameText("-{%_AFK_Gain_Rate"),
             "x1": 30,
             "x2": 15,
             "soul": "Soul3",
@@ -176,10 +177,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(13, <PrayerModel>{
-            "name": "Fibers of Absence",
+            "name": new GameText("Fibers_of_Absence"),
             "id": 4,
-            "bonus": "+{% Kills for Deathnote and opening portals",
-            "curse": "-{% Total Damage",
+            "bonus": new GameText("+{%_Kills_for_Deathnote_and_opening_portals"),
+            "curse": new GameText("-{%_Total_Damage"),
             "x1": 30,
             "x2": 15,
             "soul": "Soul4",
@@ -189,10 +190,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(14, <PrayerModel>{
-            "name": "Vacuous Tissue",
+            "name": new GameText("Vacuous_Tissue"),
             "id": 4,
-            "bonus": "+100% Dungeon Credits and Flurbos",
-            "curse": "Use 2x Dungeon Passes per run.",
+            "bonus": new GameText("+100%_Dungeon_Credits_and_Flurbos"),
+            "curse": new GameText("Use_2x_Dungeon_Passes_per_run."),
             "x1": 10,
             "x2": 10,
             "soul": "Soul4",
@@ -202,10 +203,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 1
         }),
         new PrayerBase(15, <PrayerModel>{
-            "name": "Beefy For Real",
+            "name": new GameText("Beefy_For_Real"),
             "id": 4,
-            "bonus": "+{% Total Damage",
-            "curse": "-{% Total Defence and Accuracy",
+            "bonus": new GameText("+{%_Total_Damage"),
+            "curse": new GameText("-{%_Total_Defence_and_Accuracy"),
             "x1": 20,
             "x2": 10,
             "soul": "Soul4",
@@ -215,10 +216,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 40
         }),
         new PrayerBase(16, <PrayerModel>{
-            "name": "Balance of Pain",
+            "name": new GameText("Balance_of_Pain"),
             "id": 5,
-            "bonus": "+{% Multikill per Damage Tier",
-            "curse": "-{% Total Defence and Accuracy",
+            "bonus": new GameText("+{%_Multikill_per_Damage_Tier"),
+            "curse": new GameText("-{%_Total_Defence_and_Accuracy"),
             "x1": 8,
             "x2": 15,
             "soul": "Soul5",
@@ -228,10 +229,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 30
         }),
         new PrayerBase(17, <PrayerModel>{
-            "name": "Balance of Proficiency",
+            "name": new GameText("Balance_of_Proficiency"),
             "id": 5,
-            "bonus": "+{% Skill EXP Gain",
-            "curse": "-{% Skill Efficiency",
+            "bonus": new GameText("+{%_Skill_EXP_Gain"),
+            "curse": new GameText("-{%_Skill_Efficiency"),
             "x1": 30,
             "x2": 20,
             "soul": "Soul5",
@@ -241,10 +242,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 50
         }),
         new PrayerBase(18, <PrayerModel>{
-            "name": "Glitterbug",
+            "name": new GameText("Glitterbug"),
             "id": 5,
-            "bonus": "+{% chance for Giant Mobs to summon 2 Crystal Mobs",
-            "curse": "Giant Mobs are {% less likely to spawn.",
+            "bonus": new GameText("+{%_chance_for_Giant_Mobs_to_summon_2_Crystal_Mobs"),
+            "curse": new GameText("Giant_Mobs_are_{%_less_likely_to_spawn."),
             "x1": 30,
             "x2": 20,
             "soul": "Soul5",
@@ -254,10 +255,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 30
         }),
         new PrayerBase(19, <PrayerModel>{
-            "name": "Some Prayer Name0",
+            "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
-            "bonus": "+{% EXP from all monsters",
-            "curse": "+{% Max HP for all monsters",
+            "bonus": new GameText("+{%_EXP_from_all_monsters"),
+            "curse": new GameText("+{%_Max_HP_for_all_monsters"),
             "x1": 30,
             "x2": 150,
             "soul": "Soul1",
@@ -267,10 +268,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 999
         }),
         new PrayerBase(20, <PrayerModel>{
-            "name": "Some Prayer Name0",
+            "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
-            "bonus": "+{% EXP from all monsters",
-            "curse": "+{% Max HP for all monsters",
+            "bonus": new GameText("+{%_EXP_from_all_monsters"),
+            "curse": new GameText("+{%_Max_HP_for_all_monsters"),
             "x1": 30,
             "x2": 150,
             "soul": "Soul1",
@@ -280,10 +281,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 999
         }),
         new PrayerBase(21, <PrayerModel>{
-            "name": "Some Prayer Name0",
+            "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
-            "bonus": "+{% EXP from all monsters",
-            "curse": "+{% Max HP for all monsters",
+            "bonus": new GameText("+{%_EXP_from_all_monsters"),
+            "curse": new GameText("+{%_Max_HP_for_all_monsters"),
             "x1": 30,
             "x2": 150,
             "soul": "Soul1",
@@ -293,10 +294,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 999
         }),
         new PrayerBase(22, <PrayerModel>{
-            "name": "Some Prayer Name0",
+            "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
-            "bonus": "+{% EXP from all monsters",
-            "curse": "+{% Max HP for all monsters",
+            "bonus": new GameText("+{%_EXP_from_all_monsters"),
+            "curse": new GameText("+{%_Max_HP_for_all_monsters"),
             "x1": 30,
             "x2": 150,
             "soul": "Soul1",
@@ -306,10 +307,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 999
         }),
         new PrayerBase(23, <PrayerModel>{
-            "name": "Some Prayer Name0",
+            "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
-            "bonus": "+{% EXP from all monsters",
-            "curse": "+{% Max HP for all monsters",
+            "bonus": new GameText("+{%_EXP_from_all_monsters"),
+            "curse": new GameText("+{%_Max_HP_for_all_monsters"),
             "x1": 30,
             "x2": 150,
             "soul": "Soul1",
@@ -319,10 +320,10 @@ export const initPrayerRepo = () => {
             "maxLevel": 999
         }),
         new PrayerBase(24, <PrayerModel>{
-            "name": "Some Prayer Name0",
+            "name": new GameText("Some_Prayer_Name0"),
             "id": 1,
-            "bonus": "+{% EXP from all monsters",
-            "curse": "None. Even curses need time off every now and then.",
+            "bonus": new GameText("+{%_EXP_from_all_monsters"),
+            "curse": new GameText("None._Even_curses_need_time_off_every_now_and_then."),
             "x1": 30,
             "x2": 150,
             "soul": "Soul1",

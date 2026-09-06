@@ -1,6 +1,6 @@
 # PetStuff
 
-22 rules, rewritten from the game bundle.
+29 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -28,6 +28,13 @@
 - [TotalTrekkingREQ](#totaltrekkingreq)
 - [Trek_FightPower](#trek_fightpower)
 - [Trekking](#trekking)
+- [Xoffset_Leash](#xoffset_leash)
+- [Xoffset_PetDisplay](#xoffset_petdisplay)
+- [Yoffset_PetDisplay](#yoffset_petdisplay)
+- [Yoffset_PetDisplaySPECIFIC](#yoffset_petdisplayspecific)
+- [Yoffset_PetFIGHT](#yoffset_petfight)
+- [Yoffset_PetReset](#yoffset_petreset)
+- [Yoffset_PetSpawn](#yoffset_petspawn)
 
 ---
 
@@ -574,3 +581,69 @@ return cache.DNSM.PetszzDN1
 
 **Uses:** `Breeding`  
 **Reads:** `CustomLists`, `DNSM`, `Pets`  
+
+### Xoffset_Leash
+
+**Inputs:** `t`
+
+```python
+if "caveC" == t then 10 else if "w7d1" == t then 20 else 0
+```
+
+### Xoffset_PetDisplay
+
+**Inputs:** `t`
+
+```python
+if "none" == t then 0 else 36 - save.PixelHelperActor[22].ActorEvents_548._MobWidth[t]
+  / 2
+```
+
+**Reads:** `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`
+
+### Yoffset_PetDisplay
+
+**Inputs:** `t`
+
+```python
+if "none" == t then 0
+    else 54 - save.MonsterDefinitionsGET[t].HeightOfMonster
+      + PetStuff("Yoffset_PetDisplaySPECIFIC", t, 0, 0)
+```
+
+**Uses:** `PetStuff`  
+**Reads:** `MonsterDefinitionsGET`  
+
+### Yoffset_PetDisplaySPECIFIC
+
+**Inputs:** `t`
+
+```python
+if "jarSand" == t then -4 else if "frogBIG" == t then -29 else if "stache" == t then 37 else if "skele" == t or "skele2" == t then -8 else if "snakeG" == t or "snakeR" == t then -5 else if "snailZ" == t then 2 else if "sandgiant" == t then -3 else if "speaker" == t then -12 else if "FishSmall" == t then 66 else if "FishMed" == t then 58 else if "eye" == t then 19 else if "ram" == t then -6 else if "w4a2" == t then -2 else if "w4b5" == t then -11 else if "w4c4" == t then 6 else 0
+```
+
+### Yoffset_PetFIGHT
+
+**Inputs:** `t`
+
+```python
+if "jarSand" == t then -3 else if "potato" == t then 1 else if "skele" == t or "skele2" == t then -4 else if "frogBIG" == t or "ram" == t then -9 else if "snakeG" == t then -6 else if "eye" == t then 0 else if "w4b5" == t then -7 else 0
+```
+
+### Yoffset_PetReset
+
+**Inputs:** `t`
+
+```python
+if "babaMummy" == t then -4 else if "ram" == t then -6 else if "jarSand" == t then -4 else if "frogBIG" == t then -29 else if "Crystal4" == t then -2 else if "snakeR" == t then -4 else 0
+```
+
+### Yoffset_PetSpawn
+
+**Inputs:** `t`
+
+```python
+if "jarSand" == t then -1 else if "frogBIG" == t then -10 else if "stache" == t then 6 else if "skele" == t or "skele2" == t then -3 else if "snakeG" == t or "snakeR" == t or "snailZ" == t then 1 else if "sandgiant" == t then -1 else if "speaker" == t then -4 else if "ram" == t then -2 else if "eye" == t or "slimeG" == t then 1 else 0
+```
