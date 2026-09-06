@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 import pytest
+from conftest import NOT_EXTRACTED
 
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.mbs_resources import Animation, Sprite
@@ -16,6 +17,20 @@ from idleonwikibot.paths import SECTIONS_ROOT
 #: Where ``NpcRepo`` gets its rows. Named here because this is the one test that
 #: joins the pictures to them.
 DIALOGUE = ("scripts.DialogueDefinitions", "scripts.DialogueDefinitions2")
+
+#: The build the picture-against-rows check reads, **on both of its sides**.
+#:
+#: One name in one place, because the two sides have to be the same build and
+#: nothing else here can enforce it. The sheet used to come from whichever
+#: capture was newest while the rows were pinned, so every NPC added since that
+#: pin looked like a picture naming a row the game has not got -- which is the
+#: defect this test exists to catch, arriving from inside it. It passed only
+#: while the pinned build happened to be the newest one.
+#:
+#: Moving it forward is a deliberate edit of this line with the assertion
+#: re-checked against the build it now names, and a checkout that has not
+#: extracted that build skips rather than fails.
+BUILD = "1.21"
 
 
 def animation(identifier: int, name: str, frames: int = 4) -> Animation:
@@ -76,8 +91,7 @@ def test_a_short_duration_list_is_filled_rather_than_leaving_frames_untimed() ->
     assert npcs._durations(one) == [50, npcs.DEFAULT_DURATION, npcs.DEFAULT_DURATION]
 
 
-def test_the_npc_pictures_are_named_after_rows_the_game_has(
-) -> None:
+def test_the_npc_pictures_are_named_after_rows_the_game_has() -> None:
     # The claim this whole export rests on. The resource table calls the actor
     # type `NPCs` and names each animation after the NPC it draws; here those
     # names are checked against the dialogue tables, which know nothing about
@@ -85,27 +99,43 @@ def test_the_npc_pictures_are_named_after_rows_the_game_has(
     # matches on the names.
     rows: set[str] = set()
     for section in DIALOGUE:
-        path = SECTIONS_ROOT / "1.20d" / f"{section}.json"
+        path = SECTIONS_ROOT / BUILD / f"{section}.json"
         if path.is_file():
             rows |= set(json.loads(path.read_text(encoding="utf-8")))
     if not rows:
-        pytest.skip("1.20d has no dialogue sections extracted")
-    names = [one.name for one in _npc_sprite().animations]
+        pytest.skip(NOT_EXTRACTED.format(label=BUILD))
+    names = [one.name for one in _npc_sprite(BUILD).animations]
     unmatched = [one for one in names if one not in rows]
     # `questDisp` is the one animation on the sheet that is not an NPC.
     assert len(unmatched) <= 1, unmatched
     assert len(names) - len(unmatched) > 100
 
 
-def _npc_sprite() -> Sprite:
-    """The NPC sprite of the newest capture that still has its pak."""
+def _npc_sprite(label: str) -> Sprite:
+    """One **named** build's NPC sheet, read out of its own archived pak.
+
+    Named rather than "whichever capture is newest and still has a pak": a sheet
+    from one build against another build's dialogue reports every NPC added
+    between them as unmatched.
+
+    The archive is committed, bundle and pak both, so a named build is here in
+    any checkout including a fresh worktree -- which is why this half does not
+    need the generated tree the other half does.
+
+    Raises:
+        Skipped: If the archive has no such capture, no pak for it, or a pak
+            that does not match its bundle. Each is a checkout that cannot
+            answer, not a claim that the export is wrong.
+    """
     archive = Archive()
-    for entry in reversed(archive.entries()):
-        path = archive.pak_path(entry.sha256)
-        if not path.is_file():
-            continue
-        source = archive.read_bundle(entry.sha256)
-        pak = Pak(data=path.read_bytes(), origin=entry.label)
-        if pak.matches(read_manifest(source)):
-            return npcs.npc_sprite(source, pak)
-    pytest.skip("no archived capture has a pak to read the resource table out of")
+    entry = next((one for one in archive.entries() if one.label == label), None)
+    if entry is None:
+        pytest.skip(f"{label} is not in the archive")
+    path = archive.pak_path(entry.sha256)
+    if not path.is_file():
+        pytest.skip(f"{label} has no archived pak to read the resource table out of")
+    source = archive.read_bundle(entry.sha256)
+    pak = Pak(data=path.read_bytes(), origin=entry.label)
+    if not pak.matches(read_manifest(source)):
+        pytest.skip(f"{label}'s archived pak does not match its bundle")
+    return npcs.npc_sprite(source, pak)

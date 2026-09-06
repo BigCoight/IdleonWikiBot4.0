@@ -1819,3 +1819,56 @@ in all 63 -- and the developer answers that in a word: reserved, or left over.
 The value is now printed beside the position. It is not a sample and does not
 belong in the internal copy with them, and it needs at least three rows before it
 means anything: in a table of one row every column is constant.
+
+## A test names its build once, in one place, however many things it reads
+
+Task 77's rule -- *"tests are fine if they pin a specific version, but any
+version is a no; these tests should skip if that version isn't on disk"* --
+swept 170 tests that named no build. It did not reach a test that names a build
+in **one of its two halves**, which is the harder shape to find and the worse
+one to have: a test with no build named is wrong the same way every run, while a
+test with two is right until the next capture and then wrong in a way that reads
+as a data fault.
+
+`tests/test_npcs.py` was that test. It checked the NPC sprite sheet's animation
+names against the dialogue tables -- *"the claim this whole export rests on"* --
+with the sheet taken from "the newest capture that still has its pak" and the
+rows pinned to `1.20d`. It passed for as long as the newest capture *was* 1.20d.
+Capturing 1.21 turned it red on `Wavey_Wayne`, 1.21's new NPC, who has a sprite
+and a dialogue row and was extracted correctly on both sides.
+
+**Measured 2026-09-06**, all four pairings of the two builds:
+
+| sheet | rows | unmatched | |
+| --- | --- | --- | --- |
+| 1.20d | 1.20d | `questDisp` | passes |
+| 1.21 | 1.21 | `questDisp` | passes |
+| 1.21 | 1.20d | `questDisp`, `Wavey_Wayne` | **fails** -- what the code did |
+| 1.20d | 1.21 | `questDisp` | passes, and should not |
+
+Both same-build pairings pass, which is what says the fix is *the halves agree*
+rather than *1.21 specifically*. The last row is the half of this that was never
+going to be caught: with the pin **ahead** of the sheet, an NPC the game had
+dropped would have gone unreported and the suite stayed green. Only one of the
+two ways to disagree is loud.
+
+So: **one name, in one module-level constant, read by every half.** Two names
+that have to agree are a defect waiting for the next capture, and nothing in the
+suite can enforce their agreement. Moving the constant forward is a deliberate
+edit with the assertion re-checked, which is what 77 wanted from naming a build
+in the first place.
+
+**The sweep says the suite is otherwise uniform.** Of **37 tests whose colour
+depends on this checkout's own data**, **35 name a build and do not follow**,
+**1** parametrises over every archived capture and names each in its own test id
+(`test_export.py`'s registry check, which carries the `archive` marker and is
+deliberate), and **1** did both -- the one above. There is no second instance to
+find.
+
+**Each half skips for its own reason, and the reasons are not the same.** The
+sheet comes out of the archive, which is committed with its bundles and paks, so
+a named build is present in any checkout including a fresh worktree; it skips
+only where the capture, the pak, or the match between them is missing. The rows
+come out of `generated/sections/`, which is regenerable and routinely absent, so
+that half skips through the same `NOT_EXTRACTED` wording the rest of the suite
+uses -- which is what puts the build's name in the run's closing summary.
