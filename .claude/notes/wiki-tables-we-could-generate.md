@@ -169,3 +169,122 @@ totals on 409 of 409. Comparing a column means knowing what the column means.
 **A normaliser can invent a disagreement.** Enemy `Health` first measured as 27
 rows wrong because the wiki writes `2.5e+16` and the reader took `2.5`. Read
 properly it is 6, and four of those are the wiki writing `Variable` on purpose.
+
+---
+
+# Part two: the tables that are not Cargo at all
+
+The sweep above only looked at Cargo. Extended 2026-09-06 to **every article**:
+4,593 main-namespace pages, 9.9 MB of wikitext, matched against the row names of
+all 141 repositories that hold five or more nameable rows.
+
+This is the larger half by a distance.
+
+## What it found
+
+**58 repositories are kept by hand on an article that names 90% or more of their
+rows — 1,923 rows across 37 articles. Fifty of the 58 run no Cargo query at
+all.** They are ordinary wikitables, typed out and maintained by whoever
+remembers.
+
+`Spelunking` is the example that prompted this: **69 KB, 14 wikitables, zero
+Cargo queries**, and the bot holds all four of its subjects — `TunnelRepo` (15),
+`DiscoveryRepo` (115), `UpgradeRepo` (68), `ChapterRepo` (6).
+
+The biggest of them:
+
+| Rows | Repository | Article |
+|---|---|---|
+| 172 | `CompassUpgradeRepo` | Wind Walker |
+| 110 | `DiscoveryRepo` | Spelunking |
+| 107 | `HoleBuildingRepo` | The Caverns |
+| 90 | `UpgradeVaultRepo` | Upgrade Vault |
+| 86 | `VialRepo` | Alchemy/Vials |
+| 86 | `NinjaItemRepo` | Sneaking |
+| 81 | `SummonUpgradeRepo` | Summoning |
+| 68 | `MealRepo` | Cooking |
+| 67 | `UpgradeRepo` | Spelunking |
+| 67 | `GamingSuperbitsRepo` | Gaming |
+| 63 | `SushiRepo` | Sushi Station |
+| 60 | `ExoticMarketRepo` | Farming |
+| 60 | `TesseractUpgradeRepo` | Arcane Cultist |
+| 53 | `GrimoireUpgradeRepo` | Death Bringer |
+| 47 | `JadeUpgradeRepo` | Sneaking |
+| 43 | `OccurrenceRepo` | Research |
+| 41 | `ArtifactRepo` | Sailing |
+| 40 | `LegendTalentRepo` | Legend Talents |
+
+Several articles carry more than one: `Sneaking` keeps `NinjaItemRepo`,
+`NinjaUpgradeRepo` and `JadeUpgradeRepo` — 161 rows over 12 tables. `Gaming`
+keeps two. `Laboratory` keeps `JewelRepo`, `ChipRepo` and `LabBonusRepo`.
+`Construction` keeps `BuildingRepo`, `ShrineRepo` and `RefineryCostRepo`.
+`The Caverns` draws **43 tables** and keeps four.
+
+## Every claimed gap was checked twice
+
+A name match calls a row missing whenever the wiki spells it differently. Each
+gap below was re-checked against the closest phrase of the same length anywhere
+on the page, and anything at 85% similarity or better was thrown out as a
+spelling difference rather than an absence. That threw out real ones —
+`Cooking` writes `garlicless bread` for `Garlicles Bread`, `Summoning` writes
+`units of desctruction`, `Sushi Station` writes `wasabisamarama`.
+
+What survives, ranked:
+
+| Absent | Repository | Article |
+|---|---|---|
+| **15** | `UpgradeRepo` | Spelunking |
+| **15** | `DiscoveryRepo` | Spelunking |
+| **10** | `HoleBuildingRepo` | The Caverns |
+| 5 | `SummonUpgradeRepo` | Summoning |
+| 4 | `SushiRepo` | Sushi Station |
+| 4 | `ArtifactRepo` | Sailing |
+| 4 | `ResearchGridBonusRepo` | Research |
+| 2 | `CompassUpgradeRepo` | Wind Walker |
+| 2 | `MealRepo` | Cooking |
+| 1 | `TunnelRepo` | Spelunking |
+
+`Spelunking` is the worst on the wiki: **31 rows of live game content missing**
+from a page that is otherwise thorough. An entire tunnel, `Exiled Throne`, is
+absent along with its discoveries, and a whole upgrade group — `Manic Mode`,
+`Manic POW`, `Manic Discoveries`, `Manic Efficiency` — is not mentioned. So are
+`Elixir Memorization`, `Doublethink Memory`, `Amber-Track`, `Maxima-Track` and
+`Fire Hardhat`.
+
+`The Caverns` is missing ten buildings, `Glunko Conglomeration`,
+`Size DOES Matter` and `Trench ~ Coin Synergy` among them.
+
+## Where this changes the order of work
+
+**`Spelunking` should be done before any of the Cargo tables in part one.** It
+is the stalest thing measured anywhere in this sweep, the data is four repos we
+already build, and it is one article rather than a template estate. The only
+Cargo table that competes is `SlabOrder`, and that is a stronger case for
+*volume* of wrongness rather than for missing content.
+
+Suggested order, both halves together:
+
+1. **`Spelunking`** — 31 rows absent, four repos ready, one page
+2. **`SlabOrder`** — 1,734 positions wrong, one page, 16 readers
+3. **`The Caverns`** — 10 absent, four repos, 43 hand-drawn tables
+4. **`DetailedRecipes`** — 216 of 410 absent, proven exact against the wiki's
+   own convention
+5. **`Wind Walker`** — only 2 absent, but **172 rows** kept by hand, which is
+   the largest single manual table found
+6. **`Sneaking`** — 161 rows over three repos and 12 tables
+7. **`VendorItems`** — exact 149/149 match, and 11 cells showing raw ids
+
+## What this does not cover
+
+- **A page can hold a table of something we do not model.** The sweep only
+  matches what a repository already holds, so it cannot see what is missing from
+  the bot.
+- **Coverage is by name only.** A page naming every row can still hold wrong
+  numbers beside those names, and nothing here checks the numbers on a
+  hand-written table — unlike the Cargo half, where the columns are addressable.
+- **Three matches are the sweep overreaching**, kept here so nobody re-finds
+  them: `EnemyNavRepo`, `MapDataRepo` and `DeathNoteRepo` score highly on
+  `Summoning` because that page lists a great many monsters, not because it is
+  those repositories' table.
+- `ResearchGridBonusRepo` holds 240 rows of which most are unnamed placeholders;
+  its real gap is the four named ones.
