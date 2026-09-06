@@ -576,7 +576,11 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
                     sent=sent,
                     omitted=why,
                     adopt=args.adopt,
-                    create_only=title == hub,
+                    ownership=(
+                        upload.Ownership.CREATED
+                        if title == hub
+                        else upload.Ownership.OWNED
+                    ),
                 )
             )
     except WikiError as error:

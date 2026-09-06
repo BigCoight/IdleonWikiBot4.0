@@ -172,3 +172,33 @@ The editor-owned pages drift by design — `Data:Companion notes` and
 `Data:Talent notes` are theirs, and the copies here are a snapshot rather than
 a source. The rest should match; compare before assuming this folder is
 current.
+
+## Putting these on the wiki
+
+`wiki-pages` creates them, from `_pages.json` beside them — which names each
+file's page because the filename cannot be turned back into a title. `_` stands
+for a colon in `Template_TomeStore.wiki`, a slash in
+`Template_TomeTable_row.wiki` and a space in `Data_Talent_notes.wiki`, and no
+rule recovers which. A test holds the manifest and the folder in step.
+
+```bash
+python -m idleonwikibot wiki-pages --subject Tome
+```
+
+**Created, never edited.** A page already on the wiki is reported and left
+alone: after the first write it belongs to whoever maintains it. `--overwrite`
+rewrites one anyway, for a template still being designed — off by default,
+asked for by name, and the diff is printed first.
+
+**None of these carries the generated marker.** The marker promises that the
+next run replaces the page, which is true of `Module:X/data.json` and false of
+everything here.
+
+**Nothing in this folder may be an article.** Every title is under `Template:`,
+`Module:` or `Data:`, and `wiki-pages` refuses any other namespace. That is what
+bounds `--overwrite`: these pages carry no marker, so the marker guard is not
+what protects an article from being rewritten from here — the namespace is.
+
+To point an article at a table once it exists, `wiki-edit-once` takes one page
+and one file, prints the diff and asks. It writes no marker and records no
+ownership: the article stays its editors'.

@@ -34,6 +34,8 @@ COMMANDS = (
     "wiki-upload",
     "wiki-prose",
     "wiki-data",
+    "wiki-pages",
+    "wiki-edit-once",
     "logic",
     "sections",
     "new-repo",
