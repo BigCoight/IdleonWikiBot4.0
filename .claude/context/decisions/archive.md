@@ -256,6 +256,17 @@ re-derives without being asked.**
 - An integer in `pyproject.toml`, independent of the release version, written into
   each capture's `index.json`. A comparison across differing versions **says so**
   and points at re-derivation.
+- **Amended 2026-09-06: the pointing goes, the saying stays.** A comparison that
+  needs a re-derived pair now re-derives it, says it did, and carries on.
+  Printing the remedy was the whole of the defect it was meant to prevent:
+  1.21's changelog named the two formats, said which of the numbers below it
+  could not be trusted, and published that document with the numbers in it. The
+  caution this decision carried was earned -- a report that silently changed
+  meaning is how a patch came to look like it changed 272 cards -- and the half
+  of it that was right is the *silently*, which is untouched: every run says
+  which of the two questions it answered, and `--at-the-time` still reaches the
+  artefacts as each capture recorded them. What changes is that the reader is no
+  longer handed a command to run.
 - **Measured, not judged.** A worker asked to assess its own blast radius will
   under-call it. Export the same capture with old code and new, compare the keys.
 - **Every existing capture is stamped 0** — *provenance unknown*. Including 1.19,

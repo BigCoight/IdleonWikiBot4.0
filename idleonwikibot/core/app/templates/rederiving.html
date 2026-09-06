@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Re-deriving {{ pending.old_label }} -> {{ pending.new_label }}{% endblock %}
+{% block content %}
+{#
+  The page you land on when the comparison you asked for is not this code's
+  answer yet. It builds it and shows the wait, rather than drawing a comparison
+  that would report our own model and renderer changes as the game's.
+
+  It runs nothing itself. The script below posts the real command to `/run`,
+  which is the app's one route into the pipeline: it holds the single-run lock,
+  streams what the subprocess prints, and records the run. A re-derivation
+  started inside the request handler would hold none of that.
+
+  `--no-markdown` because what this page needs is the cache filled. Writing a
+  patch's 25 pages into the export is a thing you ask for, not a thing that
+  happens because a page was opened.
+#}
+<h1>Re-deriving {{ pending.old_label }} &rarr; {{ pending.new_label }}</h1>
+
+<p class="note">{{ pending.why }}.</p>
+
+<p>Both captures are being rebuilt from their archived bundles with today's
+   code, so this comparison is about the game rather than about what our own
+   models and renderer gained since. It is the whole pipeline over 23.5 MB of
+   JavaScript, twice: <strong>about {{ (pending.seconds / 60)|round|int }}
+   minutes</strong>, measured. Every later view of this pair is immediate.</p>
+
+<div class="progress" id="progress" style="display: block">
+  <div class="progress-head">
+    <span class="what">extracting, exporting and deciphering both builds</span>
+    <span class="count" id="clock">0:00</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+  {# The bar runs on elapsed time against a measured expectation, and says so.
+     Not on the stages: there are six and they take 108, 12 and 24 seconds a
+     side, so a bar counting them would fill at a rate with nothing to do with
+     the wait. The stage names are underneath, where they are the truth and the
+     bar is the estimate. #}
+  <div class="progress-now" id="estimate">estimated from a measured run, not a count</div>
+</div>
+
+<pre id="output" class="stream" style="max-height: 60vh; overflow-y: auto"></pre>
+<p id="after" class="dim">Leave this page open. Closing it does not stop the run
+   -- it is a subprocess, and it is in the run log either way.</p>
+
+<script>
+const WHERE = {{ ("/changelog?old=" ~ pending.old_label ~ "&new=" ~ pending.new_label)|tojson }};
+const SECONDS = {{ pending.seconds|tojson }};
+const output = document.getElementById("output");
+const fill = document.getElementById("fill");
+const clock = document.getElementById("clock");
+
+const started = Date.now();
+const ticking = setInterval(() => {
+  const elapsed = (Date.now() - started) / 1000;
+  const minutes = Math.floor(elapsed / 60);
+  clock.textContent = minutes + ":" + String(Math.floor(elapsed % 60)).padStart(2, "0");
+  // Capped short of full while the run is still going: a bar sitting at 100%
+  // beside a run that has not finished is the one reading that is never true.
+  fill.style.width = Math.min(97, (elapsed / SECONDS) * 100) + "%";
+}, 1000);
+
+function append(line) {
+  const span = document.createElement("span");
+  if (/^\s*error:/.test(line) || line.startsWith("Traceback")) span.className = "line-error";
+  else if (line.startsWith("[exit ")) {
+    span.className = line.startsWith("[exit 0") ? "line-exit-ok" : "line-exit-bad";
+  }
+  span.textContent = line + "\n";
+  output.appendChild(span);
+  output.scrollTop = output.scrollHeight;
+}
+
+(async () => {
+  const body = new URLSearchParams({
+    command: "changelog",
+    old: {{ pending.old_label|tojson }},
+    new: {{ pending.new_label|tojson }},
+    no_markdown: "on",
+  });
+  let response;
+  try {
+    response = await fetch("/run", {
+      method: "POST",
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: body,
+    });
+  } catch (err) {
+    clearInterval(ticking);
+    append("Could not reach the server: " + err);
+    return;
+  }
+  if (!response.ok) {
+    clearInterval(ticking);
+    append(await response.text());
+    document.getElementById("after").textContent =
+      "Nothing was re-derived. Only one command runs at a time; try again when " +
+      "the run above has finished.";
+    return;
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let partial = "";
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    partial += decoder.decode(value, {stream: true});
+    const lines = partial.split("\n");
+    partial = lines.pop();
+    for (const line of lines) append(line);
+  }
+  if (partial) append(partial);
+  clearInterval(ticking);
+  if (output.textContent.includes("[exit 0")) {
+    fill.style.width = "100%";
+    window.location.replace(WHERE);
+    return;
+  }
+  document.getElementById("after").textContent =
+    "The re-derivation did not finish. The comparison is not shown, because " +
+    "showing it as each capture recorded it would report our own changes as " +
+    "the game's without this page being able to say by how much.";
+})();
+</script>
+{% endblock %}

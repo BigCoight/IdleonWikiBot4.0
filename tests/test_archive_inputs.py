@@ -33,12 +33,8 @@ from idleonwikibot.core.store.archive import Archive, ArchivedVersion, LabelConf
 from idleonwikibot.core.store.blobs import BlobMismatch, ImageCache, digest_of
 from idleonwikibot.core.store.capture import GameInputs, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.core.store.rederive import (
-    STAMP,
-    CannotRederive,
-    rederive,
-    why_not,
-)
+from idleonwikibot.core.store.rederive import CannotRederive, rederive, why_not
+from idleonwikibot.core.store.rederived_cache import STAMP
 from idleonwikibot.core.store.release import (
     ReleaseError,
     _Applied,
@@ -993,12 +989,15 @@ def cached_rederivation(work: Path, made_by: VersionEntry | None) -> None:
 
 def at_counters(monkeypatch: pytest.MonkeyPatch, shape: int, renderer: int) -> None:
     """Pin what this code claims to write, so the check is not the release's."""
-    monkeypatch.setattr(
-        "idleonwikibot.core.store.rederive.format_version", lambda: shape
-    )
-    monkeypatch.setattr(
-        "idleonwikibot.core.store.rederive.renderer_version", lambda: renderer
-    )
+    # Both modules: `rederive.behind` asks these of a capture and
+    # `rederived_cache.stale` asks them of what a previous run left on disk.
+    for where in ("rederive", "rederived_cache"):
+        monkeypatch.setattr(
+            f"idleonwikibot.core.store.{where}.format_version", lambda: shape
+        )
+        monkeypatch.setattr(
+            f"idleonwikibot.core.store.{where}.renderer_version", lambda: renderer
+        )
 
 
 def without_the_pipeline(monkeypatch: pytest.MonkeyPatch) -> list[Path]:

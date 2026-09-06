@@ -17,6 +17,7 @@ from idleonwikibot.core.diff.presentation import words
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.versions import VersionLabel
 
 # ----------------------------------------------------------------------
@@ -50,6 +51,14 @@ def seed(
             label=label,
             sha256=f"{label}-hash",
             captured="2026-08-25 00:00:00",
+            # Stamped with what this code writes, so a capture here is one this
+            # code made. Left unstamped, every comparison in this file would be
+            # a pair the app has to re-derive before it can draw anything, and
+            # these tests are about what a page shows rather than about that.
+            # `test_the_app_never_draws_an_unlike_for_unlike_comparison` is the
+            # one that is about it, and stamps its own.
+            format_version=format_version(),
+            renderer_version=renderer_version(),
             sections=len(manifest["sections"]) if manifest else None,
             rules=len(rules) if rules is not None else None,
             repositories=len(data) if data is not None else None,
@@ -289,6 +298,8 @@ class TestTheBrowsersDefaultToTheNewestBuild:
                 label=label,
                 captured=f"2026-01-0{day}",
                 directory=shas[label][:12],
+                format_version=format_version(),
+                renderer_version=renderer_version(),
             )
             archive.register(entry)
             directory = archive.directory(entry)

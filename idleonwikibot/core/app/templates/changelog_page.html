@@ -19,6 +19,10 @@
 <h1>{{ context.page.title }}</h1>
 <p class="dim">{{ context.page.category }}{% if context.page.category %} &middot; {% endif %}{{ context.page.summary }}</p>
 
+{# A page reached from a link is read on its own, so it says which of the two
+   questions its numbers answer rather than leaving that on the index. #}
+<p class="{{ 'dim' if context.rederived else 'warn' }}">Compared using {{ context.mode }}.</p>
+
 {% for note in context.page.notes %}
 <p class="page-note">{{ note.text }}</p>
 {% endfor %}

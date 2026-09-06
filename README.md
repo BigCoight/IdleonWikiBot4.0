@@ -222,13 +222,20 @@ A build is identified by its bundle hash, and **the label is data**: it lives in
 line and touches no archived byte. Capture order is not label order — the game
 was renumbered, so `1.19` is newer than `2.35`.
 
-**An archived artefact is never rewritten**, so a comparison reads what each
-build looked like to us on the day. When our own models change that makes an old
-capture stale against a new one, and `--rederive` rebuilds both sides from their
-archived bundles with today's code. Every report says which of the two it did.
-A pair rendered by different versions of the rewriter re-derives without being
-asked, because the archive stores the rendered *text* and there is no honest
-at-the-time answer across such a pair.
+**An archived artefact is never rewritten**, so what a capture holds is what
+each build looked like to us on the day. When our own models or our rewriting of
+the game's logic change, that makes an old capture stale against a new one — and
+**a command that asked for a comparison re-derives it rather than warning about
+it**, rebuilding both sides from their archived bundles with today's code. Every
+report says which of the two questions it answered, and `--at-the-time` asks for
+the artefacts as each capture recorded them instead. Nothing re-derives that a
+command did not ask for.
+
+A re-derivation is the whole pipeline over 23.5 MB of JavaScript — 144 seconds
+and 124 MB per build, measured — and is then cached, so the same pair afterwards
+is milliseconds. The app serves that cache and builds one on the page, with the
+reason and the wait shown, where there is nothing to serve.
+`archive rederived --prune` clears entries this code can no longer use.
 
 ## What the project does not know
 

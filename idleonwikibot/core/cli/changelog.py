@@ -17,21 +17,18 @@ report" holds only while the pages are flat files named for the label; keyed to
 the capture, re-reading 1.19 against 1.20 rewrites 1.20's own page, which is the
 page it should write.
 
-``--rederive`` is the switch between the two honest answers. Without it the report
-says what changed *between these builds as we saw them at the time*; with it both
-sides are rebuilt from their archived bundles with today's code, so it says what
-changed *in the game*.
+**A pair that needs re-deriving is re-derived, and the run says it did.** Either
+capture's artefacts being at a format or renderer this code no longer writes is
+enough: what our own models and rewriting gained or lost between two builds is
+otherwise reported as the game's, and 1.20b -> 1.20c came back with 247 changed
+rules against a true 20 for that reason alone. Both sides are rebuilt from their
+archived bundles, or neither. The rule is :func:`store.rederive.behind`.
 
-**One case re-derives without being asked: a pair rendered by different code.**
-The archive stores the deciphered logic as *text*, so a rewrite rule of ours
-makes every stored rule read as changed -- 1.20b -> 1.20c reported 247 changed
-rules against a true 20 for that reason alone. Where the two captures'
-``renderer_version`` differ there is no at-the-time answer worth printing: the
-older text was written by code that no longer exists, and a count taken from it
-measures our own reformatting. So both sides are rebuilt and the report says, in
-its own heading and above every page it writes, that it did. Everything else
-stays explicit -- a shape change still asks, because an old export is still a
-real record of what we exported.
+``--at-the-time`` is how the other honest answer is asked for: the artefacts as
+each capture recorded them, which says what changed *between these builds as we
+saw them* rather than what changed *in the game*. It is the same flag
+``wiki-changes`` carries, and the report still says which of the two it holds, in
+its own heading and above every page it writes.
 """
 
 from __future__ import annotations
@@ -42,12 +39,15 @@ from pathlib import Path
 from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.new import write_new
-from idleonwikibot.core.store.rederive import CannotRederive, rederive_pair
+from idleonwikibot.core.store.rederive import (
+    CannotRederive,
+    needs_rederiving,
+    rederive_pair,
+)
 from idleonwikibot.core.store.report import (
     AT_THE_TIME,
     REDERIVED,
     build_changelog,
-    renderer_moved,
     write_markdown,
 )
 
@@ -88,13 +88,21 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "whatever this says.",
     )
     changelog.add_argument(
-        "--rederive",
+        "--at-the-time",
         action="store_true",
-        help="Rebuild both captures' artefacts from their archived bundles with "
-        "today's code, so the report answers 'what changed in the game' rather "
-        "than 'what changed between these builds as we saw them'. Needs a bundle "
-        "on both sides. Never automatic: a report that silently changes what it "
-        "means is how a patch came to look like it changed 272 cards.",
+        help="Compare the artefacts as each capture recorded them, rather than "
+        "re-deriving both with today's code. Faster, and the report then counts "
+        "fields our own models gained and rules our own renderer rewrote as "
+        "though the game changed them.",
+    )
+    changelog.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="Re-derive both builds even if a cached re-derivation is there. "
+        "The cache is keyed on the format and renderer versions, which are "
+        "assigned at merge -- so a branch that has changed a model but not yet "
+        "bumped the format is served a report built before that change, with a "
+        "line saying it read the cache. This is the way past it.",
     )
     changelog.add_argument(
         "--strict", action="store_true", help="Exit non-zero when anything changed."
@@ -112,23 +120,26 @@ def run(args: argparse.Namespace) -> int:
         return fail(error)
 
     mode = AT_THE_TIME
-    moved = renderer_moved(old, new)
-    if args.rederive or moved is not None:
-        if moved is not None and not args.rederive:
-            print(f"  {moved}")
+    why = needs_rederiving((old, new))
+    if not args.at_the_time and (why is not None or args.rebuild):
+        if why is not None:
+            print(f"  {why}")
         try:
             old, new = rederive_pair(
-                archive, (old, new), progress=lambda step: print(f"  {step} ...")
+                archive,
+                (old, new),
+                progress=lambda step: print(f"  {step} ...", flush=True),
+                rebuild=args.rebuild,
             )
             mode = REDERIVED
         except CannotRederive as error:
-            # Asked for explicitly, it is an error: the reader wanted the
-            # re-derived answer and cannot have it. Reached on our own because
-            # the renderer moved, it is not -- the sections, data and asset
-            # comparisons are all still worth having, and refusing them would
-            # cost a reader four answers to protect them from one. The rule
-            # count is the part that cannot be trusted, and it says so itself.
-            if args.rederive:
+            # Not fatal. The sections, data and asset comparisons are all still
+            # worth having, and refusing them would cost a reader four answers to
+            # protect them from one; the count of changed rules is the part that
+            # cannot be trusted, and the report says so itself. `--rebuild` is
+            # the exception: it was typed to get past a cache, so a run that
+            # cannot rebuild at all did not do what it was asked.
+            if args.rebuild:
                 return fail(error)
             print(f"  {error}")
             print(

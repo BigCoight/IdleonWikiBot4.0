@@ -1,9 +1,13 @@
 """``archive`` -- inspect and fill the version archive.
 
-Four subcommands over the one directory that cannot be rebuilt from anything.
-``list`` says what is held, ``capture`` files a version that has
+Five subcommands. Four are over the one directory that cannot be rebuilt from
+anything: ``list`` says what is held, ``capture`` files a version that has
 already been extracted and exported, ``relabel`` renames one and ``forget``
 removes it from the register.
+
+``rederived`` is the odd one out and sits here because it is read against the
+same register. It is over ``generated/cache/rederived/``, which is regenerable
+by definition, and it neither reads nor writes an archived byte.
 
 The two that write are deliberately asymmetric about the game's own input files.
 ``capture`` takes ``--inputs`` opt-in, because back-filling an old version from
@@ -29,6 +33,12 @@ from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive, LabelConflict
 from idleonwikibot.core.store.capture import CaptureError, GameInputs, capture, identify
 from idleonwikibot.core.store.naming import CannotName, derive
+from idleonwikibot.core.store.rederived_cache import (
+    REDERIVED,
+    NotOurs,
+    remove_superseded,
+    superseded,
+)
 from idleonwikibot.core.store.stated_version import SECTION
 
 
@@ -43,6 +53,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     _add_capture(inner)
     _add_relabel(inner)
     _add_forget(inner)
+    _add_rederived(inner)
 
 
 def _add_capture(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -299,4 +310,69 @@ def run_forget(args: argparse.Namespace) -> int:
     except KeyError as error:
         return fail(error)
     print(result.render())
+    return 0
+
+
+def _add_rederived(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    cache = inner.add_parser(
+        "rederived",
+        help="What the re-derivation cache holds, and which of it can be served.",
+    )
+    cache.add_argument(
+        "--cache-root",
+        type=Path,
+        default=REDERIVED,
+        help="Where the re-derived captures are cached. The default is inside "
+        "generated/, which is regenerable; a checkout that shares an archive "
+        "with another one does not share this.",
+    )
+    cache.add_argument(
+        "--prune",
+        action="store_true",
+        help="Remove every entry no run can serve. An entry is served only while "
+        "the format and renderer versions recorded beside it are the ones this "
+        "code writes, so a superseded one is a rebuild nobody will ask for "
+        "rather than history. Removes; never re-derives.",
+    )
+    cache.set_defaults(handler=run_rederived)
+
+
+def run_rederived(args: argparse.Namespace) -> int:
+    """List the cache, and on ``--prune`` remove what cannot be served.
+
+    Listing is the default because the sizes are the argument for the removal:
+    on 2026-09-06 seven of nine entries could not be served and were 755.1 MB of
+    1,008.8 MB. A command that deleted three quarters of a directory without
+    first being able to say what it would delete is one nobody runs twice.
+    """
+    root = args.cache_root
+    if not root.is_dir():
+        print(f"No re-derivation cache at {root}. Nothing has been re-derived here.")
+        return 0
+
+    entries = sorted(one for one in root.iterdir() if one.is_dir())
+    stale = dict(superseded(root))
+    print(f"{'bundle':<14} {'size':>10}  state")
+    for work in entries:
+        size = sum(f.stat().st_size for f in work.rglob("*") if f.is_file())
+        state = stale.get(work, "usable")
+        print(f"{work.name:<14} {size / 1e6:>7.1f} MB  {state}")
+    total = sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
+    print()
+    print(
+        f"{len(entries)} entr(y/ies), {total / 1e6:.1f} MB; "
+        f"{len(stale)} of them cannot be served"
+    )
+
+    if not args.prune:
+        if stale:
+            print("Remove them with --prune. Nothing is re-derived by doing so.")
+        return 0
+    try:
+        gone = remove_superseded(root, progress=lambda line: print(f"  {line}"))
+    except NotOurs as error:
+        return fail(error)
+    left = sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
+    print(f"{gone.render()} across {len(gone.entries)} entr(y/ies)")
+    print(f"{total / 1e6:.1f} MB -> {left / 1e6:.1f} MB")
     return 0

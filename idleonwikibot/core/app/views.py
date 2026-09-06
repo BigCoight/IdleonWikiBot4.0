@@ -44,7 +44,14 @@ from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingAr
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.images import picture_bytes
-from idleonwikibot.core.store.report import Changelog, build_changelog
+from idleonwikibot.core.store.rederive import SECONDS_PER_BUILD, needs_rederiving
+from idleonwikibot.core.store.rederived_cache import read_pair
+from idleonwikibot.core.store.report import (
+    AT_THE_TIME,
+    REDERIVED,
+    Changelog,
+    build_changelog,
+)
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.registry import by_name
 
@@ -277,6 +284,14 @@ class PageContext:
     pages: PatchPages
     old_label: str
     new_label: str
+    #: Which of the two questions this page's numbers answer. See
+    #: :data:`store.report.AT_THE_TIME`. On the page, because a repository page
+    #: is linked from elsewhere and read on its own.
+    mode: str
+
+    @property
+    def rederived(self) -> bool:
+        return self.mode == REDERIVED
     #: Rule name -> that rule, marked *and* drawn in its kinds. Built on the
     #: server, because a second classifier in the page's script would disagree
     #: with this one about what a token is and nothing would fail when it did.
@@ -591,16 +606,67 @@ def _manifest_rows(version: ArchivedVersion) -> dict[str, dict[str, Any]]:
     }
 
 
+@dataclass(frozen=True, slots=True)
+class Rederiving:
+    """A comparison whose re-derivation has to be built before it can be shown."""
+
+    old_label: str
+    new_label: str
+    #: Which side is behind and what this code writes, in one sentence.
+    why: str
+    #: Roughly how long the build will take, in seconds. Measured, and shown as
+    #: an estimate: the three stages are unequal enough that counting them would
+    #: fill a bar at a rate unrelated to the wait.
+    seconds: int
+
+
+class NeedsRederiving(Exception):
+    """This pair has no usable re-derivation cached, so the page must build one."""
+
+    def __init__(self, pending: Rederiving) -> None:
+        super().__init__(pending.why)
+        self.pending = pending
+
+
+def comparable(
+    archive: Archive, old_label: str | None, new_label: str | None
+) -> tuple[ArchivedVersion, ArchivedVersion, str]:
+    """The pair a comparison page should draw, and which question it answers.
+
+    **The app never runs the pipeline inside a request.** A re-derivation is
+    minutes and 124 MB per build, and a second route into the pipeline would not
+    hold the one-run-at-a-time lock in `app.runner`, so a page view could
+    interleave with an `update` writing into `archive/`. So this serves the
+    cache, which answers in milliseconds, and raises where the cache cannot --
+    leaving the route to run the real command through the runner that does hold
+    the lock, and to show the page while it does.
+
+    Raises:
+        NeedsRederiving: If the pair is behind and nothing usable is cached.
+        KeyError, ValueError: See `store.archive.Archive.resolve_pair`.
+    """
+    old, new = archive.resolve_pair(old_label, new_label)
+    why = needs_rederiving((old, new))
+    if why is None:
+        return old, new, AT_THE_TIME
+    ready = read_pair(archive, (old, new))
+    if ready is None:
+        raise NeedsRederiving(
+            Rederiving(old.label, new.label, why, SECONDS_PER_BUILD * 2)
+        )
+    return ready[0], ready[1], REDERIVED
+
+
 def changelog_context(
     archive: Archive, old_label: str | None, new_label: str | None
 ) -> ChangelogContext:
     """Everything the changelog page shows for one pair of captures.
 
     Raises:
-        KeyError, ValueError: See `store.archive.Archive.resolve_pair`.
+        NeedsRederiving, KeyError, ValueError: See :func:`comparable`.
     """
-    old, new = archive.resolve_pair(old_label, new_label)
-    changelog = build_changelog(old, new)
+    old, new, mode = comparable(archive, old_label, new_label)
+    changelog = build_changelog(old, new, mode=mode)
 
     # `build_changelog` already ran this same comparison as one of its four.
     # A side-by-side needs the actual bytes, which its flattened text body
@@ -651,10 +717,12 @@ def changelog_page_context(
             404, which is the honest answer -- a page exists exactly when
             something changed, so asking for one that does not is asking about
             a repository this patch did not touch.
-        ValueError: See `store.archive.Archive.resolve_pair`.
+        NeedsRederiving, ValueError: See :func:`comparable`. Drawn from the same
+            pair as the index, so a page and the index it was linked from can
+            never be answering different questions.
     """
-    old, new = archive.resolve_pair(old_label, new_label)
-    pages = build_changelog(old, new).pages()
+    old, new, mode = comparable(archive, old_label, new_label)
+    pages = build_changelog(old, new, mode=mode).pages()
     page = pages.find(kind, slug)
     if page is None:
         raise KeyError(f"{new.label} has no {kind} page for {slug!r}")
@@ -668,6 +736,7 @@ def changelog_page_context(
         pages=pages,
         old_label=old.label,
         new_label=new.label,
+        mode=mode,
         marked={
             rule.name: marked_rule_html(rule.rule, where)
             for rule in page.rules

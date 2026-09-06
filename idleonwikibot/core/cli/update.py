@@ -67,6 +67,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Rebuild and re-capture a bundle that is already in the archive.",
     )
     update.add_argument(
+        "--at-the-time",
+        action="store_true",
+        help="Compare against the previous capture's artefacts as it recorded "
+        "them, rather than re-deriving it with today's code. The report then "
+        "counts fields our own models gained and rules our own renderer rewrote "
+        "as though this patch changed them.",
+    )
+    update.add_argument(
         "--strict",
         action="store_true",
         help="Exit non-zero when the patch changed something worth looking at.",
@@ -91,6 +99,7 @@ def run(args: argparse.Namespace) -> int:
             game_dir=args.game_dir,
             pak_path=args.pak,
             force=args.force,
+            at_the_time=args.at_the_time,
             progress=lambda step: print(f"  {step} ...", flush=True),
         )
     except (
