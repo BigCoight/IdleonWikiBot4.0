@@ -1937,3 +1937,43 @@ that quietly answered to a different name would hide a real difference the day
 the game introduces one. Their argument is **total button clicks and not a
 level** -- `at(40)` is the target after forty clicks -- which is true only of
 these three, and `ButtonTasks` is the only table in the build that writes them.
+
+**249. A sprite is written at two pixels to one, and that was never a resize.**
+The wiki has held these animations at two since 2024 and the bot wrote them at
+one -- `Crystal Candalight Idle.gif` is 84x108 there against 42x54 written, and
+four more sampled are exactly 2.00 on both axes. The step that closed the gap was
+done by hand between the script and the upload and never written down, so it is
+the bot's now.
+
+**It was not a doubling of the finished file.** Measured over the 2024 set: every
+`Idle` and `Walking` frame is one solid colour in two-by-two blocks and **every
+`Death` frame is not** -- their fade dissolves a single pixel at a time, which
+only happens where the art was already at two when the fade was composited over
+it. The script that wrote them has no `resize` because it never needed one.
+
+**Nothing shipping can be read at two.** No build this project holds carries art
+at that scale -- 0 of 18,454 assets on 1.21, and 0 on each of the other 51 -- so
+nearest-neighbour doubling is the only route, and the fade cannot be reproduced.
+
+**The sizes will not match the 2024 files, and are not meant to.** That script
+took one bounding box over every frame of a sheet and then cropped width only per
+animation; ours crops both axes per animation and pads by a pixel, which is a
+choice `sprites/animate.py` argues for. So twice our Candalight idle is 88x96
+against the wiki's 84x108 -- four wider from the padding, twelve shorter because
+our idle does not carry the death animation's height. **Exactly twice what the
+bot wrote yesterday** is the check that can hold; matching a number from the tool
+this replaced is not.
+
+**250. The scale is applied last, and both writers apply it.** `_fade` takes
+pixels away on a four-by-four grid, so scaling before it leaves that grid four
+output pixels across and scaling after leaves it eight. Eight is wanted: the
+masks the 2024 files were faded with repeat every ten output pixels, and a
+dissolve finer than the sprite's own pixels reads as noise. Scaling last also
+makes **every block of every written frame one colour** -- 7,845 frames of 718
+animations, checked whole rather than sampled -- which is the only thing that
+says the filter was nearest and not an interpolating one.
+
+**The NPCs are cut by their own code** and never reach `animate.write`, so the
+scale is a function both call rather than a step inside one. One command writes
+both trees, and a reader opening `images/` should not have to know which folder
+is the exception.

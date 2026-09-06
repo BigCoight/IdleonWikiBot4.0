@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+import io
 import json
+from pathlib import Path
 
 import pytest
 from conftest import NOT_EXTRACTED
+from PIL import Image
 
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.mbs_resources import Animation, Sprite
 from idleonwikibot.core.extract.pak import Pak
+from idleonwikibot.core.sprites.animate import SCALE, framed
+from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.store import npcs
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.paths import SECTIONS_ROOT
@@ -89,6 +94,29 @@ def test_a_short_duration_list_is_filled_rather_than_leaving_frames_untimed() ->
         origin_y=0,
     )
     assert npcs._durations(one) == [50, npcs.DEFAULT_DURATION, npcs.DEFAULT_DURATION]
+
+
+def test_an_npcs_animation_is_written_at_the_scale_the_monsters_are(
+    tmp_path: Path,
+) -> None:
+    # The NPCs are cut by their own code and never reach `animate.write`, so a
+    # scale applied only there would leave one command writing two sizes into
+    # one `images/` tree, with nothing saying which folder was the exception.
+    drawn = Image.new("RGBA", (20, 20), (0, 0, 0, 0))
+    for x in range(2, 8):
+        for y in range(2, 8):
+            drawn.putpixel((x, y), (10, 200, 10, 255))
+    buffer = io.BytesIO()
+    drawn.save(buffer, format="PNG")
+
+    sprite = Sprite(id=84, name="NPCs", default_animation=0, animations=())
+    one = animation(0, "TP_Pete")
+    result = npcs.NpcExport(root=tmp_path, sprite="NPCs", absent=())
+    npcs._write_one(sprite, one, lambda _: buffer.getvalue(), result)
+
+    cut = framed([drawn.crop(box) for box in Grid(2, 2).boxes(drawn.size, one.frames)])
+    with Image.open(tmp_path / "TP Pete.gif") as written:
+        assert written.size == (cut[0].width * SCALE, cut[0].height * SCALE)
 
 
 def test_the_npc_pictures_are_named_after_rows_the_game_has() -> None:
