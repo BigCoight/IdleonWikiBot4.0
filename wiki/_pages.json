@@ -200,12 +200,28 @@
     "title": "Template:QuestStore"
   },
   {
+    "file": "Template_SpelunkingAmberStore.wiki",
+    "title": "Template:SpelunkingAmberStore"
+  },
+  {
+    "file": "Template_SpelunkingAmberTable.wiki",
+    "title": "Template:SpelunkingAmberTable"
+  },
+  {
     "file": "Template_SpelunkingBossTable.wiki",
     "title": "Template:SpelunkingBossTable"
   },
   {
     "file": "Template_SpelunkingBossTable_Row.wiki",
     "title": "Template:SpelunkingBossTable/Row"
+  },
+  {
+    "file": "Template_SpelunkingChapterStore.wiki",
+    "title": "Template:SpelunkingChapterStore"
+  },
+  {
+    "file": "Template_SpelunkingChapterTable.wiki",
+    "title": "Template:SpelunkingChapterTable"
   },
   {
     "file": "Template_SpelunkingElixirStore.wiki",

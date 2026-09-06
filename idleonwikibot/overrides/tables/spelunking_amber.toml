@@ -1,0 +1,55 @@
+# The spelunking amber ladder.
+#
+# WRITTEN BY CODE: no. Amber tiers are not a table in the game's data -- they are
+# a branch in its code, and this file carries what that branch says so a
+# repository can read it without the bot deciphering logic at build time.
+#
+# The expression, from the bundle, `_customBlock_Spelunk("AmberDenominator")`:
+#
+#     owns upgrade 66 ? 1e36
+#   : owns upgrade 51 ? 1e21
+#   : owns upgrade 41 ? 1e9
+#   : owns upgrade 20 ? 1e3
+#   : 1
+#
+# and `AmberIndex` returns 4, 3, 2, 1, 0 for those, which is why the tiers are
+# numbered from 0 and why there are five `CaveAmber0`..`CaveAmber4` sprites.
+#
+# `unlocked_by` is the upgrade's position in `SpelunkUpg`, counting from 0. The
+# repository looks each one up and refuses the ladder if the upgrade it lands on
+# does not name a colour -- so a patch that inserts an upgrade is caught here
+# rather than publishing the wrong shop entry beside the wrong amber.
+#
+# Tier 0 has no upgrade and the game gives it no name. The wiki calls it Orange;
+# that is the wiki's word and is not published from here.
+#
+# Written as whole numbers, not as `1e36`. TOML reads that as a float and a
+# float cannot hold 1e36 exactly -- it comes back as
+# 1000000000000000042420637374017961984, which would be published as the
+# game's own figure and is not one.
+#
+# Measured 2026-09-06 on 1.21. Re-take it if the shop grows.
+
+[[tier]]
+index = 0
+denominator = 1
+
+[[tier]]
+index = 1
+denominator = 1_000
+unlocked_by = 20
+
+[[tier]]
+index = 2
+denominator = 1_000_000_000
+unlocked_by = 41
+
+[[tier]]
+index = 3
+denominator = 1_000_000_000_000_000_000_000
+unlocked_by = 51
+
+[[tier]]
+index = 4
+denominator = 1_000_000_000_000_000_000_000_000_000_000_000_000
+unlocked_by = 66

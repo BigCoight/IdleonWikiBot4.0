@@ -49,6 +49,27 @@ function p.store(frame)
             '}}',
         })
     end
+    for _, one in ipairs(data.amber) do
+        out[#out + 1] = table.concat({
+            '{{SpelunkingAmberStore',
+            '|tier=', value(one.tier),
+            '|denominator=', value(one.denominator),
+            '|colour=', value(one.colour),
+            '|unlockedBy=', value(one.unlockedBy),
+            '}}',
+        })
+    end
+    for _, one in ipairs(data.chapters) do
+        out[#out + 1] = table.concat({
+            '{{SpelunkingChapterStore',
+            '|chapter=', value(one.chapter),
+            '|chapterName=', value(one.chapterName),
+            '|order=', value(one.order),
+            '|bonus=', value(one.bonus),
+            '|requiredPages=', value(one.requiredPages),
+            '}}',
+        })
+    end
     for _, one in ipairs(data.hauls) do
         out[#out + 1] = table.concat({
             '{{SpelunkingHaulStore',
@@ -152,6 +173,91 @@ function p.elixirs(frame)
             tostring(row.Position), '.png|link=]]<br>', said,
         })
     end
+    out[#out + 1] = '|}'
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- How many trailing zeros a number written out has, which for a power of ten is
+-- its exponent.
+local function zeros(text)
+    return #(tostring(text):match('0*$') or '')
+end
+
+-- The amber ladder: a bullet per tier, saying what one is worth in every tier
+-- below it.
+--
+-- Drawn here because that is a cross-product -- five tiers against the four
+-- under each -- and a query returns rows, not a triangle of them. The
+-- denominators arrive as strings: the top one is 1e36 and Lua's number is a
+-- float, which cannot hold it. Dividing by counting zeros is exact.
+function p.amber(frame)
+    local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingAmber',
+        'Tier,Denominator,Colour', { orderBy = 'Tier DESC', limit = '20' })
+    if not ok or not rows or #rows == 0 then return '' end
+
+    local base = frame.args.base or 'Orange'
+    local function named(row)
+        local colour = row.Colour
+        if colour == nil or colour == '' then return base end
+        return colour
+    end
+
+    local out = {}
+    for _, row in ipairs(rows) do
+        local mine, said = zeros(row.Denominator or '1'), {}
+        for _, other in ipairs(rows) do
+            local theirs = zeros(other.Denominator or '1')
+            if theirs < mine then
+                said[#said + 1] = table.concat({
+                    '{{Numdisplay|1e', tostring(mine - theirs), '}} ',
+                    '[[File:Spelunking Amber ', tostring(tonumber(other.Tier) + 1),
+                    '.png|link=]] ', named(other), ' Amber',
+                })
+            end
+        end
+        out[#out + 1] = table.concat({
+            '* [[File:Spelunking Amber ', tostring(tonumber(row.Tier) + 1),
+            '.png|link=]] ', named(row), ' Amber - ',
+            #said > 0 and table.concat(said, ', ') or (named(row) .. ' Amber'),
+        })
+    end
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The lore journal's chapters, one row each with its bonuses stacked in the
+-- cell. Cargo returns one row per BONUS -- a chapter is a heading over three or
+-- four of them -- and grouping rows back together is not what a query does.
+function p.chapters(frame)
+    local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingChapters',
+        'Chapter,ChapterName,Ordering,Bonus,RequiredPages',
+        { orderBy = 'Chapter, Ordering', limit = '200' })
+    if not ok or not rows or #rows == 0 then return '' end
+
+    local out = {
+        '{| class="wikitable mw-collapsible"',
+        '|+ ' .. (frame.args.caption or 'Chapter Bonuses'),
+        '!Page!!Chapter Bonuses',
+    }
+    local seen, cell = nil, {}
+    local function flush()
+        if seen == nil then return end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. seen
+        out[#out + 1] = '|' .. table.concat(cell, '<br>')
+        cell = {}
+    end
+    for _, row in ipairs(rows) do
+        if row.ChapterName ~= seen then
+            flush()
+            seen = row.ChapterName
+        end
+        local bonus = (row.Bonus or ''):gsub('{', ''):gsub('}', '')
+        cell[#cell + 1] = table.concat({
+            "'''", bonus, "'''<br><small>Required pages: ",
+            '{{Numdisplay|', tostring(row.RequiredPages or ''), '}}</small>',
+        })
+    end
+    flush()
     out[#out + 1] = '|}'
     return frame:preprocess(table.concat(out, '\n'))
 end

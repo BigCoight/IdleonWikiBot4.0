@@ -37,13 +37,31 @@ and it would apply to all ten at once.
 | <code>caption</code> || Defaults to the tunnel's name followed by <code>objects</code>. '''Pass the wiki's own spelling''' — the article writes <code>Pebblecove</code> where the game writes <code>Pebble Cove</code>, and the caption is the article's words rather than the game's.
 |-
 | <code>limit</code> || Rows to fetch. Defaults to 100; the largest tunnel has 16.
+|-
+| <code>bosses</code> || <code>yes</code> puts the tunnel's lore boss back in. Left out by default — see below.
 |}
 
 === What updates itself now ===
 * '''A new object''' appears without anybody adding a row, and '''a new tunnel''' needs one call rather than a table.
 * '''Health, amber multiplier and minimum depth''' are read per object.
 * '''The POW requirement''' is the game's own arithmetic — <code>100 x the tunnel's factor x the object's base</code> — so a rebalance moves it here without anybody recomputing a column by hand.
-* '''The tunnel's lore boss is in this table too''', because the game keeps it in the same list. [[Template:SpelunkingBossTable]] draws the bosses on their own.
+* '''A new object''' in an existing tunnel appears without anybody noticing it should.
+
+=== The lore boss is left out ===
+The game keeps a tunnel's boss in the same list as its rocks, and it is always
+the '''last''' one — its minimum depth is the tunnel's boss depth, which picks
+out exactly one rock in each of the ten. So a query for a tunnel's objects
+returns it too unless it is asked not to.
+
+It is left out here because [[Template:SpelunkingBossTable]] draws the bosses on
+their own, and because the hand-written tables left it out as well: each boss
+appears '''once''' on the article, in the boss table. Pass <code>bosses=yes</code>
+to put it back.
+
+The space before the <code>AND</code> sits in the query's own text rather than
+inside the <code>{{tl|#ifeq}}</code>: a parser function strips whitespace off
+what it returns, and <code>&amp;#32;</code> comes back escaped and prints
+itself, so neither works from in there.
 
 === Why this joins two tables ===
 A rock carries its tunnel's '''number''', not its name — the name belongs to the
@@ -72,7 +90,7 @@ back here, in the row template, without the bot changing.
 {{#cargo_query:tables=SpelunkingRocks,SpelunkingTunnels
 |join on=SpelunkingRocks.Tunnel=SpelunkingTunnels.Position
 |fields=SpelunkingRocks.Name=Name,SpelunkingRocks.NameKey=NameKey,SpelunkingRocks.Tunnel=Tunnel,Ordering,PowRequirement,PowMulti,InfinitePowScaling,Health,AmberMultiplier,MinimumDepth
-|where=SpelunkingTunnels.Name='{{{tunnel|}}}'
+|where=SpelunkingTunnels.Name='{{{tunnel|}}}' {{#ifeq:{{{bosses|no}}}|yes||AND SpelunkingRocks.IsBoss=0}}
 |order by=Ordering
 |limit={{{limit|100}}}
 |format=template

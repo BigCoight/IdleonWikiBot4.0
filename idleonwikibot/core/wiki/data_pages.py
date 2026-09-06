@@ -48,6 +48,8 @@ from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
+from idleonwikibot.repos.world7.spelunking.amber_repo import AmberRepo
+from idleonwikibot.repos.world7.spelunking.chapter_repo import ChapterRepo
 from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
 from idleonwikibot.repos.world7.spelunking.elixir_repo import ElixirRepo
 from idleonwikibot.repos.world7.spelunking.haul_repo import HaulRepo
@@ -963,6 +965,46 @@ def spelunking_haul_rows(source: Source) -> list[dict[str, Any]]:
     ]
 
 
+def spelunking_amber_rows(source: Source) -> list[dict[str, Any]]:
+    """The five amber tiers, base first.
+
+    ``denominator`` goes out as a string. It reaches 1e36, and a page that has
+    to print it exactly cannot be handed a float -- Lua's number is one, and
+    would write 1e+36.
+    """
+    return [
+        {
+            "tier": int(one.tier),
+            "denominator": str(one.denominator),
+            "colour": str(one.colour),
+            "unlockedBy": str(one.unlocked_by),
+        }
+        for _key, one in source.repo(AmberRepo).items()
+    ]
+
+
+def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
+    """Every chapter bonus, one row each, in the chapter's own order.
+
+    A chapter is not a row -- it is a heading over three to four bonuses -- so
+    what is published is the bonuses, each carrying the chapter it belongs to.
+    A page draws the heading by grouping on it.
+    """
+    rows: list[dict[str, Any]] = []
+    for index, (_key, chapter) in enumerate(source.repo(ChapterRepo).items()):
+        for order, bonus in enumerate(chapter.bonuses, start=1):
+            rows.append(
+                {
+                    "chapter": index + 1,
+                    "chapterName": str(chapter.name),
+                    "order": order,
+                    "bonus": str(bonus.name),
+                    "requiredPages": _whole(bonus.required_pages),
+                }
+            )
+    return rows
+
+
 def spelunking_data(source: Source, version: str) -> DataPage:
     """The spelunking rocks and the tunnels that turn them up.
 
@@ -975,6 +1017,8 @@ def spelunking_data(source: Source, version: str) -> DataPage:
     upgrades = spelunking_upgrade_rows(source)
     elixirs = spelunking_elixir_rows(source)
     hauls = spelunking_haul_rows(source)
+    amber = spelunking_amber_rows(source)
+    chapters = spelunking_chapter_rows(source)
     payload = {
         "_generated": {
             "by": "IdleonWikiBot",
@@ -986,12 +1030,16 @@ def spelunking_data(source: Source, version: str) -> DataPage:
             "upgrades": len(upgrades),
             "elixirs": len(elixirs),
             "hauls": len(hauls),
+            "amber": len(amber),
+            "chapters": len(chapters),
         },
         "rocks": rows,
         "tunnels": tunnels,
         "upgrades": upgrades,
         "elixirs": elixirs,
         "hauls": hauls,
+        "amber": amber,
+        "chapters": chapters,
     }
     return DataPage(
         title="Module:Spelunking/data.json",

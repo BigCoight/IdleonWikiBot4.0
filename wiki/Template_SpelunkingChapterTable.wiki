@@ -1,0 +1,30 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''SpelunkingChapters''' Cargo table, which [[Data:Spelunking]] fills from [[Module:Spelunking/data.json]]. '''This template is presentation and is safe to edit.'''
+}}
+
+The lore journal's chapters, one row each with its bonuses stacked in the cell.
+
+=== Usage ===
+<pre>{{SpelunkingChapterTable}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>caption</code> || Defaults to <code>Chapter Bonuses</code>.
+|}
+
+=== Why a module draws this one ===
+Cargo stores one row per '''bonus''', because a row is one thing and a chapter
+is a heading over three or four of them. Grouping those back under one heading
+is not something a query does, so the module does it — off the same table, so a
+page querying the bonuses and this cannot disagree.
+
+=== Required pages ===
+The game's own column. It agrees with the hand-written table on all twenty
+bonuses that table listed.
+</noinclude><includeonly>{{#invoke:Spelunking|chapters|caption={{{caption|Chapter Bonuses}}}}}</includeonly>

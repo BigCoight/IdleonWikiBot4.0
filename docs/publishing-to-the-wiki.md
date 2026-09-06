@@ -280,14 +280,14 @@ checked rather than rewriting eight nobody has looked at.
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
 | `Module:Quest/data.json` | `QuestData` |
-| `Module:Spelunking/data.json` | `SpelunkingRocks`, `SpelunkingTunnels`, `SpelunkingShop`, `SpelunkingElixirs`, `SpelunkingHauls` |
+| `Module:Spelunking/data.json` | `SpelunkingRocks`, `SpelunkingTunnels`, `SpelunkingShop`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingAmber`, `SpelunkingChapters` |
 | `Module:Talent/data.json` | `Talents` |
 | `Module:TalentTab/data.json` | `TalentTabs` |
 | `Module:Tome/data.json` | `Tome` |
 
-**A data page can fill more than one table.** Spelunking fills five, because a
-rock, a tunnel, a shop upgrade, an elixir and a drop are five different things
-and each gets a table of its own. The page is one because they are one subject
+**A data page can fill more than one table.** Spelunking fills seven, because a
+rock, a tunnel, a shop upgrade, an elixir, a drop, an amber tier and a chapter
+bonus are seven different things and each gets a table of its own. The page is one because they are one subject
 and the page is the bot's own business.
 
 ### Tables the bot never fills
