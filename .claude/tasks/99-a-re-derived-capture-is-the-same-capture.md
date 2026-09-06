@@ -37,6 +37,27 @@ The suspect is located: `core/logic/simplify_hoists.py`, `_repeated_reads` ends
 `sorted(found, key=len, reverse=True)` — **not a total order.** Two units of the
 same length keep arrival order, and these two are the same length.
 
+### Measured a second time, independently, on 1.21
+
+Task 102 hit the same rule while measuring its own `renderer` flag, on a
+different build and a different command (`logic --version 1.21 --all`), and
+wrote it up at `.claude/tasks/done/a-rule-that-is-not-the-same-twice.md`. It is
+**`DungAction` again** — one rule of 1,499 — and it reaches `_rules.json`, which
+`archive capture` files verbatim and the logic diff compares. **A rule that
+differs from itself reports as the game changing it.**
+
+That second measurement also names the fix in the same terms this brief does,
+and rules out two wrong ones:
+
+> *"Seeding is not the fix here and neither is `PYTHONHASHSEED`, which reaches
+> every other caller: **the tie wants a rule.** Ordering the candidates — by
+> length then by text, say — makes the choice a pure function of the rule, and
+> the pick stops depending on which of two equal names the set happened to
+> yield first."*
+
+Two independent measurements agreeing on the rule and on the remedy is as much
+evidence as this is going to get before the fix.
+
 ## Fault two — an entry can be written by two runs at once
 
 `core/app/runner.py` holds one run at a time and **that lock is the app's
