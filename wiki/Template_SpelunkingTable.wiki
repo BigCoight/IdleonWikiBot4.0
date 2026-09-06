@@ -9,7 +9,24 @@
 Draws one tunnel's objects, in the layout the hand-written tables used.
 
 === Usage ===
-<pre>{{SpelunkingTable|tunnel=Pebble Cove}}</pre>
+<pre>{{SpelunkingTable|tunnel=Pebble Cove|caption=Pebblecove objects}}</pre>
+
+<code>tunnel</code> is the '''game's''' name, because that is what the data is
+keyed on. <code>caption</code> is the '''article's''', because that is what a
+reader sees.
+
+=== It matches the hand-written tables ===
+The headings are plain text, as the article's are. '''No tooltip on POW
+Requirement''': the article has none there, and a header that grows an icon is
+not the same layout. What the column means, and where the shares' arithmetic
+comes from, is on [[Template:SpelunkingPOW]] — which is where an editor looks
+and where a reader does not have to.
+
+Same class — <code>wikitable mw-collapsible mw-collapsed</code>, so it opens
+with an [Expand] — same seven columns in the same order, same headings. It is
+deliberately '''not''' sortable, because the tables it replaces are not; adding
+<code>sortable</code> to the class here is a one-word change if that is wanted,
+and it would apply to all ten at once.
 
 === Parameters ===
 {| class="wikitable"
@@ -17,7 +34,7 @@ Draws one tunnel's objects, in the layout the hand-written tables used.
 |-
 | <code>tunnel</code> || The tunnel's name, as the game spells it — <code>Pebble Cove</code>, <code>Rustbelt 03</code>. Required.
 |-
-| <code>caption</code> || Defaults to the tunnel's name followed by <code>objects</code>.
+| <code>caption</code> || Defaults to the tunnel's name followed by <code>objects</code>. '''Pass the wiki's own spelling''' — the article writes <code>Pebblecove</code> where the game writes <code>Pebble Cove</code>, and the caption is the article's words rather than the game's.
 |-
 | <code>limit</code> || Rows to fetch. Defaults to 100; the largest tunnel has 16.
 |}
@@ -43,12 +60,12 @@ raised to the depth past the object's first, and nothing else. Where the 5/3
 came from is not recorded anywhere this could check, so the column shows the
 requirement itself. Somebody who knows what the percentages mean can add them
 back here, in the row template, without the bot changing.
-</noinclude><includeonly>{|class="wikitable sortable"
+</noinclude><includeonly>{| class="wikitable mw-collapsible mw-collapsed"
 |+{{{caption|{{{tunnel|}}} objects}}}
 !Image
 !Name
-!{{Tooltip|At full power, 100 x the tunnel's factor x the object's base. The shares below it are the wiki's own arithmetic, not the game's. Where the object scales infinitely the game also multiplies by the POW multi, raised to how far past its minimum depth you are.|POW Requirement}}
-!POW Multi
+!POW Requirement
+!POW Requirement Multi
 !Health
 !Amber Amount Multiplier
 !Minimum Depth To Spawn
