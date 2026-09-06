@@ -48,6 +48,22 @@ function p.count()
     return found
 end
 
+-- A whole number with thousands separators: 284977 -> 284,977.
+--
+-- Not {{Numdisplay}}, which writes 285 K above a hundred thousand. That is the
+-- right thing for a bonus you are reading past and the wrong thing for a price
+-- you are saving up for, and the hand-written table gave the exact figure.
+local function commas(number)
+    local digits = tostring(number or ''):gsub('[^%d]', '')
+    if digits == '' then return '' end
+    local said = digits
+    local more
+    repeat
+        said, more = said:gsub('^(%d+)(%d%d%d)', '%1,%2')
+    until more == 0
+    return said
+end
+
 -- How many cards a row holds. Nine bonuses are on offer at once, so a rotation
 -- is three of these.
 local ACROSS = 3
@@ -88,7 +104,9 @@ function p.shop(frame)
     if not ok or not rows or #rows == 0 then return '' end
 
     local byId = {}
-    for _, row in ipairs(rows) do byId[tonumber(row.Ordering)] = row end
+    for _, row in ipairs(rows) do
+        if row.Ordering ~= nil then byId[tonumber(row.Ordering)] = row end
+    end
 
     -- The rotations page shows the newest open and the rest collapsed, so the
     -- class is a parameter rather than a fixed string.
@@ -135,9 +153,63 @@ function p.shop(frame)
                 "<small>'''Max Bonus:''' ", most, '<br>',
                 -- No ball beside the number: the wiki has no file for a plain
                 -- gold ball, and a red link is worse than a bare figure.
-                "'''Cost to Max:''' {{Numdisplay|", tostring(row.CostToMax or ''),
-                '}}</small>',
+                "'''Cost to Max:''' ", commas(row.CostToMax), '</small>',
             })
+        end
+    end
+    out[#out + 1] = '|}'
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- Every bonus the shop sells, as one searchable table, with the ones on offer
+-- now marked.
+--
+-- `wikitable-sortable` is the wiki's own gadget and it FILTERS rather than
+-- sorts: `data-sortable-options` names the choices in its dropdown and
+-- `data-sortable-default` picks one to start on, so the table opens showing the
+-- current rotation and the reader clears the filter to see all of them.
+--
+-- Which nine are on offer is the one thing here a person still has to say. A
+-- rotation is an event with no date in the game's files, so `purchasable` is
+-- hand-set -- one line per rotation, against the sixty-odd rows it used to be.
+function p.all(frame)
+    local ok, rows = pcall(mw.ext.cargo.query, 'ArcadeShop',
+        'Ordering,Bonus,MaxBonus,IsPercent,CostToMax',
+        { orderBy = 'Ordering', limit = '500' })
+    if not ok or not rows or #rows == 0 then return '' end
+
+    local buying = {}
+    for one in tostring(frame.args.purchasable or ''):gmatch('%d+') do
+        buying[tonumber(one)] = true
+    end
+
+    local out = {
+        '{| class="wikitable wikitable-sortable" ' ..
+            'data-sortable-options="Purchasable" ' ..
+            'data-sortable-default="Purchasable"',
+    }
+    if frame.args.caption and frame.args.caption ~= '' then
+        out[#out + 1] = '|+ ' .. frame.args.caption
+    end
+    -- The last heading is left empty, as the hand-written table left it: the
+    -- word itself is in the cells, which is what the filter matches on.
+    out[#out + 1] = '! Bonus !! Max Bonus !! Cost to Max !! '
+    for _, row in ipairs(rows) do
+        -- A row with no Ordering is not a bonus. Saving `Module:Arcade` leaves
+        -- one empty row behind in the table every time -- it clears on the next
+        -- `Special:RecreateCargoData` -- and drawing it would put a blank line
+        -- and a red picture link in the middle of the shop.
+        if row.Ordering ~= nil and tostring(row.Ordering) ~= '' then
+        local most = tostring(row.MaxBonus or '')
+        if tostring(row.IsPercent) == '1' then most = most .. '%' end
+        out[#out + 1] = '|-'
+        out[#out + 1] = table.concat({
+            '|{{Icons|Gold Ball Shop ', tostring(row.Ordering),
+            '|text=', tostring(row.Bonus or ''), '}}',
+            '||', most,
+            '||', commas(row.CostToMax),
+            '||', buying[tonumber(row.Ordering)] and 'Purchasable' or '',
+        })
         end
     end
     out[#out + 1] = '|}'
