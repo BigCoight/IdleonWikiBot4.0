@@ -889,6 +889,25 @@ class TestWhatAPageIsCalled:
         # person undoes that by hand.
         assert changes.page_name("SpecificItemRepo") == "Items"
 
+    def test_a_page_is_called_what_its_own_heading_calls_it(self) -> None:
+        # A page addressed `Upgrade` opened with the words `Spelunking
+        # Upgrade`, and the bare word is one of eleven repositories it could
+        # have been. Six disagreed with themselves this way.
+        for repository, heading in (
+            ("UpgradeRepo", "Spelunking Upgrade"),
+            ("ChapterRepo", "Spelunking Chapter"),
+            ("DiscoveryRepo", "Spelunking Discovery"),
+            ("TunnelRepo", "Spelunking Tunnel"),
+            ("UsesRepo", "Item Uses"),
+        ):
+            assert changes.page_name(repository) == heading
+            assert presentation.style_for(repository).title == heading
+
+    def test_a_repository_this_build_no_longer_has_still_gets_a_name(self) -> None:
+        # An archived export names repositories this build has moved past, and
+        # a page under the derived name is better than a page under none.
+        assert changes.page_name("SomethingGoneRepo") == "Something Gone"
+
     def test_a_page_is_addressed_under_its_version(self) -> None:
         assert changes.page_title("1.20", "AnvilRepo") == "Changelog/1.20/Anvil"
 

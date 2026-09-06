@@ -89,8 +89,18 @@ def page_name(repository: str) -> str:
     The published name is **not** the folder the file is filed under.
     ``changes/<Category>/<Repo>.txt`` is a filing convention this project keeps
     because the reference export has it and `wiki-diff` compares against it;
-    the page is ``Changelog/<version>/<Name>``, where the name is the class
-    minus ``Repo``, split on its capitals.
+    the page is ``Changelog/<version>/<Name>``.
+
+    **A page is called what it calls itself.** The name is the heading the page
+    carries -- the model's own title, through :func:`style_for` -- because the
+    two disagreeing is a page addressed `Upgrade` whose first line reads
+    `Spelunking Upgrade`, and the bare word is one of eleven repositories it
+    could have been. `Chapter`, `Discovery` and `Tunnel` were the same three
+    words short, and `Uses` is `Item Uses`.
+
+    **The class name is the fallback**, split on its capitals: an archived
+    export names repositories this build no longer has, and a page under the
+    derived name is better than a page under none.
 
     Args:
         repository: The repository's class name, `SlabItemSortRepo`.
@@ -101,7 +111,9 @@ def page_name(repository: str) -> str:
     """
     if repository in TITLE_OVERRIDES:
         return TITLE_OVERRIDES[repository]
-    return _CAMEL.sub(r"\1 ", repository.removesuffix("Repo"))
+    return style_for(repository).title or _CAMEL.sub(
+        r"\1 ", repository.removesuffix("Repo")
+    )
 
 
 def page_title(version: str, repository: str) -> str:
