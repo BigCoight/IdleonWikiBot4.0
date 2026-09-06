@@ -13,6 +13,16 @@ renderer: false
   ten; the rest are `Name11` to `Name15`, a position with nothing in it, and a
   placeholder on a page reads as a place. The ten that remain are exactly the ten
   that have rocks.
+- Two subjects the bot did not model are modelled now. **`ElixirRepo`** reads
+  `Spelunky` at 16 and 17 -- the twelve sentences and the twelve numbers that
+  fill their `{` in -- and **`HaulRepo`** reads 3, 4 and 5, the twelve things an
+  object can drop with the colour the game draws each in. Neither is named by
+  the game: the elixirs are twelve copies of `Name0` and a drop is a slot
+  number, so both are keyed by position.
+- A repository can now say a placeholder field comes from **a plain list rather
+  than a row**. `HaulRepo` reads three entries side by side, so no entry holds a
+  row, and `Spelunky[3] column 0` would name a column that section has not got.
+  The address stops at the entry instead.
 - Spelunking's rocks are published to the wiki. `Module:Spelunking/data.json`
   carries all **115**, with the tunnel each belongs to, its POW requirement,
   health, amber multiplier and minimum depth -- and a flag saying which of them

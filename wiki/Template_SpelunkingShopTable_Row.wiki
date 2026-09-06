@@ -7,7 +7,7 @@ The game's sentence with its marks filled in, following what the hand-written
 table already did:
 
 * <code>{</code> becomes the per-level bonus in the shop's own wording — <code>'''(12/Lvl)'''</code>.
-* <code>@</code> becomes a space. The old table ran these on one line.
+* <code>@</code> is '''removed''', not replaced with a space. The game already writes a space either side of it, and the two that are left collapse into one when the page is drawn. A space cannot be given to <code>{{tl|#replace}}</code> directly — a parser function strips whitespace off its arguments — and <code>&amp;#32;</code> comes back out escaped, printing itself.
 * <code>$</code>, <code>#</code> and <code>^</code> become <code>x</code>. They are numbers the '''running game''' fills in — a chance, a count — and neither has a value on a page. The old table wrote <code>1 in x</code>, and that is where this comes from.
 
 Then it goes through [[Template:Autolink]], so a mention of Gaming or Sailing
@@ -39,7 +39,7 @@ of a line.
 <td>{{{ShopColumn|}}}</td>
 <td>[[File:SpelunkingShop{{{Ordering|}}}.png|link=]]</td>
 <td>'''{{{Name|}}}'''</td>
-<td>{{Autolink|{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{{Description|}}}|{|'''({{{BonusPerLevel|}}}/Lvl)'''}}|@| }}|$|x}}|#|x}}|^|x}}}}</td>
+<td>{{Autolink|{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{{Description|}}}|{|'''({{{BonusPerLevel|}}}/Lvl)'''}}|$|x}}|#|x}}|^|x}}|@|}}}}</td>
 <td>'''Base: '''{{#ifexpr:{{{CostBase|0}}} < 1|{{{CostBase|}}}|{{Numdisplay|{{{CostBase|}}}}}}}<br>'''Increment: ''' {{{CostIncrement|}}}x</td>
 <td>{{#ifexpr:{{{MaxLevel|0}}} >= 99999|&mdash;|{{Numdisplay|{{{MaxLevel|}}}}}}}</td>
 <td>{{{RequiredUpgrades|}}}</td>

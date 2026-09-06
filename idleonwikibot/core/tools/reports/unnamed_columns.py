@@ -18,9 +18,14 @@ follow from that, and both are measured rather than assumed:
 
 A column is addressed as ``<Section>`` column *n* unless the repository declares
 :attr:`Repository.row_path`, in which case the rows are not the section's own
-entries and the address says so. ``BigFishBonusRepo`` is the one that needs it:
+entries and the address says so. ``BigFishBonusRepo`` is one that needs it:
 its rows are the comma-separated pieces of ``Spelunky[18]``, and calling those
 "columns of ``Spelunky``" would name a column that section has not got.
+
+A row_path with **no delimiter** says the entry is a plain list and a row takes
+one value from it. ``HaulRepo`` is that: the twelve drops are three lists read
+side by side, so no single entry holds a row and the address names the entry the
+value actually comes from.
 
 Models no repository declares as its own are counted but not addressed, because
 none of their values is a column of a section's rows: ``PostOfficeExtra`` is one
@@ -92,6 +97,12 @@ def _table_name(section: str, row_path: tuple[int, str] | None) -> str:
     if row_path is None:
         return f"`{section}`"
     index, delimiter = row_path
+    if not delimiter:
+        # The entry is a plain list and a row takes one value from it. The
+        # spelunking drops are three such lists read side by side -- the names,
+        # the numbers and the colours -- so no one entry holds a whole row and
+        # "columns of `Spelunky`" would name columns it has not got.
+        return f"`{section}[{index}]`, one value per row,"
     separator = "comma" if delimiter == "," else f"`{delimiter}`"
     return f"`{section}[{index}]`, {separator}-separated,"
 
@@ -137,8 +148,16 @@ class UnnamedColumn:
 
     @property
     def address(self) -> str:
-        """The column in the game's own terms, with no name of ours in it."""
-        return f"{_table_name(self.section, self.row_path)} {self.label} {self.column}"
+        """The column in the game's own terms, with no name of ours in it.
+
+        A row taking one value from a plain list has no column to number, so
+        the address stops at the entry. "column 0" of a list of twelve numbers
+        would be a number that means nothing to whoever is asked.
+        """
+        table = _table_name(self.section, self.row_path)
+        if self.row_path is not None and not self.row_path[1]:
+            return table.rstrip(",")
+        return f"{table} {self.label} {self.column}"
 
 
 @dataclass
