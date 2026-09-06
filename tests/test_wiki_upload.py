@@ -19,7 +19,7 @@ from idleonwikibot.core.cli.common import api_for
 from idleonwikibot.core.diff import changelog, presentation
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
-from idleonwikibot.core.wiki import changes, client, omit, trees, upload
+from idleonwikibot.core.wiki import changes, client, handover, omit, trees, upload
 
 VERSION = "1.20d"
 
@@ -483,13 +483,17 @@ class TestTheHubPage:
             changes.hub_text("1.19"),
             "something a person wrote",
             "1.19",
-            create_only=True,
+            ownership=upload.Ownership.CREATED,
         )
         assert plan.action is upload.Action.SKIP
 
     def test_a_hub_that_is_not_there_is_still_created(self) -> None:
         plan = upload.plan_page(
-            "Changelog/1.19", changes.hub_text("1.19"), None, "1.19", create_only=True
+            "Changelog/1.19",
+            changes.hub_text("1.19"),
+            None,
+            "1.19",
+            ownership=upload.Ownership.CREATED,
         )
         assert plan.action is upload.Action.CREATE
 
@@ -902,3 +906,252 @@ def _one_field_changed(field: str, before: object, after: object) -> Any:
     ]
     diff.repos.append(repo)
     return diff
+
+
+# ----------------------------------------------------------------------
+# the two gates
+# ----------------------------------------------------------------------
+
+
+class TestAPageTheBotSetsUpAndHandsOver:
+    """`Ownership.HANDED_OVER`: created once, never marked, edited only on ask.
+
+    A store template is pasted so nobody has to paste it, and from that moment
+    it belongs to whoever maintains the wiki. Both halves are load-bearing: the
+    creating is what removes the manual step, and the not-editing is what makes
+    it safe to have removed it.
+    """
+
+    def test_a_page_that_is_not_there_is_created(self) -> None:
+        plan = upload.plan_page(
+            "Template:TomeStore",
+            "{{{1}}}",
+            None,
+            VERSION,
+            ownership=upload.Ownership.HANDED_OVER,
+        )
+        assert plan.action is upload.Action.CREATE
+
+    def test_what_is_created_carries_no_marker(self) -> None:
+        # The marker promises that the next run replaces the page. There is no
+        # next run for this one, so carrying it would tell a reader the
+        # opposite of the truth -- and would invite a later run to rewrite
+        # somebody's template because the guard said it was ours.
+        plan = upload.plan_page(
+            "Template:TomeStore",
+            "{{{1}}}",
+            None,
+            VERSION,
+            ownership=upload.Ownership.HANDED_OVER,
+        )
+        assert plan.text == "{{{1}}}"
+        assert upload.MARKER_PREFIX not in plan.text
+        assert not upload.is_ours(plan.text)
+
+    def test_a_page_that_is_already_there_is_left_alone(self) -> None:
+        plan = upload.plan_page(
+            "Template:TomeStore",
+            "what we would write",
+            "what somebody has since improved",
+            VERSION,
+            ownership=upload.Ownership.HANDED_OVER,
+        )
+        assert plan.action is upload.Action.SKIP
+        assert "only ever created" in plan.reason
+
+    def test_overwrite_rewrites_it_and_still_writes_no_marker(self) -> None:
+        # For iterating on a template still being designed. The page keeps
+        # having no marker, because asking to rewrite it once does not make the
+        # bot its owner.
+        plan = upload.plan_page(
+            "Template:TomeStore",
+            "the corrected template",
+            "the first draft",
+            VERSION,
+            ownership=upload.Ownership.HANDED_OVER,
+            overwrite=True,
+        )
+        assert plan.action is upload.Action.EDIT
+        assert plan.text == "the corrected template"
+        assert not upload.is_ours(plan.text)
+
+    def test_overwriting_a_handed_over_page_is_not_adopting_one(self) -> None:
+        # A handed-over page never carries the marker, so deciding `adopted` on
+        # the marker alone would report every template the bot set up as
+        # somebody's page taken over -- in the one sentence the confirmation
+        # prints to be believed.
+        plan = upload.plan_page(
+            "Template:TomeStore",
+            "new",
+            "old",
+            VERSION,
+            ownership=upload.Ownership.HANDED_OVER,
+            overwrite=True,
+        )
+        assert plan.adopted is False
+
+    def test_the_marker_guard_still_refuses_an_owned_page(self) -> None:
+        # The gate is a narrower action beside the guard, never a loosening of
+        # it. An ordinary page the bot did not write is refused exactly as
+        # before.
+        plan = upload.plan_page("Amarok", "new", "somebody's own page", VERSION)
+        assert plan.action is upload.Action.REFUSE
+
+    def test_an_owned_page_is_still_marked_and_still_rewritten(self) -> None:
+        plan = upload.plan_page(
+            "Module:Tome/data.json", "rows", upload.wrap("older rows", VERSION), VERSION
+        )
+        assert plan.action is upload.Action.EDIT
+        assert upload.is_ours(plan.text)
+
+
+class TestTheFolderOfPagesWrittenOnce:
+    """`wiki/` and the manifest naming each file's page."""
+
+    def test_every_file_has_a_title_and_every_title_a_file(self) -> None:
+        # The manifest and the folder drift the moment one is edited without
+        # the other, and a file with no title is a page that silently never
+        # gets published.
+        pages = handover.read()
+        assert len(pages) == len(
+            [
+                one
+                for one in handover.FOLDER.iterdir()
+                if one.name not in handover.NOT_A_PAGE
+            ]
+        )
+
+    def test_no_page_here_is_an_article(self) -> None:
+        # This is what bounds `--overwrite`. A handed-over page carries no
+        # marker, so the marker guard cannot be what stops an article being
+        # rewritten from this folder; the namespace is.
+        for page in handover.read():
+            assert page.title.startswith(handover.NAMESPACES), page.title
+
+    def test_a_lua_module_is_created_under_scribunto(self) -> None:
+        # The wiki validates against the model, so a module with a syntax error
+        # is refused rather than published broken.
+        models = {one.filename: one.content_model for one in handover.read()}
+        assert models["Module_Tome.lua"] == "Scribunto"
+        assert models["Template_TomeStore.wiki"] == ""
+
+    def test_a_file_nobody_gave_a_title_stops_the_run(self, tmp_path: Path) -> None:
+        (tmp_path / "_pages.json").write_text("[]", encoding="utf-8")
+        (tmp_path / "Template_New.wiki").write_text("{{{1}}}", encoding="utf-8")
+        with pytest.raises(handover.NotHandedOver, match="no title"):
+            handover.read(tmp_path)
+
+    def test_a_title_in_the_article_namespace_is_refused(self, tmp_path: Path) -> None:
+        # The failure this check exists for: an article named here, then
+        # `--overwrite`, and 69 KB of somebody's prose replaced by a template.
+        (tmp_path / "_pages.json").write_text(
+            json.dumps([{"file": "Spelunking.wiki", "title": "Spelunking"}]),
+            encoding="utf-8",
+        )
+        (tmp_path / "Spelunking.wiki").write_text("{{Table}}", encoding="utf-8")
+        with pytest.raises(handover.NotHandedOver, match="not in Template:"):
+            handover.read(tmp_path)
+
+    def test_a_subject_is_matched_on_its_title(self) -> None:
+        titles = [one.title for one in handover.for_subject("tome")]
+        assert "Template:TomeTable/row" in titles
+        assert "Template:CompanionStore" not in titles
+
+
+class TestEditingOneArticleOnce:
+    """`wiki-edit-once`: one page, named, diffed, and claiming nothing."""
+
+    def test_it_will_not_take_a_list_of_pages(self) -> None:
+        # The whole safety of this command is that somebody typed out the one
+        # page they meant and read the diff. A way to pass fifty is the
+        # accident it exists to avoid, so passing two must not quietly mean the
+        # second one.
+        with pytest.raises(SystemExit):
+            main(
+                [
+                    "wiki-edit-once",
+                    "--page",
+                    "Spelunking",
+                    "The Caverns",
+                    "--file",
+                    "x.wiki",
+                ]
+            )
+
+    def test_it_refuses_a_page_that_is_not_there(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # It edits an article somebody wrote. Creating one from here would be a
+        # different act with none of the same reasoning behind it.
+        source = tmp_path / "new.wiki"
+        source.write_text("{{SpelunkingTable}}", encoding="utf-8")
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki_edit_once.Wiki", lambda api: _NeverAsked()
+        )
+        code = main(
+            ["wiki-edit-once", "--page", "Nowhere", "--file", str(source)]
+        )
+        assert code == 2
+
+    def test_it_refuses_a_page_the_bot_already_owns(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A marked page is rewritten every run, so a one-off edit to one would
+        # be undone by the next and is a mistake about which command to use.
+        source = tmp_path / "new.wiki"
+        source.write_text("{{SpelunkingTable}}", encoding="utf-8")
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki_edit_once.Wiki",
+            lambda api: _Holding(upload.wrap("generated rows", VERSION)),
+        )
+        code = main(["wiki-edit-once", "--page", "Module:Tome", "--file", str(source)])
+        assert code == 2
+
+    def test_it_refuses_to_blank_a_page(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        source = tmp_path / "empty.wiki"
+        source.write_text("   \n", encoding="utf-8")
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki_edit_once.Wiki",
+            lambda api: _Holding("an article"),
+        )
+        code = main(["wiki-edit-once", "--page", "Spelunking", "--file", str(source)])
+        assert code == 2
+
+    def test_nothing_is_sent_without_the_flag_and_the_diff_is_shown(
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        source = tmp_path / "new.wiki"
+        source.write_text("Prose stays.\n{{SpelunkingTable}}\n", encoding="utf-8")
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki_edit_once.Wiki",
+            lambda api: _Holding("Prose stays.\n{| class=\"wikitable\"\n|}\n"),
+        )
+        code = main(["wiki-edit-once", "--page", "Spelunking", "--file", str(source)])
+        said = capsys.readouterr().out
+        assert code == 0
+        assert "dry run" in said
+        # The diff is the thing being decided, so it is printed before the ask
+        # rather than summarised.
+        assert '-{| class="wikitable"' in said
+        assert "+{{SpelunkingTable}}" in said
+
+
+class _Holding:
+    """Stands in for a wiki that has one page, and refuses to be written to."""
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+    def read(self, title: str) -> str | None:
+        return self.text
+
+    def log_in(self, username: str, password: str) -> None:
+        raise AssertionError("a dry run logged in")
+
+    def edit(self, title: str, text: str, summary: str) -> None:
+        raise AssertionError(f"a dry run wrote {title}")

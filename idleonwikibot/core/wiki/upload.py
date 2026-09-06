@@ -95,6 +95,29 @@ class Action(StrEnum):
     OMIT = "omit"
 
 
+class Ownership(StrEnum):
+    """How much of a page this project claims, which decides two things at once.
+
+    **Whether the page is marked, and whether it is written more than once.**
+    They are one question rather than two: a page carrying the marker says the
+    next run replaces it, so marking a page the bot will never write again tells
+    a reader the opposite of the truth.
+    """
+
+    #: Marked, and rewritten every run. A data module: the bot is the only
+    #: author it will ever have, and an edit to it is lost by design.
+    OWNED = "owned"
+    #: Marked, and written once. A page whose content does not depend on the
+    #: build -- a version's changelog hub is one template call -- where a later
+    #: edit could only undo somebody's improvement to it.
+    CREATED = "created"
+    #: **Not marked, and written once.** A store template, a display template,
+    #: a module: the bot sets it up so nobody has to paste it, and from that
+    #: moment it belongs to whoever maintains the wiki. No marker, because the
+    #: marker's promise -- *edits here are overwritten* -- would be a lie.
+    HANDED_OVER = "handed over"
+
+
 class CredentialsProblem(Exception):
     """A credentials file cannot be used, said without saying what is in it.
 
@@ -173,7 +196,8 @@ def plan_page(
     sent: str | None = None,
     omitted: str = "",
     adopt: bool = False,
-    create_only: bool = False,
+    ownership: Ownership = Ownership.OWNED,
+    overwrite: bool = False,
 ) -> Plan:
     """What a run would do to one page.
 
@@ -188,10 +212,13 @@ def plan_page(
             non-empty stops the page here.
         adopt: Edit a page that exists without the marker, taking it over. The
             run has to ask for this by name, and the plan records that it did.
-        create_only: Write the page if it is not there and never touch it
-            again. For a page whose content does not depend on the build --
-            a version's changelog hub is one template call -- where an edit
-            could only ever undo somebody's improvement to it.
+        ownership: How much of the page this project claims. Decides whether
+            the text is marked and whether the page is written more than once.
+        overwrite: Write a ``CREATED`` or ``HANDED_OVER`` page that is already
+            there. **Off by default and asked for by name**, because the whole
+            of create-once is that a page a person may since have improved is
+            left alone. Iterating on a template one is still designing is what
+            it is for, and the diff is shown before it goes.
 
     Returns:
         The plan. A page that already says exactly what we would write is
@@ -204,7 +231,7 @@ def plan_page(
         from the wiki; and only then the marker, which is what protects a page
         somebody else maintains.
     """
-    wanted = wrap(text, version)
+    wanted = text if ownership is Ownership.HANDED_OVER else wrap(text, version)
     if omitted:
         return Plan(title, Action.OMIT, reason=omitted)
     if sent is not None and sent == wanted:
@@ -213,14 +240,18 @@ def plan_page(
         )
     if current is None:
         return Plan(title, Action.CREATE, delta=len(wanted), text=wanted)
-    if create_only:
+    if ownership is not Ownership.OWNED and not overwrite:
         return Plan(
             title,
             Action.SKIP,
             current=current,
             reason="already there, and this page is only ever created",
         )
-    if not is_ours(current) and not adopt:
+    # A handed-over page has no marker *by design*, so asking `is_ours` about
+    # one would refuse every page the bot itself set up. What bounds this is
+    # the caller: `presentation.py` will not name a page outside the template
+    # namespaces, so an article cannot reach here however it is spelled.
+    if ownership is not Ownership.HANDED_OVER and not is_ours(current) and not adopt:
         return Plan(title, Action.REFUSE, current=current)
     if current.strip() == wanted.strip():
         return Plan(title, Action.SKIP, current=current, text=wanted)
@@ -230,12 +261,20 @@ def plan_page(
         delta=len(wanted) - len(current),
         text=wanted,
         current=current,
-        adopted=not is_ours(current),
+        # Only where the marker guard is what would have stopped this. A
+        # handed-over page never carries the marker, so asking `is_ours` alone
+        # would report every template the bot set up as somebody's page taken
+        # over -- and the confirmation counts these separately, so it would be
+        # a false alarm in the one sentence written to be believed.
+        adopted=ownership is not Ownership.HANDED_OVER and not is_ours(current),
     )
 
 
 def credentials_home() -> Path:
-    """Where a credentials file is looked for when nobody names one.
+    """The credentials **file** looked for when nobody names one, path and name.
+
+    It returns the file, not the directory holding it, so it is used as it
+    stands and never joined with :data:`CREDENTIALS` again.
 
     Under the user's own data directory, never under the project. A secret
     inside a working tree is a secret one ``git add -A`` from being published,

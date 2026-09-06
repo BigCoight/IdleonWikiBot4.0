@@ -1665,3 +1665,71 @@ seven entries no run could serve**, at formats 6, 12 and 13 against a current 15
 `archive rederived` lists the cache with the counters that made each entry, and
 `--prune` removes every superseded one without re-deriving anything. Removal is
 not re-derivation, so it needs no bundle and costs no minutes.
+## How much of a page this project claims is one question, not two
+
+Whether a page carries the generated marker and whether it is written more than
+once are the same decision. The marker's text is *edits here are overwritten*,
+so marking a page the bot will never write again states the opposite of the
+truth, and leaving the marker off a page the bot rewrites every run removes the
+only warning an editor gets.
+
+`Ownership` names the three that are real. **Owned** is marked and rewritten:
+a data module, whose only author the bot will ever be. **Created** is marked and
+written once: a version's changelog hub, one template call whose content does
+not depend on the build. **Handed over** is unmarked and written once: a store
+template, a display template, a module -- set up so nobody has to paste it, and
+from that moment somebody else's.
+
+The fourth combination -- unmarked and rewritten every run -- is a page the
+project claims without saying so, and no caller can ask for it.
+
+## A handed-over page is bounded by its namespace, not by the marker
+
+The marker guard refuses to edit a page that does not carry the marker, and that
+is what protects an article. A handed-over page carries no marker **by design**,
+so the guard cannot be what protects one from being written by that path.
+
+The bound is that nothing outside `Template:`, `Module:` and `Data:` may be
+named as one. `core/wiki/handover.py` refuses any other namespace outright,
+which is checked on the real folder rather than on a fixture: all 55 pages are
+under those three today. The failure it exists for is concrete -- an article
+named in the manifest, then `--overwrite`, and 69 KB of somebody's prose
+replaced by a template call.
+
+`--overwrite` itself is off by default and asked for by name, because after the
+first write the page may carry an editor's improvement. The diff of what it
+would replace is printed before anything is sent, so overwriting one is possible
+and cannot be silent.
+
+## An article is edited once, and the bot claims nothing by doing it
+
+`wiki-edit-once` takes **one page and one file**, prints the diff, asks, and
+writes with no marker and no record of ownership. It exists for one job:
+swapping a hand-written table for a call to the Cargo-backed template that
+replaces it, leaving the article's prose alone.
+
+**It takes no list, and none should be added.** The whole safety of it is that
+somebody typed out the page they meant and read what happens to it; a flag
+taking fifty is the accident it exists to avoid with more steps between.
+
+It is not `--adopt`, which stays as it was. Adopting takes a page over and
+stamps the marker on it -- right for a page the bot should own, wrong for an
+article, where it would promise readers that their edits will be overwritten.
+
+A page that already carries the marker is refused here, because a one-off edit
+to a page rewritten every run is undone by the next run and is a mistake about
+which command to use.
+
+## A wiki title cannot be recovered from a filename
+
+`wiki/` names each file's page in `_pages.json` rather than deriving it. A title
+holds characters Windows refuses, so `:` and `/` are written `_` -- and a space
+is already `_` in a title. Three characters arrive as one:
+`Template_TomeStore.wiki` is `Template:TomeStore`,
+`Template_TomeTable_row.wiki` is `Template:TomeTable/row`, and
+`Data_Talent_notes.wiki` is `Data:Talent notes`.
+
+The manifest is data and a test holds it in step with the folder, both ways: a
+file nobody has given a title to is a page that would silently never be
+published, and an entry naming a file that is gone is a page that cannot be
+written.

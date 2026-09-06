@@ -1,0 +1,222 @@
+[
+  {
+    "file": "Data_Companion_notes.wiki",
+    "title": "Data:Companion notes"
+  },
+  {
+    "file": "Data_Companions.wiki",
+    "title": "Data:Companions"
+  },
+  {
+    "file": "Data_Gem_shop.wiki",
+    "title": "Data:Gem shop"
+  },
+  {
+    "file": "Data_Gem_shop_notes.wiki",
+    "title": "Data:Gem shop notes"
+  },
+  {
+    "file": "Data_NPCDialogue.wiki",
+    "title": "Data:NPCDialogue"
+  },
+  {
+    "file": "Data_NPCNotes.wiki",
+    "title": "Data:NPCNotes"
+  },
+  {
+    "file": "Data_NPCs.wiki",
+    "title": "Data:NPCs"
+  },
+  {
+    "file": "Data_Quests.wiki",
+    "title": "Data:Quests"
+  },
+  {
+    "file": "Data_Talent_notes.wiki",
+    "title": "Data:Talent notes"
+  },
+  {
+    "file": "Data_Talent_tabs.wiki",
+    "title": "Data:Talent tabs"
+  },
+  {
+    "file": "Data_Talents.wiki",
+    "title": "Data:Talents"
+  },
+  {
+    "file": "Data_Tome.wiki",
+    "title": "Data:Tome"
+  },
+  {
+    "file": "Data_Tome_notes.wiki",
+    "title": "Data:Tome notes"
+  },
+  {
+    "file": "Module_Companion.lua",
+    "title": "Module:Companion"
+  },
+  {
+    "file": "Module_Gemshop.lua",
+    "title": "Module:Gemshop"
+  },
+  {
+    "file": "Module_NPC.lua",
+    "title": "Module:NPC"
+  },
+  {
+    "file": "Module_NPCDialogue.lua",
+    "title": "Module:NPCDialogue"
+  },
+  {
+    "file": "Module_Quest.lua",
+    "title": "Module:Quest"
+  },
+  {
+    "file": "Module_Talent.lua",
+    "title": "Module:Talent"
+  },
+  {
+    "file": "Module_TalentTab.lua",
+    "title": "Module:TalentTab"
+  },
+  {
+    "file": "Module_Tome.lua",
+    "title": "Module:Tome"
+  },
+  {
+    "file": "Template_CompanionNote.wiki",
+    "title": "Template:CompanionNote"
+  },
+  {
+    "file": "Template_CompanionStore.wiki",
+    "title": "Template:CompanionStore"
+  },
+  {
+    "file": "Template_CompanionTable.wiki",
+    "title": "Template:CompanionTable"
+  },
+  {
+    "file": "Template_CompanionTable_image.wiki",
+    "title": "Template:CompanionTable/image"
+  },
+  {
+    "file": "Template_CompanionTable_row.wiki",
+    "title": "Template:CompanionTable/row"
+  },
+  {
+    "file": "Template_DialogueStore.wiki",
+    "title": "Template:DialogueStore"
+  },
+  {
+    "file": "Template_GemShopNote.wiki",
+    "title": "Template:GemShopNote"
+  },
+  {
+    "file": "Template_GemShopStore.wiki",
+    "title": "Template:GemShopStore"
+  },
+  {
+    "file": "Template_GemShopTable.wiki",
+    "title": "Template:GemShopTable"
+  },
+  {
+    "file": "Template_GemShopTable_image.wiki",
+    "title": "Template:GemShopTable/image"
+  },
+  {
+    "file": "Template_GemShopTable_row.wiki",
+    "title": "Template:GemShopTable/row"
+  },
+  {
+    "file": "Template_NPCDialogueTable.wiki",
+    "title": "Template:NPCDialogueTable"
+  },
+  {
+    "file": "Template_NPCDialogueTable_Row.wiki",
+    "title": "Template:NPCDialogueTable/Row"
+  },
+  {
+    "file": "Template_NPCInfobox.wiki",
+    "title": "Template:NPCInfobox"
+  },
+  {
+    "file": "Template_NPCInfobox_Box.wiki",
+    "title": "Template:NPCInfobox/Box"
+  },
+  {
+    "file": "Template_NPCNote.wiki",
+    "title": "Template:NPCNote"
+  },
+  {
+    "file": "Template_NPCNotes_Row.wiki",
+    "title": "Template:NPCNotes/Row"
+  },
+  {
+    "file": "Template_NPCQuestTable.wiki",
+    "title": "Template:NPCQuestTable"
+  },
+  {
+    "file": "Template_NPCQuestTable_Row.wiki",
+    "title": "Template:NPCQuestTable/Row"
+  },
+  {
+    "file": "Template_NPCStore.wiki",
+    "title": "Template:NPCStore"
+  },
+  {
+    "file": "Template_QuestNote.wiki",
+    "title": "Template:QuestNote"
+  },
+  {
+    "file": "Template_QuestStore.wiki",
+    "title": "Template:QuestStore"
+  },
+  {
+    "file": "Template_TalentFromStore.wiki",
+    "title": "Template:TalentFromStore"
+  },
+  {
+    "file": "Template_TalentFromStore_row.wiki",
+    "title": "Template:TalentFromStore/row"
+  },
+  {
+    "file": "Template_TalentNote.wiki",
+    "title": "Template:TalentNote"
+  },
+  {
+    "file": "Template_TalentStore.wiki",
+    "title": "Template:TalentStore"
+  },
+  {
+    "file": "Template_TalentTabStore.wiki",
+    "title": "Template:TalentTabStore"
+  },
+  {
+    "file": "Template_TalentTable.wiki",
+    "title": "Template:TalentTable"
+  },
+  {
+    "file": "Template_TalentTable_icon.wiki",
+    "title": "Template:TalentTable/icon"
+  },
+  {
+    "file": "Template_TalentTable_row.wiki",
+    "title": "Template:TalentTable/row"
+  },
+  {
+    "file": "Template_TomeNote.wiki",
+    "title": "Template:TomeNote"
+  },
+  {
+    "file": "Template_TomeStore.wiki",
+    "title": "Template:TomeStore"
+  },
+  {
+    "file": "Template_TomeTable.wiki",
+    "title": "Template:TomeTable"
+  },
+  {
+    "file": "Template_TomeTable_row.wiki",
+    "title": "Template:TomeTable/row"
+  }
+]
