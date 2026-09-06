@@ -1,0 +1,229 @@
+# What a mark in a description stands for, one row at a time.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a regeneration
+# cannot touch what you type here.
+#
+# A description ships with marks where the running game substitutes a number it
+# computes while you play. `{` is the per-level bonus and is the same thing
+# everywhere; the rest are not, and this file is where a particular mark on a
+# particular row is written down.
+#
+# THE TRAP. `}` is not one thing. Measured on 1.21 it appears 794 times across
+# 52 sections and means at least six different things:
+#
+#   TalentDescriptions  "pulling in up to } monsters"   a second per-level value
+#   StarQuests          "Progress:{/}"                  the target
+#   SummonUPG           "Total bonus: +}%"              a running total
+#   NinjaInfo, Research "}x more damage"                a multiplier, 1 + b/100
+#   TaskShopDesc        "Unlocks recipe to craft        A NAME. Not a number at
+#                        Amarok }"                      all.
+#
+# So a reading is written per row and never generalised. A rule read off one
+# section and applied to the others puts arithmetic where a word goes.
+#
+# WHAT AN ENTRY NEEDS.
+#
+# `row` is the position in the section, counting from 0. `named` is what the row
+# is called there. Both, because the row number is how the game addresses it and
+# the name is how we tell that it is still the same row: a patch that inserts an
+# upgrade moves every later one, and an entry that carried only the number would
+# publish a reading of upgrade 38 against whatever now sits at 38. The
+# repository refuses an entry whose row no longer carries its name, the way
+# `spelunking_amber.toml`'s ladder is refused when its upgrade stops naming a
+# colour.
+#
+# `mark` is which mark, and `occurrence` which one of them in that row's
+# description, counting from 1. They are counted **in the column the game
+# ships**, not in what a page prints: a page that drops a clause does not
+# renumber the marks that are left.
+#
+# Then exactly one of:
+#
+#   `says`      the value, written in the game's own marks. `{` is the
+#               per-level bonus and stays a mark, because how a page writes a
+#               per-level bonus is the page's business -- the wiki's shape is
+#               '''(N/Lvl)'''. Bounds go in the expression: `max(10, 50 - {)`,
+#               not a separate floor, so the entry is a transcription of the
+#               game and not an interpretation of it.
+#
+#               **Bracket it where the sentence carries on.** The value is
+#               dropped in where the mark was, and the game's own sentence
+#               writes a `%` or an `x` straight after one -- "}x more amber".
+#               `1 + {%` there reads `1 + (1/Lvl)%x more amber`, which is not
+#               a quantity; `(1 + {%)` reads `(1 + (1/Lvl)%)x more amber`,
+#               which is. The entry knows its own sentence and this is where
+#               that is decided.
+#
+#   `unsayable` why a page can never fill this one, in a sentence. **A row the
+#               save answers still gets an entry.** It is a row somebody has
+#               looked at and settled, and leaving it out makes it
+#               indistinguishable from a row nobody has read yet.
+#
+# `from` quotes the bundle expression the entry was read off, as
+# `spelunking_amber.toml` quotes `AmberDenominator`. An entry without one is not
+# evidence and the repository refuses it.
+#
+# `^` and `#` are always a tally of the reader's own -- "You have ^ Discoveries",
+# "You've found # of these so far" -- so a `says` on one is refused. They need no
+# entry at all; write an `unsayable` one only where the sentence around it is
+# worth explaining.
+#
+# DEFAULT. A mark with no entry prints `?`. A section nobody has written entries
+# for keeps exactly the behaviour it has, and adding the first entry for a
+# section cannot change any other.
+#
+# Measured 2026-09-06 on 1.21 from `generated/exported/latest/logic/Spelunk.md`.
+# Re-take it if the shop grows.
+
+# ---------------------------------------------------------------------------
+# The spelunking shop. `$` is the upgrade's own running total -- the game's
+# `Spelunk("ShopUpgBonus", row, 0)` -- and `}` is a multiplier written from it.
+#
+# `ShopUpgBonus` builds every row's total as bonusPerLevel x level, then adjusts
+# four of them with arithmetic a page can do:
+#
+#     TOT[7]  = 15 + b / (250 + b) * 45      TOT[25] = 1 + b
+#     TOT[19] = max(10, 50 - b)              TOT[38] = 20 + b
+#
+# and multiplies sixteen of them by something only a save holds -- rows 0-3,
+# 8-10, 44-46, 54-56 and 59-61. Which of those a mark lands in is what decides
+# whether it can be said, and it is settled per row below rather than by the
+# list.
+# ---------------------------------------------------------------------------
+
+[[section]]
+name = "SpelunkUpg"
+# Which column of a row holds the name the entries are checked against, and
+# which holds the description the marks are counted in.
+name_column = 0
+text_column = 12
+
+[[section.readout]]
+row = 6
+named = "Overstim Meter"
+mark = "$"
+occurrence = 1
+says = "(30 + {)"
+from = 'Spelunk("OverstimBonus_PerLV") = 30 + Spelunk("ShopUpgBonus", 6, 0)'
+
+[[section.readout]]
+row = 19
+named = "Less Taxes"
+mark = "$"
+occurrence = 1
+says = "max(10, 50 - {)"
+from = 'ShopUpgBonus: TOT[19] = max(10, 50 - TOT[19]) · Spelunk("TollExitTax") = 1 - Spelunk("ShopUpgBonus", 19, 0) / 100'
+
+[[section.readout]]
+row = 25
+named = "Duplicate Elixirs"
+mark = "$"
+occurrence = 1
+says = "min(5, 1 + {)"
+from = 'ShopUpgBonus: TOT[25] = 1 + TOT[25] · the game reads it as round(min(5, Spelunk("ShopUpgBonus", 25, 0)))'
+
+[[section.readout]]
+row = 38
+named = "Nova Blast"
+mark = "$"
+occurrence = 1
+says = "(20 + {)"
+from = 'ShopUpgBonus: TOT[38] = 20 + TOT[38] · Spelunk("NovaBlastHitChance") = Spelunk("ShopUpgBonus", 38, 0) / 100'
+
+[[section.readout]]
+row = 49
+named = "Turquoise Hardhat"
+mark = "}"
+occurrence = 1
+says = "(1 + {%)"
+from = 'Summoning("AllMasterclassDropz"): ... * (1 + Spelunk("ShopUpgBonus", 49, 0) / 100)'
+
+[[section.readout]]
+row = 65
+named = "Striped Hardhat"
+mark = "}"
+occurrence = 1
+says = "(1 + {%)"
+from = 'RoyalG("BarExpRate_Base"): cache.DNSM.rBarXPdn *= (1 + Spelunk("ShopUpgBonus", 65, 0) / 100)'
+
+# --- The ones a page cannot fill. Each has been read and settled. ------------
+
+[[section.readout]]
+row = 5
+named = "Stamina Resurgence"
+mark = "$"
+occurrence = 1
+unsayable = "the regen rate is a rate per hour built from every player's own stamina and levels"
+from = 'Spelunk("StaminaRegenRate") adds Spelunk("ShopUpgBonus", 5, 0) to four other terms and reads save.PlayerDATABASE'
+
+[[section.readout]]
+row = 7
+named = "Amber on the Rocks"
+mark = "~"
+occurrence = 1
+unsayable = "the chance is this upgrade's total plus two other upgrades' levels, and those are the reader's own"
+from = 'Spelunk("AmberDropChance") = min(0.8, 1 / (1 + 9 * ShopUpgBonus(67, 0)) * ((ShopUpgBonus(7, 0) + ShopUpgBonus(52, 0)) / 100))'
+
+[[section.readout]]
+row = 18
+named = "Uncanny Ability to Find Narrow Passages"
+mark = "}"
+occurrence = 1
+unsayable = "it is not a multiplier: the game adds this total to an alchemy bubble inside a floor(), and the sentence's 'x' is the game's own word rather than a factor it computes"
+from = 'Spelunk("HolesToNextFloor") = floor(min(3, 1 + (randomFloat() + (Spelunk("ShopUpgBonus", 18, 0) + cache.DNSM.AlchBubbles.M11) / 100)))'
+
+[[section.readout]]
+row = 21
+named = "Deep Pockets"
+mark = "$"
+occurrence = 1
+unsayable = "the example reads the depth you are on, which is an unnamed live value; the sentence's own 'Depth 7' cannot be reproduced from the expression"
+from = 'Spelunk("AmberGain"): ... * (1 + Spelunk("ShopUpgBonus", 21, 0) * (save.PixelHelperActor[26].ActorEvents_713._GenINFO[70] + 1) / 150)'
+
+[[section.readout]]
+row = 22
+named = "Rope Subsidy"
+mark = "}"
+occurrence = 1
+unsayable = "no rule reads upgrade 22 anywhere in the extracted logic, so there is nothing to say it with; the other `}` rows of this section are not evidence for this one"
+from = 'searched every rule in generated/exported/latest/logic/ for Spelunk("ShopUpgBonus", 22 -- there is none'
+
+[[section.readout]]
+row = 27
+named = "A Truly Exalted Find"
+mark = "$"
+occurrence = 1
+unsayable = "the chance divides by a power of the reader's own Exalted count"
+from = 'Spelunk("ExaltDropChance") = 1 / (60 * pow(8, save.Spelunk[4][3] + ...)) * (1 + Spelunk("ShopUpgBonus", 27, 0) / 100)'
+
+[[section.readout]]
+row = 28
+named = "A Scintillatingly Prismatic Find"
+mark = "$"
+occurrence = 1
+unsayable = "the chance divides by a power of the reader's own Prisma count"
+from = 'Spelunk("PrismaDropChance") = 1 / (100 * pow(1.5, save.Spelunk[4][4] + ...)) * (1 + Spelunk("ShopUpgBonus", 28, 0) / 100)'
+
+[[section.readout]]
+row = 40
+named = "Min-Maxed Nova Blasts"
+mark = "$"
+occurrence = 1
+unsayable = "it is the name of the best tool the reader has unlocked, not a number"
+from = 'the sentence reads "the $ that does #x Damage"; the tool is whichever of the ones the reader has unlocked is furthest along'
+
+[[section.readout]]
+row = 40
+named = "Min-Maxed Nova Blasts"
+mark = "#"
+occurrence = 1
+unsayable = "the damage of the best tool the reader has unlocked"
+from = 'the sentence reads "the $ that does #x Damage"; the tool is whichever of the ones the reader has unlocked is furthest along'
+
+[[section.readout]]
+row = 43
+named = "Grand Discoveries"
+mark = "$"
+occurrence = 1
+unsayable = "the chance halves for each Grand Discovery already made in that tunnel, and reads the reader's own level"
+from = 'Spelunk("GrandDiscoveries_FindChance") = 0.00004 * (1 + Spelunk("ShopUpgBonus", 43, 0) / 100) * ... * (1 / pow(2, save.Spelunk[44][t])) * (1 + save.Lv0[19] * ...)'

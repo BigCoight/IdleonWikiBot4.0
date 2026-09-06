@@ -42,13 +42,36 @@ but the first, and four too low on two of them.
 
 The first upgrade is visible unconditionally and gets nothing.
 
-=== Description ===
-The game's own sentence, marks and all. <code>{</code> is where the per-level
-bonus goes, <code>@</code> is a line break, and <code>$</code>, <code>#</code>,
-<code>^</code>, <code>~</code> and <code>}</code> are numbers only a running
-game has — your current total, your current chance. [[Module:Spelunking]] puts
-them in, because doing it here would mean a page that wants the sentence whole
-could not have it.
+=== Description and Filled ===
+<code>Description</code> is the game's own sentence, marks and all.
+<code>{</code> is where the per-level bonus goes, <code>@</code> is a line
+break, and <code>$</code>, <code>#</code>, <code>^</code>, <code>~</code> and
+<code>}</code> are numbers only a running game has — your current total, your
+current chance.
+
+<code>Filled</code> is the same sentence with the numbers a page '''can''' carry
+put in, written in the game's own arithmetic: ''Nova Blast'' is a
+<code>20 + (N/Lvl)%</code> chance and not a <code>(N/Lvl)%</code> one.
+<code>{</code> and <code>@</code> are '''still marks in it''' — how a page
+writes a per-level bonus and a line break is the page's own business, and
+[[Module:Spelunking]] puts those two in.
+
+'''Both, not one.''' A page that wants the words the game wrote has them; a page
+that wants the arithmetic has that. Replacing <code>Description</code> would
+have taken the first away.
+
+'''Where the number is one only a save has, <code>Filled</code> prints
+<code>?</code>.''' Six rows of this shop are like that — the stamina regen rate,
+the Exalted and Prisma drop chances, the Grand Discovery chance, the best tool
+you own, and the depth bonus's own example — and none of them is guessed at. The
+placeholder is '''not''' <code>x</code>: the game writes <code>x</code> after a
+multiplier itself, so <code>x</code> there printed ''xx more amber''.
+
+What each mark on each row means is written down one row at a time in the bot's
+<code>overrides/tables/readouts.toml</code>, with the game's own expression
+quoted beside it. It is per row on purpose: <code>}</code> means at least six
+different things across the game's sections, and in one of them it is not a
+number at all.
 
 === Cargo Declare ===
 {{#cargo_declare:_table=SpelunkingShop
@@ -60,6 +83,7 @@ could not have it.
  |UnlockCost=String
  |LevelCost=String
  |Description=Wikitext
+ |Filled=Wikitext
  |TotalBonus=Wikitext
  |BonusPerLevel=Float
  |CostBase=Float
@@ -75,6 +99,7 @@ could not have it.
  |UnlockCost={{{unlockCost|}}}
  |LevelCost={{{levelCost|}}}
  |Description={{{description|}}}
+ |Filled={{{filled|}}}
  |TotalBonus={{{totalBonus|}}}
  |BonusPerLevel={{{bonusPerLevel|}}}
  |CostBase={{{costBase|}}}

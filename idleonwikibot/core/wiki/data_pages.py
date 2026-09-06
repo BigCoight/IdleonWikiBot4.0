@@ -39,11 +39,13 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
 
+from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
+from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
@@ -885,6 +887,27 @@ def _says(description: str) -> tuple[str, str]:
     return " @ ".join(kept), " ".join(readouts)
 
 
+def _filled(description: str, readouts: ReadoutRepo, section: str, row: int) -> str:
+    """The same sentence, with the numbers a page can carry put in.
+
+    Published **beside** the game's sentence rather than instead of it: a page
+    that wants the words the game wrote, marks and all, still has them.
+
+    The marks are addressed before the sentence is cut up, so an entry naming
+    the second ``$`` of the game's own column goes on meaning that one after a
+    clause between the two has been dropped. A mark with no entry -- because
+    nobody has read that section, or because the number comes out of a save --
+    comes back as `marks.UNSAYABLE`.
+
+    ``{`` and ``@`` are left in. How a page writes a per-level bonus and a line
+    break is the page's business, and the wiki's shapes are ``'''(N/Lvl)'''``
+    and nothing at all.
+    """
+    return marks.resolve(
+        _says(marks.address(description))[0], readouts.says(section, row)
+    )
+
+
 #: What ``ShopUpgCost`` multiplies a spelunking shop price by for where the
 #: upgrade is drawn: 9.5 per column across, 6.3 per tier down. Held as exact
 #: fractions -- the far corner of the shop is 9.5**21 * 6.3**3 * 1e16, and a
@@ -942,11 +965,18 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     and none of them is a fact about the upgrade. ``costBase`` stays beside them
     because it is what the game's own row holds.
 
-    The description keeps the game's own marks. ``{`` is where the per-level
+    ``description`` keeps the game's own marks. ``{`` is where the per-level
     bonus goes, ``@`` separates lines, and ``$`` and ``#`` are numbers the
     running game fills in. Putting any of them in is presentation -- a page that
     wants the sentence whole and a page that wants the parts both get what they
     need.
+
+    ``filled`` is the same sentence with the numbers a page **can** carry put
+    in, from `overrides/tables/readouts.toml`. It is beside the raw sentence and
+    not instead of it, and the marks it cannot fill are marked rather than
+    guessed. Six of the shop's rows have a number no page will ever have -- the
+    stamina regen rate, the Exalted and Prisma drop chances, and the rest --
+    and those say so.
 
     ``unlockedBy`` is **which upgrade has to be owned first**, by the same
     number the page puts on the pictures. The game holds it as a position in its
@@ -960,25 +990,28 @@ def spelunking_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     the game wrote while letting a page show only the part that is a fact about
     the upgrade.
     """
+    readouts = source.repo(ReadoutRepo)
     rows: list[dict[str, Any]] = []
-    for order, (_key, one) in enumerate(source.repo(UpgradeRepo).items(), start=1):
-        unlock_cost, level_cost = _shop_cost(one, order - 1)
+    for at, one in enumerate(source.repo(UpgradeRepo).as_list):
+        unlock_cost, level_cost = _shop_cost(one, at)
+        said, total = _says(str(one.description))
         rows.append(
             {
                 "name": str(one.name),
                 "nameKey": _name_key(str(one.name)),
-                "order": order,
+                "order": at + 1,
                 "column": int(one.column) + 1,
                 "tier": int(one.tier) + 1,
                 "unlockCost": unlock_cost,
                 "levelCost": level_cost,
-                "description": _says(str(one.description))[0],
-                "totalBonus": _says(str(one.description))[1],
+                "description": said,
+                "filled": _filled(str(one.description), readouts, "SpelunkUpg", at),
+                "totalBonus": total,
                 "bonusPerLevel": _whole(one.bonus_per_level),
                 "costBase": _whole(one.cost_base),
                 "costIncrement": _whole(one.cost_increment),
                 "maxLevel": _whole(one.max_level),
-                "unlockedBy": "" if order == 1 else int(one.unlocked_by) + 1,
+                "unlockedBy": "" if at == 0 else int(one.unlocked_by) + 1,
             }
         )
     return rows

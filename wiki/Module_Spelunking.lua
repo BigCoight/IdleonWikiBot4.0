@@ -170,8 +170,11 @@ function p.elixirs(frame)
         local said = row.Description or ''
         said = said:gsub('{', tostring(row.Quantity or ''))
         -- `@` last: the game writes a space either side of it, and the two left
-        -- behind collapse into one when the page is drawn.
-        said = said:gsub('%$', 'x'):gsub('#', 'x'):gsub('%^', 'x'):gsub('@', '')
+        -- behind collapse into one when the page is drawn. No elixir carries
+        -- any of the other marks today, so `?` never appears here; it is the
+        -- same placeholder the shop uses, so that one added by a patch does not
+        -- read differently three tables apart.
+        said = said:gsub('[%$#%^]', '?'):gsub('@', '')
         out[#out + 1] = table.concat({
             '|style="text-align: center"|[[File:Spelunking Elixir ',
             tostring(row.Position), '.png|link=]]<br>', said,
@@ -278,8 +281,8 @@ end
 -- upgrades are stored after them.
 function p.shop(frame)
     local ok, rows = pcall(mw.ext.cargo.query, 'SpelunkingShop',
-        'Name,Ordering,ShopColumn,Description,BonusPerLevel,UnlockCost,LevelCost,'
-        .. 'CostIncrement,MaxLevel,UnlockedBy',
+        'Name,Ordering,ShopColumn,Description,Filled,BonusPerLevel,UnlockCost,'
+        .. 'LevelCost,CostIncrement,MaxLevel,UnlockedBy',
         { orderBy = 'ShopColumn, Ordering', limit = frame.args.limit or '200' })
     if not ok or not rows or #rows == 0 then return '' end
 
@@ -307,12 +310,23 @@ function p.shop(frame)
             out[#out + 1] = '|-'
             out[#out + 1] = '!rowspan="' .. tostring(held[column] + 1) .. '"|' .. column
         end
-        -- The game's own sentence. `{` is where the per-level bonus goes, `$`,
-        -- `#` and `^` are numbers only a running game has, and `@` is a line
-        -- break it already writes a space either side of.
-        local said = (row.Description or '')
+        -- `Filled` is the game's sentence with the numbers a page can carry
+        -- already in it, and `?` where the number is one only a save has. What
+        -- is left for a page to do is the two marks that are presentation: `{`,
+        -- the per-level bonus, which the wiki writes as '''(N/Lvl)''', and `@`,
+        -- a line break the game already puts a space either side of.
+        --
+        -- `Description` is the fallback, and it is the raw sentence: a wiki
+        -- whose store has not been re-run since `Filled` was declared has an
+        -- empty column, and printing the game's marks at a reader is worse than
+        -- printing `?`. **The placeholder is not `x`** -- the game writes `x`
+        -- after a multiplier itself, and `x` here printed "xx more amber".
+        local sentence = row.Filled
+        if sentence == nil or sentence == '' then
+            sentence = (row.Description or ''):gsub('[%$#%^~%[%]}]', '?')
+        end
+        local said = sentence
             :gsub('{', "'''(" .. tostring(row.BonusPerLevel or '') .. "/Lvl)'''")
-            :gsub('[%$#%^~}]', 'x')
             :gsub('@', '')
         local most = tonumber(row.MaxLevel) or 0
         out[#out + 1] = '|-'

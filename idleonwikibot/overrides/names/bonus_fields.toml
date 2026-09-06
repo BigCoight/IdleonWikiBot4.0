@@ -1511,3 +1511,33 @@ rows = 13
 marked = 1
 reason = "the upgrade's own name; one row spells a whole sentence into it"
 
+
+# The three below are counted on 1.21 and not on 1.20d. The section they read,
+# `SpelunkUpg`, does not exist before it.
+
+[[field]]
+repository = "ReadoutRepo"
+path = "readings[].mark"
+verdict = "Flavour"
+shape = "none"
+rows = 16
+marked = 16
+reason = "one character: which of the game's substitution marks the reading is about, so every value is a marker and none is a sentence"
+
+[[field]]
+repository = "ReadoutRepo"
+path = "readings[].says"
+verdict = "Flavour"
+shape = "none"
+rows = 6
+marked = 6
+reason = "the arithmetic that goes where a mark is -- `(20 + {)` -- and not a bonus; the effect is the sentence it is dropped into, `SpelunkingUpgradeRepo.description`"
+
+[[field]]
+repository = "ReadoutRepo"
+path = "readings[].unsayable"
+verdict = "Flavour"
+shape = "none"
+rows = 10
+marked = 1
+reason = "why no page can fill that mark, written for a maintainer; one reason quotes a `}` and that is the marker counted here"
