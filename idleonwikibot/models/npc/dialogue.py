@@ -58,6 +58,23 @@ class Quest(Model):
 
     rewards: list[Component] = []
 
+    #: True where finishing this once finishes it for every character.
+    #: `AccountWideQuests` names the NPC and the dialogue index rather than the
+    #: quest's own `internal_name`, which numbers differently -- Potti's quests
+    #: are `Potti1`..`Potti7` at dialogue indices 3, 6, 9 and so on -- so the
+    #: join is on the two the game itself uses. All 96 of its rows reach a
+    #: quest that way.
+    account_wide: Flag = False
+
+    #: True where this quest is one of the NPC's main-story steps.
+    #:
+    #: From the middle list of `MainQuests`, which is the only part of that
+    #: table the game reads per quest: an index in it draws `Qindicator2.png`
+    #: above the NPC instead of the ordinary marker, and marks the entry in the
+    #: quest journal with its own font and a `*` before the title. The other
+    #: two lists are about the NPC rather than the quest and stay there.
+    main_story: Flag = False
+
     class Meta:
         match_on = "index"
 
