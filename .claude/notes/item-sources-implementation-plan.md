@@ -564,6 +564,41 @@ So the rule is a boundary rather than a rename:
 That is a live inconsistency in something already published, not a hypothetical.
 It wants its own task rather than riding along with the item work.
 
+### Redesigning the Slab as a grid
+
+**The maintainer wants the game's own shape**: an icon grid with the item's name
+under each in small text, in the wiki's styling.
+
+**A flex grid, not a table.** Cargo's `format=template` concatenates its results
+with nothing between them, so a table needs a row break every N cells and Cargo
+cannot count -- that is what forced Lua on the spelunking elixir grid. Flex
+needs no breaks: the cells wrap themselves, and the grid reflows to whatever
+width the reader has. So this needs **no module at all**, just a query and a
+cell template.
+
+One cell, prototyped and rendered:
+
+    <div class="slab-item">[[File:NAME.png|48px|link=NAME]]<br>
+    <small>[[NAME|NAME]]</small></div>
+
+and the query behind it:
+
+    tables=ItemData | where=SlabOrder >= 0 | order by=SlabOrder
+    | format=template | template=SlabGrid/cell
+
+**Weight is not a problem, measured rather than assumed.** A cell renders to
+about 440 bytes, so all 1,927 come to roughly **0.8 MB** of HTML -- and the page
+as it stands today already renders **799,975 bytes** for its 1,702 rows. Same
+weight, 225 more items, so the pagination the current dynamic table uses can go.
+
+Two things to settle before it is built, both already scoped above: the three
+dungeon twins want their `(Dungeon)` names or the grid shows Goldfish twice, and
+the 84 newly-listed items want their red links counted.
+
+**And this is the consumer to move first.** It is a single 604-byte page that
+nothing else depends on, so it proves `ItemData` is right before anything harder
+reads it.
+
 ## The execution plan
 
 **Stage 1 -- the key.** Mostly measured already. What is left: the 90 items with
