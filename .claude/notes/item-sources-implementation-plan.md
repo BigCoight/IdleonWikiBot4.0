@@ -50,20 +50,34 @@ the interesting half:
 * **82** the wiki calls unobtainable, we found a source for -- 31 of them a
   `Code` source, which is the game granting itself an item.
 
-**What the wiki names as the source of those 126 gaps** is the triage, and it
-sorts into three piles by whether `SourceRepo` has a route at all. Its fifteen
-kinds are AnvilProduce, Bundle, Code, Custom, Drop, FlurboShop, GemShop,
-PostOffice, Quest, Recipe, Refinery, SkullShop, TaskUnlock, Vendor, WeeklyShop.
+**The 126 gaps sort by whether the wiki DERIVES its answer or was told it**, and
+that is the only split that matters. An item the wiki knows because somebody
+typed an `ExtraSourceData` row is not a hole in our derivation -- the game's
+files do not say it, and no route will ever reach it.
 
-| Pile | Named by the wiki | Why |
+| | |
+| --- | --- |
+| the wiki also knows it **only by hand** | **106** -- manual for good |
+| the wiki **derives** it from its own tables | **20** -- ours to close |
+
+**A first pass sorted them by the name the wiki shows and got this wrong.** By
+that reading "Gem Shop 24" looked like the cheapest win, because the route
+exists and yields 110 sources. It is the opposite: all 27 Gem Shop items have a
+hand-written row, 27 of them written on the `Gem Shop` page itself, and none is
+in `MTXinfo`. They are real-money cosmetics the game's own shop grid does not
+carry. Sort by the wiki's *name* and you chase the largest pile first; sort by
+whether it is derived and that pile disappears.
+
+The 20 that remain are two routes:
+
+| Route | Items | We hold |
 | --- | --- | --- |
-| **A route we have not written** | Dungeons 22, Trapping 11, Choppin 7, The Tome 7, Catching 3, Forging 3, Mining 2 | no kind covers any of them, and we hold repos for several. This is the bot owning more, and it is where the work pays |
-| **A route we have, missing rows** | Gem Shop 24 | `GemShop` produces 110 sources already, so 24 missing is a bug rather than an absence |
-| **Never derivable** | Events/Giftmas 10, Valentslimes 7, Anniversary 6, Summer Break 4, Random Events 7 | a date, not a rule. The maintainer's line: what we cannot find is manual, and these are it |
+| **The Tome** | 7 | `TomeRepo` |
+| **Spirit and critter drops** | 13 | Sprout, Lantern, River, Woodlin, Leek and Ceramic Spirit; Baby and Mama Troll; Samurai Guardian; Ricecake; Royal Egg |
 
-So roughly **55 of the 126 are reachable by writing routes**, 24 by fixing one,
-and about 34 are manual for good. That is the shape of "the bot owns as much as
-it can".
+So "write as many routes as we can" has a small, precise answer: **two routes,
+twenty items**. Everything else the wiki knows and we do not, it knows because a
+person told it.
 
 Deliverable stays the diff against their 203, not the rule.
 
