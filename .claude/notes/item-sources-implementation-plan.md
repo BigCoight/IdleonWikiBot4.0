@@ -263,6 +263,52 @@ Sized, so it is a known quantity when it is picked up:
 the mis-kinding recorded above can wait for the same piece of work rather than
 being fixed on its own.
 
+## `Unobtainable` is settled: no source row
+
+**The maintainer's rule, 2026-09-07.** An item is unobtainable when the table
+holds no source for it. No judgement about kinds, and it falls out of the data
+rather than being maintained.
+
+Two things it needs to be right about. It is counted over the **union of the
+bot's rows and the editors' manual ones** -- an item with a hand-written source
+is obtainable however little the game's files say -- and `Code` does not count,
+because the game handing itself an item is not a way a player gets one.
+
+Measured against the 203 the wiki marks today:
+
+| Counting | We would mark | Agreeing with their 203 | They mark, we would not | We would mark, they do not |
+| --- | --- | --- | --- | --- |
+| any source at all | 238 | 168 | 35 | 70 |
+| **only sources a player can use** | 262 | **185** | **18** | 77 |
+
+Excluding `Code` is the better rule on both counts that matter: agreement rises
+and the items the wiki calls unobtainable that we would not falls by half.
+
+**The last column is not yet a disagreement.** It is counted over all 2,041
+cached items, and those include Cards, Stamps and Fishing -- families
+`SourceRepo` does not cover. Re-take it once the table's coverage is settled;
+until then it measures scope rather than correctness.
+
+This also depends on the weekly shop fix above. Re-kinding those 53 out of
+`Code` is what makes `Code` mean what the rule assumes it means.
+
+## An item page wants more than sources
+
+**The maintainer, 2026-09-07:** an item page should carry everything an item
+page could have -- detailed drops, used-in, recipes, and the rest -- so each
+wants a table. The repos already exported, any of which could back one:
+
+`AnvilRepo`, `CardDropChanceRepo`, `CritterRepo`, `DetDropsRepo`,
+`FishingToolkitRepo`, `ItemDetailRepo`, `ItemEquipNoteRepo`, `ItemSetRepo`,
+`ObolRarityRepo`, `ObolShapeRepo`, `RecipeRepo`, `SpecificItemRepo`,
+`StampBonusIndexRepo`, `StampDescriptionRepo`, `StatueRepo`,
+`StorageOrderRepo`, `TrapBoxRepo`, `UsesRepo`, `VendorRepo`.
+
+Two things carry over from everything measured above and should not be
+re-learned per table: **the storing has to be split** -- sources alone are 6,284
+rows and will not fit one page -- and **each new table is parallel, with its
+consumers moved one at a time**. Nothing else about the shape changes.
+
 ## Stage 3 -- Two tables, both generated, both parallel to the old ones
 
 `Module:ItemSource/data.json` is the single truth. Two tables come out of it:
