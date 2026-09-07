@@ -9,47 +9,63 @@ The end state: the bot maintains sources and used-in from `SourceRepo` and
 never duplicate; and the ninety-odd article pages reading the present tables
 keep working throughout.
 
-## Stage 1 -- Settle the item key. Nothing else can start.
+## Stage 1 -- Settle the item key
 
-**The join we have been assuming does not hold.** Joining our items to theirs on
-display name, measured:
+**Measured 2026-09-07, so this stage is largely done.** `scratch/unmatched.py`
+holds it.
+
+Comparing on the raw display name gave 570 unmatched. **Normalising first --
+HTML entities, both kinds of apostrophe, whitespace -- takes it to 548**; the
+other 22 were punctuation rather than different items. Do that before believing
+any name comparison here.
+
+Of the 548:
 
 | | |
 | --- | --- |
-| our items | 1,977 |
-| **with no display name at all** | **90** |
-| distinct display names among the rest | 1,619, so roughly 270 names are shared by more than one item |
-| on the wiki, absent from `SourceRepo` | **570** |
-| in `SourceRepo`, absent from the wiki | **148** |
+| Cards | 255 |
+| Stamps | 9 |
+| Fishing accessories | 2 |
+| **Items -- the real gap** | **282** |
 
-The 570 is the number to take apart first. `ItemSources` covers four families --
-Items, Cards, Stamps, Fishing -- and those last three are 433 rows that
-`SourceRepo` is not expected to hold. If that accounts for them the real
-shortfall is around 137; if it does not, the premise is wrong. **Check it before
-believing any later count.**
+So the families explain 266, not the 433 first assumed. The 282 splits again,
+and the split is the useful part:
 
-Deliverable: a resolved key per item, an override file for what no route
-reaches, and a report naming every unresolved one with the reason. Nothing is
-published in this stage.
+* **247 we know from `ItemRepo` but derived no source for.**
+* **35 we have never heard of** -- `Anvil Tab 8`, `Liquid Nitrogen`,
+  `IOU One Blue Crystal`, `Birthday Candle`. Some read like real items; worth a
+  look on their own.
 
-**Why first:** every count in every later stage is computed through this join. A
-plan built on a broken key produces confident, wrong numbers.
+Still to settle: the 90 items with no display name and the ~270 names shared by
+more than one item. Both need a key that is not the name.
 
-## Stage 2 -- Decide what `Unobtainable` means
+## Stage 2 -- `Unobtainable`, and the 126 gaps behind it
 
-203 of the wiki's 2,041 carry it, and for those it is the whole blob. **We
-cannot derive it today: not one of our 1,977 items has an empty source list.**
-Of the 203, only 35 appear in `SourceRepo` at all, and we give 31 of those a
-`Code` source.
+**Of the 247 we derived no source for, the wiki marks 121 `Unobtainable`.** So
+*"we found no source"* and *"a player cannot get it"* agree 121 times -- a
+starting point for the rule, not the rule itself, because the disagreement is
+the interesting half:
 
-So the rule is probably *"the only ways to get it are ones a player cannot
-use"* -- `Code` and some of `Custom` -- rather than *"it has no sources"*. That
-is a decision about kinds, and it needs the maintainer.
+* **126** we found no source for, the wiki says are obtainable. **Our gaps.**
+* **82** the wiki calls unobtainable, we found a source for -- 31 of them a
+  `Code` source, which is the game granting itself an item.
 
-Deliverable: a rule, and its diff against their 203 -- ours-only, theirs-only,
-agreed. **The diff is the deliverable, not the rule**: a rule that quietly
-disagrees with 40 of their items is worse than no rule, because 32 pages filter
-on it.
+**What the wiki names as the source of those 126 gaps** is the triage, and it
+sorts into three piles by whether `SourceRepo` has a route at all. Its fifteen
+kinds are AnvilProduce, Bundle, Code, Custom, Drop, FlurboShop, GemShop,
+PostOffice, Quest, Recipe, Refinery, SkullShop, TaskUnlock, Vendor, WeeklyShop.
+
+| Pile | Named by the wiki | Why |
+| --- | --- | --- |
+| **A route we have not written** | Dungeons 22, Trapping 11, Choppin 7, The Tome 7, Catching 3, Forging 3, Mining 2 | no kind covers any of them, and we hold repos for several. This is the bot owning more, and it is where the work pays |
+| **A route we have, missing rows** | Gem Shop 24 | `GemShop` produces 110 sources already, so 24 missing is a bug rather than an absence |
+| **Never derivable** | Events/Giftmas 10, Valentslimes 7, Anniversary 6, Summer Break 4, Random Events 7 | a date, not a rule. The maintainer's line: what we cannot find is manual, and these are it |
+
+So roughly **55 of the 126 are reachable by writing routes**, 24 by fixing one,
+and about 34 are manual for good. That is the shape of "the bot owns as much as
+it can".
+
+Deliverable stays the diff against their 203, not the rule.
 
 ## Stage 3 -- Two tables, both generated, both parallel to the old ones
 
