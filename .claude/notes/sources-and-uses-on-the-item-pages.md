@@ -87,6 +87,31 @@ registration key, a shop's map index. Our `page` field is filled only by hand,
 for custom sources. So any comparison joins on display name, and the unmatched
 remainder is the bulk of the noise until a name mapping exists.
 
+## Who reads each table, which is the migration cost
+
+New tables are not an addition: every query against an old table has to move
+too. Measured by `insource:` across articles, templates, modules and Data
+pages, so a page here writes the table's name in its own wikitext.
+
+| Table | Read on | What those pages are |
+| --- | --- | --- |
+| `NormalDropTables` | **54** | `DropTable1`..`DropTable34`, `SuperDropTable1`..`7`, and the `Template:DropTable/*` family |
+| `ItemSources` | **39** | hub articles listing items -- Storage, Obols, Resources, Mining, Fishing, Food, Statues, Breeding, Quest Items |
+| `RareDropTables` | **15** | the same SuperDropTables, `Module:SourcesQuery`, `Template:RareDropTable/*` |
+| `UsedinExtraData` | **5** | all templates and modules: `Module:Usedin`, `Template:Usedin`, `/datarow`, `/print`, `TypeUsedIn` |
+| `ExtraSourceData` | **3** | `Module:SourcesQuery`, `Template:Sources/datarow`, and the `Fishing` article |
+| `item_sources` | **1** | `Template:ItemSource`. Confirms it is dead |
+
+**The asymmetry decides the order.** The two manual tables have eight consumers
+between them and seven are templates or modules -- so replacing what feeds them
+is a handful of edits, not a sweep. `ItemSources` and the drop tables are read
+by ninety-odd article pages, and those are the hand-written work not to be gutted
+until the bot's tables are right.
+
+So the cheap half and the safe half are the same half: build the bot tables,
+point `Module:SourcesQuery` and `Module:Usedin` at them, and leave the ninety
+article pages reading exactly what they read now until they are ready to move.
+
 ## Two capabilities the bot does not have yet
 
 **Creating article pages.** New enemies and NPCs need pages made, not just
