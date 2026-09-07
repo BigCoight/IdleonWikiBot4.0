@@ -21,6 +21,13 @@ Four kinds of question, all about things nothing in the shipped data can name:
   Swept out of the models by :mod:`core.tools.reports.unnamed_columns`, and asked per column
   of a section rather than per field of ours: the section name and the column
   number are the game's own words, and the field name is not.
+* **Written questions** -- the one kind nothing sweeps. Some findings are not
+  about a column of a table and are not about a slot of a save, and nothing in
+  the bundle holds the answer, so no sweep can raise them: what
+  ``Qindicator6.png`` means is a picture's meaning. They are written by hand in
+  ``overrides/tables/written_questions.toml``, and a **regeneration keeps every
+  one of them**, which is what the file is for -- a question that lives in a
+  note somewhere is a question nobody sends.
 
 The output, ``reports/questions-for-the-developer.md``, is for the person who wrote
 the game and has never heard of this project. So it may use the game's own
@@ -63,6 +70,7 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.core.logic.rules import RuleRecord, load_rules
 from idleonwikibot.core.save.evidence import describe, newest_save
+from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.tools.reports.shipped_names import row_id
 from idleonwikibot.core.tools.reports.unnamed_columns import (
     SectionColumns,
@@ -79,6 +87,11 @@ from idleonwikibot.repos.overrides import (
 )
 from idleonwikibot.repos.version import Version
 
+#: Which numbered section the hand-written questions are. Last, after every
+#: derived one, and named here because the heading and the sentence above it
+#: both count from it.
+WRITTEN_AT = 11
+
 #: The checkout, for the documents this tool reads and the two it writes.
 ROOT = paths.REPO_ROOT
 
@@ -87,7 +100,10 @@ REPORTS = paths.REPORTS_ROOT
 
 #: The generated trees, named separately because they are not under :data:`ROOT`
 #: -- they sit under `generated/`, which can be deleted and rebuilt at any time.
-#: Both are module level so a test can point the whole tool at a fixture tree.
+#: Both are module level so a test can point the whole tool at a fixture tree,
+#: and **every read of either goes through the name** -- a `Version(version)`
+#: taking its own default reads the real tree while the rest of the run reads
+#: the fixture, which is a report about two different builds at once.
 SECTIONS = paths.SECTIONS_ROOT
 EXPORTED = paths.EXPORTED_ROOT
 
@@ -502,7 +518,7 @@ def unnamed_rows(version: str) -> list[UnnamedRow]:
     from idleonwikibot.repos.registry import all_repositories
     from idleonwikibot.repos.version import Version
 
-    built = Version(version)
+    built = Version(version, SECTIONS)
     loader = Loader.for_version(built)
     found: dict[tuple[str, str], UnnamedRow] = {}
 
@@ -603,7 +619,7 @@ def unwritten_keys(version: str, saves: Path) -> list[tuple[str, str]]:
     Returns nothing when no save is available, which is not an error: this
     document was four questions before any save existed.
     """
-    state = newest_save(saves, Version(version)) if saves.is_dir() else None
+    state = newest_save(saves, Version(version, SECTIONS)) if saves.is_dir() else None
     if state is None:
         return []
     # The per-character marker is left out. The game writes it as a bare number
@@ -834,10 +850,12 @@ def render_public(
     kinds: list[ActorPicture] | None = None,
     unreached: list[UnreachedRow] | None = None,
     curves: list[UnreadCurve] | None = None,
+    written: list[WrittenQuestion] | None = None,
 ) -> str:
     """The document sent to the game's developer.
 
-    Nine questions, and one rule that outranks all of them: it must be readable
+    Ten derived questions and the hand-written ones, and one rule that
+    outranks all of them: the document must be readable
     by someone who has never seen this project. `check_vocabulary` refuses the
     document rather than shipping one full of words only we use, which is why
     this raises rather than warns.
@@ -859,6 +877,7 @@ def render_public(
         *_actor_picture_question(kinds or []),
         *_unreached_row_question(unreached or []),
         *_unread_curve_question(curves or []),
+        *_written_question(written if written is not None else written_questions()),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -1272,7 +1291,7 @@ def striped_blocks(version: str, archive_root: Path | None = None) -> list[Strip
         source = archive.read_bundle(entry.sha256)
     except (StopIteration, MissingArtefact, OSError):
         return []
-    found = survey(source, Version(version, strict=False))
+    found = survey(source, Version(version, SECTIONS, strict=False))
     return [
         StripedBlock(
             attribute=one.container,
@@ -1330,6 +1349,87 @@ def _striped_block_question(blocks: list[StripedBlock]) -> list[str]:
         ],
         "",
     ]
+
+
+@dataclass(frozen=True, slots=True)
+class WrittenQuestion:
+    """A question a person wrote down, because no sweep can raise it."""
+
+    about: str
+    ask: str
+    known: str
+    #: Why the sweep cannot ask it. Required, and the reason is the point: an
+    #: answerable-by-code question sitting in a hand-written file is one that
+    #: stops being re-taken on the day the code could have found it.
+    underived: str
+
+
+def written_questions() -> list[WrittenQuestion]:
+    """The questions written by hand, in the order the file lists them.
+
+    Raises:
+        ValueError: If an entry is missing any of its four keys. Refused rather
+            than skipped: an entry that fails to load silently is a question
+            that stops being asked without anybody noticing, which is exactly
+            what this file was written to end.
+    """
+    found = []
+    for entry in load("written_questions").get("question", []):
+        missing = [
+            key for key in ("about", "ask", "known", "underived")
+            if not str(entry.get(key, "")).strip()
+        ]
+        if missing:
+            raise ValueError(
+                f"written_questions.toml entry {entry.get('about', '?')!r} has "
+                f"no {', '.join(missing)}"
+            )
+        found.append(
+            WrittenQuestion(
+                about=str(entry["about"]),
+                ask=str(entry["ask"]),
+                known=" ".join(str(entry["known"]).split()),
+                underived=" ".join(str(entry["underived"]).split()),
+            )
+        )
+    return found
+
+
+def _written_question(written: list[WrittenQuestion]) -> list[str]:
+    """The last section: questions a person added rather than the sweep.
+
+    **A reader must be able to tell which questions the code found and which a
+    person wrote**, so these are one section of their own with a heading that
+    says it, rather than mixed into the nine above. Each carries why it could
+    not be derived, which is what stops the section becoming the place a
+    derivable question goes to be forgotten.
+    """
+    if not written:
+        return []
+    lines = [
+        "---",
+        "",
+        f"## {WRITTEN_AT}. Questions added by hand",
+        "",
+        f"**{len(written)}** questions that reading the data cannot raise, "
+        "because the answer is not in it. The "
+        f"{WRITTEN_AT - 1} above are found by sweeping the shipped tables and "
+        "the shipped code; these were written out one at a time, and each says "
+        "below why nothing could find it.",
+        "",
+    ]
+    for one in written:
+        lines += [
+            f"### {one.ask}",
+            "",
+            f"*About `{one.about}`.*",
+            "",
+            f"{one.known}",
+            "",
+            f"Why this one is written out rather than found: {one.underived}.",
+            "",
+        ]
+    return lines
 
 
 def render_internal(
@@ -1436,9 +1536,43 @@ def _internal_columns(columns: list[SectionColumns]) -> list[str]:
     return lines
 
 
+def newest_read() -> str:
+    """The newest build this tool can read, for a run that names none.
+
+    **A default that is a build number somebody typed once goes stale in
+    silence**: the document says which build it was measured on, so a stale
+    default publishes an honest sentence about the wrong patch. The newest
+    build with both extracted sections and exported logic is what a run means
+    by "now", and it is worked out here rather than written down.
+
+    Build order is not label order -- `1.19` is newer than `2.35`, because the
+    game was renumbered -- so the archive's own order decides, and the newest
+    entry it holds that is also on disk wins.
+
+    Raises:
+        FileNotFoundError: If nothing on disk can be read. Refused rather than
+            defaulted, because a guess here names a patch in a document that
+            goes to somebody outside this project.
+    """
+    held = [
+        entry.label
+        for entry in Archive().in_build_order()
+        if (SECTIONS / entry.label).is_dir() and (EXPORTED / entry.label).is_dir()
+    ]
+    if not held:
+        raise FileNotFoundError(
+            "No build has both extracted sections and exported logic, so there "
+            "is nothing to measure. Name one with --version."
+        )
+    return held[-1]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="1.19")
+    parser.add_argument(
+        "--version",
+        help="The build to measure. Default: the newest one on disk.",
+    )
     parser.add_argument(
         "--saves",
         type=Path,
@@ -1446,6 +1580,9 @@ def main() -> None:
         help="Real cloud saves, for the keys nothing in the game writes.",
     )
     args = parser.parse_args()
+    if args.version is None:
+        args.version = newest_read()
+    print(f"measuring build {args.version}")
 
     rules = load_rules(args.version, EXPORTED)
     containers = save_containers(rules, args.version)
@@ -1472,6 +1609,7 @@ def main() -> None:
         kinds,
         unreached,
         curves,
+        written_questions(),
     )
     internal = render_internal(containers, ragged, columns, args.version)
 

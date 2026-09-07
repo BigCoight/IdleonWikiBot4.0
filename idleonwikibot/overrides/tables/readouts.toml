@@ -974,21 +974,241 @@ from = 'CustomLists.TaskShopDesc[0][0] is "Inventory_Bag_}_is_applied_to_everyon
 covers = 8
 
 # ---------------------------------------------------------------------------
-# NOT COVERED, AND WHY. Four sections are stored the other way up: the section
-# is a list of purposes and each purpose is a list of values, so
-# `NinjaInfo[38]` is a whole table of sentences and `NinjaInfo[38][0]` is one of
-# them. A column reading cannot address those -- "column 33" is not a column of
-# anything -- and a reading per purpose needs to know which purpose it is.
+# THE FOUR SECTIONS STORED THE OTHER WAY UP.
 #
-# `overrides/names/section_indexes/` is where that is written down and it is
-# half done: 17 of NinjaInfo's 42 indices are named and 20 of Research's 44,
-# and **not one of the indices holding these marks is among them**. Naming them
-# is its own work with its own evidence, and guessing at them here would put a
-# reading on a table nobody has identified.
+# An ordinary section is a list of rows and a row is a list of columns, so
+# column 12 says the same thing on every row. These four are a list of
+# **purposes**, and each purpose is a whole table: `NinjaInfo[38]` is 35
+# summoning bonuses and `NinjaInfo[38][0]` is one of their sentences. "Column
+# 33" is not a column of anything, so the section says `transposed = true` and a
+# reading covers a **purpose**, written `index` where the others write `column`.
+# `covers` counts that mark inside that one purpose, and is checked the same way.
 #
-#   NinjaInfo    } on indices 31, 38 and 41 -- 43 marks
-#   Research     } on indices 4, 19, 24, 36 and 40 -- 55 marks, and 36 is named
-#                `SushiUnlockBonus`, so that one is ready when the file is
-#   Spelunky     } and $ spread across a ragged table of bonus lists
-#   EmperorBon   } on six of twelve one-row columns
+# **A mark in a transposed section can never be said from its own row, and that
+# is structural rather than a gap in this file.** In an upright section a row is
+# a list of columns, so a `}` can be a number sitting three columns along --
+# which is what `presentation` means, and what most of the entries above are. A
+# transposed row *is* the sentence: there is no row of numbers beside it to
+# point at. So every mark here is settled `unsayable`, and the reason is written
+# once per purpose rather than 151 times.
+#
+# Measured on 1.21: 20 purposes carry 151 marks, and `covers` on each entry
+# below is that purpose's own count.
+#
+#   NinjaInfo    3 purposes,  43 marks
+#   Research     6 purposes,  62 marks
+#   Spelunky    10 purposes,  39 marks
+#   EmperorBon   1 purpose,    7 marks
+#
+# **Fourteen of the twenty purposes are not identified.** `NinjaInfo[38]`,
+# `NinjaInfo[41]`, `Research[34]`, `Research[36]`, `Spelunky[18]` and
+# `Spelunky[20]` are named in `overrides/names/section_indexes/`; the rest are
+# read by no rule in the rendered logic and named by nothing, so their entries
+# say that and no more. They are on the developer question list, which is where
+# a table nobody has identified goes.
 # ---------------------------------------------------------------------------
+
+[[section]]
+name = "NinjaInfo"
+transposed = true
+
+[[section.reading]]
+index = 31
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule in the rendered logic reads CustomLists.NinjaInfo[31], and overrides/names/section_indexes/NinjaInfo.toml does not name it. Ten short bonus labels -- +{%_DMG, }x_Gaming_Evo -- with nothing saying whose'''
+covers = 2
+
+[[section.reading]]
+index = 38
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Summoning("VotingBonusz", t) = CustomLists.NinjaInfo[38][round(1 + 3 * t)] * Summoning("VotingBonuszMulti", 0, 0), gated on save.PixelHelperActor[25].ActorEvents_670._GenINFO[36] -- so which bonus applies and how much it is multiplied by are both the save's'''
+covers = 14
+
+[[section.reading]]
+index = 41
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Summoning("MeritocBonusz", t) = CustomLists.NinjaInfo[41 = MeritocBonusz][round(1 + 3 * t)] * Summoning("MeritocBonuszMulti", 0, 0), gated on t == save.OptionsListAccount[453]'''
+covers = 27
+
+[[section]]
+name = "Research"
+transposed = true
+
+[[section.reading]]
+index = 4
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Research[4] and section_indexes does not name it. Ten sentences, eight of them Multiplies_highlighted_bonuses_by_}x'''
+covers = 8
+
+[[section.reading]]
+index = 19
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Research[19] and section_indexes does not name it. 32 sentences, of which nine read Nothing..._yet...'''
+covers = 8
+
+[[section.reading]]
+index = 19
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose, whose $ runs are written Current_Research_Rate:$ and you're_getting_$x_Damage -- a running total of a table nobody has identified'''
+covers = 3
+
+[[section.reading]]
+index = 24
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Research[24] and section_indexes does not name it. Twelve sentences, the last five of which are jokes -- Infinite_Gems, 200%_Character_Size'''
+covers = 5
+
+[[section.reading]]
+index = 34
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Research[34] is named KnowledgeBonusTOT in section_indexes, from the rule that reads it. TOT is the running total itself, and }x_higher_Fuel_Capacity is that total written as a multiplier'''
+covers = 3
+
+[[section.reading]]
+index = 34
+mark = "^"
+unsayable = "a count of the reader's own, which no page holds"
+from = '''+^%_chance_for_+1_Tier_for_cooked_sushi. ^ is always a tally of the reader's own, which core/bonuses/marks.py records for every section at once'''
+covers = 4
+
+[[section.reading]]
+index = 36
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Research[36] is named SushiUnlockBonus by its own contents; no rule reads it, and every sentence -- }x_multiplier_to_Research_EXP_gain -- is a total the running game computes'''
+covers = 27
+
+[[section.reading]]
+index = 40
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Research[40] and section_indexes does not name it. Eight entries: four sentences, then the numbers 4, 5, 6 and 7'''
+covers = 4
+
+[[section]]
+name = "Spelunky"
+transposed = true
+
+[[section.reading]]
+index = 2
+mark = "$"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''no rule reads CustomLists.Spelunky[2]; its thirteen entries are the run's own heads-up display -- $%_Stamina_Returned, $_Booms_Left -- every one a value the running game is holding'''
+covers = 8
+
+[[section.reading]]
+index = 18
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Spelunky[18] is named BigFishCost in section_indexes, from the rule that reads it; }x_Class_EXP_Gain is a total that rises with the upgrade's level'''
+covers = 1
+
+[[section.reading]]
+index = 20
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Spelunky[20] is named LoreEpiBon in section_indexes, from the rule that reads it; }x_Bones, }x_Dust and the rest are that bonus's running total'''
+covers = 7
+
+[[section.reading]]
+index = 23
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[23] and section_indexes does not name it. Nine sentences, three of which read +{%_who_knows'''
+covers = 1
+
+[[section.reading]]
+index = 25
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[25] and section_indexes does not name it. Six divinity sentences'''
+covers = 1
+
+[[section.reading]]
+index = 25
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose: Total_Bonus:$x_Class_EXP and Your_Divinity_LV_of_$ are running totals of a table nobody has identified'''
+covers = 3
+
+[[section.reading]]
+index = 25
+mark = "^"
+unsayable = "a count of the reader's own, which no page holds"
+from = '''the same purpose; ^ is always a tally of the reader's own'''
+covers = 1
+
+[[section.reading]]
+index = 27
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[27] and section_indexes does not name it. Nine pearl and clam sentences'''
+covers = 4
+
+[[section.reading]]
+index = 27
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose: Pearls_you_find_are_worth_$_instead_of_just_1 is a running total of a table nobody has identified'''
+covers = 5
+
+[[section.reading]]
+index = 30
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[30] and section_indexes does not name it. Nine reward sentences, eight of them written with plain numbers'''
+covers = 1
+
+[[section.reading]]
+index = 35
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[35] and section_indexes does not name it. Six entries, the first of which is the placeholder }x____'''
+covers = 2
+
+[[section.reading]]
+index = 35
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose: -$%_Costs is a running total of a table nobody has identified'''
+covers = 1
+
+[[section.reading]]
+index = 38
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[38] and section_indexes does not name it. Twelve Bubba sentences, ten of them written with plain numbers'''
+covers = 2
+
+[[section.reading]]
+index = 40
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[40] and section_indexes does not name it. Six sentences, each carrying a triggered effect after the break'''
+covers = 2
+
+[[section]]
+name = "EmperorBon"
+transposed = true
+
+[[section.reading]]
+index = 0
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''reports/unknown-indexes.md records EmperorBon[0] as read by nothing that carries a name, and section_indexes does not name it. Twelve sentences, one per world's own currency'''
+covers = 6
+
+[[section.reading]]
+index = 0
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose: $%_cheaper_Farming_Upgrades is a running total of a table nobody has identified'''
+covers = 1

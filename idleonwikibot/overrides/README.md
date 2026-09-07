@@ -1,6 +1,6 @@
 # Hand-maintained data the game does not supply
 
-Five folders, and **which folder a file is in says what kind of claim it
+Six folders, and **which folder a file is in says what kind of claim it
 makes.** That is the whole reason the directory is not flat: a worker adding to
 `names/` needs to know an entry there has to be evidenced, and a worker adding
 to `layout/` needs to know one there does not.
@@ -8,10 +8,17 @@ to `layout/` needs to know one there does not.
 | Folder | Files | Entries | What a file in it claims |
 | --- | ---: | ---: | --- |
 | `names/` | 6 files, 2 folders | 480 | *this thing is identified as X*, and the identification needs evidence |
-| `tables/` | 15 | 624 | the game ships no data for this, so a person wrote it down |
+| `tables/` | 16 | 629 | the game ships no data for this, so a person wrote it down |
 | `sprites/` | 3 | 138 | which sheet is which monster, and how it is cut |
 | `layout/` | 3 | 44 | you would rather look for these in one place |
 | `archive/` | 1 | 53 | what a build is called |
+| `wiki/` | 1 | 39 | how the wiki writes something this project already holds |
+
+`wiki/` is the one whose claim is not about the game. An entry there can only be
+wrong on a published page, and its evidence is what the wiki's own templates do
+rather than what the bundle says -- which is why it is not in `tables/`. **Three
+files in `tables/` make the same claim and have not moved**, and that is written
+up as residue rather than fixed here.
 
 The split that carries information is `names/` against `layout/`. A family
 binding claims the game's data says something and can be wrong about the game;

@@ -2051,3 +2051,120 @@ run rather than to the cache, and nothing serves, counts or prunes it. Nothing
 reclaims one either: the pid in the name may belong to a run still going and pids
 are reused, so `archive rederived` lists what is left and removing it is a
 person's call.
+
+## Which template a published number takes is a property of its field
+
+The wiki has two number templates and they cover each other exactly.
+`{{Numdisplay}}` writes `3 E35` with the full figure in a tooltip;
+`{{Chancedisplay}}` writes `1 in 500 M` where the other writes `2 E-9`, and takes
+the notation the other refuses. Neither is right everywhere.
+
+**A rule that reads the value cannot choose between them.** A `0.5` meaning half
+a level published through `Chancedisplay` reads `1 in 2`, and a quantity there
+reads `1 in` its own reciprocal. Both are wrong and both look like answers. So
+the choice is looked up by field, in `overrides/wiki/number_templates.toml`, and
+the value is never inspected to make it.
+
+**A field name is not enough on its own either, and that is measured.**
+`ArtifactRepo`'s `Base find chance` runs to 1,500,000,000 and `DiscoveryRepo`'s
+`Chance` to 60,000,000; neither is a probability, and a rule reading the word
+*chance* would publish `1 in 6.7 E-10`. An entry names the repository as well,
+and a field of the same name on another page is a separate entry.
+
+**A field nobody has written down is published exactly as it is.** The
+alternative is a default that guesses, and a guess here is a wrong number on a
+public page rather than an error somebody can see. `plain` is written down all
+the same, for a field that looks like it wants a template and must not have one:
+the entry is where the reason lives.
+
+**The list is as long as it has to be and no longer.** Over every consecutive
+pair of the 52 captures, 50,693 numbers reach a changelog page under 825
+(repository, field) pairs, and 140 of those ever reach 1,000 -- which is where
+`Numdisplay` starts abbreviating. Below a thousand it writes the digits, so a
+field that never gets there renders the same wrapped or not.
+
+## Three significant figures can publish a change as no change
+
+`Module:NumberFormater` keeps three significant figures and rounds up, so
+261,725 and 261,410 both come out `262 K` and 10,000 and 9,999 are both `10 K`.
+On a changelog line that is a field which changed, published as a line saying it
+did not -- and the tooltip carrying both exact figures does not fix it, because
+the visible text says nothing happened.
+
+Measured over every pair: **50 of 1,548 changed numeric lines**, and every one is
+a price or a level -- 32 sell prices, 17 recipe sell prices, one `Max level`.
+All three are written plainly for that reason, which is the answer task 108
+reached for the arcade shop from the other direction: right for a bonus you read
+past, wrong for a price you save up for.
+
+**The check is the template's own arithmetic, in Python.** `wiki.numbers.readable`
+reproduces it and was verified against `{{Numdisplay}}` itself over 100 values
+from 1e3 to 1e24: the two group values identically. Only whether two values group
+together carries any meaning -- the strings it returns are not the wiki's text.
+
+## A negative exponent is the one thing a number template refuses outright
+
+Re-measured after task 108 rewrote `Module:NumberFormater` from the game's own
+display code, `{{Numdisplay}}` no longer destroys small numbers: `0.001` renders
+`0.001` and `0.000000002` renders `2 E-9`. What it will not take is scientific
+notation with a negative exponent, or a negative mantissa with any exponent --
+`2e-09` and `-2e33` both produce `<BAD NUMBER>` **and file the page under
+`Category:Error Template NumberFormater`**. It shows no message, so a page that
+hits it looks fine to whoever published it.
+
+**So a value is handed to a template written out in full, whatever its
+magnitude.** `wiki.values.reading` falls back to `2x10^33` at both ends of the
+scale, which is this project's own notation and no template parses; it is read
+back and written positionally at the point of wrapping. That makes the refusal
+unreachable by construction rather than by a range check that the next patch
+walks past.
+
+## A section stored the other way up has purposes where another has columns
+
+An ordinary section is a list of rows and a row is a list of columns, so column
+12 says the same thing on every row. Four -- `NinjaInfo`, `Research`, `Spelunky`
+and `EmperorBon` -- are a list of **purposes**, and each purpose is a whole table
+of sentences: `NinjaInfo[38]` is 35 summoning bonuses and `NinjaInfo[38][0]` is
+one of their descriptions. "Column 33" is not a column of anything.
+
+**The section says which way up it is and the reading follows.**
+`transposed = true` on the block, and a reading writes `index` where an upright
+one writes `column`. `covers` is then counted inside that one purpose, so the
+checked-not-asserted property holds unchanged: a patch that adds rows carrying
+the mark moves the number and the reading is refused.
+
+**A mark in a transposed section can never be said from its own row, and that is
+structural.** In an upright section a `}` can be a number sitting three columns
+along, which is what `presentation` means. A transposed row *is* the sentence:
+there is no row of numbers beside it to point at. So all 151 marks across the
+four are `unsayable`, and an entry claiming otherwise would be reading a number
+out of a string.
+
+**Fourteen of the twenty purposes carrying a mark are identified by nothing.** No
+rule in the rendered logic reads them and `overrides/names/section_indexes/` does
+not name them, so their entries say that and no more. Guessing from the shape of
+the contents is what the naming file exists to keep out.
+
+## A question nobody can derive still belongs in the document that asks it
+
+Every question in the developer report is derived by sweeping the models and the
+bundle, which is why the file says *do not hand-edit* and why it can be re-taken
+on any build. That is the right design.
+
+But some findings are not about a column of a table and not about a slot of a
+save, and nothing in the bundle holds the answer -- what `Qindicator6.png` means
+is a picture's meaning. No sweep can raise those, so they sat in task briefs,
+where nobody sends them.
+
+**They are written by hand in `overrides/tables/written_questions.toml`, and a
+regeneration keeps them.** One section of their own at the end of the report,
+headed as hand-written, so a reader can tell which questions the code found and
+which a person added. **Every entry says why it cannot be derived**, and is
+refused without it: otherwise the file becomes where a derivable question goes to
+stop being re-taken on the day the code could have found it.
+
+**A report's build is the build it read.** The default was a version number
+somebody typed once, so a run that named none measured the newest build and said
+it was measuring a patch two releases back. It is now the newest build with both
+extracted sections and exported logic, worked out rather than written down, and
+refused outright when there is none.

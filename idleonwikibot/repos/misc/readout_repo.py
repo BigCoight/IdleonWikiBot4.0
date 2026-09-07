@@ -50,6 +50,13 @@ class ReadoutRepo(Repository[Readout]):
     `AmberRepo` refuses a tier whose upgrade stops naming a colour, and so is
     one addressing a mark the row's sentence has not got.
 
+    **Four of these sections are stored the other way up**, and say so with
+    ``transposed = true``. One of those is a list of *purposes* and each purpose
+    is a whole table of sentences, so ``NinjaInfo[38]`` is the table and
+    ``NinjaInfo[38][0]`` is a row of it. There is no column to key on, and a
+    reading covers the purpose instead -- written ``index`` where an upright
+    section writes ``column``, and counted against that purpose's own rows.
+
     Nothing here fills a mark in. :meth:`says` hands a consumer what each mark
     resolves to, and what a page does with the result -- including how it writes
     ``{`` -- is the page's business.
@@ -95,10 +102,20 @@ class ReadoutRepo(Repository[Readout]):
         "TalentDescriptions",
         "StarQuests",
         "TaskShopDesc",
+        "NinjaInfo",
+        "Research",
+        "Spelunky",
+        "EmperorBon",
     )
     category = "Misc"
 
+    #: Sections stored the other way up, filled as the file is read. On the
+    #: instance because it is a fact about the override file rather than about
+    #: this repository, and the two would drift.
+    _transposed: set[str]
+
     def build(self) -> None:
+        self._transposed = set()
         for block in load("readouts").get("section", []):
             name = str(block["name"])
             # Per section, not all of them together. Content arrives in patches
@@ -113,8 +130,15 @@ class ReadoutRepo(Repository[Readout]):
                     f"{type(self).__name__} does not declare in `sections`"
                 )
                 continue
-            rows = dict(self._addressed(name, int(block.get("depth", 1))))
-            self._columns(block, name, rows)
+            upright = not bool(block.get("transposed", False))
+            if not upright:
+                self._transposed.add(name)
+            depth = int(block.get("depth", 1)) if upright else 2
+            rows = dict(self._addressed(name, depth))
+            if upright:
+                self._columns(block, name, rows)
+            else:
+                self._purposes(block, name, rows)
             self._rows(block, name, rows, block.get("name_column"))
 
     def _addressed(self, name: str, depth: int) -> list[tuple[str, Any]]:
@@ -135,6 +159,10 @@ class ReadoutRepo(Repository[Readout]):
         What a row *is* differs again, and :func:`_cell` is where that is
         settled: most are a list of columns, and some -- `Research` holds a
         separate list of strings at every index -- are the text itself.
+
+        **A transposed section is addressed at depth 2 whatever it declares**:
+        a purpose and a position are the two indices it takes to reach one of
+        its sentences. The caller settles that; here it is one more nested one.
         """
         found = _entries(self.section(name))
         if depth == 1:
@@ -165,6 +193,36 @@ class ReadoutRepo(Repository[Readout]):
                 )
                 continue
             self._hold(f"{name}[{column}]", name, column, reading)
+
+    def _purposes(self, block: dict[str, Any], name: str, rows: dict[str, Any]) -> None:
+        """The readings that cover a whole purpose of a transposed section.
+
+        ``NinjaInfo[38]`` is a whole table of sentences and ``NinjaInfo[38][0]``
+        is one of them, so **a column reading cannot reach it** -- column 33 is
+        not a column of anything. A reading covers the purpose instead, and
+        ``covers`` is counted inside that one purpose for the reason it is
+        counted at all: a patch adding rows that carry the mark moves the
+        number, and the reading is refused.
+        """
+        for entry in block.get("reading", []):
+            index = str(entry["index"])
+            reading = self._reading(entry, f"readouts.toml {name}[{index}]")
+            if reading is None:
+                continue
+            counted = sum(
+                mark == reading.mark
+                for at, row in rows.items()
+                if at.partition(":")[0] == index
+                for mark, _at in marks.readings(_cell(row, 0))
+            )
+            if counted != int(reading.covers):
+                self.version.problem(
+                    f"readouts.toml says {name}[{index}] carries "
+                    f"{reading.mark!r} {int(reading.covers)} time(s) and it is "
+                    f"now {counted}; the reading may not reach the new ones"
+                )
+                continue
+            self._hold(f"{name}[{index}]", name, 0, reading, index)
 
     def _rows(
         self,
@@ -278,7 +336,11 @@ class ReadoutRepo(Repository[Readout]):
         page's to write, as ``{`` is, and the second was never a substitution.
         """
         found: dict[tuple[str, int], str] = {}
-        column_wide = self.get(f"{section}[{column}]")
+        # Addressed by purpose where the section is transposed and by column
+        # where it is not: with `column` 0 and a purpose 0 the two would
+        # otherwise collide on `EmperorBon[0]`.
+        over = at.partition(":")[0] if section in self._transposed else str(column)
+        column_wide = self.get(f"{section}[{over}]")
         if column_wide is not None:
             text = self._text(section, column, at)
             for one in column_wide.readings:

@@ -42,7 +42,7 @@ from idleonwikibot.core.diff.changelog import (
 )
 from idleonwikibot.core.diff.presentation import style_for
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
-from idleonwikibot.core.wiki import template
+from idleonwikibot.core.wiki import numbers, template
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories
@@ -253,7 +253,7 @@ def _plain(text: str) -> str:
     return _MARKDOWN.sub("", text)
 
 
-def _field(line: FieldLine, depth: int) -> str:
+def _field(line: FieldLine, depth: int, repository: str = "") -> str:
     """One field, before and after.
 
     A note is a remark about the field rather than a value of it -- how many
@@ -265,22 +265,45 @@ def _field(line: FieldLine, depth: int) -> str:
     structure's JSON.** Where the comparison has opened the value, the line's
     own value is that JSON and the lines under it are the same fact said
     usefully, so only the lines under it are written.
+
+    **A bare number goes through the wiki's own template for its field**, which
+    is what the repository is carried down here for: which template a value
+    takes is a property of the field, and two repositories can hold a field of
+    one name meaning two different things. :mod:`wiki.numbers` is where that is
+    written down, and a field nobody has written down is published as it is.
     """
     if line.note:
         return _bold(line.label, depth)
     if line.inside:
         out = _bold(line.label, depth, line.drawn)
-        return out + "".join(_field(nested, depth + 1) for nested in line.inside)
+        return out + "".join(
+            _field(nested, depth + 1, repository) for nested in line.inside
+        )
     return (
         template.inline(
             "patchnote",
             line.label,
-            _drawn(_side(line.before), line.subject[0]),
-            _drawn(_side(line.after), line.subject[1]),
+            _shown(line.before, line.subject[0], repository, line.label),
+            _shown(line.after, line.subject[1], repository, line.label),
             depth,
         )
         + "\n"
     )
+
+
+def _shown(value: str, subject: Subject | None, repository: str, label: str) -> str:
+    """One side of a line: drawn where it names a thing, wrapped where it is a figure.
+
+    **Never both.** A side is a sentence about a thing or it is a number, and
+    the two answers are exclusive. :func:`numbers.wrapped` hands back whatever
+    is not a bare number, so a drop's ``1100000x Glowfish Tail (0.001)`` keeps
+    its drawing and a monster's health gets its template.
+    """
+    said = _side(value)
+    drawn = _drawn(said, subject)
+    if drawn != said:
+        return drawn
+    return numbers.wrapped(repository, label, said)
 
 
 def _drawn(said: str, subject: Subject | None) -> str:
@@ -381,6 +404,7 @@ def _row(
     depth: int = ROW,
     names: NameSource | None = None,
     heading: str = "",
+    repository: str = "",
 ) -> str:
     """One row: its name, then its fields under the values they sit inside.
 
@@ -408,25 +432,34 @@ def _row(
     for where, lines in row.groups:
         if where:
             out += _bold(where, at)
-            out += "".join(_field(one, at + 1) for one in lines)
+            out += "".join(_field(one, at + 1, repository) for one in lines)
             continue
-        out += "".join(_field(one, at) for one in lines)
+        out += "".join(_field(one, at, repository) for one in lines)
     return out
 
 
 def _table(
-    heading: str, rows: list[RowLine], names: NameSource | None = None
+    heading: str,
+    rows: list[RowLine],
+    names: NameSource | None = None,
+    repository: str = "",
 ) -> str:
     """One table: a heading, its rows, and the marker that closes it."""
     if not rows:
         return ""
     out = template.inline("patchnote/head", f"changed={heading}") + "\n"
-    out += "".join(_row(one, names=names, heading=heading) for one in rows)
+    out += "".join(
+        _row(one, names=names, heading=heading, repository=repository)
+        for one in rows
+    )
     return out + "|}\n\n"
 
 
 def _sections(
-    title: str, rows: list[RowLine], names: NameSource | None = None
+    title: str,
+    rows: list[RowLine],
+    names: NameSource | None = None,
+    repository: str = "",
 ) -> str:
     """One column's rows, in a table per sort of thing they are.
 
@@ -449,11 +482,14 @@ def _sections(
     apart.
     """
     if not any(row.group for row in rows):
-        return _table(title, rows, names)
+        return _table(title, rows, names, repository)
     grouped: dict[str, list[RowLine]] = {}
     for row in rows:
         grouped.setdefault(row.group or title, []).append(row)
-    return "".join(_table(heading, found, names) for heading, found in grouped.items())
+    return "".join(
+        _table(heading, found, names, repository)
+        for heading, found in grouped.items()
+    )
 
 
 def page_text(page: Page) -> str:
@@ -481,9 +517,9 @@ def page_text(page: Page) -> str:
     added = [one for one in page.rows if one.kind == "added"]
 
     names = style_for(page.slug).names
-    left = _sections(page.title, changed, names)
-    left += _table(f"{page.title} -- removed", removed, names)
-    right = _sections(page.title, added, names)
+    left = _sections(page.title, changed, names, page.slug)
+    left += _table(f"{page.title} -- removed", removed, names, page.slug)
+    right = _sections(page.title, added, names, page.slug)
 
     return OPEN + "==Changes==\n" + left + BETWEEN + "==New==\n" + right + CLOSE
 
