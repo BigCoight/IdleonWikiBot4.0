@@ -137,6 +137,47 @@ the handler really is that shop -- but a reader seeing `Code` will read
 *unobtainable* where the truth is *a shop*. Worth settling before either kind
 reaches a page.
 
+## The drop comparison, which is the one that adjudicates
+
+Names could not settle anything. Monster and item can, and a rate is a number
+both sides computed from the same game. `scratch/drops.py`.
+
+Direct drops only, which is the shape both sides hold -- the wiki keeps a
+sub-table as its own `{{DropTable/append}}` row rather than flattening it, and
+following ours through instead closed **none** of the gap, which is how that was
+established rather than assumed.
+
+**Ours 1,056 pairs, theirs 1,361, over 193 monsters both describe.**
+
+| | |
+| --- | --- |
+| pairs both sides have | 369 |
+| **agree on the rate to within 2%** | **368** |
+| disagree | **1** -- eldritch croaker to dungeon credits, ours 0.04, theirs 0.06 |
+
+**So where both sides describe the same drop, our number is their number.** That
+is the strongest evidence yet that the derivation is sound, and it is worth
+more than any of the name comparisons that preceded it.
+
+The 660 they list and we do not decomposes, and most of it is not a gap:
+
+| | |
+| --- | --- |
+| sub-table rows we keep as a reference | 209 |
+| cards | 195 -- **a fault in the measurement**, not the data: card keys do not resolve through `ItemRepo`, so they read as absent |
+| a currency, which we do not treat as an item | 152 |
+| **something else** | **104** |
+
+Of the 104, **57 are rarer than 1 in 100,000** -- the cosmetic shape already
+traced to hand-typed rows on enemy pages. **47 are commoner and are the real
+candidates**: `lava slimer` to `decomposing skull` at 1 in 8, `mutated mush` to
+`dawn stopwatch` at 1 in 50, `bored to death` from five different early
+monsters. Those are frequent enough that a player would notice, so they are
+worth opening one at a time.
+
+Not yet looked at: the 275 pairs we list and they do not, and the 117 monsters
+only we describe.
+
 ## Stage 3 -- Two tables, both generated, both parallel to the old ones
 
 `Module:ItemSource/data.json` is the single truth. Two tables come out of it:
