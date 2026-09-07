@@ -2168,3 +2168,59 @@ somebody typed once, so a run that named none measured the newest build and said
 it was measuring a patch two releases back. It is now the newest build with both
 extracted sections and exported logic, worked out rather than written down, and
 refused outright when there is none.
+
+## A residue bound counts a shape, so it moves when the shape does not
+
+`engine-namespace` flags a method called on a one-or-two-character receiver. The
+bound was `<= 6` and is `22`, and the whole of the increase is two functions that
+had no rules at all until the dispatch key became the parameter the branches
+test: `GrowImgInstREAL` went from 0 rules to 24 and `mapToList` from 0 to 1.
+
+**Every one of the 22 was read before the bound moved.** The receiver is the
+enclosing function's own parameter in 20 of them -- `AdjustImgInst(t, i)` calls
+`t.set_scaleX`, `GrowImgInstREAL(e, i, n, s)` calls `e.get_width` on the image it
+was handed -- is assigned in the rule body in `createPolygon.MbsWireframe`, and
+in `mapToList.keys` is the `var i = []` the function declares above the branch.
+None is the thing the category was made for: a receiver bound to nothing
+anywhere, `c.getCurrentSceneName()` with no `c` in sight.
+
+**A count cannot tell those apart, so the functions are named as well.** A
+seventeenth `GrowImgInstREAL` origin key would fail the count and be fine; a
+receiver nobody has read, in a function nobody has looked at, would pass a count
+raised for it. The second assertion lists the seven functions whose receivers
+have each been placed, and a new name in that set is the signal.
+
+## `tables/` against `wiki/` is settled by what could contradict the file
+
+Both hold something a person wrote down, so "hand-written" does not separate
+them and the folder rule was inconsistent for as long as `wiki_pages.toml`,
+`wiki_prose.toml` and `wiki_bonus_tabs.toml` sat in `tables/`.
+
+**The question is what would make the file wrong.** The bundle can contradict a
+table of cauldron bonuses; nothing in the game has an opinion about which tab a
+bonus is shown under, what the wiki's pages say, or which template a published
+number goes through. The four are in `wiki/` and `tables/` is again what its
+line claims.
+
+## The question list is three modules and one of them is the document
+
+`questions.py` was 1,643 lines against a cap of 400. It is one document -- eleven
+kinds of question, one vocabulary rule that outranks all of them, two renderings
+-- so it does not split into unrelated halves.
+
+**It splits along the shape it already had.** `question_finders.py` is the ten
+sweeps, each over one thing, each returning records and no text.
+`question_renderers.py` is the sections, each turning what a sweep found into the
+game author's own words, with `check_vocabulary` at the top of it rather than
+1,400 lines from most of what it guards. `questions.py` is the order of the
+sections, the two documents and `main`.
+
+**Two of the three are still over the cap, and stop there on purpose.** Cutting
+further means grouping the sweeps by what they read, which is a division the file
+does not already make and one a reader would have to learn. The standard's own
+sentence is that the split follows what the file already groups.
+
+**The four roots stayed in one module and are read through it.** `questions.py`
+says `finders.SECTIONS`, never `from ... import SECTIONS`: a second binding is
+how a run points half of itself at a fixture tree and publishes a document about
+two builds at once.

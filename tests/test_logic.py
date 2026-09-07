@@ -22,7 +22,7 @@ from idleonwikibot.core.logic.dispatch import (
     logic_functions,
     scan,
 )
-from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.logic.report import Decipherer, _wrap
 from idleonwikibot.core.logic.rewrite import Rewriter
 from idleonwikibot.core.logic.rewrite_base import plain_number
 from idleonwikibot.repos import overrides
@@ -490,6 +490,43 @@ class TestAgainstTheRealBundle:
         result = real_decipherer.decipher("Summoning", "GrimoireUpgTotal")
         assert result.params == []
         assert "inputs:" not in result.render()
+
+
+class TestTheConsoleFold:
+    """`logic --function X --key Y` folds a long line; the file keeps the line.
+
+    Only this renderer. `Deciphered.formula` is unwrapped, `_rules.json` holds
+    that, and the markdown pages fold with `logic.layout.wrap` instead.
+    """
+
+    LONG = "save.Thing[0] * " * 12 + "1"
+
+    def test_an_indented_line_keeps_its_indent_on_the_first_piece(self) -> None:
+        # It did not. `line.split(" ")` gives an empty token per space of the
+        # indent and the accumulator drops every one, so the statement came back
+        # at column zero with its continuations indented -- reading as a line
+        # that had left its block. Invisible because the lines that fold are the
+        # long ones and nobody reads those in a terminal.
+        shown = _wrap(f"    {self.LONG}", 96).splitlines()
+        assert len(shown) > 1
+        assert shown[0].startswith("    save.Thing")
+        assert all(one.startswith("        *") for one in shown[1:])
+
+    def test_a_line_at_column_zero_folds_exactly_as_before(self) -> None:
+        shown = _wrap(self.LONG, 96).splitlines()
+        assert shown[0].startswith("save.Thing")
+        assert all(one.startswith("    *") for one in shown[1:])
+
+    def test_folding_rebuilds_the_line_word_for_word(self) -> None:
+        # The indent is the only thing added: what is between the words is what
+        # was there, at every depth of block.
+        for indent in ("", "    ", "        "):
+            line = f"{indent}{self.LONG}"
+            shown = _wrap(line, 96).splitlines()
+            assert " ".join(one.strip() for one in shown) == " ".join(line.split())
+
+    def test_a_line_that_fits_is_returned_untouched(self) -> None:
+        assert _wrap("    cache.DNSM.X = 1", 96) == "    cache.DNSM.X = 1"
 
 
 class TestInlining:

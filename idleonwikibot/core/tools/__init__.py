@@ -20,7 +20,7 @@ suggests, because two of the obvious readings turned out wrong:
 
 * `where_used` looks like a report for a human and is not. Nothing runs it; it
   exists because `port_coverage` imports it, so it sits with `port`.
-* `shipped_names` is the same shape -- imported only by `reports.questions`.
+* `shipped_names` is the same shape -- imported only by `reports.question_finders`.
 
 | Group | What its modules read |
 | --- | --- |

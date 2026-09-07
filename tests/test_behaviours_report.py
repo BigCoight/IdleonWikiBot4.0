@@ -85,13 +85,13 @@ def test_a_kind_of_thing_with_one_picture_is_not_asked_about() -> None:
     # The question is which of several pictures a thing shows. A kind with one
     # picture has no choice to make, so asking about it wastes the one thing
     # this document is short of: the reader's patience.
-    from idleonwikibot.core.tools.reports.questions import (
-        ActorPicture,
-        _actor_picture_question,
+    from idleonwikibot.core.tools.reports.question_finders import ActorPicture
+    from idleonwikibot.core.tools.reports.question_renderers import (
+        actor_picture_question,
     )
 
-    asked = _actor_picture_question(
+    asked = actor_picture_question(
         [ActorPicture(kind="Scenery", instances=176, maps=1, pictures=56)]
     )
     assert "across 1 map," in "\n".join(asked)
-    assert _actor_picture_question([]) == []
+    assert actor_picture_question([]) == []

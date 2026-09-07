@@ -11,12 +11,14 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.tools.reports.questions import (
-    WRITTEN_AT,
+from idleonwikibot.core.tools.reports.question_finders import (
     WrittenQuestion,
-    _written_question,
-    check_vocabulary,
     written_questions,
+)
+from idleonwikibot.core.tools.reports.question_renderers import (
+    WRITTEN_AT,
+    check_vocabulary,
+    written_question,
 )
 
 #: The four findings that were sitting in task briefs for want of a home, and
@@ -61,7 +63,7 @@ def test_the_hand_written_section_says_that_it_is_hand_written() -> None:
             underived="nothing reads it, so there is no reader to name it by",
         )
     ]
-    rendered = "\n".join(_written_question(written))
+    rendered = "\n".join(written_question(written))
     assert f"## {WRITTEN_AT}. Questions added by hand" in rendered
     assert "written out one at a time" in rendered
     assert "What is column 4 of ExampleSection?" in rendered
@@ -71,7 +73,7 @@ def test_the_hand_written_section_says_that_it_is_hand_written() -> None:
 def test_a_report_with_no_written_questions_has_no_such_section() -> None:
     # Adding the first entry cannot change how the rest of the document reads,
     # and taking the last one out leaves it as it was.
-    assert _written_question([]) == []
+    assert written_question([]) == []
 
 
 @pytest.mark.parametrize("field", ["about", "ask", "known", "underived"])
@@ -88,7 +90,7 @@ def test_an_entry_missing_a_key_is_refused_rather_than_skipped(
     }
     del entry[field]
     monkeypatch.setattr(
-        "idleonwikibot.core.tools.reports.questions.load",
+        "idleonwikibot.core.tools.reports.question_finders.load",
         lambda name: {"question": [entry]},
     )
     with pytest.raises(ValueError, match=field):

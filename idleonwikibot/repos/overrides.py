@@ -13,6 +13,11 @@ sheet is which monster, ``archive/`` is what a build is called, and ``wiki/`` is
 how the wiki writes something this project already holds -- a claim about the
 wiki rather than about the game, and wrong only on a published page.
 
+**``tables/`` against ``wiki/`` is settled by what could contradict the file.**
+Both hold something a person wrote down, so "hand-written" does not separate
+them; the bundle can contradict a table of cauldron bonuses and nothing in the
+game has an opinion about which page a bonus is shown on.
+
 **A file is addressed by its stem, never by its path.** :data:`FOLDER_OF` is the
 one place that says where each lives, so moving a file between folders is one
 edit rather than fifty, and a stem nobody has declared fails loudly instead of
@@ -80,13 +85,10 @@ FOLDER_OF: dict[str, str] = {
     "randolist": "tables",
     "randolisto2": "tables",
     "sailing_islands": "tables",
-    "wiki_bonus_tabs": "tables",
     "readouts": "tables",
     "spelunking_amber": "tables",
     "spelunking_chapters": "tables",
     "talent_names": "tables",
-    "wiki_pages": "tables",
-    "wiki_prose": "tables",
     "worlds": "tables",
     "written_questions": "tables",
     # sprites/ -- which sheet is which monster, and how it is cut.
@@ -102,6 +104,9 @@ FOLDER_OF: dict[str, str] = {
     "versions": "archive",
     # wiki/ -- how the wiki writes something this project already holds.
     "number_templates": "wiki",
+    "wiki_bonus_tabs": "wiki",
+    "wiki_pages": "wiki",
+    "wiki_prose": "wiki",
 }
 
 #: Stems held as a directory of files, one per container or section, rather than

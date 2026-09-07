@@ -1,4 +1,4 @@
-"""The shape of `overrides/`: five folders, two of them split into files."""
+"""The shape of `overrides/`: six folders, two of them split into files."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def test_every_override_file_is_declared() -> None:
 
 
 def test_a_stem_nobody_declared_is_refused_rather_than_searched_for() -> None:
-    # Falling back to a search would let a file land in any of the five folders
+    # Falling back to a search would let a file land in any of the six folders
     # and still load, which throws away the only thing the folders say: whether
     # an entry there needs evidence.
     with pytest.raises(KeyError):
