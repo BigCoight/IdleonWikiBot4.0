@@ -377,22 +377,45 @@ condition -- `SlabOrder >= 0`.
 `Dungeon Evaporate` is not a filter either; it is what the page *says* once it
 exists.
 
-**Measured against the live wiki, 2026-09-08.** Of the 1,926 Slab names, 1,699
-have a page and **227 are red**. But the page links every row today, so most of
-those are already red:
+**So the page-creation list is 227.** Measured against the live wiki,
+2026-09-08: 1,926 Slab items hold 1,926 distinct titles -- one each, none shared
+-- of which 1,699 exist and **227 do not**. That is the number of item pages
+this rule has somebody create. `scratch/pages_to_create.py` prints it and writes
+the list.
 
-| | |
-| --- | --- |
-| red links our Slab would show | 227 |
-| already red on the page today | 191 |
-| **added by the switch** | **36** |
+Of the 227: 153 are `Dung*` families across 34 of them, and 64 are elsewhere --
+12 Gooey hole shapes, 7 smithing recipes, 6 Tachyons, 6 marbles, 5 dusts and a
+tail.
 
-So the switch costs 36 new red links, and the 227 is the size of the page
-backlog rather than the cost of the change. Of the 227: 153 are `Dung*`
-families across 34 of them, and 64 are elsewhere -- 12 Gooey hole shapes, 7
-smithing recipes, 6 Tachyons, 6 marbles, 5 dusts and a tail.
+**Only 36 of them are red links the switch adds**, because the Slab page links
+every row it holds today and 191 of the 227 are already red on it. The two
+numbers answer different questions and both are worth having: 227 is the page
+backlog, 36 is what changes the day the table is swapped.
+`scratch/slab_new_red.py` separates them.
 
-Reproduce with `scratch/slab_red_links.py` and `scratch/slab_new_red.py`.
+### Four Slab items link to a page about a different item
+
+Not red links -- **worse**, because nothing looks wrong. Each has a title that
+exists, and the page under it is about an item that is *not* in the Slab:
+
+| Slab item | title | the page is about |
+| --- | --- | --- |
+| `DungEquipmentShoes1` | Flap Flops | `EquipmentShoes10` |
+| `DungEquipmentPendant0` | Quartz Pendant | `EquipmentPendant13` |
+| `Quest66` | Strung Jewels | `Spice9`, and 21 others want the name too |
+| `TestObj1` | Wooden Spear | `DungWeaponSword1` and two more |
+
+The first two are the dungeon-copy shape already handled ten times over and
+want the same `(Dungeon)` suffix. `TestObj1` is a test object sitting at slab
+order 426 and is a question about whether the Slab should list it at all.
+`Strung Jewels` is the gem shop's shared name, which is why 22 items answer to
+it.
+
+**These were missed by the earlier collision scan** because that scan compared
+Slab items with each other. A Slab item can also collide with an item *outside*
+the Slab, and the outside one may own the page. 64 titles are shared that way;
+60 are trophy and nametag replicas where the Slab item is the real one and the
+page is already about it, and these 4 are the rest.
 
 **The exclusion cannot be by name alone.** `placeholder_names()`
 catches 12 of these 274, because it matches names like `FILLER` and the real
