@@ -1,10 +1,11 @@
 """The marks a description ships, and which of them a page can fill.
 
-A description leaves a mark where the running game puts a number. Two things
-have to hold, and both are easy to break without noticing: a mark nobody has
-written a reading for must not acquire one, and a reading written against the
-game's own column must go on meaning the same mark after a page has cut the
-sentence about.
+A description leaves a mark where the running game puts a number. Three things
+have to hold, and each is easy to break without noticing: a mark nobody has
+written a reading for must not acquire one, a reading written against the game's
+own column must go on meaning the same mark after a page has cut the sentence
+about, and a reading that covers a whole column must stop covering it the moment
+the column grows rows it was not read against.
 """
 
 from __future__ import annotations
@@ -17,9 +18,14 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.bonuses import marks
+from idleonwikibot.core.bonuses.text import MARKERS
+from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
 from idleonwikibot.repos.version import Version
+
+#: Which column of the stand-in shop holds a row's sentence.
+TEXT = 12
 
 #: A stand-in shop. Fourteen columns, because that is the width the model
 #: declares; only the name and the description are read here.
@@ -29,13 +35,20 @@ SHOP: list[list[str]] = [
     ["Exalted_Find"] + ["1"] * 11 + ["A_1_in_$_chance._@_You've_found_#_so_far.", "0"],
 ]
 
+#: A stand-in nested section: two chapters of two bonuses each, the shape
+#: `SpelunkChapters` has.
+CHAPTERS: list[list[list[str]]] = [
+    [["+{%_Efficiency", "5", "0", "add"], ["}x_Total_POW", "4", "1000", "decayMulti"]],
+    [["}x_Amber", "3", "3500", "decay"], ["+{_Stamina", "9", "0", "add"]],
+]
+
 READOUTS = """
 [[section]]
 name = "SpelunkUpg"
 name_column = 0
-text_column = 12
 
 [[section.readout]]
+column = 12
 row = 0
 named = "Nova Blast"
 mark = "$"
@@ -44,19 +57,31 @@ says = "(20 + {)"
 from = "TOT[38] = 20 + TOT[38]"
 
 [[section.readout]]
+column = 12
 row = 1
 named = "Rope Subsidy"
 mark = "}"
 occurrence = 1
 unsayable = "no rule reads this upgrade anywhere"
 from = "searched every rule; there is none"
+
+[[section]]
+name = "SpelunkChapters"
+depth = 2
+
+[[section.reading]]
+column = 0
+mark = "}"
+presentation = "the bonus's own curve, written as a multiplier"
+from = "ChapterBonus(t, i) is the row's own curve and nothing else"
+covers = 2
 """
 
 
 def _built(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, written: str
 ) -> Iterator[ReadoutRepo]:
-    """A `ReadoutRepo` over :data:`SHOP` and one written override file."""
+    """A `ReadoutRepo` over the stand-in sections and one written override."""
     from conftest import fake_overrides
 
     fake = fake_overrides(
@@ -68,6 +93,9 @@ def _built(
     directory = tmp_path / "sections" / "1.21"
     directory.mkdir(parents=True)
     (directory / "SpelunkUpg.json").write_text(json.dumps(SHOP), encoding="utf-8")
+    (directory / "SpelunkChapters.json").write_text(
+        json.dumps(CHAPTERS), encoding="utf-8"
+    )
     built = ReadoutRepo.load(Version("1.21", tmp_path / "sections"))
     assert isinstance(built, ReadoutRepo)
     yield built
@@ -107,6 +135,14 @@ def test_the_per_level_bonus_is_left_for_the_page() -> None:
     # not. Filling it here would decide that for every consumer at once.
     assert "{" not in marks.READOUTS
     assert marks.fill("+{% Damage", {}) == "+{% Damage"
+
+
+def test_one_list_of_marks_and_not_two() -> None:
+    # `text.py` kept its own string of markers for stripping a line before
+    # matching it, and it fell one character out of step -- `#`, which the game
+    # writes 52 times in the fields that state an effect. A mark left in is a
+    # mark that goes on to match as if it were a word.
+    assert set(MARKERS) == set(marks.VOCABULARY)
 
 
 # ----------------------------------------------------------------------
@@ -158,21 +194,52 @@ def test_an_address_survives_a_clause_being_dropped() -> None:
 
 def test_a_reading_is_kept_with_the_row_it_was_written_for(repo: ReadoutRepo) -> None:
     assert _problems(repo) == []
-    assert repo.says("SpelunkUpg", 0) == {("$", 1): "(20 + {)"}
+    assert repo.says("SpelunkUpg", TEXT, "0") == {("$", 1): "(20 + {)"}
 
 
 def test_an_unsayable_reading_fills_nothing(repo: ReadoutRepo) -> None:
     # Recorded, and still not published as a number. The difference between a
     # row somebody has settled as unsayable and a row nobody has read is a fact
     # about the file, not something a page prints differently.
-    assert repo.says("SpelunkUpg", 1) == {}
-    held = repo.require("SpelunkUpg 1")
-    assert held.readings[0].unsayable
-    assert not held.readings[0].says
+    assert repo.says("SpelunkUpg", TEXT, "1") == {}
+    held = repo.require("SpelunkUpg[1][12]")
+    assert held.readings[0].value
+    assert held.readings[0].verdict == "unsayable"
 
 
 def test_a_row_with_no_entry_says_nothing(repo: ReadoutRepo) -> None:
-    assert repo.says("SpelunkUpg", 2) == {}
+    assert repo.says("SpelunkUpg", TEXT, "2") == {}
+
+
+def test_a_column_reading_reaches_every_row_of_that_column(
+    repo: ReadoutRepo,
+) -> None:
+    # One reading for the column, and the nested address finds the rows. Written
+    # once rather than per row: `SummonUPG` would otherwise need the same
+    # sentence twenty-six times, and a real difference would hide in it.
+    assert repo.says("SpelunkChapters", 0, "0:1") == {("}", 1): "}"}
+    assert repo.says("SpelunkChapters", 0, "1:0") == {("}", 1): "}"}
+
+
+def test_a_presentation_mark_is_left_for_the_page(repo: ReadoutRepo) -> None:
+    # The number is in the row's own columns, so the mark stays exactly where it
+    # is and the page writes it -- as `{` always is. Resolving it to a
+    # placeholder would take a number the page does have and hide it.
+    said = marks.fill("}x Total POW", repo.says("SpelunkChapters", 0, "0:1"))
+    assert said == "}x Total POW"
+
+
+def test_a_column_reading_stops_covering_a_column_that_grew(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # `covers` is counted, not taken on trust. A patch that adds rows carrying
+    # the mark is exactly the moment somebody has to read the new rows, and a
+    # reading that quietly stretched over them would be an unchecked guess about
+    # rows nobody has seen.
+    grown = READOUTS.replace("covers = 2", "covers = 1")
+    built = next(_built(tmp_path, monkeypatch, grown))
+    assert built.says("SpelunkChapters", 0, "0:1") == {}
+    assert any("may not reach the new ones" in one for one in _problems(built))
 
 
 def test_a_renamed_row_is_refused(
@@ -183,7 +250,7 @@ def test_a_renamed_row_is_refused(
     # which is a wrong number that looks exactly like a right one.
     moved = READOUTS.replace('named = "Nova Blast"', 'named = "Nova Blastt"')
     built = next(_built(tmp_path, monkeypatch, moved))
-    assert built.says("SpelunkUpg", 0) == {}
+    assert built.says("SpelunkUpg", TEXT, "0") == {}
     assert any("the section's order has moved" in one for one in _problems(built))
 
 
@@ -192,19 +259,23 @@ def test_an_entry_for_a_mark_the_row_no_longer_has_is_refused(
 ) -> None:
     stale = READOUTS.replace("occurrence = 1\nsays", "occurrence = 2\nsays")
     built = next(_built(tmp_path, monkeypatch, stale))
-    assert built.says("SpelunkUpg", 0) == {}
+    assert built.says("SpelunkUpg", TEXT, "0") == {}
     assert any("has been rewritten" in one for one in _problems(built))
 
 
 def test_a_value_for_the_readers_own_tally_is_refused(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    claimed = READOUTS + (
-        '\n[[section.readout]]\nrow = 2\nnamed = "Exalted Find"\nmark = "#"\n'
-        'occurrence = 1\nsays = "{"\nfrom = "invented"\n'
+    # Into the shop's own block: a sub-table appended to the file would belong
+    # to whichever section happened to be declared last.
+    claimed = READOUTS.replace(
+        '\n[[section]]\nname = "SpelunkChapters"',
+        '\n[[section.readout]]\ncolumn = 12\nrow = 2\nnamed = "Exalted Find"\n'
+        'mark = "#"\noccurrence = 1\nsays = "{"\nfrom = "invented"\n'
+        '\n[[section]]\nname = "SpelunkChapters"',
     )
     built = next(_built(tmp_path, monkeypatch, claimed))
-    assert built.says("SpelunkUpg", 2) == {}
+    assert built.says("SpelunkUpg", TEXT, "2") == {}
     assert any("no page can carry one" in one for one in _problems(built))
 
 
@@ -215,8 +286,8 @@ def test_an_entry_with_no_quoted_expression_is_refused(
     # what the game does, and there is no way to check it later.
     bare = READOUTS.replace('from = "TOT[38] = 20 + TOT[38]"', 'from = ""')
     built = next(_built(tmp_path, monkeypatch, bare))
-    assert built.says("SpelunkUpg", 0) == {}
-    assert any("no bundle expression quoted" in one for one in _problems(built))
+    assert built.says("SpelunkUpg", TEXT, "0") == {}
+    assert any("no evidence quoted" in one for one in _problems(built))
 
 
 def test_an_entry_that_both_says_and_refuses_is_refused(
@@ -226,8 +297,8 @@ def test_an_entry_that_both_says_and_refuses_is_refused(
         'says = "(20 + {)"', 'says = "(20 + {)"\nunsayable = "and also not"'
     )
     built = next(_built(tmp_path, monkeypatch, both))
-    assert built.says("SpelunkUpg", 0) == {}
-    assert any("and not both or neither" in one for one in _problems(built))
+    assert built.says("SpelunkUpg", TEXT, "0") == {}
+    assert any("carries exactly one of" in one for one in _problems(built))
 
 
 def test_a_section_the_repository_does_not_declare_is_refused(
@@ -236,9 +307,9 @@ def test_a_section_the_repository_does_not_declare_is_refused(
     # The file is addressed by section name and the repository declares which
     # sections it loads. A section written here and not there would be read out
     # of a version that never loaded it.
-    other = READOUTS.replace('name = "SpelunkUpg"', 'name = "TalentDescriptions"')
+    other = READOUTS.replace('name = "SpelunkUpg"', 'name = "NotASection"')
     built = next(_built(tmp_path, monkeypatch, other))
-    assert built.as_list == []
+    assert not any(one.section == "NotASection" for one in built.as_list)
     assert any("does not declare in `sections`" in one for one in _problems(built))
 
 
@@ -259,3 +330,40 @@ def test_a_version_without_the_section_builds_nothing(
     assert built.as_list == []
     assert _problems(built) == []
     overrides.forget_everything_read()
+
+
+# ----------------------------------------------------------------------
+# What a page is told, and what it is spared
+# ----------------------------------------------------------------------
+
+
+def test_a_clause_only_about_the_reader_is_split_off() -> None:
+    # "You've found # of these so far" is a readout of the reader's own save and
+    # says nothing on a page. It is split off rather than dropped, so every word
+    # the game wrote is still published.
+    said, readout = data_pages._says("Objects drop a thing. @ You've found # so far")
+    assert said == "Objects drop a thing."
+    assert readout == "You've found # so far"
+
+
+def test_a_trailing_clause_only_about_the_reader_goes_too() -> None:
+    said, readout = data_pages._says(
+        "+{% POW. Increased for every Manic Depth, which is currently ^!"
+    )
+    assert said == "+{% POW. Increased for every Manic Depth"
+    assert readout == "which is currently ^!"
+
+
+def test_a_clause_that_also_holds_a_sayable_mark_stays_whole() -> None:
+    # `$` is a number a page sometimes has, so the clause is about the upgrade
+    # and not about the reader. Splitting on the `#` beside it would take a real
+    # sentence off the page.
+    whole = "the best tool you've unlocked, which is the $ that does #x Damage!"
+    assert data_pages._says(whole)[0] == whole
+
+
+def test_a_description_that_is_all_readout_is_kept() -> None:
+    # A row whose only sentence is about the reader still has to say something.
+    # Splitting every part of it off would leave the page an empty cell.
+    only = "You've found # of these so far."
+    assert data_pages._says(only)[0] == only

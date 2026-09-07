@@ -1,156 +1,338 @@
-"""What a mark in a description stands for, checked against the game's rows."""
+"""What a mark in the game's text stands for, checked against the game's rows."""
 
 from __future__ import annotations
 
 from typing import Any
 
 from idleonwikibot.core.bonuses import marks
-from idleonwikibot.models.misc.readout import MarkReading, Readout
+from idleonwikibot.models.misc.readout import MarkReading, MarkVerdict, Readout
 from idleonwikibot.models.types import despace
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
 
+#: The TOML key for each verdict. Four keys rather than one ``verdict = "..."``,
+#: because the file is edited by hand and ``unsayable = "why"`` reads as the
+#: sentence it is, where a pair of keys reads as a form to fill in.
+VERDICTS = {
+    "says": MarkVerdict.Says,
+    "unsayable": MarkVerdict.Unsayable,
+    "presentation": MarkVerdict.Presentation,
+    "not_a_mark": MarkVerdict.NotAMark,
+}
+
+#: Verdicts that leave the character where it was found. `Presentation` is the
+#: page's to write, as ``{`` always is; `NotAMark` was never a substitution.
+KEPT = (MarkVerdict.Presentation, MarkVerdict.NotAMark)
+
 
 class ReadoutRepo(Repository[Readout]):
-    """The readings of the game's substitution marks, one row at a time.
+    """The readings of the game's substitution marks, column by column.
 
-    A description leaves a mark where the running game puts a number, and what
-    a mark stands for is a property of the section rather than of the mark:
-    ``}`` is a second per-level value in `TalentDescriptions`, the target in
-    `StarQuests`, a multiplier in `NinjaInfo`, and in `TaskShopDesc` it is a
-    **name** and not a number at all. So the readings are written down one row
-    at a time in `overrides/tables/readouts.toml`, and this repository is where
-    each one is checked against the row it claims to be about.
+    What a mark stands for is a property of the text it is in rather than of the
+    mark: ``}`` is a second per-level value in `TalentDescriptions`, the target
+    in `StarQuests`, a running total in `SummonUPG`, a multiplier in `NinjaInfo`,
+    and in `TaskShopDesc` it is a **name** and not a number at all. So the
+    readings are written down in `overrides/tables/readouts.toml`, one column at
+    a time with a row's own reading where the column's does not fit, and this
+    repository is where each is checked against the rows it claims to cover.
 
     **A section this repository does not declare is refused.** The override file
-    is addressed by section name, and a section added there without being added
-    to :attr:`sections` would be read out of a version that never loaded it.
+    is addressed by section name, and a section written there without being
+    added to :attr:`sections` would be read out of a version that never loaded
+    it.
 
-    **An entry whose row no longer carries its name is refused**, the way
-    `AmberRepo` refuses a tier whose upgrade stops naming a colour. The game
-    inserts rows mid-table; an entry that carried only the row number would go
-    on publishing upgrade 38's reading against whatever now sits at 38.
+    **A column's reading carries the number of rows it covers, and that number
+    is counted here.** A patch that adds rows carrying the mark moves it, which
+    is the signal that somebody should read the new rows rather than assume the
+    old reading reaches them.
 
-    **An entry addressing a mark the row has not got is refused too.** That is
-    the other half of the same check: a patch that rewrites a sentence and drops
-    a ``$`` leaves an entry pointing at nothing, and a stale reading is worse
-    than none.
+    **A row's reading whose row no longer carries its name is refused**, the way
+    `AmberRepo` refuses a tier whose upgrade stops naming a colour, and so is
+    one addressing a mark the row's sentence has not got.
 
-    Nothing here fills a mark in. :meth:`says` hands a consumer the expressions,
-    and what a page does with them -- including how it writes ``{`` -- is the
-    page's business.
+    Nothing here fills a mark in. :meth:`says` hands a consumer what each mark
+    resolves to, and what a page does with the result -- including how it writes
+    ``{`` -- is the page's business.
     """
 
-    sections = ("SpelunkUpg",)
+    sections = (
+        "SpelunkUpg",
+        "SpelunkChapters",
+        "SummonUPG",
+        "UpgradeVault",
+        "ArmoryUpg",
+        "ArcaneUpg",
+        "CompassUpg",
+        "GrimoireUpg",
+        "MineheadUPG",
+        "BubbaUpg",
+        "NinjaUpg",
+        "GamingPalette",
+        "ZenithMarket",
+        "OrbletMarket",
+        "MarketExoticInfo",
+        "LegendTalents",
+        "SushiUPG",
+        "ResGridSquares",
+        "ArtifactInfo",
+        "JewelDesc",
+        "DreamUpg",
+        "PetUpgradeINFO",
+        "CosmoUpgrades",
+        "TowerInfo",
+        "ShrineInfo",
+        "AtomInfo",
+        "CoralReef",
+        "GuildBonuses",
+        "MarketInfo",
+        "TraitDescriptions",
+        "HolesBuildings",
+        "LampWishes",
+        "Owlz",
+        "GodsInfo",
+        "GamingUpg",
+        "AlchemyDescription",
+        "TalentDescriptions",
+        "StarQuests",
+        "TaskShopDesc",
+    )
     category = "Misc"
 
     def build(self) -> None:
-        if not self.sections_present():
-            return
         for block in load("readouts").get("section", []):
             name = str(block["name"])
+            # Per section, not all of them together. Content arrives in patches
+            # and a capture from before one has no section for it; asking
+            # `sections_present` about all thirty-six would turn one missing
+            # section into thirty-six missing readings.
+            if name in self.sections and not self.version.has_section(name):
+                continue
             if name not in self.sections:
                 self.version.problem(
                     f"readouts.toml has entries for {name!r}, which "
                     f"{type(self).__name__} does not declare in `sections`"
                 )
                 continue
-            self._section(block, name)
+            rows = dict(self._addressed(name, int(block.get("depth", 1))))
+            self._columns(block, name, rows)
+            self._rows(block, name, rows, block.get("name_column"))
 
-    def _section(self, block: dict[str, Any], name: str) -> None:
-        """Every entry for one section, grouped into a row apiece."""
-        rows = list(self.section(name))
-        at_name = int(block["name_column"])
-        at_text = int(block["text_column"])
-        found: dict[int, Readout] = {}
-        for entry in block.get("readout", []):
-            row = int(entry["row"])
-            if row >= len(rows):
+    def _addressed(self, name: str, depth: int) -> list[tuple[str, Any]]:
+        """Every row of a section, by the address an entry writes it with.
+
+        ``depth`` is how many indices it takes to reach a row. A flat section is
+        a list of rows and a row's address is its position; a nested one --
+        `SpelunkChapters` is seven chapters of bonuses, `TalentDescriptions` is
+        680 talents of four lines each -- is a list of groups, and an address is
+        ``group:position``, which is the shape those repositories key their own
+        rows by.
+
+        **A section keyed by name is addressed by that name**, not by a
+        position. `NjEQ` and `EquipmentSets` are objects rather than arrays, and
+        counting their entries would give an address that moves whenever the
+        game adds one.
+
+        What a row *is* differs again, and :func:`_cell` is where that is
+        settled: most are a list of columns, and some -- `Research` holds a
+        separate list of strings at every index -- are the text itself.
+        """
+        found = _entries(self.section(name))
+        if depth == 1:
+            return found
+        return [
+            (f"{group}:{at}", row)
+            for group, held in found
+            for at, row in _entries(held)
+        ]
+
+    def _columns(
+        self, block: dict[str, Any], name: str, rows: dict[str, list[Any]]
+    ) -> None:
+        """The readings that cover a whole column of a section."""
+        for entry in block.get("reading", []):
+            column = int(entry["column"])
+            reading = self._reading(entry, f"readouts.toml {name}[{column}]")
+            if reading is None:
+                continue
+            counted = sum(
+                1 for row in rows.values() if reading.mark in _cell(row, column)
+            )
+            if counted != int(reading.covers):
                 self.version.problem(
-                    f"readouts.toml addresses {name} row {row} and the section "
-                    f"holds {len(rows)}"
+                    f"readouts.toml says {name}[{column}] carries "
+                    f"{reading.mark!r} on {int(reading.covers)} row(s) and it is "
+                    f"now on {counted}; the reading may not reach the new ones"
                 )
                 continue
-            reading = self._reading(entry, name)
+            self._hold(f"{name}[{column}]", name, column, reading)
+
+    def _rows(
+        self,
+        block: dict[str, Any],
+        name: str,
+        rows: dict[str, list[Any]],
+        at_name: Any,
+    ) -> None:
+        """The readings that belong to one row, overriding their column's."""
+        for entry in block.get("readout", []):
+            column = int(entry["column"])
+            at = str(entry["row"])
+            if "group" in entry:
+                at = f"{entry['group']}:{at}"
+            where = f"readouts.toml {name}[{at}][{column}]"
+            row = rows.get(at)
+            if row is None:
+                self.version.problem(f"{where}: the section has no such row")
+                continue
+            reading = self._reading(entry, where)
             if reading is None:
                 continue
             # The name before the sentence, and not the other way round. A
-            # renumbered shop fails both checks, and *the order has moved* is
+            # renumbered table fails both checks, and *the order has moved* is
             # the one that says what happened; *the sentence was rewritten*
             # sends a reader to the wrong table.
-            named = despace(str(rows[row][at_name]))
+            named = despace(
+                _cell(row, column if at_name is None else int(at_name))
+            )
             if named != str(entry["named"]):
                 self.version.problem(
-                    f"readouts.toml calls {name} row {row} "
-                    f"{str(entry['named'])!r} and it is now {named!r}; the "
-                    f"section's order has moved"
+                    f"{where}: readouts.toml calls it {str(entry['named'])!r} "
+                    f"and it is now {named!r}; the section's order has moved"
                 )
                 continue
-            at = int(reading.occurrence)
-            if (reading.mark, at) not in marks.readings(str(rows[row][at_text])):
+            occurrence = int(reading.occurrence)
+            if (reading.mark, occurrence) not in marks.readings(_cell(row, column)):
                 self.version.problem(
-                    f"readouts.toml {name} row {row} {reading.mark}: the row's "
-                    f"description has no {at}{'st' if at == 1 else 'th'} "
-                    f"{reading.mark!r}; the sentence has been rewritten"
+                    f"{where}: the row's text has no {occurrence}"
+                    f"{'st' if occurrence == 1 else 'th'} {reading.mark!r}; the "
+                    f"sentence has been rewritten"
                 )
                 continue
-            held = found.get(row)
-            if held is None:
-                held = Readout(section=name, row=row, named=named)
-                found[row] = held
-                self.add(f"{name} {row}", held)
-            held.readings.append(reading)
+            self._hold(f"{name}[{at}][{column}]", name, column, reading, at, named)
 
-    def _reading(self, entry: dict[str, Any], name: str) -> MarkReading | None:
+    def _hold(
+        self,
+        at: str,
+        section: str,
+        column: int,
+        reading: MarkReading,
+        row: str = "",
+        named: str = "",
+    ) -> None:
+        """Record one reading against its address, making the address if new."""
+        held = self.get(at)
+        if held is None:
+            held = Readout(
+                at=at, section=section, column=column, row=row, named=named
+            )
+            self.add(at, held)
+        held.readings.append(reading)
+
+    def _reading(self, entry: dict[str, Any], where: str) -> MarkReading | None:
         """One well-formed entry, or ``None`` with the reason recorded.
 
-        About the entry only. Whether it still describes the row it names is
+        About the entry only. Whether it still describes the rows it names is
         the caller's question, and asking it here would report a typo as the
         game having moved.
         """
-        where = f"readouts.toml {name} row {entry['row']} {entry['mark']}"
         mark = str(entry["mark"])
-        says, unsayable = str(entry.get("says", "")), str(entry.get("unsayable", ""))
+        given = [key for key in VERDICTS if str(entry.get(key, ""))]
         if mark not in marks.VOCABULARY:
             self.version.problem(f"{where}: {mark!r} is not one of the game's marks")
             return None
-        if bool(says) == bool(unsayable):
+        if len(given) != 1:
             self.version.problem(
-                f"{where}: an entry says what the mark is worth or why it cannot "
-                f"be said, and not both or neither"
+                f"{where} {mark}: an entry carries exactly one of "
+                f"{', '.join(VERDICTS)}, and this one carries {len(given)}"
             )
             return None
-        if says and not marks.VOCABULARY[mark].sayable:
+        verdict = VERDICTS[given[0]]
+        if verdict is MarkVerdict.Says and not marks.VOCABULARY[mark].sayable:
             self.version.problem(
-                f"{where}: {mark!r} is {marks.VOCABULARY[mark].stands_for} and no "
-                f"page can carry one"
+                f"{where} {mark}: {mark!r} is {marks.VOCABULARY[mark].stands_for} "
+                f"and no page can carry one"
             )
             return None
         if not str(entry.get("from", "")):
-            self.version.problem(f"{where}: no bundle expression quoted")
+            self.version.problem(f"{where} {mark}: no evidence quoted")
             return None
         return MarkReading(
             mark=mark,
-            occurrence=int(entry.get("occurrence", 1)),
-            says=says,
-            unsayable=unsayable,
+            verdict=verdict,
+            value=str(entry[given[0]]),
             source=str(entry["from"]),
+            occurrence=int(entry.get("occurrence", 0)),
+            covers=int(entry.get("covers", 0)),
         )
 
-    def says(self, section: str, row: int) -> dict[tuple[str, int], str]:
-        """What a page can fill each mark of one row with.
+    def says(self, section: str, column: int, at: str) -> dict[tuple[str, int], str]:
+        """What each mark of one row's text resolves to.
 
-        Keyed the way `core.bonuses.marks` addresses a readout. **Only the
-        sayable ones are in it**: a mark settled as unsayable is absent, so it
-        renders exactly as a mark nobody has looked at does. The difference
-        between those two is recorded here and is not something a page should
-        print differently.
+        Keyed the way `core.bonuses.marks` addresses a readout. A row's own
+        reading wins over its column's; a mark settled as unsayable is
+        **absent**, so it renders exactly as a mark nobody has looked at does.
+        The difference between those two is recorded here and is not something a
+        page prints differently.
+
+        A `Presentation` or `NotAMark` mark resolves to itself: the first is the
+        page's to write, as ``{`` is, and the second was never a substitution.
         """
-        held = self.get(f"{section} {row}")
-        if held is None:
-            return {}
-        return {
-            (one.mark, int(one.occurrence)): one.says
-            for one in held.readings
-            if one.says
-        }
+        found: dict[tuple[str, int], str] = {}
+        column_wide = self.get(f"{section}[{column}]")
+        if column_wide is not None:
+            text = self._text(section, column, at)
+            for one in column_wide.readings:
+                for mark, occurrence in marks.readings(text):
+                    if mark == one.mark:
+                        found.update(_resolved(one, occurrence))
+        held = self.get(f"{section}[{at}][{column}]")
+        for one in held.readings if held else []:
+            found.update(_resolved(one, int(one.occurrence)))
+        return found
+
+    def _text(self, section: str, column: int, at: str) -> str:
+        """One row's text, by the address an entry writes it with."""
+        held: Any = self.section(section)
+        for step in at.split(":"):
+            found = dict(_entries(held))
+            if step not in found:
+                return ""
+            held = found[step]
+        return _cell(held, column)
+
+
+def _entries(held: Any) -> list[tuple[str, Any]]:
+    """One level of a section, as ``(address, value)``.
+
+    An array is addressed by position and an object by its own key, which is
+    what the game gives it. A section that is neither has no rows to address and
+    comes back empty rather than raising: the reading that named it is refused
+    above, where the message can say which section and which entry.
+    """
+    if isinstance(held, dict):
+        return [(str(key), value) for key, value in held.items()]
+    if isinstance(held, list):
+        return [(str(at), value) for at, value in enumerate(held)]
+    return []
+
+
+def _cell(row: Any, column: int) -> str:
+    """The text of one row, whether or not the row has columns.
+
+    Most of the game's sections are rows of columns and the text is one of them.
+    A few are not: `Research` holds a separate list at every index and each
+    entry of that list is a whole sentence, so the row **is** the text and there
+    is no column to pick. Asking for one anyway would index a character.
+    """
+    if not isinstance(row, list):
+        return str(row)
+    return str(row[column]) if column < len(row) else ""
+
+
+def _resolved(reading: MarkReading, at: int) -> dict[tuple[str, int], str]:
+    """One reading as the substitution it makes, or nothing where it makes none."""
+    if reading.verdict is MarkVerdict.Says:
+        return {(reading.mark, at): reading.value}
+    if reading.verdict in KEPT:
+        return {(reading.mark, at): reading.mark}
+    return {}
