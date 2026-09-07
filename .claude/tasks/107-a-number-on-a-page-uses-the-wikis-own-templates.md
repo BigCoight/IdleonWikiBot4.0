@@ -85,6 +85,22 @@ its own words:
 So the rule is not "wrap every number". It is a threshold, and getting it wrong
 turns a rare drop into an impossible one on a public page.
 
+## Task 108 moved the ground under both measurements
+
+**Re-measure before building.** 108 rewrote `Module:NumberFormater` from the
+game's own display code and made `Chancedisplay` borrow it, so both templates
+behave differently from the versions measured above once those pages are
+published. It also fixed a fault worth knowing about here: `tostring` writes a
+small float as `2e-06`, whose digits read as `206`, so **a millionth displayed
+as two hundred and six**.
+
+**And it settled a third category this task needs.** 108 writes arcade prices
+with separators rather than through `{{Numdisplay}}`, because the template turns
+284,977 into `285 K` — *"right for a bonus you read past, wrong for a price you
+save up for."* So a field is not simply a probability or a quantity: some
+quantities must not be abbreviated at all. The field list has three answers, not
+two.
+
 ## What to build
 
 - **Which template a number gets is a property of the field, not of the value.**
