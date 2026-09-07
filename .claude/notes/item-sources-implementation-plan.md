@@ -435,6 +435,17 @@ The 52 marked items, by family:
 | `Quest*` -- Skull Coin, Meat Cube, Sand Pile, Buried Treasure, Coin, Shovel, Temple Torch, Skull, and also Prisma Bubble and Rift Tear | **mixed, needs deciding** |
 | `Genetic*` gene spirals 4, `Bone*` 4, `ClamPearl*` 2, `Island*` 2, `Tree`, `Dung`, `WWcoin` | **needs deciding** |
 
+**The Slab does not help, and it was worth testing.** `ItemRepo.slabOrder` is
+the game's own collection list, so membership looked like it should mean *a
+real item you can hold*. Measured: **52 of 52** `Dungeon Evaporate` items are in
+the Slab, and 120 of 123 dungeon weapons -- a thing can be registered there and
+still evaporate from your bag. The other direction is no better: of the 534
+items outside the Slab, **449 of 470 names already have pages**, those being
+cards and nametag and trophy replicas.
+
+Its one decisive use is **gem shop services, 2 of 37**, which confirms from the
+game's own data what `PLACEHOLDER_IDS` asserts by hand.
+
 So page creation still wants three filters and only two are automatic: the key
 family for procedurally varied rows, the dungeon copies by their shared name,
 and a person for the rest. `Dungeon Evaporate` is not one of them -- it is what
