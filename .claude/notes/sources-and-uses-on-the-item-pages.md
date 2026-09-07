@@ -97,10 +97,33 @@ write, not a flag change.
 
 **Knowing what to null-edit.** A Cargo row is only rewritten when its storing
 page is re-parsed, so publishing a data page does not refresh the tables that
-read it -- which is why every change so far has needed a
-`Special:RecreateCargoData` by hand. The bot needs the dependency the other way
-round: which pages store rows derived from which data page, so it can null-edit
-exactly those after a run and no others.
+read it. The bot needs the dependency the other way round: which pages store
+rows derived from which data page, so a run can refresh exactly those.
+
+**What it does NOT need is a way to do it.** Measured 2026-09-07: the wiki
+exposes `action=purge` with `forcelinkupdate`, which is the null edit, and
+`action=cargorecreatedata` (`template`, `table`, `offset`, `replaceOldRows`),
+which is the *Create data* button. Every `Special:RecreateCargoData` the
+maintainer has run by hand this far was a step the API could have taken. What
+is missing is only the knowledge of which pages to name.
+
+## Staging without an offline wiki
+
+There is no need for one, and standing it up would cost more than it returns:
+the value of a test here is that it runs against the wiki's own 42 Cargo
+tables, 1,689 item pages and real modules, none of which a fresh MediaWiki has.
+
+| Technique | What it covers |
+| --- | --- |
+| `action=parse` with `text=` | any wikitext against the real templates, modules and Cargo. Saves nothing |
+| **TemplateSandbox** | render a REAL page as if a template or module held different code. Verified working; the saved page is untouched |
+| `Module:X/sandbox` pages | Scribunto validates Lua on save, so a broken module is refused rather than published. Three silent faults in the number formatter were found this way |
+| A sandbox Cargo table | declare `...Sandbox` from a sandbox store template, fill it from a slice, exercise the whole pipeline, drop it after |
+| `action=cargorecreatedata` | rebuild a table without asking anybody to click anything |
+
+What it does not cover, and what to be careful with instead: creating articles
+in bulk, anything irreversible, and load. Those want a small live rehearsal on
+a handful of pages rather than a second wiki.
 
 ## Reproducing the survey
 
