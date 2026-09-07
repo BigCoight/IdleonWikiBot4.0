@@ -92,6 +92,51 @@ measuring, and a wrong source is worse than a missing one.
 
 Deliverable stays the diff against their 203, not the rule.
 
+## Where the two sides disagree, measured
+
+The other half of the question: not what we are missing, but what we say that
+they do not. `scratch/disagree.py` and `disagree2.py` hold it.
+
+**1,493 items are described by both sides.** Compared on names alone, 800 look
+like disagreements. **They are mostly not.** Two systematic differences of
+naming account for the bulk:
+
+* the wiki links the **hub page for a system** -- `Vendors` 134, `Obols` 72,
+  `Alchemy` 65, `Gem Shop` 64, `Post Office` 47 -- where we name the particular
+  map or shop;
+* we write `gem shop: marvelous obol stack` where the wiki writes the tail
+  alone, which put the same source on both "only ours" and "only theirs" lists.
+
+Folding both -- a source counts as matched if its own name or its kind's hub is
+among their links -- leaves **801 items fully accounted for and 657 with at
+least one source unmatched**. That residue is still dominated by granularity
+rather than fact: crystal monsters (carrot 75, cattle 61, crabal 60, capybara
+43, candalight 34, custard 32), bosses (amarok, chaotic amarok, baba yaga,
+chizoar, efaunt) and the W2/W3 chests. **We name each crystal monster; the wiki
+names the shared table once.** Ours is the more specific answer, not the wrong
+one.
+
+**So this comparison cannot adjudicate by name, and no number from it should be
+read as a bug count.** Settling it means comparing our drop derivation against
+their drop tables on monster and item, not on rendered names -- a separate and
+larger measurement.
+
+What it does surface, both worth a decision:
+
+**238 sources we publish that we cannot name.** The model already separates the
+two reasons, which is why this is readable at all: `namedBy=Kind` means no name
+was ever needed -- 410 Recipe, 15 FlurboShop, 14 AnvilProduce, 10 SkullShop, 9
+Refinery, where the kind is the whole answer. `namedBy=Unnamed` means nothing
+spells it out: **103 Drop, 85 Code, 50 Bundle**. The 103 drops are the ones to
+look at -- a drop from a monster we could not name.
+
+**53 items are kind `Code` and named for the weekly boss's shop**, while only 9
+carry the `WeeklyShop` kind. Both are defensible -- those 53 come through
+`CodeGrantRepo` with `namedBy=Handler`, so the route really is a code grant and
+the handler really is that shop -- but a reader seeing `Code` will read
+*unobtainable* where the truth is *a shop*. Worth settling before either kind
+reaches a page.
+
 ## Stage 3 -- Two tables, both generated, both parallel to the old ones
 
 `Module:ItemSource/data.json` is the single truth. Two tables come out of it:
