@@ -7,18 +7,27 @@ to `layout/` needs to know one there does not.
 
 | Folder | Files | Entries | What a file in it claims |
 | --- | ---: | ---: | --- |
-| `names/` | 6 files, 2 folders | 480 | *this thing is identified as X*, and the identification needs evidence |
-| `tables/` | 16 | 629 | the game ships no data for this, so a person wrote it down |
-| `sprites/` | 3 | 138 | which sheet is which monster, and how it is cut |
-| `layout/` | 3 | 44 | you would rather look for these in one place |
-| `archive/` | 1 | 53 | what a build is called |
-| `wiki/` | 1 | 39 | how the wiki writes something this project already holds |
+| `names/` | 13 files, 2 folders | 1,606 | *this thing is identified as X*, and the identification needs evidence |
+| `tables/` | 21 | 705 | the game ships no data for this, so a person wrote it down |
+| `sprites/` | 3 | 78 | which sheet is which monster, and how it is cut |
+| `layout/` | 4 | 78 | you would rather look for these in one place |
+| `archive/` | 1 | 55 | what a build is called |
+| `wiki/` | 4 | 3,564 | how the wiki writes something this project already holds |
+
+Entries are counted as the file reads back: one per item of an array of tables,
+one per key of a plain table.
 
 `wiki/` is the one whose claim is not about the game. An entry there can only be
 wrong on a published page, and its evidence is what the wiki's own templates do
-rather than what the bundle says -- which is why it is not in `tables/`. **Three
-files in `tables/` make the same claim and have not moved**, and that is written
-up as residue rather than fixed here.
+rather than what the bundle says -- which is why it is not in `tables/`.
+
+**Which of the two a file goes in is settled by what would make it wrong.** A
+file whose entries could be contradicted by the bundle is `tables/`; one that
+could only be contradicted by the wiki is `wiki/`. `wiki_pages.toml` holds page
+titles and equipment sets the wiki chose, `wiki_prose.toml` is what the wiki's
+own pages say, `wiki_bonus_tabs.toml` is which tab a bonus is shown under, and
+`number_templates.toml` is which template a published number goes through. The
+game contradicts none of them.
 
 The split that carries information is `names/` against `layout/`. A family
 binding claims the game's data says something and can be wrong about the game;
@@ -43,7 +52,7 @@ is that a regeneration touching `HolesInfo` cannot rewrite the file holding
 
 ## Every file says whether code writes it
 
-Look for `WRITTEN BY CODE:` in the header before you type in one. **All 96 files
+Look for `WRITTEN BY CODE:` in the header before you type in one. **All 111 files
 carry the line and 70 of them say yes**, so the header is the answer and this
 table is a summary of it -- read the file.
 
@@ -55,7 +64,7 @@ table is a summary of it -- read the file.
 | `names/save_indexes/*.toml` (37) | `naming --write-proposals` | appends only; an entry already here is never touched |
 | `names/section_indexes/*.toml` (28) | `core.tools.reports.index_atlas` | merges: keeps every entry, drops comments between them |
 | `sprites/sprite_grids.toml` | `sprites --check-grids` | fills in the `0 x 0` stub you answered, in place |
-| `tables/wiki_prose.toml` | `wiki-prose` | rewrites the whole file from the live wiki; nothing typed in survives, and nothing typed in belongs there |
+| `wiki/wiki_prose.toml` | `wiki-prose` | rewrites the whole file from the live wiki; nothing typed in survives, and nothing typed in belongs there |
 
 Everything else is hand-written only, and no code path leads to it.
 
@@ -69,5 +78,5 @@ files.
 
 Declare its stem in `FOLDER_OF` in `repos/overrides.py`, in the folder whose
 kind of claim it makes. A stem that is not declared is refused rather than
-searched for in five places: a file that could be in any of them is a file
+searched for in six places: a file that could be in any of them is a file
 nobody has decided about.

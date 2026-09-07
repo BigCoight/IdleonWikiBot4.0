@@ -424,6 +424,13 @@ levels, a list of ids into another table -- any of those would be an answer.
 - `[11]` w7: 1, 2, 4, 7, 15, 50, 250
 - `[12]` w7: 1, 2, 3, 4, 7, 15, 25
 
+
+## 10. What are these growth functions?
+
+**11** rows name a growth function that is not one of the thirteen `_customBlock_ArbitraryCode5Inputs` has a branch for. Each is either a branch somewhere else, or a word in that column that is not a growth function at all. Positions count from 0.
+
+- ClassFamilyBonuses column 3 -- `txt` on 11; 31 row(s) of the same column name one of the thirteen
+
 ---
 
 ## 11. Questions added by hand

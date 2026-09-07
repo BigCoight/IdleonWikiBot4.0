@@ -118,21 +118,28 @@ def _wrap(text: str, width: int) -> str:
 
 
 def _wrap_line(line: str, width: int) -> str:
+    """One long line folded, with every piece still inside its own block.
+
+    **The indent is put back afterwards rather than carried through the loop.**
+    Splitting an indented line on a space yields an empty token per space, and
+    the accumulator drops those, so the first piece arrives at column zero while
+    the continuations are indented -- a statement that has left its block.
+    """
     if len(line) <= width:
         return line
     indent = " " * (len(line) - len(line.lstrip()))
-    out: list[str] = []
+    pieces: list[str] = []
     current, depth = "", 0
     for token in line.split(" "):
         depth += token.count("(") - token.count(")")
         breakable = depth == 0 and token in {"+", "*", "-", "/"}
         if current and breakable and len(current) > width // 2:
-            out.append(current)
+            pieces.append(current)
             current = f"{indent}    {token}"
         else:
             current = f"{current} {token}" if current else token
-    out.append(current)
-    return "\n".join(out)
+    pieces.append(current)
+    return "\n".join([f"{indent}{pieces[0]}", *pieces[1:]])
 
 
 class Decipherer:

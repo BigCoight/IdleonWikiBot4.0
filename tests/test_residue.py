@@ -135,7 +135,42 @@ class TestTheRealCorpus:
         # measured: 95 rules carried a minified receiver, and what survives is
         # methods on values the formula computed -- an actor, a string, an array
         # -- which have no name to give them.
-        assert counts(residue_of(rules))["engine-namespace"] <= 6
+        #
+        # 5 rules on the last corpus before task 112, 22 on the one after, and
+        # every one of the 17 is that same excused shape rather than a new one.
+        # The receiver is the enclosing function's own parameter in 20 of the 22
+        # -- `AdjustImgInst(t, i)` calls `t.set_scaleX`, `GrowImgInstREAL(e, ...)`
+        # calls `e.get_width` on the image it was handed -- is assigned in the
+        # rule body in `createPolygon.MbsWireframe`, and in `mapToList.keys` is
+        # the `var i = []` the function declares before the branch this rule is.
+        # None is the thing the bound exists for: a receiver bound to nothing
+        # anywhere, `c.getCurrentSceneName()` with no `c` in sight.
+        #
+        # 112 keyed `GrowImgInstREAL` on the parameter its branches test, which
+        # took it from 0 rules to 24 and 16 of those carry this; `mapToList` went
+        # from 0 to 1 the same way. So the bound is a count of drawing and engine
+        # helpers rather than of anything unread, and it moves.
+        assert counts(residue_of(rules))["engine-namespace"] <= 22
+
+    def test_a_leaked_namespace_would_come_from_a_function_nobody_has_read(
+        self, rules: dict[str, str]
+    ) -> None:
+        # The count above cannot tell a seventeenth `GrowImgInstREAL` origin from
+        # a genuinely unnamed receiver in a function nobody has looked at, and
+        # the second is the one worth the morning after a game patch. So the
+        # functions are named: every one here has had each of its receivers read
+        # and placed, and a new name failing this is the signal.
+        pattern = PATTERNS["engine-namespace"]
+        carrying = {name.partition(".")[0] for name, body in rules.items() if pattern.search(body)}
+        assert carrying <= {
+            "AdjustImgInst",
+            "Breeding",
+            "DoActionOnActor",
+            "GrowImgInstREAL",
+            "Thingies",
+            "createPolygon",
+            "mapToList",
+        }
 
     def test_no_haxe_cast_reaches_a_page(self, rules: dict[str, str]) -> None:
         # It used to reach 414 sites across 136 rules, every one of them
