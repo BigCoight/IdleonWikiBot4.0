@@ -72,6 +72,11 @@ def rule_section(
     """One rule, as a markdown section."""
     lines = [f"### {item.key}", ""]
 
+    # Said before the formula, not after it. A reader who is told at the end
+    # that they were reading a tween curve has already read it as a bonus.
+    if item.draws:
+        lines += [f"**Presentation:** {item.draws}, rather than a game rule.", ""]
+
     # The formula reads parameters (`t`, `i`) the rewriter's stripped-away function
     # wrapper declared; naming them here is what stops a reader hunting for where
     # `t` was set inside the body, where it never was.

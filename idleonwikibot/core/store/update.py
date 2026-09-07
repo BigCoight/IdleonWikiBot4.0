@@ -81,6 +81,13 @@ class UpdateResult:
     #: has to remember to generate is a page that goes missing on the patch
     #: nobody was watching.
     wiki_pages: list[Path] = field(default_factory=list)
+    #: The directory those pages were written into, **from the writer**. A
+    #: reporter cannot recover it from a page: a changelog page is filed
+    #: `<Category>/<Repo>.txt`, so the first page's parent is that page's
+    #: category and not the root, and every page in another category then
+    #: raises against it. 1.21 wrote 24 pages across 8 categories and the run
+    #: crashed listing them, after everything on disk was already correct.
+    wiki_root: Path | None = None
     #: Why no changelog was produced, when there is none.
     no_changelog: str | None = None
     #: Files mirrored onto the committed ``exported/latest/``.
@@ -267,14 +274,14 @@ def _compare(
     write_new(result.changelog, exported_root)
 
     progress("writing the wiki's changelog pages")
-    result.wiki_pages = _wiki_pages(
+    result.wiki_root, result.wiki_pages = _wiki_pages(
         result.changelog, label, sections_root, exported_root
     )
 
 
 def _wiki_pages(
     report: Changelog, label: str, sections_root: Path, exported_root: Path
-) -> list[Path]:
+) -> tuple[Path, list[Path]]:
     """The two-column page per repository, written beside the rest of the build.
 
     Written here rather than left to `wiki-changes`, so a patch's pages exist as
@@ -286,6 +293,11 @@ def _wiki_pages(
     that looks like a value and is not one. Names come from this build's own
     repositories, which `run_update` has just extracted, so a drop says
     `Verminous Card` rather than `CardsZ27`.
+
+    Returns:
+        The directory written into, and the pages written. The root is returned
+        rather than left for a caller to work out, because the only thing a
+        caller has is the pages and a page does not carry it.
     """
     names = Source.for_version(Version(label, sections_root))
     root = folder_of(exported_root / label, Tree.CHANGES)
@@ -296,4 +308,4 @@ def _wiki_pages(
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
         written.append(path)
-    return written
+    return root, written

@@ -19,6 +19,7 @@ sentence -- or names the new build out of ``RANDOlist`` and captures it.
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import (
@@ -31,7 +32,13 @@ from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.store.archive import Archive, LabelConflict
 from idleonwikibot.core.store.capture import CaptureError
 from idleonwikibot.core.store.naming import CannotName
-from idleonwikibot.core.store.update import run_update
+from idleonwikibot.core.store.update import UpdateResult, run_update
+
+#: Exit code for a run whose work is on disk and whose report failed. Distinct
+#: from `common.fail`'s 2, which means what the arguments named is not there,
+#: and from 0: a person reading 0 after a traceback re-runs patch day for
+#: nothing, and a person reading 2 goes looking for a capture that is fine.
+REPORT_FAILED = 3
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -111,6 +118,31 @@ def run(args: argparse.Namespace) -> int:
     ) as error:
         return fail(error)
 
+    try:
+        return report(result, strict=args.strict)
+    except Exception as error:  # noqa: BLE001 -- see below
+        # **A code of its own, because the capture is not what failed.** By the
+        # time anything here runs, extraction, export, deciphering, the archive
+        # entry and every wiki page are written and correct; what is left is
+        # printing them. Letting that leave as an ordinary traceback says the
+        # patch failed, which sends a person to re-run a run that has already
+        # done its work -- and 1.21 is the build it happened on.
+        #
+        # Broad on purpose: this catches the reporting bug nobody has found
+        # yet, and the alternative is naming the one exception that was found.
+        print(f"error: the capture is written; reporting it failed: {error}",
+              file=sys.stderr)
+        return REPORT_FAILED
+
+
+def report(result: UpdateResult, *, strict: bool) -> int:
+    """Print what the run did, and say whether anything wants attention.
+
+    **Its own function because it is the half that failed.** Capturing 1.21
+    wrote every file correctly and then crashed listing them, and nothing could
+    exercise the listing without running the whole of patch day first. Reporting
+    a result is a function of that result, so it takes one.
+    """
     if result.already is not None:
         entry = result.already
         print(
@@ -140,11 +172,37 @@ def run(args: argparse.Namespace) -> int:
         return 0
     print(result.changelog.render())
     print(f"written to {result.page}")
-    if result.wiki_pages:
-        # Named rather than counted: these are what gets published, and a person
-        # deciding whether to upload wants to see which pages a patch produced.
-        where = result.wiki_pages[0].parent
-        print(f"{len(result.wiki_pages)} wiki changelog page(s) -> {where}")
-        for path in result.wiki_pages:
-            print(f"  {path.relative_to(where).as_posix()}")
-    return 1 if args.strict and result.changelog.needs_attention else 0
+    for line in page_lines(result.wiki_root, result.wiki_pages):
+        print(line)
+    return 1 if strict and result.changelog.needs_attention else 0
+
+
+def page_lines(root: Path | None, pages: list[Path]) -> list[str]:
+    """The wiki pages a patch wrote, named under the tree they were written to.
+
+    Named rather than counted: these are what gets published, and a person
+    deciding whether to upload wants to see which pages a patch produced.
+
+    **The root is passed in, from the writer.** Taking the first page's parent
+    for it reads one page's category as the whole tree -- a changelog page is
+    filed `<Category>/<Repo>.txt` -- so page one gives `changes/Arcade` and the
+    first page in any other category raises against it. It needs a patch
+    spanning two categories to show at all, and 1.21 spanned eight; the run
+    crashed here after every one of its 24 pages was written correctly.
+
+    A page outside the root, or no root at all, is printed in full rather than
+    dropped or raised on. This is the report at the end of a run whose work is
+    already done, and a listing is not worth failing it over.
+    """
+    if not pages:
+        return []
+    out = [f"{len(pages)} wiki changelog page(s) -> {root}"]
+    for path in pages:
+        shown = path
+        if root is not None:
+            try:
+                shown = path.relative_to(root)
+            except ValueError:
+                shown = path
+        out.append(f"  {shown.as_posix()}")
+    return out

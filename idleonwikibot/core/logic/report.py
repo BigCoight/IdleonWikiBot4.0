@@ -26,6 +26,22 @@ def readable_names() -> dict[str, str]:
         return {}
     return {str(k): str(v) for k, v in table.items()}
 
+
+def presentation() -> dict[str, str]:
+    """Functions whose rules draw rather than decide, from the overrides.
+
+    A judgement about what a rule is for, so it is a hand-worked fact and lives
+    in ``overrides/names/logic_kinds.toml`` with its evidence, not in a set
+    here. Returns the function name to what it is for, which is the sentence
+    the page prints.
+    """
+    try:
+        table = load("logic_kinds").get("presentation", [])
+    except FileNotFoundError:
+        return {}
+    return {str(one["function"]): str(one["is"]) for one in table}
+
+
 #: Names that read better shortened. The game's own name is kept in the id
 #: lookup table, so renaming here does not break annotation.
 RENAME = {
@@ -57,6 +73,13 @@ class Deciphered:
     #: a fact about the rendering, and the saved record's shape is what the
     #: archive and the logic diff already depend on.
     reused: list[str] = field(default_factory=list)
+    #: What this rule draws, where it draws rather than decides, and empty
+    #: otherwise. The corpus is defined by shape and drawing code has the same
+    #: shape as a bonus, so `GrowImgInstREAL`'s twenty-four easing curves arrive
+    #: beside `SkillStats`'s thirty-seven skill bonuses. Saying so is the
+    #: alternative to filtering them out, which would leave a reader no way to
+    #: find out they were ever there. See `overrides/names/logic_kinds.toml`.
+    draws: str = ""
 
     def input_line(self) -> str:
         """The inputs, with a reused one saying so.
@@ -73,6 +96,8 @@ class Deciphered:
 
     def render(self, width: int = 96) -> str:
         lines = [f"{self.function}.{self.key}", "=" * (len(self.function) + len(self.key) + 1), ""]
+        if self.draws:
+            lines += [f"presentation: {self.draws}", ""]
         if self.params:
             lines += [f"inputs: {self.input_line()}", ""]
         lines.append(_wrap(self.formula, width))
@@ -157,6 +182,8 @@ class Decipherer:
             Version(version, sections_root), rename=RENAME, with_proposals=with_proposals
         )
         self.with_proposals = with_proposals
+        #: Which functions draw rather than decide, read once for the run.
+        self.presentation = presentation()
         #: How many input names this run has printed, by verdict. The save-slot
         #: counts live on the annotator, which is where those names are applied;
         #: these are applied in the rewriter, so they are counted here.
@@ -212,6 +239,14 @@ class Decipherer:
             self.shadowed_inputs.extend(
                 f"{name} ({param})" for param in inputs.shadowed
             )
+            # The side effects the minifier folded into this branch's guard,
+            # rewritten as the statements they were written as and put back in
+            # front of the branch. Dropping them would state the branch's
+            # arithmetic without the assignment that set up one of its terms;
+            # see `logic.dispatch._effects_and_test`.
+            prelude = [
+                self.rewriter.rewrite(effect, inputs.shown) for effect in branch.prelude
+            ]
             rewritten = self.rewriter.rewrite(branch.body, inputs.shown)
             # A ternary arm is an expression, and it is the function's value for
             # this key. Saying `return` puts it in the same shape as every rule
@@ -222,6 +257,8 @@ class Decipherer:
                 if branch.returns_expression
                 else rewritten.text
             )
+            if prelude:
+                text = "\n".join([*(piece.text for piece in prelude), text])
             simplified, spans = simplify_counted(text)
             shown = shown_inputs(branch.params, branch.body, simplified)
             for counter in fields(Spans):
@@ -237,11 +274,14 @@ class Decipherer:
                 # hoisted locals are named from do not exist until the
                 # annotator has put them there.
                 formula=rename_hoists(self.annotator.annotate(simplified)),
-                calls=sorted(rewritten.calls),
-                state=sorted(rewritten.state),
+                # The prelude's own reads count as this rule's: it is one
+                # rule on the page and the cross-links come from these.
+                calls=sorted(rewritten.calls.union(*(p.calls for p in prelude))),
+                state=sorted(rewritten.state.union(*(p.state for p in prelude))),
                 size=branch.size,
                 params=[inputs.shown.get(p, p) for p in shown.kept],
                 reused=[inputs.shown.get(p, p) for p in shown.reused],
+                draws=self.presentation.get(branch.function, ""),
             )
         available = ", ".join(b.key for b in self.keys(function)[:10])
         raise KeyError(f"{function} has no branch {key!r}. Some it does have: {available}")

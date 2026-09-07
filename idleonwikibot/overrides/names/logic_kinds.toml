@@ -1,0 +1,67 @@
+# Which logic functions compute how the game LOOKS rather than what it does.
+#
+# WRITTEN BY CODE: no. Every entry here is a person reading the rendered rule
+# and saying what it is for.
+#
+# The corpus is defined by shape -- a function that dispatches on a string, one
+# named rule per key -- and drawing code has that shape as readily as a bonus
+# does. `GrowImgInstREAL` names twenty-four easing curves the same way
+# `SkillStats` names thirty-seven skill bonuses, and nothing in the code can
+# tell one from the other. So they are all rendered, and the ones that are
+# presentation say so.
+#
+#   [[presentation]]
+#   function = "FontyType"
+#   is = "which font a number is drawn in"
+#   from = "every branch returns getFont(N) and nothing else"
+#
+# ## Why marked and not dropped
+#
+# Because the boundary is not clean, and a filter would have to be right about
+# it. `setAnimation` is what tells us a building is a shop; `_event_KILL` is
+# what grants an item. A rule that is left out is invisible, and the next reader
+# has no way to find out it was ever there -- while a rule that is marked is
+# still on the page, still cross-linked, and carries the one sentence a reader
+# needs to skip it. Marking is reversible by editing a line here; dropping is
+# not reversible by anything.
+#
+# ## What is NOT here
+#
+# **Engine code is not presentation and is not marked.** `Oi.create`,
+# `ne.createPolygon` and `mapToList` are Stencyl's own -- an image colour
+# matrix, Box2D geometry, a Haxe map helper -- and they reach the corpus
+# because it is defined by shape rather than by the game author's
+# `_customBlock_` marker. Three rules of 1,578. They are left exactly as they
+# are: a marker-based filter would be the first hand-registered exclusion the
+# locator has ever had, and `extract/locate.py` argues at length for a complete
+# inventory over a list someone has to remember to keep.
+#
+# **A rule that reads a display value to decide something is not presentation.**
+# `playerfitsinshape.circle` measures the distance to another player and answers
+# yes or no. It is drawn from the same geometry the renderer uses and it decides
+# what the game does, so it stays unmarked.
+
+[[presentation]]
+function = "GrowImgInstREAL"
+is = "the game's animation easing curves"
+from = 'every branch is growImageTo(e, w, h, t, Easing.<name>) and the keys are the curve names -- "Strong In", "Bounce Out", "Back InOut". Eight more are the origin an image grows from, "OriginBotCenter" and its siblings.'
+
+[[presentation]]
+function = "NotateNumber"
+is = "how a number is written out for display"
+from = 'the keys are "Whole", "Bits", "Micro" and "MultiplierInfo", and each divides down by thousands into a suffix. Module:NumberFormater on the wiki is this same function, published from wiki/ as the page that formats numbers.'
+
+[[presentation]]
+function = "fontorealz"
+is = "which font a value is drawn in, by how big it is"
+from = "every branch is a ladder of thresholds returning getFont(N) -- SpelunkyAmber picks font 652 at 1000 and font 95 below 100 -- and returns no number of its own."
+
+[[presentation]]
+function = "FontyType"
+is = "which font a value is drawn in, by which kind it is"
+from = "the one branch, Gambit, maps 0..4 to getFont(223), getFont(475), getFont(352), getFont(315) and getFont(137)."
+
+[[presentation]]
+function = "AdjustImgInst"
+is = "the size an image is drawn at"
+from = "the one branch, width, is t.set_scaleX(Engine.SCALE * i / 100) and nothing else."

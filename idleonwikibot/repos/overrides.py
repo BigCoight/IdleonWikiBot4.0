@@ -55,6 +55,7 @@ FOLDER_OF: dict[str, str] = {
     "item_routes": "names",
     "logic_ids": "names",
     "logic_inputs": "names",
+    "logic_kinds": "names",
     "logic_names": "names",
     "port_map": "names",
     "repo_identity": "names",

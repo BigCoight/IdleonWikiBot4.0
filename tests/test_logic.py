@@ -262,13 +262,19 @@ class TestAGuardIsSettledAgainstTheKey:
             ("A", "guarded by save.On == 1")
         ]
 
-    def test_a_guard_that_assigns_before_it_tests_refuses_the_branch(self) -> None:
-        # The assignment runs before the branch does. Taking the branch out of
-        # the guard would drop it, and the rule would be quietly wrong rather
-        # than absent.
+    def test_a_guard_that_assigns_before_it_tests_keeps_the_assignment(self) -> None:
+        # The assignment runs before the branch does, so it is carried on the
+        # branch and rendered in front of the formula. **This test said the
+        # opposite until Task 112**: the branch was refused, on the same worry
+        # -- that taking it would drop the assignment and leave the rule quietly
+        # wrong. Refusing cost 33 branches in seven functions that then rendered
+        # nothing at all, `AFKgains`'s MINING and CHOPPIN among them, and a
+        # sequence's value is its last element either way. See
+        # `logic.dispatch._effects_and_test`.
         found = scan_source(b'if ((save.N = 0), 0 == e.indexOf("M")) { if ("Mx" == e) return 1; }')
-        assert found.taken == []
-        assert [r.key for r in found.refused] == ["Mx"]
+        assert [b.key for b in found.taken] == ["Mx"]
+        kept = found.taken[0].prelude
+        assert [one.text.decode() if one.text else "" for one in kept] == ["save.N = 0"]
 
     def test_a_branch_inside_a_loop_refuses(self) -> None:
         found = scan_source(b'for (i = 0; i < 3; i++) { if ("A" == e) return 1; }')
