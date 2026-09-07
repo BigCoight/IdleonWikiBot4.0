@@ -39,7 +39,13 @@ class ItemRepo(Repository[Item]):
 
     sections = ()
     category = "Item"
-    names_from = NameSource.ITEM
+    #: Keyed by item internal names. `names_from` is deliberately unset, for the
+    #: reason `SpecificItemRepo` unsets it: the hook resolves through
+    #: `ItemDetailRepo`, and where those two disagree about a name the specific
+    #: one is the answer. Setting it here published the *other* one -- 283 rows,
+    #: 280 of them a card called `DONTFILL`. The name is taken from the specific
+    #: row below instead, so one repository decides what an item is called.
+    keys_are = NameSource.ITEM
 
     details: ItemDetailRepo
     specific: SpecificItemRepo
@@ -53,11 +59,13 @@ class ItemRepo(Repository[Item]):
             found = self.sources.get(name)
             in_set = self.sets.get(name)
             place = self.slab.get(name)
+            kind = self.specific.get(name)
             self.add(
                 name,
                 Item(
                     internal_name=name,
-                    specific=self.specific.get(name),
+                    display_name=kind.display_name if kind else None,
+                    specific=kind,
                     recipe=self.recipes.get(name),
                     sources=found.sources if found else [],
                     item_set=in_set,

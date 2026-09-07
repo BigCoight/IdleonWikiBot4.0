@@ -125,15 +125,28 @@ Ghost = "Ghost (Event)"
 # `name_conflicts` above cannot serve this: it is keyed by the name, so both
 # halves of a pair map to the same replacement. Here the key is the item.
 #
-# The three below are dungeon copies. The game ships a second row for the
-# dungeon version of an item, evaporating rather than kept, and gives it the
-# same name -- so the Slab lists Goldfish at position 49 and again at 1770, the
-# second link pointing at the wrong item. The plain name belongs to the one you
-# can keep; the copy takes the suffix.
-#
-# Measured on 1.21: exactly three items collide this way. Re-take it if the
-# game adds more.
+# Measured on 1.21: ten names are shared by twenty Slab items, and every one is
+# below. Re-take it if the game adds more.
 [display_names]
+
+# Dungeon copies. The game ships a second row for the dungeon version of an
+# item, evaporating rather than kept, and gives it the same name -- so the Slab
+# lists Goldfish at position 49 and again at 1770, the second link pointing at
+# the wrong item. The plain name belongs to the one you can keep; the copy takes
+# the suffix.
 Fish1D = "Goldfish (Dungeon)"
 Fish3D = "Jellyfish (Dungeon)"
 PlatD = "Platinum Ore (Dungeon)"
+FoodHealth1d = "Nomwich (Dungeon)"
+DungEquipmentHats4 = "The Crow Perch (Dungeon)"
+
+# The sixth tier of dungeon fisticuffs, which the game shipped under the fifth
+# tier's name. `(Dungeon)` cannot separate these -- both tiers are dungeon
+# weapons. The numerals continue instead, because the power curve does: A-F run
+# 4 to 50 rising by two, unbroken across the E/F seam, so the ten read as one
+# run whose numbering was restarted by mistake.
+DungWeaponPunchF1 = "Eclectic Ordeal VI"
+DungWeaponPunchF2 = "Eclectic Ordeal VII"
+DungWeaponPunchF3 = "Eclectic Ordeal VIII"
+DungWeaponPunchF4 = "Eclectic Ordeal IX"
+DungWeaponPunchF5 = "Eclectic Ordeal X"
