@@ -1,8 +1,12 @@
-# Item sources and used-in: how it would be built
+# Items on the wiki: how it would be built
 
 Companion to [sources-and-uses-on-the-item-pages](sources-and-uses-on-the-item-pages.md),
-which holds the survey this plan rests on. **Measured 2026-09-07. Nothing here
-is built.**
+which holds the survey this plan rests on. **Measured 2026-09-07, revised
+2026-09-08.**
+
+It began as a plan for sources and used-in, which is why the survey beside it is
+named that way. It is not that any more: an item page carries what an item *is*
+as much as where it comes from, and the tables below cover the lot.
 
 The end state: the bot maintains everything an item page can say -- what an item
 is, where it comes from, what it is used for, what it is made of -- from
@@ -10,10 +14,47 @@ is, where it comes from, what it is used for, what it is made of -- from
 item's own page; the two never duplicate; and the ninety-odd article pages
 reading the present tables keep working throughout.
 
+**One piece is built: naming.** Everything else here is unbuilt and no item page
+has been touched.
+
 **The plan is first, the evidence after.** Every number below was measured, and
 the sections from *The drop comparison* onward are where each came from --
-including four claims corrected on measurement, which are marked as such so
+including the claims corrected on measurement, which are marked as such so
 nobody acts on the version that was wrong.
+
+## Naming, which is built
+
+**Two layers, answering two questions.** Landed 2026-09-08.
+
+`DisplayNameRepo` holds what the **game** calls a thing -- 3,258 rows across
+four namespaces: items, monsters, NPCs and cards, the last filed twice because
+the game says both `A0` and `CardsA0`. It is the only thing that resolves a
+name; `ShippedNames` is deleted and the 27 repositories that opt in with
+`names_from` all read this.
+
+`Source.named` holds what the **wiki** calls it: the resolver's answer with
+`wiki_names` applied over it, keyed by `namespace:id`. Every naming method on
+the renderer goes through it, so a page and the exported data can differ without
+either being wrong -- the export says `Goldfish` for both fish because that is
+what the game says, and the page says `Goldfish (Dungeon)` for the copy.
+
+**Why it had to come first.** The correction used to be written three times and
+each reached a different set of readers: cards escaped `DONTFILL` in `CardRepo`,
+so the item export got real names while **684 rows across four other
+repositories printed the placeholder**. `ItemData` would have inherited that.
+
+**What it settles for the tables below:**
+
+* **Every Slab item has a title of its own.** 1,926 items, 1,926 distinct wiki
+  names, no collisions. Across all 2,461 items 71 names are still shared by 191
+  items, but every one of those involves a non-Slab item -- gem shop services
+  (`Infinite Forge` and `Strung Jewels`, 23 apiece), trophy and nametag
+  replicas, `TestObj1`, `REPLACE ME`. Exactly the things that get no page.
+* **No item is unnamed**, where the base layer left 90.
+* `name_conflicts` is gone, folded into `wiki_names`. Its key was the *name*, so
+  it could not express any of this: one replacement served both halves of a
+  collision, and `Ghost = "Ghost (Event)"` renamed both monsters called Ghost
+  rather than the one that wanted it.
 
 ## The tables
 
@@ -26,7 +67,7 @@ Every name below is free on the wiki today, checked.
 
 | Table | Rows | Behind it | Replaces |
 | --- | --- | --- | --- |
-| `ItemData` | ~2,461 | `ItemRepo`, **keyed by internal name**, names from `specific` | the typed `{{InfoItem}}` arguments; parallel to `Items` (1,689) |
+| `ItemData` | ~2,461 | `ItemRepo`, **keyed by internal name**, **`Name` from the renderer** | the typed `{{InfoItem}}` arguments; parallel to `Items` (1,689) |
 | `ItemSourceData` | **6,284** | `SourceRepo`, one row per source | -- |
 | `ItemUses` | 1,813 | `UsesRepo` | the live `{{Usedin}}` query |
 | `ItemRecipeSteps` | 3,404 | `RecipeRepo.detailedRecipe.steps`, carrying the `indent` and a raw flag | `{{detrecipe}}`; totals derived from it |
@@ -59,13 +100,15 @@ pages already use them.
 
 ### The key is the internal name, and there is no summary table
 
-**Measured:** 2,461 items carry only 2,322 distinct display names. **83 names
-are shared by 222 items** -- `Strung Jewels` and `Infinite Forge` twenty-three
-times each, `Marvelous Obol Stack` six, `Wooden Spear` four, `Platinum Ore` two.
-A display name cannot be a key.
+**Measured:** a display name cannot be a key. Before the naming layer, 2,461
+items carried 2,322 distinct names and 83 of those were shared by 222 items.
 
-Taking names from `specific` fixes the other half at the same time: **no item is
-left unnamed**, where the base layer left 90.
+**Both halves of that are now fixed, and neither by this table.** `Name` is
+asked of the renderer, so no item is unnamed and the wiki's own renames are
+applied: 71 shared names over 191 items remain and every one involves an item
+that gets no page. Within the Slab there are none at all. The key is still the
+internal name -- a name that is unique today is not a key, and `Pet Egg` became
+`Mob Egg` without its id moving.
 
 **And that removes `ItemSourceSummary`.** It only ever existed so the wiki's
 present queries -- `join on=Items._pageName=ItemSources.Item` -- would keep
@@ -91,20 +134,22 @@ thing to keep true.
 
 ## The execution plan
 
-**Stage 1 -- the key.** Mostly measured already. What is left: the 90 items with
-no display name and the ~270 names shared by more than one item, both of which
-want a key that is not the name. **And every join reads `specific`, never the
-base layer** -- that mistake cost 195 cards in the drop comparison.
+**Stage 1 -- the key and the names. Done, 2026-09-08.** The 90 unnamed items
+and the shared names were the content of it, and both are answered by the naming
+layer above rather than by anything in this table design. **Every join reads
+`specific`, never the base layer** -- that mistake cost 195 cards in the drop
+comparison -- and a name is now asked of the renderer rather than read off
+either.
 
 **Stage 2 -- `ItemData` alone, and nothing else.** It is the spine; every other
 table joins to it. Publish it, rebuild it, and compare it against `Items` row by
 row: 2,461 of ours against their 1,689. Understand every difference before a
 second table exists. Nothing reads it yet.
 
-**Stage 3 -- sources.** The hard one, and the only one with a load-bearing blob
-under it. `ItemSourceData` and `ItemSourceSummary` together, because the summary
-is what the 24 joins and 32 filters need. `Unobtainable` falls out here: no
-source row, counting bot and manual together, `Code` excluded.
+**Stage 3 -- sources.** The hard one. `ItemSourceData` alone: the summary table
+an earlier draft paired with it is gone, for the reasons under *The key is the
+internal name*. `Unobtainable` falls out here -- no source row, counting bot and
+manual together, `Code` excluded -- as an `Obtainable` boolean on `ItemData`.
 
 **Stage 4 -- the cheap ones, in any order.** `ItemUses`, `ItemRecipeSteps`,
 `ItemSets`, `CardDropChances`, `Statues`, `TrapBoxes`. None has a blob, none is
@@ -158,10 +203,12 @@ nothing reads once stage 6 lands.
 
 ## What to build first if the plan is cut short
 
-Stages 1 and 2. They are measurement, they publish nothing, and every later
-stage is wrong without them. Stage 4 is the gate that makes the rest safe; if
-there is no appetite for the whole thing, stopping after 4 leaves the bot's
-tables built, proved and unused, which is a fine place to stop.
+Stages 1 and 2. Stage 1 is done -- naming was its whole content. Stage 2
+publishes `ItemData` and nothing reads it, so it is measurement too, and every
+later stage is wrong without it.
+
+Stopping after stage 4 leaves the bot's tables built, proved and unused, which
+is a fine place to stop: stage 6 is where anything a reader sees changes.
 
 ## Which items deserve a page, and which must never get one
 
@@ -253,35 +300,55 @@ clashes are almost none:
 | a page already exists, so nothing to create | **8** -- Buried Treasure, Coin, Meat Cube, Palm Tree Log, Sand Pile, Shovel, Skull Coin, Temple Torch |
 | **shares a name with another item** | **3** |
 
-The three are one shape, a dungeon twin of an item you can keep. **All three
-are in the Slab**, and the game groups them at its very end:
+The three were a dungeon twin of an item you can keep, grouped at the Slab's
+very end -- `Plat` at 3 against `PlatD` at 1769, `Fish1` at 49 against `Fish1D`
+at 1770, `Fish3` at 51 against `Fish3D` at 1771. So they could not simply be
+dropped: the Slab would show **Goldfish twice**, with the same text and the same
+link, the second pointing at the wrong item.
 
-| | the item | its twin |
-| --- | --- | --- |
-| Platinum Ore | `Plat`, position 3 | `PlatD`, **1769** |
-| Goldfish | `Fish1`, position 49 | `Fish1D`, **1770** |
-| Jellyfish | `Fish3`, position 51 | `Fish3D`, **1771** |
+**Three was an undercount, and the method is why.** It came from scanning the
+`Dungeon Evaporate` items. Scanning the *Slab* instead found **ten names shared
+by twenty items** -- the three above, plus `Nomwich` (a Health Food against a
+Dungeon Food), `The Crow Perch` (a Premium Helmet against a `DUNGEON` one), and
+the five `Eclectic Ordeal` fisticuffs, which are a different shape again: both
+halves are dungeon weapons, so `(Dungeon)` separates nothing. The game shipped
+its sixth tier under the fifth's name while the power curve ran on unbroken, so
+those continue the numerals instead -- VI to X.
 
-So they cannot simply be dropped: the Slab lists all 1,927 and would show
-**Goldfish twice**, at 49 and 1770, with the same text and the same link -- the
-second pointing at the wrong item.
-
-**The twin is named `<name> (Dungeon)`.** That is a display-name decision and
-belongs in the naming layer beside `CardRepo`'s work, not a patch in the Slab
-template: every page that lists items has the same duplicate otherwise, and one
-fix in one place serves them all.
+**Done 2026-09-08**, in `wiki_names`, read by the renderer. Every page that
+lists items gets the same answer.
 
 An earlier draft called `PalmTreeD` a fourth copy, reading the `D` off its key.
-It is not -- no other item is called Palm Tree Log. **Read the names, not the
-keys.**
+It is not -- no other item is called Palm Tree Log, and `Tree7D` is the same
+story. **Read the names, not the keys**, which is also how the ten were found
+and the three were missed.
 
-So the filters shrink to: the key family for procedurally varied rows, three
-named twins, and a person for whatever is genuinely unreleased.
+### The rule is Slab membership, and it replaced all of the above
 
- the key
-family for procedurally varied rows, the dungeon copies by their shared name,
-and a person for the rest. `Dungeon Evaporate` is not one of them -- it is what
-the page says once it exists.
+**The maintainer, 2026-09-08: every item in the Slab gets a page, dungeon items
+included.** That un-excludes the 120 procedurally varied dungeon weapons the
+draft above spent its effort excluding, and it replaces a family list with one
+condition -- `SlabOrder >= 0`.
+
+`Dungeon Evaporate` is not a filter either; it is what the page *says* once it
+exists.
+
+**Measured against the live wiki, 2026-09-08.** Of the 1,926 Slab names, 1,699
+have a page and **227 are red**. But the page links every row today, so most of
+those are already red:
+
+| | |
+| --- | --- |
+| red links our Slab would show | 227 |
+| already red on the page today | 191 |
+| **added by the switch** | **36** |
+
+So the switch costs 36 new red links, and the 227 is the size of the page
+backlog rather than the cost of the change. Of the 227: 153 are `Dung*`
+families across 34 of them, and 64 are elsewhere -- 12 Gooey hole shapes, 7
+smithing recipes, 6 Tachyons, 6 marbles, 5 dusts and a tail.
+
+Reproduce with `scratch/slab_red_links.py` and `scratch/slab_new_red.py`.
 
 **The exclusion cannot be by name alone.** `placeholder_names()`
 catches 12 of these 274, because it matches names like `FILLER` and the real
@@ -329,10 +396,10 @@ one row with a new label, and the same is true of every rename to come.
 pages for.** Table coverage and page coverage are different questions: the Slab
 lists all 1,927, and page creation stays the selective handful decided above.
 
-One consequence to handle rather than discover: the page renders each row as
-`[[Item]]`, so an item with no page is a red link. Adding 84 rows adds red
-links unless the pages are made first or the link is made conditional on the
-page existing. **Count them before the switch, not after.**
+One consequence, counted rather than discovered: the page renders each row as
+`[[Item]]`, so an item with no page is a red link. **36 of them are new**; 191
+of the 227 our Slab would show are red on the page already. See *The rule is
+Slab membership* for the working.
 
 ### Redesigning the Slab as a grid
 
@@ -361,9 +428,12 @@ about 440 bytes, so all 1,927 come to roughly **0.8 MB** of HTML -- and the page
 as it stands today already renders **799,975 bytes** for its 1,702 rows. Same
 weight, 225 more items, so the pagination the current dynamic table uses can go.
 
-Two things to settle before it is built, both already scoped above: the three
-dungeon twins want their `(Dungeon)` names or the grid shows Goldfish twice, and
-the 84 newly-listed items want their red links counted.
+**Both things this waited on are settled.** The dungeon copies have their
+`(Dungeon)` names, so the grid no longer shows Goldfish twice -- ten names over
+twenty items, not the three an earlier draft counted, because reading the Slab
+rather than the `D` suffix found `Nomwich`, `The Crow Perch` and the five
+`Eclectic Ordeal` fisticuffs the game shipped under the previous tier's name.
+And the red links are counted: **36 added**, against 191 already on the page.
 
 **And this is the consumer to move first.** It is a single 604-byte page that
 nothing else depends on, so it proves `ItemData` is right before anything harder
@@ -513,10 +583,14 @@ disambiguated. It agrees with all 275 of the wiki's card page names.
 `names_from = NameSource.ITEM` -- and `ItemRepo.build` never sets a name at all;
 it assembles joins. Nothing to fix.
 
-What this does mean is that **a join on `displayName` reads the base layer**,
+What this does mean is that **a join on `displayName` read the base layer**,
 and that is why 195 cards read as absent when our drops were compared with the
-wiki's. The names were never missing. The join was one level too high, and any
-future comparison has to take names from `specific`.
+wiki's. The names were never missing; the join was one level too high.
+
+**That whole class of mistake is closed.** There is one resolver now and no
+second place to read a name from, so a future comparison asks `DisplayNameRepo`
+for the game's answer or the renderer for the wiki's, and cannot accidentally
+get the base layer's.
 
 **Nothing else about the shape changes.** Parallel tables, split storing,
 consumers moved one at a time, each proved by a render-diff before it moves.
