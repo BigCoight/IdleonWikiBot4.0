@@ -112,6 +112,42 @@ So the cheap half and the safe half are the same half: build the bot tables,
 point `Module:SourcesQuery` and `Module:Usedin` at them, and leave the ninety
 article pages reading exactly what they read now until they are ready to move.
 
+## The blob is load-bearing, and this is the hard constraint
+
+`Fisticuffs` is the example to keep. It is a LIST page, not an item page, and
+it joins the base table to the cache:
+
+    {{#cargo_query:tables=Items,ItemSources
+     |join on=Items._pageName=ItemSources.Item
+     |fields=... SourcesList=source ...
+     |where=type="Fisticuff" AND NOT SourcesList LIKE "%Unobtainable%"
+
+So `SourcesList` is used **twice**: shown as the source column, and filtered on.
+Measured 2026-09-07: **24 pages join `Items` to `ItemSources`** and **32 filter
+on the blob with `LIKE`**. `tables=Items` appears on **41 pages** in all.
+
+**A normalised table cannot replace this**, and the failures are silent rather
+than loud:
+
+* **A join to one-row-per-source multiplies rows.** `Fisticuffs` would list
+  every weapon once per source it has. No error -- just a longer table.
+* **`LIKE "%Unobtainable%"` needs one text field per item.** 203 of the 2,041
+  cached items carry `Unobtainable`, and for those it is the whole blob. Lose
+  it and 32 pages quietly start listing items they were built to exclude.
+* **Cargo's `join on` is an inner join and no item has an empty
+  `SourcesList`** -- all 2,041 have a row. An item missing from a replacement
+  summary table does not show up blank; it **disappears from the list page**.
+
+So the bot has to publish **both shapes**: a per-item summary row of the same
+shape as `ItemSources`, so those 24 joins and 32 filters keep working untouched,
+and a normalised per-source table for anything that wants to query properly.
+The summary is a rendering of the normalised one, generated, never typed.
+
+And `Unobtainable` is a **state, not a source**. `SourceRepo` has no concept of
+it today. Whatever expresses it has to be settled before the summary table is
+built, because a wrong answer there is 203 items appearing on pages that spent
+years excluding them.
+
 ## Two capabilities the bot does not have yet
 
 **Creating article pages.** New enemies and NPCs need pages made, not just
