@@ -1,0 +1,102 @@
+# Questions for the game's developer that nothing in this project can derive.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here, and a question written here
+# survives every regeneration of the report -- which is the whole point of it
+# existing. A question that only lives in a task brief is one nobody will send.
+#
+# EVERY OTHER QUESTION IN THE REPORT IS DERIVED. `core/tools/reports/questions.py`
+# builds each one by sweeping the models and the bundle, which is why the
+# generated document says *do not hand-edit* and why it can be re-taken on any
+# build. That is the right design and this file does not change it.
+#
+# WHAT BELONGS HERE. A question the sweep cannot ask, because the answer is not
+# in the bundle at all and the question is not about a column of a table. Those
+# are the two shapes the derived questions have. If a finding fits either of
+# them, it goes in the code that derives it and not here.
+#
+# WHAT AN ENTRY NEEDS.
+#
+#   ask       the question itself, in one sentence, in the game's own words.
+#             It is printed as written, so it must read as a question to
+#             somebody who has never heard of this project.
+#   known     what has already been worked out, so the developer is not asked to
+#             explain from scratch. Printed under the question.
+#   underived why the sweep cannot ask it. **The entry is refused without one**:
+#             an answerable-by-code question sitting here is one that stops
+#             being re-taken the day the code could have found it.
+#   about     the game's own name for the thing -- a section, a file, a table.
+#             Used to sort the list and printed beside the question.
+#
+# ONLY THE GAME'S OWN WORDS. The document goes to somebody who has never seen
+# this codebase, and `check_vocabulary` refuses the whole report rather than
+# ship one full of words only we use. So no repository name, no module path, no
+# task or decision number, and no "we". Write section names, index numbers and
+# file names, and nothing else.
+#
+# WHICH FOLDER THIS IS IN, and why it is not `names/`. An entry in `names/`
+# claims *this thing is identified as X* and carries the evidence for it. An
+# entry here claims the opposite: nothing identifies this, and here is what is
+# known anyway. That is data the game ships nothing for and a person wrote
+# down, which is what `tables/` is for.
+
+[[question]]
+about = "Qindicator0.png through Qindicator6.png"
+ask = "What does each of the Qindicator pictures mean, and Qindicator6 in particular?"
+known = """They are the markers drawn above an NPC, and the game picks between
+them. Column 2 of `MainQuests` is compared against the player's dialogue
+position to decide whether `Qindicator6.png` is drawn, so that column reads as
+"the index at or past which this NPC shows indicator 6" -- but what indicator 6
+means to a player is not written anywhere. `99999` sits in that column for NPCs
+that never run out and `20` for the Picnic Stowaway. The same answer would
+settle the first element of `MainQuests`' third list, which is pushed into
+`DummyList3` alongside a value that goes to `setYForImage` and is read nowhere
+else observed."""
+underived = "the answer is a picture's meaning, which nothing in the shipped data states. The derived questions ask about columns of a table and about slots of a save, and this is neither"
+
+[[question]]
+about = "PetStats"
+ask = "Which column of PetStats is filled in via RANDOlist entry 55?"
+known = """The developer's own notes annotate `PetStats` as
+`[ Name, Base Gene type, Filler, Filler, Filler, Index of pet in the chain ]`
+and add "filled in via RandoLIST #55" beside a remark about breeding difficulty.
+The two candidates are the gene type and the chain index. Compared position by
+position, `RANDOlist[55]` matches the gene type on 3 of 71 rows and the chain
+index on 4 of 71, so the shipped column looks like a placeholder the game
+overwrites at load rather than either of them."""
+underived = "the note that raises it is in a document beside the game rather than in the game, and the measurement rules both candidates out instead of choosing one. Nothing in the bundle can pick between two columns that both fail"
+
+[[question]]
+about = "GuildBonuses"
+ask = "Which column of a GuildBonuses row is the guild size the small-guild bonus stops at?"
+known = """The sentence is "+}% GP earned if your guild has ] members or less",
+and the row is
+`[Bonus_GP_for_small_guilds, 194, 335, <the sentence>, 200, 50, decay, 50, 0, 2, 10, 10]`.
+Both 200 and 50 read as a guild size. Columns 5, 7 and 6 look like a growth
+curve -- 50, 50, decay -- which would leave 200, but nothing confirms it: no
+rule anywhere in the game reads `CustomLists.GuildBonuses` at all."""
+underived = "the derived list of unnamed columns is built from columns something reads. Nothing reads this table, so no reader exists to name a column by, and the question is which of two numbers a sentence means"
+
+[[question]]
+about = "CoralReef"
+ask = "Which column of a CoralReef row is the number of extra Trophy slots the Gallery upgrade gives?"
+known = """The sentence is "The Gallery gives +{% higher bonuses, @ and has +}
+more slots for Trophies". `{` is the per-level bonus, as it is everywhere. `}`
+is a slot count and the row holds ten unnamed numbers, more than one of which
+could be it. No rule reads `CustomLists.CoralReef` at that position."""
+underived = "the same shape as the GuildBonuses row above: nothing reads the table, so there is no reader to name the column by"
+
+[[question]]
+about = "NinjaInfo, Research, Spelunky and EmperorBon"
+ask = "What is each of these entries a list of? NinjaInfo 31; Research 4, 19, 24 and 40; Spelunky 2, 23, 25, 27, 30, 35, 38 and 40; EmperorBon 0."
+known = """These four tables are stored the other way up from the rest: the
+table is a list of purposes and each purpose is a whole list of sentences, so
+`NinjaInfo[38]` is 35 bonuses and `NinjaInfo[38][0]` is one of their
+descriptions. Six of the twenty purposes that carry a substitution mark are
+identified from the rule that reads them -- `NinjaInfo[38]` is read by
+`VotingBonusz`, `NinjaInfo[41]` by `MeritocBonusz`, `Research[34]` by
+`KnowledgeBonusTOT`, `Spelunky[18]` by `BigFishCost`, `Spelunky[20]` by
+`LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses. The
+fourteen listed here are read by no rule anywhere in the game. Between them
+they hold 61 of the 151 marks in these four tables."""
+underived = "an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking"

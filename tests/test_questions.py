@@ -24,8 +24,13 @@ from idleonwikibot.repos.overrides import save_verdicts
 @pytest.fixture
 def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     """An isolated project tree: overrides, a version's sections, and its docs."""
+    # `written_questions` is copied rather than stubbed, so the vocabulary
+    # check below runs against the real hand-written entries -- which are the
+    # one part of the document a person types and the likeliest place for a
+    # word only this project uses to reach somebody outside it.
     fake_overrides = build_overrides(
-        tmp_path, copy=("section_indexes", "save_containers")
+        tmp_path,
+        copy=("section_indexes", "save_containers", "written_questions"),
     )
     monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake_overrides)
     # Three roots, not one: `generated/` is a sibling of the documents, not a

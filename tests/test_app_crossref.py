@@ -98,9 +98,13 @@ class TestWhereATableReadPoints:
     """
 
     def test_a_section_names_every_repository_built_from_it(self) -> None:
+        # `ReadoutRepo` is here because `Research` is one of the four sections
+        # stored the other way up, whose marks it settles. It reads the section
+        # like any other, so it belongs in the list like any other.
         found = crossref.repositories_by_section(frozenset({"Research"}))
         assert found["Research"] == [
             "ButtonTaskRepo",
+            "ReadoutRepo",
             "SushiRepo",
             "SushiStationUpgradeRepo",
         ]

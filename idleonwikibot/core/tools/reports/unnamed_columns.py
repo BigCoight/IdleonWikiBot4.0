@@ -303,7 +303,14 @@ def section_of(repo: type[Repository[Any]]) -> str:
 
 
 def _rows_of(data: Any, row_path: tuple[int, str] | None) -> list[list[str]] | None:
-    """The section's rows as the repository reads them, or None if unreadable."""
+    """The section's rows as the repository reads them, or None if unreadable.
+
+    **A row_path with no delimiter means the entry is already the value**, so
+    each entry is a row of one. `HaulRepo` declares that: its twelve drops are
+    three lists read side by side, and no single entry holds a row. Splitting on
+    an empty string raises rather than handing the entry back, so the two cases
+    are separated here and not left to `str.split`.
+    """
     if row_path is not None:
         index, delimiter = row_path
         if not isinstance(data, list) or not 0 <= index < len(data):
@@ -311,6 +318,8 @@ def _rows_of(data: Any, row_path: tuple[int, str] | None) -> list[list[str]] | N
         entries = data[index]
         if not isinstance(entries, list):
             return None
+        if not delimiter:
+            return [[str(entry)] for entry in entries]
         return [str(entry).split(delimiter) for entry in entries]
     if not isinstance(data, list):
         return None

@@ -5,13 +5,13 @@ the data suggests an answer it is offered as a guess -- confirming or
 correcting one is quicker than explaining from scratch.
 
 Section and index names are the game's own. All measurements are from build
-`1.20d`.
+`1.21`.
 
 ---
 
 ## 1. What does each numbered save slot hold?
 
-**59** attributes are read at a literal slot number somewhere in the game's own formulas, **56** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **2246** call sites in total.
+**59** attributes are read at a literal slot number somewhere in the game's own formulas, **56** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **2254** call sites in total.
 
 - `PixelHelperActor` -- 0-9, 11, 21-27
 - `OptionsListAccount` -- 187 slots between 15 and 668
@@ -28,9 +28,9 @@ Section and index names are the game's own. All measurements are from build
 - `GamingSprout` -- 27-29, 32-33
 - `PostOfficeInfo` -- 0-3
 - `AnvilPAstats` -- 1-5
+- `Sushi` -- 0-5, 7
 - `RoyalG` -- 0-3, 5, 22-23
 - `EquipmentOrder` -- 0-2
-- `Sushi` -- 0-5, 7
 - `Ninja` -- 100, 102-103, 105-107
 - `Rift` -- 0-2
 - `NONdummies` -- 8, 14-21, 24, 42, 46, 55, 60, 67-68
@@ -143,8 +143,8 @@ the number of values in that entry.
 - `ResGridSquares` -- columns 2, 3 (`0` in all 240 rows), 4 (`0` in all 240 rows), 5
 - `RoyalResources` -- columns 0, 1, 2, 3
 - `SigilDesc` -- columns 7, 8, 9, 10, 11, 12
-- `SpelunkUpg` -- columns 5 (`1` in all 68 rows), 8, 9
-- `Spelunky[18]`, comma-separated -- values 2, 3
+- `SpelunkUpg` -- columns 5 (`1` in all 68 rows), 9
+- `Spelunky[3]`, one value per row -- values 0, 2, 3
 - `StarQuests` -- columns 1, 4, 5
 - `SteamAchieves` -- columns 0, 1, 2, 3
 - `TDtraits` -- columns 1, 2, 4, 5
@@ -157,9 +157,9 @@ the number of values in that entry.
 
 ## 4. What are these called?
 
-**100** internal ids are used by the game's tables but have no display name in the item or monster definitions, so nothing in the data says what a player sees for them. Some are certainly unused slots; the ones that are not are the question.
+**103** internal ids are used by the game's tables but have no display name in the item or monster definitions, so nothing in the data says what a player sees for them. Some are certainly unused slots; the ones that are not are the question.
 
-### Used as an item -- 83 id(s)
+### Used as an item -- 88 id(s)
 
 - `EquipmentStatues`
 - `Fishing Twine` -- in `FishToolkitInfo`
@@ -243,9 +243,14 @@ the number of values in that entry.
 - `TaskSz2`
 - `TaskSz3`
 - `TaskSz4`
+- `Tasksy1`
+- `Tasksy2`
+- `Tasksy3`
+- `Tasksy4`
+- `Tasksy5`
 - `Timecandy#`
 
-### Used as a monster -- 17 id(s)
+### Used as a monster -- 15 id(s)
 
 - `BirchTree2` -- in `MonsterDrops`
 - `BirchTree3` -- in `MonsterDrops`
@@ -262,8 +267,6 @@ the number of values in that entry.
 - `frogFiller3fd` -- in `MonsterDrops`
 - `shovel` -- in `CompanionDB`
 - `slimmer` -- in `CompanionDB`
-- `w7b8zzz` -- in `CompanionDB`
-- `w7b9zzz` -- in `CompanionDB`
 
 ---
 
@@ -312,12 +315,12 @@ One word each would settle them:
 
 ## 8. Which picture is each thing on a map meant to show?
 
-A map file lists everything standing on it: what kind of thing it is, where it stands, how big it is and which layer it is on. It does not say which of that kind's pictures the thing shows, and neither does anything else in the packaged files -- so every one of the 372 things placed across the maps can only be drawn as its kind's first picture.
+A map file lists everything standing on it: what kind of thing it is, where it stands, how big it is and which layer it is on. It does not say which of that kind's pictures the thing shows, and neither does anything else in the packaged files -- so every one of the 373 things placed across the maps can only be drawn as its kind's first picture.
 
 A sentence on where that choice is made would settle every map at once:
 
 - `Scenery` -- 176 placed across 47 maps, with 56 pictures to choose between
-- `NPCs` -- 102 placed across 75 maps, with 121 pictures to choose between
+- `NPCs` -- 103 placed across 75 maps, with 122 pictures to choose between
 - `Scenery2` -- 53 placed across 12 maps, with 93 pictures to choose between
 - `Scenery3` -- 39 placed across 23 maps, with 56 pictures to choose between
 - `Portal` -- 2 placed across 1 map, with 9 pictures to choose between
@@ -421,9 +424,48 @@ levels, a list of ids into another table -- any of those would be an answer.
 - `[11]` w7: 1, 2, 4, 7, 15, 50, 250
 - `[12]` w7: 1, 2, 3, 4, 7, 15, 25
 
+---
 
-## 10. What are these growth functions?
+## 11. Questions added by hand
 
-**11** rows name a growth function that is not one of the thirteen `_customBlock_ArbitraryCode5Inputs` has a branch for. Each is either a branch somewhere else, or a word in that column that is not a growth function at all. Positions count from 0.
+**5** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
-- ClassFamilyBonuses column 3 -- `txt` on 11; 31 row(s) of the same column name one of the thirteen
+### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
+
+*About `Qindicator0.png through Qindicator6.png`.*
+
+They are the markers drawn above an NPC, and the game picks between them. Column 2 of `MainQuests` is compared against the player's dialogue position to decide whether `Qindicator6.png` is drawn, so that column reads as "the index at or past which this NPC shows indicator 6" -- but what indicator 6 means to a player is not written anywhere. `99999` sits in that column for NPCs that never run out and `20` for the Picnic Stowaway. The same answer would settle the first element of `MainQuests`' third list, which is pushed into `DummyList3` alongside a value that goes to `setYForImage` and is read nowhere else observed.
+
+Why this one is written out rather than found: the answer is a picture's meaning, which nothing in the shipped data states. The derived questions ask about columns of a table and about slots of a save, and this is neither.
+
+### Which column of PetStats is filled in via RANDOlist entry 55?
+
+*About `PetStats`.*
+
+The developer's own notes annotate `PetStats` as `[ Name, Base Gene type, Filler, Filler, Filler, Index of pet in the chain ]` and add "filled in via RandoLIST #55" beside a remark about breeding difficulty. The two candidates are the gene type and the chain index. Compared position by position, `RANDOlist[55]` matches the gene type on 3 of 71 rows and the chain index on 4 of 71, so the shipped column looks like a placeholder the game overwrites at load rather than either of them.
+
+Why this one is written out rather than found: the note that raises it is in a document beside the game rather than in the game, and the measurement rules both candidates out instead of choosing one. Nothing in the bundle can pick between two columns that both fail.
+
+### Which column of a GuildBonuses row is the guild size the small-guild bonus stops at?
+
+*About `GuildBonuses`.*
+
+The sentence is "+}% GP earned if your guild has ] members or less", and the row is `[Bonus_GP_for_small_guilds, 194, 335, <the sentence>, 200, 50, decay, 50, 0, 2, 10, 10]`. Both 200 and 50 read as a guild size. Columns 5, 7 and 6 look like a growth curve -- 50, 50, decay -- which would leave 200, but nothing confirms it: no rule anywhere in the game reads `CustomLists.GuildBonuses` at all.
+
+Why this one is written out rather than found: the derived list of unnamed columns is built from columns something reads. Nothing reads this table, so no reader exists to name a column by, and the question is which of two numbers a sentence means.
+
+### Which column of a CoralReef row is the number of extra Trophy slots the Gallery upgrade gives?
+
+*About `CoralReef`.*
+
+The sentence is "The Gallery gives +{% higher bonuses, @ and has +} more slots for Trophies". `{` is the per-level bonus, as it is everywhere. `}` is a slot count and the row holds ten unnamed numbers, more than one of which could be it. No rule reads `CustomLists.CoralReef` at that position.
+
+Why this one is written out rather than found: the same shape as the GuildBonuses row above: nothing reads the table, so there is no reader to name the column by.
+
+### What is each of these entries a list of? NinjaInfo 31; Research 4, 19, 24 and 40; Spelunky 2, 23, 25, 27, 30, 35, 38 and 40; EmperorBon 0.
+
+*About `NinjaInfo, Research, Spelunky and EmperorBon`.*
+
+These four tables are stored the other way up from the rest: the table is a list of purposes and each purpose is a whole list of sentences, so `NinjaInfo[38]` is 35 bonuses and `NinjaInfo[38][0]` is one of their descriptions. Six of the twenty purposes that carry a substitution mark are identified from the rule that reads them -- `NinjaInfo[38]` is read by `VotingBonusz`, `NinjaInfo[41]` by `MeritocBonusz`, `Research[34]` by `KnowledgeBonusTOT`, `Spelunky[18]` by `BigFishCost`, `Spelunky[20]` by `LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses. The fourteen listed here are read by no rule anywhere in the game. Between them they hold 61 of the 151 marks in these four tables.
+
+Why this one is written out rather than found: an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking.

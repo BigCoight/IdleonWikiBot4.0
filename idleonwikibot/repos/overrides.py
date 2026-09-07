@@ -4,17 +4,19 @@ It lives in TOML under ``overrides/``, editable by anyone maintaining the wiki
 without touching Python. Kept in a Python class mixed in with real logic instead,
 correcting a name means editing code.
 
-**The directory is five folders, and which one a file is in says what kind of
+**The directory is six folders, and which one a file is in says what kind of
 claim it makes.** ``names/`` says *this thing is identified as X*, and every
 entry there has to carry the evidence for it; ``layout/`` says only *you would
 rather look for these in one place*, which cannot be wrong about the game and so
 needs none. ``tables/`` is data the game ships nothing for, ``sprites/`` is which
-sheet is which monster, and ``archive/`` is what a build is called.
+sheet is which monster, ``archive/`` is what a build is called, and ``wiki/`` is
+how the wiki writes something this project already holds -- a claim about the
+wiki rather than about the game, and wrong only on a published page.
 
 **A file is addressed by its stem, never by its path.** :data:`FOLDER_OF` is the
 one place that says where each lives, so moving a file between folders is one
 edit rather than fifty, and a stem nobody has declared fails loudly instead of
-being looked for in five places and found in none.
+being looked for in six places and found in none.
 
 Two stems name a *directory* of files rather than one file -- ``save_indexes``
 and ``section_indexes``, one file per container or section. The entries read
@@ -86,6 +88,7 @@ FOLDER_OF: dict[str, str] = {
     "wiki_pages": "tables",
     "wiki_prose": "tables",
     "worlds": "tables",
+    "written_questions": "tables",
     # sprites/ -- which sheet is which monster, and how it is cut.
     "sprite_grids": "sprites",
     "sprite_groups": "sprites",
@@ -97,6 +100,8 @@ FOLDER_OF: dict[str, str] = {
     "scale_families": "layout",
     # archive/ -- what a build is called.
     "versions": "archive",
+    # wiki/ -- how the wiki writes something this project already holds.
+    "number_templates": "wiki",
 }
 
 #: Stems held as a directory of files, one per container or section, rather than
