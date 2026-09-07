@@ -311,17 +311,29 @@ Every name below is free on the wiki today, checked.
 | `ItemSets` | 420 | `ItemSetRepo` | -- |
 | `CardDropChances` | 228 | `CardDropChanceRepo` | -- |
 | `Statues`, `TrapBoxes` | 32, 7 | their repos | -- |
-| **`ItemNotes`** | hand-written | **nobody** -- the editors' | the shape every subject already has |
 
 About **14,400 rows**, after folding detailed drops into sources and deriving
 the recipe totals.
 
-**`ItemNotes` is not an afterthought.** Every subject the bot has done carries
-one -- `CompanionNotes`, `TalentNotes`, `TomeNotes`, `GemShopNotes`,
-`SpelunkingNotes` -- and it is the half the bot never writes. Items keep two
-more manual halves that already exist and work: `{{Sources/datarow}}` into
-`ExtraSourceData` and `{{Usedin/datarow}}` into `UsedinExtraData`. **Those
-templates do not change.** Editors know them, and 102 pages already use them.
+**There is no `ItemNotes` table, and that is a decision rather than an
+omission.** Every other subject has one -- `CompanionNotes`, `TalentNotes`,
+`TomeNotes`, `GemShopNotes`, `SpelunkingNotes` -- because those subjects are one
+page showing many rows, and a note about a single companion has nowhere to live
+except a table keyed to it. **An item has its own page.** Prose about Copper Ore
+goes on Copper Ore, and `{{InfoItem}}` already takes a `notes=` argument.
+
+That gives the rule for every future subject: **a notes table exists only where
+the thing it describes has no page of its own.**
+
+It also settles what `{{InfoItem}}` becomes. The page keeps calling it, and the
+call keeps the editorial arguments -- `notes`, and anything else a person
+writes. What moves into `ItemData` is only what the game says: type, level,
+stats, sell price. The infobox reads one and is handed the other.
+
+Items keep two more manual halves that already exist and work:
+`{{Sources/datarow}}` into `ExtraSourceData` and `{{Usedin/datarow}}` into
+`UsedinExtraData`. **Those templates do not change.** Editors know them, and 102
+pages already use them.
 
 ## The execution plan
 
@@ -345,7 +357,8 @@ source row, counting bot and manual together, `Code` excluded.
 joined against, none has a consumer to keep happy. They are the same work five
 times.
 
-**Stage 5 -- `ItemNotes`**, and leave the two `datarow` templates alone.
+**Stage 5 -- leave the manual halves alone.** No notes table; the two
+`datarow` templates keep working as they are.
 
 **Stage 6 -- move the consumers, one at a time**, cheapest first:
 `Module:SourcesQuery`, then `Module:Usedin`, then the `DropTable` template
