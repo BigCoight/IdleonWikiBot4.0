@@ -306,9 +306,7 @@ rather than being invented.
 | `BotItems` | ~2,461 | `ItemRepo` + `ItemDetailRepo`, same key | the typed `{{InfoItem}}` arguments; parallel to their `Items` (1,689) |
 | `BotItemSources` | **6,284** | `SourceRepo`, one row per source | -- |
 | `BotItemSourceSummary` | ~1,977 | rendered from the above | `ItemSources`; **required**, for the 24 joins and 32 `LIKE` filters |
-| `BotItemDrops` | **5,835** | `DetDropsRepo`, 826 items | the typed `{{detdrops}}` rows |
 | `BotRecipeStep` | **3,404** | `RecipeRepo.detailedRecipe.steps`, which already carries `indent` | `{{detrecipe}}`, whose first argument is that indent in pixels |
-| `BotRecipeTotal` | **2,483** | `RecipeRepo.detailedRecipe.totals` | `{{detrecipe/totals}}` |
 | `BotItemUses` | 1,813 | `UsesRepo` | the live `{{Usedin}}` query |
 | `BotItemSets` | 420 | `ItemSetRepo` | -- |
 | `BotCardDropChance` | 228 | `CardDropChanceRepo` | -- |
@@ -318,16 +316,31 @@ rather than being invented.
 sized for. Every one of them has to be stored from a page, so the split storing
 is not an optimisation for the big table -- it is the shape of the whole thing.
 
-Two questions to settle before building, both about overlap rather than data:
+Both overlaps are settled.
 
-* **`BotItemDrops` against `BotItemSources`.** 5,835 detailed-drop rows against
-  4,153 `Drop` sources. They are different cuts -- `DetDropsRepo` carries a
-  `route` and includes shared tables -- but a reader sees one drop. Decide
-  whether the detailed table is the sources table with more columns, or a second
-  thing.
-* **The recipe tree against its totals.** 3,404 steps and 2,483 totals, and the
-  totals are derivable from the steps. Storing both costs 2,483 rows to save a
-  query; storing one costs a query on every item page.
+**Detailed drops are the sources table.** No Cargo table holds them -- there is
+none among the wiki's 42 -- and `{{detdrops}}` is only a row renderer taking
+typed arguments. Nothing queries them, so there is nothing to keep compatible
+with. One table, `BotItemSources`, filtered to drops.
+
+**Recipe totals are derived, not stored.** Measured: summing the steps whose
+item has no recipe of its own reproduces the stated totals for **410 recipes out
+of 410**, exactly, with no exceptions. So the rule holds and the rows are
+redundant.
+
+Deriving wins on the count that matters here, which is not database size:
+
+* **An item page already fetches its own steps** to draw the tree. Summing them
+  in Lua is arithmetic over rows in hand -- **no second query**.
+* Storing costs 2,483 rows *and* 2,483 `#cargo_store` calls against the page
+  expansion budget, which is the binding constraint across ~24,700 rows. It buys
+  one query that deriving does not need.
+* The one thing deriving needs is knowing which step is raw. **Put that on the
+  step row as a flag**, computed at build time where craftability is already
+  known. A boolean on 3,404 rows is free; 2,483 rows with their stores are not.
+
+Storing would only win if some page wanted totals *without* the steps. Nothing
+does.
 
 **Nothing else about the shape changes.** Parallel tables, split storing,
 consumers moved one at a time, each proved by a render-diff before it moves.
