@@ -446,7 +446,29 @@ cards and nametag and trophy replicas.
 Its one decisive use is **gem shop services, 2 of 37**, which confirms from the
 game's own data what `PLACEHOLDER_IDS` asserts by hand.
 
-So page creation still wants three filters and only two are automatic: the key
+**The maintainer's decision: give every evaporating item a page.** There is no
+harm in it, provided no two pages want the same title. Checked, and the
+clashes are almost none:
+
+| | |
+| --- | --- |
+| unique name, no page yet -- safe to create | **41** |
+| a page already exists, so nothing to create | **8** -- Buried Treasure, Coin, Meat Cube, Palm Tree Log, Sand Pile, Shovel, Skull Coin, Temple Torch |
+| **shares a name with another item** | **3** |
+
+The three are one shape, a dungeon twin of an item you can keep:
+`Fish1D`/`Fish1` Goldfish, `Fish3D`/`Fish3` Jellyfish, `PlatD`/`Plat` Platinum
+Ore. **The twin gets no page**: the title belongs to the item that survives
+being picked up, and nothing links to the other.
+
+An earlier draft called `PalmTreeD` a fourth copy, reading the `D` off its key.
+It is not -- no other item is called Palm Tree Log. **Read the names, not the
+keys.**
+
+So the filters shrink to: the key family for procedurally varied rows, three
+named twins, and a person for whatever is genuinely unreleased.
+
+ the key
 family for procedurally varied rows, the dungeon copies by their shared name,
 and a person for the rest. `Dungeon Evaporate` is not one of them -- it is what
 the page says once it exists.
