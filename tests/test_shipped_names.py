@@ -8,15 +8,22 @@ the wrong table -- which reads as an answer.
 
 from __future__ import annotations
 
+import inspect
 import json
+import pathlib
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.names import NameSource, ShippedNames
+from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.version import Version
 
 
@@ -209,3 +216,35 @@ class TestEveryOptInIsCoherent:
                 continue
             want = expected.get(repo_cls.__name__, NameSource.ITEM)
             assert repo_cls.names_from is want, repo_cls.__name__
+
+
+class TestTheResolverIsNotCircular:
+    """`CardRepo` reads the raw shipped names, and must keep doing so."""
+
+    def test_the_card_repository_does_not_ask_the_resolver(self) -> None:
+        # A card of a resource type is named after an *item*, so `CardRepo` asks
+        # for an item name -- and `DisplayNameRepo` asks `CardRepo` for the 278
+        # names the item table calls `DONTFILL`. Point `CardRepo` at the
+        # resolver and the two wait on each other. Measured before this guard
+        # existed: `DependencyCycle: SpecificItemRepo -> CardRepo ->
+        # SpecificItemRepo`.
+        source = pathlib.Path(inspect.getfile(CardRepo)).read_text(encoding="utf-8")
+        assert "ShippedNames" in source
+        assert "DisplayNameRepo" not in source
+        assert CardRepo.names_from is None
+
+    def test_the_resolvers_own_sources_name_themselves(self) -> None:
+        # The same rule for the other three. Any of them opting in would ask the
+        # resolver to build itself.
+        for repo_cls in (ItemDetailRepo, MonsterRepo, CardRepo, NpcRepo):
+            assert repo_cls.names_from is None, repo_cls.__name__
+
+    def test_every_namespace_the_hook_can_ask_for_is_resolved(self) -> None:
+        # A repository may name any member of `NameSource`, so the resolver has
+        # to fill all of them. A namespace added without a source here would
+        # resolve to None on every row rather than failing.
+        source = pathlib.Path(inspect.getfile(DisplayNameRepo)).read_text(
+            encoding="utf-8"
+        )
+        for member in NameSource:
+            assert f"NameSource.{member.name}" in source, member.name

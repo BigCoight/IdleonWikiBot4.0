@@ -38,6 +38,13 @@
 # cannot touch what you type here.
 
 excluded = [
+  # Says nothing the pages it feeds do not. Every row is one id and the name to
+  # print for it, and that name reaches a reader on the item, enemy or NPC page
+  # it belongs to -- so a rename would otherwise be reported twice, once as the
+  # thing being renamed and once here. What is worth reading is `decidedBy`,
+  # which is a count in the tests rather than a page.
+  "DisplayNameRepo",
+
   # Not about the game. Stencyl's own behaviour table -- an id, a class name
   # like `SceneEvents_160`, whether a block repeats, whether it is enabled.
   # It is the engine's wiring, and the game a reader came for is what the

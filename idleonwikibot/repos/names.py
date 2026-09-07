@@ -69,6 +69,11 @@ class NameSource(StrEnum):
     #: Keyed by a monster's registration key -- ``babaMummy``, ``fm_frog``.
     MONSTER = "monster"
 
+    #: Keyed by an NPC's own id -- ``Dog_Bone``. Resolved by `DisplayNameRepo`
+    #: only: `ShippedNames` is the two tables the game ships names in, and the
+    #: dialogue files are not one of them.
+    NPC = "npc"
+
 
 class ShippedNames:
     """Internal id to shipped display name, in each namespace separately.
