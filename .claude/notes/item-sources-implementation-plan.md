@@ -410,7 +410,36 @@ one `Filler bc I messed up`, plus `ERROR`, `Error Item` and `Garbage`. What
 survives is perhaps thirty genuine items -- `Arctic Furcoat`, `Clam Pearl`,
 `Fudd Hat`, `Crystal Cuttlefish Card`.
 
-**The exclusion has to be by key family, not by name.** `placeholder_names()`
+### The game says which items never reach your inventory
+
+**The maintainer's point, and the game marks it.** `ItemDetailRepo.Type` carries
+three values that mean *not a thing you keep*:
+
+| Mark | Items |
+| --- | --- |
+| `Dungeon Evaporate` | 52 |
+| `Royal Usable` | 10 |
+| `typeGen = NothingERROR` | 3 -- Coins and Exp among them |
+
+**65 items carry one, and 53 have no page.** The 12 that do are not exceptions:
+every one is a dungeon copy of a real item and matched the *real* item's page.
+`Fish1D` is a dungeon Goldfish, `PlatD` a dungeon Platinum Ore, `PalmTreeD` a
+dungeon Palm Tree Log -- which is also why `Platinum Ore` was among the 83
+display names shared by more than one item.
+
+So the mark is reliable, and it reads better once the key is the internal name:
+`Plat` and `PlatD` are two rows, and only one of them is a page.
+
+This is a better exclusion than any name rule, because it is the game's own
+word rather than our guess. It does not replace the family rule -- a
+procedurally varied dungeon weapon carries no such mark -- so page creation
+wants both:
+
+1. **the game's mark** -- `Dungeon Evaporate`, `Royal Usable`, `NothingERROR`
+2. **the key family** -- `DungWeapon*`, and the gem shop's service prefixes
+3. **a person** -- for the unreleased ones, which nothing in the data marks
+
+**The exclusion cannot be by name alone.** `placeholder_names()`
 catches 12 of these 274, because it matches names like `FILLER` and the real
 offenders are named perfectly sensibly -- a procedurally varied dungeon weapon
 has a plausible name and no reason to exist as a page. The rule wants
