@@ -71,12 +71,39 @@ Every name below is free on the wiki today, checked.
 | `ItemSourceData` | **6,284** | `SourceRepo`, one row per source | -- |
 | `ItemUses` | 1,813 | `UsesRepo` | the live `{{Usedin}}` query |
 | `ItemRecipeSteps` | 3,404 | `RecipeRepo.detailedRecipe.steps`, carrying the `indent` and a raw flag | `{{detrecipe}}`; totals derived from it |
-| `ItemSets` | 420 | `ItemSetRepo` | -- |
-| `CardDropChances` | 228 | `CardDropChanceRepo` | -- |
-| `Statues`, `TrapBoxes` | 32, 7 | their repos | -- |
 
-About **14,400 rows**, after folding detailed drops into sources and deriving
+About **13,960 rows**, after folding detailed drops into sources and deriving
 the recipe totals.
+
+**Four tables, not eight.** An earlier draft listed `ItemSets` (420),
+`CardDropChances` (228), `Statues` (32) and `TrapBoxes` (7) beside these. They
+are gone, because **all four are already on the item** -- checked on 1.21:
+
+| would-be table | where it already is |
+| --- | --- |
+| `CardDropChances` | `specific.dropChance`, on all 280 `CardItem` rows |
+| `Statues` | `specific.statueData`, on all 32 `StatueItem` rows |
+| `TrapBoxes` | `specific.trapBox`, on all 11 `TrapBoxItem` rows |
+| `ItemSets` | `Item.itemSet`, on all 420 items in a set |
+
+`StatueRepo` is keyed `0`, `1`, `2` -- the game's own filing, not an item id --
+which is what made it look like a subject of its own. The statue an item *is*
+rides on `EquipmentStatues1`, and `SpecificItemRepo` already joined the two.
+Publishing both would put the same numbers on the wiki twice with nothing
+keeping them equal.
+
+**So the rule is cardinality.** One row per item -> a column on `ItemData`. Many
+rows per item -> its own table. That is exactly what separates the four above
+from the three that remain: sources are 6,284 rows over 1,977 items, uses 1,813
+over 613, recipe steps 3,404 over 410.
+
+**And it avoids a join that would silently drop rows.** Cargo's `join on` is an
+inner join, which is the trap already recorded under the Slab and the source
+blob: a page joining `ItemData` to a `Statues` table would list only statues,
+and an item page joining it would render nothing at all for the 2,429 items that
+are not one. A column is null for those, which is what a reader should see.
+`ItemData` is already wide and sparse by design -- `specific` is one of twenty
+models chosen by `typeGen` -- so this is the shape it has, not a new one.
 
 **There is no `ItemNotes` table, and that is a decision rather than an
 omission.** Every other subject has one -- `CompanionNotes`, `TalentNotes`,
@@ -142,19 +169,36 @@ comparison -- and a name is now asked of the renderer rather than read off
 either.
 
 **Stage 2 -- `ItemData` alone, and nothing else.** It is the spine; every other
-table joins to it. Publish it, rebuild it, and compare it against `Items` row by
-row: 2,461 of ours against their 1,689. Understand every difference before a
-second table exists. Nothing reads it yet.
+table joins to it. Publish it, rebuild it, and compare it against `Items`.
+Nothing reads it yet.
+
+**Do not read that comparison as coverage.** 2,461 of ours against their 1,689
+looks like 772 items the wiki is missing, and it is not: `Items` is filled by
+`{{InfoItem}}` alone, while cards use `{{InfoCard}}` and stamps `{{InfoStamp}}`.
+Measured against page existence rather than against the table, 2026-09-08:
+
+| | |
+| --- | --- |
+| our items whose name is not in their `Items` | 735 |
+| of those, **having a page** under another infobox | **456** -- cards and stamps, almost all of it |
+| of those, **having no page at all** | **279** -- 227 in the Slab, 52 outside |
+
+So the real gap is 279 items the wiki has never written about, and the Slab
+switch is what surfaces 227 of them. The rest of the difference is which
+template a page happens to call.
+
+Which also says what stage 2's comparison is *for*: not counting rows, but
+checking that the 1,731 items on both sides agree field by field.
 
 **Stage 3 -- sources.** The hard one. `ItemSourceData` alone: the summary table
 an earlier draft paired with it is gone, for the reasons under *The key is the
 internal name*. `Unobtainable` falls out here -- no source row, counting bot and
 manual together, `Code` excluded -- as an `Obtainable` boolean on `ItemData`.
 
-**Stage 4 -- the cheap ones, in any order.** `ItemUses`, `ItemRecipeSteps`,
-`ItemSets`, `CardDropChances`, `Statues`, `TrapBoxes`. None has a blob, none is
-joined against, none has a consumer to keep happy. They are the same work five
-times.
+**Stage 4 -- the cheap ones, in any order.** `ItemUses` and
+`ItemRecipeSteps`. Neither has a blob, neither is joined against, neither has a
+consumer to keep happy. The four small tables an earlier draft put here are not
+tables at all -- they are columns on `ItemData` and land with stage 2.
 
 **Stage 5 -- leave the manual halves alone.** No notes table; the two
 `datarow` templates keep working as they are.

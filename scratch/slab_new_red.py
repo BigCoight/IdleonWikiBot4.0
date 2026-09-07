@@ -10,8 +10,10 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, ".")
+# the main checkout first, so THIS tree lands in front of it: the worktree is
+# the code under test and importing the other one measures the wrong thing.
 sys.path.insert(0, "../IdleonWikiBot4.0")
+sys.path.insert(0, ".")
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 WIKI = Wiki(DEFAULT_API)
