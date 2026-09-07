@@ -516,10 +516,17 @@ from a single page, last edited **2023-01-20**.
 | we would add | **84** |
 | they have that we do not | **1** -- `Pet Egg`, at position 1631 |
 
-`Pet Egg` is not in `ItemRepo` at all, not merely missing a slab order. It also
-appeared among the Gem Shop gaps with no item key, so it is one of the 35 items
-the wiki knows and we have never held. **Find out why before publishing a Slab
-that silently drops a row the old one had.**
+**`Pet Egg` was a rename, not a loss.** The internal key is still `PetEgg` and
+it sits at slab order 1710; the game now calls it **Mob Egg**. The wiki's
+`SlabOrder` has said `Pet Egg` since 2023-01-20 and simply never heard.
+
+So the Slab revamp is **84 added, 0 lost** -- purely additive, nothing
+disappears.
+
+It is also the best argument for the key we had already chosen on other
+grounds: **the internal name survived a rename the display name did not.** Keyed
+on the display name this would read as a deletion and an insertion rather than
+one row with a new label, and the same is true of every rename to come.
 
 **This is why `ItemData` carries every slab item, not only the ones we make
 pages for.** Table coverage and page coverage are different questions: the Slab
