@@ -34,7 +34,7 @@ import json
 import math
 import re
 import string
-from collections.abc import Sequence
+from collections.abc import Container, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
@@ -1173,7 +1173,7 @@ ARCADE_MAX_LEVEL = 100
 #: Order matters and the game's is kept: 39 is tested before the ranges, and
 #: `>= 70` before `>= 62` before `>= 55`, so a row is priced by the first branch
 #: that claims it.
-_ARCADE_COSTS: tuple[tuple[object, float, float, float], ...] = (
+_ARCADE_COSTS: tuple[tuple[Container[int], float, float, float], ...] = (
     #: (which rows, flat, per level, exponent)
     ((39,), 5, 3, 0),
     ((51, 54), 10, 5, 1.43),
@@ -1181,7 +1181,7 @@ _ARCADE_COSTS: tuple[tuple[object, float, float, float], ...] = (
     (range(62, 70), 20, 10, 1.69),
     (tuple(one for one in range(55, 62) if one not in (60, 61)), 20, 10, 1.83),
 )
-_ARCADE_STANDARD = (5, 3, 1.3)
+_ARCADE_STANDARD: tuple[float, float, float] = (5, 3, 1.3)
 
 
 def _arcade_step(at: int, level: int) -> int:

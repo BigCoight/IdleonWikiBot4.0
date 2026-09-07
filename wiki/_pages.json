@@ -80,10 +80,6 @@
     "title": "Module:Chancedisplay"
   },
   {
-    "file": "Module_Chancedisplay_sandbox.lua",
-    "title": "Module:Chancedisplay/sandbox"
-  },
-  {
     "file": "Module_Companion.lua",
     "title": "Module:Companion"
   },
@@ -102,10 +98,6 @@
   {
     "file": "Module_NumberFormater.lua",
     "title": "Module:NumberFormater"
-  },
-  {
-    "file": "Module_NumberFormater_sandbox.lua",
-    "title": "Module:NumberFormater/sandbox"
   },
   {
     "file": "Module_Quest.lua",
@@ -146,10 +138,6 @@
   {
     "file": "Template_AutolinkTerm.wiki",
     "title": "Template:AutolinkTerm"
-  },
-  {
-    "file": "Template_Chancedisplay_sandbox.wiki",
-    "title": "Template:Chancedisplay/sandbox"
   },
   {
     "file": "Template_CompanionNote.wiki",
