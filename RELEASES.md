@@ -42,6 +42,196 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.69.0 — 2026-09-07
+
+**Format version 19 → 20.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+**Nothing was excluded, and there is no list.** `dispatch_by_function` walks all
+2,754 definitions the locator finds and keeps whatever `scan` finds branches in;
+73 `_customBlock_` functions yield some. The other 163 were never reached, and
+measured on 1.21 they split into five reasons that account for every one:
+**The brief's "27 dispatch-shaped functions" does not survive measurement.** That
+count came from string comparisons in the text, which is not the same as
+dispatch keys. `_customBlock_5sec` takes no arguments at all and its 44 "keys"
+are chest names compared against `getGameAttribute("ChestOrder")[i]` inside a
+loop; `MonsterKill`, `dungeonKill`, `CastAttack2` and `CreateMonster` test no
+string against any parameter -- they are straight-line runs of side effects.
+**The dispatch key is the parameter the branches test.** `NotateNumber(number,
+"Whole")` keys on its second argument and `GrowImgInstREAL` on its fifth, and
+`scan` read the first and found nothing. Which one it is, is settled by trying
+each and keeping the one that explains the most branches -- measured against the
+walk itself, not by counting string tests. Counting moves `PetStuff`, which
+dispatches on `e` for 29 keys and has more `"..." == t` tests inside those
+branches' bodies, and loses all 29.
+**A statement the minifier folded into a guard is kept, not refused.** The comma
+operator turns `DummyList2 = i; if ("NPCshop" == e)` into `if ((DummyList2 = i,
+"NPCshop" == e))`. A sequence's value is its last element, so the branch is
+taken and the earlier elements ride down to it as a prelude and are rendered as
+the statements they were written as. Refusing them cost 33 branches in seven
+functions that then rendered nothing at all.
+**1,499 rules -> 1,578, and 78 refusals -> 52.** Nothing was lost: the same
+bundle deciphered either side gives **all 1,499 existing rules byte-identical**,
+formula, calls, state and inputs alike, and 79 new ones.
+**Rendered and marked, not filtered.** 41 rules across five functions now carry
+what they draw, from `overrides/names/logic_kinds.toml` with the evidence
+beside each: `GrowImgInstREAL` (24 easing curves), `fontorealz` (11),
+`NotateNumber` (4), `FontyType`, `AdjustImgInst`. Thirteen of those were
+already in the corpus and unmarked.
+**Three engine rules stay, by decision.** `Oi.create("contrast")` is an image
+colour matrix, `ne.createPolygon("MbsWireframe")` is Box2D geometry, and
+`mapToList(map, "keys")` is a Haxe helper. They reach the corpus because it is
+defined by shape rather than by the author's `_customBlock_` marker, and
+`extract/locate.py` argues at length for a complete inventory over a list
+someone has to remember to keep. Three of 1,578, recorded in `logic_kinds.toml`
+as what they are.
+**60 functions the game's own code calls from 936 sites in the rendered corpus
+have no page.** They are the most-cited names in it:
+**`manifest.json` no longer records where the file was.** `ExtractionReport.source`
+held the absolute path of the bundle, which made it the one artefact that is not
+a function of its inputs -- the same bundle derived in two checkouts gave two
+manifests. It is removed rather than replaced: the archive is content-addressed
+and `sha256` is already there, and any provenance at all would differ between a
+live capture and a re-derivation of the same build.
+**99's standing test could not have caught this and now does not have to.** Both
+its processes run from one `REPO_ROOT`, so a field holding a path agrees between
+them; the docstring's "one thing derivation is not pure in, and it is on
+purpose" is gone, and a direct assertion that a manifest holds no path from the
+machine that wrote it is in its place.
+**One capture's work is done once.** A run that finds a build of the same
+capture already in flight watches it instead of starting its own 145 seconds,
+and reports the other run's own step so the app shows progress rather than a
+spinner. `core/store/rederived_follow.py`.
+**Both of its numbers were wrong first, and running it is what said so.** The
+first pair measured had the follower announce that it was waiting and then give
+up 11.8 s later -- *"the other run stopped without finishing"* -- with the
+leader alive beside it. Two causes, both found by measurement rather than
+reasoning:
+* **A five-second window is shorter than the work it watches.**
+  `tree_sitter.Parser.parse` over the 25 MB bundle is one C call that holds the
+  GIL for **6.5 s and lets the beat thread tick once**, and the pipeline parses
+  twice. `STALE_AFTER` is 30 s, which is that measurement with room, not a
+  guess.
+* **One failed read is not an answer.** The next pair gave up at **1.3 s** with
+  a 30 s window: a beat being rewritten can come back unreadable, and the entry
+  check sampled once. The write is now atomic -- written aside and renamed over
+  -- and a follower needs `GONE_AFTER` (2 s) of *consecutive* silence before it
+  concludes anything. Looking again costs a quarter of a second; being wrong
+  costs 145.
+**198 + 32 = 230 s** against the **253 s** two runs take side by side today.
+Following is faster than duplicating even in the case it gets wrong.
+**The root comes from the writer.** `_wiki_pages` computes it with `folder_of(...,
+Tree.CHANGES)` and now returns it; `UpdateResult.wiki_root` carries it. The
+reporter took the first page's parent, which is that page's *category* -- a
+changelog page is filed `<Category>/<Repo>.txt` -- so page one gave
+`changes/Arcade` and the first page in any other category raised. 1.21 spanned
+eight categories and 24 pages, every one of them written correctly first.
+**On the exit code, the brief's claim did not reproduce.** Measured: an
+unhandled failure in the reporter leaves `python -m idleonwikibot` with **exit
+1**, not 0 -- `main()` never returns, so `SystemExit(main())` never runs. It is
+1 rather than 0 through this entry point whatever the fault. What is added is
+deliberate rather than incidental: the reporting section is caught and returns
+**3**, with the reason, because the capture is not what failed. A person reading
+0 goes away happy and a person reading 2 goes looking for a capture that is
+fine; both send them somewhere wrong about a run whose work is on disk.
+**A half-extracted build skips and says what was missing.** `_manifest.json` is
+written by `extract` *after every pass*, so a directory holding one has been
+through the whole pipeline -- that is the marker, and it already existed. The
+fixture now looks for it instead of calling `is_dir()`, then checks the sections
+the manifest recorded as `extracted` against the files on disk and names the
+first three that are absent. Sections recorded `empty` or `failed` have no file
+by design and are not looked for.
+**`format: true`.** `_rules.json` gains a `draws` key on the 41 presentation
+rules -- absent rather than empty on the other 1,537, so an archived capture
+does not read as wholly changed -- and gains 79 rules. `RuleRecord.from_json`
+reads a record without the field, and a rule saved as bare text, exactly as
+before.
+**`renderer: true`, and it is the corpus rather than the rendering.** Every one
+of the 1,499 existing rules is byte-identical: the same capture deciphered on
+`main` and here differs in 79 added rules and in 13 already-rendered rules
+gaining their presentation mark, and in nothing else. The counter still has to
+move, because a capture stored at 1,499 rules compared against one at 1,578
+reports 79 rules as the game's work.
+**Timings, alone and beside**, on 1.20d, re-derived from the archived bundle:
+**Tests 3,308 -> 3,360** in this worktree, measured by stashing, and no test
+was removed. Six existing ones were updated by this task, each because this task
+changed what they were about:
+* `test_a_guard_that_assigns_before_it_tests_refuses_the_branch` stated the rule
+  that is now reversed. It states the new one, under a new name, keeping the
+  worry it was written for -- the assignment must not be lost -- and asserting
+  that it is carried instead of that the branch is refused.
+* Three stand-ins for `_wiki_pages` return its root as well as its pages.
+* The test that read `update.run` for the page listing reads `update.report`,
+  with a second beside it for where the root comes from.
+* `test_two_builds_of_one_capture_leave_one_builds_work` passes `rebuild=True`,
+  so neither run follows the other. Without it, following makes the test pass by
+  never having two builders at all -- and the swap is what it is there for. Its
+  reader thread also caught the entry being renamed mid-read and raised in a
+  thread; that race is its own and predates this, but this task's timing is what
+  surfaced it, so it is fixed here.
+- A number on a wiki changelog page goes through the wiki's own template for
+  the field it belongs to. A monster's health writes `2 E33 => 3 E35` with the
+  exact figure a hover away where it wrote `2x10^33 => 3x10^35`; a drop chance
+  writes `1 in 10 M => 1 in 500 M` where it wrote `1x10^-7 => 2x10^-9`. Which
+  template a field takes is written down per field and per page in
+  `overrides/wiki/number_templates.toml`, with what the field holds and the
+  range it takes as the evidence.
+- **A price and a level are written out and not abbreviated.** The template
+  keeps three significant figures and rounds up, so 261,725 and 261,410 both
+  read `262 K` -- a field that changed, published as a line saying it did not.
+  Fifty changed lines across every pair of captures do that, and every one is a
+  sell price or a level cap.
+- Four sections are stored the other way up -- a list of purposes, each purpose
+  a whole table of sentences -- and their 151 marks are now read. A section
+  says `transposed = true` and a reading covers a purpose where an upright one
+  covers a column, counted and refused the same way. **No mark in one of these
+  can be said from its own row**, because the row is the sentence, so all 151
+  are settled `unsayable` with the reason per purpose.
+- The developer question list has a place for a question nobody can derive, and
+  a regeneration keeps it. Five are in it, four of which were sitting in task
+  briefs: what `Qindicator6.png` means, which `PetStats` column `RANDOlist` 55
+  fills, and the two columns a sentence needs and nothing names. **The report
+  could not be regenerated at all**: a row path with no delimiter split on an
+  empty string and raised, so the document had been stuck on 1.20d. It reads
+  the newest build on disk now rather than a version number typed once.
+- `SlabOrder`, `DetailedRecipes`, `VendorItems`, `PORewards`, `AreaData`,
+  `DefenseList` and `Achievements` each have a written proposal with the
+  measurement behind it, in `.claude/notes/the-one-page-cargo-tables.md`.
+  Nothing was uploaded and no generator was written.
+**The trap task 107 was written to avoid is gone**: `{{Numdisplay}}` renders
+`0.001` as `0.001` and `0.000000002` as `2 E-9`, where it used to render both
+as `0`. What replaced it is that a negative exponent gives `<BAD NUMBER>` and
+files the page under two maintenance categories with no message shown, so every
+value is handed over written out in full whatever its magnitude.
+- The engine-namespace residue bound is 22 rather than 6, and every one of the
+  22 rules is accounted for. The whole increase is two functions that had no
+  rules at all until the dispatch key became the parameter the branches test:
+  `GrowImgInstREAL` went 0 to 24 and `mapToList` 0 to 1. The receiver is the
+  function's own parameter in 20 of them, a variable the rule assigns in one,
+  and the array `mapToList` declares above the branch in the last -- none is a
+  receiver bound to nothing, which is what the category was made for. A second
+  check names the seven functions, so a receiver in a function nobody has read
+  fails even when the count does not.
+- A wrapped rule line keeps its indent. `logic --function X --key Y` folded a
+  long line and put the first piece back at column zero with the continuations
+  indented, so a statement inside a loop read as one that had left it. Console
+  view only -- the stored formula and the markdown pages fold elsewhere and are
+  unchanged.
+- The developer question list is three modules instead of one file of 1,643
+  lines: the ten sweeps, the sections that put each finding into the game
+  author's own words, and the document itself. `check_vocabulary` -- the one
+  rule that refuses the whole document -- now sits at the top of the sections
+  rather than 1,400 lines from most of what it guards. **Both generated
+  documents are byte-identical across the split.**
+- The four override files that are about the wiki rather than about the game
+  are in one folder. `wiki_pages.toml`, `wiki_prose.toml` and
+  `wiki_bonus_tabs.toml` join `number_templates.toml` in `overrides/wiki/`, and
+  `tables/` is again only what its line claims. Which of the two a file goes in
+  is settled by what could contradict it: the bundle can contradict a table of
+  cauldron bonuses and has no opinion about what the wiki's own pages say.
+**false**: the deciphered corpus is 1,578 rules and 736,173 characters either
+side, identical -- `_wrap` is called only from `Deciphered.render()`, and
+`_rules.json` holds the unwrapped formula.
+
 ## 4.68.0 — 2026-09-07
 
 **Format version 18 → 19.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
