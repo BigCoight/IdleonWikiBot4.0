@@ -359,15 +359,22 @@ better answer both times:
   the game's own word for a row nobody has written -- or the raw key;
   `specific` holds the real name.
 
-**And the name we publish is the worse one.** `ItemRepo`'s top-level
-`displayName` equals `ItemDetailRepo`'s on all 2,461, sentinels included. That
-is not academic: it is why 195 cards read as absent when our drops were compared
-against the wiki's -- the names were in the export the whole time, one level
-down.
+**This is the layering working, not a fault.** The maintainer's rule:
+`ItemDetailRepo` is the base layer and anything we want to *do* moves to
+`SpecificItemRepo`/`ItemRepo`. So `DONTFILL` at the base is right -- it is what
+the game ships -- and the good name is `CardRepo`'s work, reached through
+`specific`. That work is real: a card is `"{monster} Card"`, a resource node's
+card is named after what it yields, and two monsters sharing a name are
+disambiguated. It agrees with all 275 of the wiki's card page names.
 
-So `BotItems` reads `ItemRepo`, takes its names from `specific`, and pulls `ID`
-and `levelReqToCraft` from `ItemDetailRepo`. Better still, `ItemRepo` should
-surface the good name at the top, and then nothing downstream has to know this.
+`ItemRepo`'s own `displayName` is the base name **by configuration** --
+`names_from = NameSource.ITEM` -- and `ItemRepo.build` never sets a name at all;
+it assembles joins. Nothing to fix.
+
+What this does mean is that **a join on `displayName` reads the base layer**,
+and that is why 195 cards read as absent when our drops were compared with the
+wiki's. The names were never missing. The join was one level too high, and any
+future comparison has to take names from `specific`.
 
 **Nothing else about the shape changes.** Parallel tables, split storing,
 consumers moved one at a time, each proved by a render-diff before it moves.
