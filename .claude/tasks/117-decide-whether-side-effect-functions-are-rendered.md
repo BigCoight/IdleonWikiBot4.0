@@ -1,4 +1,4 @@
-# The 683 functions that only act
+# Task 117 — Decide whether the 683 side-effect functions are rendered
 
 **A question for the maintainer, with an example rendered.** Task 115 took the
 value-returning functions and left these deliberately; nothing here is work until
