@@ -7,6 +7,7 @@ from idleonwikibot.core.extract.locate import (
     find_definitions,
     find_module_aliases,
     find_module_constants,
+    find_property_definitions,
     index_by_name,
     parse,
 )
@@ -24,6 +25,11 @@ la.JadeUpg = function () {
 };
 r._customBlock_ArcadeBonus = function (d) {
     return d * 2;
+};
+Qa.prototype = {
+    _event_KILL: function (e, i, s) { this.wrapper.enabled && s.spawn(); },
+    "_customEvent_Boss": function () { drawBoss(); },
+    _GeneralInfo: [1, 2, 3]
 };
 """
 
@@ -53,6 +59,43 @@ class TestFindDefinitions:
 
     def test_definitions_are_ordered_by_position(self) -> None:
         offsets = [definition.offset for definition in definitions()]
+        assert offsets == sorted(offsets)
+
+
+class TestFindPropertyDefinitions:
+    """The other half of the inventory: a function written as a property."""
+
+    def test_a_property_function_is_found(self) -> None:
+        found = {definition.name for definition in find_property_definitions(parse(BUNDLE))}
+        assert {"_event_KILL", "_customEvent_Boss"} <= found
+
+    def test_a_quoted_key_names_the_same_handler_as_a_bare_one(self) -> None:
+        # The bundle spells a property key three ways and they are one name.
+        # Keeping the quotes would give `"_customEvent_Boss"` a page of its own
+        # under a name with punctuation in it that matches nothing.
+        by_name = index_by_name(find_property_definitions(parse(BUNDLE)))
+        assert by_name["_customEvent_Boss"][0].parameters == ()
+
+    def test_a_property_that_is_not_a_function_is_not_a_definition(self) -> None:
+        found = {definition.name for definition in find_property_definitions(parse(BUNDLE))}
+        assert "_GeneralInfo" not in found
+
+    def test_the_assignment_walk_cannot_see_one(self) -> None:
+        # The reason this second walk exists. `find_definitions` matches
+        # `owner.name = function`, and every event handler the game ships is a
+        # property of an object literal instead -- so without this, 1,391
+        # definitions on 1.21 are invisible to everything downstream.
+        assert not [d for d in definitions() if d.name.startswith(("_event_", "_customEvent_"))]
+
+    def test_the_owner_is_left_empty_rather_than_guessed(self) -> None:
+        # A property has no owner expression. The object literal it sits in is
+        # an actor's behaviour table, and recording that as a module alias would
+        # put a name in `owner` that `find_module_aliases` never resolves.
+        by_name = index_by_name(find_property_definitions(parse(BUNDLE)))
+        assert by_name["_event_KILL"][0].owner == ""
+
+    def test_definitions_are_ordered_by_position(self) -> None:
+        offsets = [d.offset for d in find_property_definitions(parse(BUNDLE))]
         assert offsets == sorted(offsets)
 
 

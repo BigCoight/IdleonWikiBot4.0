@@ -72,6 +72,16 @@ def rule_section(
     """One rule, as a markdown section."""
     lines = [f"### {item.key}", ""]
 
+    # A whole-function rule repeats its page's own name as its heading, which
+    # on its own reads like a rule that happens to share the name. Saying which
+    # it is costs a line and stops a reader looking for the other rules.
+    if item.whole:
+        lines += [
+            "**The whole function.** It dispatches on no key, so all of it is "
+            "one rule and every argument is an input.",
+            "",
+        ]
+
     # Said before the formula, not after it. A reader who is told at the end
     # that they were reading a tween curve has already read it as a bonus.
     if item.draws:
@@ -139,7 +149,8 @@ def function_page(
     lines = [
         f"# {function}",
         "",
-        f"{len(rules)} rules, rewritten from the game bundle.",
+        f"{len(rules)} rule{'' if len(rules) == 1 else 's'}, rewritten from "
+        "the game bundle.",
         "",
         "[← index](README.md)",
         "",
@@ -168,8 +179,9 @@ def index_page(
         "",
         f"Rewritten from the game bundle, version **{version}**.",
         "",
-        "The game keeps its rules in large functions that dispatch on a string.",
-        "Each of those is a page here, and each named rule inside it a section.",
+        "The game keeps its rules in large functions. Most of those dispatch on a",
+        "string, and each named rule inside one is a section here; the rest compute",
+        "one answer, and the rule is the whole function, named after it.",
         "",
         "These are a faithful rewrite, not an evaluation: nothing is computed or",
         "guessed, and anything that could not be simplified is shown as it was.",
