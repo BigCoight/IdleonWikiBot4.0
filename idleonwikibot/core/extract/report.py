@@ -43,13 +43,22 @@ class ExtractionReport:
     #: place it lives; this says which directory produced the artefact, which is
     #: what a comparison needs in order to say it read the file it meant to.
     extracted_as: str
-    source: str
     total_definitions: int
     candidates: int
     extracted: int
     empty: int
     failed: int
     #: Provenance, so two extractions can be shown to come from the same bundle.
+    #:
+    #: **This, and not a path.** The manifest used to record the file the bundle
+    #: was read from, which made it the one artefact that is not a function of
+    #: its inputs: the same bundle derived in two checkouts gave two manifests,
+    #: differing on where the file happened to sit on one machine. The archive
+    #: is content-addressed by this hash, so where a copy of that content lived
+    #: is not a fact about the capture -- and a reader who wants it is reading a
+    #: console line, which still says it. Manifests written before this still
+    #: carry the field; nothing reads it but the legacy message in
+    #: `store.capture`, which defaults when it is absent.
     sha256: str | None = None
     build_id: str | None = None
     #: The format version this was extracted at. The bundle above says what

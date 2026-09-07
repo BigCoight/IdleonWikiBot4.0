@@ -380,7 +380,7 @@ def run_compare(
     monkeypatch.setattr(store_update, "rederive_pair", instead)
     monkeypatch.setattr(store_update, "write_markdown", lambda *a: tmp_path / "page.md")
     monkeypatch.setattr(store_update, "write_new", lambda *a: None)
-    monkeypatch.setattr(store_update, "_wiki_pages", lambda *a: [])
+    monkeypatch.setattr(store_update, "_wiki_pages", lambda *a: (tmp_path, []))
     result = UpdateResult(
         source=mock.Mock(sha256="1.21-hash", short_hash="1.21-hash", origin="x")
     )

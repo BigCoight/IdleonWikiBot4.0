@@ -51,14 +51,24 @@ class RuleRecord:
     state: list[str] = field(default_factory=list)
     #: The formula's declared inputs, in order.
     params: list[str] = field(default_factory=list)
+    #: What this rule draws, where it draws rather than decides. Saved, because
+    #: a reader of an archived capture needs it as much as a reader of a live
+    #: one and the bundle it was judged against is gone.
+    draws: str = ""
 
     def to_json(self) -> dict[str, Any]:
-        return {
+        payload = {
             "formula": self.formula,
             "calls": self.calls,
             "state": self.state,
             "params": self.params,
         }
+        # Absent rather than empty on the rules that are not presentation, which
+        # is all but 41 of 1,578. Every archived capture predates this field, so
+        # writing it everywhere would report the whole corpus as changed.
+        if self.draws:
+            payload["draws"] = self.draws
+        return payload
 
     @classmethod
     def from_json(cls, payload: dict[str, Any] | str) -> RuleRecord:
@@ -78,6 +88,7 @@ class RuleRecord:
             calls=list(payload.get("calls", [])),
             state=list(payload.get("state", [])),
             params=list(payload.get("params", [])),
+            draws=str(payload.get("draws", "")),
         )
 
 
@@ -104,6 +115,7 @@ def records_from(function: str, rules: Iterable[Deciphered]) -> dict[str, RuleRe
             calls=rule.calls,
             state=rule.state,
             params=rule.params,
+            draws=rule.draws,
         )
         for rule in rules
     }

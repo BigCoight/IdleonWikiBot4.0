@@ -713,7 +713,19 @@ def test_the_pages_a_capture_wrote_are_reported_by_name() -> None:
     # produced, not how many.
     from idleonwikibot.core.cli import update as command
 
-    assert "wiki_pages" in command.run.__code__.co_names
+    assert "page_lines" in command.report.__code__.co_names
+    assert "wiki_pages" in command.report.__code__.co_names
+
+
+def test_the_root_those_pages_are_named_under_comes_from_the_writer() -> None:
+    # Not from a page. A changelog page is filed `<Category>/<Repo>.txt`, so the
+    # first page's parent is that page's category, and 1.21's other seven
+    # categories all raised against it -- after every one of its 24 pages had
+    # been written correctly.
+    from idleonwikibot.core.store import update
+
+    assert "wiki_root" in update.UpdateResult.__dataclass_fields__
+    assert "folder_of" in update._wiki_pages.__code__.co_names
 
 
 def test_a_curve_is_one_sentence_and_not_three_columns() -> None:

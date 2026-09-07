@@ -63,6 +63,7 @@ from idleonwikibot.core.store.rederived_cache import (
     stamp,
     stamped_as,
 )
+from idleonwikibot.core.store.rederived_follow import Heartbeat, follow
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.repos.version import Version
 
@@ -227,9 +228,24 @@ def rederive(
     else:
         reason = "nothing is cached for this build"
 
+    # **Before starting 145 seconds of work, ask whether it is already being
+    # done.** A terminal `changelog` and the app share no lock -- the app's is
+    # the app's alone -- so both extracting, exporting and deciphering one
+    # bundle at once is the ordinary patch-day sequence rather than a rare one.
+    # Following is never a refusal and never waits on a run that has stopped;
+    # see `store.rederived_follow`.
+    if not rebuild and follow(work, entry.label, progress):
+        return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=False)
+
     progress(f"{entry.label}: {reason}, rebuilding")
     building = beside(work, BUILDING)
-    _run_pipeline(archive, entry, building, progress)
+    with Heartbeat(building) as beat:
+
+        def said(step: str) -> None:
+            beat.say(step)
+            progress(step)
+
+        _run_pipeline(archive, entry, building, said)
     stamp(building, rebuilt)
     gone = swap_in(building, work)
     replaced = f", {gone.render()} of the entry it replaced" if gone.files else ""

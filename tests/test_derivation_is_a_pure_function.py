@@ -22,19 +22,22 @@ artefacts, and that costs two pipeline runs. Both are here, and with them the
 fast check that no two builds can write into one entry -- an entry holding half
 of each is the other way one bundle gives two answers.
 
-**One thing derivation is not pure in, and it is on purpose.** `manifest.json`
-records the absolute path of the bundle it read, so the same bundle derived in
-two checkouts gives two manifests. Nothing compares that field, both runs here
-read the same archive, and the alternative is a capture that cannot say where it
-came from.
+**Two checkouts are the case these processes cannot make.** Both run from the
+same `REPO_ROOT`, so a field holding a path agrees between them and the
+invariant reads as held. `manifest.json` recorded one -- the file the bundle was
+read from -- and this suite was green over it for as long as it existed. So the
+absence of a machine's own paths is asserted directly, against the artefact,
+rather than left to a comparison that cannot see it.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from collections.abc import Callable
@@ -43,6 +46,8 @@ from pathlib import Path
 import pytest
 from conftest import NOT_EXTRACTED
 
+from idleonwikibot.core.extract.runner import extract_bundle
+from idleonwikibot.core.extract.source import BundleSource
 from idleonwikibot.core.store import rederive as module
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
@@ -106,6 +111,28 @@ for one in Artefact:
     data = (root / entry.short_hash / one.filename).read_bytes()
     print(one.filename, hashlib.sha256(data).hexdigest())
 """
+
+
+def test_a_manifest_records_nothing_about_the_machine_that_wrote_it() -> None:
+    # The field that was not pure, asserted where the two-process comparison
+    # cannot reach: both of those run from one REPO_ROOT and agree about a path
+    # whatever it says. `manifest.json` recorded the file the bundle was read
+    # from -- an absolute path -- so the same bundle derived in two checkouts
+    # gave two manifests, and this suite was green over it for as long as the
+    # field existed. Nothing read it, which is the shape of defect this project
+    # keeps finding late rather than a reason it was safe.
+    report = extract_bundle(
+        BundleSource(data=b"var N = 1;", origin=str(REPO_ROOT / "N.js"), sha256="ab" * 32),
+        "test",
+        Path(tempfile.mkdtemp()),
+    )
+    written = json.dumps(report.to_json())
+    assert "source" not in report.to_json()
+    assert str(REPO_ROOT) not in written
+    assert "N.js" not in written
+    # The hash is what the archive is addressed by, and it is the whole of what
+    # a path was ever standing in for.
+    assert report.sha256 == "ab" * 32
 
 
 def _archived(label: str) -> None:
@@ -238,19 +265,37 @@ def test_two_builds_of_one_capture_leave_one_builds_work(
 
     def watch() -> None:
         while reading:
-            if complete(work):
-                seen.append(
-                    {
-                        (work / one.filename).read_text(encoding="utf-8")
-                        for one in Artefact
-                    }
-                )
+            try:
+                if complete(work):
+                    seen.append(
+                        {
+                            (work / one.filename).read_text(encoding="utf-8")
+                            for one in Artefact
+                        }
+                    )
+            except FileNotFoundError:
+                # The entry was renamed aside between looking and reading. That
+                # is the swap doing its job, not a mixture -- and it is what a
+                # real reader sees as "not cached", not as half a capture. It
+                # is not a sample of anything, so it is not one.
+                pass
             time.sleep(0.005)
 
     reader = threading.Thread(target=watch, name="reader")
     reader.start()
+    # **Both told to rebuild, so neither follows the other.** `rederive` now
+    # watches for a build already in flight and waits for it rather than
+    # repeating 145 seconds of work, which would make this test pass by never
+    # having two builders at all. What is under test here is the swap, for the
+    # case following cannot help: two runs that started in the same instant and
+    # cannot see each other yet. Following has its own suite.
     builders = [
-        threading.Thread(target=rederive, args=(archive, entry, root), name=f"run-{at}")
+        threading.Thread(
+            target=rederive,
+            args=(archive, entry, root),
+            kwargs={"rebuild": True},
+            name=f"run-{at}",
+        )
         for at in (1, 2)
     ]
     for one in builders:

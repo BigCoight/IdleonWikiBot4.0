@@ -32,10 +32,17 @@ case: a later link is reached exactly where the earlier keys did not match.
 
 **A condition that turns on anything else leaves the branch**
 :class:`Unextractable`, **reported with its reason rather than recorded without
-its guard**, which would state a conditional rule as an unconditional one. A
-sequence expression is one of those, even where its last element tests the key:
-its earlier elements are side effects that run before the branch does, and a
-branch taken out of one would silently lose them.
+its guard**, which would state a conditional rule as an unconditional one.
+
+**A condition can also carry statements, and those are kept rather than
+refused.** The minifier folds the statement before an ``if`` into its condition
+with the comma operator, and a sequence's value is its last element -- so the
+test is that element and the rest are side effects that ran on the way in.
+:func:`_effects_and_test` splits them at the top of the walk, the branch is
+taken on the test alone, and the statements ride down to it as
+:attr:`Branch.prelude` and are rendered in front of its formula. Reading the
+whole sequence as the test was the earlier answer to the same worry and refused
+33 branches in seven functions that then had no rules at all.
 
 **A branch here is an ``if`` or a ternary and nothing else.** The game also
 writes ``"key" == e && doThing()``, which is the same thing as
@@ -104,6 +111,11 @@ class Branch:
     #: with an explicit `return` and reads as the `if ... return` the same
     #: branch would have been written as before the minifier folded it.
     returns_expression: bool = False
+    #: Side effects the minifier folded into a guard's comma-sequence, in the
+    #: order they run. They run on the way to this branch, so a rendering that
+    #: dropped them would state the branch's arithmetic without the assignment
+    #: that set up one of its terms. See :func:`_effects_and_test`.
+    prelude: tuple[Node, ...] = ()
 
     def __repr__(self) -> str:
         return f"Branch({self.function}.{self.key}, {self.size} chars)"
@@ -176,6 +188,38 @@ def _unwrapped(node: Node) -> Node:
     return node
 
 
+def _effects_and_test(node: Node) -> tuple[tuple[Node, ...], Node]:
+    """A condition's side effects, and the expression its value actually is.
+
+    The minifier folds a statement into the condition after it with the comma
+    operator, so ``DummyList2 = i; if ("NPCshop" == e)`` reaches the bundle as
+    ``if ((DummyList2 = i, "NPCshop" == e))``. **A sequence's value is its last
+    element**, so the test is that element and everything before it is a side
+    effect -- one that runs on the way to *both* arms, not only the true one.
+
+    Splitting them here is what lets the branch be taken **and** the effect be
+    kept: the effects ride down to the branch as its :attr:`Branch.prelude` and
+    are rendered as the statements they were written as. Reading the whole
+    sequence as the test instead refuses the branch, which on 1.21 is 33
+    branches in seven functions that then render nothing at all -- `AFKgains`'s
+    MINING and CHOPPIN among them.
+    """
+    effects: list[Node] = []
+    current = _unwrapped(node)
+    while current.type == "sequence_expression":
+        parts = [child for child in current.named_children if child.type != "comment"]
+        if not parts:
+            break
+        for part in parts[:-1]:
+            # A sequence the parser nested to the left arrives as a sequence in
+            # this position; flattening it keeps the effects one per statement.
+            nested, last = _effects_and_test(part)
+            effects.extend(nested)
+            effects.append(last)
+        current = _unwrapped(parts[-1])
+    return tuple(effects), current
+
+
 def _shortened(text: str) -> str:
     collapsed = " ".join(text.split())
     if len(collapsed) <= MAX_REASON:
@@ -235,9 +279,12 @@ def settled_by(node: Node, key: str, param: str, source: bytes) -> bool | None:
 
     Returns:
         True or False where the key decides the condition outright, and None
-        where any part of it turns on something else. A sequence expression is
-        always None even where its last element tests the key: the elements
-        before it are side effects that run before the branch does.
+        where any part of it turns on something else.
+
+    A guard reaching here has already had any comma-sequence split off it by
+    :func:`_effects_and_test`, so ``node`` is the expression the condition's
+    value is. One nested inside an ``&&`` is not split and is None, which is
+    right: its effects are conditional on the operand before it.
     """
     node = _unwrapped(node)
     if node.type == "unary_expression":
@@ -272,6 +319,40 @@ def settled_by(node: Node, key: str, param: str, source: bytes) -> bool | None:
 def scan(definition: Definition, source: bytes) -> Dispatch:
     """Every branch of one function, and every branch a guard refuses.
 
+    **The dispatch key is the parameter the branches test, and that is not
+    always the first one.** ``NotateNumber(number, "Whole")`` keys on its
+    second argument and ``GrowImgInstREAL`` on its fifth; read the first
+    parameter as the key and neither has a single branch in it.
+
+    Which parameter it is, is settled by trying each and keeping the one that
+    explains the most branches -- **measured against this same walk, not by
+    counting string tests in the body**. `PetStuff` dispatches on ``e`` for 29
+    keys and has more ``"..." == t`` tests than ``"..." == e``, because its
+    branches dispatch again on ``t`` inside their own bodies; counting would
+    move its key and lose all 29.
+
+    Where no parameter yields a branch the first is read, so a function that
+    renders nothing still reports its refusals against the argument a reader
+    would expect to be the key.
+
+    Returns:
+        The taken branches and the refused ones, each in source order.
+    """
+    if not definition.parameters:
+        return Dispatch()
+    best = Dispatch()
+    for candidate in definition.parameters:
+        found = _scan_on(definition, source, candidate)
+        if len(found.taken) > len(best.taken):
+            best = found
+    if best.taken:
+        return best
+    return _scan_on(definition, source, definition.parameters[0])
+
+
+def _scan_on(definition: Definition, source: bytes, param: str) -> Dispatch:
+    """:func:`scan`, reading one named parameter as the dispatch key.
+
     Walks the whole body rather than its direct children, so a chained
     ``else if`` and a minified ternary chain are found as readily as a flat
     ``if``. A key spelled twice in one function keeps its first spelling only:
@@ -281,9 +362,6 @@ def scan(definition: Definition, source: bytes) -> Dispatch:
     Returns:
         The taken branches and the refused ones, each in source order.
     """
-    if not definition.parameters:
-        return Dispatch()
-    param = definition.parameters[0]
     function = definition.name.removeprefix("_customBlock_")
 
     def key_of(condition: Node | None) -> str | None:
@@ -320,7 +398,12 @@ def scan(definition: Definition, source: bytes) -> Dispatch:
         refused.append((body.start_byte, Unextractable(key, function, reason)))
 
     def record(
-        key: str, body: Node, guards: tuple[_Guard, ...], *, expression: bool
+        key: str,
+        body: Node,
+        guards: tuple[_Guard, ...],
+        prelude: tuple[Node, ...],
+        *,
+        expression: bool,
     ) -> None:
         if key in seen:
             return
@@ -344,50 +427,64 @@ def scan(definition: Definition, source: bytes) -> Dispatch:
                     function=function,
                     body=body,
                     size=body.end_byte - body.start_byte,
-                    params=tuple(definition.parameters[1:]),
+                    # Every parameter but the key. The key is already spent
+                    # selecting this branch, so it is not an input to the
+                    # formula -- and which one it is, is what `scan` decided.
+                    params=tuple(p for p in definition.parameters if p != param),
                     returns_expression=expression,
+                    prelude=prelude,
                 ),
             )
         )
 
-    stack: list[tuple[Node, tuple[_Guard, ...]]] = [(definition.body, ())]
+    stack: list[tuple[Node, tuple[_Guard, ...], tuple[Node, ...]]] = [
+        (definition.body, (), ())
+    ]
     while stack:
-        node, guards = stack.pop()
+        node, guards, prelude = stack.pop()
         if node.type in _NESTED_FUNCTION:
             continue
         if node.type in {"if_statement", "ternary_expression"}:
             condition = node.child_by_field_name("condition")
             consequence = node.child_by_field_name("consequence")
             alternative = node.child_by_field_name("alternative")
-            key = key_of(condition)
+            effects: tuple[Node, ...] = ()
+            test: Node | None = None
+            if condition is not None:
+                effects, test = _effects_and_test(condition)
+            # A comma-sequence's effects run while the condition is worked out,
+            # so they have happened whichever arm is taken. Both inherit them.
+            below = (*prelude, *effects)
+            key = key_of(test)
             if key is not None and consequence is not None:
                 record(
                     key,
                     consequence,
                     guards,
+                    below,
                     expression=node.type == "ternary_expression",
                 )
                 if alternative is not None:
                     # The next link runs exactly where this key did not match,
                     # which the key settles, so the chain carries no new guard.
-                    stack.append((alternative, guards))
+                    stack.append((alternative, guards, below))
                 continue
-            guard = guard_for(condition)
+            guard = guard_for(test)
             if condition is not None:
                 # A chain written inside another condition still runs, for its
                 # effect, while that condition is being worked out. Descending
                 # is what stops those branches being missed in silence; none is
                 # takeable, because the condition around them is not yet known
                 # to hold.
-                stack.append((condition, (*guards, _IN_CONDITION)))
+                stack.append((condition, (*guards, _IN_CONDITION), prelude))
             if consequence is not None:
-                stack.append((consequence, (*guards, guard)))
+                stack.append((consequence, (*guards, guard), below))
             if alternative is not None:
-                stack.append((alternative, (*guards, guard.inverted())))
+                stack.append((alternative, (*guards, guard.inverted()), below))
             continue
         if node.type in _LOOP:
             guards = (*guards, _Guard("inside a loop, which may not reach it", None))
-        stack.extend((child, guards) for child in node.children)
+        stack.extend((child, guards, prelude) for child in node.children)
 
     return Dispatch(
         taken=[branch for _, branch in sorted(taken, key=lambda pair: pair[0])],

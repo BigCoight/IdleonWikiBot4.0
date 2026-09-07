@@ -10,12 +10,16 @@ bundle. One session-scoped fixture makes it once.
 
 from __future__ import annotations
 
+import json
 import shutil
 from collections.abc import Callable, Iterable, Mapping
+from functools import cache
 from pathlib import Path
 
 import pytest
 
+from idleonwikibot.core.extract.runner import MANIFEST
+from idleonwikibot.core.extract.sections import safe_filename
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
@@ -32,6 +36,48 @@ NOT_EXTRACTED = "{label} is not extracted in this checkout"
 
 #: The same, for what `export` writes rather than what `extract` writes.
 NOT_EXPORTED = "{label} has not been exported in this checkout"
+
+#: What a skip says when a build's directory is there and its contents are not.
+#: Worded as its own case rather than folded into :data:`NOT_EXTRACTED`, because
+#: the two are fixed by different commands: one build was never extracted here,
+#: the other was extracted and interrupted, and the second needs the directory
+#: cleared before the same command will do anything.
+HALF_EXTRACTED = "{label} is half-extracted in this checkout, missing {what}"
+
+#: How many missing section names a skip lists before it stops. A half-extracted
+#: build is usually missing hundreds, and a reason that prints all of them
+#: buries the summary it is part of.
+NAMED_MISSING = 3
+
+
+@cache
+def _missing_sections(directory: Path) -> tuple[str, ...]:
+    """Sections the build's own manifest claims, and its directory lacks.
+
+    **The manifest is the marker, and it is written last.** `extract` writes it
+    after every pass has run (`extract.runner.extract_all`), so a directory
+    holding one has been through the whole pipeline, and a directory without one
+    was interrupted -- whatever else is in it. That is the difference an
+    `is_dir()` test cannot see, and the reason a half-extracted build used to
+    pass as present and then fail its tests as though the data were wrong.
+
+    Only the sections the manifest recorded as `extracted` are looked for. The
+    empty and failed ones have no file by design, and expecting them would
+    report every complete build as half a build.
+
+    Cached per directory: the manifest names 719 sections and every test that
+    asks for a build asks through here.
+    """
+    manifest = directory / MANIFEST
+    if not manifest.is_file():
+        return ()
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    return tuple(
+        str(section["name"])
+        for section in payload.get("sections", [])
+        if section.get("status") == "extracted"
+        and not (directory / f"{safe_filename(str(section['name']))}.json").is_file()
+    )
 
 
 @pytest.fixture(scope="session")
@@ -59,8 +105,23 @@ def extracted() -> Callable[[str], Version]:
     """
 
     def look_up(label: str, strict: bool = False) -> Version:
-        if not (SECTIONS_ROOT / label).is_dir():
+        directory = SECTIONS_ROOT / label
+        if not (directory / MANIFEST).is_file():
+            # Not `directory.is_dir()`: a directory that exists and is half
+            # written passes that, and the tests then run against data that is
+            # not there and fail as though the data were wrong -- the opposite
+            # of what this skip is for.
             pytest.skip(NOT_EXTRACTED.format(label=label))
+        missing = _missing_sections(directory)
+        if missing:
+            named = ", ".join(sorted(missing)[:NAMED_MISSING])
+            more = len(missing) - NAMED_MISSING
+            pytest.skip(
+                HALF_EXTRACTED.format(
+                    label=label,
+                    what=f"{named} and {more} more" if more > 0 else named,
+                )
+            )
         return Version(label, strict=strict)
 
     return look_up
@@ -100,8 +161,10 @@ def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
         if not isinstance(longrepr, tuple) or len(longrepr) != 3:
             continue
         reason = str(longrepr[2])
-        for wording in (NOT_EXTRACTED, NOT_EXPORTED):
-            tail = wording.partition("{label}")[2]
+        for wording in (NOT_EXTRACTED, NOT_EXPORTED, HALF_EXTRACTED):
+            # Up to the next placeholder, not to the end: a half-extracted skip
+            # names what it was missing, so the whole tail never matches.
+            tail = wording.partition("{label}")[2].partition("{")[0]
             if tail in reason:
                 label = reason.split(tail)[0].removeprefix("Skipped: ").strip()
                 missing[label] = missing.get(label, 0) + 1
