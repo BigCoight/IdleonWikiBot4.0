@@ -34,7 +34,7 @@ import json
 import math
 import re
 import string
-from collections.abc import Sequence
+from collections.abc import Container, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
@@ -42,6 +42,7 @@ from typing import Any
 from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
@@ -1160,6 +1161,120 @@ def spelunking_data(source: Source, version: str) -> DataPage:
     )
 
 
+#: What the arcade caps a shop bonus at. The game's own `ArcadeCost` returns a
+#: flat 5 once a bonus reaches this, which is the branch that says where the top
+#: is; the Arcade article says the same in words.
+ARCADE_MAX_LEVEL = 100
+
+#: `ArcadeCost` by the index it tests, in the order it tests them. Each is what
+#: buying the next level costs at level ``L``, before the Gold Ball Stamp's
+#: discount -- that reads a save and is not a fact about the bonus.
+#:
+#: Order matters and the game's is kept: 39 is tested before the ranges, and
+#: `>= 70` before `>= 62` before `>= 55`, so a row is priced by the first branch
+#: that claims it.
+_ARCADE_COSTS: tuple[tuple[Container[int], float, float, float], ...] = (
+    #: (which rows, flat, per level, exponent)
+    ((39,), 5, 3, 0),
+    ((51, 54), 10, 5, 1.43),
+    (range(70, 1000), 20, 10, 1.92),
+    (range(62, 70), 20, 10, 1.69),
+    (tuple(one for one in range(55, 62) if one not in (60, 61)), 20, 10, 1.83),
+)
+_ARCADE_STANDARD: tuple[float, float, float] = (5, 3, 1.3)
+
+
+def _arcade_step(at: int, level: int) -> int:
+    """What buying one more level of an arcade bonus costs, at that level.
+
+    From the game's ``ArcadeCost``. Rounded the way the game rounds -- half
+    away from zero -- rather than the way Python does, which is half to even and
+    would be a coin toss off on every level ending in .5.
+    """
+    flat, rate, power = _ARCADE_STANDARD
+    for which, one_flat, one_rate, one_power in _ARCADE_COSTS:
+        if at in which:
+            flat, rate, power = one_flat, one_rate, one_power
+            break
+    return math.floor(flat + rate * level + (level**power if power else 0) + 0.5)
+
+
+def _arcade_cost_to_max(at: int) -> int:
+    """Every gold ball a bonus costs, from nothing to full.
+
+    **Levels 0 to 99, not 1 to 100.** The cost of the next level is worked out
+    from the level you are on, so the hundredth is bought at level 99; the
+    ``level == 100`` branch returns a flat 5, which is what a maxed bonus shows
+    rather than a price anybody pays.
+
+    The wiki's Arcade article totals levels 1 to 100 instead and so prints every
+    figure one step high -- 33,155 for a standard bonus where the game charges
+    32,457.
+    """
+    return sum(_arcade_step(at, level) for level in range(ARCADE_MAX_LEVEL))
+
+
+def arcade_shop_rows(source: Source) -> list[dict[str, Any]]:
+    """Every bonus the arcade's gold ball shop sells.
+
+    ``order`` counts from 1, which is what the wiki numbers its pictures by:
+    ``Gold Ball Shop 28.png`` is the 28th, and the game's own row 27.
+
+    ``bonus`` is the game's sentence with its ``+{`` taken off -- the mark is
+    where the running game writes your current total, and the words after it are
+    what the bonus does. ``maxBonus`` is the curve at level 100, and
+    ``isPercent`` says whether the mark stood in front of a ``%``, because a
+    page printing *15* where the game means *15%* has published a wrong number.
+
+    ``costToMax`` is what the whole hundred levels cost. The Gold Ball Stamp
+    discounts it by up to 40%, which reads a save and is left out.
+
+    The curve is published beside the value it produces, so a page wanting the
+    bonus at some other level has what it needs and cannot disagree with this
+    one.
+    """
+    rows: list[dict[str, Any]] = []
+    for at, one in enumerate(source.repo(ArcadeBonusRepo).as_list):
+        effect = str(one.effect).replace("_", " ").strip()
+        said = effect.removeprefix("+{").strip()
+        curve = one.scaling
+        rows.append(
+            {
+                "order": at + 1,
+                "bonus": said.removeprefix("%").strip() if said.startswith("%") else said,
+                "effect": effect,
+                "isPercent": 1 if said.startswith("%") else 0,
+                "maxBonus": _whole(curve.at(ARCADE_MAX_LEVEL)) if curve else None,
+                "maxLevel": ARCADE_MAX_LEVEL,
+                "costToMax": _arcade_cost_to_max(at),
+                "func": str(curve.func) if curve else "",
+                "x1": _whole(curve.x1) if curve else None,
+                "x2": _whole(curve.x2) if curve else None,
+            }
+        )
+    return rows
+
+
+def arcade_data(source: Source, version: str) -> DataPage:
+    """The gold ball shop, which is the arcade's only table a page reads."""
+    bonuses = arcade_shop_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "bonuses": len(bonuses),
+        },
+        "bonuses": bonuses,
+    }
+    return DataPage(
+        title="Module:Arcade/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Arcade-data.json",
+    )
+
+
 def pages(source: Source, version: str) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -1175,6 +1290,7 @@ def pages(source: Source, version: str) -> list[DataPage]:
         gem_shop_data(source, version),
         tome_data(source, version),
         spelunking_data(source, version),
+        arcade_data(source, version),
         quest_data(source, version),
         npc_data(source, version),
         dialogue_data(source, version),

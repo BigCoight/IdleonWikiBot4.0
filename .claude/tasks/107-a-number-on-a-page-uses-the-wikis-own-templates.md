@@ -1,7 +1,13 @@
-# Task 107 — A big number on a page is Numdisplay
+# Task 107 — A number on a page uses the wiki's own templates
 
 The maintainer, 2026-09-07: *"we should get the changelog to use the NumDisplay
-template on the wiki"*.
+template on the wiki"*, and then: *"We also have ChanceDisplay, we can get the
+changelog output to use"*.
+
+**They are two ends of one job.** `Numdisplay` is right for the large end and
+destroys the small; `Chancedisplay` is built for the small end and takes the
+notation `Numdisplay` throws on. Neither is right everywhere, and choosing
+between them is the whole task.
 
 **Everything below was measured 2026-09-07 against the live wiki through
 `api.php` and the 1.21 export. Re-take it.**
@@ -41,6 +47,25 @@ through `action=expandtemplates`:
 **The big end is exactly what we want**: short to read, and the exact figure is
 one hover away, so nothing is lost.
 
+## `Chancedisplay`, measured the same way
+
+`{{Chancedisplay}}` is `#invoke:Chancedisplay`, and its own documentation says it
+is *"for outputting correctly formatted percentages"*. Expanded:
+
+| given | shows |
+| --- | --- |
+| `0.000000002` | **`1 in 500 M`** and `2 E-7%` |
+| `2e-09` | the same — **it takes the notation `Numdisplay` errors on** |
+| `0.001` | `1 in 1 K` and `0.1%` |
+| `0.28` | `1 in 3.57` and `28%` |
+| `1` | `1 in 1` and `100%` |
+
+It also takes `raretip=1`, which prefixes `~`.
+
+**So the value `Numdisplay` renders as `0` is the value `Chancedisplay` renders
+as `1 in 500 M`.** The two templates cover each other exactly, and the failure
+below is what happens if only one is used.
+
 ## The trap, and it is not hypothetical
 
 **Below 1 the template renders `0`, and scientific notation makes it error.**
@@ -62,11 +87,15 @@ turns a rare drop into an impossible one on a public page.
 
 ## What to build
 
-- **Wrap a number in `{{Numdisplay}}` on the wikitext changelog only**, where it
-  is large enough to be worth it and safe to pass.
-- **Never below 1**, and never in scientific notation. The threshold is the
-  judgement here: `9,999` is a real improvement over `9999`, `5` is unchanged
-  either way, and `0.68` is destroyed. Propose where the cut falls and why.
+- **Which template a number gets is a property of the field, not of the value.**
+  That is the design point. `Chance` is a probability whatever its magnitude and
+  belongs to `Chancedisplay`; `Monster hp total` is a quantity and belongs to
+  `Numdisplay`; a bare `x1` nobody has named belongs to neither. **A rule that
+  reads only the number would send a `0.5` meaning half a level to
+  `Chancedisplay` and publish it as `1 in 2`.** The changelog already knows each
+  line's field name — that is what it prints in the first column.
+- **Wrap on the wikitext changelog only**, and say which fields go to which
+  template, with the reason. Propose the list; the maintainer decides it.
 - **The wikitext renderer only.** The changelog has four — terminal, markdown,
   the app and wikitext — and `Numdisplay` exists on the wiki alone. This is the
   same shape as 79's `value_limit=None`, which is wikitext's and nothing else's.
@@ -77,9 +106,11 @@ turns a rare drop into an impossible one on a public page.
 
 - **A rendered page, before and after**, on a pair whose numbers are actually
   large — 1.21 will not show it.
-- **No value below 1 goes through the template**, proven over every number on
-  every page, not sampled.
-- **No page carries scientific notation into it.**
+- **No value below 1 reaches `Numdisplay`**, proven over every number on every
+  page, not sampled.
+- **No value reaches `Chancedisplay` that is not a probability**, by the same
+  check. A quantity rendered as `1 in 2` is the same class of wrong.
+- **The field list**, with what each field is and which template it takes.
 - **The other three renderers are byte-identical**, shown.
 - **The exact figure is still reachable** — the tooltip carries it, so nothing a
   reader could previously read is gone.

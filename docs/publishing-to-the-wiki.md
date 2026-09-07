@@ -257,7 +257,7 @@ account.
 
 ## What the bot maintains every patch
 
-**Nine pages, and nothing else.** These are the only pages any run writes, and
+**Ten pages, and nothing else.** These are the only pages any run writes, and
 every one of them is replaced whole from the game's own files. Everything else
 on the wiki — the modules, the store templates, the display templates, the notes
 pages, the articles — is written once and then belongs to whoever maintains the
@@ -275,6 +275,7 @@ checked rather than rewriting eight nobody has looked at.
 
 | Data page | Cargo tables it fills |
 |---|---|
+| `Module:Arcade/data.json` | `ArcadeShop` |
 | `Module:Companion/data.json` | `Companions` |
 | `Module:Gemshop/data.json` | `GemShop` |
 | `Module:NPC/data.json` | `NPCData` |

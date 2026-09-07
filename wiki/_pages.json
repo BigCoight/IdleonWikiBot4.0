@@ -1,5 +1,9 @@
 [
   {
+    "file": "Data_Arcade.wiki",
+    "title": "Data:Arcade"
+  },
+  {
     "file": "Data_Autolink.wiki",
     "title": "Data:Autolink"
   },
@@ -64,8 +68,16 @@
     "title": "Data:Tome notes"
   },
   {
+    "file": "Module_Arcade.lua",
+    "title": "Module:Arcade"
+  },
+  {
     "file": "Module_Autolink.lua",
     "title": "Module:Autolink"
+  },
+  {
+    "file": "Module_Chancedisplay.lua",
+    "title": "Module:Chancedisplay"
   },
   {
     "file": "Module_Companion.lua",
@@ -82,6 +94,10 @@
   {
     "file": "Module_NPCDialogue.lua",
     "title": "Module:NPCDialogue"
+  },
+  {
+    "file": "Module_NumberFormater.lua",
+    "title": "Module:NumberFormater"
   },
   {
     "file": "Module_Quest.lua",
@@ -102,6 +118,18 @@
   {
     "file": "Module_Tome.lua",
     "title": "Module:Tome"
+  },
+  {
+    "file": "Template_ArcadeShop.wiki",
+    "title": "Template:ArcadeShop"
+  },
+  {
+    "file": "Template_ArcadeShopStore.wiki",
+    "title": "Template:ArcadeShopStore"
+  },
+  {
+    "file": "Template_ArcadeShopTable.wiki",
+    "title": "Template:ArcadeShopTable"
   },
   {
     "file": "Template_Autolink.wiki",
