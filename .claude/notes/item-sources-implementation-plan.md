@@ -366,6 +366,44 @@ So a denormalised blob that had to be regenerated whenever a source changed,
 and could drift from the table under it, is gone. One less table and one less
 thing to keep true.
 
+## Which items deserve a page, and which must never get one
+
+**Measured 2026-09-07 against the wiki itself** -- asking which titles exist,
+rather than inferring from a Cargo table, because stamps and cards have pages
+without being in `Items`.
+
+**2,085 of our 2,322 distinct item names are already pages.** 274 items, under
+237 names, are not -- and they are systematic families rather than scattered
+gaps:
+
+| | |
+| --- | --- |
+| dungeon weapons, procedurally varied | **120** |
+| dungeon, other | 38 |
+| W5/W6 resources | 31 |
+| gem shop services, which are not items | 26 |
+| recipe scrolls | 7 |
+| everything else | 52 |
+
+That last group is itself half junk: eight rows named `FILLER`, four `Filler`,
+one `Filler bc I messed up`, plus `ERROR`, `Error Item` and `Garbage`. What
+survives is perhaps thirty genuine items -- `Arctic Furcoat`, `Clam Pearl`,
+`Fudd Hat`, `Crystal Cuttlefish Card`.
+
+**The exclusion has to be by key family, not by name.** `placeholder_names()`
+catches 12 of these 274, because it matches names like `FILLER` and the real
+offenders are named perfectly sensibly -- a procedurally varied dungeon weapon
+has a plausible name and no reason to exist as a page. The rule wants
+`DungWeapon*` and the gem shop's service prefixes excluded by key, the way
+`PLACEHOLDER_IDS` already excludes `GemP`, `GemQ` and `Pdaily` for the gem shop
+page.
+
+**So page creation is a small job wearing a large number.** Not 2,461 pages, nor
+274: about thirty, once the families are excluded. Worth doing by hand, or worth
+a list for a person to approve, rather than a bot creating pages unattended.
+Which also means the namespace gate in `handover.py` need not be widened yet --
+see below.
+
 ## The execution plan
 
 **Stage 1 -- the key.** Mostly measured already. What is left: the 90 items with
