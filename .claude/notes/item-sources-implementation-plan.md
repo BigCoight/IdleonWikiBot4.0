@@ -68,16 +68,27 @@ in `MTXinfo`. They are real-money cosmetics the game's own shop grid does not
 carry. Sort by the wiki's *name* and you chase the largest pile first; sort by
 whether it is derived and that pile disappears.
 
-The 20 that remain are two routes:
+**The 20 that remain are not routes either.** Both were chased to the game data
+and neither is there:
 
-| Route | Items | We hold |
-| --- | --- | --- |
-| **The Tome** | 7 | `TomeRepo` |
-| **Spirit and critter drops** | 13 | Sprout, Lantern, River, Woodlin, Leek and Ceramic Spirit; Baby and Mama Troll; Samurai Guardian; Ricecake; Royal Egg |
+| Claimed route | What the game actually holds |
+| --- | --- |
+| **The Tome**, 7 nametags | `EquipmentNametag22`..`28` exist in `ItemRepo`, and **no repo awards them**. The five that name them -- ItemDetail, ItemSet, Asset, Bonus, SlabItemSort -- are item metadata, not sources. `TomeRepo` is the Tome's 121 scoring lines, not a reward table |
+| **13 spirit and critter hats** | typed on the enemy's own page as `{{DropTable\|Wig Bandana\|0.00000034000000000000003\|1}}`. Sprout Spirit's real drops are Leafy Droplet, a card, a recipe and `DropTable29` -- and following `DropTable29` through its sub-tables yields twelve items, none of them a hat |
 
-So "write as many routes as we can" has a small, precise answer: **two routes,
-twenty items**. Everything else the wiki knows and we do not, it knows because a
-person told it.
+The float noise in that rate -- `0.00000034000000000000003` -- is the tell. A
+person did not type that; a person pasted the output of a calculation done
+somewhere else, and it now lives on the page as a literal.
+
+So the answer to *"write as many routes as we can"* is that **there are none to
+write here**. Against the population measured -- items the wiki sources and we
+do not -- `SourceRepo` already holds everything the game's own files say. All
+126 are human knowledge.
+
+**This is not a claim that `SourceRepo` is complete.** It says nothing about the
+set where both sides have a source and the two disagree, which is untouched and
+is where a derivation bug would actually live. That set is the next thing worth
+measuring, and a wrong source is worse than a missing one.
 
 Deliverable stays the diff against their 203, not the rule.
 
