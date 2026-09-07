@@ -213,13 +213,33 @@ maintainer's point. The game holds five talent trees flagged `special: true` --
 Publishing it as a quantity would say *"you get 3 of these"* where the game
 means *"this is the third one"*.
 
-**What is not settled:** where that index actually is. All sixteen grants on
-`TalentBook1` in `CodeGrantRepo` carry `quantity: null`, so the extractor is not
-capturing it, and the shop rows distinguish their two books by label rather than
-by number -- labels naming a Trophy Star and a Death Star, neither of which is
-among the special talent names visible in `TalentRepo`. So the book-to-talent
-mapping needs finding before any of it is published, and until it is, a book's
-quantity must not be published at all.
+**Deciphered 2026-09-07 from the bundle's purchase branch.** The branch keys on
+the shop's row index, and rows 5 and 6 landing on `FoodG` and
+`EquipmentStatues` is what confirms the mapping rather than assuming it.
+
+| Row | What buying it does |
+| --- | --- |
+| 2 `Trophy_Starbook` | grants `TalentBook1`, quantity `3655` with a rolled max level appended |
+| 3 `Death_Starbook` | grants `TalentBook1`, quantity `3657` with a rolled max level appended |
+| 5 `Gold_Food` | grants `FoodG` + a runtime slot, times 100 |
+| 6 `Statues` | grants `EquipmentStatues` + a runtime slot, times 1000 |
+
+So a Talent Book's quantity is **two facts glued together**: a constant naming
+which book it is -- 3655 or 3657, the shop's only two -- and a max level rolled
+between 4 and 100 in steps of four, which is the "random Max LV" the shop's own
+description promises. Publishing it as a quantity would state a five-digit count
+of books. The constant is publishable; the roll is not, being a different number
+every purchase.
+
+**The food and statue TYPE is not publishable at all.** Both come from a runtime
+slot filled elsewhere, and the maintainer's note says what fills it: the world
+you have reached, matching what that world's crystal mob drops. That is a
+property of the save, not of the shop, so the honest published answer is the
+rule and not a type -- which is what the wiki already does, by telling a reader
+to look up the crystal mob for their world.
+
+What is publishable for those two rows is what the shop guarantees regardless:
+100 golden food, 1000 statues.
 
 ## Stage 3 -- Two tables, both generated, both parallel to the old ones
 
