@@ -393,29 +393,42 @@ numbers answer different questions and both are worth having: 227 is the page
 backlog, 36 is what changes the day the table is swapped.
 `scratch/slab_new_red.py` separates them.
 
-### Four Slab items link to a page about a different item
+### Two Slab items link to a page about a different item
 
-Not red links -- **worse**, because nothing looks wrong. Each has a title that
-exists, and the page under it is about an item that is *not* in the Slab:
+Not red links -- **worse**, because nothing looks wrong. The title exists and
+the page under it is about an item that is not in the Slab:
 
-| Slab item | title | the page is about |
-| --- | --- | --- |
-| `DungEquipmentShoes1` | Flap Flops | `EquipmentShoes10` |
-| `DungEquipmentPendant0` | Quartz Pendant | `EquipmentPendant13` |
-| `Quest66` | Strung Jewels | `Spice9`, and 21 others want the name too |
-| `TestObj1` | Wooden Spear | `DungWeaponSword1` and two more |
+| Slab item | sells for | title | the page describes | which sells for |
+| --- | --- | --- | --- | --- |
+| `DungEquipmentShoes1` | 175 | Flap Flops | `EquipmentShoes10` | 200 |
+| `DungEquipmentPendant0` | 175 | Quartz Pendant | `EquipmentPendant13` | 6,500 |
 
-The first two are the dungeon-copy shape already handled ten times over and
-want the same `(Dungeon)` suffix. `TestObj1` is a test object sitting at slab
-order 426 and is a question about whether the Slab should list it at all.
-`Strung Jewels` is the gem shop's shared name, which is why 22 items answer to
-it.
+Both are the dungeon-copy shape already handled ten times over and want the
+same `(Dungeon)` suffix.
 
-**These were missed by the earlier collision scan** because that scan compared
-Slab items with each other. A Slab item can also collide with an item *outside*
-the Slab, and the outside one may own the page. 64 titles are shared that way;
-60 are trophy and nametag replicas where the Slab item is the real one and the
-page is already about it, and these 4 are the rest.
+**A shared title is not a wrong link, and assuming it was over-reported this by
+a factor of two.** 64 Slab titles are also wanted by an item outside the Slab.
+60 are trophy and nametag replicas, where the Slab item is the original and the
+page is already about it -- confirmed on `Riftwalker Nametag`, whose infobox
+says `type=Nametag` where the replica is `Replica Nametag`. Of the remaining
+four, reading the pages cleared two:
+
+* **`Strung Jewels`** is `Quest66`'s, and the page proves it: `type=Lab
+  Addition`, `sellprice=2500000`, matching `Quest66` exactly. The other 22
+  claimants are unwritten slots -- every `SailTr*`, every `W7item*`, ten of
+  eleven `W6item*` -- which all carry this name as a default and sell for 1.
+  None is in the Slab. Nothing to fix.
+* **`Wooden Spear`** is `TestObj1`'s: the page says `level=4` and
+  `weaponpower=10`, which is `TestObj1` and not the three dungeon weapons at
+  power 7. Its `sellprice=7` matches no item in 1.21 -- ours says 265 -- so
+  that is a value for stage 2's comparison to adjudicate, not a naming problem.
+
+**The method that matters**: decide by reading the page, not by comparing
+titles. `{{InfoItem}}` carries `sellprice`, `level` and `weaponpower`, and those
+separate a dungeon copy from the item it copies.
+
+These were invisible to the first collision scan, which compared Slab items only
+with each other.
 
 **The exclusion cannot be by name alone.** `placeholder_names()`
 catches 12 of these 274, because it matches names like `FILLER` and the real
