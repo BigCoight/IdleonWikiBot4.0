@@ -292,55 +292,81 @@ until then it measures scope rather than correctness.
 This also depends on the weekly shop fix above. Re-kinding those 53 out of
 `Code` is what makes `Code` mean what the rule assumes it means.
 
-## The tables an item page needs
+## The tables
 
-**Grounded in what an item page actually is**, which is small: `Copper Ore` is
-238 bytes and `Bandito Pantaloon` 419. Everything on them is hand-typed as
-template arguments -- `{{detdrops|[[Dewdrop Bronze Chest]]|0.6|30}}`,
-`{{detrecipe|40|Torn Jeans|6}}` -- and `{{InfoItem}}` both draws the infobox and
-stores the `Items` row. So the table set falls out of the page's sections
-rather than being invented.
+**No prefix.** Our published tables carry none -- `SpelunkingShop`,
+`ArcadeShop`, `Companions`, `Talents` -- and where the plain name was already
+taken we used a `Data` suffix, as `NPCData` and `QuestData` do. `Items` and
+`ItemSources` are taken, so that precedent covers both.
+
+Every name below is free on the wiki today, checked.
 
 | Table | Rows | Behind it | Replaces |
 | --- | --- | --- | --- |
-| `BotItems` | ~2,461 | `ItemRepo`, names taken from `specific` -- see below | the typed `{{InfoItem}}` arguments; parallel to their `Items` (1,689) |
-| `BotItemSources` | **6,284** | `SourceRepo`, one row per source | -- |
-| `BotItemSourceSummary` | ~1,977 | rendered from the above | `ItemSources`; **required**, for the 24 joins and 32 `LIKE` filters |
-| `BotRecipeStep` | **3,404** | `RecipeRepo.detailedRecipe.steps`, which already carries `indent` | `{{detrecipe}}`, whose first argument is that indent in pixels |
-| `BotItemUses` | 1,813 | `UsesRepo` | the live `{{Usedin}}` query |
-| `BotItemSets` | 420 | `ItemSetRepo` | -- |
-| `BotCardDropChance` | 228 | `CardDropChanceRepo` | -- |
-| `BotStatues`, `BotTrapBox`, `BotAnvil`, `BotVendor` | 32, 7, 14, 9 | their repos | -- |
+| `ItemData` | ~2,461 | `ItemRepo`, names from `specific` | the typed `{{InfoItem}}` arguments; parallel to `Items` (1,689) |
+| `ItemSourceData` | **6,284** | `SourceRepo`, one row per source | -- |
+| `ItemSourceSummary` | ~1,977 | rendered from the above | `ItemSources`; **required**, for 24 joins and 32 `LIKE` filters |
+| `ItemUses` | 1,813 | `UsesRepo` | the live `{{Usedin}}` query |
+| `ItemRecipeSteps` | 3,404 | `RecipeRepo.detailedRecipe.steps`, carrying the `indent` and a raw flag | `{{detrecipe}}`; totals derived from it |
+| `ItemSets` | 420 | `ItemSetRepo` | -- |
+| `CardDropChances` | 228 | `CardDropChanceRepo` | -- |
+| `Statues`, `TrapBoxes` | 32, 7 | their repos | -- |
+| **`ItemNotes`** | hand-written | **nobody** -- the editors' | the shape every subject already has |
 
-**About 24,700 rows in all**, against the 8,097 sources and uses this plan was
-sized for. Every one of them has to be stored from a page, so the split storing
-is not an optimisation for the big table -- it is the shape of the whole thing.
+About **14,400 rows**, after folding detailed drops into sources and deriving
+the recipe totals.
 
-Both overlaps are settled.
+**`ItemNotes` is not an afterthought.** Every subject the bot has done carries
+one -- `CompanionNotes`, `TalentNotes`, `TomeNotes`, `GemShopNotes`,
+`SpelunkingNotes` -- and it is the half the bot never writes. Items keep two
+more manual halves that already exist and work: `{{Sources/datarow}}` into
+`ExtraSourceData` and `{{Usedin/datarow}}` into `UsedinExtraData`. **Those
+templates do not change.** Editors know them, and 102 pages already use them.
 
-**Detailed drops are the sources table.** No Cargo table holds them -- there is
-none among the wiki's 42 -- and `{{detdrops}}` is only a row renderer taking
-typed arguments. Nothing queries them, so there is nothing to keep compatible
-with. One table, `BotItemSources`, filtered to drops.
+## The execution plan
 
-**Recipe totals are derived, not stored.** Measured: summing the steps whose
-item has no recipe of its own reproduces the stated totals for **410 recipes out
-of 410**, exactly, with no exceptions. So the rule holds and the rows are
-redundant.
+**Stage 1 -- the key.** Mostly measured already. What is left: the 90 items with
+no display name and the ~270 names shared by more than one item, both of which
+want a key that is not the name. **And every join reads `specific`, never the
+base layer** -- that mistake cost 195 cards in the drop comparison.
 
-Deriving wins on the count that matters here, which is not database size:
+**Stage 2 -- `ItemData` alone, and nothing else.** It is the spine; every other
+table joins to it. Publish it, rebuild it, and compare it against `Items` row by
+row: 2,461 of ours against their 1,689. Understand every difference before a
+second table exists. Nothing reads it yet.
 
-* **An item page already fetches its own steps** to draw the tree. Summing them
-  in Lua is arithmetic over rows in hand -- **no second query**.
-* Storing costs 2,483 rows *and* 2,483 `#cargo_store` calls against the page
-  expansion budget, which is the binding constraint across ~24,700 rows. It buys
-  one query that deriving does not need.
-* The one thing deriving needs is knowing which step is raw. **Put that on the
-  step row as a flag**, computed at build time where craftability is already
-  known. A boolean on 3,404 rows is free; 2,483 rows with their stores are not.
+**Stage 3 -- sources.** The hard one, and the only one with a load-bearing blob
+under it. `ItemSourceData` and `ItemSourceSummary` together, because the summary
+is what the 24 joins and 32 filters need. `Unobtainable` falls out here: no
+source row, counting bot and manual together, `Code` excluded.
 
-Storing would only win if some page wanted totals *without* the steps. Nothing
-does.
+**Stage 4 -- the cheap ones, in any order.** `ItemUses`, `ItemRecipeSteps`,
+`ItemSets`, `CardDropChances`, `Statues`, `TrapBoxes`. None has a blob, none is
+joined against, none has a consumer to keep happy. They are the same work five
+times.
+
+**Stage 5 -- `ItemNotes`**, and leave the two `datarow` templates alone.
+
+**Stage 6 -- move the consumers, one at a time**, cheapest first:
+`Module:SourcesQuery`, then `Module:Usedin`, then the `DropTable` template
+families -- eight pages, no article touched. Then the 24 joining articles, then
+the rest. Each passes the render-diff gate before it moves: render as it
+stands, render under TemplateSandbox against the new table, require zero
+difference.
+
+**Stage 7 -- retire** `item_sources`, the six `{{{Item}}}` rows, and whatever
+nothing reads once stage 6 lands.
+
+### Across every stage
+
+* **Split the storing.** 14,400 rows will not fit on one page. One JSON truth
+  per subject, several `Data:` pages storing slices.
+* **Build the null-edit map as the tables are built.** Which pages store rows
+  derived from which data page. `purge` with `forcelinkupdate` and
+  `cargorecreatedata` are both available to the bot; knowing what to name is the
+  missing half.
+* **No item, NPC or enemy page is edited** until the maintainer says the data is
+  right. Stages 1 to 5 touch none.
 
 ### `ItemRepo` nearly subsumes `ItemDetailRepo`, and where it differs it is better
 
