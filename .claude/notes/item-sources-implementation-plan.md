@@ -537,6 +537,33 @@ One consequence to handle rather than discover: the page renders each row as
 links unless the pages are made first or the link is made conditional on the
 page existing. **Count them before the switch, not after.**
 
+### The game renamed the player's words, not the data's
+
+**The maintainer, 2026-09-07:** the old breeding *Pet* is now a **Mob**, and a
+*Companion* is now a **Pet**. A swap, where the new name for one thing is the
+old name of another.
+
+**The game's own data did not follow.** 1.21 still ships `CompanionDB`,
+`CompanionDefLANG` and `CompanionSetsInfo` for what players now call Pets, and
+`PetStats`, `PetGenes`, `PetUpgradeINFO` for what they now call Mobs. Our repos
+mirror those section names and are therefore right to keep them.
+
+`PetEgg` is the pattern in one row: **internal key `PetEgg`, display name `Mob
+Egg`.** The internal vocabulary is the old one; the display vocabulary is the
+new one.
+
+So the rule is a boundary rather than a rename:
+
+* **repos and keys keep the game's internal words** -- `CompanionRepo`,
+  `pet_repo.py` -- because they mirror the sections and a rename would
+  disconnect them from the data they read;
+* **anything a reader sees takes the new words**, which means the published
+  `Companions` Cargo table and its 94 rows now describe Pets, and the wiki's
+  `Pets` page now means what `Companions` holds.
+
+That is a live inconsistency in something already published, not a hypothetical.
+It wants its own task rather than riding along with the item work.
+
 ## The execution plan
 
 **Stage 1 -- the key.** Mostly measured already. What is left: the 90 items with
