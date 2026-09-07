@@ -178,6 +178,49 @@ worth opening one at a time.
 Not yet looked at: the 275 pairs we list and they do not, and the 117 monsters
 only we describe.
 
+## The weekly boss's shop, and the Special Talent Book
+
+**Settled 2026-09-07 with the maintainer.** `Weekly Battles` is the shop:
+defeating a boss difficulty gives Trophies, and the shop's stock rotates weekly.
+Players buy from it, so it is not a code grant in any sense a reader would
+recognise.
+
+**Our two routes are one shop at two resolutions**, not a mis-kinding.
+`WeeklySHOP` holds nine rows of `[label, cost, item, description, flag]` and
+three of them name a *category* rather than an item -- `FoodG` is "100 Gold Food
+of the type shown to the left", `EquipmentStatues` is "1000 Statues of the type
+shown". `CodeGrantRepo` then resolves those into the 53 concrete items: 32
+statues, 16 golden foods, 3 stamps, a Talent Book and a nametag. `Special Talent
+Book` appears on both lists, which is what proves they are the same shop.
+
+Three things to fix, in order of how wrong they are now:
+
+**1. The kind.** 53 items are `Code`, which reads as *the game granted it to
+itself*. They are shop purchases. `origin` already records that the route ran
+through `CodeGrantRepo`, so re-kinding them `WeeklyShop` loses nothing and stops
+32 wiki pages from excluding every statue and every golden food if
+`Unobtainable` ever keys on `Code`.
+
+**2. The name.** The route names each entry by the ITEM's display name, so the
+shop's two talent books both came out as `Special Talent Book`. The shop's own
+label -- column 0 -- is the answer: `Trophy Starbook`, `Death Starbook`,
+`Gold Food`, `Statues`. What you buy is not always what you receive, and the
+label is the half a reader is looking for.
+
+**3. The Special Talent Book's quantity is an INDEX, not a count.** The
+maintainer's point. The game holds five talent trees flagged `special: true` --
+`Special Talent 1` to `Special Talent 5` -- and a book's quantity picks one.
+Publishing it as a quantity would say *"you get 3 of these"* where the game
+means *"this is the third one"*.
+
+**What is not settled:** where that index actually is. All sixteen grants on
+`TalentBook1` in `CodeGrantRepo` carry `quantity: null`, so the extractor is not
+capturing it, and the shop rows distinguish their two books by label rather than
+by number -- labels naming a Trophy Star and a Death Star, neither of which is
+among the special talent names visible in `TalentRepo`. So the book-to-talent
+mapping needs finding before any of it is published, and until it is, a book's
+quantity must not be published at all.
+
 ## Stage 3 -- Two tables, both generated, both parallel to the old ones
 
 `Module:ItemSource/data.json` is the single truth. Two tables come out of it:
