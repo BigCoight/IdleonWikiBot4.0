@@ -403,8 +403,29 @@ nothing reads once stage 6 lands.
 
 ### Across every stage
 
-* **Split the storing.** 14,400 rows will not fit on one page. One JSON truth
-  per subject, several `Data:` pages storing slices.
+* **One data page per table, and that is enough.** Measured 2026-09-07 on four
+  data pages we already publish, from their own limit reports:
+
+  | page | rows | nodes/row | ms/row |
+  | --- | --- | --- | --- |
+  | `Data:Arcade` | 73 | 43 | 0.55 |
+  | `Data:Companions` | 94 | 83 | 0.74 |
+  | `Data:Spelunking` | 244 | 45 | 0.53 |
+  | `Data:Talents` | 681 | 63 | 0.66 |
+
+  **Lua time binds first**, at roughly **10,600 rows** on one page. Nodes would
+  allow about 16,700. **Post-expand include size is not the constraint** -- 243
+  rows used 1,499 bytes of 2,097,152 -- because `p.store` builds its calls
+  inside Lua instead of expanding templates, so almost nothing counts against
+  it. An earlier draft of this plan said the opposite; it was wrong.
+
+  So every table planned here fits on a page of its own. `ItemSourceData` at
+  6,284 rows is the only one worth watching: about 4.1 seconds of the 7-second
+  budget, leaving room for roughly 69% growth. Split it when a build gets close,
+  not before. What does **not** fit is all of them together -- 14,400 rows is
+  about 9.5 seconds, over the limit -- so the rule is one page per table rather
+  than one page for items.
+
 * **Build the null-edit map as the tables are built.** Which pages store rows
   derived from which data page. `purge` with `forcelinkupdate` and
   `cargorecreatedata` are both available to the bot; knowing what to name is the
