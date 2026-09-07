@@ -380,12 +380,32 @@ gaps:
 | --- | --- |
 | dungeon weapons, procedurally varied | **120** |
 | dungeon, other | 38 |
-| W5/W6 resources | 31 |
+| resources with no page anywhere -- see below | 31 |
 | gem shop services, which are not items | 26 |
 | recipe scrolls | 7 |
 | everything else | 52 |
 
-That last group is itself half junk: eight rows named `FILLER`, four `Filler`,
+**The 31 are not junk, and grouping them with the dungeon weapons was wrong.**
+They are current resources that simply have no pages:
+
+| Keys | Items | Where they stand |
+| --- | --- | --- |
+| `Tach0`-`5` | Singulon, Doubulon, Verdon, Bludon, Massivon, Aurion | mentioned on 15 pages, no page of their own and no hub page |
+| `Dust0`-`4` | Stardust, Moondust, Solardust, Cooldust, Novadust | mentioned on 19 pages, same |
+| `HoleGshape0`-`11` | the Gooey and Quartz shapes | the `Hole` page exists; these do not |
+| `RGshard0`-`7` | Leafy, Sandy, Frosty, Sparkly, Toasty, Wispy, Briny and NoNotYety Marble | **on no page at all** |
+
+The marbles are the sharp end: `Marble Drop Rate` is arcade shop bonus 72, the
+newest row in that table, so this is live content the wiki has not caught up
+with. `NoNotYety Marble` reads as the developer's own placeholder for one not
+yet released, and wants excluding on that basis rather than because of its
+family.
+
+So the genuine page-creation list is nearer **sixty than thirty**, and these 31
+are the better half of it: they are named, they are referenced from other
+pages, and a reader following a link to `Singulon` today finds nothing.
+
+That last group of 52 is itself half junk: eight rows named `FILLER`, four `Filler`,
 one `Filler bc I messed up`, plus `ERROR`, `Error Item` and `Garbage`. What
 survives is perhaps thirty genuine items -- `Arctic Furcoat`, `Clam Pearl`,
 `Fudd Hat`, `Crystal Cuttlefish Card`.
