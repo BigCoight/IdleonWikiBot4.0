@@ -410,34 +410,35 @@ one `Filler bc I messed up`, plus `ERROR`, `Error Item` and `Garbage`. What
 survives is perhaps thirty genuine items -- `Arctic Furcoat`, `Clam Pearl`,
 `Fudd Hat`, `Crystal Cuttlefish Card`.
 
-### The game says which items never reach your inventory
+### The game marks what never enters your inventory -- and that is a note, not an exclusion
 
-**The maintainer's point, and the game marks it.** `ItemDetailRepo.Type` carries
-three values that mean *not a thing you keep*:
+`ItemDetailRepo.Type` carries **`Dungeon Evaporate` on 52 items**. The
+maintainer confirms what it means: those never go into your inventory. Every one
+of the Tachyons, the Dusts and the Hole shapes carries it -- 23 of 23.
 
-| Mark | Items |
+**But it does not mean "a dungeon item".** `Prisma Bubble` and `Rift Tear` carry
+it and belong to other systems entirely. So the mark answers one question only,
+and answers it well: it is the source of a **note on the page** saying the thing
+never reaches your bag. Whether an item deserves a page at all is a separate
+judgement the data does not carry.
+
+**`Royal Usable` is a different thing and not this.** The eight Marbles carry
+it and they *do* go into your inventory, so they are ordinary items needing no
+note. An earlier draft grouped the two marks together; that was wrong.
+
+The 52 marked items, by family:
+
+| | |
 | --- | --- |
-| `Dungeon Evaporate` | 52 |
-| `Royal Usable` | 10 |
-| `typeGen = NothingERROR` | 3 -- Coins and Exp among them |
+| resources, confirmed: Hole shapes 12, Tachyons 6, Dusts 5 | **page, with the note** |
+| `Fish1D`, `Fish3D`, `PlatD`, `PalmTreeD` -- dungeon copies of Goldfish, Jellyfish, Platinum Ore, Palm Tree Log | **no page**; the name already belongs to the real item |
+| `Quest*` -- Skull Coin, Meat Cube, Sand Pile, Buried Treasure, Coin, Shovel, Temple Torch, Skull, and also Prisma Bubble and Rift Tear | **mixed, needs deciding** |
+| `Genetic*` gene spirals 4, `Bone*` 4, `ClamPearl*` 2, `Island*` 2, `Tree`, `Dung`, `WWcoin` | **needs deciding** |
 
-**65 items carry one, and 53 have no page.** The 12 that do are not exceptions:
-every one is a dungeon copy of a real item and matched the *real* item's page.
-`Fish1D` is a dungeon Goldfish, `PlatD` a dungeon Platinum Ore, `PalmTreeD` a
-dungeon Palm Tree Log -- which is also why `Platinum Ore` was among the 83
-display names shared by more than one item.
-
-So the mark is reliable, and it reads better once the key is the internal name:
-`Plat` and `PlatD` are two rows, and only one of them is a page.
-
-This is a better exclusion than any name rule, because it is the game's own
-word rather than our guess. It does not replace the family rule -- a
-procedurally varied dungeon weapon carries no such mark -- so page creation
-wants both:
-
-1. **the game's mark** -- `Dungeon Evaporate`, `Royal Usable`, `NothingERROR`
-2. **the key family** -- `DungWeapon*`, and the gem shop's service prefixes
-3. **a person** -- for the unreleased ones, which nothing in the data marks
+So page creation still wants three filters and only two are automatic: the key
+family for procedurally varied rows, the dungeon copies by their shared name,
+and a person for the rest. `Dungeon Evaporate` is not one of them -- it is what
+the page says once it exists.
 
 **The exclusion cannot be by name alone.** `placeholder_names()`
 catches 12 of these 274, because it matches names like `FILLER` and the real
