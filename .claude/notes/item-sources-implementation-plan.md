@@ -292,7 +292,49 @@ until then it measures scope rather than correctness.
 This also depends on the weekly shop fix above. Re-kinding those 53 out of
 `Code` is what makes `Code` mean what the rule assumes it means.
 
-## An item page wants more than sources
+## The tables an item page needs
+
+**Grounded in what an item page actually is**, which is small: `Copper Ore` is
+238 bytes and `Bandito Pantaloon` 419. Everything on them is hand-typed as
+template arguments -- `{{detdrops|[[Dewdrop Bronze Chest]]|0.6|30}}`,
+`{{detrecipe|40|Torn Jeans|6}}` -- and `{{InfoItem}}` both draws the infobox and
+stores the `Items` row. So the table set falls out of the page's sections
+rather than being invented.
+
+| Table | Rows | Behind it | Replaces |
+| --- | --- | --- | --- |
+| `BotItems` | ~2,461 | `ItemRepo` + `ItemDetailRepo`, same key | the typed `{{InfoItem}}` arguments; parallel to their `Items` (1,689) |
+| `BotItemSources` | **6,284** | `SourceRepo`, one row per source | -- |
+| `BotItemSourceSummary` | ~1,977 | rendered from the above | `ItemSources`; **required**, for the 24 joins and 32 `LIKE` filters |
+| `BotItemDrops` | **5,835** | `DetDropsRepo`, 826 items | the typed `{{detdrops}}` rows |
+| `BotRecipeStep` | **3,404** | `RecipeRepo.detailedRecipe.steps`, which already carries `indent` | `{{detrecipe}}`, whose first argument is that indent in pixels |
+| `BotRecipeTotal` | **2,483** | `RecipeRepo.detailedRecipe.totals` | `{{detrecipe/totals}}` |
+| `BotItemUses` | 1,813 | `UsesRepo` | the live `{{Usedin}}` query |
+| `BotItemSets` | 420 | `ItemSetRepo` | -- |
+| `BotCardDropChance` | 228 | `CardDropChanceRepo` | -- |
+| `BotStatues`, `BotTrapBox`, `BotAnvil`, `BotVendor` | 32, 7, 14, 9 | their repos | -- |
+
+**About 24,700 rows in all**, against the 8,097 sources and uses this plan was
+sized for. Every one of them has to be stored from a page, so the split storing
+is not an optimisation for the big table -- it is the shape of the whole thing.
+
+Two questions to settle before building, both about overlap rather than data:
+
+* **`BotItemDrops` against `BotItemSources`.** 5,835 detailed-drop rows against
+  4,153 `Drop` sources. They are different cuts -- `DetDropsRepo` carries a
+  `route` and includes shared tables -- but a reader sees one drop. Decide
+  whether the detailed table is the sources table with more columns, or a second
+  thing.
+* **The recipe tree against its totals.** 3,404 steps and 2,483 totals, and the
+  totals are derivable from the steps. Storing both costs 2,483 rows to save a
+  query; storing one costs a query on every item page.
+
+**Nothing else about the shape changes.** Parallel tables, split storing,
+consumers moved one at a time, each proved by a render-diff before it moves.
+Sources was the hard case -- it is the only one with a load-bearing blob under
+it. Recipes and detailed drops have nothing like that.
+
+## What an item page wants beyond sources
 
 **The maintainer, 2026-09-07:** an item page should carry everything an item
 page could have -- detailed drops, used-in, recipes, and the rest -- so each
