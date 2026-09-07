@@ -241,6 +241,28 @@ to look up the crystal mob for their world.
 What is publishable for those two rows is what the shop guarantees regardless:
 100 golden food, 1000 statues.
 
+## Talent books want their own sources, later
+
+**The maintainer's decision, 2026-09-07, and not to be built now.** A talent
+book is not a thing you collect; it is a wrapper around a talent. *"Where does
+Special Talent Book come from"* is a question with eleven answers and no use,
+where *"where do I get the Trophy Star talent"* is the question a reader has.
+So talent books come out of item sources and get a table of their own, keyed by
+the talent rather than by the book.
+
+Sized, so it is a known quantity when it is picked up:
+
+| | |
+| --- | --- |
+| talent-book and talent-point items | 11 |
+| source rows that would move | **23** -- Code 13, TaskUnlock 4, Quest 3, WeeklyShop 2, FlurboShop 1 |
+| carried by `TalentBook1` alone | 11 |
+| books with no sources today | 4 -- Beginner, Warrior, Archer and Wizard already show nothing |
+
+**Low risk either way**: nothing on the wiki queries a talent book's sources, so
+the mis-kinding recorded above can wait for the same piece of work rather than
+being fixed on its own.
+
 ## Stage 3 -- Two tables, both generated, both parallel to the old ones
 
 `Module:ItemSource/data.json` is the single truth. Two tables come out of it:
