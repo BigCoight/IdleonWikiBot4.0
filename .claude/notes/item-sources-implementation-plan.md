@@ -303,9 +303,8 @@ Every name below is free on the wiki today, checked.
 
 | Table | Rows | Behind it | Replaces |
 | --- | --- | --- | --- |
-| `ItemData` | ~2,461 | `ItemRepo`, names from `specific` | the typed `{{InfoItem}}` arguments; parallel to `Items` (1,689) |
+| `ItemData` | ~2,461 | `ItemRepo`, **keyed by internal name**, names from `specific` | the typed `{{InfoItem}}` arguments; parallel to `Items` (1,689) |
 | `ItemSourceData` | **6,284** | `SourceRepo`, one row per source | -- |
-| `ItemSourceSummary` | ~1,977 | rendered from the above | `ItemSources`; **required**, for 24 joins and 32 `LIKE` filters |
 | `ItemUses` | 1,813 | `UsesRepo` | the live `{{Usedin}}` query |
 | `ItemRecipeSteps` | 3,404 | `RecipeRepo.detailedRecipe.steps`, carrying the `indent` and a raw flag | `{{detrecipe}}`; totals derived from it |
 | `ItemSets` | 420 | `ItemSetRepo` | -- |
@@ -334,6 +333,38 @@ Items keep two more manual halves that already exist and work:
 `{{Sources/datarow}}` into `ExtraSourceData` and `{{Usedin/datarow}}` into
 `UsedinExtraData`. **Those templates do not change.** Editors know them, and 102
 pages already use them.
+
+### The key is the internal name, and there is no summary table
+
+**Measured:** 2,461 items carry only 2,322 distinct display names. **83 names
+are shared by 222 items** -- `Strung Jewels` and `Infinite Forge` twenty-three
+times each, `Marvelous Obol Stack` six, `Wooden Spear` four, `Platinum Ore` two.
+A display name cannot be a key.
+
+Taking names from `specific` fixes the other half at the same time: **no item is
+left unnamed**, where the base layer left 90.
+
+**And that removes `ItemSourceSummary`.** It only ever existed so the wiki's
+present queries -- `join on=Items._pageName=ItemSources.Item` -- would keep
+working untouched. Two things make it unnecessary:
+
+* Those joins are **on the page name**, so a table keyed by internal name does
+  not serve them anyway without carrying a second key. The drop-in was never as
+  drop-in as it looked.
+* Under parallel tables **every consumer is rewritten when it moves**, and a
+  rewritten one can read the normalised table through a module -- which is how
+  `{{Usedin}}` already works across 1,849 pages. The summary was scaffolding for
+  a swap we are not doing.
+
+The one thing the blob was uniquely needed for was
+`WHERE NOT SourcesList LIKE "%Unobtainable%"`, on 32 pages. That becomes an
+**`Obtainable` boolean on `ItemData`**, which is better than matching a
+substring against rendered wikitext: it is a field with a meaning, and the rule
+behind it is already settled -- no source row, bot or manual, `Code` excluded.
+
+So a denormalised blob that had to be regenerated whenever a source changed,
+and could drift from the table under it, is gone. One less table and one less
+thing to keep true.
 
 ## The execution plan
 
