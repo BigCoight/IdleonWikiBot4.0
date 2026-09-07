@@ -15,11 +15,27 @@ starts with the fixes will not have the context the investigation needs.
 
 ---
 
-## Part 1 — Render the 27 missing dispatch functions
+## Part 1 — Render every logic function the bundle defines
 
-The bundle holds **236** `_customBlock_` functions. `logic/` renders **73**, as
-1,499 rules. Of the 163 missing, **27 are the same dispatch shape the extractor
-already handles**, 361,644 chars:
+The maintainer, 2026-09-07: *"try and render ALL logic functions, from anywhere
+in the codebase"*. **Measured 2026-09-07 on 1.21, as the union of each
+definition's span so nothing is counted twice:**
+
+| kind | distinct | union of bodies |
+| --- | ---: | ---: |
+| `_event_*` | 462 | **11.27 MB** |
+| `_customBlock_*` | 236 | 2.80 MB |
+| `_customEvent_*` | 168 | 1.77 MB |
+| **total** | **866** | **15.84 MB of a 24.4 MB bundle** |
+
+**`logic/` renders 73 of the 866**, as 1,499 rules. So the goal is roughly
+two-thirds of the whole bundle, and it will not be done in one pass. **Stage it,
+and let each stage decide whether the next is worth starting.**
+
+### Stage A — the 27 that are already the right shape
+
+163 `_customBlock_` functions are unrendered, and **27 of them dispatch on a
+string exactly as the 73 do**:
 
 ```
 5sec 44 keys · dungeonKill 31 · GrowImgInstREAL 24 · CreateMonster 21
@@ -27,24 +43,57 @@ CastAttack2 20 · QuestStarted 19 · removeitems 17 · MonsterKill 15
 QuestComplete 13 · AFKgains 11 · MiningChance 10 · GiveItem 9
 ```
 
-Quest paths, drop paths, AFK rates. **None of it UI.** And rendered rules call
-into unrendered ones, so a reader following `Companions(148 = Glowfish)` reaches
-a name with no page behind it.
+Quest paths, drop paths, AFK rates. **Nothing new is needed to read them** —
+which is why this stage comes first and why it is the one that says whether the
+extractor generalises or was fitted to 73 particular functions.
 
-**Answer why 73 and not 236 before adding anything.** If the rest were excluded
-deliberately, that reason is worth writing down; if they were never reached,
-that is the finding.
+**Answer why 73 and not 236 before adding anything.** Deliberate exclusion is a
+reason worth writing down; never reached is a finding.
 
-**Out of scope, and named so it stays out:** the 133 plain functions (`CritChance`
-has *zero* dispatch keys) need a different mode, not a wider net. The UI subset —
-`CreateDmgPixel`, `CaptainStatDisplay`, `ClickNode` — is a judgement for the
-maintainer, not a gap: **bring it as a question with an example either way.**
+### Stage B — the 133 plain functions
 
-**Acceptance.** Why 73 and not 236, answered from the code. The 27 rendered, or
-those that should be, with rules added against today's 1,499. `Companions` and
-`ArcadeBonus` resolve to a page. A verdict on the 133. `renderer:` measured.
+`CritChance` is 1,741 characters with **zero** dispatch keys; `Companions` 344;
+`DamageMultipliers` 851. The extractor finds *named branches inside a
+dispatcher*, and a function with one body has no branches to name — so each is
+**one rule, named by the function**. That is a mode the pipeline does not have.
 
----
+It matters because **rendered rules call into these**: a reader following
+`Companions(148 = Glowfish)` or `ArcadeBonus(55 = ...)` reaches a name with no
+page behind it.
+
+### Stage C — the events, and the one to be most careful with
+
+`_event_*` is **462 definitions and 11.27 MB** — on its own, larger than
+everything else in this part combined and nearly half the bundle. They are
+defined as object properties (`_event_KILL:function(e,i,s){...}`), not as
+`X = function`, so the locator does not see them at all today.
+
+`_customEvent_*` is 168 and 1.77 MB, dispatched by name at runtime —
+`shout("_customEvent_OwlStuffz")` — and Task 80 already read 467 code grants out
+of them, so their content is known to be worth having.
+
+**This is where the UI code lives**, and where the judgement is. `CreateDmgPixel`,
+`CaptainStatDisplay`, `ClickNode` are reachable by the same machinery. Whether a
+drawing call belongs in a document about the game's rules is the maintainer's
+call, and the boundary is not clean: `setAnimation` is what tells us a building
+is a shop, and `_event_KILL` is what grants an item. **Bring it as a question
+with an example either way; do not decide it alone.**
+
+### Acceptance for part 1
+
+- **Why 73 and not 236**, answered from the code rather than guessed.
+- **Stage A rendered**, with rules added against today's 1,499.
+- **A verdict on B and C from having done A** — what each would take, and
+  whether the extractor generalises or was fitted to the 73. That verdict is
+  worth more than a half-finished stage B.
+- **`Companions` and `ArcadeBonus` resolve to a page**, or a statement of what
+  stage that needs.
+- **The UI question put to the maintainer**, with an example either way.
+- **`renderer:` measured** — more rules is more rendered text.
+
+**Do not attempt all three stages in one pass.** The measurement above is the
+argument for staging: 15.84 MB is not a task, it is a programme, and the useful
+deliverable here is stage A plus an evidenced answer about the rest.
 
 ## Part 2 — Finish 99's invariant
 
