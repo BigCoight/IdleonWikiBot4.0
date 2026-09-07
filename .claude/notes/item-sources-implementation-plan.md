@@ -456,10 +456,23 @@ clashes are almost none:
 | a page already exists, so nothing to create | **8** -- Buried Treasure, Coin, Meat Cube, Palm Tree Log, Sand Pile, Shovel, Skull Coin, Temple Torch |
 | **shares a name with another item** | **3** |
 
-The three are one shape, a dungeon twin of an item you can keep:
-`Fish1D`/`Fish1` Goldfish, `Fish3D`/`Fish3` Jellyfish, `PlatD`/`Plat` Platinum
-Ore. **The twin gets no page**: the title belongs to the item that survives
-being picked up, and nothing links to the other.
+The three are one shape, a dungeon twin of an item you can keep. **All three
+are in the Slab**, and the game groups them at its very end:
+
+| | the item | its twin |
+| --- | --- | --- |
+| Platinum Ore | `Plat`, position 3 | `PlatD`, **1769** |
+| Goldfish | `Fish1`, position 49 | `Fish1D`, **1770** |
+| Jellyfish | `Fish3`, position 51 | `Fish3D`, **1771** |
+
+So they cannot simply be dropped: the Slab lists all 1,927 and would show
+**Goldfish twice**, at 49 and 1770, with the same text and the same link -- the
+second pointing at the wrong item.
+
+**The twin is named `<name> (Dungeon)`.** That is a display-name decision and
+belongs in the naming layer beside `CardRepo`'s work, not a patch in the Slab
+template: every page that lists items has the same duplicate otherwise, and one
+fix in one place serves them all.
 
 An earlier draft called `PalmTreeD` a fourth copy, reading the `D` off its key.
 It is not -- no other item is called Palm Tree Log. **Read the names, not the
