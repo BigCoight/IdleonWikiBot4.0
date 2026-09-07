@@ -303,7 +303,7 @@ rather than being invented.
 
 | Table | Rows | Behind it | Replaces |
 | --- | --- | --- | --- |
-| `BotItems` | ~2,461 | `ItemRepo` + `ItemDetailRepo`, same key | the typed `{{InfoItem}}` arguments; parallel to their `Items` (1,689) |
+| `BotItems` | ~2,461 | `ItemRepo`, names taken from `specific` -- see below | the typed `{{InfoItem}}` arguments; parallel to their `Items` (1,689) |
 | `BotItemSources` | **6,284** | `SourceRepo`, one row per source | -- |
 | `BotItemSourceSummary` | ~1,977 | rendered from the above | `ItemSources`; **required**, for the 24 joins and 32 `LIKE` filters |
 | `BotRecipeStep` | **3,404** | `RecipeRepo.detailedRecipe.steps`, which already carries `indent` | `{{detrecipe}}`, whose first argument is that indent in pixels |
@@ -341,6 +341,33 @@ Deriving wins on the count that matters here, which is not database size:
 
 Storing would only win if some page wanted totals *without* the steps. Nothing
 does.
+
+### `ItemRepo` nearly subsumes `ItemDetailRepo`, and where it differs it is better
+
+Both hold 2,461 rows on the same keys, and `ItemRepo.specific` carries almost
+everything `ItemDetailRepo` does. **Two fields it never carries**: `ID` and
+`levelReqToCraft`. Those are the only reason to read the second repo at all.
+
+Where the two hold the same field with different values, `specific` is the
+better answer both times:
+
+* **`Type`, 128 items, all stamps.** `ItemDetailRepo` says `Stamp`; `specific`
+  says `Skills Stamp`, `Combat Stamp` or `Misc Stamp`. The wiki queries the
+  specific type -- `where=type="Fisticuff"` -- so the finer one is the one a
+  page needs.
+* **`displayName`, 280 items, all cards.** `ItemDetailRepo` holds `DONTFILL` --
+  the game's own word for a row nobody has written -- or the raw key;
+  `specific` holds the real name.
+
+**And the name we publish is the worse one.** `ItemRepo`'s top-level
+`displayName` equals `ItemDetailRepo`'s on all 2,461, sentinels included. That
+is not academic: it is why 195 cards read as absent when our drops were compared
+against the wiki's -- the names were in the export the whole time, one level
+down.
+
+So `BotItems` reads `ItemRepo`, takes its names from `specific`, and pulls `ID`
+and `levelReqToCraft` from `ItemDetailRepo`. Better still, `ItemRepo` should
+surface the good name at the top, and then nothing downstream has to know this.
 
 **Nothing else about the shape changes.** Parallel tables, split storing,
 consumers moved one at a time, each proved by a render-diff before it moves.
