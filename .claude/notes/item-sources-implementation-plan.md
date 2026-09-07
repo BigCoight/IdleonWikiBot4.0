@@ -465,6 +465,36 @@ a list for a person to approve, rather than a bot creating pages unattended.
 Which also means the namespace gate in `handover.py` need not be widened yet --
 see below.
 
+## The Slab, which `ItemData` gives for free
+
+`The Slab` is 604 bytes: one `#cargo_query` over `SlabOrder`, ordered by its
+number. **`SlabOrder` is the stalest table on the wiki** -- 1,847 rows, stored
+from a single page, last edited **2023-01-20**.
+
+`ItemRepo` already carries `slabOrder`, so the page needs no new work beyond
+`ItemData`: the same query, against our table, filtered to rows that have one.
+
+| | |
+| --- | --- |
+| ours | **1,927** items with a slab order |
+| theirs | 1,847 rows |
+| we would add | **84** |
+| they have that we do not | **1** -- `Pet Egg`, at position 1631 |
+
+`Pet Egg` is not in `ItemRepo` at all, not merely missing a slab order. It also
+appeared among the Gem Shop gaps with no item key, so it is one of the 35 items
+the wiki knows and we have never held. **Find out why before publishing a Slab
+that silently drops a row the old one had.**
+
+**This is why `ItemData` carries every slab item, not only the ones we make
+pages for.** Table coverage and page coverage are different questions: the Slab
+lists all 1,927, and page creation stays the selective handful decided above.
+
+One consequence to handle rather than discover: the page renders each row as
+`[[Item]]`, so an item with no page is a red link. Adding 84 rows adds red
+links unless the pages are made first or the link is made conditional on the
+page existing. **Count them before the switch, not after.**
+
 ## The execution plan
 
 **Stage 1 -- the key.** Mostly measured already. What is left: the 90 items with
