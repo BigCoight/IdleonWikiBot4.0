@@ -42,6 +42,81 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.70.0 — 2026-09-08
+
+- A logic function that dispatches on no key is now one rule, named after
+  itself: **1,578 rules across 87 functions becomes 1,678 across 187**, with
+  every one of the 1,578 byte-identical. **49 of the 100 new rules are called by
+  an already-rendered rule, from 908 call sites, and 356 of the 1,578 -- 23% of
+  the corpus -- reach at least one**, so that many formulas stop leading to a
+  name with no page behind it.
+- The locator can see a function the bundle writes as an object property, which
+  is how all **1,391 event definitions** are written and why none of them was
+  visible to anything. They are walked for a chain like every other logic
+  function.
+- `CritChance`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeed`, `Dungon` and eleven
+  more take no arguments and were being skipped as data sections before anything
+  looked at them. A function the game marks `_customBlock_` is a rule whether or
+  not it takes any.
+**49 of the 100, from 908 call sites, reaching 356 of the 1,578 rendered
+rules.** Counted the way 112 counted its 60 -- distinct callees per rule -- and
+that method reproduces 112's figure exactly (60 functions, 936 sites) when the
+side-effect-only ones are put back in. Each entry is `sites/rules`:
+**170 is not sensitive to how it is counted.** Own-level returns, returns at any
+depth, and the word `return` appearing anywhere in the body all give 170 for
+`_customBlock_`, so 148 is not any of the three.
+**The 46 value-returning events are 0.** 55 event definitions have a
+value-returning `return` somewhere in them and **every one of those is inside a
+`c.runLater(..., function () { return ... })` callback** -- the callback's value,
+not the handler's. That is 112's own warning about counting text, on a second
+subject: a `return` in the body is not a value the function gives back.
+**Zero of the 1,391 event definitions yields anything to the dispatch walk** --
+0 branches taken, 0 refused. Their parameter is an event code compared
+numerically, `5 == e` for a click, and never a string, so there is no chain in
+one to find. Together with the 0 that return a value, **making the locator see
+events adds no rules at all.**
+**Only the handlers, of the 7,663 functions the bundle writes as properties.**
+The rest are the engine's own and four of them really do dispatch on strings --
+`handleTouch`, `addEventListener`, `assemble`, `__onKey`, on touch phases and
+device events -- which would have arrived as four rules of the runtime's.
+**And the two walks stay separate.** A data section is recognised by taking no
+arguments; 334 of the event definitions take none, so one combined inventory
+would hand section extraction thousands of candidates that hold no data.
+**`renderer: true`.** The same bundle deciphered either side of this branch:
+**100 rules added, 0 removed, and 0 of the 1,578 existing records different** --
+formula, calls, state and inputs alike, compared as saved JSON. Every existing
+page is byte-identical; `README.md`, `_rules.json` and `_residue.json` are the
+three files that move.
+**`format: false`, and measured rather than judged.** The same capture exported
+either side gives **610,695 keys against 610,695, nothing added and nothing
+removed, and every file in `repo/` byte-identical**. `_rules.json` gains entries
+and no key: a whole-function rule is told apart by its key alone, since **no
+branch key in the corpus is its own function's name** -- 0 of 1,578 -- so
+`getLOG.getLOG` says what it is without a field to say it.
+**Engine residue 270 rules to 297.** All 27 are new rules -- no existing rule
+gained any -- and 27 of 100 is a lower rate than the corpus's own 270 of 1,578.
+**Tests 3,408 to 3,429**, measured by stashing, and none removed. The full suite
+is 3,347 passed and 82 skipped in 4 minutes 37; `ruff` and `mypy --strict` clean
+over 848 files.
+**No size cap.** `TalentCalc` is 58,368 source characters against the previous
+largest rule at 17,788, and the 100 together are 322,848 against the corpus's
+975,524 -- a third more source for 6% more rules. A dropped rule is invisible to
+the next reader; a long one is on the page.
+**The page name comes from `RENAME` for a whole function and not for a branch.**
+Four of that map's five entries now name a page, because that is how the rules
+citing them spell them: `Talent` and not `GetTalentNumber` (100 rules say
+`Talent`), `StampBonus`, `CardBonus`, `EtcBonus`. A page under the long name
+would move the dead link rather than close it.
+**A page with one rule on it says "1 rule".** It said "1 rules" on 13 pages
+before and would now say it on 113.
+**`.claude/MASTER_STATE.md` is untouched here, deliberately.** Row 115 does not
+exist on `main`: it arrives with `ad07f48`, which is on task 114's branch and
+unmerged, and that commit also carries 114's `overrides/tables` to
+`overrides/wiki` move -- so basing this work on it would have pulled another
+task's file moves into this branch. Writing the row from `main` instead would
+have had two branches adding a line for 115 to the same table, which is the
+merge conflict `.claude/changes/` exists to prevent.
+
 ## 4.69.0 — 2026-09-07
 
 **Format version 19 → 20.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.

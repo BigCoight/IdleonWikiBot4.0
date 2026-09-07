@@ -3,7 +3,7 @@
 # table would declare this installable, which it is not. See RELEASES.md.
 
 [tool.idleonwikibot]
-version = "4.69.0"
+version = "4.70.0"
 # Bumped only when the shape of the exported data changes. Stamped into every
 # capture's index.json entry so a comparison across a change of shape can say so
 # rather than reporting our own models as the game's. Decision 96.
@@ -14,7 +14,7 @@ format_version = 20
 # 1.20b -> 1.20c reported 247 changed rules against a true 20 for exactly that
 # reason. `format_version` cannot cover it: a pure renderer change alters no
 # exported key, so it ships without a format bump and nothing notices.
-renderer_version = 7
+renderer_version = 8
 
 [tool.ruff]
 line-length = 90
