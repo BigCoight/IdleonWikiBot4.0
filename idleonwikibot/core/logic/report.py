@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 
 from idleonwikibot.core.extract.locate import parse
@@ -44,6 +44,12 @@ def presentation() -> dict[str, str]:
 
 #: Names that read better shortened. The game's own name is kept in the id
 #: lookup table, so renaming here does not break annotation.
+#:
+#: **A whole-function rule takes its page name from here too**, and has to:
+#: `GetTalentNumber` is cited as `Talent` by a hundred rendered rules, and a
+#: page under the long name would leave every one of those citations pointing at
+#: a name the index does not list. A branch keeps the bundle's own name, which
+#: is what it always had.
 RENAME = {
     "GetTalentNumber": "Talent",
     "GetTalentNumberNoTalentTome": "TalentNoTome",
@@ -73,6 +79,11 @@ class Deciphered:
     #: a fact about the rendering, and the saved record's shape is what the
     #: archive and the logic diff already depend on.
     reused: list[str] = field(default_factory=list)
+    #: True where this rule is a whole function rather than one branch of one.
+    #: Not written to `_rules.json` and not needed there: such a rule's key is
+    #: its function's name, no branch key in the corpus is, and a reader of a
+    #: saved record can see it from the key alone.
+    whole: bool = False
     #: What this rule draws, where it draws rather than decides, and empty
     #: otherwise. The corpus is defined by shape and drawing code has the same
     #: shape as a bonus, so `GrowImgInstREAL`'s twenty-four easing curves arrive
@@ -96,6 +107,8 @@ class Deciphered:
 
     def render(self, width: int = 96) -> str:
         lines = [f"{self.function}.{self.key}", "=" * (len(self.function) + len(self.key) + 1), ""]
+        if self.whole:
+            lines += ["the whole function: it dispatches on nothing", ""]
         if self.draws:
             lines += [f"presentation: {self.draws}", ""]
         if self.params:
@@ -170,9 +183,18 @@ class Decipherer:
         self.source = bundle if bundle is not None else load_bundle().data
         self.tree = parse(self.source)
         dispatch = dispatch_by_function(self.tree, self.source)
-        self.functions = {
-            name: found.taken for name, found in dispatch.items() if found.taken
-        }
+        self.functions: dict[str, list[Branch]] = {}
+        for name, found in dispatch.items():
+            if not found.taken:
+                continue
+            branches = found.taken
+            if branches[0].whole and name in RENAME:
+                # A whole function is filed under the name its callers print.
+                # A branch is not: its function and key are what every saved
+                # rule and every archived capture is keyed by. See `RENAME`.
+                name = RENAME[name]
+                branches = [replace(one, function=name, key=name) for one in branches]
+            self.functions[name] = branches
         #: Branches the bundle holds that a guard keeps out of the corpus. Named
         #: rather than counted: each is a rule the game runs conditionally, and
         #: the guard is the only thing that could ever change that.
@@ -288,6 +310,7 @@ class Decipherer:
                 size=branch.size,
                 params=[inputs.shown.get(p, p) for p in shown.kept],
                 reused=[inputs.shown.get(p, p) for p in shown.reused],
+                whole=branch.whole,
                 draws=self.presentation.get(branch.function, ""),
             )
         available = ", ".join(b.key for b in self.keys(function)[:10])

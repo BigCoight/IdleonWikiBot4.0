@@ -37,6 +37,7 @@ def rule(key: str, formula: str, **kwargs: object) -> Deciphered:
         state=kwargs.get("state", []),  # type: ignore[arg-type]
         size=len(formula),
         params=kwargs.get("params", []),  # type: ignore[arg-type]
+        whole=kwargs.get("whole", False),  # type: ignore[arg-type]
     )
 
 
@@ -140,6 +141,18 @@ class TestRuleSection:
     def test_a_rule_with_no_inputs_shows_no_inputs_line(self) -> None:
         assert "**Inputs:**" not in rule_section(rule("X", "return 1"), KNOWN)
 
+    def test_a_whole_function_rule_says_which_it_is(self) -> None:
+        # Such a rule's heading is its own page's name, which on its own reads
+        # like one rule of several that happens to share it. Without this line
+        # a reader goes looking for the others.
+        out = rule_section(
+            rule("CritChance", "return 5", function="CritChance", whole=True), KNOWN
+        )
+        assert "**The whole function.**" in out
+
+    def test_a_branch_says_nothing_of_the_kind(self) -> None:
+        assert "**The whole function.**" not in rule_section(rule("X", "return 1"), KNOWN)
+
 
 class TestPages:
     def test_a_function_page_has_contents_and_sections(self) -> None:
@@ -152,6 +165,13 @@ class TestPages:
         assert "## Contents" in page
         assert "### CrystalSpawn" in page and "### QuestEXP" in page
         assert "[← index](README.md)" in page
+
+    def test_a_page_holding_one_rule_says_rule_rather_than_rules(self) -> None:
+        # 113 of the 187 pages hold exactly one, which is what makes the plural
+        # worth spelling: a hundred pages announcing "1 rules" reads as a bug in
+        # the counting rather than as a function with one rule in it.
+        page = function_page("CritChance", [rule("CritChance", "return 5")], KNOWN)
+        assert "1 rule, rewritten" in page
 
     def test_the_index_lists_every_function_with_counts(self) -> None:
         page = index_page([("ArbitraryCode", 24), ("Holes", 102)], "1.19")
