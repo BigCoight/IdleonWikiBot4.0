@@ -1,78 +1,102 @@
-"""The one place a name is decided, for the ids the wiki writes pages about."""
+"""The one place a name is resolved: what the game calls a thing."""
 
 from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.models.card.card import Card
 from idleonwikibot.models.misc.display_name import DecidedBy, DisplayName
 from idleonwikibot.repos.base import Loader, Repository
-from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import display_names
+from idleonwikibot.repos.overrides import is_placeholder
 
 #: What the item table calls a row it has not written. 278 items carry it, all
-#: of them cards, which are named after what they depict instead.
+#: cards, which are named after what they depict instead.
 UNWRITTEN = "DONTFILL"
 
-#: The prefix every card's id carries. The rest of it is the card's own key in
-#: `CardRepo`.
+#: The prefix a card's item id carries: `CardsA0` is card `A0`.
 CARD_PREFIX = "Cards"
+
+#: The section holding every card, as lists of rows by set.
+CARD_SECTION = "CardStuff"
+
+#: The `Type` values `MonsterDefinitions` gives the things that are registered
+#: as monsters but are really resource nodes -- an ore vein, a tree, a fish, a
+#: bug. **A card of one of these is named after what it yields**, not after the
+#: node: the copper vein is called `Copper` and its card is the `Copper Ore`
+#: card. Every other card is named after the monster.
+#:
+#: This is the game saying so, in a field it ships: 76 of 410 registrations are
+#: one of these four and the other 334 are `Monster`. It replaces a
+#: hand-written table of three crystal ids, which had gone stale -- `Crystal4`,
+#: `Crystal5` and `Crystal6` arrived later and were published as `Magma Geode`,
+#: `Spirit Diamond` and `Gem to W7`, gemstones that merely share an id with
+#: them -- the game's two id namespaces colliding, live in the export.
+#:
+#: 58 of 273 card subjects exist in both namespaces, so this is not a detail:
+#: asking the item table first and falling back got six of them wrong.
+RESOURCE_TYPES = frozenset({"Ore", "Tree", "Fish", "Bug"})
 
 
 class DisplayNameRepo(Repository[DisplayName]):
-    """Every id the wiki names, and the name to print for it.
+    """Every id the game names, and the name it gives it.
 
-    Three namespaces -- items, monsters and NPCs -- because those are what the
-    wiki writes pages about, and everything else that carries a display name
-    either reads one of these or names something the wiki does not publish
-    (`AssetRepo` names artwork, whose filenames are a separate contract).
+    Four namespaces: items, monsters, NPCs, and cards. Anything that needs a
+    name asks here, and there is no second way to get one.
 
-    **Why this exists rather than each repository resolving its own.** The
-    correction was written three times and reached three different sets of
-    consumers: cards escaped `DONTFILL` in `CardRepo` and so only
-    `SpecificItemRepo` saw a real name, leaving 684 rows across four other
-    repositories printing the placeholder; the override table was applied in
-    `SpecificItemRepo` alone; `name_conflicts` is applied in `CardRepo` alone.
-    A name resolved in one place is a name every reader agrees on.
+    **What this is not.** It is not what the wiki prints. A wiki has one page
+    per title and the game does not care -- it ships `Goldfish` for the fish you
+    keep and for the dungeon copy both. Those decisions are the renderer's, made
+    on top of this, so the exported data keeps saying what the game says and the
+    two never have to be reconciled.
 
-    **`CardRepo` must not read this repository.** A card of a resource type is
-    named after an *item*, so it asks `ShippedNames` for the game's raw string
-    -- and this repository asks `CardRepo` for the 278 names the item table
-    does not hold. Point `CardRepo` here and the two wait on each other:
-    measured, `DependencyCycle: SpecificItemRepo -> CardRepo -> SpecificItemRepo`.
-    The raw layer exists for exactly this, and the split is the reason both can
-    be right.
+    **Cards are read from the section, not from `CardRepo`.** The only thing the
+    rule needs is which subject a card depicts, and `CardStuff` holds it -- read
+    through `Card.from_row`, the same parser `CardRepo` uses, so the two cannot
+    disagree about what the game contains. Going through the repository instead
+    would invert the dependency: `CardRepo` takes its names from here like every
+    other repository, and a card of a resource type is named after an *item*, so
+    asking it for the card list is the cycle this arrangement exists to avoid.
+    Measured before it did: `SpecificItemRepo -> CardRepo -> SpecificItemRepo`.
+
+    Names are resolved in two passes because a card is named after something
+    else: everything the game names directly goes in first, and the cards are
+    named from that.
     """
 
     sections = ()
     category = "Misc"
     ts_keyed = True
 
-    #: The four are fetched in `build` rather than declared as dependencies, and
-    #: each is skipped where its version has no section for it. A declared
-    #: dependency is resolved before `build` runs and cannot be skipped, so
-    #: naming *anything* on 1.00 would fail on the card table that build does
-    #: not ship. It is the rule `ShippedNames` already applies one level along:
-    #: the absence belongs to the version, not to the repository that asked.
-    #:
-    #: The loader still detects a cycle, which is how the `CardRepo` one was
-    #: found, so nothing is given up by not declaring them.
+    #: The three are fetched in `build` rather than declared, and each is
+    #: skipped where its version has no section for it. A declared dependency is
+    #: resolved before `build` runs and cannot be skipped, so naming anything on
+    #: a build predating one of these tables would fail on the table rather than
+    #: leaving those names missing, which is what is true. The loader still
+    #: reports a cycle, so nothing is given up by not declaring them.
 
     def build(self) -> None:
         loader = Loader.for_version(self.version)
-        self._cards = dict(self._rows(loader, CardRepo))
-        overrides = display_names()
+        self._types: dict[str, str] = {}
         for internal_name, detail in self._rows(loader, ItemDetailRepo):
-            shipped = str(detail.display_name or "")
-            named, how = self._item(internal_name, shipped)
-            instead = overrides.get(internal_name)
-            if instead:
-                named, how = instead, DecidedBy.OVERRIDE
-            self._record(NameSource.ITEM, internal_name, named, how)
+            # A card's row is added once, by `_name_the_cards`. The item table
+            # calls every one of them `DONTFILL`, so recording that first would
+            # be a duplicate key holding the placeholder the second pass exists
+            # to replace.
+            if internal_name.startswith(CARD_PREFIX):
+                continue
+            self._record(
+                NameSource.ITEM,
+                internal_name,
+                str(detail.display_name or ""),
+                DecidedBy.GAME,
+            )
         for internal_name, monster in self._rows(loader, MonsterRepo):
+            self._types[internal_name] = str(monster.type or "")
             self._record(
                 NameSource.MONSTER, internal_name, str(monster.name), DecidedBy.GAME
             )
@@ -80,26 +104,57 @@ class DisplayNameRepo(Repository[DisplayName]):
             self._record(
                 NameSource.NPC, str(npc.internal_name), str(name), DecidedBy.GAME
             )
+        self._name_the_cards()
+
+    def _name_the_cards(self) -> None:
+        """A card is *of* something, and takes that thing's name plus ` Card`.
+
+        Recorded twice, under the card's own id and under the item id the game
+        drops -- `A0` and `CardsA0` are the same card asked for by the two
+        halves of the game that mention it, and a caller should not have to know
+        which half it is holding.
+        """
+        for card in self._cards():
+            kind = self._types.get(card.monster, "")
+            source = (
+                NameSource.ITEM if kind in RESOURCE_TYPES else NameSource.MONSTER
+            )
+            subject = self.resolved(source, card.monster)
+            if not subject or is_placeholder(subject):
+                continue
+            named = f"{subject} Card"
+            self._record(NameSource.CARD, card.id, named, DecidedBy.CARD)
+            self._record(
+                NameSource.ITEM, f"{CARD_PREFIX}{card.id}", named, DecidedBy.CARD
+            )
+
+    def _cards(self) -> list[Card]:
+        """Every real card in `CardStuff`, or nothing where a build has none.
+
+        Each set is padded to a fixed length with rows reading `Blank A0 10`,
+        which carry a real card's id -- so padding is recognised by its subject,
+        the way `CardRepo` recognises it, and not by the id.
+        """
+        try:
+            groups = self.version.section(CARD_SECTION)
+        except SectionNotFound:
+            return []
+        found: list[Card] = []
+        for group in groups:
+            for row in group:
+                try:
+                    card = Card.from_row(row)
+                except (ValueError, IndexError):
+                    continue
+                if not is_placeholder(card.monster):
+                    found.append(card)
+        return found
 
     def _rows(self, loader: Loader, repo_cls: type[Repository[Any]]) -> list[Any]:
         """One source repository's rows, or nothing where this build lacks it."""
         if not repo_cls(self.version).sections_present():
             return []
         return list(loader.get(repo_cls).items())
-
-    def _item(self, internal_name: str, shipped: str) -> tuple[str, DecidedBy]:
-        """An item's name, and the card's own where the table has none.
-
-        Only a card is looked up, and only where the table says `DONTFILL`: an
-        item the game did name keeps that name even if some card happens to
-        share its id.
-        """
-        if shipped != UNWRITTEN or not internal_name.startswith(CARD_PREFIX):
-            return shipped, DecidedBy.GAME
-        card = self._cards.get(internal_name.removeprefix(CARD_PREFIX))
-        if card is None or not card.display_name:
-            return shipped, DecidedBy.GAME
-        return str(card.display_name), DecidedBy.CARD
 
     def _record(
         self, source: NameSource, internal_name: str, named: str, how: DecidedBy
@@ -117,11 +172,18 @@ class DisplayNameRepo(Repository[DisplayName]):
         )
 
     def resolved(self, source: NameSource, key: str) -> str | None:
-        """The name to print for one id, or None where nothing names it.
+        """The name the game gives one id, or None where it names it nothing.
 
         None rather than the id: a row nothing names is a fact worth seeing, and
         handing the id back would hide it behind something that reads like an
         answer.
         """
         row = self.get(f"{source.value}:{key}")
-        return row.display_name if row is not None else None
+        if row is None or row.display_name == UNWRITTEN:
+            return None
+        return row.display_name
+
+    def count(self, source: NameSource) -> int:
+        """How many ids that namespace can name. For reports."""
+        prefix = f"{source.value}:"
+        return sum(1 for key, _ in self.items() if key.startswith(prefix))

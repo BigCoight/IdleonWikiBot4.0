@@ -63,7 +63,8 @@ from idleonwikibot.core.naming.verdicts import (
     words,
 )
 from idleonwikibot.core.save.evidence import Corpus
-from idleonwikibot.repos.names import ShippedNames
+from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.overrides import PROPOSED, SaveIndex, save_indexes
 from idleonwikibot.repos.version import Version
 
@@ -368,7 +369,7 @@ def _aligned_names(
     if known is None:
         return {}
     found: dict[Slot, list[Route]] = {}
-    shipped = ShippedNames.for_version(known)
+    shipped = Loader.for_version(known).get(DisplayNameRepo)
     for alignment in find_alignments(tree):
         try:
             rows = known.section(alignment.table)

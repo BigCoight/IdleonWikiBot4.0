@@ -16,14 +16,14 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-from idleonwikibot.models.enums.drop_kind import CARD_PREFIX
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
-from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import load, placeholder_names
+from idleonwikibot.repos.overrides import load, placeholder_names, wiki_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.version import Version
 
@@ -89,42 +89,40 @@ class Source:
         built: T = self.loader.get(repo_class)
         return built
 
-    def item_name(self, internal: str) -> str:
-        """The name a reader knows an item by, from the name the game uses.
+    def named(self, source: NameSource, internal: str) -> str:
+        """What the wiki calls one id: the game's name, then the wiki's change.
+
+        **This is where a wiki decision is applied and the only place it is.**
+        `DisplayNameRepo` says what the game calls a thing, and the exported
+        data keeps saying that. A wiki has one page per title and the game does
+        not care -- it ships `Goldfish` for the fish you keep and for the dungeon
+        copy -- so `overrides/tables/item_tables.toml` renames the copy here, on
+        the way out.
 
         Returns:
-            The internal name unchanged where no item has it. That is a real
-            reference a person can look up, and it is visible as wrong on the
-            page, which an invented display name would not be.
+            The id unchanged where nothing names it. That is a real reference a
+            person can look up, and it is visible as wrong on the page, which an
+            invented name would not be.
         """
-        found = self.repo(ItemRepo).get(internal)
-        if found is None:
+        instead = wiki_names().get(f"{source.value}:{internal}")
+        if instead:
+            return instead
+        found = self.repo(DisplayNameRepo).resolved(source, internal)
+        if not found or found.strip().lower() in placeholder_names():
             return internal
-        shown = str(found.display_name or found.internal_name)
-        if shown.strip().lower() in placeholder_names():
-            # Every one of the 278 cards is `DONTFILL` here. The card's own row
-            # holds the name, and :meth:`card_name` hands back the id for
-            # anything that is not a card -- so this costs nothing to ask.
-            return self.card_name(internal)
-        return shown
+        return found
+
+    def item_name(self, internal: str) -> str:
+        """The name a reader knows an item by. A card's id works here too."""
+        return self.named(NameSource.ITEM, internal)
 
     def card_name(self, internal: str) -> str:
         """The name a reader knows a card by, from the item id the game drops.
 
-        **The item table does not hold it.** Every one of the 278 cards is
-        called `DONTFILL` there, which is the developer's placeholder, and the
-        name is on the card's own row -- keyed by the id with `Cards` taken off,
-        so `CardsZ27` is `Z27` is `Verminous Card`.
-
-        Returns:
-            The id unchanged where no card has it, for the reason
-            :meth:`item_name` gives: a reference that can be looked up beats a
-            name nobody wrote down.
+        Takes the item id -- `CardsZ27` -- because that is what a drop table
+        holds. The resolver files a card under both that and its own `Z27`.
         """
-        found = self.repo(CardRepo).get(internal.removeprefix(CARD_PREFIX))
-        if found is None:
-            return internal
-        return str(found.display_name or internal)
+        return self.named(NameSource.ITEM, internal)
 
     def enemy_name(self, internal: str) -> str:
         """The name a reader knows a monster by, from the game's own id.
@@ -134,10 +132,9 @@ class Source:
             :meth:`item_name` does: a reference that can be looked up beats a
             name that cannot be wrong because nobody wrote it down.
         """
-        found = self.repo(EnemyRepo).get(internal)
-        if found is None:
+        if self.repo(EnemyRepo).get(internal) is None:
             return internal
-        return chest_name(internal, str(found.display_name or found.internal_name))
+        return chest_name(internal, self.named(NameSource.MONSTER, internal))
 
     def has_card(self, internal: str) -> bool:
         """Whether anything drops a card for this monster or resource.

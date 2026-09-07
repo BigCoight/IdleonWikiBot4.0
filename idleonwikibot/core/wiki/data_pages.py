@@ -75,9 +75,6 @@ NOT_FOR_SALE = 9999
 #: they resolve to is a placeholder shared across the block.
 PLACEHOLDER_IDS = ("GemP", "GemQ", "Pdaily")
 
-#: The game's word for an item row nobody has written yet. 278 carry it.
-UNWRITTEN = "DONTFILL"
-
 #: What the gem shop writes where a purchase has no limit. Not a count: the
 #: 31 rows carrying it are the card packs, the arcade balls, the obol stacks
 #: and Cosmic Candy, none of which stops after a hundred thousand.
@@ -410,8 +407,10 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     ends the SQL string early: `Section='Dailies N' Resets'`. The same reason
     `nameKey` exists, and the same fix.
     """
-    items = source.repo(ItemRepo)
-    named = {key: str(item.display_name) for key, item in items.items()}
+    # Asked of the renderer rather than read off the row: what the wiki calls a
+    # thing is the renderer's answer, and a page taking the repository's instead
+    # would print the game's name beside another page printing the wiki's.
+    named = {key: source.item_name(key) for key, _ in source.repo(ItemRepo).items()}
     rows: list[dict[str, Any]] = []
     order = 0
     for key, one in source.repo(GemShopRepo).items():
@@ -456,12 +455,13 @@ def _item_named(named: dict[str, str], item: str) -> str:
     it.
 
     Returns empty where there is no name, which is a page's cue to fall back to
-    the purchase's own.
+    the purchase's own. The renderer hands back the id where nothing names a
+    row, so that is what "no name" looks like here.
     """
     if item.startswith(PLACEHOLDER_IDS):
         return ""
     name = named.get(item, "")
-    return "" if name == UNWRITTEN else name
+    return "" if name in ("", item) else name
 
 
 def _whole(number: object) -> object:

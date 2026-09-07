@@ -115,38 +115,48 @@ EXP = "Experience"
 # monster the name "Ghost", and both an item and an NPC the name "Dog Bone";
 # a wiki page can only have one of each. The parenthesised form is the name the
 # wiki already uses, which is the evidence for both entries.
-[name_conflicts]
-Ghost = "Ghost (Event)"
-"Dog Bone" = "Dog Bone (NPC)"
-
-# One item's display name, by its internal name, where the game gives two items
-# the same one and the wiki can only have one page under a title.
+# WHAT THE WIKI CALLS A THING, where that is not what the game calls it.
 #
-# `name_conflicts` above cannot serve this: it is keyed by the name, so both
-# halves of a pair map to the same replacement. Here the key is the item.
+# Read by the renderer, never by a repository. `DisplayNameRepo` publishes the
+# game's own answer and the exported data keeps saying it; a wiki has one page
+# per title and the game does not care, so the disambiguation is applied on the
+# way out. Nothing has to be reconciled because nothing disagrees: the two
+# layers are answering different questions.
 #
-# Measured on 1.21: ten names are shared by twenty Slab items, and every one is
-# below. Re-take it if the game adds more.
-[display_names]
+# KEYED THE WAY THE RESOLVER KEYS A ROW -- `namespace:id`. The namespace is
+# needed: 52 ids are in both the item and monster tables and mean different
+# things. Keying by the *name* instead is what the old `name_conflicts` did,
+# and it could not express any of this -- both halves of a colliding pair map
+# to one replacement, so renaming `Goldfish` renamed the real fish too, and
+# `Ghost = "Ghost (Event)"` renamed both monsters called Ghost rather than the
+# one that wanted it.
+[wiki_names]
 
 # Dungeon copies. The game ships a second row for the dungeon version of an
 # item, evaporating rather than kept, and gives it the same name -- so the Slab
-# lists Goldfish at position 49 and again at 1770, the second link pointing at
-# the wrong item. The plain name belongs to the one you can keep; the copy takes
-# the suffix.
-Fish1D = "Goldfish (Dungeon)"
-Fish3D = "Jellyfish (Dungeon)"
-PlatD = "Platinum Ore (Dungeon)"
-FoodHealth1d = "Nomwich (Dungeon)"
-DungEquipmentHats4 = "The Crow Perch (Dungeon)"
+# lists Goldfish at 49 and again at 1770, the second link pointing at the wrong
+# item. The plain name belongs to the one you can keep.
+"item:Fish1D" = "Goldfish (Dungeon)"
+"item:Fish3D" = "Jellyfish (Dungeon)"
+"item:PlatD" = "Platinum Ore (Dungeon)"
+"item:FoodHealth1d" = "Nomwich (Dungeon)"
+"item:DungEquipmentHats4" = "The Crow Perch (Dungeon)"
 
-# The sixth tier of dungeon fisticuffs, which the game shipped under the fifth
-# tier's name. `(Dungeon)` cannot separate these -- both tiers are dungeon
-# weapons. The numerals continue instead, because the power curve does: A-F run
-# 4 to 50 rising by two, unbroken across the E/F seam, so the ten read as one
-# run whose numbering was restarted by mistake.
-DungWeaponPunchF1 = "Eclectic Ordeal VI"
-DungWeaponPunchF2 = "Eclectic Ordeal VII"
-DungWeaponPunchF3 = "Eclectic Ordeal VIII"
-DungWeaponPunchF4 = "Eclectic Ordeal IX"
-DungWeaponPunchF5 = "Eclectic Ordeal X"
+# The sixth tier of dungeon fisticuffs, shipped under the fifth tier's name.
+# `(Dungeon)` cannot separate these -- both tiers are dungeon weapons. The
+# numerals continue instead, because the power curve does: A-F run 4 to 50
+# rising by two, unbroken across the E/F seam, so the ten read as one run whose
+# numbering was restarted by mistake.
+"item:DungWeaponPunchF1" = "Eclectic Ordeal VI"
+"item:DungWeaponPunchF2" = "Eclectic Ordeal VII"
+"item:DungWeaponPunchF3" = "Eclectic Ordeal VIII"
+"item:DungWeaponPunchF4" = "Eclectic Ordeal IX"
+"item:DungWeaponPunchF5" = "Eclectic Ordeal X"
+
+# Two monsters are called Ghost and an item is as well. The card is of the
+# event one, which is what the wiki published before this table existed.
+"item:CardsY0" = "Ghost (Event) Card"
+"card:Y0" = "Ghost (Event) Card"
+
+# An NPC and an item share the name. The NPC takes the suffix.
+"npc:Dog_Bone" = "Dog Bone (NPC)"

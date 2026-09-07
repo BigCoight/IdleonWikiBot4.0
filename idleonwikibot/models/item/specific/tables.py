@@ -17,8 +17,6 @@ from __future__ import annotations
 
 from idleonwikibot.repos.overrides import (
     card_sets,
-    display_names,
-    name_conflicts,
     obol_families,
     pouches,
     skill_names,
@@ -28,8 +26,6 @@ from idleonwikibot.repos.overrides import (
 
 __all__ = [
     "card_sets",
-    "display_names",
-    "name_conflicts",
     "obol_families",
     "pouches",
     "skill_names",

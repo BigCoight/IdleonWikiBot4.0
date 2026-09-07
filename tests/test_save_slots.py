@@ -580,7 +580,7 @@ class TestTheTableAnAlignmentTakesNamesFrom:
         from idleonwikibot.repos.names import NameSource
 
         class _Names:
-            def get(self, source: object, key: str) -> str | None:
+            def resolved(self, source: object, key: str) -> str | None:
                 return "Thread" if source is NameSource.ITEM and key == "x" else None
 
         name, said = aligned.spoken("x", _Names())  # type: ignore[arg-type]
@@ -594,7 +594,7 @@ class TestTheTableAnAlignmentTakesNamesFrom:
         from idleonwikibot.core.naming.subjects import aligned
 
         class _Both:
-            def get(self, source: object, key: str) -> str | None:
+            def resolved(self, source: object, key: str) -> str | None:
                 return "Copper Ore"
 
         name, said = aligned.spoken("Copper", _Both())  # type: ignore[arg-type]

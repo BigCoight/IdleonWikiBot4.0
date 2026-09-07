@@ -54,7 +54,8 @@ from typing import Any
 from idleonwikibot.core.extract.paired import Alignment
 from idleonwikibot.core.naming.verdicts import Route, Strength
 from idleonwikibot.core.save.evidence import Corpus
-from idleonwikibot.repos.names import NameSource, ShippedNames
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.names import NameSource
 
 #: What a shipped row is called, where anything is: the first column, which is
 #: the one the game draws on screen for every table this route reaches.
@@ -121,7 +122,7 @@ def readable(name: str) -> str:
     return " ".join(name.replace("_", " ").split())
 
 
-def spoken(name: str, names: ShippedNames | None) -> tuple[str, str]:
+def spoken(name: str, names: DisplayNameRepo | None) -> tuple[str, str]:
     """A row's first column as a person reads it, and how it got there.
 
     Most tables open with a name. Some open with an **internal id** --
@@ -142,7 +143,7 @@ def spoken(name: str, names: ShippedNames | None) -> tuple[str, str]:
     if names is None:
         return readable(name), ""
     found = {
-        source: names.get(source, name)
+        source: names.resolved(source, name)
         for source in (NameSource.ITEM, NameSource.MONSTER)
     }
     resolved = {source: text for source, text in found.items() if text}
