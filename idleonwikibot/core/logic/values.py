@@ -155,11 +155,25 @@ def _next_value(
     frozen: dict[str, int],
     taken: set[str],
 ) -> str | None:
-    """The most worthwhile value left, or ``None`` when there is none."""
+    """The most worthwhile value left, or ``None`` when there is none.
+
+    **Two values worth the same are separated by their own text, and that rule
+    belongs here.** :func:`_candidates` answers with a set, because what it
+    collects is every operand at every level and the same operand is reached
+    many ways over. A set has no order, and the order CPython does yield
+    depends on how its strings hash, which is seeded afresh in every process --
+    so an unordered scan keeping whichever equally-worthwhile candidate it met
+    first renders one rule two ways from one bundle. The archive stores the
+    deciphered logic as text, so the next comparison reports that as the game
+    changing it.
+
+    Sorted, the pick is a pure function of the rule: of two values a reader is
+    equally well served by, the one that sorts first takes the plain name.
+    """
     lines = _render(statements)
     text = "\n".join(lines)
     best: tuple[int, str] | None = None
-    for candidate in _candidates(lines):
+    for candidate in sorted(_candidates(lines)):
         count = _times(text, candidate)
         if count < _REPEATS:
             continue
@@ -215,6 +229,9 @@ def _candidates(lines: list[str]) -> set[str]:
     A line's leading keyword comes off first. `elif X == 1000:` carries an
     expression and the word that introduces it, and taking the word along
     would name something no other line can contain.
+
+    A set, because the same operand is reached many ways over and this is where
+    that is collapsed. **The caller puts them in an order**; there is none here.
     """
     found: set[str] = set()
     for line in lines:

@@ -1977,3 +1977,77 @@ says the filter was nearest and not an interpolating one.
 scale is a function both call rather than a step inside one. One command writes
 both trees, and a reader opening `images/` should not have to know which folder
 is the exception.
+
+## Derivation is a pure function, and nothing in the project said so
+
+**Re-deriving one bundle twice gives the same four artefacts, and there is now a
+standing test that says it.** Task 88 made every surface re-derive on demand and
+all of it rested on this; nothing stated it, so the same class of defect was
+found twice in two different passes -- once in the GIFs, traced to an unseeded
+`randrange`, and once in rule rendering -- and treated both times as belonging to
+the pass. Measured on 1.20d across ten hash seeds: `manifest.json`,
+`assets.json` and `data.json` are the same bytes at every seed and always were;
+`rules.json` came out two ways, five seeds each, differing in **exactly one rule
+of 1,497**.
+
+**A determinism test has to derive in two processes.** Python seeds its string
+hashing once per process, so the order a set yields is fixed for the life of one
+and differs between them -- which means two derivations inside a single pytest
+process agree whether the code is a function or not. Written the obvious way, the
+test that exists to catch this is green against it.
+
+**The order a set yields is not an order, and a pass choosing a best candidate
+breaks its ties on the candidate itself.** `logic/values.py:_candidates` collects
+every complete operand at every level and answers with a set, which is right --
+the same operand is reached many ways over and that is where it is collapsed.
+`_next_value` then scanned it keeping `saved > best`, so two equally-worthwhile
+values were separated by nothing but how their text happened to hash.
+`DungAction.SwitchActivated` holds two of exactly that shape, and `_value` and
+`_value2` swapped between runs. The archive stores deciphered logic as text, so a
+comparison reports that as the game having changed it -- the distortion
+re-derivation exists to remove, arriving from inside re-derivation.
+
+**The suspect both findings named was not the cause and is not a defect.**
+`simplify_hoists._repeated_reads` ends `sorted(found, key=len, reverse=True)`,
+which is not a total order. Its input is a list built from a dict built from a
+list, Python's sort is stable, and the whole chain is a function of the rendered
+text: ten seeds, one answer. Making that sort total would change which of two
+equal-length reads is hoisted first and move rendered text with nothing measured
+saying it is wrong, so it is left exactly as it is.
+
+## A cache entry appears whole or not at all
+
+**A run builds into a sibling of the entry and takes the entry's name by
+rename.** `generated/cache/rederived/<hash>.building-<pid>-<n>` becomes `<hash>`
+once it is complete and stamped; whatever is at the name is renamed aside first
+and removed afterwards, a file at a time. Two runs building one capture is the
+ordinary case and not a rare one -- the app's run lock is the app's alone, and a
+`changelog` typed in a terminal neither takes it nor is seen by it -- and built
+in place the entry is whichever file each run wrote last, which `complete` and
+`stale` both pass and nothing detects.
+
+**A lock is the worse fix and was not taken.** The second run would wait five
+minutes or refuse, and refusing is what the page offering the comparison exists
+not to do. A rename costs nothing at 124 MB, every run's work is whole whether or
+not it ends up at the name, and the loser's build is removed rather than mixed
+into the winner's.
+
+**Removing what is there before the rename is the tempting wrong answer.**
+`remove_entry` walks 124 MB one file at a time, and for the whole of that the
+name holds nothing -- so a reader arriving during it is told the build is not
+cached and starts its own 145 seconds, which is the wait the cache exists to
+remove.
+
+**Neither rename can be made atomic with the question in front of it**, so the
+swap retries for three seconds. Two things make it lose and both were seen:
+another run taking the name in the same instant, and -- on Windows, where a
+directory holding an open file cannot be renamed -- a reader part way through the
+entry being replaced. A build that cannot take the name after that says so and
+stays where it is, whole, under its own name.
+
+**An entry is named by a bundle's short hash, and nothing else in that tree is.**
+Twelve hex characters hold no dot, so a directory whose name has one belongs to a
+run rather than to the cache, and nothing serves, counts or prunes it. Nothing
+reclaims one either: the pid in the name may belong to a run still going and pids
+are reused, so `archive rederived` lists what is left and removing it is a
+person's call.
