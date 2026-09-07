@@ -37,6 +37,7 @@ from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
 from idleonwikibot.repos.item.trap_box_repo import TrapBoxRepo
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.overrides import display_names
 
 #: What the game calls a food that is golden. The two are the same ``typeGen``
 #: and differ only by this label.
@@ -156,9 +157,18 @@ class SpecificItemRepo(Repository[BaseItem]):
                     unhandled[kind.value] = unhandled.get(kind.value, 0) + 1
                     builder = BaseItem.from_definition
                 try:
-                    self.add(internal_name, builder(definition))
+                    made = builder(definition)
                 except ValueError as error:
                     self.version.problem(f"item {internal_name!r}: {error}")
+                    continue
+                # A display name the wiki has to change, applied HERE rather
+                # than in `ItemDetail`: the base layer holds what the game
+                # ships, and which of two items with one name keeps the plain
+                # title is the wiki's decision, not the game's.
+                instead = display_names().get(internal_name)
+                if instead:
+                    made = made.model_copy(update={"display_name": instead})
+                self.add(internal_name, made)
         for unclaimed, count in sorted(unhandled.items()):
             self.version.problem(
                 f"SpecificItemRepo: {count} item(s) of type {unclaimed!r} have no "

@@ -118,3 +118,22 @@ EXP = "Experience"
 [name_conflicts]
 Ghost = "Ghost (Event)"
 "Dog Bone" = "Dog Bone (NPC)"
+
+# One item's display name, by its internal name, where the game gives two items
+# the same one and the wiki can only have one page under a title.
+#
+# `name_conflicts` above cannot serve this: it is keyed by the name, so both
+# halves of a pair map to the same replacement. Here the key is the item.
+#
+# The three below are dungeon copies. The game ships a second row for the
+# dungeon version of an item, evaporating rather than kept, and gives it the
+# same name -- so the Slab lists Goldfish at position 49 and again at 1770, the
+# second link pointing at the wrong item. The plain name belongs to the one you
+# can keep; the copy takes the suffix.
+#
+# Measured on 1.21: exactly three items collide this way. Re-take it if the
+# game adds more.
+[display_names]
+Fish1D = "Goldfish (Dungeon)"
+Fish3D = "Jellyfish (Dungeon)"
+PlatD = "Platinum Ore (Dungeon)"

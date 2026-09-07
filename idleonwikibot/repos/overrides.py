@@ -1143,6 +1143,16 @@ def name_conflicts() -> dict[str, str]:
 
 
 @lru_cache(maxsize=1)
+def display_names() -> dict[str, str]:
+    """Internal name -> the display name to use instead.
+
+    For the case `name_conflicts` cannot reach: two items the game gives the
+    same name, where keying by the name would rename both.
+    """
+    return {str(k): str(v) for k, v in load("item_tables")["display_names"].items()}
+
+
+@lru_cache(maxsize=1)
 def worlds() -> tuple[str, ...]:
     """The worlds, in the order the map tables lay them out."""
     return tuple(str(name) for name in load("enemy_tables")["worlds"])
