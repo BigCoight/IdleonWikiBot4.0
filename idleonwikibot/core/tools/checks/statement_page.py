@@ -37,9 +37,6 @@ NOTE = " # "
 #: How many spaces one block is indented by, in every page this renders.
 INDENT = 4
 
-#: The loop variable the page uses when the body never mentions it.
-ANONYMOUS = "_"
-
 
 def strip_labels(text: str) -> str:
     """The page's own wording, with the reader's annotations taken back off."""

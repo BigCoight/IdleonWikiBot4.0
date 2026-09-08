@@ -45,7 +45,7 @@ class BonusGrant(Model):
         #: How this project decided a row states this bonus: which field it
         #: was read out of, the game's own key for it, whether a machine key or
         #: a written phrase reached it, and how far that is trusted. Every one
-        #: of them is a claim about our matching rather than about the game.
+        #: of them is a claim about this matching rather than about the game.
         hide = ("repository", "key", "path", "route", "confidence")
         #: **A name alone does not say which `Green Mushroom` this is** -- the
         #: monster, the card, or a companion named after one. Where the row

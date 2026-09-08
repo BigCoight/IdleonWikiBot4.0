@@ -240,9 +240,9 @@ def write_overrides(entries: dict[tuple[str, int], Entry], directory: Path) -> i
     that this run *can* name is still kept, because a person who wrote a name
     down knew more than a rule reference does.
 
-    Before this, a run replaced the file outright. Five hand-worked entries were
-    lost that way the first time it was run after they were added, silently,
-    which makes "edit freely" a trap rather than an invitation.
+    A run that replaced the file outright would lose every hand-worked entry
+    silently -- five of them on one regeneration -- which makes "edit freely" a
+    trap rather than an invitation.
 
     Returns:
         How many entries were written, across every file.

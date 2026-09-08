@@ -28,7 +28,8 @@ build and reading what came back:
 *Only in text the game shipped.* This project assembles text of its own and
 puts it in the same fields -- ``SpecificItemRepo.misc2`` holds
 ``[[Keychains#Misc 2 Rolling|Misc 2 Table]]`` from an override, and a published
-quest reward holds ``2x{{ItemDisplay|Gem}}``. Those brackets and braces are ours.
+quest reward holds ``2x{{ItemDisplay|Gem}}``. Those brackets and braces are this
+project's.
 Counted as marks they come to over fifteen hundred, more than the game's own
 ``}``, and filling one would rewrite a link into ``?``.
 

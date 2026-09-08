@@ -375,8 +375,8 @@ class Handler(BaseHTTPRequestHandler):
         than a remembered check: a page cannot grow a button the server will not
         answer.
 
-        No typed confirmation, and the reason is decision 153's own: typing a
-        label back is an act about *that capture*, and what is being asked here
+        No typed confirmation: typing a label back is an act about *a whole
+        capture*, and what is being asked here
         is already an act about one named thing with its evidence beside it. It
         writes one entry into a file under `overrides/`, which is in git and has
         a second copy; nothing here reaches `archive/`.

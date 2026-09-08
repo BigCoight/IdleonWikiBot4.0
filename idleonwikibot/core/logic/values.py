@@ -71,7 +71,7 @@ _LEVELS = (
     (" * ", " / ", " % "),
 )
 
-#: A standalone identifier in our own rendered text.
+#: A standalone identifier in this project's own rendered text.
 _NAMES = re.compile(r"(?<![\w.])([A-Za-z_]\w*)")
 
 #: The head of a path into one of the game's four containers. Unlike the read
@@ -98,7 +98,8 @@ _PLAIN_CALLS = frozenset(
      "str", "len", "randomFloat", "randomInt"}
 )
 
-#: A call in our own rendered text, which is a name followed by an open bracket.
+#: A call in this project's own rendered text: a name followed by an open
+#: bracket.
 _CALL = re.compile(r"(?<![\w.])([A-Za-z_]\w*)\(")
 
 #: A definition this pass has already written, so the next one goes under it.

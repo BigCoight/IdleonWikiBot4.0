@@ -1,6 +1,7 @@
 """One monster's page: what it is, where it stands, and what it drops.
 
-The infobox is three of our models read in a fixed order -- the monster's own
+The infobox is three of this project's models read in a fixed order -- the
+monster's own
 numbers, the map it is on, and the two neighbours a reader walks the world by --
 and the order is what the wiki's template expects rather than anything derived.
 

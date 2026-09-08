@@ -19,7 +19,7 @@ Four kinds of question, all about things nothing in the shipped data can name:
 * **Unnamed columns** -- a column of a section that is read but that nothing
   names, so the field reading it is called ``x1`` rather than something invented.
   Swept out of the models by :mod:`core.tools.reports.unnamed_columns`, and asked per column
-  of a section rather than per field of ours: the section name and the column
+  of a section rather than per field here: the section name and the column
   number are the game's own words, and the field name is not.
 * **Written questions** -- the one kind nothing sweeps. Some findings are not
   about a column of a table and are not about a slot of a save, and nothing in
@@ -33,7 +33,8 @@ The output, ``reports/questions-for-the-developer.md``, is for the person who wr
 the game and has never heard of this project. So it may use the game's own
 section names, index numbers, values and call-site counts -- and nothing else.
 No repository or module name, no file path under this project, no task or
-decision number, and no "we" doing project work. ``check_vocabulary`` is the
+decision number, and no first person doing project work. ``check_vocabulary``
+is the
 guard: it is run on the rendered text before anything is written, and the same
 check is pinned as a test, because this is the one rule the whole document
 exists to keep.
@@ -139,7 +140,8 @@ def render_public(
     Ten derived questions and the hand-written ones, and one rule that
     outranks all of them: the document must be readable
     by someone who has never seen this project. `check_vocabulary` refuses the
-    document rather than shipping one full of words only we use, which is why
+    document rather than shipping one full of words only this project uses,
+    which is why
     this raises rather than warns.
 
     Raises:
@@ -176,7 +178,7 @@ def render_internal(
     columns: list[SectionColumns],
     version: str,
 ) -> str:
-    """The same two questions, for us rather than for the game's developer.
+    """The same two questions, for this project rather than for the developer.
 
     Free to use this project's own vocabulary, and to say which repository each
     answer would unblock -- both of which would be noise in the document that

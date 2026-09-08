@@ -218,8 +218,8 @@ class Model(BaseModel):
     def __pydantic_init_subclass__(cls, **kwargs: Any) -> None:
         """Harvest column indices once the model is fully built.
 
-        Pydantic carries them on ``json_schema_extra``; we move them onto the class
-        and clear the entry so they do not leak into the generated JSON Schema,
+        Pydantic carries them on ``json_schema_extra``; they are moved onto the
+        class and the entry cleared, so they do not leak into the JSON Schema
         which the TypeScript emitter reads.
         """
         super().__pydantic_init_subclass__(**kwargs)

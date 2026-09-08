@@ -102,7 +102,8 @@ class Registry:
 
         Raises:
             ValueError: If the entry already carries the tag field. Overwriting it
-                would silently replace the game's own data with our bookkeeping.
+                would silently replace the game's own data with this project's
+                bookkeeping.
         """
         entry = to_json(value)
         if isinstance(entry, dict):

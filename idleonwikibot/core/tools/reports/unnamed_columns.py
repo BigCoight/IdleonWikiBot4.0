@@ -148,7 +148,7 @@ class UnnamedColumn:
 
     @property
     def address(self) -> str:
-        """The column in the game's own terms, with no name of ours in it.
+        """The column in the game's own terms, with no name of this project's in it.
 
         A row taking one value from a plain list has no column to number, so
         the address stops at the entry. "column 0" of a list of twelve numbers
@@ -353,8 +353,8 @@ def unnamed_columns(version: str, sections_root: Path) -> list[SectionColumns]:
     """Every unnamed column, grouped by the section it belongs to.
 
     Sample values come from the section as the game shipped it rather than from
-    the export, so what the developer reads is what they wrote -- no coercion of
-    ours between the two.
+    the export, so what the developer reads is what they wrote, with no
+    coercion of this project's between the two.
     """
     grouped: dict[tuple[str, int], UnnamedColumn] = {}
     order: list[tuple[str, int]] = []

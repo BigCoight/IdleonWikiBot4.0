@@ -388,8 +388,8 @@ def _shipped(version: ArchivedVersion, found: list[Sheet]) -> int:
 
     Counted per sprite id rather than across the whole catalogue, because most
     numbered sprites are scenery: the question the report has to answer is "of
-    the sheets belonging to the actors we can name at all, how many did we
-    name", and every other sprite would only pad the denominator.
+    the sheets belonging to the actors that can be named at all, how many are
+    named", and every other sprite would only pad the denominator.
     """
     rows = version.read(Artefact.DATA).get("Misc/AssetRepo", {})
     cut = {sheet.path for sheet in found}

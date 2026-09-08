@@ -549,11 +549,6 @@ def branches_of(definition: Definition, source: bytes) -> list[Branch]:
     return scan(definition, source).taken
 
 
-def unextractable_of(definition: Definition, source: bytes) -> list[Unextractable]:
-    """Every branch of one function that a guard keeps out of the corpus."""
-    return scan(definition, source).refused
-
-
 def returns_a_value(body: Node) -> bool:
     """Whether this function body computes an answer of its own.
 

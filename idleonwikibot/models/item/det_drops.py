@@ -29,7 +29,7 @@ class DetDrop(Model):
         match_on = "source"
         #: Whether the monster drops this itself or through a shared table. The
         #: distinction is why the chance is what it is and it belongs in the export;
-        #: on a patch note it is a fact about how we multiplied two numbers.
+        #: on a patch note it is a fact about how two numbers were multiplied.
         hide = ("route",)
 
     def render(self) -> str:

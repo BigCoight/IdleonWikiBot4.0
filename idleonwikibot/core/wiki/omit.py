@@ -1,4 +1,4 @@
-"""Which of the pages we write are not for the wiki.
+"""Which of the pages this project writes are not for the wiki.
 
 **Every page is written and only some are sent.** The export is what a person
 reads and diffs, so it holds a file for everything the game registers; this
@@ -9,16 +9,15 @@ case, not a fault.
 The rules are the game's own categories wherever it has one -- an ore is not a
 monster, a dungeon copy is not a thing a player owns -- and a hand-written list
 of names where it has none. **The list is the part that goes stale**: every kind
-this file has had to learn about since it was first written (companions, the
-spelunking cards, the nests, the newer events) arrived as a name nobody had
-typed yet, and a name is only ever added when something is found on the wiki
-that should not be.
+this file has learned about (companions, the spelunking cards, the nests, the
+newer events) arrives as a name nobody has typed yet, and a name is only ever
+added when something is found on the wiki that should not be.
 
 **Three of these are not the game's judgement but the wiki's.** A boss's page is
 maintained by hand, so nothing here writes one; a monster that stands on no map
 and sits in no walk order is not somewhere a player goes; and a thing whose page
-title is a class name rather than a page title is a fault in what we name, not a
-thing to publish.
+title is a class name rather than a page title is a fault in this project's
+naming, not a thing to publish.
 """
 
 from __future__ import annotations

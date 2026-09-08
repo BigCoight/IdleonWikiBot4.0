@@ -2224,3 +2224,31 @@ sentence is that the split follows what the file already groups.
 says `finders.SECTIONS`, never `from ... import SECTIONS`: a second binding is
 how a run points half of itself at a fixture tree and publishes a document about
 two builds at once.
+
+## A narrative marker is a register fault, and three kinds of it are not
+
+Sweeping the package for first person, past-tense discovery, decision numbers,
+task numbers and dates takes 148 first-person occurrences to 11 and 69
+past-tense ones to 6. What is left is not residue, and a later sweep that
+"finishes the job" would be making the code worse. Three kinds are exempt.
+
+**A word that names an identifier.** `ts_values.py` documents its tuples as
+`(theirs, ours)` because the field beside them is `only_ours`, `compare.py` and
+`prose_drift.py` take an argument called `ours`, and `talent_names.toml` keys its
+entries on `ours`. The prose is naming the code and has to spell it the way the
+code does.
+
+**A quotation.** `weekly_shop.py` quotes the developer's own note -- *"Do we get
+a literal item in our inventory"* -- and a quotation is evidence. Rewriting one
+is falsifying it.
+
+**A date on a measurement.** A number that will drift wants the day it was
+taken: how long a re-derivation runs, what the re-derivation cache held, when a
+recording was made. The standard forbids saying *when a decision was made*, which
+is a different thing, and `overrides/*.toml` keeps its dates outright.
+
+**The rule that decides the rest is the standard's own**: the rule that still
+binds stays and the story of how it was found goes. *"`intToWiki` filtered,
+which meant a field nobody had thought to list changing was invisible"* is
+history; *"a filter that drops hidden fields makes a change to a field nobody
+listed invisible"* is the same fact as a rule, and it is one sentence shorter.

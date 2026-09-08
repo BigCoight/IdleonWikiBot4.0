@@ -1,13 +1,13 @@
-"""Does our deciphered rule compute what the game's own function computes?
+"""Does a deciphered rule compute what the game's own function computes?
 
 The question this project has never been able to ask. Every check before it
 compares two readings of the bundle that both came from here -- the page against
 the rewriter, the rewriter against the parser -- so a mistake shared by both is
-invisible to all of them. This puts our reading on one side and **the game's own
+invisible to all of them. This puts one reading on one side and **the game's own
 compiled function** on the other, over the same real save.
 
-    ours   : core.tools.checks.oracle.Game    -- our rules, our evaluator, the real save
-    theirs : harness.run.ask      -- the game's own code, in Node, the same save
+    this project : core.tools.checks.oracle.Game -- these rules, this evaluator, the real save
+    the game     : harness.run.ask               -- the game's own code, in Node, the same save
 
 **A difference here is this project's.** Where neither side is this code, a
 difference is about the environment. Here one side is this project's reading of
@@ -17,7 +17,8 @@ explains it.
 Which is why the bar for comparing at all is high, and both sides have to clear
 it:
 
-- Our side must have invented nothing. `Game.answer` counts the reads it could
+- This project's side must have invented nothing. `Game.answer` counts the reads
+  it could
   not supply, and an answer resting on a random number is not a reading of
   anything.
 - The game's side must have invented nothing, thrown nothing, and read no cache
@@ -63,12 +64,12 @@ ORDER = (
 
 @dataclasses.dataclass
 class Report:
-    """How our rules did against the game's own functions."""
+    """How the deciphered rules stand against the game's own functions."""
 
     counted: collections.Counter[str] = dataclasses.field(
         default_factory=collections.Counter
     )
-    #: rule, arguments, the game's answer, ours.
+    #: rule, arguments, the game's answer, this project's.
     differing: list[tuple[str, tuple[Any, ...], Any, Any]] = dataclasses.field(
         default_factory=list
     )
@@ -105,8 +106,8 @@ def check(game: Game, source: bytes, world: environment.Environment) -> Report:
         for at, (function, key, arguments) in enumerate(questions)
     ]
     # Cold on both sides. The harness can warm its caches by running every
-    # call twice, and our evaluator cannot -- it answers a cache read with 0,
-    # which is what the game does cold. Warming one side and not the other made
+    # call twice, and this evaluator cannot -- it answers a cache read with 0,
+    # which is what the game does cold. Warming one side and not the other makes
     # `FishingToolkit.POW` differ 10 against 0 with nothing wrong in either.
     theirs = run.ask(source, world, calls, warm_up=False).by_name()
     rng = random.Random(20260829)

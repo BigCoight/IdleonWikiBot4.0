@@ -1,8 +1,8 @@
-"""How far the prose we hold has drifted from the prose the wiki has now.
+"""How far the prose this project holds has drifted from the wiki's prose now.
 
-Our copy was scraped once, years ago, into a cache. The wiki has kept moving, so
-**where the two differ the wiki's is right** -- ours is older by construction and
-there is no case where a copy of a page beats the page. That does not make the
+This project's copy was scraped once, years ago, into a cache. The wiki has kept
+moving, so **where the two differ the wiki's is right** -- the copy is older by
+construction and there is no case where a copy of a page beats the page. That does not make the
 difference uninteresting: a paragraph that changed is somebody's edit, and every
 one is reported rather than quietly taken.
 
@@ -10,8 +10,9 @@ one is reported rather than quietly taken.
 apart rather than counted as one number. A hundred paragraphs that differ only
 because the wiki renamed a template is one edit to the wiki and no news; one
 paragraph somebody rewrote is news. Two are worth stopping on either way:
-prose the wiki has and we do not, and prose we have and the wiki no longer does
--- taking the second means deleting somebody's sentence.
+prose the wiki has and this project does not, and prose this project has and
+the wiki no longer does -- taking the second means deleting somebody's
+sentence.
 
 **Blank is not one answer.** An empty note says somebody looked and had nothing
 to say; a single space says nobody has written one. Two blanks that disagree
@@ -34,7 +35,7 @@ INFOBOX = "notes"
 
 
 class Change(StrEnum):
-    """How one value on the wiki differs from the one we hold."""
+    """How one value on the wiki differs from the one this project holds."""
 
     SAME = "same"
     #: Neither side has any text, and they disagree about which blank it is.
@@ -45,9 +46,9 @@ class Change(StrEnum):
     TEMPLATE = "template"
     #: Somebody rewrote it.
     REWRITTEN = "rewritten"
-    #: The wiki has prose here and we have none.
+    #: The wiki has prose here and this project has none.
     ADDED = "added"
-    #: We have prose here and the wiki no longer does.
+    #: This project has prose here and the wiki no longer does.
     REMOVED = "removed"
     #: The page has no row for this quest at all, so it says nothing about it.
     NO_ROW = "no row"
@@ -64,7 +65,7 @@ class Difference:
     change: Change
     #: What the wiki says. The one that is kept.
     wiki: str
-    #: What we hold.
+    #: What this project holds.
     ours: str
 
     @property
@@ -104,7 +105,7 @@ class Report:
 
 
 def classify(wiki: str, ours: str) -> Change:
-    """How one value on the wiki differs from the one we hold.
+    """How one value on the wiki differs from the one this project holds.
 
     Args:
         wiki: What the page says now.
@@ -146,8 +147,8 @@ def differences_for(read: Read, ours_notes: str, ours_quests: dict[str, str]) ->
 
     Args:
         read: What came back for the page. A page that was not read produces
-            nothing: there is no difference between our prose and a page that
-            does not exist yet.
+            nothing: there is no difference between this project's prose and a
+            page that does not exist yet.
         ours_notes: The paragraph this project holds for it.
         ours_quests: The note this project holds for each quest the game gives
             this page, by quest name, already rendered -- so a quest nobody has

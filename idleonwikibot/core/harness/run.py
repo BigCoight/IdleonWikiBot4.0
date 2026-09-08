@@ -41,10 +41,6 @@ RUNNER = Path(__file__).resolve().parent / "runner.js"
 #: every call after that is fast; a minute means something is looping.
 TIMEOUT = 300.0
 
-#: The object the game hangs its `Engine` instance on. Found the same way the
-#: receivers are -- see :func:`_engine_holder`.
-ENGINE = "engine"
-
 
 class NoRuntime(Exception):
     """Node is not installed, so the game's code cannot be run."""
@@ -210,7 +206,7 @@ def _invoke(job: dict[str, Any], source: bytes) -> Run:
         job["bundle"] = str(bundle)
         path = Path(scratch) / "job.json"
         path.write_text(json.dumps(job), encoding="utf-8")
-        finished = subprocess.run(  # noqa: S603 -- our own runner, our own job file
+        finished = subprocess.run(  # noqa: S603 -- this project's runner and job file
             [node(), str(RUNNER), str(path)],
             capture_output=True,
             timeout=TIMEOUT,

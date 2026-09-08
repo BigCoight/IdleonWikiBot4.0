@@ -21,9 +21,8 @@ Idleon Efficiency and nothing to a ``*Repo.ts``.
 
 **The index must not be a literal, and both reads must be in one expression.**
 Loosened to "within 300 bytes, any index" the route finds 51 pairings, and among
-them ``save.Research[1]`` against ``Research[1]`` -- which is decision 76's exact
-failure, the shipped namesake naming the player's slots, measured putting wrong
-labels on 13 slots in 14. Two arrays read at ``[0]`` near each other is
+them ``save.Research[1]`` against ``Research[1]`` -- the shipped namesake
+naming the player's slots, measured putting wrong labels on 13 slots in 14. Two arrays read at ``[0]`` near each other is
 proximity, and proximity is the size coincidence in another costume. Tightened,
 the route finds **28 alignments over 390 sites and every false positive a reader
 can name disappears** -- ``Research[1]``, ``Breeding`` against ``PetStats[1]``,
@@ -35,8 +34,8 @@ route pairs the engine's scratch state with whatever is drawn beside it:
 thing being labelled, and it comes out "aligned" to four unrelated tables at
 once.
 
-**This does not weaken decision 76.** 76 refuses a name taken because the names
-match; nothing here reads a name at all. Two of the strongest alignments share no
+**A shared name is still not evidence.** A name taken because two names match
+is refused everywhere in this project; nothing here reads a name at all. Two of the strongest alignments share no
 name -- ``save.AnvilPA`` with ``AnvilProductionInfo``, ``save.MapBon`` with
 ``MapAFKtarget`` -- and a pairing that matched by name and never by a shared
 index expression is not found here.
@@ -146,7 +145,7 @@ def find_alignments(tree: Tree) -> list[Alignment]:
             continue
         if shape_of(index) is Shape.LITERAL:
             # Two arrays read at `[0]` near each other are near each other.
-            # This is where decision 76's failure enters, and where it leaves.
+            # This is where the shipped namesake's confusion would enter.
             continue
         spelled = text_of(peel(index))
         container = attribute_of(base)

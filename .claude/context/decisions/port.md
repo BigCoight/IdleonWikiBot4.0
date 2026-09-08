@@ -447,3 +447,20 @@ decisions of its own. The numbers are the architect's to assign at the sweep.*
   so every companion's second bonus went unread. Nothing in the deciphered logic
   reads the section, so the two new names come from what the columns hold: a
   second sentence beside the first, and a second number beside the first.
+
+## Two things the fork's changelog did, kept out of the code that replaced them
+
+Both were written down only in a 4.0 docstring, as the story of what 3.0 did.
+The rule each argues for stays in the code; the observation about the fork is
+here.
+
+**`intToWiki` filtered.** 3.0's changelog dropped a hidden field rather than
+counting it, so a change to a field nobody had thought to list was invisible.
+4.0's `Meta.hide` counts instead -- `diff.presentation` states the rule, and a
+changelog that can hide a change is not a changelog.
+
+**The `Drop: Drop: []` unwrap was written by hand.** 3.0 carried a comment
+removing that one iteration, on a model with a single field holding a list.
+4.0 states it over the *lines* rather than over the models, because by the time
+a wrapper is drawn its other fields may have gone for reasons the model cannot
+see -- see `diff.changelog._collapsed`.

@@ -41,7 +41,8 @@ from idleonwikibot.core.tools.scenes import map_diff
 
 #: What produced the artefacts a report compared. Printed in every header,
 #: because the two answer different questions: at-the-time is "what changed
-#: between these builds as we saw them", re-derived is "what changed in the
+#: between these builds as this project saw them", re-derived is "what changed
+#: in the
 #: game". A reader who cannot tell which they hold reads this project's own model
 #: changes as the game's.
 AT_THE_TIME = "at-the-time artefacts, as each capture recorded them"

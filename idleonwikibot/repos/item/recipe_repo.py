@@ -38,7 +38,7 @@ class RecipeRepo(Repository[Recipe]):
 
         # Expansion is a second pass because a recipe's ingredients are very
         # often other recipes, and a recipe declared in tab 1 can be made of one
-        # declared in tab 5. Expanding as we go would read half-built rows.
+        # declared in tab 5. Expanding in one pass would read half-built rows.
         for _, recipe in self.items():
             self._expand(recipe, ())
 

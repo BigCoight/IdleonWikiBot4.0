@@ -1,9 +1,9 @@
 """What to call a build, worked out rather than typed.
 
-Every capture used to be named by hand -- ``update --label 1.20`` -- and the
-help text said it had to be, because *"the game reads its version from the
-server, so nothing in the bundle supplies one"*. **That was false and this
-module is the measurement that disproved it.**
+**A build names itself, and this module is the measurement that says so.** The
+tempting answer is that it cannot -- *"the game reads its version from the
+server, so nothing in the bundle supplies one"* -- and a capture is then named by
+hand, ``update --label 1.20``.
 
 `RANDOlist` carries the release banner and the banner names the version:
 `Summer_Event_v1.19`. Measured across the whole archive:
@@ -18,7 +18,7 @@ two rows matching the pattern, so the single answer is never a coin toss.
 every capture rather than only for a recovered build, where it is the only
 evidence a filename can be checked against.
 
-## What the bundle cannot tell us, and what follows from that
+## What the bundle does not state, and what follows from that
 
 **The hotfix letter.** `1.20b`'s bundle states `1.20`, exactly as `1.20`'s does,
 and it is right to -- `1.20b` *is* 1.20 plus a hotfix, and the letter is a human

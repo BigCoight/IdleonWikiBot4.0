@@ -35,10 +35,9 @@ class CardRepo(Repository[Card]):
     already carried by the first letter of its id -- ``A0`` is the first card of
     set A -- so the sets are flattened and the id kept as the key.
 
-    **This is where a card's name is worked out**. It used to sit
-    in `SpecificItemRepo`, which is one of three places that want it: the item
-    export, the card export, and `AssetRepo`'s family route, which reaches a card
-    through `2CardsA7.png`. A rule with this many exceptions -- crystals, ore
+    **This is where a card's name is worked out**, and three places want it:
+    the item export through `SpecificItemRepo`, the card export, and
+    `AssetRepo`'s family route, which reaches a card through `2CardsA7.png`. A rule with this many exceptions -- crystals, ore
     collisions, the two Ghosts -- computed in one place and read in the other two
     is the only arrangement where they cannot disagree.
     """

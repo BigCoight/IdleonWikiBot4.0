@@ -105,7 +105,7 @@ INIT = "init"
 #: Leading, because a call carries more than its value. ``growTo`` is written
 #: ``growTo(2, 2, .3, t.linear)``: two factors, then how long the change takes
 #: and how it eases, neither of which is a size. Requiring every argument to be
-#: a number found none of the 63.
+#: a number finds none of the 63.
 ARRANGING: dict[str, int] = {
     "setX": 1,
     "setY": 1,
@@ -124,8 +124,8 @@ ARRANGING: dict[str, int] = {
 #: returns the numbers to record or ``None`` to refuse the call outright.
 #:
 #: **No ``setZIndex`` in the game takes a number.** All 13 are
-#: ``<some actor>.getZIndex() + 1``, so requiring a number found none of them
-#: and the field was set on nothing. Nine name an actor: three name one of the
+#: ``<some actor>.getZIndex() + 1``, so requiring a number finds none of them
+#: and leaves the field set on nothing. Nine name an actor: three name one of the
 #: same map by its own number, which is an order this can keep, and five name
 #: ``OriginPixelActor[0]``, which is the player -- who is not in the map file
 #: and not in a picture of it, so those are refused rather than guessed at.
@@ -183,13 +183,13 @@ PROTOTYPE = b"prototype"
 
 #: The attribute holding the map's terrain, and the slot of it the drawing
 #: reads. Slot 0 is written beside it and is not what names a picture.
+#:
+#: The ``Backgrounds`` actor turns that number into ``Plat<n>.png``. The game
+#: also ships a ``PlatE<n>`` for an event and a ``Plat144_<x>`` for one map with
+#: a variant, and neither is what a map is normally drawn on.
 PLATFORMS = '"Platforms"'
 PLATFORM_SLOT = 1
 
-#: What the ``Backgrounds`` actor makes of that number. The game also has a
-#: ``PlatE<n>`` for an event and a ``Plat144_<x>`` for one map with a variant,
-#: and neither is what a map is normally drawn on.
-PLATFORM_IMAGE = "Plat{number}.png"
 
 #: The actor type whose behaviour hangs a map's parallax picture, and the
 #: two lists it builds the map groups in. Its own sprite is two pixels
@@ -197,9 +197,6 @@ PLATFORM_IMAGE = "Plat{number}.png"
 STATIC_BACKGROUND = 81
 HOLDER = "_DummyList"
 GROUPS = "_AllMapsForAnimationX"
-
-#: What that behaviour makes of the group's position.
-BACKGROUND_IMAGE = "{number}bg.png"
 
 
 def find_scene_animations(tree: Tree) -> dict[int, dict[int, tuple[str, ...]]]:
@@ -705,10 +702,10 @@ def find_actor_growth(tree: Tree) -> dict[int, tuple[float, float]]:
         "Secretkeeper" != this._NPCname && this.actor.growTo(2, 2, .01, t.linear)
 
     That is the NPCs, and it is why they come out half size in a picture built
-    from the map file and the scene code alone. It was found by measurement
-    before it was found in the bundle: of thirteen actors located in five
-    screenshots not one was an NPC, and searching again at twice the size put
-    `Grasslands_Gary` at 5.4 error against 50.1.
+    from the map file and the scene code alone. The measurement says the same:
+    of thirteen actors located in five screenshots not one is an NPC, and
+    searching again at twice the size puts `Grasslands_Gary` at 5.4 error
+    against 50.1.
 
     **Only a behaviour that resizes itself exactly once is read.** Sixteen of the
     nineteen that grow themselves do it several times over -- `Scenery2` has
@@ -743,7 +740,7 @@ def _holds_by_default(node: Node) -> bool:
 
     The first holds for every NPC but one and is a property of the type. The
     second holds only for the portals a map asks to be flipped, and reading it
-    as the type's own turned **every** portal in the game back to front.
+    as the type's own turns **every** portal in the game back to front.
 
     So a guard that tests an instance's own value for **equality** is refused --
     it is per-instance state, and :func:`find_scene_creations` carries the value
@@ -802,8 +799,8 @@ class Event:
     had that event switched on at any given moment is not in the bundle and
     cannot be recovered from it -- and the archive's own date is no help, since
     it records when a build was *captured* rather than when it was live: 1.20a
-    and 1.20d were both taken on the same afternoon, minutes apart, and 1.20a
-    names an event whose deadline was two months earlier.
+    and 1.20d are both taken on the same afternoon, minutes apart, and 1.20a
+    names an event whose deadline is two months earlier.
 
     So the event a build names is treated as the event that build shows, which
     is a stated assumption rather than a measurement, and the page says which
@@ -1040,13 +1037,13 @@ def find_actor_animation_growth(
         D.contains("Wheelz Ticketz Event_cardo Chesto ...".split(" "),
                    "" + this.actor.getAnimation()) && this.actor.growTo(2, 2, .01)
 
-    That is `Scenery3`, and it is the reason a card on `GrasslandaTown` came out
-    at half the size of everything around it: the type is one of the sixteen
+    That is `Scenery3`, and without it a card on `GrasslandaTown` comes out at
+    half the size of everything around it: the type is one of the sixteen
     whose behaviour grows itself several ways, so :func:`find_actor_growth`
     refuses it -- rightly, because there is no single answer -- and the answer is
     per animation rather than per type.
 
-    **The map's own code already told us which animation each actor shows**, so
+    **The map's own code already says which animation each actor shows**, so
     the guard is one this can evaluate rather than state the game holds. Only
     two shapes are read, and between them they cover every case in the bundle: a
     membership test against a list written out as a literal, and an equality
@@ -1237,7 +1234,7 @@ def _arrange(
     elif method == "enableActorDrawing":
         # One actor in the game: an `init` that hides it and shows it again,
         # both times unconditionally. Where either arm is conditional this says
-        # nothing, because the hiding was kept as a candidate rather than
+        # nothing, because the hiding is kept as a candidate rather than
         # applied and there is nothing to take back.
         if sure:
             one.drawn, one.removed = True, ""
@@ -1573,9 +1570,8 @@ def _unconditional(node: Node) -> bool:
         if (..., createRecycledActor(getActorType(47), 3, 234, 2), ...,
             "On" == eventStatus() && 0 == CurrentMap) { ... }
 
-    Those portals run every time. Treating the whole ``if`` as a guard, which is
-    what this did first, refused them and left every map without a way out of
-    it.
+    Those portals run every time. Treating the whole ``if`` as a guard refuses
+    them and leaves every map without a way out of it.
 
     So the walk asks which child it came up through: the condition of an ``if``
     or a ternary, or the left of an ``&&``, is on the always-run side; the body,

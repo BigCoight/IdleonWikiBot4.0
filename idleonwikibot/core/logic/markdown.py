@@ -218,12 +218,11 @@ def write_all(
     default, so what lands in the export stays readable as text; see
     :func:`painted`.
 
-    The decipherer is required rather than defaulted. It used to fall back to
-    ``Decipherer(version)``, which reads whatever Steam has installed -- so a
-    caller naming an old version got the *new* build's rules written under the
-    old name, silently. Making it an argument means the bundle is always a
-    caller's decision, which is a structural fix rather than a check that has to
-    be remembered.
+    The decipherer is required rather than defaulted. Falling back to
+    ``Decipherer(version)`` reads whatever Steam has installed, so a caller
+    naming an old version gets the *new* build's rules written under the old
+    name, silently. As an argument the bundle is always a caller's decision,
+    which is structural rather than a check that has to be remembered.
 
     Returns:
         The paths written.

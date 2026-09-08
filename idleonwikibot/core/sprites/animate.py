@@ -232,8 +232,8 @@ def upscaled(images: list[Image.Image]) -> list[Image.Image]:
     discovering. **Their fade frames are not block-scaled** -- measured, every
     `Idle` and `Walking` frame of the 2024 set is solid in two-by-two blocks and
     every `Death` frame is not -- because the art they were composited over was
-    already at two. Ours dissolves in blocks. Nothing shipping today can
-    reproduce theirs, for the reason :data:`SCALE` gives.
+    already at two. This project's dissolves in blocks. Nothing shipping today
+    can reproduce theirs, for the reason :data:`SCALE` gives.
     """
     return [
         image.resize(
@@ -302,7 +302,7 @@ def _durations(count: int, name: str) -> list[int]:
     last frame of each animation -- the pause before the sprite restarts, which
     reads as a freeze in a looping GIF. Carrying them through would mean
     stripping that one value out, which is guessing at the format; a flat rate
-    says plainly that the timing here is ours.
+    says plainly that the timing here is this project's.
     """
     held = [DEFAULT_FRAME_MS] * count
     if name == DEATH and held:

@@ -2,7 +2,8 @@
 
 This is the file `wiki_pages.toml` is not: that one is hand-maintained and holds
 a cache somebody scraped once, and this one is written by a run against the live
-wiki. **The two are kept apart on purpose.** Reporting how far our copy has
+wiki. **The two are kept apart on purpose.** Reporting how far the cached copy
+has
 drifted needs both sides to still exist, and a scrape that overwrote the older
 copy could say what changed once and never again.
 

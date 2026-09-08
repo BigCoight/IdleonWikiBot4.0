@@ -126,7 +126,8 @@ def run_update(
         at_the_time: Compare the previous capture's artefacts as it recorded
             them, rather than re-deriving it with today's code. The new capture
             is always today's code, so a predecessor at an older format or
-            renderer otherwise has our own model and rendering changes counted
+            renderer otherwise has this project's own model and rendering
+            changes counted
             as the game's -- which is the ordinary case on patch day, because a
             release nearly always moved one of the two.
         progress: Called with each step as it starts.
@@ -239,7 +240,7 @@ def _compare(
     This is the one comparison nobody asks for a second time: it is written on
     patch day, published as that build's changelog and its wiki pages, and read
     as what the patch brought. A release that moved the format or the renderer
-    otherwise puts our own changes into it under the game's name.
+    otherwise puts this project's own changes into it under the game's name.
     """
     entries = archive.in_build_order()
     position = next(i for i, entry in enumerate(entries) if entry.label == label)

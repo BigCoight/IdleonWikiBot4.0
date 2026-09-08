@@ -31,10 +31,10 @@ The middle term is the one that hides. An actor is built from its type's sprite
 and takes the default animation's origin, and the ``setAnimation`` in the map's
 ``init`` changes the picture afterwards **without moving the actor** -- so
 leaving it out costs nothing whenever the default is what gets drawn, and is
-wrong by a whole sprite whenever it is not. It showed up as a residual that was
-constant per sprite once everything else was right: every actor of sprite 54 was
-out by (+26.5, +60), which is where ``Sewer``'s origin is, and every actor of
-sprite 359 by (+35.8, +25.2), which is ``BoxTrap``'s.
+wrong by a whole sprite whenever it is not. Left out, it reads as a residual
+constant per sprite once everything else is right: every actor of sprite 54 out
+by (+26.5, +60), which is where ``Sewer``'s origin is, and every actor of sprite
+359 by (+35.8, +25.2), which is ``BoxTrap``'s.
 
 The growth term is not fitted either: the engine's own ``createActor`` moves a
 scaled actor by ``(origin - centre) * (scale - 1)``, and its ``setOriginPoint``
@@ -45,8 +45,8 @@ the platforms, the trees -- and the map file does not mention it. The scene name
 it by number and the ``Backgrounds`` actor turns that into ``Plat13.png``. It is
 drawn **where that actor stands, in that actor's place in the draw order**, which
 is what puts it in front of the parallax sky and behind everything else. Every
-map places a ``Backgrounds``, and until this it was the one actor that came out
-blank.
+map places a ``Backgrounds``, and without this it is the one actor that comes
+out blank.
 
 **From the game's code, not the file, and counted separately.** *Which picture
 an actor shows.* An actor instance names an actor type and nothing else, so the
@@ -559,7 +559,7 @@ def _paste_background(canvas: Image.Image, resource: int, read: Source) -> bool:
     repeats it, and so does this.
 
     Where the tile is as large as the map, which is the common case, the loop
-    runs once and this is what it always was.
+    runs once and this is a single paste.
     """
     picture = _picture(f"assets/graphics/1x/background-{resource}-0.png", read)
     if picture is None:
@@ -715,26 +715,25 @@ def _corner(
     animation is shown hangs from that point by its own origin, grown about its
     own centre.**
 
-    Each part was measured. The engine's own ``createActor`` shifts a scaled
+    Each part is measured. The engine's own ``createActor`` shifts a scaled
     actor by ``(origin - centre) * (scale - 1)`` and its ``setOriginPoint``
     defines ``currOffset`` as ``origin - centre``, which together give the growth
-    term without any fitting. Applying only that left a residual that was
-    **constant per sprite** -- (+26.5, +60) for every actor of sprite 54 across
-    four different camera positions, (+35.8, +25.2) for sprite 359 -- and that
-    is the centre of each sprite's *default* frame: ``Sewer`` is 53 by 116 and
-    ``BoxTrap`` 70 by 50.
+    term without any fitting. That term alone leaves a residual **constant per
+    sprite** -- (+26.5, +60) for every actor of sprite 54 across four different
+    camera positions, (+35.8, +25.2) for sprite 359 -- and that is the centre of
+    each sprite's *default* frame: ``Sewer`` is 53 by 116 and ``BoxTrap`` 70 by
+    50.
 
     That is the engine keeping the actor where its type put it. An actor is
     built from its sprite's default animation, and the ``setAnimation`` in the
     map's ``init`` changes the picture afterwards **without moving the actor**.
 
-    **It is the centre and not the origin, which those two sprites could not
-    tell apart** -- both have their default animation's origin exactly at its
-    centre, so either reading fitted them and the wrong one was chosen. The NPCs
-    settled it: sprite 84's default is ``TP_Pete``, 41 by 33, with its origin at
-    (20, 33) -- the foot, 16.5 below the centre -- and every NPC was drawn 16 to
-    17 pixels into the ground until this used the centre. That 16.5 was also the
-    half-pixel of x error the earlier measurement reported and shrugged at.
+    **It is the centre and not the origin, which those two sprites cannot tell
+    apart** -- both have their default animation's origin exactly at its centre,
+    so either reading fits them. The NPCs separate the two: sprite 84's default
+    is ``TP_Pete``, 41 by 33, with its origin at (20, 33) -- the foot, 16.5
+    below the centre -- and reading the origin draws every NPC 16 to 17 pixels
+    into the ground. That 16.5 is the half-pixel of x error as well.
     """
     grow_x, grow_y = abs(actor.grown_x), abs(actor.grown_y)
     left = actor.placed_x + anchor[0] - animation.origin_x - (grow_x - 1) * width / 2
@@ -743,7 +742,7 @@ def _corner(
 
 
 def _describe(actor: Actor) -> str:
-    """What the map's code did to one actor, for the page."""
+    """What the map's code does to one actor, for the page."""
     one = actor.arrangement
     assert one is not None
     said = []
@@ -1336,8 +1335,7 @@ def _by_name(backgrounds: dict[int, int], version: str) -> dict[str, int]:
     the scene id**: `GrasslandaTown` is scene 3 and map 0, `ySnowaTown` is scene
     53 and map 100. `MapName` is that numbering, one name per position, so the
     translation is a lookup rather than a guess -- and keying by the scene id
-    instead silently draws the desert sky over the snow, which is what it did
-    before this said so.
+    instead silently draws the desert sky over the snow.
 
     Returns:
         Empty where `MapName` has not been extracted for this build. The sky is

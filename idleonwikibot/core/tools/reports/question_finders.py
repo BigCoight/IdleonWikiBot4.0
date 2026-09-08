@@ -59,8 +59,8 @@ EXPORTED = paths.EXPORTED_ROOT
 SAVE_SLOT = re.compile(r"save\.(\w+)\[(\d+)\]")
 
 #: One row of `reports/unknown-indexes.md`'s table -- itself generated text, so
-#: reading it back with a pattern is the regex-over-our-own-output the coding
-#: standard allows.
+#: reading it back with a pattern is the regex over this project's own output
+#: that the coding standard allows.
 #:
 #: Deliberately unanchored at the end. A column added after the hit count would
 #: make a pattern that insisted the row ended there read *no* rows and report the
@@ -301,8 +301,8 @@ def unreached_rows(version: str, sections: set[str] | None = None) -> list[Unrea
     nothing reads and nothing names number **1,482** on build `1.20d`; the ones
     that also cannot name themselves number **68**. The difference is entries
     full of words, and one of those is unfinished work here rather than a
-    question for anyone else -- the values say what the entry is, and nobody had
-    yet written it down.
+    question for anyone else -- the values say what the entry is, and nothing
+    has written it down yet.
 
     Args:
         version: Extracted build to read the sections of.
@@ -343,7 +343,7 @@ class UnnamedRow:
     Grouped by the section the id was read from, never by the repository that
     read it: the public document must be readable by someone who has never seen
     this project, and a table name is the game's own where a repository name is
-    ours.
+    this project's.
     """
 
     namespace: str
