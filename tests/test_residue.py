@@ -69,6 +69,28 @@ def rules(real_decipherer: Decipherer) -> dict[str, str]:
     return rules_of(real_decipherer)
 
 
+def _is_whole(name: str) -> bool:
+    """Whether a rule is a whole function rather than one arm of a dispatch.
+
+    A rule is keyed ``function.key``, and task 115 files a function with no
+    dispatch in it under its own name twice. No branch key in the corpus equals
+    its own function's name, so the key says which kind a rule is and nothing
+    had to be saved to tell them apart.
+    """
+    function, _, key = name.partition(".")
+    return function == key
+
+
+def _whole(rules: dict[str, str]) -> dict[str, str]:
+    """The rules that are a whole function."""
+    return {name: body for name, body in rules.items() if _is_whole(name)}
+
+
+def _branches(rules: dict[str, str]) -> dict[str, str]:
+    """The rules that are one arm of a dispatch."""
+    return {name: body for name, body in rules.items() if not _is_whole(name)}
+
+
 class TestTheRealCorpus:
     """Against the installed build; skipped without the game.
 
@@ -136,39 +158,61 @@ class TestTheRealCorpus:
         # methods on values the formula computed -- an actor, a string, an array
         # -- which have no name to give them.
         #
-        # 5 rules on the last corpus before task 112, 22 on the one after, and
-        # every one of the 17 is that same excused shape rather than a new one.
-        # The receiver is the enclosing function's own parameter in 20 of the 22
-        # -- `AdjustImgInst(t, i)` calls `t.set_scaleX`, `GrowImgInstREAL(e, ...)`
-        # calls `e.get_width` on the image it was handed -- is assigned in the
-        # rule body in `createPolygon.MbsWireframe`, and in `mapToList.keys` is
-        # the `var i = []` the function declares before the branch this rule is.
+        # Branch rules only. The two kinds are counted apart because they grow
+        # for different reasons: this number moves when a dispatching function
+        # gains arms, and the whole-function one below moves when the corpus
+        # takes in another function. A single bound over both cannot say which
+        # happened, and reports the corpus growing as this category leaking.
+        #
+        # 5 rules on the last corpus before task 112 and 22 on the one after,
+        # unmoved by task 115's hundred whole functions. The receiver is the
+        # enclosing function's own parameter in 20 of the 22 -- `AdjustImgInst(t,
+        # i)` calls `t.set_scaleX`, `GrowImgInstREAL(e, ...)` calls `e.get_width`
+        # on the image it was handed -- is assigned in the rule body in
+        # `createPolygon.MbsWireframe`, and in `mapToList.keys` is the
+        # `var i = []` the function declares before the branch this rule is.
         # None is the thing the bound exists for: a receiver bound to nothing
         # anywhere, `c.getCurrentSceneName()` with no `c` in sight.
+        assert counts(residue_of(_branches(rules)))["engine-namespace"] <= 22
+
+    def test_a_whole_function_rule_leaks_no_more_of_them_than_its_six(
+        self, rules: dict[str, str]
+    ) -> None:
+        # 6 of the 100 whole functions carry one, and each receiver is either
+        # the function's own parameter -- `IsPointInPolygon(e, t)` splits both
+        # of the strings it was handed, `BinaryTXT(e)` reads `e.charAt`,
+        # `CreateDmgPixel(e, t, i)` asks the monster it was given for its
+        # position -- or a local the body assigns above the call:
+        # `CastAttackofID1`'s `g` and `r`, `linesofText`'s `n`.
         #
-        # 112 keyed `GrowImgInstREAL` on the parameter its branches test, which
-        # took it from 0 rules to 24 and 16 of those carry this; `mapToList` went
-        # from 0 to 1 the same way. So the bound is a count of drawing and engine
-        # helpers rather than of anything unread, and it moves.
-        assert counts(residue_of(rules))["engine-namespace"] <= 22
+        # A whole function keeps every parameter, since it spends none on a
+        # dispatch key, so this category is where a function that takes an actor
+        # and works on it lands. That is the shape, not a leak.
+        assert counts(residue_of(_whole(rules)))["engine-namespace"] <= 6
 
     def test_a_leaked_namespace_would_come_from_a_function_nobody_has_read(
         self, rules: dict[str, str]
     ) -> None:
-        # The count above cannot tell a seventeenth `GrowImgInstREAL` origin from
-        # a genuinely unnamed receiver in a function nobody has looked at, and
-        # the second is the one worth the morning after a game patch. So the
+        # Neither count above can tell a seventeenth `GrowImgInstREAL` origin
+        # from a genuinely unnamed receiver in a function nobody has looked at,
+        # and the second is the one worth the morning after a game patch. So the
         # functions are named: every one here has had each of its receivers read
         # and placed, and a new name failing this is the signal.
         pattern = PATTERNS["engine-namespace"]
         carrying = {name.partition(".")[0] for name, body in rules.items() if pattern.search(body)}
         assert carrying <= {
             "AdjustImgInst",
+            "BinaryTXT",
             "Breeding",
+            "CastAttackofID1",
+            "CreateDmgPixel",
             "DoActionOnActor",
+            "GiveItem",
             "GrowImgInstREAL",
+            "IsPointInPolygon",
             "Thingies",
             "createPolygon",
+            "linesofText",
             "mapToList",
         }
 
