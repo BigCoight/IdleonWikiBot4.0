@@ -459,6 +459,10 @@ def _arranged_payload(one: Any) -> dict[str, Any]:
             payload["orderFromCode"] = "back"
         elif arrangement.to_front:
             payload["orderFromCode"] = "front"
+        if arrangement.hue is not None:
+            payload["tintedFromCode"] = arrangement.hue
+        if arrangement.beside is not None:
+            payload["besideFromCode"] = list(arrangement.beside)
     grown = one.grown
     if grown != (one.scale_x, one.scale_y):
         payload["grownFromCode"] = list(grown)

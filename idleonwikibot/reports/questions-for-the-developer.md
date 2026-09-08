@@ -435,7 +435,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**5** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**6** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -476,3 +476,11 @@ Why this one is written out rather than found: the same shape as the GuildBonuse
 These four tables are stored the other way up from the rest: the table is a list of purposes and each purpose is a whole list of sentences, so `NinjaInfo[38]` is 35 bonuses and `NinjaInfo[38][0]` is one of their descriptions. Six of the twenty purposes that carry a substitution mark are identified from the rule that reads them -- `NinjaInfo[38]` is read by `VotingBonusz`, `NinjaInfo[41]` by `MeritocBonusz`, `Research[34]` by `KnowledgeBonusTOT`, `Spelunky[18]` by `BigFishCost`, `Spelunky[20]` by `LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses. The fourteen listed here are read by no rule anywhere in the game. Between them they hold 61 of the 151 marks in these four tables.
 
 Why this one is written out rather than found: an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking.
+
+### What takes the Clown off GrasslandaTown, given that nothing on the map does?
+
+*About `GrasslandaTown and zDesertaTown`.*
+
+`GrasslandaTown` places `NPCs 19` at (158, 280) and its own `init` gives it the picture `Clown`. Nothing anywhere in that map's code hides it, recycles it or asks a question about it -- it is set up and left alone -- and a screenshot of `GrasslandaTown` does not show it. `zDesertaTown` places the same picture as `NPCs 20`, its code says no more about that one than `GrasslandaTown`'s does about this one, and a screenshot of `zDesertaTown` does show it. So one of the two is taken away by something that is not the map, and the likeliest reading is that it stands in for the arcade until `zDesertaTown` is reached.
+
+Why this one is written out rather than found: the map's own code is the only thing that says what a map holds, and here it says the actor is there. Nothing in the shipped tables or in any map's code names it again, so there is no reader to ask.

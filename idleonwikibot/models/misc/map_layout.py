@@ -55,10 +55,18 @@ class PlacedActor(Model):
     #: Which call takes it out of the picture as the map loads. A player never
     #: sees these.
     removed_from_code: str = ""
-    #: Which call *might* take it out. 51 of the 55 removals sit inside a
+    #: Which call *might* take it out. 51 of the 54 removals sit inside a
     #: branch, so the game decides from state this cannot see, and the actor is
     #: drawn rather than guessed away.
     maybe_removed_from_code: str = ""
+    #: The degrees the code turns its colours by, for the 10 actors a map
+    #: recolours. Every filter a map applies is a hue rotation.
+    tinted_from_code: float | None = None
+    #: The instance the code draws it beside, and on which side -- ``[6, 1]`` is
+    #: *immediately in front of actor 6*. Three actors in the game, and it is
+    #: the only form the game states a depth in: the rest measure from the
+    #: player, who is not on the map.
+    beside_from_code: list[float] = []
 
     def render(self) -> str:
         drawn = self.animations[0] if self.animations else "no picture named"

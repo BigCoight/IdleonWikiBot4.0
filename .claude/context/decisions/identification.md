@@ -1346,8 +1346,97 @@ branches append here; the numbers are the architect's to assign at merge.
   removed them would be showing one account's view of the map and calling it the
   map.
 
+**What a map's ``init`` says that is neither a position nor a size.**
+Re-measured on 1.21: **1,496 calls on a literal ``getActor(n)`` across 161 map
+behaviours**, spread over **25 different calls** rather than the ten a scoping
+pass reported. Twelve are read. The other thirteen say nothing a still picture
+can show -- ``fadeTo`` and ``set_alpha`` are a change over time,
+``makeAlwaysSimulate`` is about what the engine keeps running, and ``getZIndex``,
+``getY`` and the rest ask rather than tell.
+- **A tint is applied, not just recorded.** All 10 filters an ``init`` applies
+  are ``setFilter([createHueFilter(<degrees>)])`` on one actor of their scene --
+  200, 120, 30, 168, 300, 232, 340, 165, 230, 170 -- so it is a hue rotation and
+  the arithmetic is exact. An actor a map recolours, drawn in its sprite's own
+  colour, is wrong the same way one drawn at half size is. A filter of any other
+  kind is refused rather than recorded as a rotation of nothing: the three
+  ``createBrightnessFilter`` calls are all outside ``init``.
+- **``setZIndex`` is a place in the order, never a number.** **All 13 calls take
+  a computed value**, which is why a reader requiring a number found none of them
+  and the field was set on nothing at all. Nine are
+  ``<some actor>.getZIndex() + 1``. **Three name an actor of the same map by its
+  own number** and are honoured as *draw me immediately in front of that one*;
+  **five name ``OriginPixelActor[0]``, which is the player**, and a map picture
+  has no player to measure from, so those are named on the page and not obeyed.
+  An actor whose neighbour is on another layer is also left alone: a layer is
+  drawn whole, so moving one actor between two would put it in front of or
+  behind everything on both, which is a bigger claim than the call makes.
+- **A hiding can be taken back, and one map takes one back.** ``init`` calls
+  ``enableActorDrawing`` 4 times on an actor it also hides. Three are the two
+  arms of one question -- ``0 == …`` hides and ``1 == …`` shows -- where the
+  hiding was already kept as a candidate rather than applied, so there is
+  nothing to take back. **One is unconditional both ways**, and until this was
+  read that actor was missing from its map. The calls are applied in the order
+  the handler makes them, so the later one wins exactly as it would when the
+  handler runs. That moves the actors a map takes out from 55 to **54**, of
+  which 51 are conditional and 3 outright.
+- **`moveToLayer` is read by nothing and is one actor.** The only two calls are
+  on one instance, and both hand it another actor's layer worked out as the game
+  runs. That actor is also the one whose depth is measured from its neighbour, so
+  honouring the ``setZIndex`` puts it where the ``moveToLayer`` was going to.
+
+**Where an actor stands, held against seven towns.**
+The rule is ``x + <centre of the sprite's default frame> - <the shown
+animation's origin> - (grow - 1) * <the shown frame's size> / 2``, and this is
+what re-measuring it against four towns it had never seen says.
+- **The camera is measured from the painted ground and nothing else is fitted.**
+  Two independent methods agree on all six cameras the first could find, and the
+  second finds the seventh: a grid of 324 patches of the screenshot searched in
+  the terrain picture, and the whole visible map area searched as one template.
+  **The mask has to travel with the terrain rather than with the patch** -- the
+  ground is transparent wherever the parallax sky shows through, and comparing
+  against a flattened terrain makes every patch that catches sky disagree, which
+  on `uAquaaTown`, whose ground is one strip across a tall map, is every patch
+  there is.
+- **31 of the 34 actors a template search found land within 2 pixels, 24 within
+  1**, with no per-shot constant removed at all: mean 1.0 in x and 0.5 in y once
+  the three below are set aside. Scored the way the earlier round scored -- one
+  constant per shot removed -- the rule is at **2.4 px mean** against 7.3 for the
+  next candidate, 11.9 for *origin, grown about the centre*, and 27.5 for the
+  bare corner.
+- **The three that miss are the two things a map picture must not follow.**
+  `GrasslandaTown`'s `Scenery 3` is out by 12.5 in x, and its ``init`` names two
+  animations for it -- ``AnvilG`` and ``Anvil`` -- so the screenshot shows the
+  other one and the gap is the difference between their origins.
+  `wLavaaTown`'s three `Scenery2` volcanoes are out by exactly 25 in y and match
+  at a score of 0.0, which is pixel-identical: ``_customEvent_Volcanos`` stops
+  each on a frame outside ``init``, and the plume in that frame is the same shape
+  25 pixels higher. **A picture drawn from ``init`` shows the map and a
+  screenshot shows a moment**; where those differ, the difference is the answer.
+- **A template search always returns its best offset, however bad**, and a town
+  repeats its scenery: ten copies of one tile on `xSpaceaaTown` all match the
+  same copy when the whole shot is searched, and seven `Scenery2` on `wLavaaTown`
+  match one at a score of 0.0. So each candidate rule is searched within a window
+  of where *that* rule puts the actor, and a rule is scored on the matches it
+  finds as well as on their spread.
+
+**There is no per-layer offset, and the residual that suggested one was not
+between layers.** The earlier round reported ``(19, -19)`` against
+``(29.5, 29.5)`` between "the `Scenery` and `Scenery2` layers of one shot".
+- **`Scenery`, `Scenery2` and `Scenery3` are actor types, not layers.** Across
+  the seven towns, **122 of the 125 actors are on layer 4** and the other 3 are
+  NPCs on layer 5; all three Scenery types share layer 4 everywhere. So that
+  residual was between two types on one layer and could never have been a
+  per-layer offset.
+- **Nothing is left for one to explain.** Under the rule above the absolute
+  residual is a pixel, before any constant is removed, so there is no room for a
+  19-to-29 pixel per-layer term. The earlier number was the corner rule's error
+  plus a terrain fit the same round called its least trustworthy.
+- The measurement does **not** span layers -- every one of the 34 matched actors
+  is on layer 4 -- so this says a per-layer offset of that size does not exist,
+  not that layers have been compared. Written down rather than fudged.
+
 **Every animation the game puts on an actor is named by a literal.**
-- All **351** ``getActor(...).setAnimation`` calls in the bundle take a string
+- All **352** ``getActor(...).setAnimation`` calls in the bundle take a string
   literal; none is handed a variable. So the route reaches every call of that
   shape, and an instance it leaves with nothing has nothing to find rather than
   something this cannot read. That is what makes the 48 unreached ``Scenery``

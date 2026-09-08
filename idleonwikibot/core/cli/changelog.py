@@ -1,7 +1,7 @@
-"""``changelog`` -- the four comparisons in one report, read out of the archive.
+"""``changelog`` -- the five comparisons in one report, read out of the archive.
 
-Where the four ``*-diff`` commands each read one artefact off disk, this reads two
-whole captures and runs all four against them, handling the case the standalone
+Where the ``*-diff`` commands each read one artefact off disk, this reads two
+whole captures and runs all five against them, handling the case the standalone
 commands cannot: a capture that never held what a comparison needs renders as
 "not comparable", never as "no changes".
 
@@ -46,6 +46,7 @@ from idleonwikibot.core.store.rederive import (
 )
 from idleonwikibot.core.store.report import (
     AT_THE_TIME,
+    MAP_PICTURES,
     REDERIVED,
     build_changelog,
     write_markdown,
@@ -55,7 +56,7 @@ from idleonwikibot.core.store.report import (
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     changelog = subcommands.add_parser(
         "changelog",
-        help="The four comparisons in one report, read out of the archive.",
+        help="The five comparisons in one report, read out of the archive.",
     )
     changelog.add_argument(
         "old", nargs="?", help="The earlier capture. Omit for the last two."
@@ -105,6 +106,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "line saying it read the cache. This is the way past it.",
     )
     changelog.add_argument(
+        "--no-map-pictures",
+        action="store_true",
+        help="Do not draw the maps that changed. Every one is still named and "
+        "what moved on it still said; only the three pictures per map are "
+        "skipped. Drawing reads both captures' bundles and packed art, so it "
+        "is the slow part of a report on a patch that moved a town.",
+    )
+    changelog.add_argument(
         "--strict", action="store_true", help="Exit non-zero when anything changed."
     )
     add_exported_root(changelog)
@@ -148,10 +157,18 @@ def run(args: argparse.Namespace) -> int:
                 "must not be read as it"
             )
 
-    changelog = build_changelog(old, new, limit=args.limit, mode=mode)
+    # The pictures are linked from the index, so they are drawn beside it --
+    # which means the destination has to be settled before the report is built
+    # rather than when it is written.
+    destination = args.markdown or args.exported_root
+    pictures = None
+    if not args.no_markdown and not args.no_map_pictures:
+        pictures = destination / new.label / MAP_PICTURES
+    changelog = build_changelog(
+        old, new, limit=args.limit, mode=mode, pictures=pictures
+    )
     print(changelog.render())
     if not args.no_markdown:
-        destination = args.markdown or args.exported_root
         print(f"written to {write_markdown(changelog, destination, args.colour)}")
         # `new/` is written here because this is the only command holding two
         # captures, and it is written beside the pages for the same reason they

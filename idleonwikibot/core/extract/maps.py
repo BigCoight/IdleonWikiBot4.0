@@ -153,7 +153,7 @@ class Actor:
     def visible(self) -> bool:
         """Whether a player arriving on this map sees this actor at all.
 
-        55 actors are hidden or recycled by their map's ``init``. Drawing them
+        54 actors are hidden or recycled by their map's ``init``. Drawing them
         puts furniture in a picture that the game does not show.
         """
         return self.arrangement is None or self.arrangement.drawn

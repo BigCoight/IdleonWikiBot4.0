@@ -15,9 +15,17 @@ right still puts the furniture in the wrong place::
 
 The actor's own point is its stated position plus the origin of its sprite's
 **default** animation; whatever animation is shown hangs from that point by its
-own origin; and growth happens about the shown frame's centre. Measured against
-five screenshots of three towns it is 0.5 pixels out in x and 1.0 in y, worst
-case 3.5.
+own origin; and growth happens about the shown frame's centre.
+
+Measured against seven screenshots, one town per world: of 34 actors found in
+them by a template search, **31 land within 2 pixels and 24 within 1**, with the
+camera measured off the painted ground and nothing else fitted. The other three
+are not placement errors and neither is a rule that would move them --
+`GrasslandaTown`'s anvil is one of two animations the ``init`` names, so the
+picture shows the other one, and `wLavaaTown`'s three volcanoes are stopped on a
+frame by a handler that is not ``init``, whose plume is the same shape 25 pixels
+higher. **A picture drawn from ``init`` shows the map, and a screenshot shows a
+moment**; where those differ the difference is the answer rather than an error.
 
 The middle term is the one that hides. An actor is built from its type's sprite
 and takes the default animation's origin, and the ``setAnimation`` in the map's
@@ -58,21 +66,30 @@ Nothing is invented to fill a hole. An actor whose sprite ships no sheet is left
 out and counted, which is the one thing a picture cannot say for itself.
 
 **How the map arranges itself, which the file does not say either.**
-``setAnimation`` is one of ten calls a map's ``init`` makes on an actor its file
-placed -- 265 are moved, 63 grown, 46 stopped on a chosen frame, 351 sent to the
-back of their layer. All of them are read (:mod:`extract.scene_code`) and all of
-them are counted on the page, because each is a statement the map file does not
-make.
+``setAnimation`` is one of twelve calls a map's ``init`` makes on an actor its
+file placed -- 265 are moved, 63 grown, 46 stopped on a chosen frame, 351 sent
+to the back of their layer, 10 tinted, and 3 put next to a named neighbour in
+the draw order. All of them are read (:mod:`extract.scene_code`) and all of them
+are counted on the page, because each is a statement the map file does not make.
+
+**Two of the twelve say something a number cannot.** A tint is
+``setFilter([createHueFilter(200)])``, a rotation round the hue circle, and it
+is applied -- an actor the map recolours and a picture draws in the sprite's own
+colour is wrong in the same way as one drawn at half size. A depth is
+``setZIndex(getActor(6).getZIndex() + 1)``, which is a place in the order rather
+than a number: **no ``setZIndex`` in the game gives one**, and the five that
+measure from ``OriginPixelActor`` measure from the player, who is not in the map
+file and not in a picture of it, so those are named on the page and not obeyed.
 
 Only ``init`` is followed. The same calls appear in the handlers that run while
 the game is played, where they are animation rather than layout: of 309 ``setY``
 calls, 277 are in ``init`` and the rest move something mid-play. And a call
-inside a branch is kept as a candidate rather than applied -- **51 of the 55
+inside a branch is kept as a candidate rather than applied -- **51 of the 54
 actors some ``init`` hides or recycles are hidden conditionally**, so obeying
 them all empties maps of furniture a player can plainly see.
 
 **Whose map it is.** Most of what a map hides, it hides for some players and not
-others: of the 55 actors a map takes out, **51 it takes out conditionally**, on
+others: of the 54 actors a map takes out, **51 it takes out conditionally**, on
 a quest, an account option or whether an event is running. Given a save
 (``--save``) those questions are put and answered, and the picture is that
 player's -- 20 of the 51 removed, 18 kept, 12 the save cannot answer. Without
@@ -359,7 +376,35 @@ def _on_layer(found: Map, layer_id: int) -> list[Actor]:
                 rank, at = 1, one.arrangement.ordered_at
         return rank, at, one.order_in_layer
 
-    return sorted((one for one in found.actors if one.layer_id == layer_id), key=order)
+    here = sorted((one for one in found.actors if one.layer_id == layer_id), key=order)
+    return _beside_neighbours(here)
+
+
+def _beside_neighbours(here: list[Actor]) -> list[Actor]:
+    """Put each actor whose depth is measured from another one next to it.
+
+    ``setZIndex(getActor(5).getZIndex() + 1)`` says *immediately in front of
+    actor 5*, which is a place in the order rather than a number -- and it is
+    the only form the game uses, so an actor's own depth is never stated and
+    this is the whole of what ``setZIndex`` can be honoured as.
+
+    An actor whose neighbour is on another layer is left where it is, because a
+    layer is drawn as a whole and moving one actor between two would put it in
+    front of or behind everything on both.
+    """
+    order = list(here)
+    for one in here:
+        arranged = one.arrangement
+        if arranged is None or arranged.beside is None:
+            continue
+        other, step = arranged.beside
+        anchor = next((two for two in order if two.instance_id == other), None)
+        if anchor is None or anchor is one:
+            continue
+        order.remove(one)
+        where = order.index(anchor)
+        order.insert(where + 1 if step > 0 else where, one)
+    return order
 
 
 def _paste_terrain(
@@ -526,6 +571,8 @@ def _paste_actor(
         frame = frame.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     if actor.angle:
         frame = frame.rotate(-actor.angle, expand=True)
+    if actor.arrangement is not None and actor.arrangement.hue is not None:
+        frame = _turned(frame, actor.arrangement.hue)
     canvas.alpha_composite(
         frame,
         _corner(actor, animation, _anchor(sprite, read), width, height),
@@ -534,6 +581,25 @@ def _paste_actor(
     drawn.drawn_as[actor.name] = animation.name
     if actor.arrangement is not None and actor.arrangement.touched:
         drawn.arranged[actor.name] = _describe(actor)
+
+
+def _turned(frame: Image.Image, degrees: float) -> Image.Image:
+    """The frame with its colours turned round the hue circle.
+
+    Ten actors are tinted by their map's ``init`` and every one of them is
+    ``setFilter([createHueFilter(<degrees>)])`` -- a hue rotation, which leaves
+    what is transparent transparent. So the alpha is carried across rather than
+    run through the conversion: taking it through `HSV` and back would flatten
+    every soft edge the sprite has into a hard one.
+    """
+    alpha = frame.getchannel("A")
+    hue, saturation, value = frame.convert("RGB").convert("HSV").split()
+    step = round(degrees / 360 * 256) % 256
+    turned = Image.merge(
+        "HSV", (hue.point(lambda one: (one + step) % 256), saturation, value)
+    ).convert("RGB")
+    turned.putalpha(alpha)
+    return turned
 
 
 def _anchor(sprite: Sprite, read: Source) -> tuple[float, float]:
@@ -628,6 +694,12 @@ def _describe(actor: Actor) -> str:
         said.append("sent to the back")
     if one.to_front:
         said.append("brought to the front")
+    if one.hue is not None:
+        said.append(f"tinted {one.hue:g} degrees round the hue circle")
+    if one.beside is not None:
+        other, step = one.beside
+        where = "in front of" if step > 0 else "behind"
+        said.append(f"drawn {where} actor {other}")
     return ", ".join(said)
 
 
@@ -704,7 +776,7 @@ def _paste_created(
 def _gated_away(actor: Actor, drawn: Drawn, player: Reader | None) -> bool:
     """Whether this player's own save says the map takes this actor out.
 
-    **51 of the 55 actors a map hides, it hides conditionally**, and until a
+    **51 of the 54 actors a map hides, it hides conditionally**, and until a
     save is read there is no answer -- so the picture draws them and says it is
     showing what a map holds rather than what anybody sees. With a save the
     question can be put: `Town_Marble` is gone until that NPC's dialogue passes
@@ -932,7 +1004,7 @@ def note(found: Map, drawn: Drawn, picture: Path) -> list[str]:
         "",
         (
             "Every actor below is one the map takes out for some players and "
-            "not others. **51 of the 55 actors a map hides, it hides "
+            "not others. **51 of the 54 actors a map hides, it hides "
             "conditionally**, so a picture drawn without answering these shows "
             "what a map holds rather than what anybody sees."
         ),
