@@ -10,20 +10,34 @@ the naming, and no item page has been touched.**
 
 ## The shape
 
-**Four Cargo tables**, filled from a JSON data page the bot rewrites every run.
+**Eleven Cargo tables**, filled from JSON data pages the bot rewrites every run.
+Every name is free on the wiki, checked against its 42 tables.
 
-| table | rows | data page | of the 2 MB page limit |
-| --- | --- | --- | --- |
-| `ItemData` | 2,461 | `Module:Item/data.json` | 41% |
-| `ItemSourceData` | 6,284 | `Module:ItemSource/data.json` | 56% |
-| `ItemRecipeSteps` | 3,404 | `Module:ItemRecipe/data.json` | 21% |
-| `ItemUses` | 1,813 | `Module:ItemUses/data.json` | 10% |
+| table | rows | holds |
+| --- | --- | --- |
+| `ItemData` | 2,461 | the 31 scalar fields every kind draws from, plus name, slab order, obtainable |
+| `ItemSourceData` | 6,284 | one row per source |
+| `ItemRecipeSteps` | 3,404 | one row per recipe step |
+| `ItemUses` | 1,813 | what an item is used for |
+| `ItemSets` | 420 | set membership |
+| `CardData` | 273 | the card block, and its drop chance |
+| `StampData` | 128 | the stamp block, its `itemId` and its bonus |
+| `StatueData` | 32 | the statue block and its bonus |
+| `FishingToolkits` | 28 | rod and line stats |
+| `GoldenFoods` | 17 | effect and amount |
+| `TrapBoxes` | 11 | catch times |
 
-Four, not eight. `CardDropChances`, `Statues`, `TrapBoxes` and `ItemSets` are
-already columns on the item -- `specific.dropChance`, `specific.statueData`,
-`specific.trapBox`, `Item.itemSet` -- so publishing them separately would put
-the same numbers on the wiki twice. **One row per item is a column; many rows
-per item is a table.**
+**A field belongs to the table whose subject it describes.** Cargo has no
+nesting -- a repository field can hold an object and a Cargo column cannot -- so
+the seven nested blocks become tables. A scalar follows its kind: to that kind's
+table where the kind has one, and to `ItemData` otherwise.
+
+Flattening the seven instead would put **74 columns** on `ItemData`, each null
+on 83% to 99.5% of rows, and a row would use at most 21 of them. It would also
+make `bonus` mean a stamp's bonus and a statue's bonus in one column.
+
+The first four data pages sit at 41%, 56%, 21% and 10% of the 2 MB page limit.
+The seven small blocks share one.
 
 **Five new templates, and none of the old ones change.** `{{InfoItem}}`,
 `{{Usedin}}` and `{{Detrecipe}}` keep working for as long as anything calls
@@ -122,13 +136,15 @@ internal names to choose between, so the error says what to type.
 Flops* describes `EquipmentShoes10`, which sells for 200. The Slab would link
 the dungeon copy to the other item's page.
 
-It takes the same treatment as `Goldfish (Dungeon)`: a `wiki_names` entry, a
-page of its own, and the argument.
+**The rule, settled 2026-09-08: where a dungeon item and an ordinary one ship
+the same name, the dungeon one takes `(Dungeon)`.** So this is now `Flap Flops
+(Dungeon)`, with a page of its own, and the existing page is left alone. Eight
+names collide that way across all 2,461 items and all eight are handled.
 
     {{ItemInfobox|DungEquipmentShoes1}}
     {{ItemSections|DungEquipmentShoes1}}
 
-`Quartz Pendant` is the only other one.
+`Quartz Pendant (Dungeon)` is the other one this rule created.
 
 ---
 
@@ -146,8 +162,8 @@ first.
 **3. `ItemSourceData`.** The hard one. `Obtainable` falls out of it: no source
 row, counting the bot's and the editors' together, `Code` excluded.
 
-**4. `ItemUses` and `ItemRecipeSteps`.** Neither is joined against and neither
-has a consumer to keep happy.
+**4. `ItemUses`, `ItemRecipeSteps` and the seven small tables.** None is joined
+against and none has a consumer to keep happy; the seven share one data page.
 
 **5. The templates**, then item pages in small batches, each batch proved by
 rendering the page as it stands against the page under the new templates and
@@ -173,8 +189,6 @@ overwriting the old templates, and it is worth paying: an overwritten
 `{{InfoItem}}` changes 1,689 pages the moment it is saved, with no way to move
 one at a time and no way back.
 
-**Two items need a name.** `Flap Flops` and `Quartz Pendant`, as above.
-
 **One item needs a ruling.** `TestObj1` sits at slab order 426 under the title
 *Wooden Spear*, with real stats. Is it an item the Slab should list?
 
@@ -191,13 +205,13 @@ stale.
 | items the game defines | 2,461 |
 | items in the Slab, which is what gets a page | 1,926 |
 | of those, already having a page | 1,699 |
-| **pages to create** | **227** |
+| **pages to create** | **229** |
 | red links the Slab switch *adds* | 36 (the other 191 are red on it today) |
 | item pages to edit onto the new templates | 2,094 |
 | pages needing the internal name as an argument | 65 |
-| Slab titles that are ambiguous or wrong today | 2 |
+| Slab items linking to another item's page, after the `(Dungeon)` renames | 0 |
 
 Not a coverage gap: 2,461 against their `Items` at 1,689 looks like 772 missing
 items and is not. `Items` is filled by `{{InfoItem}}` alone, so cards and stamps
 have pages without being in it. Against page existence, **279 items have no page
-at all** and 227 of those are in the Slab.
+at all** and 227 of those are in the Slab, and the two renames above bring it to 229.
