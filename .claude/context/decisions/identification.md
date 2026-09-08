@@ -1419,6 +1419,42 @@ what re-measuring it against four towns it had never seen says.
   of where *that* rule puts the actor, and a rule is scored on the matches it
   finds as well as on their spread.
 
+**The sky is a parallax layer, it never repeats, and a still picture of a whole
+map has to say which camera it is.**
+`StaticBG`'s own handler, read from the bundle::
+
+    970 < getSceneWidth()  && setX(round(screenX - screenX/(sceneWidth-960)*240))
+    550 < getSceneHeight() && setY(round(screenY + _YinitialBG
+                                         - screenY/(sceneHeight-540)*135))
+
+- **Both constants are the picture's own slack.** Every sky the game ships is
+  1200 by 675 against a 960 by 540 view, and 1200 - 960 is 240 while 675 - 540
+  is 135. So the picture covers the view at **every** camera position and never
+  repeats and never runs out. Repeating one to fill a wide map draws seams the
+  game has not got: at map x 1200 on `uAquaaTown` a repeat puts the picture's
+  first column where the game puts its **147th**.
+- **Measured.** Searching each screenshot's top band inside its own `bg.png`,
+  three towns whose search fits give the horizontal term to a tenth of a pixel
+  -- `zDesertaTown` 45 against 44.6, `wLavaaTown` 111 against 111.1,
+  `uAquaaTown` 104 against 103.9 -- and every one is stable across five band
+  heights. The other four do not fit at all (41 to 89) and their answers move
+  with the band, which is a search returning its best offset however bad rather
+  than a measurement.
+- **"What is behind each place" has no answer**, which is why the earlier
+  reasoning for repeating cannot be repaired. A map column is in view from any
+  camera in a 960-wide range, and the sky column behind it moves 842 pixels
+  across that range on the widest map. So a still picture chooses a camera and
+  says which: the middle one, the view a player standing in the middle has, and
+  the rest of the width is the map's own backdrop colour rather than a repeat.
+- **The vertical half is not confirmed and is not fudged.** See
+  `tasks/the-sky-sits-nine-pixels-high-on-a-tall-map.md`: the two towns that can
+  test it are each 9 pixels out, additively, and nothing found accounts for the
+  9. The handler's own arithmetic is what ships.
+- **Only `StaticBG` parallaxes.** Every one of the 530 layers across all 161
+  maps carries ``scrollFactorX`` and ``scrollFactorY`` of 1.0 and
+  ``customScroll`` false, so an image-background layer moves with the world and
+  tiling it across a map it is smaller than is the only reading available.
+
 **There is no per-layer offset, and the residual that suggested one was not
 between layers.** The earlier round reported ``(19, -19)`` against
 ``(29.5, 29.5)`` between "the `Scenery` and `Scenery2` layers of one shot".

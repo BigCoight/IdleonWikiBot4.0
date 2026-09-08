@@ -43,6 +43,16 @@ renderer: false
   reads the merged export rather than an artefact of its own, because a capture
   keeps that and not the sections. `--no-map-pictures` keeps the words and skips
   the drawing.
+- **The parallax sky is drawn once instead of repeated, because it never repeats
+  in the game.** `StaticBG` slides its picture by 240 across a map's whole width
+  and 135 down its whole height, and those are exactly the slack of a 1200 by
+  675 picture over a 960 by 540 view -- so it covers every camera position and
+  shows two copies at none. Repeating it put the picture's first column where
+  the game puts its 147th at x 1200 on `uAquaaTown`. Measured against the
+  screenshots, the horizontal term lands within a tenth of a pixel on the three
+  towns whose search fits. A picture of a whole map now says which camera it is
+  drawn for -- the middle one -- since what is behind a given spot depends on
+  where the player stands.
 - The Clown that `GrasslandaTown` places and nothing removes is now a written
   question for the developer: `zDesertaTown` places the same picture, says no
   more about it, and a screenshot shows that one.
@@ -54,6 +64,14 @@ actor row and loses nothing, across the same 161 rows.
 `renderer` is measured the other way: the deciphering path imports 35 modules of
 the package and **none of them is one this task changed**, so no rule's text can
 differ.
+
+The vertical half of that sky handler is **not** confirmed: the two towns that
+could test it are each 9 pixels out, additively, and neither the attachment
+offset, nor `_YinitialBG`, nor the title bar, nor the camera accounts for it.
+The game's own arithmetic is what ships and the 9 is written down in
+`.claude/tasks/the-sky-sits-nine-pixels-high-on-a-tall-map.md` rather than
+folded in as a constant. Two screenshots of one tall town at different heights
+would settle it.
 
 Two tests fail in this branch and fail identically on `main` at `38d5bbb` --
 `test_residue.py::TestTheRealCorpus::test_a_named_engine_class_is_no_longer_a_leaked_namespace`

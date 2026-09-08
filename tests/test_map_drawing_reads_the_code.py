@@ -11,7 +11,13 @@ from PIL import Image
 
 from idleonwikibot.core.extract.maps import Actor, Map
 from idleonwikibot.core.extract.scene_code import Arrangement
-from idleonwikibot.core.tools.scenes.map_picture import _on_layer, _turned
+from idleonwikibot.core.tools.scenes.map_picture import (
+    _middle_camera,
+    _on_layer,
+    _rounded,
+    _slid,
+    _turned,
+)
 
 
 def actor(instance: int, order: int, layer: int = 4, **fields: object) -> Actor:
@@ -127,3 +133,53 @@ class TestATintIsDrawn:
     def test_a_grey_pixel_has_no_hue_to_turn(self) -> None:
         frame = Image.new("RGBA", (2, 2), (128, 128, 128, 255))
         assert _turned(frame, 200).getpixel((0, 0)) == (128, 128, 128, 255)
+
+
+class TestTheParallaxSky:
+    """Where the picture `StaticBG` hangs goes on a still of a whole map.
+
+    The behaviour's own arithmetic::
+
+        970 < sceneWidth  && setX(round(screenX - screenX/(sceneWidth-960)*240))
+        550 < sceneHeight && setY(round(screenY + _YinitialBG
+                                        - screenY/(sceneHeight-540)*135))
+    """
+
+    def test_a_map_no_wider_than_the_threshold_leaves_the_sky_where_it_is(self) -> None:
+        # 970 is the behaviour's own number and the map is 960: it never
+        # scrolls, so the sky stays at the position the map put it.
+        one = actor(1, 0, arrangement=Arrangement(x=12.0, y=-150.0))
+        assert _slid(_middle_camera(960, 544), 960, 544, one) == (12, -150)
+
+    def test_a_wide_map_slides_the_sky_by_its_own_share_of_240(self) -> None:
+        # 1600 wide: the camera runs 0 to 640 and the sky travels 240 across
+        # that, so at the middle camera of 320 it has moved 120 and sits at
+        # 320 - 120.
+        one = actor(1, 0, arrangement=Arrangement(x=0.0, y=-240.0))
+        assert _slid((320, 0), 1600, 544, one)[0] == 200
+
+    def test_a_tall_map_slides_it_down_by_its_own_share_of_135(self) -> None:
+        # 1024 tall: the camera runs 0 to 484 and the sky travels 135, so at
+        # the middle camera of 242 it has moved 242 * 135 / 484 = 67.5 and
+        # sits that far below where the map put it.
+        one = actor(1, 0, arrangement=Arrangement(x=0.0, y=-15.0))
+        assert _slid((0, 242), 2912, 1024, one)[1] == 242 - 15 - 68
+
+    def test_a_half_pixel_rounds_the_way_the_game_rounds_it(self) -> None:
+        # `Math.round` takes a half upwards and Python takes it to the nearest
+        # even, so 66.5 is 67 to the game and 66 to `round`. Half a pixel on a
+        # background, and free to get right.
+        assert _rounded(66.5) == 67
+        assert _rounded(67.5) == 68
+        assert _rounded(-66.5) == -66
+
+    def test_the_camera_a_still_picture_chooses_is_the_middle_one(self) -> None:
+        # A parallax layer has no place on a picture of a whole map: a spot is
+        # in view from any camera in a 960-wide range and the sky moves across
+        # that range, so the picture has to pick one camera. The page says
+        # which, and this is what it says.
+        assert _middle_camera(2912, 1024) == (976, 242)
+
+    def test_a_map_smaller_than_the_view_has_the_camera_at_the_origin(self) -> None:
+        assert _middle_camera(960, 544) == (0, 2)
+        assert _middle_camera(600, 400) == (0, 0)
