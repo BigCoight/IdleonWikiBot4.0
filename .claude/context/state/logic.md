@@ -7,8 +7,10 @@ at five dates, three "the export is untouched" sections, and four one-term-bar
 tables. Only the latest of each stands. Where a number moved, the **reason** it
 moved is kept.
 
-**Current: 1,497 rules on 1.20d.** It was 1,069 until the extractor started
-reading chained and minified dispatch; see *Which branches the bundle holds*.
+**Current: 1,678 rules on 1.21**, over 187 functions. It was 1,069 until the
+extractor started reading chained and minified dispatch (see *Which branches the
+bundle holds*), 1,578 after that, and task 115 added the 100 functions that
+dispatch on nothing and are one rule whole.
 
 ---
 
@@ -97,28 +99,49 @@ holds.
 
 ## Residue
 
-| Category | Rules |
-| --- | ---: |
-| `engine-cast` (`__cast`) | 136 |
-| `engine-behavior` | 134 |
-| `uncounted-loop` | 77 |
-| `post-increment` | 66 |
-| `index-search` | 27 |
-| `engine-namespace` | 4 |
-| `has-own-property`, `engine-constructor` | **0** |
-| **any residue** | **215 of 1,070** |
+**Re-taken 2026-09-08 on 1.21, 1,678 rules.** The previous table here was from
+the 1,070-rule build and every figure in it had moved, one of them to zero.
 
-**`logic --markdown` prints every category, zeros included**, so a closed one is
-visibly closed rather than merely absent.
+| Category | Rules | of the 1,578 branch rules | of the 100 whole functions |
+| --- | ---: | ---: | ---: |
+| `engine-behavior` | 202 | 186 | 16 |
+| `uncounted-loop` | 65 | 54 | 11 |
+| `index-search` | 46 | 39 | 7 |
+| `post-increment` | 29 | 24 | 5 |
+| `engine-namespace` | 28 | 22 | 6 |
+| `engine-cast`, `has-own-property`, `engine-constructor` | **0** | **0** | **0** |
+| **any residue** | **297 of 1,678** | 270 of 1,578 | 27 of 100 |
+
+**Do not trust this table; re-take it.** It is written by hand and the last one
+stood for two builds and 608 rules after it stopped being true. What re-takes it,
+in one command, is::
+
+    python -m idleonwikibot logic --version <label> --markdown
+
+which prints every category with its count. **Zeros included**, so a closed one
+is visibly closed rather than merely absent.
+
+**The two columns are counted apart because they move for different reasons.** A
+branch rule is one arm of a dispatch, and its count moves when a dispatching
+function gains arms; a whole function is a rule with no dispatch in it, and that
+count moves when the corpus takes in another function. Task 115 added 100 of the
+second and not one of the first, and a single column would have reported that as
+five categories leaking.
+
+**`engine-cast` is closed and its 136 are gone**, which is the entry that had
+gone furthest wrong: a reader taking the old table at face value would think the
+largest source of residue in the corpus was still there. A test asserts the
+category covers nothing.
 
 **Two new categories cost 49 rules before they gained any.** Counting them took
 "rules with any residue" from 257 to 306 before a line of fix was written —
 **five categories had been reporting a corpus cleaner than it was.**
 
-**`index-search`'s remaining 27 are a real question, not unfinished work.** 33
-sites use the position as a *value*; 4 compare against something that is not a
-sentinel; 1 is `t.indexOf("Crystal") == 0` where the receiver's type cannot be
-established and `== 0` would mean two different things.
+**`index-search` is a real question, not unfinished work.** What survives is
+`.indexOf` asking *where* something is rather than whether it is there, and the
+one shape that cannot be read at all is `t.indexOf("Crystal") == 0`, where the
+receiver's type cannot be established and `== 0` would mean two different
+things.
 
 **`engine-cast` is left deliberately** (decision 61) — `__cast` collapses only if
 the cast never changes the value, **and that is a thing to prove.**

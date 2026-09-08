@@ -34,15 +34,13 @@ from idleonwikibot.repos.overrides import (
 )
 from idleonwikibot.repos.version import Version
 
-#: The checkout, for the documents this tool reads and the two it writes.
-ROOT = paths.REPO_ROOT
-
 #: Where the generated reports live, kept apart from the hand-written docs.
 REPORTS = paths.REPORTS_ROOT
 
-#: The generated trees, named separately because they are not under :data:`ROOT`
-#: -- they sit under `generated/`, which can be deleted and rebuilt at any time.
-#: Both are module level so a test can point the whole tool at a fixture tree,
+#: The generated trees, named separately because they are not under the
+#: checkout's documents -- they sit under `generated/`, which can be deleted and
+#: rebuilt at any time.
+#: All three are module level so a test can point the whole tool at a fixture tree,
 #: and **every read of either goes through the name** -- a `Version(version)`
 #: taking its own default reads the real tree while the rest of the run reads
 #: the fixture, which is a report about two different builds at once.

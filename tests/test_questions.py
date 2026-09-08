@@ -37,7 +37,6 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake_overrides)
     # Three roots, not one: `generated/` is a sibling of the documents, not a
     # child of them, so pointing the tool at a fixture tree has to say both.
-    monkeypatch.setattr(finders, "ROOT", tmp_path)
     monkeypatch.setattr(finders, "REPORTS", tmp_path / "reports")
     monkeypatch.setattr(finders, "SECTIONS", tmp_path / "sections")
     monkeypatch.setattr(finders, "EXPORTED", tmp_path / "exported")

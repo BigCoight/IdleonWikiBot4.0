@@ -52,3 +52,20 @@ is minutes rather than seconds -- and once, per capture.
 
 Declaring one that did not move is therefore not free, and neither is missing
 one. Measure both.
+
+## Say where the suite was run
+
+**A fragment states which checkout the suite ran in and what it skipped.** Not
+the pass count alone: a checkout that holds no extracted build skips every check
+against the real corpus and still prints a number that reads as green.
+
+Task 115 is what this is for. It grew the logic corpus by a hundred rules, took
+the engine-namespace residue from 22 to 28 past a bound of 22, and shipped on a
+worktree run of `3346 passed, 90 skipped`. The two checks that would have caught
+it were among the ninety, and `main` was red for three tasks.
+
+The suite says so itself now -- a run that skipped them prints
+`THE REAL CORPUS WAS NOT CHECKED` and the count -- so what a fragment owes is one
+line: where it ran, the pass and skip counts, and that line if it appeared. A
+worktree can run them: copy `generated/sections/<the build the fixtures name>`
+into it, which is about 14 MB, and nothing skips for it again.

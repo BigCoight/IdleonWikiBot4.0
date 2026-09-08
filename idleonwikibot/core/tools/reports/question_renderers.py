@@ -494,32 +494,6 @@ def _position(column: UnnamedColumn, rows: int | None) -> str:
     return f"{column.column} (`{column.constant}` {everywhere})"
 
 
-def _section_block(section: SectionColumns) -> list[str]:
-    """One table: its shape, its first row numbered, then a bullet per column."""
-    shape = []
-    if section.rows is not None:
-        shape.append(f"{section.rows} rows")
-    if section.width is not None:
-        shape.append(f"{section.width} values each")
-    heading = f"### {section.table.rstrip(',')}"
-    if shape:
-        heading += f" -- {', '.join(shape)}"
-    lines = [heading, ""]
-    if section.first_row is not None:
-        numbered = "  ".join(
-            f"{index}=`{value}`" for index, value in enumerate(section.first_row)
-        )
-        lines += [f"First row: {numbered}", ""]
-    else:
-        lines += ["The table could not be read to sample it.", ""]
-    for column in section.columns:
-        sample = ", ".join(f"`{value}`" for value in column.sample)
-        where = f"{column.label} {column.column}"
-        lines.append(f"- {where} -- {sample}" if sample else f"- {where}")
-    lines.append("")
-    return lines
-
-
 def striped_block_question(blocks: list[StripedBlock]) -> list[str]:
     """The stretches known to be one table's rows, with the quantity unknown."""
     if not blocks:

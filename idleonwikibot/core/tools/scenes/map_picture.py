@@ -527,6 +527,22 @@ def _slid(
     scroll sideways at all, so the sky stays where the file put it, and the same
     downwards at 550. ``_YinitialBG`` is the actor's own y as the map loads,
     which is :attr:`Actor.placed_y`.
+
+    Both halves are confirmed against the town screenshots: the horizontal to a
+    tenth of a pixel on three towns, and the vertical **exactly** -- 0 pixels out
+    -- on `zDesertaTown`, `wLavaaTown`, `vSpiritaTown` and `uAquaaTown`, whose
+    skies sit at three different `_YinitialBG` values and three different
+    cameras.
+
+    **`camera` is the game's `getScreenY()`, which a screenshot's top row is
+    not.** Every screenshot of this game carries a 32-pixel window title bar, so
+    the scene row shown at image row 0 is 32 above the one the engine calls the
+    camera. Everywhere else that difference cancels -- an actor is drawn at
+    `y - camera`, and measuring the camera off the same image puts the 32 into
+    both terms -- but here the camera is an argument to a formula rather than an
+    origin, and 32 of it survives as ``32 * SLIDE_Y / (height - VIEW_HEIGHT)``.
+    That is 8.9 pixels on a map 1024 tall, which is the nine this was reported
+    as being out by before the bar was taken off.
     """
     left, top = _rounded(actor.placed_x), _rounded(actor.placed_y)
     if width > SCROLLS_PAST:

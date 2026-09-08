@@ -1446,10 +1446,31 @@ map has to say which camera it is.**
   across that range on the widest map. So a still picture chooses a camera and
   says which: the middle one, the view a player standing in the middle has, and
   the rest of the width is the map's own backdrop colour rather than a repeat.
-- **The vertical half is not confirmed and is not fudged.** See
-  `tasks/the-sky-sits-nine-pixels-high-on-a-tall-map.md`: the two towns that can
-  test it are each 9 pixels out, additively, and nothing found accounts for the
-  9. The handler's own arithmetic is what ships.
+- **The vertical half is confirmed too, and the nine pixels were the window's
+  title bar.** Re-measured on 2026-09-08 across all seven towns, with the
+  camera taken from the drawn part of the map and the sky searched only where
+  the map draws nothing: **four towns fit and all four are 0 pixels out** --
+  `zDesertaTown` -240 against -240, `wLavaaTown` -114 against -114,
+  `vSpiritaTown` -88 against -88, `uAquaaTown` -150 against -150. They span
+  three `_YinitialBG` values and three cameras, so the term is pinned rather
+  than fitted. `GrasslandaTown` and `ySnowaTown` cover their sky with an
+  image-background layer and have none of it in view; `xSpaceaaTown`'s search
+  does not settle: every one of the 60 `bg.png` files the game ships was tried
+  against it, and the best any of them scores at the row the handler puts one is
+  0.48 while several score around 0.5 at rows no camera could produce, which is
+  a search returning its best offset however bad rather than a measurement.
+- **The nine was in the check, not in the game.** Every screenshot carries a
+  32-pixel title bar, so the scene row at image row 0 is 32 above the engine's
+  `getScreenY()`. **That difference cancels everywhere except inside this
+  handler**: an actor is drawn at `y - camera` and a camera measured off the
+  same image carries the 32 in both terms, but here the camera is an argument
+  to a formula, and `32 * 135 / (height - 540)` survives it -- **8.9 pixels on a
+  map 1024 tall**, which is why it read as an additive constant at two cameras
+  on two maps of the same height. The cameras this round measures are exactly
+  the earlier ones plus 32 -- `wLavaaTown` 408 against 376, `uAquaaTown` 484
+  against 452 -- and 484 is `1024 - 540`, the clamp the engine holds the camera
+  to, which 452 is not. **Nothing was added to the arithmetic**; the handler's
+  own formula was right as shipped.
 - **Only `StaticBG` parallaxes.** Every one of the 530 layers across all 161
   maps carries ``scrollFactorX`` and ``scrollFactorY`` of 1.0 and
   ``customScroll`` false, so an image-background layer moves with the world and
