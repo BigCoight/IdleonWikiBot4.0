@@ -100,3 +100,17 @@ identified from the rule that reads them -- `NinjaInfo[38]` is read by
 fourteen listed here are read by no rule anywhere in the game. Between them
 they hold 61 of the 151 marks in these four tables."""
 underived = "an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking"
+
+[[question]]
+about = "GrasslandaTown and zDesertaTown"
+ask = "What takes the Clown off GrasslandaTown, given that nothing on the map does?"
+known = """`GrasslandaTown` places `NPCs 19` at (158, 280) and its own `init`
+gives it the picture `Clown`. Nothing anywhere in that map's code hides it,
+recycles it or asks a question about it -- it is set up and left alone -- and a
+screenshot of `GrasslandaTown` does not show it. `zDesertaTown` places the same
+picture as `NPCs 20`, its code says no more about that one than
+`GrasslandaTown`'s does about this one, and a screenshot of `zDesertaTown` does
+show it. So one of the two is taken away by something that is not the map, and
+the likeliest reading is that it stands in for the arcade until `zDesertaTown`
+is reached."""
+underived = "the map's own code is the only thing that says what a map holds, and here it says the actor is there. Nothing in the shipped tables or in any map's code names it again, so there is no reader to ask"

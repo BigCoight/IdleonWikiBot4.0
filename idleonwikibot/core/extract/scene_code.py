@@ -43,18 +43,26 @@ which the ``Backgrounds`` actor turns into ``Plat10.png``. The game ships 217 of
 those. Nothing in the map file mentions any of it, and without it a decoded map
 comes out as its furniture and its people floating on an empty background.
 
-**How it is arranged.** ``setAnimation`` is one of ten calls a scene makes on an
-actor its file placed, and the other nine are just as much a statement about how
-the map looks::
+**How it is arranged.** ``setAnimation`` is one of twenty-five calls a scene
+makes on an actor its file placed, and the rest are just as much a statement
+about how the map looks::
 
     c.getActor(14).setY(374)
     c.getActor(14).growTo(2, 2, 0)
     c.getActor(31).recycleActor()
 
 A picture built from the file alone draws the first at a position the game
-overrides, the second at half the size, and the third at all. There are **1,495
+overrides, the second at half the size, and the third at all. There are **1,496
 such calls across 161 map behaviours**, and every one of them joins to an actor
 the file places.
+
+**Not every call is layout.** Twelve of the twenty-five are read here; the
+others say nothing a still picture can show -- ``fadeTo`` and ``set_alpha`` are
+a change over time, ``makeAlwaysSimulate`` is about what the engine keeps
+running, and ``getZIndex``, ``getY`` and the other readers ask rather than
+tell. A call is read where it changes where an actor is, how big it is, which
+picture it shows, what colour it is, whether it is drawn, or where in the draw
+order it sits.
 
 **Only ``init`` counts.** It runs once as the map loads, so what it says is the
 arrangement the map has when a player arrives. The same calls appear in
@@ -103,14 +111,25 @@ ARRANGING: dict[str, int] = {
     "setY": 1,
     "growTo": 2,
     "setCurrentFrame": 1,
-    "setZIndex": 1,
     "disableActorDrawing": 0,
+    "enableActorDrawing": 0,
     "recycleActor": 0,
     "sendToBack": 0,
     "bringToFront": 0,
     "moveToTop": 0,
     "moveToBottom": 0,
 }
+
+#: Calls whose argument is not a number and is still worth reading. Each reader
+#: returns the numbers to record or ``None`` to refuse the call outright.
+#:
+#: **No ``setZIndex`` in the game takes a number.** All 13 are
+#: ``<some actor>.getZIndex() + 1``, so requiring a number found none of them
+#: and the field was set on nothing. Nine name an actor: three name one of the
+#: same map by its own number, which is an order this can keep, and five name
+#: ``OriginPixelActor[0]``, which is the player -- who is not in the map file
+#: and not in a picture of it, so those are refused rather than guessed at.
+SPECIAL = ("setZIndex", "setFilter")
 
 #: The calls this looks for, compared as bytes because the walk visits every
 #: node of a 25 MB bundle.
@@ -380,6 +399,17 @@ class Arrangement:
     #: `GrasslandaTown` is exactly this: `init` keeps it and
     #: ``_event_Updating`` takes it away.
     removed_running: tuple[tuple[str, str], ...] = ()
+    #: The degrees ``setFilter`` turns the actor's colours by. Every filter a
+    #: map's ``init`` applies is ``createHueFilter(<degrees>)`` on one actor,
+    #: so this is a hue rotation and nothing else; a filter of any other kind
+    #: is refused rather than recorded as a rotation of nothing.
+    hue: float | None = None
+    #: The instance this one is drawn beside, and on which side. ``(5, 1)`` is
+    #: ``setZIndex(getActor(5).getZIndex() + 1)`` -- immediately in front of
+    #: actor 5. Only where the call names an actor of this map: the five that
+    #: name the player are refused, since a map picture has no player to
+    #: measure from.
+    beside: tuple[int, int] | None = None
     #: What the code does to its place in the draw order, and **where in the
     #: handler it said so**. Each ``sendToBack`` puts that actor behind
     #: everything at the moment it runs, so of two actors sent back the later
@@ -389,7 +419,6 @@ class Arrangement:
     to_back: bool = False
     to_front: bool = False
     ordered_at: int = 0
-    z_index: int | None = None
 
     @property
     def touched(self) -> bool:
@@ -403,7 +432,8 @@ class Arrangement:
             or not self.drawn
             or self.to_back
             or self.to_front
-            or self.z_index is not None
+            or self.hue is not None
+            or self.beside is not None
         )
 
 
@@ -1201,7 +1231,16 @@ def _arrange(
     elif method == "setCurrentFrame":
         one.frame = int(values[0])
     elif method == "setZIndex":
-        one.z_index = int(values[0])
+        one.beside = (int(values[0]), int(values[1]))
+    elif method == "setFilter":
+        one.hue = values[0]
+    elif method == "enableActorDrawing":
+        # One actor in the game: an `init` that hides it and shows it again,
+        # both times unconditionally. Where either arm is conditional this says
+        # nothing, because the hiding was kept as a candidate rather than
+        # applied and there is nothing to take back.
+        if sure:
+            one.drawn, one.removed = True, ""
     elif method in ("disableActorDrawing", "recycleActor"):
         if sure:
             one.drawn = False
@@ -1249,26 +1288,31 @@ def _one_edit(
     if name is None:
         return None
     method = _text(name)
-    if method not in ARRANGING:
+    if method not in ARRANGING and method not in SPECIAL:
         return None
-    needed = ARRANGING[method]
+    needed = ARRANGING.get(method, 0)
     arguments = _arguments(node)
     values: tuple[float, ...] = ()
 
     instance = _actor_number(function.child_by_field_name("object"))
     if instance is None:
         # The actor is the argument rather than the subject.
-        if needed or len(arguments) != 1:
+        if method in SPECIAL or needed or len(arguments) != 1:
             return None
         instance = _actor_number(arguments[0])
         if instance is None:
             return None
+    elif method in SPECIAL:
+        special = _beside(arguments) if method == "setZIndex" else _hue(arguments)
+        if special is None:
+            return None
+        values = special
     elif needed:
         if len(arguments) < needed:
             return None
         read = [_number(one) for one in arguments[:needed]]
-        # `setZIndex(getGameAttribute("OriginPixelActor")[0].getZIndex())` is a
-        # value the game works out as it runs. Refused, not guessed at.
+        # `setY(getActor(3).getY() - 40)` is a value the game works out as it
+        # runs. Refused, not guessed at.
         if any(one is None for one in read):
             return None
         values = tuple(one for one in read if one is not None)
@@ -1287,6 +1331,67 @@ def _one_edit(
         None if sure else _guard_of(node),
         handler,
     )
+
+
+def _beside(arguments: list[Node]) -> tuple[float, ...] | None:
+    """``setZIndex(getActor(N).getZIndex() + k)`` as that actor and the step.
+
+    Returns:
+        ``None`` unless the call reads one actor of this map. A depth measured
+        from ``OriginPixelActor`` is the player's, and a map picture has no
+        player to measure from; a depth worked out any other way is refused for
+        the same reason a computed position is.
+    """
+    if len(arguments) != 1 or arguments[0].type != "binary_expression":
+        return None
+    node = arguments[0]
+    left = node.child_by_field_name("left")
+    right = node.child_by_field_name("right")
+    operator = node.child_by_field_name("operator")
+    if left is None or right is None or operator is None:
+        return None
+    step = _number(right)
+    if step is None or _text(operator) not in ("+", "-"):
+        return None
+    if left.type != "call_expression":
+        return None
+    function = left.child_by_field_name("function")
+    if function is None or function.type != "member_expression":
+        return None
+    name = function.child_by_field_name("property")
+    if name is None or _text(name) != "getZIndex":
+        return None
+    other = _actor_number(function.child_by_field_name("object"))
+    if other is None:
+        return None
+    return (float(other), step if _text(operator) == "+" else -step)
+
+
+def _hue(arguments: list[Node]) -> tuple[float, ...] | None:
+    """``setFilter([createHueFilter(<degrees>)])`` as those degrees.
+
+    Returns:
+        ``None`` for a filter of any other kind, or for a list of more than one.
+        Every filter a map's ``init`` applies is a single hue rotation, and
+        recording a brightness filter as a rotation of nothing would draw the
+        actor in a colour nothing asked for.
+    """
+    if len(arguments) != 1 or arguments[0].type != "array":
+        return None
+    inside = [one for one in arguments[0].children if one.is_named]
+    if len(inside) != 1 or inside[0].type != "call_expression":
+        return None
+    function = inside[0].child_by_field_name("function")
+    if function is None or function.type != "member_expression":
+        return None
+    name = function.child_by_field_name("property")
+    if name is None or _text(name) != "createHueFilter":
+        return None
+    made = _arguments(inside[0])
+    if len(made) != 1:
+        return None
+    degrees = _number(made[0])
+    return None if degrees is None else (degrees,)
 
 
 def _guard_of(node: Node) -> Gate | None:

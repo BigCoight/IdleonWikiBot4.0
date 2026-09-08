@@ -76,6 +76,8 @@ PLAINLY = {
     "frameFromCode": "the code stops it on frame",
     "orderFromCode": "the code puts it",
     "removedFromCode": "the code removes it with",
+    "tintedFromCode": "the code turns its colours by, in degrees",
+    "besideFromCode": "the code draws it beside actor",
     "maybeRemovedFromCode": "the code may remove it with",
     "spriteName": "sprite",
     "typeName": "type",
@@ -207,19 +209,96 @@ def _actor_line(name: str, was: dict[str, Any], now: dict[str, Any]) -> str:
 
 
 def changed(old: str, new: str) -> dict[str, list[str]]:
+    """Every map whose row differs between two extracted builds."""
+    return changed_rows(maps_of(old), maps_of(new))
+
+
+def changed_rows(
+    was: dict[str, dict[str, Any]], now: dict[str, dict[str, Any]]
+) -> dict[str, list[str]]:
     """Every map whose row differs, and what differs about it.
 
     A map only one build has is left out on purpose: there is nothing to hold
     beside it, and the changelog already reports an added or removed map as
     exactly that.
     """
-    was, now = maps_of(old), maps_of(new)
     found: dict[str, list[str]] = {}
     for name in sorted(set(was) & set(now)):
         if was[name] == now[name]:
             continue
         found[name] = differences(was[name], now[name]) or ["something changed"]
     return found
+
+
+#: How the merged export names the repository the maps come out of. Matched by
+#: its last segment, because the leading folders are where *this* project files
+#: the model rather than anything the game says, and a repository that moves
+#: folder between two builds has not changed a map.
+MAPS_REPO = "MapLayoutRepo"
+
+
+def maps_repo(data: dict[str, Any]) -> Any:
+    """The map rows in a capture's merged export, whatever folder they are in."""
+    for key, rows in data.items():
+        if key.rpartition("/")[2] == MAPS_REPO:
+            return rows
+    return None
+
+
+def from_export(rows: Any) -> dict[str, dict[str, Any]]:
+    """`MapLayoutRepo` out of a capture's own export, by map name.
+
+    The changelog reads a capture rather than an extracted build, and a capture
+    keeps the merged export and not the sections. The two hold the same facts
+    under the model's own field names, so they are put into one shape here and
+    the comparison is written once.
+
+    Returns:
+        Empty where the capture holds no such repository, which is said by the
+        caller rather than reported as a build with no maps.
+    """
+    listed = rows.values() if isinstance(rows, dict) else rows
+    if not isinstance(listed, (list, type({}.values()))):
+        return {}
+    return {
+        str(one["name"]): as_row(one)
+        for one in listed
+        if isinstance(one, dict) and one.get("name")
+    }
+
+
+def as_row(one: dict[str, Any]) -> dict[str, Any]:
+    """One exported map in the shape the extracted section writes.
+
+    Names only. The export's ``groundFromCode`` is the section's
+    ``platformFromCode`` turned into a filename and its ``actors`` are keyed by
+    name rather than listed, and neither difference is about the map -- so
+    comparing an export against an export through this reads exactly as
+    comparing two sections does.
+    """
+    return {
+        "width": one.get("width"),
+        "height": one.get("height"),
+        "platformFromCode": one.get("groundFromCode"),
+        "backgroundFromCode": one.get("backdropFromCode"),
+        "actors": [_as_actor(two) for two in _listed(one.get("actors"))],
+        "createdFromCode": _listed(one.get("createdFromCode")),
+        "regions": _listed(one.get("regions")),
+        "layers": _listed(one.get("layers")),
+    }
+
+
+def _listed(one: Any) -> list[Any]:
+    """A field the export keys by name and the section lists, as a list."""
+    if isinstance(one, dict):
+        return list(one.values())
+    return list(one) if isinstance(one, list) else []
+
+
+def _as_actor(one: dict[str, Any]) -> dict[str, Any]:
+    """One exported actor under the section's names for the same fields."""
+    renamed = {"animations": "animationFromCode", "layer": "layerId"}
+    return {renamed.get(key, key): value for key, value in one.items()}
 
 
 def draw(
@@ -250,6 +329,74 @@ def compare(before: Path, after: Path, into: Path) -> tuple[Path | None, int | N
         return None, None, f"one side could not be read: {error}"
     into.write_bytes(drawn)
     return into, counted.changed, ""
+
+
+def draw_changed(
+    archive: Archive,
+    old_entry: VersionEntry,
+    new_entry: VersionEntry,
+    moved: dict[str, list[str]],
+    names: list[str],
+    pictures: Path,
+) -> list[Change]:
+    """Draw each named map out of both captures and compare the two.
+
+    Each side is drawn from its own capture -- its own bundle, resource table
+    and packed art -- so nothing of the new build reaches the picture of the old
+    one, which is the failure that would make every difference look smaller than
+    it is.
+    """
+    pictures.mkdir(parents=True, exist_ok=True)
+    before = draw(archive, old_entry, names, pictures, "before")
+    after = draw(archive, new_entry, names, pictures, "after")
+    changes = []
+    for name in names:
+        one = Change(name=name, summary=moved.get(name, []))
+        one.before, one.after = before.get(name), after.get(name)
+        if one.before is not None and one.after is not None:
+            into = pictures / f"{name}.moved.png"
+            one.difference, one.moved, one.refused = compare(one.before, one.after, into)
+        changes.append(one)
+    return changes
+
+
+def summary(
+    moved: dict[str, list[str]], changes: list[Change], folder: str, total: int
+) -> str:
+    """What changed on every map, for a report that holds other comparisons too.
+
+    Kept apart from :func:`page`, which is the whole document this command
+    writes. Here the pictures are linked at ``folder`` rather than beside the
+    file, and every map that changed is named even where only some were drawn --
+    a report that quietly stops at a limit says less than one that says it
+    stopped.
+    """
+    if not moved:
+        return "No map changed between these two builds."
+    drawn = {one.name: one for one in changes}
+    lines = [f"{len(moved)} of {total} maps changed.", ""]
+    for name in sorted(moved):
+        lines += [f"### {name}", ""]
+        lines += [
+            f"  - {said.strip()}" if said.startswith("  ") else f"- {said}"
+            for said in moved[name]
+        ]
+        lines.append("")
+        one = drawn.get(name)
+        if one is None:
+            continue
+        if one.moved is not None:
+            lines += [f"{one.moved:,} pixels differ.", ""]
+        if one.refused:
+            lines += [f"**No difference pane**: {one.refused}", ""]
+        for label, path in (
+            ("before", one.before),
+            ("after", one.after),
+            ("what moved", one.difference),
+        ):
+            if path is not None:
+                lines += [f"![{name} {label}]({folder}/{path.name})", ""]
+    return "\n".join(lines)
 
 
 def page(old: str, new: str, changes: list[Change]) -> str:
@@ -334,20 +481,17 @@ def main(argv: list[str] | None = None) -> int:
     for label in (arguments.old, arguments.new):
         if label not in entries:
             raise SystemExit(f"No archived capture called {label!r}.")
-    arguments.pictures.mkdir(parents=True, exist_ok=True)
-    before = draw(archive, entries[arguments.old], names, arguments.pictures, "before")
-    after = draw(archive, entries[arguments.new], names, arguments.pictures, "after")
-
-    changes = []
-    for name in names:
-        one = Change(name=name, summary=moved[name])
-        one.before, one.after = before.get(name), after.get(name)
-        if one.before is not None and one.after is not None:
-            into = arguments.pictures / f"{name}.moved.png"
-            one.difference, one.moved, one.refused = compare(one.before, one.after, into)
-        changes.append(one)
+    changes = draw_changed(
+        archive,
+        entries[arguments.old],
+        entries[arguments.new],
+        moved,
+        names,
+        arguments.pictures,
+    )
+    for one in changes:
         pixels = f" -- {one.moved:,} pixels" if one.moved is not None else ""
-        print(f"  {name}:{pixels}")
+        print(f"  {one.name}:{pixels}")
         for said in one.summary:
             print(f"    {said.strip()}")
     arguments.out.parent.mkdir(parents=True, exist_ok=True)

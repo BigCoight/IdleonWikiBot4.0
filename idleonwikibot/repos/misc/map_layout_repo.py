@@ -132,6 +132,8 @@ def _actor(row: dict[str, Any]) -> PlacedActor:
         order_from_code=row.get("orderFromCode", ""),
         removed_from_code=row.get("removedFromCode", ""),
         maybe_removed_from_code=row.get("maybeRemovedFromCode", ""),
+        tinted_from_code=row.get("tintedFromCode"),
+        beside_from_code=list(row.get("besideFromCode") or []),
     )
 
 

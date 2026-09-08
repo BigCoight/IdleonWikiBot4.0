@@ -208,7 +208,7 @@ def test_an_actor_is_read_where_it_is_the_argument_rather_than_the_subject() -> 
 
 
 def test_a_removal_inside_a_branch_is_a_candidate_and_not_a_fact() -> None:
-    # 51 of the 55 actors an init hides are hidden conditionally, so applying
+    # 51 of the 54 actors an init hides are hidden conditionally, so applying
     # them all empties maps of furniture a player can see.
     source = bundle(
         scene("Hs", 3, "a.engine.getGameAttribute('X')&&c.getActor(11).disableActorDrawing()")
