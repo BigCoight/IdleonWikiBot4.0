@@ -8,16 +8,15 @@ Two mappings are accepted, and nothing else:
 
 A field computed from anything other than a plain column means the mapping cannot
 be trusted, so the repository is skipped and listed for hand-porting. That check is
-what stopped `GodInfoRepo` being auto-generated wrongly: its bonuses come from a
+what keeps `GodInfoRepo` from being auto-generated wrongly: its bonuses come from a
 different row, indexed by one of its own columns.
 
-**Every candidate the survey cannot generate is recorded with a reason.** It used
-to drop most of them through unrecorded ``continue``s -- a repository with a
-dependency, or two sections, or a nested section, simply vanished. Measured on the
-165-repository fork: 38 were reported and 127 were not, which is how
-`reports/still-to-port.md` came to describe a third-ported project as nearly
+**Every candidate the survey cannot generate is recorded with a reason.** Dropped
+through unrecorded ``continue``s instead, a repository with a dependency, or two
+sections, or a nested section simply vanishes: on the 165-repository fork that is
+38 reported and 127 not, which describes a third-ported project as nearly
 finished. The survey knows nothing about what 4.0 already has; that is
-`tools/port_coverage`'s question, and mixing the two is what hid the gap.
+`tools/port_coverage`'s question, and mixing the two hides the gap.
 """
 
 from __future__ import annotations

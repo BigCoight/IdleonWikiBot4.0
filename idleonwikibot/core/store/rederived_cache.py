@@ -137,7 +137,8 @@ def stale(work: Path) -> str | None:
 
     The four files are what *some* run of this pipeline produced, and which run
     is the whole question. A renderer bump changes how every rule is written, so
-    serving the older text reports our own rewriting as the game's -- the
+    serving the older text reports this project's own rewriting as the game's --
+    the
     distortion re-derivation exists to remove, reintroduced inside it.
 
     **An entry that records nothing is stale**, and that is the tempting wrong

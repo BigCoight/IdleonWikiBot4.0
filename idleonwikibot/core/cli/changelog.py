@@ -19,14 +19,14 @@ page it should write.
 
 **A pair that needs re-deriving is re-derived, and the run says it did.** Either
 capture's artefacts being at a format or renderer this code no longer writes is
-enough: what our own models and rewriting gained or lost between two builds is
-otherwise reported as the game's, and 1.20b -> 1.20c came back with 247 changed
-rules against a true 20 for that reason alone. Both sides are rebuilt from their
+enough: what this project's own models and rewriting gained or lost between two
+builds is otherwise reported as the game's, and 1.20b -> 1.20c then reports 247
+changed rules against a true 20. Both sides are rebuilt from their
 archived bundles, or neither. The rule is :func:`store.rederive.behind`.
 
 ``--at-the-time`` is how the other honest answer is asked for: the artefacts as
-each capture recorded them, which says what changed *between these builds as we
-saw them* rather than what changed *in the game*. It is the same flag
+each capture recorded them, which says what changed *between these builds as
+this project saw them* rather than what changed *in the game*. It is the same flag
 ``wiki-changes`` carries, and the report still says which of the two it holds, in
 its own heading and above every page it writes.
 """

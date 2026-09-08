@@ -17,7 +17,7 @@ it must not pass in silence either.
 
 The patterns match against the rewritten text, which the project generated itself,
 so a regular expression is the right tool -- the rule against regex is about the
-game's JavaScript, not our own output.
+game's JavaScript, not text this project wrote.
 """
 
 from __future__ import annotations

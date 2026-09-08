@@ -38,7 +38,8 @@ class Npc(Model):
 
     class Meta:
         match_on = "name"
-        #: **`derived_maps` is ours, not the game's.** It is worked out here
+        #: **`derived_maps` is this project's, not the game's.** It is worked
+        #: out here
         #: from the game's data, and `NpcPlace.evidence` records what the
         #: working rested on -- an actor on the map, a row in the main-NPC
         #: table, or both. A patch note saying `Bort` gained `Blunder Hills`

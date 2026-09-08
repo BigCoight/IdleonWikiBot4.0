@@ -186,7 +186,8 @@ def companion_rows(source: Source) -> list[dict[str, Any]]:
 def _said(text: object) -> str:
     """One of the game's strings as a reader sees it.
 
-    Two substitutions, both of them the game's own spelling rather than ours.
+    Two substitutions, both of them the game's own spelling rather than this
+    project's.
     The underscore is the game's space. **The brace is the game's plus**: it
     writes ``{5% All Skill Efficiency`` where the wiki writes ``+5%``, and the
     number is already in the string -- checked against the ``bonus`` field on
@@ -820,8 +821,8 @@ def _named(name: str) -> bool:
     """Whether the game has given this a name or only a position.
 
     `placeholder_names()` knows `name` and does not know `Name11`, so the
-    numbered shape is tested here as well. It is the second place that has had
-    to: the wiki sweep needed the same test, which is a sign the shared list
+    numbered shape is tested here as well. It is the second place to need it --
+    the wiki sweep asks the same question -- which is a sign the shared list
     wants the shape rather than another entry.
     """
     plain = " ".join(name.replace("_", " ").lower().split())
@@ -984,9 +985,9 @@ def _shop_cost(upgrade: Any, at: int) -> tuple[str, str]:
     **The unlock figure follows the wiki's hand-written table, which may be a
     tenth too high.** Read literally, ``ShopUpgCost`` takes ``10 + level`` with
     a level of ``-1`` for an upgrade nobody has bought, which is nine rather
-    than ten. The table a person typed used ten -- four times the first level's
-    price -- for all forty-three rows it covered, and that is what is published
-    here so the page does not change under the reader before the question is
+    than ten. The table a person typed uses ten -- four times the first level's
+    price -- for all forty-three rows it covers, and that is what is published
+    here, so the page does not change under the reader before the question is
     settled.
 
     Returned as strings. These are exact whole numbers of amber and the top of
@@ -1150,8 +1151,8 @@ def spelunking_chapter_rows(source: Source) -> list[dict[str, Any]]:
     with the game's marks -- ``+{% Total Spelunking Efficiency``, ``}x Total
     Amber Found`` -- and both marks are the row's own curve: ``{`` where the
     game writes it as a percentage or a flat number, ``}`` where it writes it as
-    a multiplier. Without the curve a page can only drop the mark, which is what
-    it did, and the sentence then read *"x Total Spelunking POW"*.
+    a multiplier. Without the curve a page can only drop the mark, and the
+    sentence then reads *"x Total Spelunking POW"*.
     """
     #: The chapter's own item -- `Chapter One 'The Fear Within'` -- which is what
     #: a reader collects and what the wiki has a page for. Matched on the words

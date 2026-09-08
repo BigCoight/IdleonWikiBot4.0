@@ -12,9 +12,10 @@ Two things a register row carries that a reader cannot work out for itself:
   this capture was writing. A comparison across two different ones is comparing
   this project's own model changes as if they were the game's, and saying so is
   the whole payoff;
-* the **provenance** of each artefact -- whether it is what our code produced at
-  the time, or was re-derived later from the archived bundle. Two at-the-time
-  artefacts answer "what changed between these builds as we saw them"; two
+* the **provenance** of each artefact -- whether it is what this code produced
+  at the time, or was re-derived later from the archived bundle. Two at-the-time
+  artefacts answer "what changed between these builds as this project saw them";
+  two
   re-derived ones answer "what changed in the game", and a reader who cannot tell
   which they hold reads the one as the other.
 
@@ -153,7 +154,7 @@ class VersionEntry:
 
     @property
     def rederived(self) -> list[Artefact]:
-        """The artefacts here that are not what our code produced at the time."""
+        """The artefacts here that are not what this code produced at the time."""
         return [one for one in Artefact if one.value in self.provenance]
 
     def to_json(self) -> dict[str, Any]:

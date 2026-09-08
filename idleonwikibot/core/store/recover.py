@@ -5,7 +5,7 @@ account that owns the game, so a build whose manifest was recorded can be fetche
 back; a build whose manifest was not recorded cannot, which is what makes the
 manifest the field worth having.
 
-## Two halves, and only one of them is ours
+## Two halves, and only one of them is this project's
 
 **Finding the manifest id** is this module's job and needs nothing but the disk.
 Steam keeps every manifest it has downloaded under `depotcache/`, named

@@ -421,16 +421,16 @@ def unreached_row_question(rows: list[UnreachedRow]) -> list[str]:
 def unnamed_column_question(columns: list[SectionColumns]) -> list[str]:
     """Question 3: columns that are read but that nothing names.
 
-    One line per table, listing the positions that need a name. It used to print
-    each table's first row numbered out and a few sampled values per column,
-    which ran to hundreds of lines; the person reading this wrote the tables, so
-    naming one and pointing at a position is the whole question. The samples are
+    One line per table, listing the positions that need a name. Printing each
+    table's first row numbered out with a few sampled values per column runs to
+    hundreds of lines; the person reading this wrote the tables, so naming one
+    and pointing at a position is the whole question. The samples are
     still gathered and still go in the internal copy, where they are read by
     somebody who does *not* already know what the column is.
 
     Grouped by table, and within a table in column order, so the developer reads
     one of their own tables at a time rather than a flat list ordered by
-    something of ours.
+    something of this project's.
     """
     fields = sum(len(one.sites) for section in columns for one in section.columns)
     total = sum(len(section.columns) for section in columns)

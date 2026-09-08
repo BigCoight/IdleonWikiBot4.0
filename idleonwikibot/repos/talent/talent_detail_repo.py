@@ -28,10 +28,10 @@ class TalentDetailRepo(Repository[TalentDetail]):
     **Six names are spelled by hand.** `TitleText` uppercases every word, which
     is right for 347 of the 353 talents the wiki's class pages name and wrong
     for six -- a small word, an acronym, a letter after an apostrophe. The
-    template writes `[[File:<name>.png]]`, so a name spelled our way is a
+    template writes `[[File:<name>.png]]`, so a name spelled the other way is a
     talent with no icon; `overrides/tables/talent_names.toml` holds the six.
 
-    **The second list is the talent's two scalings and was not read.** It holds
+    **The second list is the talent's two scalings.** It holds
     ``[x1, x2, form1, y1, y2, form2]``, which is what a description means by
     *(Table 1)* and *(Table 2)*; against the wiki's hand-written parameters for
     every Barbarian talent it agrees **63 of 63**.
@@ -69,8 +69,9 @@ class TalentDetailRepo(Repository[TalentDetail]):
 def _spelled(raw: str, spelled: dict[str, str]) -> str:
     """A talent's name as the wiki writes it, where the two differ.
 
-    Title-cased first, then corrected. The override is keyed by *our* spelling
-    rather than the game's, so an entry reads as the correction it is and a
+    Title-cased first, then corrected. The override is keyed by the title-cased
+    spelling -- its ``ours`` field -- rather than by the game's, so an entry
+    reads as the correction it is and a
     reader can see what would have been written instead.
     """
     derived = titlecase(raw)

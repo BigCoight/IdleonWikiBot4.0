@@ -2,15 +2,15 @@
 
 :mod:`unnamed_columns` asks the opposite question and asks it of the game: a
 column read through a field called ``x7`` is one nobody has worked out, and it
-goes on the developer's list. This module asks it of us. **A field bound to a
+goes on the developer's list. This module asks it of this project. **A field
+bound to a
 column by position has no name from the game at all** -- the game gave it a
 number -- so every name on one of them was chosen here, and a reader cannot
 tell a name that was measured from a name that sounded right.
 
-That is not a theoretical gap. ``StampData`` carried ``material_cost_exponent``
+That is not a theoretical gap. ``StampData`` carries ``material_cost_exponent``
 on a column the game uses as the *base* of a power, in the same file whose
-docstring said nobody had worked four of these out, and the two read
-identically.
+docstring says four of these are unworked, and the two read identically.
 
 **The evidence line is the whole mechanism.** A named positional field carries a
 ``#:`` comment saying what reads the column and what it does with it; a field
@@ -62,8 +62,8 @@ PACKED: tuple[type[Model], ...] = (StampData, PostOfficeExtra, ChapterBonus, Sca
 #: models already use everywhere they document a field.
 EVIDENCE = "#:"
 
-#: How a field says its name came from the game's author rather than from our
-#: own reading. Written as prose so it reads in the source, and matched as a
+#: How a field says its name came from the game's author rather than from a
+#: reading here. Written as prose so it reads in the source, and matched as a
 #: constant so the census can count it: **a name with an author behind it and a
 #: name somebody worked out are not worth the same**, and until this existed a
 #: reader could not tell them apart on the field.
@@ -91,7 +91,7 @@ class NamedColumn:
 
     @property
     def authored(self) -> bool:
-        """Whether the evidence is the game's author rather than our reading."""
+        """Whether the evidence is the game's author rather than a reading here."""
         return AUTHORED in self.evidence
 
 
@@ -149,7 +149,7 @@ def gather() -> list[NamedColumn]:
     """Every positional field carrying a name this project chose.
 
     A placeholder -- ``x1``, ``i9`` -- is left out: it makes no claim, and the
-    question about it is the developer's rather than ours.
+    question about it is the developer's rather than this project's.
     """
     found: list[NamedColumn] = []
     seen: set[tuple[str, str]] = set()

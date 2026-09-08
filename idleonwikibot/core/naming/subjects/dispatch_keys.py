@@ -20,7 +20,7 @@ not logic at all, and modelling it as a naming gap would put 32 tables in a
 review queue that has nothing to ask about them.
 
 **The remaining 148 are `unreachable` and it is not close.** The compiler left no
-key, so no route this project has can name their branches. The harness (Task 38)
+key, so no route this project has can name their branches. The harness
 can *run* them -- 237 rule functions against the corpus's 57 -- which answers what
 they compute and never what to call it. Recorded, so nobody spends a round on it
 again.

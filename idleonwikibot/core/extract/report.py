@@ -50,9 +50,9 @@ class ExtractionReport:
     failed: int
     #: Provenance, so two extractions can be shown to come from the same bundle.
     #:
-    #: **This, and not a path.** The manifest used to record the file the bundle
-    #: was read from, which made it the one artefact that is not a function of
-    #: its inputs: the same bundle derived in two checkouts gave two manifests,
+    #: **This, and not a path.** Recording the file the bundle was read from
+    #: makes the manifest the one artefact that is not a function of its inputs:
+    #: the same bundle derived in two checkouts then gives two manifests,
     #: differing on where the file happened to sit on one machine. The archive
     #: is content-addressed by this hash, so where a copy of that content lived
     #: is not a fact about the capture -- and a reader who wants it is reading a

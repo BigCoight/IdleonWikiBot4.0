@@ -12,10 +12,9 @@ and a text editor produce the same file, and neither can tell which made the
 last change.
 
 **There is no bulk path here and there is not going to be one.** Every function
-in this module takes one key. The friction that hand-editing a 2,228-line TOML
-used to provide was doing safety work -- it was slow, and slow was stopping bad
-names -- and what replaces it is the evidence in front of the eye at the moment
-of the decision. An "accept everything above 0.8" would remove both.
+in this module takes one key. The friction of hand-editing a 2,228-line TOML is
+doing safety work -- it is slow, and slow stops bad names -- and what replaces it
+here is the evidence in front of the eye at the moment of the decision. An "accept everything above 0.8" would remove both.
 """
 
 from __future__ import annotations

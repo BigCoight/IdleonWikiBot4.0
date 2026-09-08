@@ -32,7 +32,8 @@ class MainQuestLine(Model):
     itself says the value is a sprite's vertical position and the field is
     named. `x3[0]` is compared to decide which `Qindicator` file is drawn, and
     what indicator 6 means is recorded nowhere -- so the reading *"the index
-    past which this NPC is finished"* is ours rather than the game's, and it
+    past which this NPC is finished"* is this project's rather than the game's,
+    and it
     stays a position and stays on the developer list.
     """
 

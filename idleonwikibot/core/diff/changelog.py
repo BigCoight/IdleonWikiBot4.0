@@ -23,20 +23,19 @@ Three things happen here and nowhere else:
 * **Fields are labelled and ordered by the model**, through
   :mod:`diff.presentation`.
 
-**A change is carried, not announced.** Three ways of announcing one without
-carrying it were found by reading the output and are fixed here:
+**A change is carried, not announced**, in the three places where announcing
+one is the shorter thing to write:
 
-* A row a patch *added* showed an empty line -- 387 of them across 1.19 to
-  1.20. "Something appeared" is the one thing a reader could already see from
-  the count, so a new row now shows its fields, the same ones a changed row
-  would show. Fields it has no value for are left out and counted: a new card's
-  empty slots are not what a reader came for.
-* A **long value** was cut to its first 70 characters on both sides, so a list
-  that changed at element 40 printed the same prefix twice. A list now says
-  which element moved, a nested object names the field inside it that moved,
-  and a long string is windowed around the change instead of from the start.
-* A row keyed by a **number** was headed by the number, with its own name in
-  the row underneath.
+* A row a patch *added* shows its fields, the same ones a changed row would
+  show. "Something appeared" is what the count already says, and a patch brings
+  387 such rows across 1.19 to 1.20. Fields it has no value for are left out
+  and counted: a new card's empty slots are not what a reader came for.
+* A **long value** is cut around the difference rather than from the start. A
+  list says which element moved, a nested object names the field inside it that
+  moved, and a long string is windowed around the change -- a list that changed
+  at element 40 has the same first 70 characters on both sides.
+* A row keyed by a **number** is headed by its own name, with the number
+  beside it.
 
 **A page is structure, not text.** The changelog stays renderable outside the
 app, and the way to keep that true is for the thing being rendered to know
@@ -139,9 +138,10 @@ class FieldLine:
     """One field of one row, before and after.
 
     ``note`` marks a line that is a remark about the field rather than a value
-    of it -- how many more elements of a list changed than are listed. It reads
-    as a sentence in every renderer instead of being pushed through the
-    before-and-after columns, which produced `7 more elements changed:  -> `.
+    of it -- how many more elements of a list changed than are listed. Every
+    renderer reads it as a sentence rather than pushing it through the
+    before-and-after columns, which have nothing to put in them: a remark
+    driven through those columns comes out as `7 more elements changed:  -> `.
     """
 
     label: str
@@ -250,8 +250,8 @@ class EditLine:
     #: How many places in the rule this fragment sits in, **counted off the
     #: marked rule underneath**. 0 where the marking decomposed the change
     #: differently and no run is this fragment, and then no count is printed at
-    #: all: a number a reader cannot check against the marks below it is the
-    #: thing this replaced.
+    #: all: a number a reader cannot check against the marks below it is worse
+    #: than no number.
     places: int = 0
 
     @property
@@ -488,11 +488,11 @@ def _short(value: Any, limit: int | None = VALUE_LIMIT) -> str:
 def _windowed(before: Any, after: Any, limit: int | None = VALUE_LIMIT) -> tuple[str, str]:
     """Two long values, cut around where they differ rather than from the start.
 
-    Cutting from the start is what produced two identical 70-character prefixes
+    The common prefix is measured first and the window opens :data:`AROUND`
+    characters before it, so the difference is on screen by construction.
+    Cutting from the start instead gives two identical 70-character prefixes
     for a list that changed past element ten: the beginning of a forty-element
-    list is exactly the part that did not change. Here the common prefix is
-    measured first and the window opens :data:`AROUND` characters before it, so
-    the difference is on screen by construction.
+    list is exactly the part that did not change.
     """
     was, now = _text(before), _text(after)
     if limit is None or (len(was) <= limit and len(now) <= limit):
@@ -605,15 +605,15 @@ def _worth_printing(value: Any) -> bool:
     written is what the row *is* -- and a value the game left at nothing is not
     part of what it is. A null, an empty string, an empty container, a false
     flag and a **zero** all say the same thing: the row has no such property.
-    A new nametag was eight lines of ``strength: 0``, ``agility: 0``,
-    ``wisdom: 0`` before its two real bonuses.
+    A new nametag carries eight such lines -- ``strength: 0``, ``agility: 0``,
+    ``wisdom: 0`` -- in front of its two real bonuses.
 
     **Only on a one-sided row.** A field that really moved to zero is a
     comparison -- ``50 -> 0`` is the whole news of a nerf -- and it goes down
     another path, where both sides are written whatever they are.
 
     :data:`NOTHING` says nothing for the same reason a zero does: it is the
-    game's own empty, and `Special type` wrote it on every enemy that has
+    game's own empty, and `Special type` holds it on every enemy that has
     none.
     """
     if isinstance(value, str) and value.strip() == NOTHING:
@@ -631,16 +631,16 @@ def _value_lines(
 ) -> list[FieldLine]:
     """One changed field, as the lines it takes to say what changed inside it.
 
-    A field whose value is a container announced its own change without
-    carrying it: flattened to one string and cut, a nested object and a long
-    list both printed the same prefix on both sides. So the difference is
-    looked for *inside* the value -- the field path for an object, the index
-    for a list -- and only the leaf that moved is printed.
+    The difference is looked for *inside* the value -- the field path for an
+    object, the index for a list -- and only the leaf that moved is printed. A
+    container flattened to one string and cut announces its own change without
+    carrying it: a nested object and a long list both print the same prefix on
+    both sides.
 
     Args:
         depth: How many containers have been opened above this one. At
             :data:`VALUE_DEPTH` the value is printed as it stands rather than
-            opened further -- see what was measured there.
+            opened further -- see :data:`VALUE_DEPTH`.
         limit: How much of one value is shown, or ``None`` for all of it. A
             renderer whose output a person reads on a screen wants a limit; one
             writing a page wants the value, because an elision on a page is a
@@ -709,7 +709,7 @@ def _one_sided(
     recursion above stops at it and prints the whole thing -- which as a single
     string is a line of JSON, and cut to a limit is a line of JSON severed
     mid-key. What it *is* is the only thing there is to say about it, which is
-    decision 165's argument about a new row, one level down.
+    what a row that arrived whole has to say, one level down.
 
     An **object** opens into its fields; a **list** opens into its elements,
     and an element that is an object into that element's fields. Those are the
@@ -718,10 +718,10 @@ def _one_sided(
     and the second is the one that reaches a page as JSON when nothing opens it.
 
     **A container among those fields is opened too**, to whatever depth it goes.
-    Stopping wrote a map layer as `{"id": 0, "name": "Drawing", "order": 2, ...}`
-    and an enemy's drops as a line of JSON with a `1e-07` inside it that nothing
-    formatted -- 33 lines across three pages, and the only JSON left anywhere.
-    A value a reader cannot use is not a shorter way of saying it.
+    Stopping short writes a map layer as `{"id": 0, "name": "Drawing", "order":
+    2, ...}` and an enemy's drops as a line of JSON carrying a `1e-07` that
+    nothing formatted. A value a reader cannot use is not a shorter way of
+    saying it.
 
     Each carries its bare field name, not the path: it is *inside* the line
     above it, which already spells the path out, and a renderer that draws
@@ -914,11 +914,10 @@ def _one_sided_list(
 def _held(label: str, inside: list[FieldLine]) -> list[FieldLine]:
     """One field that holds things, as the line the things sit under.
 
-    **A container is a heading, not a path.** A row that arrived writes its
-    nested fields *under* the field that holds them and a row that changed used
-    to write them as `Castle Convene -> Active -> Cooldown`, so the same data
-    read two ways depending on which side of the patch it was on. This is the
-    changed side taking the arrived side's shape.
+    **A container is a heading, not a path.** A row writes its nested fields
+    *under* the field that holds them, whether it arrived whole or changed.
+    Written as a path instead -- `Castle Convene -> Active -> Cooldown` -- the
+    same data reads two ways depending on which side of the patch it sits on.
 
     A container has no value of its own to write. Its two sides are whatever is
     inside it, which is what the lines beneath say; every renderer already
@@ -978,12 +977,12 @@ def _elements(
     """A list, as the elements that moved.
 
     Matched with :class:`SequenceMatcher` rather than position for position.
-    "The game inserts rows mid-array" is this project's oldest comparison
-    lesson and it holds one level down: a value inserted at the front would
-    otherwise report every element after it as changed.
+    The game inserts rows mid-array, and that holds one level down: a value
+    inserted at the front would otherwise report every element after it as
+    changed.
 
     **Every index that moved is written.** A bulk append is long, and long is
-    what it was; replacing its tail with a count leaves a reader knowing that
+    what it is; replacing its tail with a count leaves a reader knowing that
     something arrived and not what.
     """
     was = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in before]
@@ -1132,10 +1131,9 @@ def _joined(parent: str, child: str) -> str:
 def _collapsed(lines: Sequence[FieldLine]) -> tuple[FieldLine, ...]:
     """A container holding exactly one thing, written as the thing.
 
-    `Enemy.drops` holds a whole drop table whose own field is also `drops`, so
-    a page said `Drops`, and then `Drops` again underneath it with nothing in
-    between. 3.0 unwrapped that case by hand -- ``# Remove the Drop: Drop: []
-    iteration``, on a model with a single field holding a list.
+    `Enemy.drops` holds a whole drop table whose own field is also `drops`,
+    which unwrapped writes `Drops`, and then `Drops` again underneath it with
+    nothing in between.
 
     Stated here over the **lines** rather than over the models, because by this
     point the wrapper's other fields may have gone for reasons the model cannot
@@ -1194,7 +1192,7 @@ def _row_lines(
         if row is None:
             # A row that arrived or vanished whole. It has no before-and-after,
             # so what it *is* is the only thing there is to say -- and saying
-            # nothing was 387 empty rows across one patch.
+            # nothing leaves 387 empty rows on a patch this size.
             lines, hidden = _new_fields(
                 body, style, limit, gone=kind == "removed", names=names
             )
@@ -1224,9 +1222,9 @@ def _row_lines(
                 if here.lifts(change.field):
                     # The block is the row, so what is inside it belongs at the
                     # row's own level -- the same raising :func:`_inside` does
-                    # one level down. Emptying the label instead left the
+                    # one level down. Emptying the label instead leaves the
                     # wrapper standing with nothing in it, and an item whose set
-                    # changed was headed by a blank line.
+                    # changed headed by a blank line.
                     for line in made:
                         lines.extend(line.inside or (line,))
                     continue
@@ -1300,9 +1298,10 @@ def _reported_elsewhere(
 def _shifted(rows: list[RowLine]) -> tuple[PageNote, set[str]] | None:
     """Rows that moved one numeric field by a constant, said once per constant.
 
-    Fourteen items inserted into the slab order shifted every later item, and
-    `SlabItemSortRepo` reported that as **1,514 changed rows** -- this project's
-    oldest comparison lesson one level down, where the *value* is the position.
+    Fourteen items inserted into the slab order shift every later item, which
+    `SlabItemSortRepo` otherwise reports as **1,514 changed rows** -- the game
+    inserting rows mid-array, one level down, where the *value* is the
+    position.
     Said as one line per constant rather than one for the field, because five
     constants is five places rows went in, and that is worth seeing.
     """
@@ -1389,8 +1388,8 @@ def data_pages(
             # repository changed was changed only in fields it hides, so there
             # is nothing to list and no note standing in for anything:
             # `NpcRepo` between 1.20 and 1.20d is two NPCs whose *derived*
-            # placement moved, and that is ours rather than the game's. The
-            # page came out as two empty columns under a heading.
+            # placement moved, which is this project's doing rather than the
+            # game's. The page is two empty columns under a heading.
             #
             # A repository that arrived or vanished whole is kept even so, on
             # the same reasoning as the row.
@@ -1421,12 +1420,10 @@ def data_pages(
 def _rule_line(change: RuleChange) -> RuleLine:
     """One changed rule: the marked rule, and the term lines where there are any.
 
-    **The rule is printed either way**, which is the one thing that changed
-    here. Before, a rule the term matcher cut through was shown whole *instead*
-    of its bullets and every other rule was shown as bullets alone -- so the
-    reader who most needed to see where a change sat, on a rule with a clean
-    bullet saying it happened nine times, was the one who never got the rule.
-    Two paths for one thing, and the second fired zero times on 1.20b to 1.20c.
+    **The rule is printed either way.** Printing it only where the term matcher
+    cut through leaves the reader who most needs to see where a change sits --
+    on a rule with a clean bullet saying it happened nine times -- the one who
+    never gets the rule.
 
     A rule the term matcher cut through still gets no bullets. Printing the good
     ones beside a broken one would report the same change twice, and printing
@@ -1450,8 +1447,8 @@ def _rule_line(change: RuleChange) -> RuleLine:
                 # 0 where the marking has no run that is this fragment. Left at
                 # 0 rather than filled from `TermEdit.repeats`: the two are
                 # different decompositions of one change, and a count taken from
-                # the one a reader cannot see under a rule they can is exactly
-                # the number this task removed.
+                # the one a reader cannot see, under a rule they can, is a
+                # number nothing on the page supports.
                 places=places.get(flatten(edit.after or edit.before), 0),
             )
             for edit in readable

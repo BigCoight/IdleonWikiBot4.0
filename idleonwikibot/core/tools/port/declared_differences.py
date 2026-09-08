@@ -1,4 +1,4 @@
-"""The hand-written accounting of how our export differs from the 3.0 fork's.
+"""The hand-written accounting of how this export differs from the 3.0 fork's.
 
 A rename is mechanical and a consumer codemods it once, so renames are found by
 value and never written down. **A field that keeps its name and changes what it
@@ -38,7 +38,8 @@ DECLARED = paths.OVERRIDES_DIR / "names" / "export_differences.toml"
 
 #: The two things a difference can be, and the table each is declared under.
 #: ``changed`` is a field both sides emit under one name and disagree about;
-#: ``gone`` is a field of theirs our rows do not carry under any name.
+#: ``gone`` is a field of theirs this project's rows do not carry under any
+#: name.
 TABLES = ("changed", "gone")
 
 #: The table a whole repository is declared under, keyed by repository alone
@@ -59,8 +60,8 @@ class Difference:
     field: str
     #: ``changed`` or ``gone``.
     kind: str
-    #: Prose, written by a person. What differs and why ours is the answer we
-    #: mean -- or, where it is not, what it is waiting on.
+    #: Prose, written by a person. What differs and why this project's is the
+    #: intended answer -- or, where it is not, what it is waiting on.
     reason: str
 
     @property

@@ -5,9 +5,6 @@ from __future__ import annotations
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
-#: Column 1 holds this where an upgrade has nothing to unlock it.
-NO_PREREQUISITE = -1
-
 
 class FountainUpgrade(Model):
     """A Fountain upgrade, its cost curve and what unlocks it.

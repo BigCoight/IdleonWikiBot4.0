@@ -109,7 +109,7 @@ def _render(statements: list[Statement], level: int = 0) -> list[str]:
     return out
 
 
-# -- token helpers over our own output ---------------------------------------
+# -- token helpers over this project's own output -----------------------------
 
 
 def _uses(text: str, name: str) -> int:

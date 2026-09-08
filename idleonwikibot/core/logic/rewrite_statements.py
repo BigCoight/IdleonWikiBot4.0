@@ -122,11 +122,11 @@ class Statements(NodeRenderer):
 
         Asks :meth:`_statement` for them, because that is what they are: the
         compiler welds several with the comma operator and each runs once,
-        before the loop. This was the only caller that reached
-        `_n_sequence_expression` from statement position, and it is the reason
-        that handler used to join with newlines -- which then put a newline
-        inside the brackets of every *condition* holding a comma list. Each
-        position now asks for what it means, and neither has to guess.
+        before the loop. This is the only caller that reaches
+        `_n_sequence_expression` from statement position, so having that handler
+        join with newlines instead puts a newline inside the brackets of every
+        *condition* holding a comma list. Each position asks for what it means,
+        and neither has to guess.
         """
         child = self._field(node, "initializer")
         if child is None:

@@ -6,7 +6,8 @@ confidently and wrongly, and nothing downstream could tell. So before the
 harness is used to check anything, it is checked itself -- against the 431
 answers recorded from a *running* client in ``outside_data/oracle/``.
 
-**Nothing here is about our deciphered rules.** No rule of ours takes part, so a
+**Nothing here is about the deciphered rules.** No rule of this project's takes
+part, so a
 difference cannot mean a rule is wrong. It means the environment the harness was
 given is not the environment the client had, and the four buckets below say in
 what way.

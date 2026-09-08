@@ -127,9 +127,9 @@ def already_named(version: Version) -> dict[str, int]:
     that from the game's own data, and a family binding could only restate it or
     override it with something worse.
 
-    Measured on 1.20a before this existed: **ten of the round's twenty slots**
-    were families at 100% named -- `EquipmentKeychain`, `InvStorage`, `CardsZ`,
-    `NPCtoken` and six more -- so half a sitting's review was work already done.
+    Measured on 1.20a without it: **ten of the round's twenty slots** are
+    families already 100% named -- `EquipmentKeychain`, `InvStorage`, `CardsZ`,
+    `NPCtoken` and six more -- so half a sitting's review is work already done.
     That is waste of the other kind: not a wrong answer, but a review slot
     spent where there was no question.
 

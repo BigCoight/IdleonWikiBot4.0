@@ -115,8 +115,9 @@ def _returning(node: Node, source: bytes, names: Names) -> Block:
     The single most important line in this module. The compiler collapses a whole
     function body into one comma expression behind one `return`, and converting
     it as an expression silently drops every assignment before the last comma.
-    Measured while it did: 61 of 148 runnable rules "disagreed", every one of
-    them because a cache the page filled in had never been written on this side.
+    Measured: converting it as an expression makes 61 of 148 runnable rules
+    "disagree", every one because a cache the page fills in is never written on
+    this side.
     """
     if node.type == "parenthesized_expression":
         inside = _named(node)

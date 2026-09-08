@@ -186,7 +186,7 @@ class GameText(str):
 
     Both forms cross into TypeScript. The exported data carries the raw text and
     a `GameText` class that derives the readable form by these same rules, so a
-    consumer reading a field without asking for a form gets what we get, and can
+    consumer reading a field without asking for a form gets the same, and can
     still reach `.raw`. **The class is what crosses, not two strings**: two
     strings would let the pair drift the first time either side reformatted one.
 

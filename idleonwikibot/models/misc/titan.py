@@ -15,7 +15,7 @@ Row, thirteen columns wide. The developer's own notes name nine of them.
     those four reads *"none of these were used, they were gonna be for elemental
     resistence"*, and then *"huh i guess i went with something else, i thought
     they had elemental resistence"*. That is the author not remembering, which
-    is not the same as the author answering -- and our own measurement agrees
+    is not the same as the author answering -- and the measurement here agrees
     with the first half and settles nothing: all four are `1` on all 35 rows.
     """
 

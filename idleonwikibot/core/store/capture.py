@@ -9,11 +9,11 @@ build currently installed, so an input not archived on the day is gone for good.
 They are stored under the bundle's short hash, never under a label, so renaming a
 capture touches no archived byte.
 
-The **derived artefacts** are what our code made of that bundle at the time.
+The **derived artefacts** are what this code made of that bundle at the time.
 They are archived too. An inputs-only capture has no at-the-time record at all,
 so every comparison touching it is silently re-derived by whatever code happens
-to be current, and can no longer answer "what changed between these builds as we
-saw them". Measured, keeping them costs 25.7% on top of a capture already
+to be current, and cannot answer "what changed between these builds as this
+project saw them". Measured, keeping them costs 25.7% on top of a capture already
 accepted at 45.6 MB.
 
 Capture reads what the pipeline has already written -- ``sections/<v>/`` and

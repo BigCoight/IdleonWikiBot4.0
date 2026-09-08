@@ -13,8 +13,9 @@ class Talent(Model):
 
     **Three tables describe a talent and they key it three different ways** --
     by position in the talent table, by the move's name in the attack-move
-    table, by the talent's id in the enhancement table -- so a reader used to
-    look one talent up three times, in three files, under three kinds of key.
+    table, by the talent's id in the enhancement table -- so a reader wanting
+    the whole of one looks it up three times, in three files, under three kinds
+    of key.
 
     Each of the three is still published on its own. This carries them together
     for a reader who wants the whole of a talent, and each part is embedded

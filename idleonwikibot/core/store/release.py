@@ -96,7 +96,8 @@ class ReleaseResult:
     format_version: int
     previous_format: int
     #: The renderer counter, bumped only when the deciphered logic's text
-    #: changes for reasons that are ours. Two captures with different values
+    #: changes for reasons that are this project's. Two captures with different
+    #: values
     #: cannot have their rules compared until the older one is re-derived.
     renderer_version: int
     previous_renderer: int

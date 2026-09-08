@@ -30,11 +30,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from idleonwikibot.core.logic.tokens import SIGNS_A_NUMBER, _render, _tokens, balanced
+from idleonwikibot.core.logic.tokens import SIGNS_A_NUMBER, _render, _tokens
 
 #: Arithmetic the game does to a bonus, as opposed to a bonus it looks up. These
 #: have their arguments read as expressions; everything else that is called is a
-#: reference, and its arguments are the game's business rather than ours.
+#: reference, and its arguments are the game's business rather than this
+#: project's.
 ARITHMETIC = frozenset(
     {"max", "min", "floor", "round", "pow", "abs", "ceil", "sqrt", "len", "str"}
 )
@@ -572,11 +573,6 @@ def holds_word(fragment: str) -> bool:
     every bracket it opens; it is still half a statement.
     """
     return bool(KEYWORDS.intersection(_tokens(fragment)))
-
-
-def is_term(fragment: str) -> bool:
-    """Whether a fragment is a term at all, which is whether its brackets close."""
-    return balanced(fragment)
 
 
 def _is(node: Node, text: str) -> bool:

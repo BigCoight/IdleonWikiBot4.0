@@ -2,8 +2,8 @@
 
 This replaces string-slicing helpers (``getFromSplitArray``,
 ``getFromArrayArray``, ``getFrom4dArray``, ``strToArray`` and the placeholder-swap
-hacks inside them). Rather than guessing at structure with regular expressions, we
-walk the tree-sitter parse tree and evaluate it.
+hacks inside them). Rather than guessing at structure with regular expressions,
+this walks the tree-sitter parse tree and evaluates it.
 
 The subset is deliberately small. Measured over 115 data functions:
 
@@ -320,8 +320,8 @@ class Evaluator:
 
     def _eval_new_expression(self, node: Node) -> Any:
         # The only constructor the data uses is the Haxe StringMap, which the
-        # minifier renames per build -- so we key on "takes no arguments" rather
-        # than on the mangled name.
+        # minifier renames per build -- so the key is "takes no arguments"
+        # rather than the mangled name.
         arguments = node.child_by_field_name("arguments")
         if arguments is None or not arguments.named_children:
             return HaxeMap()

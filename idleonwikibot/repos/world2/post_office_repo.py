@@ -71,7 +71,7 @@ class PostOfficeRepo(Repository[PostOffice]):
             The lines, and the single wider row if the group has one.
             Discarding anything that is not three wide loses one five-wide row
             per rewards group, measured on 1.20a -- six real rows lost to a
-            shape nobody had looked at, and lost silently.
+            shape nobody has looked at, and lost silently.
         """
         parts: list[PostOfficePart] = []
         wide: PostOfficeExtra | None = None

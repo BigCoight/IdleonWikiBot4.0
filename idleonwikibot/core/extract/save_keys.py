@@ -12,8 +12,8 @@ entry it writes names both halves in one call::
 
 So the mapping is a *measurement*, not a proposal: the game states it. That is
 worth insisting on, because the obvious alternative -- reading the names off
-another project that parses saves -- would have turned somebody else's inference
-into our fact.
+another project that parses saves -- turns somebody else's inference into this
+project's fact.
 
 Two shapes appear. Most keys are literal. The rest are per-character, built by
 appending the character's index to a prefix::

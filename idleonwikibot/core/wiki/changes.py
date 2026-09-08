@@ -22,7 +22,7 @@ else reads:
   values; the app and the terminal keep their limit.
 * **No value is ever JSON.** A field holding a structure is written as the
   lines of the things inside it, which is what a reader came for; the JSON is
-  the shape our export happens to have.
+  the shape this project's export happens to have.
 * **Nothing is written in markdown.** A page note is prose on a wiki page, and
   `**bold**` there is four visible asterisks.
 """
@@ -95,7 +95,7 @@ def page_name(repository: str) -> str:
     carries -- the model's own title, through :func:`style_for` -- because the
     two disagreeing is a page addressed `Upgrade` whose first line reads
     `Spelunking Upgrade`, and the bare word is one of eleven repositories it
-    could have been. `Chapter`, `Discovery` and `Tunnel` were the same three
+    could have been. `Chapter`, `Discovery` and `Tunnel` are the same three
     words short, and `Uses` is `Item Uses`.
 
     **The class name is the fallback**, split on its capitals: an archived
@@ -168,13 +168,13 @@ def empty(root: Path) -> list[str]:
     named for the *newer* build alone, so every comparison ending at 1.21 writes
     into `1.21/wikitext/changes` whatever it compared or how -- and a page the
     last run wrote is only overwritten when this run happens to write the same
-    one. A page it no longer produces used to survive, indefinitely, in a
+    one. Left alone, a page a run no longer produces survives indefinitely in a
     directory `wiki-upload` reads by listing.
 
-    That is not hypothetical. `wiki-changes 1.20d 1.21 --at-the-time` writes 24
-    pages; re-derived, the same pair writes 13. The other 11 stayed on disk --
-    all 232 bubbles, all 273 cards, 400 items -- and an upload planned to
-    publish them as 1.21's news, when they are this project's own models moving.
+    The size of it: `wiki-changes 1.20d 1.21 --at-the-time` writes 24 pages and
+    the same pair re-derived writes 13, so 11 stay on disk -- all 232 bubbles,
+    all 273 cards, 400 items -- and an upload publishes them as 1.21's news when
+    they are this project's own models moving.
 
     The records are kept: `_pair.json` is rewritten by the caller immediately,
     and `_uploaded.json` is what was last published, which nothing regenerates.
@@ -387,8 +387,8 @@ def _display(row: RowLine, names: NameSource | None) -> str:
       `EquipmentHats141`.
 
     **A subject whose picture the wiki has not drawn is left to render as a red
-    link.** Seven of eleven item rows had one on 1.20b -> 1.20c and the four
-    that did not were the new items -- so the page announcing a thing nobody has
+    link.** Seven of eleven item rows have one on 1.20b -> 1.20c and the four
+    that do not are the new items -- so the page announcing a thing nobody has
     drawn is exactly where an editor should be told. Monsters are further
     behind: of the 384 the game defines, 185 have an `Idle.gif` and 275 have a
     page at all.
@@ -410,7 +410,7 @@ def _row(
 
     Named the way a reader knows it and not the way the export is keyed. The
     app's changelog shows both -- `Lucky Candle  (Quest111)` -- because a
-    reader there is checking our own data; a wiki reader is not.
+    reader there is checking this project's own data; a wiki reader is not.
 
     **A row the section already names is not named twice.** Where a model says
     its rows are their own sections -- `Meta.kind` naming the same field as
@@ -419,7 +419,8 @@ def _row(
 
     **`RowLine.hidden` is not written here**, and that is the same distinction.
     The count exists so that a field left out cannot be left out silently, and
-    the party who needs to know is us: the terminal, the markdown and the app
+    the party who needs to know is this project: the terminal, the markdown and
+    the app
     all print it, and the app says outright that the model left it out. On a
     published patch note it is a sentence about this project's own
     bookkeeping -- a reader is told a number of fields exist that they are not
@@ -498,7 +499,7 @@ def page_text(page: Page) -> str:
     **A changed row with nothing left to show is not listed.** Its every change
     was in a field this page does not print, so a heading with nothing under it
     would say that something happened and refuse to say what -- which is the
-    fault `_new_fields` was written to end, arriving from the other direction.
+    fault `_new_fields` refuses, arriving from the other direction.
     On 1.19 -> 1.20 that is four rows: an enemy whose navigation moved, a map,
     a tome line and a game attribute.
 

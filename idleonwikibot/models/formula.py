@@ -21,11 +21,10 @@ module adds the two things a reader wants: the actual value at a level, and a
 human-readable description of the curve.
 
 **The curve itself is `models.common.scaling.Scaling`**, which holds the three
-values and calls in here for both. This module used to carry a `Bonus` dataclass
-saying it "attaches to any model carrying func/x1/x2" -- which is what `Scaling`
-is, except that a `Model` can be a field, be diffed, be presented and be
-exported, and a dataclass held by nothing can do none of those. Nothing but its
-own tests ever imported it.
+values and calls in here for both. A plain dataclass "attaching to any model
+carrying func/x1/x2" is the tempting wrong answer: that is what `Scaling` is,
+except that a `Model` can be a field, be diffed, be presented and be exported,
+and a dataclass held by nothing can do none of those.
 """
 
 from __future__ import annotations
@@ -39,8 +38,8 @@ from idleonwikibot.core.extract.errors import ExtractionError
 class UnknownFormula(ExtractionError):
     """A formula name that ``ArbitraryCode5Inputs`` has no branch for.
 
-    The game returns 0 for these. We raise instead, because silently exporting a
-    zero bonus is exactly the kind of quiet wrongness 4.0 is meant to remove.
+    The game returns 0 for these. This raises instead: a silently exported zero
+    bonus is a plausible-looking value in place of a real one.
     """
 
     def __init__(self, name: str) -> None:
@@ -65,23 +64,6 @@ def _decay_lower(x1: float, x2: float, level: float) -> float:
     return (x1 * (level + 1)) / (level + 1 + x2) - (x1 * level) / (level + x2)
 
 
-#: The three `ButtonTasks` writes, which are **not** branches of
-#: ``ArbitraryCode5Inputs``: the game grows a button task's target somewhere
-#: else and this table is the only one in the build that names them. The
-#: developer's own notes write them out::
-#:
-#:     exponent = B * N^#      # = total button clicks
-#:     linear   = B + N * #
-#:     step     = B + floor (#/N)
-#:
-#: **Two of the three are curves this module already had under another name.**
-#: `linear` is arithmetically `bigBase` and `step` is `intervalAdd`; they are
-#: registered separately because the table writes those words and a lookup that
-#: silently answered to a different one would hide a real difference the day the
-#: game introduces one.
-CLICK_CURVES = frozenset({"exponent", "linear", "step"})
-
-
 # name -> (value at level, description template)
 _BRANCHES: dict[str, Callable[[float, float, float], float]] = {
     "add": _add,
@@ -101,6 +83,17 @@ _BRANCHES: dict[str, Callable[[float, float, float], float]] = {
     "reduce": lambda x1, x2, level: x1 - x2 * level,
     "reduceLower": lambda x1, x2, level: x1 - x2 * (level + 1),
     "PtsSpentOnGuildBonus": lambda x1, x2, level: _add(x1, x2, level) - x2 * level,
+    # The three `ButtonTasks` writes, which are **not** branches of
+    # `ArbitraryCode5Inputs`: the game grows a button task's target somewhere
+    # else, and that table is the only one in the build naming them. The
+    # developer's own notes write them out as `exponent = B * N^#` -- where `#`
+    # is total button clicks -- `linear = B + N * #` and `step = B + floor(#/N)`.
+    #
+    # **Two of the three are curves above under another name.** `linear` is
+    # arithmetically `bigBase` and `step` is `intervalAdd`; they are registered
+    # separately because the table writes those words, and a lookup that
+    # silently answered to a different one would hide a real difference the day
+    # the game introduces one.
     "exponent": lambda x1, x2, level: x1 * pow(x2, level),
     "linear": lambda x1, x2, level: x1 + x2 * level,
     "step": lambda x1, x2, level: x1 + math.floor(level / x2) if x2 else x1,

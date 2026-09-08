@@ -17,9 +17,9 @@ only where the derivation reads badly:
 
 ``Meta.hide``
     Fields a changelog leaves out, and a hidden field is *counted* in the report
-    rather than vanishing from it -- ``intToWiki`` filtered, which meant a field
-    nobody had thought to list changing was invisible, and a changelog that can
-    hide a change is not a changelog.
+    rather than vanishing from it. A filter that simply drops them makes a change
+    to a field nobody thought to list invisible, and a changelog that can hide a
+    change is not a changelog.
 
     **Declared by the model that owns the field, and only by it.** A repository
     whose row holds another model does not list that model's fields: the held
@@ -64,7 +64,7 @@ from idleonwikibot.repos.registry import all_repositories
 
 #: What every repository class in this project is called at the end of its name.
 #: Dropped from a qualifier, because the answer a reader wants is `Companion`
-#: and `CompanionRepo` is a class we wrote.
+#: and `CompanionRepo` is a class this project wrote.
 REPOSITORY_SUFFIX = "Repo"
 
 #: Where a capital starts a new word in a class name, as the wiki's own page
@@ -399,7 +399,7 @@ def _held_models(model: type[Model]) -> dict[str, type[Model]]:
     """Each field of one model that holds another model, and which model.
 
     Reads the annotation rather than a row, so a field that happens to be empty
-    on the build in front of us still knows what it holds. A model in a list, in
+    on the build being read still knows what it holds. A model in a list, in
     an optional, or declared directly all answer the same -- those are the three
     shapes the models here use, and a field holding two different models is not
     one of them and is left out rather than guessed at.

@@ -6,7 +6,7 @@ usefully undo in bulk. So the plan is always computed, always printed, and only
 carried out when the run says so explicitly.
 
 **A page the bot did not write is never edited.** Three things say a page is
-ours and they do different jobs:
+this project's, and they do different jobs:
 
 - a **marker comment** at the top of the page, which is what the refusal is
   actually decided on. It is on the page itself, so a person who takes a page
@@ -147,7 +147,8 @@ class Plan:
     #: True where this edit is only happening because the run said ``--adopt``:
     #: the page is there, it does not carry the marker, and without that flag it
     #: would have been refused. Counted separately in the plan, because taking
-    #: over somebody's page is a different act from editing our own.
+    #: over somebody's page is a different act from editing one of this
+    #: project's own.
     adopted: bool = False
 
 
@@ -167,7 +168,7 @@ class Run:
 
 
 def wrap(text: str, version: str) -> str:
-    """One page's text, marked as ours and filed in the category.
+    """One page's text, marked as this project's and filed in the category.
 
     The marker leads and the category trails, which is where MediaWiki wants a
     category and where an editor will look for a warning.
@@ -204,7 +205,7 @@ def plan_page(
 
     Args:
         title: The page's name on the wiki.
-        text: What we would put there, before it is marked.
+        text: What this project would put there, before it is marked.
         current: What is there now, or None when the page does not exist.
         version: The build the text was generated from.
         sent: The exact text last sent to the wiki for this page, where there
@@ -222,7 +223,7 @@ def plan_page(
             it is for, and the diff is shown before it goes.
 
     Returns:
-        The plan. A page that already says exactly what we would write is
+        The plan. A page that already says exactly what would be written is
         skipped rather than edited: an edit that changes nothing still shows up
         in everybody's watchlist.
 
@@ -379,7 +380,7 @@ def credentials(
 
     Otherwise the environment answers, per field, and the default file fills
     whichever half it left empty -- so a machine with `IDLEON_WIKI_PASSWORD`
-    set behaves exactly as it did before this existed, and CI is untouched.
+    set needs no credentials file at all, and CI is untouched.
 
     Args:
         username: From the command line. Only ever the name; there is no
@@ -412,7 +413,7 @@ def credentials(
 def write_manifest(root: Path, version: str, run: Run) -> Path:
     """Record what was written, as a record and not as permission.
 
-    Read back only to answer *what did we put there*. Nothing decides whether a
+    Read back only to answer *what was put there*. Nothing decides whether a
     page may be edited from this file: that is the marker's job, on the page.
 
     Args:

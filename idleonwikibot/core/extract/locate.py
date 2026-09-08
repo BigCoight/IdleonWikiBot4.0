@@ -6,8 +6,8 @@ heuristic end pattern, switched on which build this is. A registry of ~180
 such entries is edited by hand, produces an empty string when a name changes,
 and needs the bundle run through prettier first so the patterns match.
 
-Here we parse the bundle once with tree-sitter and walk the tree for assignments of
-the shape ``<anything>.Name = function () { ... }``. Formatting is irrelevant, brace
+Here the bundle is parsed once with tree-sitter and the tree walked for
+assignments of the shape ``<anything>.Name = function () { ... }``. Formatting is irrelevant, brace
 matching is the parser's problem, and the result is a complete inventory rather than
 only the sections someone remembered to register -- which is what makes the
 version-to-version "what appeared this patch" report possible.
@@ -220,8 +220,8 @@ def find_module_constants(tree: Tree) -> dict[str, dict[str, Node]]:
 
     Returns:
         Owner alias, to constant name, to the unevaluated value node. Evaluation is
-        left to the caller so that a constant we cannot evaluate only breaks the
-        sections that actually use it.
+        left to the caller so that a constant nothing here can evaluate only
+        breaks the sections that actually use it.
     """
     constants: dict[str, dict[str, Node]] = {}
     stack: list[Node] = [tree.root_node]

@@ -432,7 +432,7 @@ def collect(
     # `save.TowerInfo[13]` -- so the runs are the `slot span` subject and adding
     # 1,683 rows here for them would bury every slot anybody can name. What the
     # loops are worth *here* is that they reach the write: a slot spelled in a
-    # read and written only inside a loop used to have no route at all.
+    # read and written only inside a loop otherwise has no route at all.
     paired = _aligned_names(tree, known, corpus)
 
     # A slot somebody has already ruled on stays in the universe whether or not

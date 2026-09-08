@@ -42,7 +42,7 @@ TABLE = "version"
 #: Matches the ``label = "1.20"`` line of a row, for an in-place relabel.
 _LABEL_LINE = re.compile(r'^(\s*label\s*=\s*)"[^"]*"(.*)$')
 
-#: Matches ``sha256 = "..."``, which is what says which row we are inside.
+#: Matches ``sha256 = "..."``, which is what says which row a line is inside.
 _SHA_LINE = re.compile(r'^\s*sha256\s*=\s*"([0-9a-fA-F]+)"')
 
 _HEADER = """\
