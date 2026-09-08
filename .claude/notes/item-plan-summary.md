@@ -115,11 +115,11 @@ that parameter is buckling: the longest is **7,988 characters**, eight notes are
 single-line `<table>` HTML because wiki table markup needs a pipe at line start,
 and **not one of the 54 contains a newline**.
 
-### Riftwalker Nametag -- one of the 65 that names the item
+### Riftwalker Nametag -- one of the 63 that names the item
 
-**1,861 of 1,926 pages carry no argument**: the title finds exactly one item.
-65 do not, because a replica or a dungeon copy shares the title, so those name
-the item outright:
+**1,863 of 1,926 pages carry no argument**: the title finds exactly one item.
+63 do not, because a trophy or nametag replica shares the title -- 61 of them --
+plus `TestObj1` and `Quest66`. Those name the item outright:
 
     {{ItemInfobox|EquipmentNametag1}}
     {{ItemSections|EquipmentNametag1}}
@@ -138,13 +138,17 @@ the dungeon copy to the other item's page.
 
 **The rule, settled 2026-09-08: where a dungeon item and an ordinary one ship
 the same name, the dungeon one takes `(Dungeon)`.** So this is now `Flap Flops
-(Dungeon)`, with a page of its own, and the existing page is left alone. Eight
+(Dungeon)`, with a page of its own, and the existing page left alone. Eight
 names collide that way across all 2,461 items and all eight are handled.
 
-    {{ItemInfobox|DungEquipmentShoes1}}
-    {{ItemSections|DungEquipmentShoes1}}
+And because the new title is unique, the page needs no argument after all:
 
-`Quartz Pendant (Dungeon)` is the other one this rule created.
+    {{ItemInfobox}}
+    {{ItemSections}}
+
+`Quartz Pendant (Dungeon)` is the other one this rule created. Renaming them is
+what took the pages needing an argument from 65 to 63, and the Slab items
+linking to another item's page from 2 to 0.
 
 ---
 
@@ -184,7 +188,7 @@ bounding `--overwrite`. Widening it is a decision about what the bot may write.
 `wiki-edit-once` already edits one named page, writes no ownership marker and
 prints the diff first -- the right shape, not yet pointed at a list.
 
-**The mainspace job is create 227 and edit 2,094.** That is the price of not
+**The mainspace job is create 229 and edit 2,094.** That is the price of not
 overwriting the old templates, and it is worth paying: an overwritten
 `{{InfoItem}}` changes 1,689 pages the moment it is saved, with no way to move
 one at a time and no way back.
