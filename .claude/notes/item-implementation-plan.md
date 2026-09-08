@@ -124,7 +124,9 @@ follow, applied one level up -- `{{InfoItem}}`, `{{Usedin}}` and
 them.
 
 Names settled at the same time, no prefix, as the tables: **`ItemInfobox`,
-`ItemSources`, `ItemUsedIn`, `ItemRecipe`**, and a wrapper **`ItemPage`**.
+`ItemSources`, `ItemUsedIn`, `ItemRecipe`**, and **`ItemSections`** for the block
+that draws whichever of them the data says this item has. `ItemPage` was the
+name while it was one wrapper; it is two calls now, so nothing is called that.
 
 **What it costs, measured 2026-09-08.** Not overwriting means every item page is
 edited rather than none:
@@ -167,17 +169,73 @@ a page:
 | three | 463 (24.0%) |
 | **all four** | **9 (0.5%)** |
 
-**This is the argument for the wrapper.** Which sections a page has is one of
-sixteen combinations, it is a fact the data already holds, and **it changes with
-patches**. A page that called the parts itself would hard-code its combination,
-and an item that gained a recipe would need a hand edit before the page showed
-one -- the table right and the page wrong. `{{ItemPage|Copper}}` lets the data
-decide, so the page is written once and never edited again for a section
-appearing or disappearing.
+**This is the argument for letting the data decide.** Which sections a page has
+is one of sixteen combinations, it is a fact the data already holds, and **it
+changes with patches**. A page that called each section itself would hard-code
+its combination, and an item that gained a recipe would need a hand edit before
+the page showed one -- the table right and the page wrong.
 
-The infobox keeps the editorial arguments -- `notes`, and anything else a person
-writes. What comes from `ItemData` is only what the game says: type, level,
-stats, sell price.
+### Two calls, and the note goes between them
+
+    {{ItemInfobox}}
+    Ordinary wikitext. Tables, lists, links, newlines, pipes -- all of it.
+    {{ItemSections}}
+
+**Not one wrapper**, because prose has to sit between the infobox and the
+tables, and `{{InfoItem}}` shows what happens when it cannot. That template is
+already a wrapper: after `</infobox>` it emits `{{{notes|}}}` and then queries
+`VendorItems`, `AnvilCraft` and the rest. So a note is a template parameter
+today, and the parameter is buckling:
+
+| | |
+| --- | --- |
+| longest note | **7,988 characters**, on `Eternal Card Pack` |
+| notes containing a table | **8**, every one written as single-line `<table>` HTML |
+| notes containing a pipe | **29 of 54** |
+| notes containing a newline | **0** |
+
+Wiki table markup needs `|` at the start of a line, and inside a template
+parameter that starts a new parameter -- so editors wrote HTML instead. Splitting
+the call is what makes a note ordinary wikitext again.
+
+### Keyed by the page's title, with the internal name as an override
+
+**The maintainer, 2026-09-08.** `{{ItemInfobox}}` with no argument looks the
+item up by `{{PAGENAME}}`; `{{ItemInfobox|TestObj1}}` overrides that and looks
+up by internal name.
+
+**Measured: 1,861 of 1,926 titles resolve to exactly one item.** So 96.6% of
+pages carry no argument at all, and 65 carry one -- 61 of them a trophy or
+nametag whose replica shares the name, plus `TestObj1`, `Quest66`,
+`DungEquipmentShoes1` and `DungEquipmentPendant0`.
+
+**It needs two guards, and without them the default is worse than no default.**
+
+**One: the lookup must find exactly one row, and say so when it does not.**
+Both failures are silent otherwise. Nothing found means a page goes blank --
+which is what a rename does, and `Pet Egg` -> `Mob Egg` is the one this game has
+already produced. More than one found means the page shows another item's
+numbers, which is `Flap Flops` showing the shoes it copies. So the module counts
+rows and renders a visible message and a tracking category for 0 or 2+, naming
+the internal names to choose between: the error tells the editor exactly what to
+type.
+
+The count also moves with patches -- a new item sharing a title turns a working
+zero-argument page ambiguous -- so the guard is what keeps the default safe
+rather than a nicety. The bot knows which titles are ambiguous and can write the
+argument on exactly those pages, and re-check every run.
+
+**Two: query a `NameKey` column, not `Name`.** 24 item titles carry an
+apostrophe, and that is not a mismatch but a **failed query**: Cargo strips
+backslashes before building SQL, so an apostrophe cannot be escaped and ends the
+string. `_name_key` already solves this for talents and companions by removing
+them, and it is safe here -- checked across all 2,461 items, **no two names
+share a key**. Use `=` rather than `LIKE` while there: no item name contains
+`_` or `%` today, but those are LIKE wildcards and `LIKE` is what
+`{{InfoItem}}` uses.
+
+The infobox keeps the editorial arguments a person writes. What comes from
+`ItemData` is only what the game says: type, level, stats, sell price.
 
 Items keep two more manual halves that already exist and work:
 `{{Sources/datarow}}` into `ExtraSourceData` and `{{Usedin/datarow}}` into
