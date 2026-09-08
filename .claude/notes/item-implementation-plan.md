@@ -115,10 +115,69 @@ goes on Copper Ore, and `{{InfoItem}}` already takes a `notes=` argument.
 That gives the rule for every future subject: **a notes table exists only where
 the thing it describes has no page of its own.**
 
-It also settles what `{{InfoItem}}` becomes. The page keeps calling it, and the
-call keeps the editorial arguments -- `notes`, and anything else a person
-writes. What moves into `ItemData` is only what the game says: type, level,
-stats, sell price. The infobox reads one and is handed the other.
+### New templates beside the old ones, and the item pages move
+
+**The maintainer, 2026-09-08: do not overwrite the existing templates. Write new
+ones and change the item pages to call them.** The same rule the tables already
+follow, applied one level up -- `{{InfoItem}}`, `{{Usedin}}` and
+`{{Detrecipe}}` are untouched and keep working for as long as anything calls
+them.
+
+Names settled at the same time, no prefix, as the tables: **`ItemInfobox`,
+`ItemSources`, `ItemUsedIn`, `ItemRecipe`**, and a wrapper **`ItemPage`**.
+
+**What it costs, measured 2026-09-08.** Not overwriting means every item page is
+edited rather than none:
+
+| template | article pages calling it |
+| --- | --- |
+| `Usedin` | 1,849 |
+| `InfoItem` | 1,689 |
+| `Detrecipe` | 411 |
+| `InfoCard` | 275 |
+| `InfoStamp` | 130 |
+
+**2,094 distinct item pages.** So the mainspace job is *create 227 and edit
+2,094*, not *create 227*. That is the price of leaving the old templates alone,
+and it is worth paying -- an overwritten `{{InfoItem}}` changes 1,689 pages at
+once with no way to move one at a time and no way back.
+
+### An empty section is omitted, heading and all
+
+**Which is already the convention.** `Dreadlo Ore` and `Copper Ore` do not call
+`{{Usedin}}` at all; there is no empty heading anywhere on an item page. So each
+part template carries its own heading and suppresses the heading with the
+content.
+
+**Emptiness is the normal case, not the exception.** Of the 1,926 items that get
+a page:
+
+| section | has it | empty on |
+| --- | --- | --- |
+| sources | 1,577 (81.9%) | 349 |
+| used-in | 606 (31.5%) | 1,320 |
+| detailed drops | 580 (30.1%) | 1,346 |
+| recipe | 410 (21.3%) | 1,516 |
+
+| sections on a page | pages |
+| --- | --- |
+| none -- infobox and notes only | 317 (16.5%) |
+| one | 526 (27.3%) |
+| two | 611 (31.7%) |
+| three | 463 (24.0%) |
+| **all four** | **9 (0.5%)** |
+
+**This is the argument for the wrapper.** Which sections a page has is one of
+sixteen combinations, it is a fact the data already holds, and **it changes with
+patches**. A page that called the parts itself would hard-code its combination,
+and an item that gained a recipe would need a hand edit before the page showed
+one -- the table right and the page wrong. `{{ItemPage|Copper}}` lets the data
+decide, so the page is written once and never edited again for a section
+appearing or disappearing.
+
+The infobox keeps the editorial arguments -- `notes`, and anything else a person
+writes. What comes from `ItemData` is only what the game says: type, level,
+stats, sell price.
 
 Items keep two more manual halves that already exist and work:
 `{{Sources/datarow}}` into `ExtraSourceData` and `{{Usedin/datarow}}` into
