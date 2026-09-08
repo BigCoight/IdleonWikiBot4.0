@@ -88,14 +88,14 @@ store in a field at all.
 
 | table | rows | the block | its fields |
 | --- | --- | --- | --- |
-| `ItemData` | 2,461 | the 34 scalars, plus name, slab order, obtainable | ~38 columns |
+| `ItemData` | 2,461 | the 31 scalars, plus name, slab order, obtainable | ~35 columns |
 | `ItemSourceData` | 6,284 | `SourceRepo`, one row per source | |
 | `ItemRecipeSteps` | 3,404 | `RecipeRepo`, one row per step | |
 | `ItemUses` | 1,813 | `UsesRepo` | |
 | `ItemSets` | 420 | `itemSet` | 4 |
-| `CardData` | 273 | `cardData` | 8 |
-| `StampData` | 128 | `stampData` | 11 |
-| `StatueData` | 32 | `statueData` | 4 |
+| `CardData` | 273 | `cardData`, plus `dropChance` | 9 |
+| `StampData` | 128 | `stampData`, plus `itemId` and `bonus` | 13 |
+| `StatueData` | 32 | `statueData`, plus `bonus` | 5 |
 | `FishingToolkits` | 28 | `fishingToolkit` | 9 |
 | `GoldenFoods` | 17 | `goldenFoodData` | 2 |
 | `TrapBoxes` | 11 | `trapBox` | 2 |
@@ -115,9 +115,31 @@ statues. True, and irrelevant: `{{ItemSections}}` runs **a query per section**
 rather than a join, because that is what suppressing an empty section requires.
 It never joins, so it never drops a row.
 
-**`dropChance` stays on `ItemData`.** It is a scalar. That is the rule working,
-not an exception to it -- what made `CardDropChances` look like a table was
-`CardDropChanceRepo` existing, and a repository is not a table.
+**The rule is not really about scalars: a field belongs to the table whose
+subject it describes.** Cargo forces a nested object into a table. A scalar
+follows its kind -- to that kind's table where the kind has one, and to
+`ItemData` otherwise. Stated as *scalar means column* it gave the wrong answer
+for three fields:
+
+| field | non-empty on | belongs to |
+| --- | --- | --- |
+| `dropChance` | 227 | `CardData` -- a card's drop chance is the card's |
+| `itemId` | 128 | `StampData` |
+| `bonus` | 160 | `StampData` **and** `StatueData` |
+
+`bonus` is the one that shows why. It appears on `StampItem` and `StatueItem`
+and nothing else, so a single `ItemData` column would hold a stamp's bonus and a
+statue's bonus under one name -- two different quantities that would then be
+queried and compared as though they were one. Split across the two tables they
+stop pretending to be the same field.
+
+Five single-kind scalars stay on `ItemData` because their kind has no table and
+one column does not justify inventing one: `family` and `rarity` on obols,
+`reach` on weapons, `tier` on stones, `maxCharge` on skulls.
+
+So `ItemData` carries 31 scalars, not 34. What made `CardDropChances` look like
+a table of its own was `CardDropChanceRepo` existing -- and a repository is not
+a table, which is the same mistake in the other direction.
 
 **Seven tables need not be seven pipelines.** One data page can carry all seven
 blocks and one `Data:` page can make seven store calls, so the cost is a handful
