@@ -81,3 +81,41 @@ Three answers, and no more work happens until one is chosen:
 **Whichever it is, the event handlers and the `_customBlock_` procedures go
 together.** They are the same kind of thing measured two ways, and splitting
 them would put `MonsterKill` in one document and `_event_KILL` in another.
+
+---
+
+## Answered, 2026-09-08: they stay out, and this is the measurement
+
+**Answer 3.** Recorded as decision 257 in `.claude/context/decisions/logic.md`,
+stated as a rule in `core/logic/dispatch.py`, and pinned by two tests against the
+bundle.
+
+The table above reproduces exactly on `47a60ba994e6`. `6,200,986` reproduces too
+and is the **largest** definition of each repeated name; the pipeline's own rule
+keeps the **first**, which is `5,687,019`. Three things this brief does not say,
+all of which bear on reopening it:
+
+- **The name is not the unit.** 631 handler names are **1,391 definitions** --
+  `_event_Updating` 37 times with 36 different bodies, `_event_Portal1` 144
+  times. Keying on the name drops 928 silently. They resolve: matching each
+  handler's prototype object literal against its class's `__name__` names **all
+  1,391 across 212 classes with no collisions**, so the honest volume is 1,443
+  documents and 9,147,826 characters -- 7.0 times the 1,298,372 the corpus is
+  cut from.
+- **The argument that carried 115 is not here.** 49 unrendered functions called
+  from 908 sites, reached by 356 rules, became **17 of the 683 from 39 sites**,
+  reached by 24 of 1,678.
+- **The output is not fit to publish, and it is the renderer and not the
+  subject.** All 683 render in 189 seconds without a failure, but 498 carry the
+  compiler's temporaries raw and **271 lines across 40 are malformed** --
+  `if null == g = 59:`. The corpus ships 6 such lines in one rule today; see
+  `.claude/tasks/render-an-assignment-used-as-an-expression-with-its-parentheses.md`.
+
+**The constraint this brief sets holds.** Splitting the blocks from the handlers
+looked attractive -- the 52 blocks are uniquely named and called from the corpus,
+the handlers are neither -- but `_event_KILL` is 211 rendered lines of drop logic
+that *also* calls `MonsterKill`, not a forwarder to it.
+
+**What would reopen it: a renderer that renders a statement.** `LevelUp` reads
+well and says something true about the game. Two thirds of the rest states the
+minifier's plumbing as though it were the game's.

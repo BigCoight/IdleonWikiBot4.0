@@ -943,3 +943,94 @@ has it rendered without anybody noticing the gap first.
 
 **Only the handlers, of 7,663 property functions.** The rest are the engine's
 own, and four of them do dispatch on strings; see decision 252.
+
+## Where the corpus stops: a function that returns nothing (Task 117, 2026-09-08)
+
+**257. A function that computes no answer is not a rule, and the corpus stops
+there. That line is now a decision rather than an accident of what `scan`
+finds.** Measured 2026-09-08 on 1.21 (`47a60ba994e6`).
+
+| | distinct | in the corpus | left out |
+| --- | ---: | ---: | ---: |
+| `_customBlock_*` returning nothing | 66 | 14 | **52** |
+| `_event_*` | 463 | 0 | **463** |
+| `_customEvent_*` | 168 | 0 | **168** |
+| **total** | **697** | **14** | **683** |
+
+**The 14 are in because they hold a string chain, and that test has never been
+about whether a function returns anything.** `GrowImgInstREAL`, `ActionBlock`,
+`killmonsterQuest`, `DungAction`, `AFKcode`, `TaskProgress`, `ItemUsed`,
+`KilledMonsterType`, `performETCaction`, `AdjustImgInst`, `ColosseumAction`,
+`DoActionOnActor`, `OfficeboxOrders`, `givReward`. So "a rule returns a value"
+is a line the whole-function mode draws (decision 251) and the chain does not,
+and the corpus already holds side-effect code -- `GrowImgInstREAL` is also one
+of the 41 rules that carry what they draw, from
+`overrides/names/logic_kinds.toml`.
+
+**The reason is that nothing this project has can check a procedure.** The value
+check runs a rule against the game's own answer and needs a return; the
+changelog reports arithmetic that changed and a procedure has none. A rendered
+run of engine calls would be the only thing in the corpus that no check reaches,
+sitting under a heading that says these are the game's rules.
+
+### The three measurements that settle it, and not taste
+
+**The cross-link argument that carried the whole-function mode does not carry
+here.** Decision 251 turned on how many unrendered functions a rendered rule
+calls: **49 of 100, from 908 sites**, reached by 356 of the 1,578 rules of the
+time. For these it is **17 of the 683, from 39 sites**, reached by only **24 of
+the 1,678** --
+`CreateMonster` at 8 sites, `AddStatusToMonster` at 6, `DropSomething` and
+`giveEXP` at 5 each, and thirteen more at one or two. The dangling link this
+would repair barely exists.
+
+**The name is not the unit, so the volume is not the one a count of names
+gives.** 631 handler names are **1,391 definitions**: `_event_Updating` is
+written 37 times with 36 different bodies, `_event_Portal1` 144 times,
+`_event_OffscreenPortals` 109. Keying on the name would render one arbitrary
+body per name and drop 928 others silently. **They can be named, and this is the
+part worth not re-deriving**: each sits in a prototype object literal reachable
+by a walk --
+
+```js
+A["scripts.ActorEvents_198"] = Oq, Oq.__name__ = "scripts.ActorEvents_198",
+Oq.prototype = E(ua.prototype, { _event_Updating: function (e) { ... } })
+```
+
+-- and matching each handler's enclosing object against the `X.prototype =`
+assignment, then `X` against its own `__name__`, resolves **all 1,391 of 1,391
+across 212 classes with no collisions**. The honest unit is
+`scripts.ActorEvents_198._event_Updating` and the honest volume is **1,443
+documents and 9,147,826 characters of source -- 7.0 times the 1,298,372 the
+whole corpus is cut from**.
+
+**The output is not fit to publish, and that is a fact about the renderer.** All
+683 render without one failure in 189 seconds, to 5,908,816 characters and
+89,866 lines against the corpus's 906,771 and 12,001. But the simplifier was
+built for an expression and these are runs of statements:
+
+| | |
+| --- | ---: |
+| carrying the compiler's temporaries raw (`e = Engine.engine`, then `e.gameAttributes.X = ...`) | **498 of 683**, 9,821 lines |
+| printing an assignment inside a comparison -- `if null == g = 59:` | **271 lines across 40**, against 6 lines in 1 rule of the corpus today |
+| opening with `this.wrapper.enabled`, the behaviour's own on-switch | 462 of 683 |
+| rendering to nothing, the body being `{}` | 6, five of them blocks |
+
+### What would change the answer
+
+**A renderer that renders a statement.** The blocker is not the question of
+whether behaviour belongs on a page -- `LevelUp` reads well and says something
+true about the game -- it is that two thirds of the output states the minifier's
+plumbing as though it were the game's, and 40 functions state something that is
+not valid at all. Fix that and the question is worth putting again.
+
+**The event handlers and the `_customBlock_` procedures go together, and that
+holds under test.** Splitting them looks attractive -- the 52 blocks are
+uniquely named and called from the corpus, the 1,391 handlers are neither -- but
+`_event_KILL` is **211 rendered lines of drop logic that also calls
+`MonsterKill`**, not a forwarder to it. A split puts half of what happens on a
+kill in each document.
+
+**`_customBlock_GiveItem` is the case the table cannot express.** It is defined
+twice, once returning a value (13,649 characters) and once not (610). Returning
+a value is a property of a definition and not of a name.

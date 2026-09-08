@@ -604,6 +604,49 @@ class TestAgainstTheRealBundle:
         assert "inputs:" not in result.render()
 
 
+class TestTheCorpusHoldsNothingThatComputesNothing:
+    """The boundary of what the corpus is, against the bundle itself.
+
+    697 functions in the game return no value of their own -- 66 marked blocks
+    and all 631 event definitions -- and 14 are in the corpus because they hold
+    a string chain, which is a separate test. The other 683 stay out: nothing
+    here can check a run of engine calls, because the value check needs a return
+    and the changelog reports arithmetic that changed.
+
+    These pin the property rather than the 683, so a new game build cannot fail
+    them by adding a handler.
+    """
+
+    pytestmark = pytest.mark.slow
+
+    def test_a_rule_taken_whole_always_returns_a_value(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        # Lifting the gate renders 5.9 million characters that no check reaches,
+        # under a heading saying these are the game's rules.
+        whole = [
+            (name, branch)
+            for name, branches in real_decipherer.functions.items()
+            for branch in branches
+            if branch.whole
+        ]
+        assert len(whole) > 50, "the whole-function mode found nothing to check"
+        assert [name for name, branch in whole if not returns_a_value(branch.body)] == []
+
+    def test_no_event_handler_is_in_the_corpus_whole(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        # The 631 handlers are the bulk of what stays out. One reaching the
+        # corpus whole means the marker gate moved, which is a decision and not
+        # a side effect of another change.
+        assert [
+            name
+            for name, branches in real_decipherer.functions.items()
+            if name.startswith(("_event_", "_customEvent_"))
+            and any(branch.whole for branch in branches)
+        ] == []
+
+
 class TestTheConsoleFold:
     """`logic --function X --key Y` folds a long line; the file keeps the line.
 

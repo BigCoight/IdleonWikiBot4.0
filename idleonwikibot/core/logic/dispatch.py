@@ -65,6 +65,18 @@ function"* is not: every function in the bundle returns something, so shape
 cannot separate a rule from a helper, an engine call or the minifier's own
 plumbing. ``_customBlock_`` is the game's statement that the function is one of
 its blocks, and it is the only boundary here that is not arbitrary.
+
+**A function that computes no answer is not a rule, and the 683 of them stay
+out.** The bundle holds 697 that return nothing -- 66 marked blocks, 463
+``_event_*`` and 168 ``_customEvent_*`` -- and 14 are already here because they
+hold a string chain, which is a separate test and has never been about
+returning. The rest are runs of engine calls: they spawn, drop, draw and play a
+sound. Nothing this project has can check one. The value check runs a rule
+against the game's own answer and needs a return, and the changelog reports
+arithmetic that changed. Rendering them is not a matter of lifting the gate
+either -- the simplifier is built for an expression, and two thirds of the
+output would state the minifier's own temporaries as though they were the
+game's.
 """
 
 from __future__ import annotations
