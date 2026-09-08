@@ -510,18 +510,34 @@ numbers answer different questions and both are worth having: 227 is the page
 backlog, 36 is what changes the day the table is swapped.
 `scratch/slab_new_red.py` separates them.
 
-### Two Slab items link to a page about a different item
+### A head-on collision goes to the dungeon side
 
-Not red links -- **worse**, because nothing looks wrong. The title exists and
-the page under it is about an item that is not in the Slab:
+**The maintainer's rule, 2026-09-08: where a dungeon item and an ordinary one
+ship the same name, the dungeon one takes `(Dungeon)`.** The plain name belongs
+to the item you can keep.
 
-| Slab item | sells for | title | the page describes | which sells for |
+Checked across all 2,461 items -- by `craftCategory = DUNGEON`, a `Dungeon`
+type, or a `Dung` key -- **eight names collide that way**, and all eight are now
+in `wiki_names`. Two were found only by this sweep, and both were pages showing
+another item's numbers:
+
+| Slab item | sells for | was titled | page describes | which sells for |
 | --- | --- | --- | --- | --- |
 | `DungEquipmentShoes1` | 175 | Flap Flops | `EquipmentShoes10` | 200 |
 | `DungEquipmentPendant0` | 175 | Quartz Pendant | `EquipmentPendant13` | 6,500 |
 
-Both are the dungeon-copy shape already handled ten times over and want the
-same `(Dungeon)` suffix.
+Now `Flap Flops (Dungeon)` and `Quartz Pendant (Dungeon)`, so both get a page of
+their own and the existing pages are left alone. **Slab items linking to another
+item's page: 0.** Pages to create rises 227 -> **229**, which is those two.
+
+**`Wooden Spear` is the ninth of the shape and takes no entry.** Its dungeon
+side is three items -- `DungWeaponSword1`, `DungWeaponWand1`, `DungWeaponBow1`
+-- so one suffix cannot separate them from each other, and none is in the Slab,
+so none gets a page. `TestObj1` holds the plain name and the wiki's page already
+describes it: level 4, weapon power 10.
+
+**And where both sides are dungeon items the suffix says nothing** -- that is
+the five `Eclectic Ordeal` fisticuffs, which continue the numerals instead.
 
 **A shared title is not a wrong link, and assuming it was over-reported this by
 a factor of two.** 64 Slab titles are also wanted by an item outside the Slab.
