@@ -1,0 +1,32 @@
+<noinclude>
+One cell of the Slab grid: the item's picture, and its name underneath in small
+text. Called by a Cargo query with <code>format=template</code>, once per item.
+
+'''A flex cell, not a table cell.''' Cargo joins <code>format=template</code>
+results with nothing between them and cannot count to a row break, so a table
+would need a module to lay out. These wrap themselves and reflow to whatever
+width the reader has, which is also what the game's own Slab does.
+
+=== Usage ===
+<pre>{{#cargo_query:tables=ItemData
+|fields=Name,SlabOrder
+|where=SlabOrder >= 0
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=2000
+}}</pre>
+
+=== The picture is the name ===
+A cell draws <code>[[File:''Name''.png]]</code>, so an item whose picture has
+not been uploaded under that name shows a broken image rather than nothing.
+'''79 of the Slab's 1,927 items have no picture''' as of 2026-09-11, and ten of
+those are items the wiki renamed — the file is still under the game's name, so
+''Goldfish (Dungeon)'' looks for a file that does not exist while
+''Goldfish.png'' does.
+
+<code>#ifexist</code> would hide them and '''must not be used here''': it is an
+expensive parser function, the limit is 100 a page, and this page draws 1,927
+cells.
+</noinclude><includeonly><div style="width:76px;margin:2px;padding:4px 2px;text-align:center;vertical-align:top;border:1px solid rgba(128,128,128,.25);border-radius:4px;display:inline-block">[[File:{{{Name|}}}.png|48px|link={{{Name|}}}]]<br><small style="line-height:1.1;display:inline-block">[[{{{Name|}}}]]</small></div></includeonly>

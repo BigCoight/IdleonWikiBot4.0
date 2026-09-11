@@ -489,11 +489,23 @@ lists first, was excluded from every one of them. The production code never had
 the fault: Cargo's `SlabOrder >= 0` has no such notion. Copper Ore already has a
 page, so the creation list is unaffected.
 
-**Only 36 of them are red links the switch adds**, because the Slab page links
-every row it holds today and 191 of the 227 are already red on it. The two
-numbers answer different questions and both are worth having: 227 is the page
-backlog, 36 is what changes the day the table is swapped.
-`scratch/slab_new_red.py` separates them.
+**The switch adds 177 red links, not 36.** An earlier count here said 36, got
+by asking which of our red names were absent from their `SlabOrder` table. That
+is not what a reader sees, and the difference is that **the page truncates
+itself**: its query carries `limit=1700` against a table of 1,847 rows, so it
+renders 1,702 and hides the rest. `Bandage Wraps I` is at position 1708 and has
+never appeared.
+
+Measured by parsing both, 2026-09-11:
+
+| | renders | red page links | red images |
+| --- | --- | --- | --- |
+| the page today | 1,702 items | 52 | 16 |
+| the grid | **1,927** | **229** | **79** |
+
+So the switch shows **225 more items** and the extra red links are that tail
+becoming visible, not junk being added. Every one of the 229 is in the
+page-creation list already.
 
 ### A head-on collision goes to the dungeon side
 
