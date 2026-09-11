@@ -24,6 +24,10 @@
   "title": "Data:Gem shop notes"
  },
  {
+  "file": "Data_ItemExtras.wiki",
+  "title": "Data:ItemExtras"
+ },
+ {
   "file": "Data_ItemRecipe.wiki",
   "title": "Data:ItemRecipe"
  },
@@ -132,6 +136,10 @@
   "title": "Module:Item"
  },
  {
+  "file": "Module_ItemExtras.lua",
+  "title": "Module:ItemExtras"
+ },
+ {
   "file": "Module_ItemRecipe.lua",
   "title": "Module:ItemRecipe"
  },
@@ -196,6 +204,10 @@
   "title": "Template:AutolinkTerm"
  },
  {
+  "file": "Template_CardDataStore.wiki",
+  "title": "Template:CardDataStore"
+ },
+ {
   "file": "Template_CompanionNote.wiki",
   "title": "Template:CompanionNote"
  },
@@ -220,6 +232,10 @@
   "title": "Template:DialogueStore"
  },
  {
+  "file": "Template_FishingToolkitStore.wiki",
+  "title": "Template:FishingToolkitStore"
+ },
+ {
   "file": "Template_GemShopNote.wiki",
   "title": "Template:GemShopNote"
  },
@@ -240,6 +256,10 @@
   "title": "Template:GemShopTable/row"
  },
  {
+  "file": "Template_GoldenFoodStore.wiki",
+  "title": "Template:GoldenFoodStore"
+ },
+ {
   "file": "Template_ItemDataStore.wiki",
   "title": "Template:ItemDataStore"
  },
@@ -250,6 +270,10 @@
  {
   "file": "Template_ItemRecipeStore.wiki",
   "title": "Template:ItemRecipeStore"
+ },
+ {
+  "file": "Template_ItemSetStore.wiki",
+  "title": "Template:ItemSetStore"
  },
  {
   "file": "Template_ItemSourceStore.wiki",
@@ -388,6 +412,14 @@
   "title": "Template:SpelunkingTunnelStore"
  },
  {
+  "file": "Template_StampDataStore.wiki",
+  "title": "Template:StampDataStore"
+ },
+ {
+  "file": "Template_StatueDataStore.wiki",
+  "title": "Template:StatueDataStore"
+ },
+ {
   "file": "Template_TalentFromStore.wiki",
   "title": "Template:TalentFromStore"
  },
@@ -434,5 +466,9 @@
  {
   "file": "Template_TomeTable_row.wiki",
   "title": "Template:TomeTable/row"
+ },
+ {
+  "file": "Template_TrapBoxTierStore.wiki",
+  "title": "Template:TrapBoxTierStore"
  }
 ]

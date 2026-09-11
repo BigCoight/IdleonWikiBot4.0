@@ -297,15 +297,29 @@ quantities sharing a name in the game's files, given separate columns so the
 wiki does not inherit the ambiguity. **One of the two models is probably
 misnamed on our side**, and that is a question for the bot rather than the wiki.
 
-### Stage 4b -- the seven nested blocks
+### Stage 4b -- the seven nested blocks. Done, 2026-09-11
 
-`ItemSets`, `CardData`, `StampData`, `StatueData`, `FishingToolkits`,
-`GoldenFoods`, `TrapBoxes`, sharing one data page at 197 KB.
+954 rows over seven tables from one 169 KB data page, every field verified:
+`ItemSets` 420, `CardData` 273, `StampData` 128, `StatueData` 32,
+`FishingToolkits` 28, `GoldenFoods` 17, `TrapBoxTiers` 56.
 
-**Three of them nest again**, which is the design still to settle: `stampData`
-holds a `material` object and a `scaling` object, and `trapBox.times` is a list.
-Cargo has `List (,) of X` for the last; the other two want flattening into
-prefixed columns.
+**Seven tables, not eight, and opening the blocks is what said so.**
+`trapBox.times` is a list of *objects* rather than scalars, so `List (,) of X`
+cannot hold it: four to six tiers per box is a many-per-item relationship and
+takes a table. Which then left the box holding nothing but `displayName` --
+already `ItemData.Name` -- so **there is no `TrapBoxes` table**.
+
+**A constant is not a column.** A stamp's material carries `quantity: -1` on all
+128 and `kind: Item` on all 128. The real cost is `materialCostBase` and
+`materialCostGrowth`, and -1 is the sentinel saying so, so only the material's
+item is published. `scaling` became `ScalingFunc`, `ScalingX1`, `ScalingX2` --
+the shape `ArcadeShop` already uses for a growth function and its arguments.
+
+**`bonus` meant two things for the third time.** On a statue the item's `bonus`
+is the sentence *Base Damage* and the block's is the number 3. Before it was a
+stamp's bonus against a statue's, and a recipe's craft level against an item's.
+Three collisions on names the game's files reuse, each found by checking rather
+than by reading the name. **The models want a pass.**
 
 ### Stage 4 -- the remaining nine tables
 

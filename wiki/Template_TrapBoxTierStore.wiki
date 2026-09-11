@@ -1,0 +1,35 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemExtras/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''TrapBoxTiers''' table.
+}}
+
+Declares and fills the '''TrapBoxTiers''' Cargo table — one row per tier of a trap box. [[Data:ItemExtras]] calls it once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration: [[Special:RecreateCargoData/TrapBoxTierStore]].
+
+=== About this table ===
+56 tiers over 11 boxes. '''There is no TrapBoxes table''': a box carries nothing but its name, which is <code>ItemData.Name</code>, and these tiers. <code>Time</code> is in seconds.
+
+<code>Item</code> is the item's internal name, which is what [[Template:ItemDataStore|ItemData]] is keyed by, so the two join on it.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=TrapBoxTiers
+ |Item=String
+ |Ordering=Integer
+ |Time=Float
+ |QtyX=Float
+ |ExpX=Float
+ |ShinyX=Float
+}}</noinclude><includeonly>{{#cargo_store:_table=TrapBoxTiers
+ |Item={{{item|}}}
+ |Ordering={{{ordering|}}}
+ |Time={{{time|}}}
+ |QtyX={{{qtyX|}}}
+ |ExpX={{{expX|}}}
+ |ShinyX={{{shinyX|}}}
+}}</includeonly>

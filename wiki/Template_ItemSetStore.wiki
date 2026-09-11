@@ -1,0 +1,29 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemExtras/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemSets''' table.
+}}
+
+Declares and fills the '''ItemSets''' Cargo table — one row per item that belongs to a set. [[Data:ItemExtras]] calls it once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration: [[Special:RecreateCargoData/ItemSetStore]].
+
+=== About this table ===
+420 items across the game's equipment sets. `Members` is how many items the set has, which is what tells a page whether it is showing all of them.
+
+<code>Item</code> is the item's internal name, which is what [[Template:ItemDataStore|ItemData]] is keyed by, so the two join on it.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ItemSets
+ |Item=String
+ |SetName=String
+ |Members=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=ItemSets
+ |Item={{{item|}}}
+ |SetName={{{setName|}}}
+ |Members={{{members|}}}
+}}</includeonly>

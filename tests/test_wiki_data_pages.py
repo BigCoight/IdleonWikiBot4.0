@@ -21,7 +21,12 @@ from idleonwikibot.core.wiki import handover
 DOC = paths.DOCS_ROOT / "publishing-to-the-wiki.md"
 
 #: `{{CompanionStore` -- a module calling a store template.
-CALLS = re.compile(r"\{\{(\w+Store)\b")
+#: A store template a module calls. Matched by name alone rather than by
+#: `{{Name`, because a module may build the call rather than write it out:
+#: `Module:ItemExtras` keeps its seven in a table of blocks and concatenates
+#: the braces on. A false match costs nothing -- every name is looked up among
+#: the templates that actually declare a table, and anything else is dropped.
+CALLS = re.compile(r"\b(\w+Store)\b")
 
 #: `#cargo_declare:_table=Companions` -- a store template declaring its table.
 DECLARES = re.compile(r"#cargo_declare:\s*_table\s*=\s*(\w+)")

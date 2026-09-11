@@ -1,0 +1,39 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemExtras/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''FishingToolkits''' table.
+}}
+
+Declares and fills the '''FishingToolkits''' Cargo table — one row per rod, line, hook or lure. [[Data:ItemExtras]] calls it once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration: [[Special:RecreateCargoData/FishingToolkitStore]].
+
+=== About this table ===
+28 pieces of fishing tackle. The toolkit's own name is not here: it is <code>ItemData.Name</code> already.
+
+<code>Item</code> is the item's internal name, which is what [[Template:ItemDataStore|ItemData]] is keyed by, so the two join on it.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=FishingToolkits
+ |Item=String
+ |FishingExp=Integer
+ |FishingPower=Integer
+ |FishingSpeed=Integer
+ |Depth1=Integer
+ |Depth2=Integer
+ |Depth3=Integer
+ |Depth4=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=FishingToolkits
+ |Item={{{item|}}}
+ |FishingExp={{{fishingExp|}}}
+ |FishingPower={{{fishingPower|}}}
+ |FishingSpeed={{{fishingSpeed|}}}
+ |Depth1={{{depth1|}}}
+ |Depth2={{{depth2|}}}
+ |Depth3={{{depth3|}}}
+ |Depth4={{{depth4|}}}
+}}</includeonly>

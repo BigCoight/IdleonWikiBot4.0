@@ -1,0 +1,61 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemExtras/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''StampData''' table.
+}}
+
+Declares and fills the '''StampData''' Cargo table — one row per stamp. [[Data:ItemExtras]] calls it once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration: [[Special:RecreateCargoData/StampDataStore]].
+
+=== About this table ===
+128 stamps and their upgrade curves.
+
+'''EffectText and EffectCode are not the same thing.''' The first is the sentence a reader sees, <code>+{ Base Damage</code>; the second is the game's own code for it, <code>BaseDmg</code>.
+
+'''The material has one column, not three.''' Its quantity is <code>-1</code> on all 128 and its kind is <code>Item</code> on all 128 -- the real cost is <code>MaterialCostBase</code> and <code>MaterialCostGrowth</code>, and -1 is the sentinel saying so.
+
+<code>ScalingFunc</code>, <code>ScalingX1</code> and <code>ScalingX2</code> are the growth function and its two arguments, the same shape [[Template:ArcadeShopStore|ArcadeShop]] publishes.
+
+<code>Item</code> is the item's internal name, which is what [[Template:ItemDataStore|ItemData]] is keyed by, so the two join on it.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=StampData
+ |Item=String
+ |ItemId=Integer
+ |EffectText=String
+ |EffectCode=String
+ |ScalingFunc=String
+ |ScalingX1=Float
+ |ScalingX2=Float
+ |MaterialItem=String
+ |MaterialCostBase=Float
+ |MaterialCostGrowth=Float
+ |CoinCostBase=Float
+ |CoinCostGrowth=Float
+ |UpgradeInterval=Integer
+ |MaterialTextOffset=Integer
+ |OverlevelSkill=Integer
+ |UpgradeText=String
+}}</noinclude><includeonly>{{#cargo_store:_table=StampData
+ |Item={{{item|}}}
+ |ItemId={{{itemId|}}}
+ |EffectText={{{effectText|}}}
+ |EffectCode={{{effectCode|}}}
+ |ScalingFunc={{{scalingFunc|}}}
+ |ScalingX1={{{scalingX1|}}}
+ |ScalingX2={{{scalingX2|}}}
+ |MaterialItem={{{materialItem|}}}
+ |MaterialCostBase={{{materialCostBase|}}}
+ |MaterialCostGrowth={{{materialCostGrowth|}}}
+ |CoinCostBase={{{coinCostBase|}}}
+ |CoinCostGrowth={{{coinCostGrowth|}}}
+ |UpgradeInterval={{{upgradeInterval|}}}
+ |MaterialTextOffset={{{materialTextOffset|}}}
+ |OverlevelSkill={{{overlevelSkill|}}}
+ |UpgradeText={{{upgradeText|}}}
+}}</includeonly>

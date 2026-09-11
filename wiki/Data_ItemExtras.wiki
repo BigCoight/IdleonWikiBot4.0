@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores seven Cargo tables &mdash; '''ItemSets''', '''CardData''', '''StampData''', '''StatueData''', '''FishingToolkits''', '''GoldenFoods''' and '''TrapBoxTiers''' &mdash; from the data [[Module:ItemExtras/data.json]] holds. IdleonWikiBot writes that data from the game&apos;s own files.<br/>Seven tables from one page because each is a block hanging off an item, and Cargo has no nesting.<br/>Blanking this page empties all seven, and every page querying them goes blank with it.
+}}
+
+{{#invoke:ItemExtras|store}}

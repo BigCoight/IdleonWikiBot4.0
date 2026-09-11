@@ -282,6 +282,7 @@ checked rather than rewriting eight nobody has looked at.
 | `Module:ItemSource/data.json` | `ItemSourceData` |
 | `Module:ItemRecipe/data.json` | `ItemRecipes`, `ItemRecipeSteps` |
 | `Module:ItemUses/data.json` | `ItemUses` |
+| `Module:ItemExtras/data.json` | `ItemSets`, `CardData`, `StampData`, `StatueData`, `FishingToolkits`, `GoldenFoods`, `TrapBoxTiers` |
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
 | `Module:Quest/data.json` | `QuestData` |
