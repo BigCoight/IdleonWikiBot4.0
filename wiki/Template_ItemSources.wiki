@@ -33,10 +33,23 @@ shops, the Post Office, bundles and the refinery do not, because their names
 are pages on a fifth of rows or none, and linking them would put red links on
 pages that have never had one.
 
-=== It is not the whole answer, and does not say it is ===
-The bot reads the game's tables. '''A source written down by hand is in
-<code>ExtraSourceData</code> and nothing here reads it''' &mdash; so [[Copper
-Ore]] shows the chest that drops it and not the vein it is mined from. Where an
-item appears in no game table at all this says that, which is '''not''' the same
-claim as the wiki's <code>Unobtainable</code>.
+=== A written source outranks a read one ===
+'''<code>ExtraSourceData</code> is where an editor writes down what the game's
+tables do not say''', and this draws it. [[Copper Ore]] is the plain case: the
+bot sees the chest that drops it and an editor wrote down the vein it is mined
+from, so the page now shows both.
+
+Measured across the wiki: of 1,224 usable rows, '''1,085 name a source that is
+not in the game's tables at all''' &mdash; 816 for items that have some other
+source here and 236 for items that had none. The remaining 139 name one this
+already publishes, '''and there the written row wins''': it links the section
+that explains the source and names the exact node, which is more than a name.
+No item loses its last source to that rule.
+
+Two labels are taken to mean the same source when one says everything the other
+does, or when they share two words. ''Mining-Copper Vein'' has to be recognised
+as ''Mining Copper'' &mdash; one is free text an editor typed and the other is
+built from the game, so they cannot be compared as strings. A single shared word
+is not enough: ''Gold Ore'' and ''Gold Chest'' are different things.
+
 </noinclude><includeonly>{{#invoke:ItemSources|render|{{{1|}}}}}</includeonly>

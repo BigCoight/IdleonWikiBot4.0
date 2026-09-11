@@ -34,10 +34,12 @@ local BY_NAME = { Building = true }
 -- smithing, then stamps, then everything the editors wrote down, then quests.
 local SMITHING, STAMPS, MIDDLE, QUESTS = 1, 2, 3, 99
 
--- `{{Numdisplay}}` special-cases this literal and passes it through; an empty
--- argument renders `<NIL>`. Used where the cost grows with level and so has no
--- single value -- a vial, a stamp's material, a prayer's soul.
-local UNCOUNTED = 'Lots'
+-- What a quantity column says where there is no single number to give.
+--
+-- `{{Numdisplay}}` renders `<BAD NUMBER>` for anything it cannot parse, and
+-- passes through exactly two literals: `Lots`, which the hand-written rows have
+-- always used, and this one, which was added beside it.
+local UNCOUNTED = '∞'
 
 -- Kinds whose stored quantity is a **base cost that grows with the level**, not
 -- the cost. Publishing the base as though it were the price is the one way this
@@ -200,6 +202,8 @@ function p.render(frame)
             if amount == UNCOUNTED and (mine.Amount or '') ~= '' then
                 amount = mine.Amount
             end
+            -- `Lots` is the hand-written table's word for this column's `∞`.
+            if amount == 'Lots' then amount = UNCOUNTED end
         end
         local group = placed[row.Kind] or MIDDLE
         if row.Kind == 'Recipe' then group = SMITHING end
@@ -214,8 +218,10 @@ function p.render(frame)
 
     for _, mine in ipairs(extra_order) do
         if not seen[mine] then
+            local amount = mine.Amount or ''
+            if amount == '' or amount == 'Lots' then amount = UNCOUNTED end
             add(next_band, label_of(mine.Source or ''), '[[' .. mine.Source .. ']]',
-                mine.Icon, mine.Amount or UNCOUNTED, mine.Type or '')
+                mine.Icon, amount, mine.Type or '')
         end
     end
 

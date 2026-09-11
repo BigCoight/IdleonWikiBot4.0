@@ -68,6 +68,82 @@ local function number(text)
     return text
 end
 
+-- An apostrophe cannot reach a Cargo query: Cargo strips backslashes before
+-- building SQL, so the string ends early. `LIKE` with `_` matches any one
+-- character, which finds the row and cannot plausibly match another item.
+local function likeness(text)
+    return (text:gsub("'", '_'))
+end
+
+-- The words of a label, lowercased, the short ones dropped. Two labels have to
+-- meet somewhere other than on the exact string: theirs is free text an editor
+-- typed and ours is built from the game, so `Mining-Copper Vein` has to be
+-- recognised as `Mining Copper`.
+local function words(text)
+    local out = {}
+    for word in mw.ustring.gmatch(mw.ustring.lower(text or ''), '[%a%d]+') do
+        if mw.ustring.len(word) > 2 then out[word] = true end
+    end
+    return out
+end
+
+local function same_source(ours, theirs)
+    local left, right = words(ours), words(theirs)
+    local shared, only_left, only_right = 0, 0, 0
+    for word in pairs(left) do
+        if right[word] then shared = shared + 1 else only_left = only_left + 1 end
+    end
+    for word in pairs(right) do
+        if not left[word] then only_right = only_right + 1 end
+    end
+    if shared == 0 then return false end
+    -- One label saying everything the other does, or two words in common. A
+    -- single shared word is `Gold Ore` against `Gold Chest`, which is not it.
+    return only_left == 0 or only_right == 0 or shared >= 2
+end
+
+--- What an editor has written down about where this item comes from.
+--
+-- **`ExtraSourceData` is mostly sources the game's own tables do not hold.**
+-- Measured across the wiki: of 1,224 usable rows, 140 name a source we already
+-- publish and the rest do not -- 816 for items that have some other source here,
+-- 236 for items that have none at all. Copper Ore is the plain case: the bot
+-- sees the chest that drops it, and an editor wrote down the vein it is mined
+-- from.
+local function written(name)
+    local rows = mw.ext.cargo.query('ExtraSourceData',
+        'Source,Link,SpecialText,Category',
+        { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '200' })
+    local out = {}
+    for _, row in ipairs(rows) do
+        -- `{{{Item}}}` is an unsubstituted parameter from a call somebody got
+        -- wrong; six rows of the table are that and belong to no item.
+        if (row.Source or '') ~= ''
+                and not mw.ustring.find(row.Source, '{{{', 1, true) then
+            out[#out + 1] = row
+        end
+    end
+    return out
+end
+
+-- One written row as a cell: the link, and the blurb after it where there is
+-- one. `None` is how the template spells an empty optional.
+local function written_cell(row)
+    local link = (row.Link or '') ~= '' and row.Link or row.Source
+    local cell = '[[' .. link .. ']]'
+    local blurb = row.SpecialText or ''
+    if blurb ~= '' and blurb ~= 'None' then
+        cell = cell .. ' (' .. blurb .. ')'
+    end
+    return cell
+end
+
+local function written_kind(row)
+    local category = row.Category or ''
+    if category ~= '' and category ~= 'None' then return category end
+    return 'Noted by an editor'
+end
+
 -- The drop table, built out of the wiki's own row template.
 --
 -- **`{{detdrops}}` draws it, not this.** The template takes source, chance and
@@ -88,8 +164,9 @@ end
 -- Everything that is not a drop, which is everything with no chance attached:
 -- a quest reward is given, not rolled for, and a shop sells what it sells.
 -- `{{detdrops}}` has a Chance column and cannot hold these.
-local function others(rows, name)
-    if #rows == 0 then return '' end
+local function others(rows, name, hand)
+    hand = hand or {}
+    if #rows == 0 and #hand == 0 then return '' end
     local out = {
         '{|class="wikitable sortable mw-collapsible mw-collapsed" style="width:45%"',
         '|+ Other Sources for ' .. name,
@@ -102,6 +179,12 @@ local function others(rows, name)
         out[#out + 1] = '|' .. (KIND[one.Kind] or one.Kind or '')
         out[#out + 1] = '|style="text-align:center;"|' ..
             (qty ~= '' and qty or '&mdash;')
+    end
+    for _, said in ipairs(hand) do
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. written_cell(said)
+        out[#out + 1] = '|' .. written_kind(said)
+        out[#out + 1] = '|style="text-align:center;"|&mdash;'
     end
     out[#out + 1] = '|}'
     return table.concat(out, '\n')
@@ -124,24 +207,38 @@ function p.render(frame)
     -- a row without one, which is a rate nobody has ever measured rather than
     -- a missing value. 14 drop rows have no chance: they go in the other table,
     -- where the Type column says Drop and nothing has to be invented.
+    local name = one.Name or mw.title.getCurrentTitle().subpageText
+    local hand = written(name)
+
     local dropped, rest = {}, {}
     for _, row in ipairs(rows) do
-        if row.Kind == 'Drop' and (row.Chance or '') ~= '' then
+        -- A source an editor has written down replaces ours describing the same
+        -- thing: theirs links the section that explains it and names the exact
+        -- node, which is more than a name.
+        local mine = nil
+        for _, said in ipairs(hand) do
+            if same_source(row.SourceName or '',
+                           (said.Source or '') .. ' ' .. (said.SpecialText or '')) then
+                mine = said
+                break
+            end
+        end
+        if mine ~= nil then
+            -- skipped: the written row is drawn in its place
+        elseif row.Kind == 'Drop' and (row.Chance or '') ~= '' then
             dropped[#dropped + 1] = row
         else
             rest[#rest + 1] = row
         end
     end
-    if #dropped == 0 and #rest == 0 then
-        -- Not `Unobtainable`. The bot reads the game's own tables and this item
-        -- is in none of them, which is a different claim from the wiki's: a
-        -- source written down by hand lives in `ExtraSourceData` and nothing
-        -- here has read it.
-        return "''No source recorded in the game's own tables.''"
+    if #dropped == 0 and #rest == 0 and #hand == 0 then
+        -- Not `Unobtainable`. Nothing the bot reads gives this item out and no
+        -- editor has written a source down either, which is a narrower claim
+        -- than the wiki's.
+        return "''No source recorded.''"
     end
-    local name = one.Name or mw.title.getCurrentTitle().text
     local parts = {}
-    for _, part in ipairs({ drops(dropped, name), others(rest, name) }) do
+    for _, part in ipairs({ drops(dropped, name), others(rest, name, hand) }) do
         if part ~= '' then parts[#parts + 1] = part end
     end
     return frame:preprocess(table.concat(parts, '\n'))

@@ -43,15 +43,18 @@ come from <code>PrayerRepo</code>, which
 <code>overrides/names/item_routes.toml</code> had called a use for as long as
 both existed while nothing read it.
 
-=== <code>Lots</code> is not a shrug ===
+=== <code>&infin;</code> is not a shrug ===
 '''Where a cost grows with the level, the base is not the cost.''' A bubble
 wants more of an item at every level, and printing the game's <code>10</code>
-reads as the whole of it. Those kinds say <code>Lots</code>, which is what
-<nowiki>{{Numdisplay}}</nowiki> is built to pass through.
+reads as the whole of it. Those kinds say <code>&infin;</code>. <nowiki>{{Numdisplay}}</nowiki> renders
+<code>&lt;BAD NUMBER&gt;</code> for anything it cannot parse and passed through
+one literal, <code>Lots</code>; the symbol was added beside it, which changes
+nothing for any other caller.
 
 '''Which kinds was read off the wiki, not guessed.''' <code>UsedinExtraData</code>
 is unanimous per type: Alchemy Bubble says ''Lots'' on all 162 rows, Post Office
-on all 118, Refining on all 24 and Prayers on all 19, while Construction,
+on all 118, Refining on all 24 and Prayers on all 19 &mdash; drawn here as
+<code>&infin;</code> &mdash; while Construction,
 Vials, Chips and Jewels write a number on every row of theirs. The salt lick is
 not in that table and the game's own column is named <code>base_cost</code>,
 which settles it the same way.
