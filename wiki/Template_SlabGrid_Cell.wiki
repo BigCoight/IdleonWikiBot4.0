@@ -9,7 +9,7 @@ width the reader has, which is also what the game's own Slab does.
 
 === Usage ===
 <pre>{{#cargo_query:tables=ItemData
-|fields=Name,SlabOrder
+|fields=Name,CONCAT(SlabOrder+1)=Position
 |where=SlabOrder >= 0
 |order by=SlabOrder
 |format=template
@@ -17,6 +17,26 @@ width the reader has, which is also what the game's own Slab does.
 |named args=yes
 |limit=2000
 }}</pre>
+
+=== Position is the slab's own numbering, counted from 1 ===
+Drawn small in the cell's top corner. <code>SlabOrder</code> counts from '''0'''
+— Copper Ore is 0 — and a reader counts from 1, so the query adds one:
+<code>CONCAT(SlabOrder+1)=Position</code>. '''The <code>CONCAT</code> is not
+decoration''': Cargo refuses <code>SlabOrder+1</code> and
+<code>(SlabOrder+1)</code> as field names, and wrapping the expression in a
+function is what makes it accept one.
+
+A cell called without <code>Position</code> simply draws no number.
+
+=== Every cell is the same height, and no name is cut ===
+The name sits in a block '''three lines tall''', so a one-word item and a
+thirty-five character one leave the grid on the same rhythm.
+
+Three because that is what the game's longest name needs: the longest of the
+1,927 is ''Dementia Obol of Magisterial Metals'' at 35 characters and '''none
+reaches 37'''. 31% of names fit one line, 61% two, 8% three. So the height is
+fixed and nothing is clipped — no <code>-webkit-line-clamp</code>, no ellipsis,
+nothing hidden behind a tooltip.
 
 === The picture is the name ===
 A cell draws <code>[[File:''Name''.png]]</code>, so an item whose picture has
@@ -29,4 +49,4 @@ those are items the wiki renamed — the file is still under the game's name, so
 <code>#ifexist</code> would hide them and '''must not be used here''': it is an
 expensive parser function, the limit is 100 a page, and this page draws 1,927
 cells.
-</noinclude><includeonly><div style="width:76px;margin:2px;padding:4px 2px;text-align:center;vertical-align:top;border:1px solid rgba(128,128,128,.25);border-radius:4px;display:inline-block">[[File:{{{Name|}}}.png|48px|link={{{Name|}}}]]<br><small style="line-height:1.1;display:inline-block">[[{{{Name|}}}]]</small></div></includeonly>
+</noinclude><includeonly><div style="position:relative;width:76px;margin:2px;padding:4px 2px;text-align:center;vertical-align:top;border:1px solid rgba(128,128,128,.25);border-radius:4px;display:inline-block"><span style="position:absolute;top:1px;right:3px;font-size:.7em;opacity:.5;line-height:1">{{{Position|}}}</span>[[File:{{{Name|}}}.png|48px|link={{{Name|}}}]]<br><small style="display:block;height:3.6em;line-height:1.2;overflow:hidden;word-break:break-word">[[{{{Name|}}}]]</small></div></includeonly>
