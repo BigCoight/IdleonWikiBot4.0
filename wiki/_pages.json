@@ -160,6 +160,10 @@
   "title": "Module:ItemSources"
  },
  {
+  "file": "Module_ItemUsedIn.lua",
+  "title": "Module:ItemUsedIn"
+ },
+ {
   "file": "Module_ItemUses.lua",
   "title": "Module:ItemUses"
  },
@@ -302,6 +306,10 @@
  {
   "file": "Template_ItemSources.wiki",
   "title": "Template:ItemSources"
+ },
+ {
+  "file": "Template_ItemUsedIn.wiki",
+  "title": "Template:ItemUsedIn"
  },
  {
   "file": "Template_ItemUsesStore.wiki",

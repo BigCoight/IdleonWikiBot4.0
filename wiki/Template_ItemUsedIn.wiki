@@ -1,0 +1,48 @@
+<noinclude>
+Draws what an item is spent on, from the '''ItemUses''' Cargo table, which
+IdleonWikiBot writes from the game's own files.
+
+=== Usage ===
+<pre>{{ItemUsedIn}}                  on a page whose title names exactly one item
+{{ItemUsedIn|EquipmentHats3}}   naming the item outright</pre>
+
+It resolves the item exactly as [[Template:ItemInfobox]] does, and draws
+'''nothing at all''' for an item nothing spends &mdash; two items in three.
+
+=== What it replaces ===
+[[Template:Usedin]], which answers the same question with '''a live compound
+query run on every item page''': four Cargo queries per reader per page, one of
+them a <code>LIKE "%&gt;item&lt;%"</code> across every quest's requirements.
+This reads one table, once.
+
+Rows are drawn with '''[[Template:Usedin/row]]''', the row template that table
+already uses, so they render as they do today.
+
+=== Where it knows more ===
+'''It has the quantities.''' The old table writes <code>Lots</code> wherever its
+source has no number to hand &mdash; the Post Office, the refinery, the salt
+lick. This has the game's own: Simple Shippin wants 150 Copper Ore, not
+''Lots''.
+
+'''It has the prayers and the stamps.''' Both were missing: nothing read
+<code>PrayerRepo</code>, and a stamp's material lives inside the item
+repositories where the route sweep does not look. 128 stamp rows and 25 prayer
+rows.
+
+'''It does not duplicate the vials.''' The game files the vials as an alchemy
+cauldron, so walking the bubbles reached all 86 of them a second time &mdash;
+one row calling it a bubble and one calling it a vial, for the same brew.
+
+=== Where it knows less ===
+A use written down by hand lives in <code>UsedinExtraData</code> and nothing
+here reads it, so the Forging, Smithing Points and Bonus Levels rows the old
+table shows are not here. That is the same gap
+[[Template:ItemSources|ItemSources]] has with <code>ExtraSourceData</code>.
+
+=== It links a name only where the name is a page ===
+Crafting and refining rows link the item they make &mdash; '''1,067 and 39 of
+them, all pages''' &mdash; and construction links its building, all 27. A quest
+links '''the NPC that gives it''', which is the page; the quest is a section of
+it. Bubbles, vials, the Post Office, the jeweller and the chip bench are not
+linked: their names are pages on none of their rows.
+</noinclude><includeonly>{{#invoke:ItemUsedIn|render|{{{1|}}}}}</includeonly>
