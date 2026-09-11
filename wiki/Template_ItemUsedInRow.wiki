@@ -1,30 +1,19 @@
 <noinclude>
-One row of the table [[Template:ItemUsedIn]] draws. '''Not for hand use''' &mdash;
-the module builds these.
+'''Superseded, and left here only so the name is not silently reused.'''
 
-=== Why this exists rather than [[Template:Usedin/row]] ===
-It is that template, with one cell changed. Its Quantity cell passes everything
-through <nowiki>{{Numdisplay}}</nowiki>, which renders
-<code>&lt;BAD NUMBER&gt;</code> for anything it cannot parse and lets exactly one
-word through: <code>Lots</code>. Drawing <code>&infin;</code> there would have
-meant changing <nowiki>{{Numdisplay}}</nowiki>, which '''is not this project's
-to change''' &mdash; it is hand-maintained and 500 pages call it.
+This was a copy of [[Template:Usedin/row]] with one cell changed, made so that
+[[Template:ItemUsedIn]] could draw <code>&infin;</code> without touching
+[[Template:Numdisplay]]. That turned out to be unnecessary: Numdisplay passes
+the symbol through now, exactly as it has always passed <code>Lots</code>
+through, so [[Template:ItemUsedIn]] uses '''the wiki's own row template'''
+again.
 
-So the symbol is handled here and every number is still handed to
-<nowiki>{{Numdisplay}}</nowiki>, which formats it exactly as the old row does:
-1131663600 as ''1.14 B'', 20000 as ''20 K''.
+That matters for more than tidiness. Calling the real row template is what makes
+the generated table render the way a hand-written one does '''by construction'''
+rather than by a copy kept in step &mdash; the same reason
+[[Template:ItemSources]] calls <nowiki>{{detdrops}}</nowiki> and
+[[Template:ItemRecipe]] calls <nowiki>{{detrecipe}}</nowiki>. A copy is a second
+thing to keep true, and this one is not needed.
 
-=== The cost of the copy ===
-[[Template:ItemUsedIn]] no longer renders '''by construction''' the way
-[[Template:ItemSources]] and [[Template:ItemRecipe]] still do &mdash; those call
-the wiki's own row templates untouched, so they cannot drift. This one is a copy
-and can. '''If [[Template:Usedin/row]] changes, this wants the same change.'''
-The markup below is otherwise identical to it.
-
-=== Arguments ===
-<pre>1               the Name cell, already linked
-2               the Quantity cell: a number, or ∞
-3               the Type cell
-Icon            a file name without .png, drawn at 40px
-TooltipString   a blurb, shown as More Info.</pre>
-</noinclude><includeonly><tr><td>{{#if:{{{Icon|}}}|[[File:{{{Icon}}}.png|40px|link=]] }}{{{1|{{{Name|}}}}}}</td><td>{{#ifeq:{{{2|}}}|∞|∞|{{Numdisplay|{{{2|{{{Quantity|}}}}}}}}}}</td><td>{{{3|{{{Source|}}}}}}{{#if:{{{TooltipString|}}}|{{Tooltip|{{{TooltipString}}}}}|}}</td></tr></includeonly>
+Nothing transcludes this.
+</noinclude>

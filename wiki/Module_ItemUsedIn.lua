@@ -236,7 +236,7 @@ function p.render(frame)
 
     local drawn = {}
     for _, row in ipairs(out) do
-        drawn[#drawn + 1] = '{{ItemUsedInRow|1=' .. row.label ..
+        drawn[#drawn + 1] = '{{Usedin/row|1=' .. row.label ..
             '|2=' .. row.amount .. '|3=' .. row.kind ..
             (row.icon ~= '' and ('|Icon=' .. row.icon) or '') ..
             (row.tip ~= '' and ('|TooltipString=' .. row.tip) or '') .. '}}'
