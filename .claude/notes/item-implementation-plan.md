@@ -224,11 +224,22 @@ functions, 57% of the post-expand limit, and `Copper Ore` at slab order 0 is on
 it -- which is the off-by-one reaching the wiki. 229 red page links and 79 red
 images, as measured before the edit.
 
-**One operational gap this exposed.** `wiki-data --upload` rewrites
-`Module:Item/data.json` and **nothing re-stores the Cargo rows**: `purge` with
-`forcelinkupdate` does not, so a run leaves the wiki showing the previous
-build's items until the four `Data:Item` pages get a null edit. Until the bot
-does that itself, a data run is only half a publish.
+**One operational gap this exposed, since closed.** `wiki-data --upload`
+rewrote `Module:Item/data.json` and **nothing re-stored the Cargo rows**, so a
+run left the wiki serving the previous build while the JSON beside it said
+otherwise -- and nothing looked wrong. `purge` with `forcelinkupdate` does not
+do it on this wiki.
+
+`wiki-data` now finishes the job: after writing a data page it asks the wiki
+which `Data:` pages embed that module and null-edits each one. The storing
+pages are discovered rather than listed, because items take four and a subject
+that outgrows a page gains another. A run now reports them:
+
+    wrote Module:Item/data.json
+      re-stored Data:Item 1
+      re-stored Data:Item 2
+      re-stored Data:Item 3
+      re-stored Data:Item 4
 
 **The first consumer, and the smallest one that exists**: a 604-byte page, one
 `#cargo_query`, nothing else depending on it. One article edit through

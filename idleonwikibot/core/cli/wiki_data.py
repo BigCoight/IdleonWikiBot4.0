@@ -141,6 +141,32 @@ def run_wiki_data(args: argparse.Namespace) -> int:
                 content_model=page.content_model,
             )
             print(f"  wrote {page.title}")
+            for stored in _refresh(wiki, page.title, resolved.label):
+                print(f"    re-stored {stored}")
     except WikiError as error:
         return fail(error)
     return 0
+
+
+def _refresh(wiki: Wiki, data_page: str, label: str) -> list[str]:
+    """Re-store the Cargo rows a data page feeds, and say which pages were told.
+
+    **Writing the data page changes no table.** Cargo writes a row when the page
+    that stores it is parsed, and a data page is read by a module rather than
+    parsed itself -- so without this the wiki keeps serving the previous build's
+    rows while the JSON beside them says otherwise, and nothing looks wrong.
+
+    `action=purge` with `forcelinkupdate` is the documented way and **does not
+    work on this wiki** -- measured, three pages purged and not one row moved.
+    A save with the page's own text does, which is what `null_edit` is.
+
+    The storing pages are asked for rather than listed here: items take four and
+    a subject that outgrows its page gains another, and a list in the code would
+    be a second place to remember that.
+    """
+    module = data_page.removesuffix(data_pages.DATA_SUFFIX)
+    told: list[str] = []
+    for title in wiki.stored_by(module):
+        if wiki.null_edit(title, f"Re-storing rows from {label}"):
+            told.append(title)
+    return told

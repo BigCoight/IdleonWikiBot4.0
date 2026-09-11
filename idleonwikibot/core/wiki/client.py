@@ -40,6 +40,10 @@ WRITE_TIMEOUT = 120
 
 #: Sent on every call. A wiki asks bots to say who they are and where to
 #: complain, and an unidentified bot is one that gets blocked.
+#: The namespace the storing pages live in on this wiki. `Data:`, which is
+#: local rather than a MediaWiki default, so it is a number rather than a name.
+DATA_NAMESPACE = "3000"
+
 AGENT = "IdleonWikiBot/4.0 (generated page maintenance)"
 
 #: The wiki this project is about. There is one, every command that talks to a
@@ -182,6 +186,63 @@ class Wiki:
         )
         answered = _by_asked_title(body, wanted)
         return {title: answered[title] for title in titles if title in answered}
+
+    def stored_by(self, module: str) -> list[str]:
+        """The `Data:` pages whose parse fills a Cargo table from this module.
+
+        Asked of the wiki rather than written down. A subject that outgrows one
+        storing page gains another -- items took four, because MediaWiki's
+        preprocessor runs out of memory long before the row count matters -- and
+        a list kept here would be a second place to remember that.
+
+        Args:
+            module: The module's title, ``Module:Item``, without the data page's
+                suffix.
+
+        Returns:
+            The titles, in the wiki's order. Empty where nothing stores from it,
+            which is the ordinary case for a module that only draws.
+        """
+        found: list[str] = []
+        cont: str | None = None
+        while True:
+            asked = {
+                "action": "query",
+                "list": "embeddedin",
+                "eititle": module,
+                "einamespace": DATA_NAMESPACE,
+                "eilimit": "500",
+            }
+            if cont:
+                asked["eicontinue"] = cont
+            body = self._call(asked)
+            found += [one["title"] for one in body["query"]["embeddedin"]]
+            cont = body.get("continue", {}).get("eicontinue")
+            if not cont:
+                return found
+
+    def null_edit(self, title: str, summary: str) -> bool:
+        """Save a page with the text it already has, to re-store its Cargo rows.
+
+        **A data page is only half a publish without this.** Cargo writes a
+        row when the page that stores it is *parsed*, and rewriting
+        ``Module:X/data.json`` parses nothing -- so the tables keep the previous
+        build until something re-parses the pages that call the store template.
+
+        **`action=purge` with `forcelinkupdate` does not do it**, measured on
+        this wiki: three pages purged and not one row moved. A real edit does,
+        even though the wiki reports ``nochange`` and records no revision.
+
+        Returns:
+            Whether there was a page to edit. A missing one is not an error --
+            a subject whose storing page nobody has created yet has no rows to
+            refresh.
+        """
+        text = self.read(title)
+        if text is None:
+            return False
+        self.edit(title, text, summary)
+        return True
 
     def log_in(self, username: str, password: str) -> None:
         """Log in with a bot password.
