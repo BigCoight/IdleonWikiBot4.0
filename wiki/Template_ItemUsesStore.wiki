@@ -1,0 +1,61 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemUses/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemUses''' table.
+}}
+
+Declares and fills the '''ItemUses''' Cargo table — everything an item is spent
+on, '''one row per use'''. 1,813 rows over 613 items. [[Data:ItemUses]] calls it
+once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one. An editor recording a use
+the game's files do not carry wants
+[[Template:Usedin/datarow|<nowiki>{{Usedin/datarow}}</nowiki>]], which is a
+different table on purpose.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/ItemUsesStore]].
+
+=== Why a table and not a query ===
+The wiki answers this today with <nowiki>{{Usedin}}</nowiki>, '''a live
+compound query transcluded on 1,849 article pages''' — so every reader of every
+item page pays to work it out again. This is asked once, when the bot publishes.
+
+=== Item and Reference ===
+<code>Item</code> is the item being '''spent''', by internal name, which is what
+[[Template:ItemDataStore|ItemData]] is keyed by.
+
+<code>Reference</code> is what it is spent '''on''', and what that is depends on
+<code>Kind</code>: a recipe's internal name for <code>Recipe</code>, a post
+office box's title for <code>PostOffice</code>, a bubble's id for
+<code>Bubble</code>. It is not always an item, so it is not always something
+<code>ItemData</code> can be joined to.
+
+The ten kinds: Recipe 1,067, Quest 216, Bubble 203, PostOffice 118, Vial 86,
+Refinery 39, Building 27, Jewel 24, Chip 22, SaltLick 11.
+
+=== Quantity is a Float ===
+It reaches '''500,000,000''', which an <code>Integer</code> would hold and a
+later patch might not. Cargo's Integer is a MySQL <code>INT</code> that
+'''fails the insert''' rather than rounding, taking every later row on the page
+with it, so a number that grows with the game is declared as a Float.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ItemUses
+ |Item=String
+ |Ordering=Integer
+ |Kind=String
+ |Reference=String
+ |Repository=String
+ |Quantity=Float
+}}</noinclude><includeonly>{{#cargo_store:_table=ItemUses
+ |Item={{{item|}}}
+ |Ordering={{{ordering|}}}
+ |Kind={{{kind|}}}
+ |Reference={{{key|}}}
+ |Repository={{{repository|}}}
+ |Quantity={{{quantity|}}}
+}}</includeonly>

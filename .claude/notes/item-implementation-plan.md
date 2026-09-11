@@ -277,6 +277,36 @@ when it ran. Or the manual rows land on the item pages in the same shape as the
 bot's, and the question becomes a single-table one. The second is what stage 7
 is for, so `Obtainable` belongs after it.
 
+### Stage 4 -- uses and recipes. Done, 2026-09-11; the seven blocks remain
+
+`ItemUses` 1,813 rows, `ItemRecipes` 410, `ItemRecipeSteps` 3,404, every field
+verified against its data page. `Module:ItemRecipe` fills two tables from one
+page, the way `Data:Spelunking` fills seven.
+
+**No slicing, and that is measured.** The preprocessor's cliff is about 3,000
+rows at eleven fields and scales with the *field* count rather than the row
+count, so 1,813 rows at six fields and 3,814 at five fit one page each.
+
+**Neither recipe totals nor components are stored**, because both are the steps
+read differently -- the components are the steps at indent 0, the totals are the
+leaf steps summed -- and that was checked on **410 of 410** rather than assumed.
+
+**`ItemRecipes.LevelRequired` is not `ItemData.LevelReqToCraft`.** They disagree
+on **267 of 410**: Boxing Gloves is 1 in the recipe and 2 on the item. Two
+quantities sharing a name in the game's files, given separate columns so the
+wiki does not inherit the ambiguity. **One of the two models is probably
+misnamed on our side**, and that is a question for the bot rather than the wiki.
+
+### Stage 4b -- the seven nested blocks
+
+`ItemSets`, `CardData`, `StampData`, `StatueData`, `FishingToolkits`,
+`GoldenFoods`, `TrapBoxes`, sharing one data page at 197 KB.
+
+**Three of them nest again**, which is the design still to settle: `stampData`
+holds a `material` object and a `scaling` object, and `trapBox.times` is a list.
+Cargo has `List (,) of X` for the last; the other two want flattening into
+prefixed columns.
+
 ### Stage 4 -- the remaining nine tables
 
 `ItemUses`, `ItemRecipeSteps`, and the seven nested blocks: `ItemSets`,

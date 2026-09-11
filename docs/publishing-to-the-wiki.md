@@ -280,6 +280,8 @@ checked rather than rewriting eight nobody has looked at.
 | `Module:Gemshop/data.json` | `GemShop` |
 | `Module:Item/data.json` | `ItemData` |
 | `Module:ItemSource/data.json` | `ItemSourceData` |
+| `Module:ItemRecipe/data.json` | `ItemRecipes`, `ItemRecipeSteps` |
+| `Module:ItemUses/data.json` | `ItemUses` |
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
 | `Module:Quest/data.json` | `QuestData` |

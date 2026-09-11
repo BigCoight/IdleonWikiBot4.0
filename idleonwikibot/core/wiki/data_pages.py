@@ -44,7 +44,9 @@ from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.recipe_repo import RecipeRepo
 from idleonwikibot.repos.item.source_repo import SourceRepo
+from idleonwikibot.repos.item.uses_repo import UsesRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
@@ -1521,6 +1523,97 @@ def item_source_data(source: Source, version: str) -> DataPage:
     )
 
 
+def item_uses_data(source: Source, version: str) -> DataPage:
+    """Everything an item is spent on, one row per use.
+
+    1,813 rows over 613 items. The wiki answers this today with
+    `{{Usedin}}`, **a live compound query run on 1,849 article pages** -- so
+    every reader of every item page pays for it. A table is asked once.
+
+    `repository` is provenance, as `origin` is on the sources: a row saying
+    `RecipeRepo` is a row whose evidence can be found again.
+    """
+    rows: list[dict[str, Any]] = []
+    for item, held in source.repo(UsesRepo).items():
+        for at, one in enumerate(held.uses, start=1):
+            said = one.model_dump(by_alias=True)
+            row: dict[str, Any] = {"item": item, "ordering": at}
+            for field in ("kind", "key", "repository", "quantity"):
+                row.update(_item_field(field, said.get(field)))
+            rows.append(row)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "items": len(source.repo(UsesRepo).items()),
+            "uses": len(rows),
+        },
+        "uses": rows,
+    }
+    return DataPage(
+        title="Module:ItemUses/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="ItemUses-data.json",
+    )
+
+
+def item_recipe_data(source: Source, version: str) -> DataPage:
+    """Every anvil recipe: its header, and the tree of what it takes.
+
+    Two tables from one page. `recipes` is 410 rows, one per craftable item;
+    `steps` is 3,404, one per line of the expanded tree, carrying the `indent`
+    that makes it a tree rather than a list.
+
+    **Neither the totals nor the components are stored, because both are the
+    steps read differently** -- checked on all 410, not assumed. The components
+    are the steps at indent 0, and the totals are the leaf steps summed. Storing
+    either would be a second copy to keep true.
+
+    `levelRequired` is the recipe's own requirement and is **not**
+    `ItemData.LevelReqToCraft`, which comes off the item. They disagree on 267
+    of the 410, so they are two quantities that happen to share a name in the
+    game's files, and giving them one column would merge them.
+    """
+    recipes: list[dict[str, Any]] = []
+    steps: list[dict[str, Any]] = []
+    for item, held in source.repo(RecipeRepo).items():
+        said = held.model_dump(by_alias=True)
+        header: dict[str, Any] = {"item": item}
+        for field, column in (
+            ("levelReqToCraft", "levelRequired"),
+            ("expGiven", "expGiven"),
+            ("craftNumber", "craftNumber"),
+            ("tab", "tab"),
+        ):
+            header.update(_item_field(column, said.get(field)))
+        recipes.append(header)
+        detailed = said.get("detailedRecipe") or {}
+        for at, one in enumerate(detailed.get("steps") or [], start=1):
+            row: dict[str, Any] = {"recipe": item, "ordering": at}
+            for field in ("indent", "item", "quantity"):
+                row.update(_item_field(field, one.get(field)))
+            steps.append(row)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "recipes": len(recipes),
+            "steps": len(steps),
+        },
+        "recipes": recipes,
+        "steps": steps,
+    }
+    return DataPage(
+        title="Module:ItemRecipe/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="ItemRecipe-data.json",
+    )
+
+
 def pages(source: Source, version: str) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -1542,4 +1635,6 @@ def pages(source: Source, version: str) -> list[DataPage]:
         dialogue_data(source, version),
         item_data(source, version),
         item_source_data(source, version),
+        item_uses_data(source, version),
+        item_recipe_data(source, version),
     ]
