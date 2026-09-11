@@ -10,7 +10,6 @@ from idleonwikibot.models.enums.use_kind import UseKind
 from idleonwikibot.models.item.uses import ItemUses, Use
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
-from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.overrides import load
@@ -54,12 +53,13 @@ class UsesRepo(Repository[ItemUses]):
     no route here is a table whose costs are silently missing. `PrayerRepo` was
     exactly that for as long as both existed: marked `Use`, read by nothing.
 
-    **`SpecificItemRepo` is the one exception, and it has to be.** A stamp's
-    material is a cost and the stamp is an item, so the cost lives inside the
-    item repositories -- which the routes sweep excludes as core, because every
-    row of each of them is an item and a sweep would report them as referencing
-    all 2,461. Nothing was unclassified and nothing failed; the 128 stamp
-    materials were simply in the one place nobody looks.
+    **A stamp's material is a use this cannot reach.** It is a real cost --
+    128 of them, and the wiki lists them by hand -- but it lives on `StampItem`
+    inside `SpecificItemRepo`, and the item core may carry no verdict: a verdict
+    there would be noise on rows that are all items, and `SourceRepo` called a
+    source of its own rows is circular. So the field is unclassifiable where it
+    sits, and reading it from here would be mining a repository the routes file
+    is not allowed to describe. Moving it wants a decision, not a workaround.
 
     **Only components that name an item are indexed.** A recipe or a bubble can
     ask for a meal, a liquid, a spice or a quantity of jade, and
@@ -83,7 +83,6 @@ class UsesRepo(Repository[ItemUses]):
     salt_lick: SaltLickRepo
     buildings: BuildingRepo
     prayers: PrayerRepo
-    specific: SpecificItemRepo
 
     def build(self) -> None:
         found: dict[str, list[Use]] = defaultdict(list)
@@ -98,7 +97,6 @@ class UsesRepo(Repository[ItemUses]):
         self._salt_lick(found)
         self._buildings(found)
         self._prayers(found)
-        self._stamps(found)
         self._post_office(found)
         self._quests(found)
 
@@ -252,33 +250,6 @@ class UsesRepo(Repository[ItemUses]):
                     kind=UseKind.Prayer,
                     repository="PrayerRepo",
                     key=str(prayer.name),
-                )
-            )
-
-    def _stamps(self, found: dict[str, list[Use]]) -> None:
-        """The material each stamp is upgraded with.
-
-        **Invisible to the routes report, which is why it went missing.** A
-        stamp's material sits on `StampItem` inside `SpecificItemRepo`, and that
-        repository is core to the item sweep -- every row of it is an item -- so
-        it is excluded from the sweep that asks which repositories spend one.
-        Nothing was ever unclassified and nothing failed.
-
-        No quantity, for the reason the prayers have none: the cost is
-        `base * growth ** level` and the wiki writes `Lots`.
-        """
-        for item in self.specific.as_list:
-            stamp = getattr(item, "stamp_data", None)
-            if stamp is None:
-                continue
-            part = getattr(stamp, "material", None)
-            if part is None or not self._is_item(part):
-                continue
-            found[str(part.item)].append(
-                Use(
-                    kind=UseKind.Stamp,
-                    repository="SpecificItemRepo",
-                    key=str(item.display_name or item.internal_name),
                 )
             )
 

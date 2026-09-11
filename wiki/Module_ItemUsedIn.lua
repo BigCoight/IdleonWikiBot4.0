@@ -16,7 +16,6 @@ local KIND = {
     Jewel = 'Jewel Spinner Purchase',
     Chip = 'Chip Repository Purchase',
     SaltLick = 'Salt Lick',
-    Stamp = 'Stamps',
     Prayer = '[[Worship#Prayers|Prayers]]',
 }
 

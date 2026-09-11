@@ -1,0 +1,51 @@
+<noinclude>
+Draws the section an item gets for '''being the kind of thing it is''' &mdash; a
+stamp's upgrade block, a statue's bonus, a golden food's bonus, a trap box's
+tiers &mdash; from the Cargo tables IdleonWikiBot writes from the game's own
+files.
+
+=== Usage ===
+<pre>{{ItemSections}}                     on a page whose title names exactly one item
+{{ItemSections|EquipmentStatues8}}   naming the item outright</pre>
+
+It resolves the item exactly as [[Template:ItemInfobox]] does, and draws
+'''nothing at all''' for an item that is none of those kinds &mdash; which is
+most of them.
+
+=== What it does not change ===
+It calls the wiki's own blocks with the arguments an editor would have typed:
+[[Template:Stampdata|stampdata]], [[Template:Statuedata|Statuedata]],
+[[Template:Gfoodbonus|gfoodbonus]], and a Trap Data table of
+[[Template:Traps/row|Traps/row]]. So each renders exactly as it does today.
+
+Measured against every hand-written page: '''32 of 32 statues''', '''17 of 17
+golden foods''' and '''126 of 128 stamps''' pass identical arguments.
+
+=== Two stamps disagree, and the data is the question ===
+'''Cool Diggy Tool Stamp''' &mdash; the wiki passes <code>i10=-1</code> and
+<code>StampData.OverlevelSkill</code> holds <code>1</code>.
+
+'''Gold Ball Stamp''' &mdash; the wiki's upgrade line reads ''{}% reduced golden
+ball cost for upgrades'' and <code>StampData.UpgradeText</code> holds ''{}% HP
+Food Effect''. Our <code>EffectText</code> for the same stamp ''does'' say
+reduced golden ball cost, so the two text columns disagree about what this stamp
+is &mdash; and <code>UpgradeText</code> is right on the other 127, so it is one
+row rather than the column.
+
+Neither is papered over here. This template publishes the column; whether the
+column is right is a question for the bot.
+
+=== One conversion ===
+A trap box's tier times are '''seconds''' in <code>TrapBoxTiers</code> and
+'''minutes''' in <nowiki>{{Traps/row}}</nowiki>. Checked on [[Cardboard Traps]]:
+1200, 3600, 28800 and 72000 are the 20, 60, 480 and 1200 the page is written
+with. A shiny multiplier of zero is left off rather than passed, as the
+hand-written rows leave it off &mdash; <code>0x</code> in a multiplier column
+reads as a trap that gives nothing.
+
+=== What it does not cover ===
+A '''card''' and a '''fishing accessory''' are drawn by a different infobox
+altogether &mdash; <nowiki>{{InfoCard}}</nowiki> and
+<nowiki>{{Fishingaccessory}}</nowiki>, not <nowiki>{{InfoItem}}</nowiki> &mdash;
+so they are not sections and are not here.
+</noinclude><includeonly>{{#invoke:ItemSections|render|{{{1|}}}}}</includeonly>

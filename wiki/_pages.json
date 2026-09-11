@@ -152,6 +152,10 @@
   "title": "Module:ItemRecipeTable"
  },
  {
+  "file": "Module_ItemSections.lua",
+  "title": "Module:ItemSections"
+ },
+ {
   "file": "Module_ItemSource.lua",
   "title": "Module:ItemSource"
  },
@@ -294,6 +298,10 @@
  {
   "file": "Template_ItemRecipeStore.wiki",
   "title": "Template:ItemRecipeStore"
+ },
+ {
+  "file": "Template_ItemSections.wiki",
+  "title": "Template:ItemSections"
  },
  {
   "file": "Template_ItemSetStore.wiki",

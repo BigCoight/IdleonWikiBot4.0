@@ -38,5 +38,3 @@ class UseKind(StrEnum):
     Building = "Building"
     #: The soul a prayer is bought with.
     Prayer = "Prayer"
-    #: The material a stamp is upgraded with.
-    Stamp = "Stamp"
