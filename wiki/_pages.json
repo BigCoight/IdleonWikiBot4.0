@@ -24,8 +24,20 @@
   "title": "Data:Gem shop notes"
  },
  {
-  "file": "Data_Item.wiki",
-  "title": "Data:Item"
+  "file": "Data_Item_1.wiki",
+  "title": "Data:Item 1"
+ },
+ {
+  "file": "Data_Item_2.wiki",
+  "title": "Data:Item 2"
+ },
+ {
+  "file": "Data_Item_3.wiki",
+  "title": "Data:Item 3"
+ },
+ {
+  "file": "Data_Item_4.wiki",
+  "title": "Data:Item 4"
  },
  {
   "file": "Data_NPCDialogue.wiki",

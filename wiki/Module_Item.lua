@@ -36,23 +36,45 @@ local FIELDS = {
 -- template takes it lowercase like every other parameter.
 local PARAMETER = { Type = 'type' }
 
+-- One slice of the items, as {{ItemDataStore}} calls.
+--
+-- `from` and `to` count from 1 and are inclusive. **The storing is split across
+-- several Data: pages and the data page is not** -- one JSON page stays the
+-- truth, and only the calling is divided.
+--
+-- It has to be. MediaWiki's preprocessor builds the whole expansion in PHP
+-- memory, and 2,461 calls of 32 parameters exhausts the 128 MB limit outright:
+-- a fatal error, not a slow page. Measured on this wiki -- 1,000 rows expand in
+-- 1.9 seconds, 1,500 rows die. 800 leaves room for the game to grow without
+-- anybody having to notice.
 function p.store(frame)
+    local from = tonumber(frame.args.from) or 1
+    local to = tonumber(frame.args.to) or math.huge
     local out = {}
+    local at = 0
     for _, one in ipairs(data.items) do
-        local call = { '{{ItemDataStore' }
-        for _, field in ipairs(FIELDS) do
-            call[#call + 1] = '|' .. (PARAMETER[field] or field) .. '='
-            call[#call + 1] = value(one[field])
+        at = at + 1
+        if at >= from and at <= to then
+            local call = { '{{ItemDataStore' }
+            for _, field in ipairs(FIELDS) do
+                call[#call + 1] = '|' .. (PARAMETER[field] or field) .. '='
+                call[#call + 1] = value(one[field])
+            end
+            call[#call + 1] = '}}'
+            out[#out + 1] = table.concat(call)
         end
-        call[#call + 1] = '}}'
-        out[#out + 1] = table.concat(call)
     end
     -- preprocess, or the calls are returned as text and nothing is ever stored.
     return frame:preprocess(table.concat(out, '\n'))
 end
 
+-- `#data.items` is 0 here, not 2,461. mw.loadJsonData hands back a read-only
+-- proxy table and the length operator is not implemented on it -- `ipairs`
+-- walks it correctly, so the two disagree and only the count is wrong.
 function p.count()
-    return #data.items
+    local found = 0
+    for _ in ipairs(data.items) do found = found + 1 end
+    return found
 end
 
 return p
