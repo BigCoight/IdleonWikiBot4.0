@@ -27,7 +27,7 @@ end
 -- call cannot drift from its template by a typo in one arm.
 local BLOCKS = {
     { key = 'sets', template = 'ItemSetStore',
-      fields = { 'item', 'setName', 'members' } },
+      fields = { 'item', 'setName', 'slot', 'members', 'bonus', 'effect' } },
     { key = 'cards', template = 'CardDataStore',
       fields = { 'item', 'cardId', 'monster', 'tierRequirement', 'effect',
                  'bonus', 'category', 'order', 'dropChance' } },
