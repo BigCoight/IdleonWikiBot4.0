@@ -39,7 +39,27 @@ local SMITHING, STAMPS, MIDDLE, QUESTS = 1, 2, 3, 99
 -- single value -- a vial, a stamp's material, a prayer's soul.
 local UNCOUNTED = 'Lots'
 
-local function quantity(value)
+-- Kinds whose stored quantity is a **base cost that grows with the level**, not
+-- the cost. Publishing the base as though it were the price is the one way this
+-- column can mislead: a bubble wants more of an item at every level, and `10`
+-- reads as the whole of it.
+--
+-- **Which kinds, read off the wiki rather than guessed.** `UsedinExtraData` is
+-- unanimous per type: Alchemy Bubble says `Lots` on all 162 rows, Post Office on
+-- all 118, Refining on all 24, Prayers on all 19, and every other type writes a
+-- number on every row -- Construction 58, Vials 84, Chips 22, Jewels 21. The
+-- salt lick is not in their table and the game's own column is named
+-- `base_cost`, which settles it the same way.
+--
+-- **The number stays in the data.** `ItemUses.Quantity` is what the game says
+-- and a page that wants the base can still ask; this is the reading of it.
+local SCALES = {
+    Bubble = true, PostOffice = true, Refinery = true,
+    SaltLick = true, Prayer = true,
+}
+
+local function quantity(value, kind)
+    if SCALES[kind] then return UNCOUNTED end
     if value == nil then return UNCOUNTED end
     local text = tostring(value)
     if text == '' or text == '<NIL>' then return UNCOUNTED end
@@ -169,7 +189,7 @@ function p.render(frame)
         -- matches.
         local plain = shown:match('^.*: (.*)$') or shown
         local mine = extra[mw.ustring.lower(plain)]
-        local amount = quantity(row.Quantity)
+        local amount = quantity(row.Quantity, row.Kind)
         if mine then
             seen[mine] = true
             label = '[[' .. mine.Source .. ']]'
