@@ -217,7 +217,18 @@ template a page happens to call.
 Which also says what stage 2's comparison is *for*: not counting rows, but
 checking that the 1,731 items on both sides agree field by field.
 
-### Stage 2 -- the Slab
+### Stage 2 -- the Slab. Done, 2026-09-11
+
+Live. The page renders **1,927 cells** across four tabs, 0 expensive parser
+functions, 57% of the post-expand limit, and `Copper Ore` at slab order 0 is on
+it -- which is the off-by-one reaching the wiki. 229 red page links and 79 red
+images, as measured before the edit.
+
+**One operational gap this exposed.** `wiki-data --upload` rewrites
+`Module:Item/data.json` and **nothing re-stores the Cargo rows**: `purge` with
+`forcelinkupdate` does not, so a run leaves the wiki showing the previous
+build's items until the four `Data:Item` pages get a null edit. Until the bot
+does that itself, a data run is only half a publish.
 
 **The first consumer, and the smallest one that exists**: a 604-byte page, one
 `#cargo_query`, nothing else depending on it. One article edit through
