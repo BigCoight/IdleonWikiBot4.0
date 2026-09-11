@@ -54,6 +54,15 @@ each lives there. <code>Bonus</code> is the one that shows why — it is carried
 by stamps and statues and nothing else, so a column here would hold two
 different quantities under one name.
 
+=== SellPrice is a Float, and it has to be ===
+Cargo's <code>Integer</code> is a MySQL <code>INT</code> and stops at
+'''2,147,483,647'''. '''24 items ask for more''' — <code>StampC10</code> sells
+for a trillion and <code>InvBag115</code> for 2.5×10³⁸ — and a value past the
+column's range does not round or truncate: the insert '''fails''', and Cargo
+abandons every row after it on the page. Measured before this was a Float:
+<code>Data:Item 1</code> expanded all 800 of its calls and stored 595, stopping
+at the first oversized price.
+
 === An empty parameter is a missing field, not a zero ===
 A row carries only the fields its kind has: seven for the plainest item,
 twenty-four for a helmet. A helmet with '''0''' weapon power stores 0, because
@@ -71,7 +80,7 @@ power is not a thing a card has.
  |Kind=String
  |CraftCategory=String
  |Description=Text
- |SellPrice=Integer
+ |SellPrice=Float
  |ItemClass=String
  |Level=Integer
  |LevelReqToCraft=Integer
