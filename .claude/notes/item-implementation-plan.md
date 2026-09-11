@@ -248,13 +248,34 @@ that outgrows a page gains another. A run now reports them:
 Costs **36 new red links** -- the other 191 of the 227 missing titles are red on
 that page already -- so it does not wait on page creation.
 
-### Stage 3 -- sources
+### Stage 3 -- sources. Done, 2026-09-11
 
-The hard one. `ItemSourceData` alone: the summary table an earlier draft paired
-with it is gone, for the reasons under *The key is the internal name*.
-`Obtainable` falls out here -- no source row, counting bot and manual together,
-`Code` excluded -- as a column on `ItemData`, which means a second declaration
-and a recreate.
+`ItemSourceData`, 6,284 rows across four storing pages, every field verified
+against the data page. The summary table an earlier draft paired with it is
+gone, for the reasons under *The key is the internal name*.
+
+**`Obtainable` does not fall out here. It waits for stage 7**, and the reason is
+a dependency rather than an ordering preference: the rule counts the editors'
+sources as well as the bot's, and **the bot cannot see the editors' rows when it
+builds a data page**. They are on the wiki, in `ExtraSourceData`.
+
+Measured what publishing it anyway would cost, 2026-09-11:
+
+| | |
+| --- | --- |
+| items the bot alone calls unobtainable | 678 |
+| **of those, ones editors have already given a source** | **192** |
+
+So a stored column would be wrong on 192 items and wrong in the damaging
+direction: 32 pages filter unobtainable items out of their lists, so each of
+those 192 would disappear from a list it belongs on.
+
+Two ways out, and neither is available before stage 7. Either the bot reads
+`ExtraSourceData` at build time, which makes a data page depend on the wiki's
+current state -- circular, and it would publish a different answer depending on
+when it ran. Or the manual rows land on the item pages in the same shape as the
+bot's, and the question becomes a single-table one. The second is what stage 7
+is for, so `Obtainable` belongs after it.
 
 ### Stage 4 -- the remaining nine tables
 

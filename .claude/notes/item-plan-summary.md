@@ -161,7 +161,7 @@ linking to another item's page from 2 to 0.
 | 0 | groundwork | naming layer, `main` merged, the four pipeline pieces written and checked | **done** |
 | 1 | `ItemData` | 2,461 rows live, every field verified against the data page | **done** |
 | 2 | the Slab | a grid of 1,927 cells from `ItemData`, four tabs. Revealed 225 items the old query's `limit=1700` hid | **done** |
-| 3 | sources | `ItemSourceData`, and `Obtainable` falls out of it | |
+| 3 | sources | `ItemSourceData`, 6,284 rows. `Obtainable` waits for stage 7 | **done** |
 | 4 | the other nine tables | uses, recipe steps, and the seven nested blocks sharing one data page | |
 | 5 | the new templates | `ItemInfobox`, `ItemSections`, the three parts. Proved by TemplateSandbox | |
 | 6 | the item pages | 229 created, 2,094 edited, in batches. **Needs the namespace decision** | blocked |
