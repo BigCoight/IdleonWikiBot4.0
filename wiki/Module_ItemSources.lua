@@ -35,6 +35,10 @@ local KIND = {
 -- those would put red links on pages that have never had one.
 local LINKED = { Drop = true, TaskUnlock = true }
 
+-- How many sources the infobox's one-line Source row names before it stops.
+-- See `p.summary`.
+local SUMMARY_MOST = 6
+
 -- What goes in a Source cell: a link where we know a page, and plain words
 -- where we do not.
 --
@@ -190,6 +194,75 @@ local function others(rows, name, hand)
     end
     out[#out + 1] = '|}'
     return table.concat(out, '\n')
+end
+
+--- The same sources, joined into the one line an infobox has room for.
+--
+-- **The box's Source row, built from this table rather than from the wiki's
+-- `ItemSources` blob.** That blob is a second copy of the answer, kept by hand;
+-- this is the one the tables below the box already draw, so the two cannot
+-- disagree.
+--
+-- Each source once, in the order the item lists them, drops first. A name
+-- nothing can link is still worth saying: the row is a summary, and a reader
+-- who wants the rates has the table underneath.
+--
+-- @param internal the item's internal name
+-- @param name the item's display name, for the written rows
+-- @return wikitext, or '' where nothing gives the item out
+function p.summary(internal, name)
+    local rows = mw.ext.cargo.query('ItemSourceData',
+        'Kind,Reference,SourceName,Page,Chance',
+        { where = 'Item="' .. internal .. '"', orderBy = 'Ordering', limit = '500' })
+    local hand = written(name or '')
+    local out, seen = {}, {}
+    local function put(text)
+        if text ~= '' and text ~= '&mdash;' and not seen[text] then
+            seen[text] = true
+            out[#out + 1] = text
+        end
+    end
+    for _, row in ipairs(rows) do
+        local mine = nil
+        for _, said in ipairs(hand) do
+            if same_source(row.SourceName or '',
+                           (said.Source or '') .. ' ' .. (said.SpecialText or '')) then
+                mine = said
+                break
+            end
+        end
+        if mine ~= nil then
+            seen[mine] = true
+            put(written_cell(mine))
+        else
+            local said = cell(row)
+            -- A row with no name is not nothing: the kind is the whole answer,
+            -- and a craftable item whose only source is the anvil would
+            -- otherwise have no Source row at all.
+            if said == '&mdash;' then
+                said = KIND[row.Kind] or row.Kind or ''
+            elseif row.Kind == 'Quest' and (row.Reference or '') ~= '' then
+                -- The NPC alone. The quest's own name is worth a cell in the
+                -- table below and too long for a row that lists six sources.
+                said = '[[' .. row.Reference .. ']]'
+            end
+            put(said)
+        end
+    end
+    for _, said in ipairs(hand) do
+        if not seen[said] then put(written_cell(said)) end
+    end
+    -- **Capped, because the row is a line and some items have 224 of these.**
+    -- Silver Pen and Lucky Lad drop from every monster in the game. The median
+    -- item has one source and the mean is three, so a cap at six leaves 92% of
+    -- them whole and stops the other 8% filling the box with a list nobody
+    -- reads -- the table below the box has all of them, with rates.
+    if #out > SUMMARY_MOST then
+        local more = #out - SUMMARY_MOST
+        while #out > SUMMARY_MOST do table.remove(out) end
+        out[#out + 1] = "''and " .. more .. " more below''"
+    end
+    return table.concat(out, ', ')
 end
 
 function p.render(frame)

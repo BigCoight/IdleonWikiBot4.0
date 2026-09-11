@@ -1,6 +1,21 @@
 local p = {}
 
 local Lookup = require('Module:ItemLookup')
+local Sources = require('Module:ItemSources')
+
+-- A set's sentence with its mark filled in. `{` stands for the bonus and `}`
+-- for the bonus as a multiplier, which is how the game writes a percentage
+-- increase either way: 25 is `+25%` or `1.25x`.
+local function filled(effect, bonus)
+    if effect == nil or effect == '' then return '' end
+    local number = tonumber(bonus) or 0
+    local whole = (number % 1 == 0) and string.format('%d', number)
+                                    or tostring(number)
+    local times = 1 + number / 100
+    local said = effect:gsub('{', whole)
+    said = said:gsub('}', (string.format('%.10g', times)))
+    return said
+end
 
 -- ItemData column -> the {{InfoItem}} parameter it fills. Only what the box
 -- draws: the table carries more, and a parameter the box has no use for would
@@ -68,7 +83,10 @@ function p.render(frame)
     local item = frame.args[1] or frame.args.item or ''
     local one, problem = Lookup.one(item, table.concat(ORDER, ',') .. ',SellPrice')
     if problem then return problem end
-    local call = { '{{InfoItem' }
+    local call = { '{{ItemInfoboxLayout' }
+    -- The item's own name, so the box titles and pictures itself from the
+    -- item rather than from whatever page it is drawn on.
+    call[#call + 1] = '|name=' .. (one.Name or '')
     local given = {}
     for _, column in ipairs(ORDER) do
         local value = one[column]
@@ -114,11 +132,25 @@ function p.render(frame)
 
     -- The set is a second table, and a query per page is cheaper than carrying
     -- a column on every item that 2,041 of them leave empty.
-    local sets = mw.ext.cargo.query('ItemSets', 'SetName',
+    local sets = mw.ext.cargo.query('ItemSets', 'SetName,Effect,Bonus',
                                     { where = 'Item="' .. one.InternalName .. '"', limit = '1' })
     if #sets > 0 and sets[1].SetName ~= '' then
         call[#call + 1] = '|setname=' .. sets[1].SetName
+        -- The effect the set gives, from `ItemSets` rather than from a list
+        -- typed by hand. The game writes the sentence with a mark in it: `{` is
+        -- the bonus and `}` is the bonus as a multiplier, so 25 reads as `+25%`
+        -- one way and `1.25x` the other. Checked against the wiki's own list:
+        -- 16 of 19 identical, two differing only in an editor's capitals, and
+        -- the list is missing Prehistoric while carrying a joke set the game
+        -- has never had.
+        local said = filled(sets[1].Effect, sets[1].Bonus)
+        if said ~= '' then call[#call + 1] = '|seteffect=' .. said end
     end
+
+    -- The Source row: the same sources `{{ItemSources}}` draws below, joined
+    -- into the one line the box has room for.
+    local summary = Sources.summary(one.InternalName, one.Name)
+    if summary ~= '' then call[#call + 1] = '|sources=' .. summary end
     call[#call + 1] = '|notes=' .. (frame.args.notes or '')
     call[#call + 1] = '}}'
     return frame:preprocess(table.concat(call))

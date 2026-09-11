@@ -292,6 +292,10 @@
   "title": "Template:ItemInfobox"
  },
  {
+  "file": "Template_ItemInfoboxLayout.wiki",
+  "title": "Template:ItemInfoboxLayout"
+ },
+ {
   "file": "Template_ItemRecipe.wiki",
   "title": "Template:ItemRecipe"
  },
