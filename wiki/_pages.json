@@ -24,6 +24,22 @@
   "title": "Data:Gem shop notes"
  },
  {
+  "file": "Data_ItemSource_1.wiki",
+  "title": "Data:ItemSource 1"
+ },
+ {
+  "file": "Data_ItemSource_2.wiki",
+  "title": "Data:ItemSource 2"
+ },
+ {
+  "file": "Data_ItemSource_3.wiki",
+  "title": "Data:ItemSource 3"
+ },
+ {
+  "file": "Data_ItemSource_4.wiki",
+  "title": "Data:ItemSource 4"
+ },
+ {
   "file": "Data_Item_1.wiki",
   "title": "Data:Item 1"
  },
@@ -106,6 +122,10 @@
  {
   "file": "Module_Item.lua",
   "title": "Module:Item"
+ },
+ {
+  "file": "Module_ItemSource.lua",
+  "title": "Module:ItemSource"
  },
  {
   "file": "Module_NPC.lua",
@@ -206,6 +226,10 @@
  {
   "file": "Template_ItemDataStore.wiki",
   "title": "Template:ItemDataStore"
+ },
+ {
+  "file": "Template_ItemSourceStore.wiki",
+  "title": "Template:ItemSourceStore"
  },
  {
   "file": "Template_NPCDialogueTable.wiki",

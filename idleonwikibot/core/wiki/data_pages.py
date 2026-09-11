@@ -44,6 +44,7 @@ from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.source_repo import SourceRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
@@ -1394,7 +1395,12 @@ def _item_field(field: str, value: Any) -> dict[str, Any]:
     if value is None or value == "" or isinstance(value, (dict, list)):
         return {}
     if isinstance(value, bool):
-        return {field: int(value)}
+        # A false flag is left off, where a zero is kept. They are not the same
+        # fact: a helmet with 0 weapon power *has* weapon power and it is zero,
+        # while a source that is not worked out at runtime simply has nothing to
+        # say about it. 110 of 6,284 source rows are true, so writing the other
+        # 6,174 out costs 80 KB of a 2 MB page to say nothing.
+        return {field: 1} if value else {}
     if isinstance(value, int):
         return {field: value}
     if isinstance(value, float):
@@ -1455,6 +1461,66 @@ def item_data(source: Source, version: str) -> DataPage:
     )
 
 
+#: What one source row carries, in the order the declaration lists it. `name`
+#: is published as `SourceName`: a query joining this to `ItemData` has both
+#: tables' names in scope, and two columns called `Name` is how the wrong one
+#: gets drawn.
+SOURCE_FIELDS: tuple[str, ...] = (
+    "kind",
+    "reference",
+    "name",
+    "page",
+    "quantity",
+    "chance",
+    "namedBy",
+    "origin",
+    "runtime",
+)
+
+
+def item_source_data(source: Source, version: str) -> DataPage:
+    """Every way the game gives out an item, one row per way.
+
+    6,284 rows over 1,977 items, against the wiki's own cache of 2,041 rendered
+    blobs. **Ours is structured where theirs is a sentence**, so a page can ask
+    for drops above a rate, or every item a vendor sells, which the blob cannot
+    answer at all.
+
+    `ordering` is the source's place in that item's list, published so a page
+    can draw them in the order the bot found them rather than whatever order
+    Cargo hands back.
+
+    `origin` says **which part of the bot claimed this**, and it is the one
+    column here that is not about the game: a row saying `DropTableRepo` is a
+    row whose evidence can be found again. It is what makes a disagreement with
+    the wiki's own tables a question somebody can answer.
+    """
+    rows: list[dict[str, Any]] = []
+    for item, held in source.repo(SourceRepo).items():
+        for at, one in enumerate(held.sources, start=1):
+            said = one.model_dump(by_alias=True)
+            row: dict[str, Any] = {"item": item, "ordering": at}
+            for field in SOURCE_FIELDS:
+                row.update(_item_field(field, said.get(field)))
+            rows.append(row)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "items": len(source.repo(SourceRepo).items()),
+            "sources": len(rows),
+        },
+        "sources": rows,
+    }
+    return DataPage(
+        title="Module:ItemSource/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="ItemSource-data.json",
+    )
+
+
 def pages(source: Source, version: str) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -1475,4 +1541,5 @@ def pages(source: Source, version: str) -> list[DataPage]:
         npc_data(source, version),
         dialogue_data(source, version),
         item_data(source, version),
+        item_source_data(source, version),
     ]

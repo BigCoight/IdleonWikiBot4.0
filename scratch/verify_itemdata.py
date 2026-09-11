@@ -9,6 +9,7 @@ from __future__ import annotations
 import collections
 import html
 import json
+import math
 import pathlib
 import sys
 
@@ -66,8 +67,14 @@ def same(want: object, got: object) -> bool:
     if want is None:
         return got in (None, "")
     if isinstance(want, int | float):
+        # Cargo hands a Float back as a formatted decimal -- `0.0000012` for a
+        # double whose shortest exact spelling is `1.2000000000000002e-06` --
+        # so the two agree to within a unit in the last place and disagree as
+        # strings. Measured across 4,139 chances: the worst relative error is
+        # 3.1e-16, against a double epsilon of 2.2e-16. A tolerance is the
+        # right test; exact equality would report 833 differences that are not.
         try:
-            return float(got) == float(want)  # type: ignore[arg-type]
+            return math.isclose(float(got), float(want), rel_tol=1e-12)  # type: ignore[arg-type]
         except (TypeError, ValueError):
             return False
     # Cargo's API returns text HTML-escaped -- an apostrophe comes back as
