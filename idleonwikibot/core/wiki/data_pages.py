@@ -44,6 +44,7 @@ from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.item_set_repo import ItemSetRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
@@ -57,7 +58,7 @@ from idleonwikibot.repos.misc.tome_repo import TomeRepo
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.names import NameSource
-from idleonwikibot.repos.overrides import placeholder_names
+from idleonwikibot.repos.overrides import load, placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 from idleonwikibot.repos.world7.spelunking.amber_repo import AmberRepo
@@ -1484,6 +1485,37 @@ SOURCE_FIELDS: tuple[str, ...] = (
 )
 
 
+def _skill_drops() -> dict[str, tuple[str, str]]:
+    """The game's `afkType` to the wiki's page and label for that skill."""
+    return {
+        str(one["afk_type"]): (str(one["page"]), str(one["label"]))
+        for one in load("skill_drops")["skill"]
+    }
+
+
+def _skilling(source: Source, one: Any) -> tuple[str, str] | None:
+    """The page and label a skilling node's drops link to, or None.
+
+    A node is not a monster and the wiki gives it no page of its own: it links
+    the skill's Drops section and labels it with the skill and the node, so
+    `Copper` is written ``[[Mining#Drops|Mining Copper]]``. That holds even
+    where the node does have a page -- `Copper Vein` exists and the drop tables
+    do not use it.
+
+    **Which skill is the game's answer, not ours.** `MonsterDetails.afkType`
+    says MINING, CHOPPIN, CATCHING, FISHING or SPELUNKING on the 60 nodes and
+    FIGHTING on everything else, so a forge or a bug nest is not swept in by a
+    name that looks like a node's. `overrides/tables/skill_drops.toml` holds
+    only the wiki's half of it.
+    """
+    if one.kind != SourceKind.Drop or not one.reference:
+        return None
+    enemy = source.repo(EnemyRepo).get(one.reference)
+    if enemy is None or enemy.details is None:
+        return None
+    return _skill_drops().get(str(enemy.details.afk_type))
+
+
 def _source_name(source: Source, one: Any) -> str:
     """A drop's source as the wiki spells it, and every other kind unchanged.
 
@@ -1522,7 +1554,11 @@ def _source_name(source: Source, one: Any) -> str:
     known = source.repo(DisplayNameRepo).resolved(NameSource.MONSTER, one.reference)
     if known is None or known.strip().lower() in placeholder_names():
         return ""
-    return source.enemy_name(one.reference).strip() or was
+    found = source.enemy_name(one.reference).strip() or was
+    skill = _skilling(source, one)
+    # `Mining Copper`, not `Copper`: the label the wiki writes beside the
+    # skill's Drops section, and the node alone would read as an ore.
+    return f"{skill[1]} {found}" if skill and found else found
 
 
 def item_source_data(source: Source, version: str) -> DataPage:
@@ -1547,6 +1583,12 @@ def item_source_data(source: Source, version: str) -> DataPage:
         for at, one in enumerate(held.sources, start=1):
             said = one.model_dump(by_alias=True)
             said["name"] = _source_name(source, one)
+            # A skilling node's page, where the item has not already been given
+            # one by hand: `custom_sources.toml` is a person's decision and
+            # outranks a rule.
+            skill = _skilling(source, one)
+            if skill and not said.get("page"):
+                said["page"] = skill[0]
             row: dict[str, Any] = {"item": item, "ordering": at}
             for field in SOURCE_FIELDS:
                 row.update(_item_field(field, said.get(field)))

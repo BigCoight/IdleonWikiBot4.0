@@ -1,5 +1,7 @@
 local p = {}
 
+local Lookup = require('Module:ItemLookup')
+
 -- What `{{detrecipe}}` is given as its first argument: it computes
 -- `(n/2)+5` pixels of left padding from it.
 --
@@ -13,25 +15,6 @@ local STEP = 40
 local function padding(indent)
     if indent == 0 then return TOP end
     return indent * STEP
-end
-
--- An apostrophe cannot reach a Cargo query: Cargo strips backslashes before
--- building SQL, so it ends the string and the query fails rather than missing.
--- `NameKey` is the name with them removed, and matching on it is why it exists.
-local function nameKey(text)
-    return (text:gsub("'", ''))
-end
-
--- The one `ItemData` row this page is about, by the same rule the infobox uses.
-local function item(given)
-    local where
-    if given and given ~= '' then
-        where = 'InternalName="' .. given .. '"'
-    else
-        where = 'NameKey="' .. nameKey(mw.title.getCurrentTitle().text) .. '"'
-    end
-    return mw.ext.cargo.query('ItemData', 'InternalName,Name',
-                              { where = where, limit = '2' })
 end
 
 local function number(text)
@@ -84,22 +67,8 @@ end
 
 function p.render(frame)
     local given = frame.args[1] or frame.args.item or ''
-    local found = item(given)
-    if #found == 0 then
-        return '<strong class="error">No ItemData row for ' ..
-            (given ~= '' and given or mw.title.getCurrentTitle().text) ..
-            '. Pass the internal name as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    if #found > 1 then
-        local names = {}
-        for _, one in ipairs(found) do names[#names + 1] = one.InternalName end
-        return '<strong class="error">' .. #found .. ' items are called ' ..
-            mw.title.getCurrentTitle().text .. ': ' .. table.concat(names, ', ') ..
-            '. Pass one as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    local one = found[1]
+    local one, problem = Lookup.one(given)
+    if problem then return problem end
     -- Joined to `ItemData` for the name: the steps hold internal names and
     -- `{{ItemDisplay}}` wants the name a reader knows. Checked on all 3,404
     -- steps: every one of them has an `ItemData` row, so an inner join drops

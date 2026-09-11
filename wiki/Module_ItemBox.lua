@@ -1,5 +1,7 @@
 local p = {}
 
+local Lookup = require('Module:ItemLookup')
+
 -- ItemData column -> the {{InfoItem}} parameter it fills. Only what the box
 -- draws: the table carries more, and a parameter the box has no use for would
 -- be noise in the call.
@@ -24,13 +26,6 @@ local ORDER = {
     'MaxCharge', 'Reach', 'UpgradeSlotsLeft', 'Defence', 'Skill',
     'Description', 'Tier', 'Family',
 }
-
--- An apostrophe cannot reach a Cargo query: Cargo strips backslashes before
--- building SQL, so it ends the string and the query fails rather than missing.
--- `NameKey` is the name with them removed, and matching on it is why it exists.
-local function nameKey(text)
-    return (text:gsub("'", ''))
-end
 
 -- What the wiki calls an item's sell price, for anything craftable: the raw
 -- materials it comes to, each at its own price.
@@ -69,36 +64,10 @@ local function craftValue(item)
     return total
 end
 
-local function row(item)
-    local where
-    if item and item ~= '' then
-        where = 'InternalName="' .. item .. '"'
-    else
-        where = 'NameKey="' .. nameKey(mw.title.getCurrentTitle().text) .. '"'
-    end
-    local found = mw.ext.cargo.query('ItemData', table.concat(ORDER, ',') .. ',InternalName,Name,SellPrice',
-                                     { where = where, limit = '2' })
-    return found
-end
-
 function p.render(frame)
     local item = frame.args[1] or frame.args.item or ''
-    local found = row(item)
-    if #found == 0 then
-        return '<strong class="error">No ItemData row for ' ..
-            (item ~= '' and item or mw.title.getCurrentTitle().text) ..
-            '. Pass the internal name as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    if #found > 1 then
-        local names = {}
-        for _, one in ipairs(found) do names[#names + 1] = one.InternalName end
-        return '<strong class="error">' .. #found .. ' items are called ' ..
-            mw.title.getCurrentTitle().text .. ': ' .. table.concat(names, ', ') ..
-            '. Pass one as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    local one = found[1]
+    local one, problem = Lookup.one(item, table.concat(ORDER, ',') .. ',SellPrice')
+    if problem then return problem end
     local call = { '{{InfoItem' }
     local given = {}
     for _, column in ipairs(ORDER) do

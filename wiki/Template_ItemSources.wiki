@@ -6,8 +6,9 @@ IdleonWikiBot writes from the game's own files.
 <pre>{{ItemSources}}                  on a page whose title names exactly one item
 {{ItemSources|EquipmentHats7}}   naming the item outright</pre>
 
-It resolves the item exactly as [[Template:ItemInfobox]] does, so a page that
-needs an argument for one needs it for the other.
+It resolves the item exactly as [[Template:ItemInfobox]] does, so '''no item
+page needs the argument''': 69 titles are shared by more than one item and the
+Slab settles every one, an item page's item always being the Slab member.
 
 === What it does not change ===
 The drop table is built out of '''[[Template:Detdrops]]''', the same row

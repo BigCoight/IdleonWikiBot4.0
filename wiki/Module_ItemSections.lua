@@ -1,5 +1,7 @@
 local p = {}
 
+local Lookup = require('Module:ItemLookup')
+
 -- The stamp block's parameters, in the order `{{stampdata}}` reads them, paired
 -- with the `StampData` column that fills each.
 --
@@ -29,21 +31,6 @@ local STAMP = {
 -- Cardboard Traps: 1200, 3600, 28800 and 72000 are the 20, 60, 480 and 1200 the
 -- page is written with.
 local SECONDS_PER_MINUTE = 60
-
-local function nameKey(text)
-    return (text:gsub("'", ''))
-end
-
-local function item(given)
-    local where
-    if given and given ~= '' then
-        where = 'InternalName="' .. given .. '"'
-    else
-        where = 'NameKey="' .. nameKey(mw.title.getCurrentTitle().text) .. '"'
-    end
-    return mw.ext.cargo.query('ItemData', 'InternalName,Name',
-                              { where = where, limit = '2' })
-end
 
 local function one_row(table_name, fields, internal)
     local got = mw.ext.cargo.query(table_name, fields,
@@ -124,22 +111,9 @@ end
 
 function p.render(frame)
     local given = frame.args[1] or frame.args.item or ''
-    local found = item(given)
-    if #found == 0 then
-        return '<strong class="error">No ItemData row for ' ..
-            (given ~= '' and given or mw.title.getCurrentTitle().text) ..
-            '. Pass the internal name as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    if #found > 1 then
-        local names = {}
-        for _, got in ipairs(found) do names[#names + 1] = got.InternalName end
-        return '<strong class="error">' .. #found .. ' items are called ' ..
-            mw.title.getCurrentTitle().text .. ': ' .. table.concat(names, ', ') ..
-            '. Pass one as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    local internal = found[1].InternalName
+    local one, problem = Lookup.one(given)
+    if problem then return problem end
+    local internal = one.InternalName
     -- Appended one at a time rather than gathered into a table literal: a
     -- literal holding nils has a hole, `ipairs` stops at the first one, and an
     -- item is exactly one of these kinds -- so the first entry is nil on almost

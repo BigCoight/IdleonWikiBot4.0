@@ -363,8 +363,29 @@ Counted at the time: roughly 50 memberships across 11 sets.
 
 ### Stage 6 -- the item pages
 
-**229 created and 2,094 edited**, in small batches, each proved by a render
+**229 created and 1,698 edited**, in small batches, each proved by a render
 diff. Two calls per page with the note between them as ordinary wikitext.
+
+**Slab membership decides this, with two named exceptions.**
+`TrophyReplica0` and `EquipmentNametagReplica0` -- *Replica Trophy* and
+*Replica Nametag* -- are in no Slab and **do want a page**: they are the items
+sold in shops, the ones a player buys in order to cycle through whichever
+trophies or nametags they own, for cosmetics. Both pages already exist, so
+neither is a creation; they are listed here so a later pass does not read the
+Slab rule and delete them.
+
+**Every replica above index 0 does not.** `TrophyReplica1`..`25` and
+`EquipmentNametagReplica1`..`42` are the cosmetic entries that index-0 item
+cycles through, and 67 of the 69 replicas are exactly the shared-title rivals
+that made the templates look as though they needed an argument. They get no
+page.
+
+**No template needs an internal name on an item page.** 69 titles are shared,
+and in 63 exactly one rival is in the Slab, in six none are, and in none are
+two -- so `Module:ItemLookup` picks the Slab member and every call on every one
+of the 1,927 pages can be bare. The earlier claim that 63 pages would need the
+argument was mine and was wrong: it came from resolving on the title alone,
+which this file had already said was not enough.
 
 **This is the stage that needs a decision that has not been taken**:
 `handover.py` allows `Template:`, `Module:` and `Data:` only, and that refusal

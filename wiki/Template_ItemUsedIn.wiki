@@ -6,8 +6,12 @@ IdleonWikiBot writes from the game's own files.
 <pre>{{ItemUsedIn}}                  on a page whose title names exactly one item
 {{ItemUsedIn|EquipmentHats3}}   naming the item outright</pre>
 
-It resolves the item exactly as [[Template:ItemInfobox]] does, and draws
-'''nothing at all''' for an item nothing spends &mdash; two items in three.
+It resolves the item exactly as [[Template:ItemInfobox]] does, so '''no item
+page needs the argument''': 69 titles are shared by more than one item and the
+Slab settles every one, an item page's item always being the Slab member.
+
+It draws '''nothing at all''' for an item nothing spends &mdash; two items in
+three.
 
 === What it replaces ===
 [[Template:Usedin]], which answers the same question with '''a live compound

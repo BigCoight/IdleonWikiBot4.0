@@ -1,5 +1,7 @@
 local p = {}
 
+local Lookup = require('Module:ItemLookup')
+
 -- The label a reader sees for each `Kind`, taken from what the game does rather
 -- than invented here: `SourceKind` in the bot documents every one of these in a
 -- line, and these are those lines shortened to fit a cell.
@@ -32,26 +34,6 @@ local KIND = {
 -- `PostOffice`, `Bundle` and `Refinery` name a page on none at all. Linking
 -- those would put red links on pages that have never had one.
 local LINKED = { Drop = true, TaskUnlock = true }
-
--- An apostrophe cannot reach a Cargo query: Cargo strips backslashes before
--- building SQL, so it ends the string and the query fails rather than missing.
--- `NameKey` is the name with them removed, and matching on it is why it exists.
-local function nameKey(text)
-    return (text:gsub("'", ''))
-end
-
--- The one `ItemData` row this page is about, by the same rule the infobox uses:
--- the argument when given, and otherwise the page's own title.
-local function item(given)
-    local where
-    if given and given ~= '' then
-        where = 'InternalName="' .. given .. '"'
-    else
-        where = 'NameKey="' .. nameKey(mw.title.getCurrentTitle().text) .. '"'
-    end
-    return mw.ext.cargo.query('ItemData', 'InternalName,Name',
-                              { where = where, limit = '2' })
-end
 
 -- What goes in a Source cell: a link where we know a page, and plain words
 -- where we do not.
@@ -127,22 +109,8 @@ end
 
 function p.render(frame)
     local given = frame.args[1] or frame.args.item or ''
-    local found = item(given)
-    if #found == 0 then
-        return '<strong class="error">No ItemData row for ' ..
-            (given ~= '' and given or mw.title.getCurrentTitle().text) ..
-            '. Pass the internal name as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    if #found > 1 then
-        local names = {}
-        for _, one in ipairs(found) do names[#names + 1] = one.InternalName end
-        return '<strong class="error">' .. #found .. ' items are called ' ..
-            mw.title.getCurrentTitle().text .. ': ' .. table.concat(names, ', ') ..
-            '. Pass one as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    local one = found[1]
+    local one, problem = Lookup.one(given)
+    if problem then return problem end
     local rows = mw.ext.cargo.query(
         'ItemSourceData',
         'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy',

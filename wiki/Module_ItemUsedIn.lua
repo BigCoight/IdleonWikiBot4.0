@@ -1,5 +1,7 @@
 local p = {}
 
+local Lookup = require('Module:ItemLookup')
+
 -- The words the Type column uses, taken from the wiki's own vocabulary rather
 -- than invented: `Module:Usedin` calls a recipe `Smithing` and a quest
 -- `Quests`, and `UsedinExtraData` -- the table editors fill by hand -- already
@@ -33,10 +35,6 @@ local BY_ITEM = { Recipe = true, Refinery = true }
 -- never had one.
 local BY_NAME = { Building = true }
 
-local function nameKey(text)
-    return (text:gsub("'", ''))
-end
-
 -- What goes in the Quantity cell.
 --
 -- **`Lots` where the game gives no number, because that is the wiki's own
@@ -57,35 +55,10 @@ local function quantity(value)
     return text
 end
 
-local function item(given)
-    local where
-    if given and given ~= '' then
-        where = 'InternalName="' .. given .. '"'
-    else
-        where = 'NameKey="' .. nameKey(mw.title.getCurrentTitle().text) .. '"'
-    end
-    return mw.ext.cargo.query('ItemData', 'InternalName,Name',
-                              { where = where, limit = '2' })
-end
-
 function p.render(frame)
     local given = frame.args[1] or frame.args.item or ''
-    local found = item(given)
-    if #found == 0 then
-        return '<strong class="error">No ItemData row for ' ..
-            (given ~= '' and given or mw.title.getCurrentTitle().text) ..
-            '. Pass the internal name as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    if #found > 1 then
-        local names = {}
-        for _, one in ipairs(found) do names[#names + 1] = one.InternalName end
-        return '<strong class="error">' .. #found .. ' items are called ' ..
-            mw.title.getCurrentTitle().text .. ': ' .. table.concat(names, ', ') ..
-            '. Pass one as the first argument.</strong>' ..
-            '[[Category:Item pages with no data]]'
-    end
-    local one = found[1]
+    local one, problem = Lookup.one(given)
+    if problem then return problem end
     local rows = mw.ext.cargo.query(
         'ItemUses', 'Kind,Reference,Quantity',
         {

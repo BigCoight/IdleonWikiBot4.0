@@ -6,10 +6,19 @@ writes from the game's own files.
 <pre>{{ItemInfobox}}                  on a page whose title names exactly one item
 {{ItemInfobox|EquipmentHats7}}   naming the item outright</pre>
 
-'''1,864 of the 1,927 item pages need no argument''': the page's own title finds
-exactly one item. The other 63 do, because a trophy's replica or a dungeon copy
-shares the title &mdash; and where the title finds none or several, the box says
-so on the page rather than guessing.
+'''No item page needs the argument.''' 69 titles are shared by more than one
+item, but '''the Slab settles every one of them''': in 63 exactly one rival is
+in the Slab, in six none are, and in none are two. An item page exists because
+its item is in the Slab, so the title always finds exactly one of those.
+
+The rivals are trophy and nametag replicas, gem shop services and
+<code>REPLACE ME</code> &mdash; things the wiki writes no page about. Asking an
+editor to disambiguate against them would be asking about items that do not
+exist as far as the wiki is concerned.
+
+The argument is still there for a page whose title is not an item's at all,
+which is how the sandbox draws these. Where the title finds none, or several
+with no Slab member between them, the box says so rather than guessing.
 
 === What it does not change ===
 It calls [[Template:InfoItem]] with the arguments an editor would have typed, so
