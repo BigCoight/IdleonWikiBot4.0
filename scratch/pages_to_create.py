@@ -34,7 +34,7 @@ BATCH = 50
 source = Source.for_version(Version("1.21", sections_root=ROOT))
 items = source.repo(ItemRepo)
 title = {key: source.item_name(key) for key, _ in items.items()}
-slab = {k for k, v in items.items() if (v.slab_order or -1) >= 0}
+slab = {k for k, v in items.items() if v.slab_order is not None}
 
 wanted = sorted({title[k] for k in slab})
 exists: dict[str, bool] = {}

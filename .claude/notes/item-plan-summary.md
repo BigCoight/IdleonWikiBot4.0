@@ -117,7 +117,7 @@ and **not one of the 54 contains a newline**.
 
 ### Riftwalker Nametag -- one of the 63 that names the item
 
-**1,863 of 1,926 pages carry no argument**: the title finds exactly one item.
+**1,864 of 1,927 pages carry no argument**: the title finds exactly one item.
 63 do not, because a trophy or nametag replica shares the title -- 61 of them --
 plus `TestObj1` and `Quest66`. Those name the item outright:
 
@@ -207,8 +207,8 @@ stale.
 | | |
 | --- | --- |
 | items the game defines | 2,461 |
-| items in the Slab, which is what gets a page | 1,926 |
-| of those, already having a page | 1,699 |
+| items in the Slab, which is what gets a page | 1,927 |
+| of those, already having a page | 1,698 |
 | **pages to create** | **229** |
 | red links the Slab switch *adds* | 36 (the other 191 are red on it today) |
 | item pages to edit onto the new templates | 2,094 |

@@ -49,7 +49,7 @@ none = {k: n for k, n in ours.items() if not exists.get(n)}
 print(f"  items whose name has a page : {len(have):,}")
 print(f"  items with NO page          : {len(none):,}")
 
-slab = {k for k, v in items.items() if (v.slab_order or -1) >= 0}
+slab = {k for k, v in items.items() if v.slab_order is not None}
 print(f"\n  of those with no page: {sum(1 for k in none if k in slab):,} in the Slab, "
       f"{sum(1 for k in none if k not in slab):,} outside it")
 

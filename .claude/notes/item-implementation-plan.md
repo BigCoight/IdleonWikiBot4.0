@@ -45,7 +45,7 @@ repositories printed the placeholder**. `ItemData` would have inherited that.
 
 **What it settles for the tables below:**
 
-* **Every Slab item has a title of its own.** 1,926 items, 1,926 distinct wiki
+* **Every Slab item has a title of its own.** 1,927 items, 1,927 distinct wiki
   names, no collisions. Across all 2,461 items 71 names are still shared by 191
   items, but every one of those involves a non-Slab item -- gem shop services
   (`Infinite Forge` and `Strung Jewels`, 23 apiece), trophy and nametag
@@ -363,15 +363,22 @@ condition -- `SlabOrder >= 0`.
 `Dungeon Evaporate` is not a filter either; it is what the page *says* once it
 exists.
 
-**So the page-creation list is 227.** Measured against the live wiki,
-2026-09-08: 1,926 Slab items hold 1,926 distinct titles -- one each, none shared
--- of which 1,699 exist and **227 do not**. That is the number of item pages
+**So the page-creation list is 229.** Measured against the live wiki,
+2026-09-11: 1,927 Slab items hold 1,927 distinct titles -- one each, none shared
+-- of which 1,698 exist and **229 do not**. That is the number of item pages
 this rule has somebody create. `scratch/pages_to_create.py` prints it and writes
 the list.
 
-Of the 227: 153 are `Dung*` families across 34 of them, and 64 are elsewhere --
-12 Gooey hole shapes, 7 smithing recipes, 6 Tachyons, 6 marbles, 5 dusts and a
-tail.
+Of the 229: **161 are `Dung*` families** across 35 of them, and 68 are elsewhere
+-- 12 Gooey hole shapes, 7 smithing recipes, 6 Tachyons, 6 marbles, 5 dusts, 4
+bones, 4 gene spirals and a tail.
+
+**The Slab holds 1,927 items, not 1,926.** Every count here said 1,926 until
+2026-09-11, because the measuring scripts asked `(slab_order or -1) >= 0` and
+Python reads a slab order of **0** as false -- so Copper Ore, which the game
+lists first, was excluded from every one of them. The production code never had
+the fault: Cargo's `SlabOrder >= 0` has no such notion. Copper Ore already has a
+page, so the creation list is unaffected.
 
 **Only 36 of them are red links the switch adds**, because the Slab page links
 every row it holds today and 191 of the 227 are already red on it. The two

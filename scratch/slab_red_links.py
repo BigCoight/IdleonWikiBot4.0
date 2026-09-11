@@ -23,7 +23,7 @@ BATCH = 50
 EXPORT = pathlib.Path("scratch/exported/1.21/repo/Item/ItemRepo.json")
 
 items = json.loads(EXPORT.read_text(encoding="utf-8"))
-slab = {k: v for k, v in items.items() if (v.get("slabOrder") or -1) >= 0}
+slab = {k: v for k, v in items.items() if v.get("slabOrder") is not None}
 
 by_name: dict[str, list[str]] = collections.defaultdict(list)
 for key, one in slab.items():

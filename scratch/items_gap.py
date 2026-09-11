@@ -55,6 +55,6 @@ for stem, count in groups.most_common(25):
     sample = next(n for k, n in missing.items() if family(k) == stem)
     print(f"  {count:5}  {stem:24} e.g. {sample!r}")
 
-slab = {k for k, v in items.items() if (v.slab_order or -1) >= 0}
+slab = {k for k, v in items.items() if v.slab_order is not None}
 print(f"\nof the {len(missing):,}: {sum(1 for k in missing if k in slab):,} are in the Slab, "
       f"{sum(1 for k in missing if k not in slab):,} are not")
