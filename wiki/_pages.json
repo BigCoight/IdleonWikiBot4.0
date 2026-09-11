@@ -148,6 +148,10 @@
   "title": "Module:ItemRecipe"
  },
  {
+  "file": "Module_ItemRecipeTable.lua",
+  "title": "Module:ItemRecipeTable"
+ },
+ {
   "file": "Module_ItemSource.lua",
   "title": "Module:ItemSource"
  },
@@ -274,6 +278,10 @@
  {
   "file": "Template_ItemInfobox.wiki",
   "title": "Template:ItemInfobox"
+ },
+ {
+  "file": "Template_ItemRecipe.wiki",
+  "title": "Template:ItemRecipe"
  },
  {
   "file": "Template_ItemRecipeStepStore.wiki",
