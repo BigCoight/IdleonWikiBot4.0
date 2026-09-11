@@ -1,0 +1,39 @@
+<noinclude>
+Draws an item's infobox from the '''ItemData''' Cargo table, which IdleonWikiBot
+writes from the game's own files.
+
+=== Usage ===
+<pre>{{ItemInfobox}}                  on a page whose title names exactly one item
+{{ItemInfobox|EquipmentHats7}}   naming the item outright</pre>
+
+'''1,864 of the 1,927 item pages need no argument''': the page's own title finds
+exactly one item. The other 63 do, because a trophy's replica or a dungeon copy
+shares the title &mdash; and where the title finds none or several, the box says
+so on the page rather than guessing.
+
+=== What it does not change ===
+It calls [[Template:InfoItem]] with the arguments an editor would have typed, so
+'''the box looks exactly as it does today''' and any difference is a difference
+in the data rather than in the drawing. Measured on 60 item pages: 53 render
+identically, 4 differ only by set information the wiki had never filled in, and
+3 lose a set membership the wiki asserts and the game does not record.
+
+=== Two things it works out rather than reads ===
+'''The sell price''' is the craft value &mdash; the raw materials an item comes
+to, each at its own price &mdash; where the item is craftable, and the game's own
+price where it is not. Those are different numbers: Wooden Spear sells for 265
+in the game's files and the wiki has always shown 7. Checked on 80 hand-written
+pages, all 80 agree, and the 22 that can tell the two apart follow the expanded
+materials rather than the direct ingredients.
+
+'''A statue's bonus''' is its effect with the game's <code>@</code> taken out.
+The mark is where the running game writes your own total, and the wiki prints the
+words without it.
+
+=== A zero is not passed ===
+<code>ItemData</code> stores <code>0</code> where a helmet has no weapon power,
+because that is a fact about the helmet. The infobox draws a row for every
+argument it is given, and the editors who wrote these pages simply left the
+zeroes out &mdash; so this does too, or every box would grow a `Weapon Power 0`
+it has never had.
+</noinclude><includeonly>{{#invoke:ItemBox|render|{{{1|}}}|notes={{{notes|}}}}}</includeonly>

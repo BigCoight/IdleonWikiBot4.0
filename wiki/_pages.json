@@ -136,6 +136,10 @@
   "title": "Module:Item"
  },
  {
+  "file": "Module_ItemBox.lua",
+  "title": "Module:ItemBox"
+ },
+ {
   "file": "Module_ItemExtras.lua",
   "title": "Module:ItemExtras"
  },
@@ -262,6 +266,10 @@
  {
   "file": "Template_ItemDataStore.wiki",
   "title": "Template:ItemDataStore"
+ },
+ {
+  "file": "Template_ItemInfobox.wiki",
+  "title": "Template:ItemInfobox"
  },
  {
   "file": "Template_ItemRecipeStepStore.wiki",

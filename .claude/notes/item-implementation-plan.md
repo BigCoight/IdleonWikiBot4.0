@@ -336,6 +336,31 @@ page under the new templates with no difference a reader would notice.
 
 Still no article touched.
 
+### Item sets: the wiki's are partly editorial, and that is not a gap
+
+**The maintainer, 2026-09-11: the sets the wiki has and the game does not are
+not from the game.** So `ItemSets` is not missing them -- it holds what the game
+records, and the rest is somebody's work.
+
+Measured while comparing infoboxes:
+
+| | ours | the wiki's |
+| --- | --- | --- |
+| memberships | **420** | 188 |
+| sets | **51** | 19 |
+| sets the wiki has and we do not | -- | 4: Godshard, Kattlekruk, Secret, Troll |
+| sets where the wiki names more members | -- | 7: Marbiglass 14 against our 8, Prehistoric 15 against 8, Lustre, Magma, Void, Diabolical, Emperor |
+
+The game's own `members` field says 8 for Marbiglass and the wiki's fourteen
+include `TrapBoxSet9`, which the game does not put in that set.
+
+**So these belong with the manual source rows, not with the bot's tables.** They
+are editorial, the bot cannot derive them and must not invent them, and **moving
+a page to `{{ItemInfobox}}` would drop the ones the wiki adds**. Stage 7 already
+carries 1,811 manual rows onto their items; these are the same shape of problem
+and want the same answer -- harvested before a page is rewritten, put back after.
+Counted at the time: roughly 50 memberships across 11 sets.
+
 ### Stage 6 -- the item pages
 
 **229 created and 2,094 edited**, in small batches, each proved by a render
