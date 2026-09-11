@@ -154,39 +154,26 @@ linking to another item's page from 2 to 0.
 
 ## The order of work
 
-**1. `ItemData` alone.** Publish it, rebuild it, compare against `Items` field
-by field on the 1,731 items both sides have. Nothing reads it. This is where
-disagreements surface -- the wiki says `Wooden Spear` sells for 7 and the game
-says 265, and there will be more.
+**Stages 1 to 5 touch no article.**
 
-**2. The Slab.** A single 604-byte page, no other consumer, so it proves
-`ItemData` before anything harder reads it. The two `(Dungeon)` renames go in
-first.
+| | stage | what happens | state |
+| --- | --- | --- | --- |
+| 0 | groundwork | naming layer, `main` merged, the four pipeline pieces written and checked | **done** |
+| 1 | `ItemData` | publish it, recreate it, compare against `Items` field by field. Nothing reads it | **ready** |
+| 2 | the Slab | one 604-byte page, one query. The smallest consumer there is, and it proves the table. 36 new red links | |
+| 3 | sources | `ItemSourceData`, and `Obtainable` falls out of it | |
+| 4 | the other nine tables | uses, recipe steps, and the seven nested blocks sharing one data page | |
+| 5 | the new templates | `ItemInfobox`, `ItemSections`, the three parts. Proved by TemplateSandbox | |
+| 6 | the item pages | 229 created, 2,094 edited, in batches. **Needs the namespace decision** | blocked |
+| 7 | the manual rows | 1,811 moved onto the items they describe | |
+| 8 | the consumers | `SourcesQuery`, `Usedin`, the `DropTable` families, then articles | |
+| 9 | retire | whatever nothing reads once 8 lands | |
 
-**3. `ItemSourceData`.** The hard one. `Obtainable` falls out of it: no source
-row, counting the bot's and the editors' together, `Code` excluded.
+Stage 1 is a handful of commands and reversible by blanking one page:
 
-**4. `ItemUses`, `ItemRecipeSteps` and the seven small tables.** None is joined
-against and none has a consumer to keep happy; the seven share one data page.
-
-**5. The templates**, then item pages in small batches, each batch proved by
-rendering the page as it stands against the page under the new templates and
-requiring no difference a reader would notice.
-
-**5b. Move the 1,811 manual rows onto the items they describe.** None of them
-sits on its own item today -- they are on 101 hub pages, 156 on Gem Shop alone.
-`{{Sources/datarow}}` is store-only so moving it is invisible; `{{Usedin/datarow}}`
-also *draws*, so the 118 calls on Post Office are that page's table and it has to
-be converted to a query before they leave. And **688 of the 1,811 rely on
-`Source` defaulting to `{{PAGENAME}}`**, so the move has to write `Source=` out
-explicitly or the item becomes its own source.
-
-**6. Retire** whatever nothing reads once the pages have moved.
-
-Steps 1 to 4 touch no article. Nothing goes near an item page until you say the
-data is right.
-
----
+    python -m idleonwikibot wiki-pages --subject Item --upload
+    python -m idleonwikibot wiki-data  --only Item    --upload
+    # then Special:RecreateCargoData/ItemDataStore
 
 ## What has to be decided, and what we cannot do yet
 

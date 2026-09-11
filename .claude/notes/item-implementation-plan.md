@@ -147,16 +147,28 @@ of small store templates and declarations rather than seven of everything.
 
 ## The execution plan
 
-**Stage 1 -- the key and the names. Done, 2026-09-08.** The 90 unnamed items
-and the shared names were the content of it, and both are answered by the naming
-layer above rather than by anything in this table design. **Every join reads
-`specific`, never the base layer** -- that mistake cost 195 cards in the drop
-comparison -- and a name is now asked of the renderer rather than read off
-either.
+Ten stages. **Stages 1 to 5 touch no article**, and nothing goes near an item
+page until the maintainer says the data is right.
 
-**Stage 2 -- `ItemData` alone, and nothing else.** It is the spine; every other
-table joins to it. Publish it, rebuild it, and compare it against `Items`.
-Nothing reads it yet.
+### Stage 0 -- groundwork. Done, 2026-09-11
+
+The naming layer, which was the whole content of what an earlier draft called
+stage 1: 90 items had no name and 83 names were shared, and both are answered by
+`DisplayNameRepo` and the renderer rather than by anything in this table design.
+**Every join reads `specific`, never the base layer** -- that mistake cost 195
+cards in the drop comparison -- and a name is now asked of the renderer rather
+than read off either.
+
+With it: `main` merged in, so the branch no longer regresses `Data:Spelunking`;
+and the four pieces the first upload needs -- `item_data()`, `Template:
+ItemDataStore`, `Module:Item`, `Data:Item` -- written, checked against each
+other by a test, and dry-run. **Nothing uploaded.**
+
+### Stage 1 -- `ItemData` alone, and nothing else
+
+The spine; every other table joins to it. Publish the three pages, publish the
+data, recreate the table, and compare it against `Items`. **Nothing on the wiki
+reads it**, so it is reversible by blanking one page.
 
 **Do not read that comparison as coverage.** 2,461 of ours against their 1,689
 looks like 772 items the wiki is missing, and it is not: `Items` is filled by
@@ -176,18 +188,52 @@ template a page happens to call.
 Which also says what stage 2's comparison is *for*: not counting rows, but
 checking that the 1,731 items on both sides agree field by field.
 
-**Stage 3 -- sources.** The hard one. `ItemSourceData` alone: the summary table
-an earlier draft paired with it is gone, for the reasons under *The key is the
-internal name*. `Unobtainable` falls out here -- no source row, counting bot and
-manual together, `Code` excluded -- as an `Obtainable` boolean on `ItemData`.
+### Stage 2 -- the Slab
 
-**Stage 4 -- the cheap ones, in any order.** `ItemUses`, `ItemRecipeSteps`, and
-the seven nested blocks -- `ItemSets`, `CardData`, `StampData`, `StatueData`,
-`FishingToolkits`, `GoldenFoods`, `TrapBoxes`. None has a blob, none is joined
-against, none has a consumer to keep happy, and the seven share one data page.
+**The first consumer, and the smallest one that exists**: a 604-byte page, one
+`#cargo_query`, nothing else depending on it. One article edit through
+`wiki-edit-once`. It proves `ItemData` before anything harder reads it.
 
-**Stage 5 -- move every manual row onto the item it describes.** The
-maintainer, 2026-09-11. **1,811 rows, and not one of them sits on its own
+Costs **36 new red links** -- the other 191 of the 227 missing titles are red on
+that page already -- so it does not wait on page creation.
+
+### Stage 3 -- sources
+
+The hard one. `ItemSourceData` alone: the summary table an earlier draft paired
+with it is gone, for the reasons under *The key is the internal name*.
+`Obtainable` falls out here -- no source row, counting bot and manual together,
+`Code` excluded -- as a column on `ItemData`, which means a second declaration
+and a recreate.
+
+### Stage 4 -- the remaining nine tables
+
+`ItemUses`, `ItemRecipeSteps`, and the seven nested blocks: `ItemSets`,
+`CardData`, `StampData`, `StatueData`, `FishingToolkits`, `GoldenFoods`,
+`TrapBoxes`. None is joined against, none has a consumer to keep happy, and the
+seven share one data page.
+
+### Stage 5 -- the new templates
+
+`ItemInfobox`, `ItemSections`, and the three parts. `Template:` namespace, so
+the bot may already write them. **Gate:** TemplateSandbox renders a real item
+page under the new templates with no difference a reader would notice.
+
+Still no article touched.
+
+### Stage 6 -- the item pages
+
+**229 created and 2,094 edited**, in small batches, each proved by a render
+diff. Two calls per page with the note between them as ordinary wikitext.
+
+**This is the stage that needs a decision that has not been taken**:
+`handover.py` allows `Template:`, `Module:` and `Data:` only, and that refusal
+is the only thing bounding `--overwrite`. `wiki-edit-once` is the right shape --
+one named page, no ownership marker, the diff shown first -- and is not yet
+pointed at a list.
+
+### Stage 7 -- the manual rows, onto the items they describe
+
+The maintainer, 2026-09-11. **1,811 rows, and not one of them sits on its own
 item**: 1,230 `{{Sources/datarow}}` calls across 63 hub pages and 581
 `{{Usedin/datarow}}` across 38. Gem Shop holds 156, Events/Giftmas 111, Post
 Office 118, Alchemy/Vials 84.
@@ -220,15 +266,18 @@ explicit, place it on the item's page, and only then delete it from the hub --
 and for a `Usedin` hub, convert the page to a query before removing anything it
 draws.
 
-**Stage 6 -- move the consumers, one at a time**, cheapest first:
-`Module:SourcesQuery`, then `Module:Usedin`, then the `DropTable` template
-families -- eight pages, no article touched. Then the 24 joining articles, then
-the rest. Each passes the render-diff gate before it moves: render as it
-stands, render under TemplateSandbox against the new table, require zero
-difference.
+### Stage 8 -- move the consumers, one at a time
 
-**Stage 7 -- retire** `item_sources`, the six `{{{Item}}}` rows, and whatever
-nothing reads once stage 6 lands.
+Cheapest first: `Module:SourcesQuery`, then `Module:Usedin`, then the
+`DropTable` template families -- eight pages, no article touched. Then the 24
+joining articles, then the rest. Each passes the render-diff gate before it
+moves: render as it stands, render under TemplateSandbox against the new table,
+require zero difference.
+
+### Stage 9 -- retire
+
+`item_sources`, the six `{{{Item}}}` rows, and whatever nothing reads once
+stage 8 lands.
 
 ### Across every stage
 
