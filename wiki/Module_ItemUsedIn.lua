@@ -24,28 +24,19 @@ local KIND = {
 -- Kinds whose `Reference` is an item's internal name and has to be joined to
 -- `ItemData` before a reader sees it. **Measured**: 1,067 of 1,067 recipe rows
 -- and 39 of 39 refinery rows resolve, and no other kind resolves at all.
--- Without this a refinery row reads `Refinery3` where it means Spontaneity
--- Salts.
 local BY_ITEM = { Recipe = true, Refinery = true }
 
 -- Kinds whose `Reference` is already a page title. `Building` names all 27 of
--- its constructions and nothing else names anything: a quest, a bubble, a vial,
--- the Post Office, the jeweller and the chip bench are pages on none of their
--- rows between them, so linking them would put red links on pages that have
--- never had one.
+-- its constructions and nothing else names anything.
 local BY_NAME = { Building = true }
 
--- What goes in the Quantity cell.
---
--- **`Lots` where the game gives no number, because that is the wiki's own
--- word for it.** Not a phrase chosen here: `{{Numdisplay}}` special-cases the
--- literal string and passes it through unchanged, which is the escape hatch it
--- was built with, and an empty argument renders `<NIL>` instead.
---
--- The rows that need it are the ones whose cost grows with level and so has no
--- single value: a vial names what it is brewed from and never how many, all 86
--- of them, and a stamp's material and a prayer's soul are `base * growth **
--- level`. Publishing the base would be wrong at every level but the first.
+-- Where each group sits, following the order the hand-written table uses:
+-- smithing, then stamps, then everything the editors wrote down, then quests.
+local SMITHING, STAMPS, MIDDLE, QUESTS = 1, 2, 3, 99
+
+-- `{{Numdisplay}}` special-cases this literal and passes it through; an empty
+-- argument renders `<NIL>`. Used where the cost grows with level and so has no
+-- single value -- a vial, a stamp's material, a prayer's soul.
 local UNCOUNTED = 'Lots'
 
 local function quantity(value)
@@ -55,10 +46,48 @@ local function quantity(value)
     return text
 end
 
+-- An apostrophe cannot reach a Cargo query: Cargo strips backslashes before
+-- building SQL, so the string ends early and the query fails rather than
+-- missing. `LIKE` with `_` matches any one character, which finds the row and
+-- cannot plausibly match a different item.
+local function likeness(text)
+    return (text:gsub("'", '_'))
+end
+
+-- `Source` holds the inside of a link, `Page#Section|Label`, so the label is
+-- whatever follows the last pipe.
+local function label_of(source)
+    local after = source:match('|([^|]*)$')
+    return after or source
+end
+
+--- Every hand-written row for this item, by the label it shows and in order.
+--
+-- **`UsedinExtraData` is mostly this table's own facts with a picture on
+-- them.** For Fly it holds five rows -- the Post Office, the chip, the bubble,
+-- the refinery, the vial -- which are the five `ItemUses` already has, written
+-- out with an icon and a link to the section that explains them. Measured
+-- across the wiki: 369 item-and-kind pairs appear in both and 363 hold the same
+-- number of rows, so pairing them up adds presentation and claims nothing new.
+--
+-- What it holds beyond that is real and is drawn as written: Bonus Levels,
+-- Smithing Points, Forging and one Secret, 73 rows no table of the game's
+-- describes.
+local function hand_written(name)
+    local rows = mw.ext.cargo.query('UsedinExtraData', 'Icon,Source,Amount,Type',
+        { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '100' })
+    local by_label = {}
+    for _, one in ipairs(rows) do
+        by_label[mw.ustring.lower(label_of(one.Source or ''))] = one
+    end
+    return by_label, rows
+end
+
 function p.render(frame)
     local given = frame.args[1] or frame.args.item or ''
     local one, problem = Lookup.one(given)
     if problem then return problem end
+
     local rows = mw.ext.cargo.query(
         'ItemUses', 'Kind,Reference,Quantity',
         {
@@ -66,13 +95,30 @@ function p.render(frame)
             orderBy = 'Ordering',
             limit = '500',
         })
-    if #rows == 0 then
-        -- Silent. Two items in three are used for nothing, and a line saying so
-        -- on every one of them is noise.
-        return ''
+    -- A stamp's material is a cost like any other, and `StampData` already
+    -- says which item each stamp is upgraded with. Read here rather than folded
+    -- into `ItemUses`: the repository that knows it is core to the item sweep,
+    -- which may carry no route verdict, and this needs no verdict to ask.
+    local stamps = mw.ext.cargo.query('StampData,ItemData', 'ItemData.Name=Name',
+        {
+            join = 'StampData.Item=ItemData.InternalName',
+            where = 'StampData.MaterialItem="' .. one.InternalName .. '"',
+            limit = '200',
+        })
+    -- The bonus a stamp gives, for the row's tooltip. Read from the wiki's own
+    -- `Stamps` table, which is where `Module:Usedin` reads it and where it is
+    -- already written out in words -- `StampData.EffectText` still carries the
+    -- game's `{` and would need a level to fill it in.
+    local bonus = {}
+    for _, got in ipairs(mw.ext.cargo.query('Stamps', '_pageName=Page,Bonus',
+        { where = 'Material="' .. likeness(one.Name or '') .. '"', limit = '200' })) do
+        bonus[got.Page] = got.Bonus
     end
-    -- One query for every name this table needs, rather than one per row: a
-    -- page with 40 recipe rows would otherwise make 40 round trips.
+
+    local name = one.Name or mw.title.getCurrentTitle().subpageText
+    local extra, extra_order = hand_written(name)
+
+    -- One query for every item name this table needs, rather than one per row.
     local wanted, names = {}, {}
     for _, row in ipairs(rows) do
         if BY_ITEM[row.Kind] and (row.Reference or '') ~= '' then
@@ -82,69 +128,98 @@ function p.render(frame)
     if #wanted > 0 then
         local got = mw.ext.cargo.query('ItemData', 'InternalName,Name',
             { where = table.concat(wanted, ' OR '), limit = '500' })
-        for _, got_one in ipairs(got) do
-            names[got_one.InternalName] = got_one.Name
+        for _, got_one in ipairs(got) do names[got_one.InternalName] = got_one.Name end
+    end
+
+    local out, seen, placed, next_band = {}, {}, {}, MIDDLE
+    local function add(group, sort, label, icon, amount, kind, tip)
+        out[#out + 1] = { group = group, sort = mw.ustring.lower(sort or ''),
+                          label = label, icon = icon or '',
+                          amount = amount, kind = kind, tip = tip or '' }
+    end
+    -- Each kind keeps its own band, in the order the data gives them, so the
+    -- table groups the way the hand-written one does instead of running the
+    -- bubbles and the chips together alphabetically.
+    for _, row in ipairs(rows) do
+        if placed[row.Kind] == nil then
+            placed[row.Kind] = next_band
+            next_band = next_band + 1
         end
     end
 
-    -- Alphabetical within each kind, and the kinds in the order the data gives
-    -- them -- which puts crafting first and quests last, as the hand-written
-    -- tables do. `Ordering` is the order the bot found them in, which is no
-    -- order to a reader.
-    local group = {}
-    for at, row in ipairs(rows) do
-        if group[row.Kind] == nil then group[row.Kind] = at end
-    end
-    local shown = {}
-    for at, row in ipairs(rows) do
+    for _, row in ipairs(rows) do
         local reference = row.Reference or ''
-        shown[at] = BY_ITEM[row.Kind] and (names[reference] or reference) or reference
-    end
-    local order = {}
-    for at = 1, #rows do order[at] = at end
-    table.sort(order, function(a, b)
-        if rows[a].Kind ~= rows[b].Kind then
-            return group[rows[a].Kind] < group[rows[b].Kind]
-        end
-        return shown[a] < shown[b]
-    end)
-
-    local out = {}
-    for _, at in ipairs(order) do
-        local row = rows[at]
-        local reference = row.Reference or ''
-        local label, icon = reference, ''
+        local shown, label, icon = reference, reference, ''
         if BY_ITEM[row.Kind] then
-            local name = names[reference]
-            if name then
-                label = '[[' .. name .. ']]'
-                icon = name
-            end
+            shown = names[reference] or reference
+            label, icon = '[[' .. shown .. ']]', shown
         elseif BY_NAME[row.Kind] and reference ~= '' then
             label = '[[' .. reference .. ']]'
         elseif row.Kind == 'Quest' then
-            -- Every one of the 216 quest rows is written `NPC: Quest`, and the
-            -- NPC is the page -- the quest has none. Split, and it links the
-            -- same section link the hand-written tables do.
             local who, what = reference:match('^(.-): (.*)$')
             if who then
+                shown = what
                 label = '[[' .. who .. '#' .. what .. '|' .. what .. ']]'
             end
         end
-        -- `{{Usedin/row}}` draws it: the row template every hand-written
-        -- used-in table already uses, so this renders as theirs does rather
-        -- than as a copy of their markup kept in step.
-        out[#out + 1] = '{{Usedin/row|1=' .. label ..
-            '|2=' .. quantity(row.Quantity) ..
-            '|3=' .. (KIND[row.Kind] or row.Kind or '') ..
-            (icon ~= '' and ('|Icon=' .. icon) or '') .. '}}'
+        local kind = KIND[row.Kind] or row.Kind or ''
+        -- The hand-written row for the same thing, found by the label both
+        -- draw: ours says `Power Cauldron: WYOMING BLOOD` and theirs
+        -- `Wyoming Blood`, and the part after the colon is the half that
+        -- matches.
+        local plain = shown:match('^.*: (.*)$') or shown
+        local mine = extra[mw.ustring.lower(plain)]
+        local amount = quantity(row.Quantity)
+        if mine then
+            seen[mine] = true
+            label = '[[' .. mine.Source .. ']]'
+            icon = mine.Icon or icon
+            kind = mine.Type or kind
+            -- Their number where the game gives none. A vial says what it is
+            -- brewed from and never how many, and an editor has counted it.
+            if amount == UNCOUNTED and (mine.Amount or '') ~= '' then
+                amount = mine.Amount
+            end
+        end
+        local group = placed[row.Kind] or MIDDLE
+        if row.Kind == 'Recipe' then group = SMITHING end
+        if row.Kind == 'Quest' then group = QUESTS end
+        add(group, shown, label, icon, amount, kind)
+    end
+
+    for _, stamp in ipairs(stamps) do
+        add(STAMPS, stamp.Name, '[[' .. stamp.Name .. ']]', stamp.Name,
+            UNCOUNTED, 'Stamps', bonus[stamp.Name])
+    end
+
+    for _, mine in ipairs(extra_order) do
+        if not seen[mine] then
+            add(next_band, label_of(mine.Source or ''), '[[' .. mine.Source .. ']]',
+                mine.Icon, mine.Amount or UNCOUNTED, mine.Type or '')
+        end
+    end
+
+    if #out == 0 then
+        -- Silent. Two items in three are used for nothing.
+        return ''
+    end
+    table.sort(out, function(a, b)
+        if a.group ~= b.group then return a.group < b.group end
+        return a.sort < b.sort
+    end)
+
+    local drawn = {}
+    for _, row in ipairs(out) do
+        drawn[#drawn + 1] = '{{Usedin/row|1=' .. row.label ..
+            '|2=' .. row.amount .. '|3=' .. row.kind ..
+            (row.icon ~= '' and ('|Icon=' .. row.icon) or '') ..
+            (row.tip ~= '' and ('|TooltipString=' .. row.tip) or '') .. '}}'
     end
     local header = "<table class='wikitable sortable mw-collapsible' " ..
-        "style='min-width:45%'><caption class='nowrap'>What " ..
-        (one.Name or mw.title.getCurrentTitle().text) ..
+        "style='min-width:45%'><caption class='nowrap'>What " .. name ..
         " is used in</caption><tr><th>Name</th><th>Quantity</th>" ..
         "<th>Type</th></tr>"
-    return frame:preprocess(header .. table.concat(out) .. '</table>')
+    return frame:preprocess(header .. table.concat(drawn) .. '</table>')
 end
 
 return p
