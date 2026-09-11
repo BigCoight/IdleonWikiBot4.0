@@ -186,8 +186,39 @@ the seven nested blocks -- `ItemSets`, `CardData`, `StampData`, `StatueData`,
 `FishingToolkits`, `GoldenFoods`, `TrapBoxes`. None has a blob, none is joined
 against, none has a consumer to keep happy, and the seven share one data page.
 
-**Stage 5 -- leave the manual halves alone.** No notes table; the two
-`datarow` templates keep working as they are.
+**Stage 5 -- move every manual row onto the item it describes.** The
+maintainer, 2026-09-11. **1,811 rows, and not one of them sits on its own
+item**: 1,230 `{{Sources/datarow}}` calls across 63 hub pages and 581
+`{{Usedin/datarow}}` across 38. Gem Shop holds 156, Events/Giftmas 111, Post
+Office 118, Alchemy/Vials 84.
+
+**The two halves move differently, and the difference is in the templates.**
+
+`{{Sources/datarow}}` is **store-only** -- its whole body is a hidden span
+around `#cargo_store` -- so moving a call changes nothing on the page it leaves.
+
+`{{Usedin/datarow}}` **stores and draws**. It ends
+`{{#if:{{{1|}}}|{{Row|...}}}}`, so the 118 calls on `Post Office` *are* the Post
+Office table. Moving those empties the page unless it is first converted to
+query `UsedinExtraData` for what it used to draw itself.
+
+**The trap: both templates default `Source` to `{{PAGENAME}}`.** A row written
+on `Gem Shop` and left blank stores `Gem Shop`, and the same row moved to
+`Amarok Slab` would silently store `Amarok Slab` -- the item as its own source.
+Measured 2026-09-11:
+
+| | rows relying on the default |
+| --- | --- |
+| `ExtraSourceData` | **630 of 1,230** |
+| `UsedinExtraData` | **58 of 581** |
+
+So **688 rows must have `Source=` written out explicitly as part of the move**,
+and the bot can do it: the value it has to write is the one already stored.
+
+Order, then: read the stored rows, rewrite each call with `Source=` and `Link=`
+explicit, place it on the item's page, and only then delete it from the hub --
+and for a `Usedin` hub, convert the page to a query before removing anything it
+draws.
 
 **Stage 6 -- move the consumers, one at a time**, cheapest first:
 `Module:SourcesQuery`, then `Module:Usedin`, then the `DropTable` template

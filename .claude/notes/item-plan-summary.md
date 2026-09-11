@@ -173,6 +173,14 @@ against and none has a consumer to keep happy; the seven share one data page.
 rendering the page as it stands against the page under the new templates and
 requiring no difference a reader would notice.
 
+**5b. Move the 1,811 manual rows onto the items they describe.** None of them
+sits on its own item today -- they are on 101 hub pages, 156 on Gem Shop alone.
+`{{Sources/datarow}}` is store-only so moving it is invisible; `{{Usedin/datarow}}`
+also *draws*, so the 118 calls on Post Office are that page's table and it has to
+be converted to a query before they leave. And **688 of the 1,811 rely on
+`Source` defaulting to `{{PAGENAME}}`**, so the move has to write `Source=` out
+explicitly or the item becomes its own source.
+
 **6. Retire** whatever nothing reads once the pages have moved.
 
 Steps 1 to 4 touch no article. Nothing goes near an item page until you say the
