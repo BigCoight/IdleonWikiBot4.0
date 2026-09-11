@@ -1,0 +1,41 @@
+<noinclude>
+Draws an item's sources from the '''ItemSourceData''' Cargo table, which
+IdleonWikiBot writes from the game's own files.
+
+=== Usage ===
+<pre>{{ItemSources}}                  on a page whose title names exactly one item
+{{ItemSources|EquipmentHats7}}   naming the item outright</pre>
+
+It resolves the item exactly as [[Template:ItemInfobox]] does, so a page that
+needs an argument for one needs it for the other.
+
+=== What it does not change ===
+The drop table is built out of '''[[Template:Detdrops]]''', the same row
+template every hand-written drop table on the wiki calls. It takes source,
+chance and quantity positionally and this passes them in that order, so the
+table renders identically to one an editor typed &mdash; by construction,
+rather than by a stylesheet kept in step.
+
+=== Two tables, because a drop has a chance and nothing else does ===
+Of 6,284 source rows, the 4,153 drops carry a chance and '''none of the other
+2,131 do''': a quest reward is given rather than rolled for, and a shop sells
+what it sells. Those go in a second table with the chance column replaced by
+what kind of source it is.
+
+=== It links a name only where the name is a page ===
+'''A source's name is not its page title''', and the bot's own data says so:
+only <code>Page</code> promises to be one and only a person can fill it, so it
+wins wherever it is set. A quest links '''the NPC that gives it''' rather than
+the quest, which has no page &mdash; measured, the NPC is a page on all 595
+quest rows and the quest name on 5. Drops and task unlocks link their name;
+shops, the Post Office, bundles and the refinery do not, because their names
+are pages on a fifth of rows or none, and linking them would put red links on
+pages that have never had one.
+
+=== It is not the whole answer, and does not say it is ===
+The bot reads the game's tables. '''A source written down by hand is in
+<code>ExtraSourceData</code> and nothing here reads it''' &mdash; so [[Copper
+Ore]] shows the chest that drops it and not the vein it is mined from. Where an
+item appears in no game table at all this says that, which is '''not''' the same
+claim as the wiki's <code>Unobtainable</code>.
+</noinclude><includeonly>{{#invoke:ItemSources|render|{{{1|}}}}}</includeonly>

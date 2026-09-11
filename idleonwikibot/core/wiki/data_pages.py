@@ -42,17 +42,21 @@ from typing import Any
 from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.item_set_repo import ItemSetRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
 from idleonwikibot.repos.item.source_repo import SourceRepo
 from idleonwikibot.repos.item.uses_repo import UsesRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
@@ -1480,6 +1484,47 @@ SOURCE_FIELDS: tuple[str, ...] = (
 )
 
 
+def _source_name(source: Source, one: Any) -> str:
+    """A drop's source as the wiki spells it, and every other kind unchanged.
+
+    `SourceRepo` stores what the game calls a monster, which is right for the
+    repository and wrong on a page: the game says ``Bronze Chest(W1)`` where
+    the wiki has always written ``Dewdrop Bronze Chest``, naming the colosseum
+    rather than the world. Applying the wiki's own naming is the renderer's
+    job and this is the renderer, so it happens on the way out and the
+    repository keeps saying what the game says.
+
+    **Only a drop is renamed.** Its `reference` is a monster and
+    `Source.enemy_name` knows what to do with one. A quest's reference is an
+    NPC and its name is the quest; a vendor's is a map index and its name is
+    the town. Neither is a monster and neither would survive the lookup.
+
+    **An id is never published as a name.** `enemy_name` answers with the
+    internal id where nothing spells one out, which is the right answer to
+    `what is this` and the wrong one to print on a page -- `GrasslandsBoss` on
+    46 rows reads as a typo rather than as the gap it is. Where that is all the
+    resolver has, the name stays empty and `NamedBy` goes on saying so.
+
+    **A name the repository never found is filled where the resolver has one.**
+    103 drop rows arrive unnamed and the resolver names 28 of them -- the
+    fishing spots, which the drop tables reference but do not spell out. Those
+    are a real name from the game, not a guess, and leaving them empty would
+    hide a source the bot can see.
+    """
+    was = (one.name or "").strip()
+    if one.kind != SourceKind.Drop or not one.reference:
+        return was
+    # `resolved` is the question, `enemy_name` is the answer. Asking whether
+    # the name came back equal to the id would blank the mining nodes, whose
+    # name is their id: `Copper` names the vein on 15 rows and is not a
+    # fallback. `resolved` says None where nothing names one, which is the
+    # thing actually being asked.
+    known = source.repo(DisplayNameRepo).resolved(NameSource.MONSTER, one.reference)
+    if known is None or known.strip().lower() in placeholder_names():
+        return ""
+    return source.enemy_name(one.reference).strip() or was
+
+
 def item_source_data(source: Source, version: str) -> DataPage:
     """Every way the game gives out an item, one row per way.
 
@@ -1501,6 +1546,7 @@ def item_source_data(source: Source, version: str) -> DataPage:
     for item, held in source.repo(SourceRepo).items():
         for at, one in enumerate(held.sources, start=1):
             said = one.model_dump(by_alias=True)
+            said["name"] = _source_name(source, one)
             row: dict[str, Any] = {"item": item, "ordering": at}
             for field in SOURCE_FIELDS:
                 row.update(_item_field(field, said.get(field)))
@@ -1646,11 +1692,14 @@ def item_extras_data(source: Source, version: str) -> DataPage:
         said = one.model_dump(by_alias=True)
         held = said.get("specific") or {}
 
-        joined = said.get("itemSet")
-        if isinstance(joined, dict):
+        # Every membership, not the item's first: `ItemSetRepo` is keyed by set
+        # and item together because two items are in more than one set, and the
+        # row on `Item` carries only the first of them.
+        for joined in source.repo(ItemSetRepo).for_item(item):
+            membership = joined.model_dump(by_alias=True)
             row: dict[str, Any] = {"item": item}
-            for field in ("setName", "members"):
-                row.update(_item_field(field, joined.get(field)))
+            for field in ("setName", "slot", "members", "bonus", "effect"):
+                row.update(_item_field(field, membership.get(field)))
             sets.append(row)
 
         card = held.get("cardData")

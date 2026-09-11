@@ -152,6 +152,10 @@
   "title": "Module:ItemSource"
  },
  {
+  "file": "Module_ItemSources.lua",
+  "title": "Module:ItemSources"
+ },
+ {
   "file": "Module_ItemUses.lua",
   "title": "Module:ItemUses"
  },
@@ -286,6 +290,10 @@
  {
   "file": "Template_ItemSourceStore.wiki",
   "title": "Template:ItemSourceStore"
+ },
+ {
+  "file": "Template_ItemSources.wiki",
+  "title": "Template:ItemSources"
  },
  {
   "file": "Template_ItemUsesStore.wiki",
