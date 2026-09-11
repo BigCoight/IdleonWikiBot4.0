@@ -42,7 +42,13 @@ end
 function p.one(given, fields)
     local columns = 'InternalName,Name,SlabOrder'
     if fields and fields ~= '' then columns = columns .. ',' .. fields end
-    local title = mw.title.getCurrentTitle().text
+    -- The last segment of the title, not the whole of it. **No item's name
+    -- holds a slash** -- checked on all 2,461 -- so on an item page this is the
+    -- title and nothing changes. On `User:Someone/sandbox/Copper Ore` it is
+    -- `Copper Ore`, which is what lets a draft of a page be written and read
+    -- exactly as the page itself will be, with no argument the real page would
+    -- not carry.
+    local title = mw.title.getCurrentTitle().subpageText
     local where
     if given and given ~= '' then
         where = 'InternalName="' .. given .. '"'
