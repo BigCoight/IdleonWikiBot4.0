@@ -80,7 +80,7 @@ class Piece:
     text: str
 
 
-#: The language the pages are written in (decision 39), plus `new`, which the
+#: The language the pages are written in, plus `new`, which the
 #: rewriter leaves in front of an engine constructor.
 KEYWORDS = frozenset(
     {
@@ -109,7 +109,7 @@ _ANNOTATION_CLOSES = frozenset("])")
 
 _PUNCTUATION = frozenset("()[],")
 
-#: The one character decision 29 reserved for a note the renderer added. It
+#: The one character reserved for a note the renderer added. It
 #: occurs nowhere in the game's own rendered text, which is why a bare find is
 #: enough to split a comment off.
 COMMENT_MARK = "#"
@@ -119,8 +119,8 @@ def classify(line: str) -> list[Piece]:
     """One rendered line, as pieces covering it character for character.
 
     The whole line is classified at once because a token's kind depends on its
-    neighbours: a name is a call because a `(` follows it, and `set` is ours
-    because `is` came before it. Callers that need the line in parts classify
+    neighbours: a name is a call because a `(` follows it, and `set` is this
+    project's word because `is` came before it. Callers that need the line in parts classify
     it whole and then :func:`cut` it, rather than classifying each part.
 
     Returns:
@@ -230,7 +230,7 @@ def _alone(token: str, following: str) -> Kind:
 def _invented(token: str) -> bool:
     """Whether this is a name this package made up rather than read.
 
-    The three families Task 33 introduced, and nothing else: a loop counter
+    Three families, and nothing else: a loop counter
     (`index`, `index2`), the compiler's scratch register (`temp`, `temp2`) and
     a hoisted read (`PlayerDATABASE_entry`, `NjEQ_entry2`). A proposed name
     carries its own `?` and is an annotation, not one of these.
@@ -270,7 +270,7 @@ def _annotations(tokens: list[str]) -> list[tuple[int, int]]:
 def _phrases(tokens: list[str]) -> list[int]:
     """Every token index inside an `is set` or `is not set`.
 
-    One idea gets one kind. Decision 65's cache-miss probe is a single
+    One idea gets one kind. The cache-miss probe is a single
     question -- *has this been worked out yet* -- and splitting it into two
     keywords and a verb says it is three.
     """

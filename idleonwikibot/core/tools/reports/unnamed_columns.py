@@ -148,7 +148,7 @@ class UnnamedColumn:
 
     @property
     def address(self) -> str:
-        """The column in the game's own terms, with no name of ours in it.
+        """The column in the game's own terms, with no name of this project's in it.
 
         A row taking one value from a plain list has no column to number, so
         the address stops at the entry. "column 0" of a list of twelve numbers
@@ -303,7 +303,14 @@ def section_of(repo: type[Repository[Any]]) -> str:
 
 
 def _rows_of(data: Any, row_path: tuple[int, str] | None) -> list[list[str]] | None:
-    """The section's rows as the repository reads them, or None if unreadable."""
+    """The section's rows as the repository reads them, or None if unreadable.
+
+    **A row_path with no delimiter means the entry is already the value**, so
+    each entry is a row of one. `HaulRepo` declares that: its twelve drops are
+    three lists read side by side, and no single entry holds a row. Splitting on
+    an empty string raises rather than handing the entry back, so the two cases
+    are separated here and not left to `str.split`.
+    """
     if row_path is not None:
         index, delimiter = row_path
         if not isinstance(data, list) or not 0 <= index < len(data):
@@ -311,6 +318,8 @@ def _rows_of(data: Any, row_path: tuple[int, str] | None) -> list[list[str]] | N
         entries = data[index]
         if not isinstance(entries, list):
             return None
+        if not delimiter:
+            return [[str(entry)] for entry in entries]
         return [str(entry).split(delimiter) for entry in entries]
     if not isinstance(data, list):
         return None
@@ -344,8 +353,8 @@ def unnamed_columns(version: str, sections_root: Path) -> list[SectionColumns]:
     """Every unnamed column, grouped by the section it belongs to.
 
     Sample values come from the section as the game shipped it rather than from
-    the export, so what the developer reads is what they wrote -- no coercion of
-    ours between the two.
+    the export, so what the developer reads is what they wrote, with no
+    coercion of this project's between the two.
     """
     grouped: dict[tuple[str, int], UnnamedColumn] = {}
     order: list[tuple[str, int]] = []

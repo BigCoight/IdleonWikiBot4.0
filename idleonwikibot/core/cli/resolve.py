@@ -1,16 +1,16 @@
 """What ``--version`` means, in the one place every command asks.
 
-``--version`` used to be spelled one way and mean three different things: an
-archive label to ``images`` and ``sprites``, a directory under
-``generated/sections/`` to ``export`` and ``validate``, and a label for the
-annotator's overrides to ``extract`` and ``logic`` -- which read whatever bundle
-Steam happened to have on disk. The third of those wrote one build's rules into
-another build's directory once, in the one directory nothing can regenerate.
+One spelling can carry three different meanings: an archive label to ``images``
+and ``sprites``, a directory under ``generated/sections/`` to ``export`` and
+``validate``, and a label for the annotator's overrides to ``extract`` and
+``logic``, which then read whatever bundle Steam happens to have on disk. The
+third writes one build's rules into another build's directory, in the one
+directory nothing can regenerate.
 
 So it means one thing: **the build the archive calls that**.
 This module is where that resolution happens, and it is deliberately the only
-place, because a second answer to "which build is 1.19" is how the first defect
-came back.
+place, because a second answer to "which build is 1.19" is how the first answer
+stops binding.
 
 ## Two things a command can want, and they are not the same
 
@@ -211,11 +211,11 @@ def bundle_for(
     3. A label the archive does not hold. The installed build, with the fallback
        said out loud.
 
-    **Route 2 used to be skipped entirely when no label was given**, so bare
-    ``logic`` read whatever Steam had installed, named the build by its bundle
-    hash, and then looked for ``generated/sections/<hash>`` -- which nothing
-    writes. Its error then suggested ``extract --version <hash>``, which would
-    have created that directory and made the mess permanent.
+    **Route 2 is taken when no label is given, and skipping it is the trap.**
+    Bare ``logic`` then reads whatever Steam has installed, names the build by
+    its bundle hash, and looks for ``generated/sections/<hash>`` -- which nothing
+    writes. The error that follows suggests ``extract --version <hash>``, which
+    would create that directory and make the mess permanent.
 
     Raises:
         GameNotFound: If route 3 is taken and there is no Steam install.

@@ -22,7 +22,7 @@ else reads:
   values; the app and the terminal keep their limit.
 * **No value is ever JSON.** A field holding a structure is written as the
   lines of the things inside it, which is what a reader came for; the JSON is
-  the shape our export happens to have.
+  the shape this project's export happens to have.
 * **Nothing is written in markdown.** A page note is prose on a wiki page, and
   `**bold**` there is four visible asterisks.
 """
@@ -42,7 +42,7 @@ from idleonwikibot.core.diff.changelog import (
 )
 from idleonwikibot.core.diff.presentation import style_for
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
-from idleonwikibot.core.wiki import template
+from idleonwikibot.core.wiki import numbers, template
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories
@@ -95,7 +95,7 @@ def page_name(repository: str) -> str:
     carries -- the model's own title, through :func:`style_for` -- because the
     two disagreeing is a page addressed `Upgrade` whose first line reads
     `Spelunking Upgrade`, and the bare word is one of eleven repositories it
-    could have been. `Chapter`, `Discovery` and `Tunnel` were the same three
+    could have been. `Chapter`, `Discovery` and `Tunnel` are the same three
     words short, and `Uses` is `Item Uses`.
 
     **The class name is the fallback**, split on its capitals: an archived
@@ -168,13 +168,13 @@ def empty(root: Path) -> list[str]:
     named for the *newer* build alone, so every comparison ending at 1.21 writes
     into `1.21/wikitext/changes` whatever it compared or how -- and a page the
     last run wrote is only overwritten when this run happens to write the same
-    one. A page it no longer produces used to survive, indefinitely, in a
+    one. Left alone, a page a run no longer produces survives indefinitely in a
     directory `wiki-upload` reads by listing.
 
-    That is not hypothetical. `wiki-changes 1.20d 1.21 --at-the-time` writes 24
-    pages; re-derived, the same pair writes 13. The other 11 stayed on disk --
-    all 232 bubbles, all 273 cards, 400 items -- and an upload planned to
-    publish them as 1.21's news, when they are this project's own models moving.
+    The size of it: `wiki-changes 1.20d 1.21 --at-the-time` writes 24 pages and
+    the same pair re-derived writes 13, so 11 stay on disk -- all 232 bubbles,
+    all 273 cards, 400 items -- and an upload publishes them as 1.21's news when
+    they are this project's own models moving.
 
     The records are kept: `_pair.json` is rewritten by the caller immediately,
     and `_uploaded.json` is what was last published, which nothing regenerates.
@@ -253,7 +253,7 @@ def _plain(text: str) -> str:
     return _MARKDOWN.sub("", text)
 
 
-def _field(line: FieldLine, depth: int) -> str:
+def _field(line: FieldLine, depth: int, repository: str = "") -> str:
     """One field, before and after.
 
     A note is a remark about the field rather than a value of it -- how many
@@ -265,22 +265,45 @@ def _field(line: FieldLine, depth: int) -> str:
     structure's JSON.** Where the comparison has opened the value, the line's
     own value is that JSON and the lines under it are the same fact said
     usefully, so only the lines under it are written.
+
+    **A bare number goes through the wiki's own template for its field**, which
+    is what the repository is carried down here for: which template a value
+    takes is a property of the field, and two repositories can hold a field of
+    one name meaning two different things. :mod:`wiki.numbers` is where that is
+    written down, and a field nobody has written down is published as it is.
     """
     if line.note:
         return _bold(line.label, depth)
     if line.inside:
         out = _bold(line.label, depth, line.drawn)
-        return out + "".join(_field(nested, depth + 1) for nested in line.inside)
+        return out + "".join(
+            _field(nested, depth + 1, repository) for nested in line.inside
+        )
     return (
         template.inline(
             "patchnote",
             line.label,
-            _drawn(_side(line.before), line.subject[0]),
-            _drawn(_side(line.after), line.subject[1]),
+            _shown(line.before, line.subject[0], repository, line.label),
+            _shown(line.after, line.subject[1], repository, line.label),
             depth,
         )
         + "\n"
     )
+
+
+def _shown(value: str, subject: Subject | None, repository: str, label: str) -> str:
+    """One side of a line: drawn where it names a thing, wrapped where it is a figure.
+
+    **Never both.** A side is a sentence about a thing or it is a number, and
+    the two answers are exclusive. :func:`numbers.wrapped` hands back whatever
+    is not a bare number, so a drop's ``1100000x Glowfish Tail (0.001)`` keeps
+    its drawing and a monster's health gets its template.
+    """
+    said = _side(value)
+    drawn = _drawn(said, subject)
+    if drawn != said:
+        return drawn
+    return numbers.wrapped(repository, label, said)
 
 
 def _drawn(said: str, subject: Subject | None) -> str:
@@ -364,8 +387,8 @@ def _display(row: RowLine, names: NameSource | None) -> str:
       `EquipmentHats141`.
 
     **A subject whose picture the wiki has not drawn is left to render as a red
-    link.** Seven of eleven item rows had one on 1.20b -> 1.20c and the four
-    that did not were the new items -- so the page announcing a thing nobody has
+    link.** Seven of eleven item rows have one on 1.20b -> 1.20c and the four
+    that do not are the new items -- so the page announcing a thing nobody has
     drawn is exactly where an editor should be told. Monsters are further
     behind: of the 384 the game defines, 185 have an `Idle.gif` and 275 have a
     page at all.
@@ -381,12 +404,13 @@ def _row(
     depth: int = ROW,
     names: NameSource | None = None,
     heading: str = "",
+    repository: str = "",
 ) -> str:
     """One row: its name, then its fields under the values they sit inside.
 
     Named the way a reader knows it and not the way the export is keyed. The
     app's changelog shows both -- `Lucky Candle  (Quest111)` -- because a
-    reader there is checking our own data; a wiki reader is not.
+    reader there is checking this project's own data; a wiki reader is not.
 
     **A row the section already names is not named twice.** Where a model says
     its rows are their own sections -- `Meta.kind` naming the same field as
@@ -395,7 +419,8 @@ def _row(
 
     **`RowLine.hidden` is not written here**, and that is the same distinction.
     The count exists so that a field left out cannot be left out silently, and
-    the party who needs to know is us: the terminal, the markdown and the app
+    the party who needs to know is this project: the terminal, the markdown and
+    the app
     all print it, and the app says outright that the model left it out. On a
     published patch note it is a sentence about this project's own
     bookkeeping -- a reader is told a number of fields exist that they are not
@@ -408,25 +433,34 @@ def _row(
     for where, lines in row.groups:
         if where:
             out += _bold(where, at)
-            out += "".join(_field(one, at + 1) for one in lines)
+            out += "".join(_field(one, at + 1, repository) for one in lines)
             continue
-        out += "".join(_field(one, at) for one in lines)
+        out += "".join(_field(one, at, repository) for one in lines)
     return out
 
 
 def _table(
-    heading: str, rows: list[RowLine], names: NameSource | None = None
+    heading: str,
+    rows: list[RowLine],
+    names: NameSource | None = None,
+    repository: str = "",
 ) -> str:
     """One table: a heading, its rows, and the marker that closes it."""
     if not rows:
         return ""
     out = template.inline("patchnote/head", f"changed={heading}") + "\n"
-    out += "".join(_row(one, names=names, heading=heading) for one in rows)
+    out += "".join(
+        _row(one, names=names, heading=heading, repository=repository)
+        for one in rows
+    )
     return out + "|}\n\n"
 
 
 def _sections(
-    title: str, rows: list[RowLine], names: NameSource | None = None
+    title: str,
+    rows: list[RowLine],
+    names: NameSource | None = None,
+    repository: str = "",
 ) -> str:
     """One column's rows, in a table per sort of thing they are.
 
@@ -449,11 +483,14 @@ def _sections(
     apart.
     """
     if not any(row.group for row in rows):
-        return _table(title, rows, names)
+        return _table(title, rows, names, repository)
     grouped: dict[str, list[RowLine]] = {}
     for row in rows:
         grouped.setdefault(row.group or title, []).append(row)
-    return "".join(_table(heading, found, names) for heading, found in grouped.items())
+    return "".join(
+        _table(heading, found, names, repository)
+        for heading, found in grouped.items()
+    )
 
 
 def page_text(page: Page) -> str:
@@ -462,7 +499,7 @@ def page_text(page: Page) -> str:
     **A changed row with nothing left to show is not listed.** Its every change
     was in a field this page does not print, so a heading with nothing under it
     would say that something happened and refuse to say what -- which is the
-    fault `_new_fields` was written to end, arriving from the other direction.
+    fault `_new_fields` refuses, arriving from the other direction.
     On 1.19 -> 1.20 that is four rows: an enemy whose navigation moved, a map,
     a tome line and a game attribute.
 
@@ -481,9 +518,9 @@ def page_text(page: Page) -> str:
     added = [one for one in page.rows if one.kind == "added"]
 
     names = style_for(page.slug).names
-    left = _sections(page.title, changed, names)
-    left += _table(f"{page.title} -- removed", removed, names)
-    right = _sections(page.title, added, names)
+    left = _sections(page.title, changed, names, page.slug)
+    left += _table(f"{page.title} -- removed", removed, names, page.slug)
+    right = _sections(page.title, added, names, page.slug)
 
     return OPEN + "==Changes==\n" + left + BETWEEN + "==New==\n" + right + CLOSE
 

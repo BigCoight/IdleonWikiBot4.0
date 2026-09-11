@@ -6,7 +6,7 @@ affect. Computed from the same pass over the deciphered logic, so the two
 documents cannot drift apart. Not for the developer -- this names this
 project's own repositories.
 
-Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
+Build `1.21`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
 
 ## Save containers still open
 
@@ -18,16 +18,16 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `Spelunk`: 95 sites, 20 slots
 - `UserInfo`: 90 sites, 1 slots
 - `GemItemsPurchased`: 59 sites, 32 slots
-- `Tasks`: 49 sites, 6 slots
+- `Tasks`: 54 sites, 6 slots
 - `Sailing`: 43 sites, 3 slots
 - `Bubba`: 40 sites, 6 slots
 - `Gaming`: 35 sites, 10 slots
 - `GamingSprout`: 33 sites, 5 slots
 - `PostOfficeInfo`: 33 sites, 4 slots
 - `AnvilPAstats`: 32 sites, 5 slots
+- `Sushi`: 32 sites, 7 slots
 - `RoyalG`: 31 sites, 7 slots
 - `EquipmentOrder`: 30 sites, 3 slots
-- `Sushi`: 29 sites, 7 slots
 - `Ninja`: 28 sites, 6 slots
 - `Rift`: 27 sites, 3 slots
 - `NONdummies`: 27 sites, 16 slots
@@ -130,7 +130,7 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Unnamed columns still open
 
-**108** placeholder fields across **35** repositories, on **103** distinct columns of **33** sections. Asked per column, because a column two models both read is one question and not two.
+**108** placeholder fields across **36** repositories, on **103** distinct columns of **33** sections. Asked per column, because a column two models both read is one question and not two.
 
 The sampled values live here rather than in the public document. The person that one is written for wrote the tables, so naming a table and pointing at a position is the whole question; the person reading this one is trying to work out what the column is, and needs to see it.
 
@@ -328,17 +328,15 @@ The sampled values live here rather than in the public document. The person that
 
 - `SpelunkUpg` column 5 -- SpelunkingUpgrade.x1 (UpgradeRepo)
   - `1`, `1`, `1`, `1`, `1`, `1`
-- `SpelunkUpg` column 8 -- SpelunkingUpgrade.x2 (UpgradeRepo)
-  - `0`, `1`, `2`, `3`, `0`, `1`
 - `SpelunkUpg` column 9 -- SpelunkingUpgrade.x3 (UpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `Spelunky`
 
+- `Spelunky[3]`, one value per row -- SpelunkingHaul.x1 (HaulRepo)
+  - `2`, `10`, `2`, `1`, `2`, `3`
 - `Spelunky[18]`, comma-separated, value 2 -- BigFishBonus.x0 (BigFishBonusRepo)
-  - `10`, `8`, `20`, `10`, `25`, `10`
 - `Spelunky[18]`, comma-separated, value 3 -- BigFishBonus.x1 (BigFishBonusRepo)
-  - `26`, `29`, `31`, `33`, `35`, `38`
 
 ### `StarQuests`
 
@@ -434,8 +432,8 @@ The sampled values live here rather than in the public document. The person that
 
 ### Not asked about
 
-**11** more placeholder fields sit on **3** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
+**10** more placeholder fields sit on **3** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
 
-- `ChapterBonus`: x3, x4, x5, x6
+- `ChapterBonus`: x3, x5, x6
 - `PostOfficeExtra`: x1, x2, x3, x4, x5
 - `Scaling`: x1, x2

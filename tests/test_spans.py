@@ -227,6 +227,6 @@ class TestFindingASpanThatHasBeenNamed:
         # the drift is silent: the report would ask about a span the naming
         # table calls answered.
         from idleonwikibot.core.naming.subjects.spans import _SPAN
-        from idleonwikibot.core.tools.reports.questions import _SPAN_NOTE
+        from idleonwikibot.core.tools.reports.question_finders import _SPAN_NOTE
 
         assert _SPAN.pattern == _SPAN_NOTE.pattern

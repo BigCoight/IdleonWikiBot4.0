@@ -34,8 +34,8 @@ from idleonwikibot.repos.overrides import CONFIRMED, load, shared_index_names
 SUBJECT = "section index"
 
 #: A read of a shipped table in a deciphered rule. `save.` is excluded because a
-#: save container sharing a table's name is decision 76's confusion, and naming
-#: a slot from the table put confident wrong labels on 13 of 14.
+#: save container sharing a table's name is a coincidence of names, and naming
+#: a slot from the table puts confident wrong labels on 13 of 14.
 _TABLE_READ = re.compile(r"(?<!save\.)\b(\w+)\[(\d+)\]")
 
 

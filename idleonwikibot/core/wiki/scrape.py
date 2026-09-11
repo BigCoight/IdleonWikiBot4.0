@@ -3,7 +3,7 @@
 The game ships an NPC's dialogue and a monster's health. It does not ship the
 sentence saying where the NPC stands or how a boss is summoned, and that prose
 was written by people on the wiki. What this project holds of it was scraped
-once into a cache years ago, so **our copy is older than the wiki's by
+once into a cache years ago, so **that copy is older than the wiki's by
 construction** and this reads the live pages to find out by how much.
 
 **Nothing here writes to the wiki, and nothing here logs in.** The client can do

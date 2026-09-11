@@ -20,6 +20,28 @@ writes one is the page's business -- the wiki's shape is ``'''(N/Lvl)'''`` --
 and ``@`` is a line break. Both are left in the text for the presentation layer,
 which is the only thing that knows what a line break looks like where it is
 drawing.
+
+**A character in this vocabulary is not always a mark, and the difference is not
+visible in the character.** Two rules, and both were found by counting a whole
+build and reading what came back:
+
+*Only in text the game shipped.* This project assembles text of its own and
+puts it in the same fields -- ``SpecificItemRepo.misc2`` holds
+``[[Keychains#Misc 2 Rolling|Misc 2 Table]]`` from an override, and a published
+quest reward holds ``2x{{ItemDisplay|Gem}}``. Those brackets and braces are this
+project's.
+Counted as marks they come to over fifteen hundred, more than the game's own
+``}``, and filling one would rewrite a link into ``?``.
+
+*Only where the section says so.* Inside the game's own sentences a mark
+character is also just a character: `DungeonTraitRepo` writes ``~`` for *and*
+(*"Weapons drop instead of armor ~ jewelry"*), several dialogue lines end in
+``#`` or ``^`` as a flourish (*"Blunb Blu ###"*), and a talent is named
+``Symbols Of Beyond ~r``. `readouts.toml` records these as `not_a_mark` with the
+sentence quoted, and :func:`resolve` then leaves the character exactly where it
+found it. **A section nobody has read is the safe case and not the finished
+one**: its marks come back as :data:`UNSAYABLE`, which is visible, rather than
+as a number, which is not.
 """
 
 from __future__ import annotations

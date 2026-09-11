@@ -11,7 +11,7 @@ field, in this order:
 
 **renamed** -- the values reappear under another name, so a consumer codemods
 one identifier. **changed** -- the name survives and the values do not, which is
-the dangerous case. **gone** -- the values are nowhere on our side.
+the dangerous case. **gone** -- the values are nowhere on this project's side.
 
 Two ways of getting this wrong are worth naming, because both produce a
 plausible answer that is entirely wrong.
@@ -57,7 +57,7 @@ MEMBER = re.compile(r"\b\w+Enum\.(\w+)")
 #: ``new BaseItemBase("Copper", <OreItemModel>``.
 TRAILING_CAST = re.compile(r"<\s*\w+\s*>\s*$")
 
-#: ``new GameText("Quick_Ref_Access")``. Our export wraps every text field this
+#: ``new GameText("Quick_Ref_Access")``. This export wraps every text field this
 #: way so a consumer gets both forms; the fork writes a bare string. The wrapper
 #: is unwrapped to the text it holds, which is the game's own -- underscores and
 #: all -- so the two sides are compared on the same footing.
@@ -78,8 +78,8 @@ DISTINCT_ENOUGH = 0.8
 #: is better than pairing a third of their rows.
 MIN_OVERLAP = 0.5
 
-#: What the fork writes into a cell to mean "nothing here", and what we write
-#: instead. A field that matches only once these are levelled is the same
+#: What the fork writes into a cell to mean "nothing here", and what this
+#: project writes instead. A field that matches only once these are levelled is the same
 #: column renamed, not a column lost.
 SENTINELS = frozenset({"", "Blank", "N/A", "-1", "_", "0"})
 
@@ -121,8 +121,8 @@ class Verdict:
     #: Same name, different values. The dangerous bucket.
     changed: list[str] = field(default_factory=list)
     #: Same name, and the same text once the game's underscores are read as
-    #: spaces. Not a change: our export carries both forms and the fork carried
-    #: whichever one it happened to store, so a consumer can reach either.
+    #: spaces. Not a change: this export carries both forms and the fork
+    #: carries whichever one it happened to store, so a consumer reaches either.
     reformatted: list[str] = field(default_factory=list)
     #: ``(theirs, ours)`` -- the same column under a new name.
     renamed: list[tuple[str, str]] = field(default_factory=list)
@@ -133,7 +133,7 @@ class Verdict:
     #: ``(theirs, ours, distinct)`` -- a value match on too few distinct values
     #: to be evidence.
     rejected: list[tuple[str, str, int]] = field(default_factory=list)
-    #: Theirs, with no counterpart in our rows.
+    #: Theirs, with no counterpart in this project's rows.
     gone: list[str] = field(default_factory=list)
     #: Ours, with no counterpart in theirs.
     only_ours: list[str] = field(default_factory=list)
@@ -318,8 +318,8 @@ def _unique_fields(rows: list[Row]) -> list[str]:
     """Fields every row carries and almost every row carries a distinct value of.
 
     Almost, rather than every, and the slack is what makes `CardRepo` joinable
-    at all: it ships one card id twice on both sides, and our export carries 39
-    padding rows the fork leaves out, so 273 of our 312 ids are distinct.
+    at all: it ships one card id twice on both sides, and this export carries 39
+    padding rows the fork leaves out, so 273 of its 312 ids are distinct.
     Refusing the field over that leaves the repository unjoinable and 272 real
     pairings unmade. The join still has to reach :data:`MIN_OVERLAP` afterwards,
     so a field this admits cannot pair two unrelated tables on its own.
@@ -383,7 +383,7 @@ def compare(
     Args:
         how: How the rows were paired, from :func:`join`.
         pairs: The paired rows.
-        ours_rows: How many rows our side brought, before pairing.
+        ours_rows: How many rows this project's side brought, before pairing.
         theirs_rows: The same for theirs. Both default to the number paired,
             which is what a caller not asking about alignment means.
     """
@@ -456,10 +456,12 @@ def _match(
     yours: dict[str, list[object]],
     render: Callable[[object], str],
 ) -> set[str]:
-    """Pair their unmatched fields against ours by the values they carry.
+    """Pair their unmatched fields against this project's by the values they
+    carry.
 
     The first pass compares the values as written and the second compares them
-    with our deliberate differences levelled away, so a rename that also
+    with this project's deliberate differences levelled away, so a rename that
+    also
     changed a type is reported as one field rather than as two.
     """
     strict = render is _flat

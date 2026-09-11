@@ -4,17 +4,24 @@ It lives in TOML under ``overrides/``, editable by anyone maintaining the wiki
 without touching Python. Kept in a Python class mixed in with real logic instead,
 correcting a name means editing code.
 
-**The directory is five folders, and which one a file is in says what kind of
+**The directory is six folders, and which one a file is in says what kind of
 claim it makes.** ``names/`` says *this thing is identified as X*, and every
 entry there has to carry the evidence for it; ``layout/`` says only *you would
 rather look for these in one place*, which cannot be wrong about the game and so
 needs none. ``tables/`` is data the game ships nothing for, ``sprites/`` is which
-sheet is which monster, and ``archive/`` is what a build is called.
+sheet is which monster, ``archive/`` is what a build is called, and ``wiki/`` is
+how the wiki writes something this project already holds -- a claim about the
+wiki rather than about the game, and wrong only on a published page.
+
+**``tables/`` against ``wiki/`` is settled by what could contradict the file.**
+Both hold something a person wrote down, so "hand-written" does not separate
+them; the bundle can contradict a table of cauldron bonuses and nothing in the
+game has an opinion about which page a bonus is shown on.
 
 **A file is addressed by its stem, never by its path.** :data:`FOLDER_OF` is the
 one place that says where each lives, so moving a file between folders is one
 edit rather than fifty, and a stem nobody has declared fails loudly instead of
-being looked for in five places and found in none.
+being looked for in six places and found in none.
 
 Two stems name a *directory* of files rather than one file -- ``save_indexes``
 and ``section_indexes``, one file per container or section. The entries read
@@ -55,6 +62,7 @@ FOLDER_OF: dict[str, str] = {
     "item_routes": "names",
     "logic_ids": "names",
     "logic_inputs": "names",
+    "logic_kinds": "names",
     "logic_names": "names",
     "port_map": "names",
     "repo_identity": "names",
@@ -77,14 +85,12 @@ FOLDER_OF: dict[str, str] = {
     "randolist": "tables",
     "randolisto2": "tables",
     "sailing_islands": "tables",
-    "wiki_bonus_tabs": "tables",
     "readouts": "tables",
     "spelunking_amber": "tables",
     "spelunking_chapters": "tables",
     "talent_names": "tables",
-    "wiki_pages": "tables",
-    "wiki_prose": "tables",
     "worlds": "tables",
+    "written_questions": "tables",
     # sprites/ -- which sheet is which monster, and how it is cut.
     "sprite_grids": "sprites",
     "sprite_groups": "sprites",
@@ -96,11 +102,16 @@ FOLDER_OF: dict[str, str] = {
     "scale_families": "layout",
     # archive/ -- what a build is called.
     "versions": "archive",
+    # wiki/ -- how the wiki writes something this project already holds.
+    "number_templates": "wiki",
+    "wiki_bonus_tabs": "wiki",
+    "wiki_pages": "wiki",
+    "wiki_prose": "wiki",
 }
 
 #: Stems held as a directory of files, one per container or section, rather than
 #: as a single file. Both are large enough that a regeneration rewriting the
-#: whole thing put five hand-worked entries at risk once already.
+#: whole thing puts five hand-worked entries at risk.
 SPLIT_STEMS = frozenset({"save_indexes", "section_indexes"})
 
 #: A name that has been checked by a person and may be printed in the
@@ -307,13 +318,13 @@ class SectionIndex:
     #: function does, which says which system it belongs to. `content` -- the
     #: entry names itself, and a `note` says how. `developer` -- the game's
     #: author said so in `docs/developer-notes.md`, which outranks the other
-    #: three and is the only one that can correct them: `Research[32]` was
-    #: `UpgCost` from the rule that reads it, and is the order of the sushi
+    #: three and is the only one that can correct them: the rule that reads
+    #: `Research[32]` calls it `UpgCost`, and it is the order of the sushi
     #: upgrades.
     evidence: str
-    #: `confirmed` by default: an entry being written down at all was a person's
-    #: act until the review view existed. A `rejected` one keeps the name that
-    #: was turned down so nothing proposes it again, and does not bind.
+    #: `confirmed` by default: writing an entry down at all is a person's act.
+    #: A `rejected` one keeps the name that was turned down so nothing proposes
+    #: it again, and does not bind.
     verdict: str = CONFIRMED
     note: str = ""
 
@@ -375,10 +386,10 @@ class FamilyBinding:
     #: the right way in. ``2CardsA7.png`` is the card keyed ``A7``, so the card
     #: families bind with ``key = "A{index}"``. Empty means index by position.
     key: str = ""
-    #: `confirmed` by default: writing a binding down was a person's act until
-    #: the review view existed. A `rejected` one keeps the repository that was
-    #: turned down, so the next round does not offer the same binding again, and
-    #: it does not name a single picture.
+    #: `confirmed` by default: writing a binding down is a person's act. A
+    #: `rejected` one keeps the repository that was turned down, so the next
+    #: round does not offer the same binding again, and it does not name a
+    #: single picture.
     verdict: str = CONFIRMED
     note: str = ""
     #: How sure the route that proposed this binding was, on `naming.verdicts`'
@@ -589,8 +600,8 @@ def sprite_grids() -> dict[tuple[str, str], tuple[int, int]]:
     """``(monster, sheet)`` -> the ``(columns, rows)`` that sheet is cut on.
 
     The one thing about the sprite sheets the game does not ship. Detection
-    handles 210 of 231 and is right on all twenty grids anyone had worked out by
-    hand; this is for the rest, and it **wins wherever it is written** rather
+    handles 210 of 231 and is right on all twenty grids worked out by hand;
+    this is for the rest, and it **wins wherever it is written** rather
     than filling gaps -- a file that could only fill gaps could never correct a
     wrong answer.
 
@@ -629,7 +640,7 @@ def sprite_sheets() -> dict[str, str]:
     ``resources.mbs`` carries its own id and the id is the number in the shipped
     filename, which `extract.mbs_resources` reads. Nothing is counted, so
     nothing can lose count, and there is no pairing left for a person to work
-    out. The route survives for a build that broke that rule.
+    out. The route survives for a build that breaks that rule.
 
     **An entry always wins**, the same rule as `sprite_grids` beside it. The
     entries worth writing are the ones the derived answer gets wrong, and a file
@@ -757,7 +768,7 @@ class SaveVerdict:
 
     name: str
     #: `save` -- the player's own persisted state. `cache` -- a scratch value
-    #: the developer recomputes rather than saves, as `DNSM` turned out to be.
+    #: the developer recomputes rather than saves, as `DNSM` is.
     verdict: str
     evidence: str
 
@@ -811,8 +822,8 @@ class SaveIndex:
     #: The literal slot numbers, outermost first. ``(369,)`` is
     #: ``save.OptionsListAccount[369]``; ``(11, 37)`` is ``save.Holes[11][37]``.
     #: A path rather than one number because the save is not flat: 1,051 of the
-    #: corpus's reads go two brackets deep, 35 go three and 7 go four, and until
-    #: this was a path there was no way to write any of them down.
+    #: corpus's reads go two brackets deep, 35 go three and 7 go four, and a
+    #: single number can write none of them down.
     #:
     #: For a span this is the first slot alone -- ``(20,)`` for
     #: ``FarmUpg[20..99]`` -- and :attr:`last` carries the other end.
@@ -880,7 +891,7 @@ def _slot_path(entry: dict[str, Any]) -> tuple[tuple[int, ...], int | None]:
     ``index = 11``, ``path = [11]`` and ``span = [11, 14]`` are the three
     spellings. The first two mean the same thing and are both kept: the flat
     case is the overwhelming majority and is shorter to hand-write, and 135
-    entries were already written that way. The third names a run of slots as one
+    entries are written that way. The third names a run of slots as one
     subject.
 
     Giving more than one is refused rather than resolved -- an entry that says
@@ -933,9 +944,8 @@ def _recorded_save_entries() -> tuple[SaveIndex, ...]:
     Read once and split into the two views below. They are separate because the
     claims are: a slot entry says what one numbered slot holds, a span entry
     says what a run of them is as a group, and neither implies the other.
-    Handing both to a caller that wanted one would put a span's name on the slot
-    at its first index -- decision 22's failure by the same route the
-    wrong-depth mistake took.
+    Handing both to a caller that wanted one would put a span's name on the
+    slot at its first index, which names that slot after a group of eighty.
 
     Raises:
         ValueError: If an entry is missing a field or carries an unknown
@@ -1074,13 +1084,6 @@ def logic_inputs() -> dict[tuple[str, str], LogicInput]:
             )
         found[(recorded.rule, recorded.input)] = recorded
     return found
-
-
-def confirmed_save_indexes() -> dict[tuple[str, tuple[int, ...]], str]:
-    """The save-slot names a person has actually agreed to, and only those."""
-    return {
-        key: entry.name for key, entry in save_indexes().items() if entry.is_confirmed
-    }
 
 
 def is_placeholder(key: str) -> bool:
@@ -1512,7 +1515,7 @@ class WikiBonusTab:
 
 @lru_cache(maxsize=1)
 def wiki_bonus_tabs() -> tuple[WikiBonusTab, ...]:
-    """The wiki's bonus tabs, for checking our own index against.
+    """The wiki's bonus tabs, for checking this project's own index against.
 
     Raises:
         ValueError: If an entry is missing a field or lists nothing. An empty

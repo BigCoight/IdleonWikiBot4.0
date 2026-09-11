@@ -3,7 +3,8 @@
 **The infobox is chosen by what kind of item it is**, and so are its parameters:
 a card and a stamp are not items with extra fields, they are their own templates.
 Twenty-odd kinds, each adding to what the kinds above it already say, which is
-the shape our models already have -- so the parameters are read off the model a
+the shape these models already have -- so the parameters are read off the model
+a
 kind actually is rather than looked up in a table of names.
 
 Below the box come the two answers to *where do I get one*: the monsters that
@@ -323,7 +324,8 @@ def page(item: Item, specific: BaseItem, source: Source) -> str:
     out += recipe(item, source)
     out += stamp_data(specific, source)
     # Kept, unlike the NPC and monster pages, because that is how the wiki's own
-    # export ends an item page and the difference is not ours to normalise.
+    # export ends an item page and the difference is not this project's to
+    # normalise.
     return out
 
 

@@ -1,7 +1,7 @@
 """``wiki-prose`` -- read the wiki's own prose and keep the current version.
 
 The paragraph under a page's infobox was written by a person on the wiki, and
-what this project holds of it was scraped once into a cache years ago. **Our
+what this project holds of it was scraped once into a cache years ago. **That
 copy is older by construction**, so uploading it would replace what people have
 written since with what they had written before. This reads the live pages and
 writes down what they say now.
@@ -11,10 +11,10 @@ and there is no flag that makes it. Putting pages *on* the wiki is
 ``wiki-upload``'s job and the maintainer's decision.
 
 **Every difference is printed rather than quietly taken.** Where the wiki and
-our copy differ the wiki's version is the one kept -- that is the whole point --
-but a paragraph that changed is somebody's edit and is worth seeing, and two
-kinds are worth stopping on: prose the wiki has and we do not, and prose we have
-that the wiki no longer does.
+this project's copy differ the wiki's version is the one kept -- that is the
+whole point -- but a paragraph that changed is somebody's edit and is worth
+seeing, and two kinds are worth stopping on: prose the wiki has and this project
+does not, and prose this project has that the wiki does not.
 
 **A page that does not exist on the wiki is counted apart.** It is not a
 difference, it is a page to create, and no entry is written for it: an empty one
@@ -142,7 +142,7 @@ def run_wiki_prose(args: argparse.Namespace) -> int:
 
 
 def _compare(reads: list[Read], source: Source) -> Report:
-    """Every page's prose beside ours, page by page."""
+    """Every page's prose beside this project's, page by page."""
     report = Report(reads=list(reads))
     quests = _quests_of(source)
     for one in reads:
@@ -161,7 +161,7 @@ def _quests_of(source: Source) -> dict[str, list[str]]:
 
 
 def _ours_notes(target: Target) -> str:
-    """The paragraph we hold, as the comparison reads it.
+    """The paragraph this project holds, as the comparison reads it.
 
     A page with no ``notes`` parameter and one carrying an empty parameter are
     the same to a reader comparing paragraphs -- neither says anything -- so
@@ -176,12 +176,13 @@ def _ours_notes(target: Target) -> str:
 
 
 def _ours_quests(read: Read, quests: dict[str, list[str]]) -> dict[str, str]:
-    """What we hold for each quest the game gives this NPC, as a page renders it.
+    """What this project holds for each quest the game gives this NPC, as a page
+    renders it.
 
-    Keyed by the game's own quest names rather than by what our file holds: a
-    name our file has and the game does not is a name nothing can be compared
-    against, and one the game has and our file does not is exactly the case the
-    unwritten space exists for.
+    Keyed by the game's own quest names rather than by what this project's file
+    holds: a name that file has and the game does not is a name nothing can be
+    compared against, and one the game has and the file does not is exactly the
+    case the unwritten space exists for.
     """
     if read.target.section != "npc":
         return {}

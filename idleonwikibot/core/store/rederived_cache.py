@@ -21,6 +21,13 @@ Two rules the rest of the project depends on:
   never by deleting a directory whole. ``rmtree`` following a junction out of a
   throwaway tree is how this project's archive was destroyed once already, so a
   link anywhere under an entry stops the removal rather than being followed.
+* **An entry appears whole or not at all.** A run builds into a sibling of the
+  name it wants and takes that name with a rename, which is
+  :mod:`core.store.rederived_build`. Nothing here ever sees a half-written one.
+
+**An entry is named by a bundle's short hash and nothing else in the tree is.**
+Twelve hex characters hold no dot, so a directory whose name has one belongs to
+a run rather than to the cache, and :func:`is_entry` is where every reader asks.
 """
 
 from __future__ import annotations
@@ -53,6 +60,16 @@ Progress = Callable[[str], None]
 
 def quiet(_: str) -> None:
     """The progress callback for a caller that is not reporting."""
+
+
+def is_entry(path: Path) -> bool:
+    """Whether this is a cache entry rather than some run's workings.
+
+    A link is not one either. Everything here is written by this code into a
+    tree it owns, so a link under the cache root is something else's and is not
+    counted, served or removed.
+    """
+    return path.is_dir() and not path.is_symlink() and "." not in path.name
 
 
 class NotOurs(Exception):
@@ -120,7 +137,8 @@ def stale(work: Path) -> str | None:
 
     The four files are what *some* run of this pipeline produced, and which run
     is the whole question. A renderer bump changes how every rule is written, so
-    serving the older text reports our own rewriting as the game's -- the
+    serving the older text reports this project's own rewriting as the game's --
+    the
     distortion re-derivation exists to remove, reintroduced inside it.
 
     **An entry that records nothing is stale**, and that is the tempting wrong
@@ -235,7 +253,7 @@ def superseded(root: Path = REDERIVED) -> list[tuple[Path, str]]:
         return []
     found = []
     for work in sorted(root.iterdir()):
-        if not work.is_dir() or work.is_symlink():
+        if not is_entry(work):
             continue
         why = stale(work)
         if why is not None:

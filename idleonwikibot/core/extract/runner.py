@@ -118,7 +118,6 @@ def extract_bundle(
 
     report = ExtractionReport(
         extracted_as=version,
-        source=bundle.origin,
         sha256=bundle.sha256 or None,
         build_id=bundle.build_id,
         format_version=format_version(),

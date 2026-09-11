@@ -13,22 +13,22 @@ tool that quietly promoted one of those to a fact would be worse than no tool.
 They are commands, not libraries:
 ``python -m idleonwikibot.core.tools.<group>.<name>``.
 
-## The six groups, and how they were drawn
+## The six groups, and how they are drawn
 
 Grouped by **what each module imports and reads**, not by what its filename
-suggests, because two of the obvious readings turned out wrong:
+suggests, because two of the obvious readings are wrong:
 
 * `where_used` looks like a report for a human and is not. Nothing runs it; it
   exists because `port_coverage` imports it, so it sits with `port`.
-* `shipped_names` is the same shape -- imported only by `reports.questions`.
+* `shipped_names` is the same shape -- imported only by `reports.question_finders`.
 
 | Group | What its modules read |
 | --- | --- |
-| `checks/` | the bundle's own parse tree, beside our rendered pages |
+| `checks/` | the bundle's own parse tree, beside the rendered pages |
 | `assets/` | the asset catalogue and the sprite sheets |
 | `saves/` | a real save and the writes the bundle makes to it |
 | `scenes/` | one decoded map file, and the sheets its actors are drawn from |
-| `port/` | the 3.0 fork's source, beside ours |
+| `port/` | the 3.0 fork's source, beside this project's |
 | `reports/` | the corpus, to ask a question a person can answer |
 
 `checks/` is fifteen of the thirty and 4,029 of the 10,001 lines. It is one

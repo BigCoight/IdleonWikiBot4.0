@@ -10,8 +10,8 @@ Three things are printed side by side and all three are the deliverable.
 **The index**, one table per bonus, in the wiki's own columns: the row's name,
 the repository it came from, and its own words.
 
-**The wiki, both directions.** For each entry the wiki's tab lists, did we find
-it; for each row we found, does the wiki list it. A percentage would hide the
+**The wiki, both directions.** For each entry the wiki's tab lists, is it found
+here; for each row found here, does the wiki list it. A percentage would hide the
 only interesting part -- Curviture of the Paw is on the wiki's *Pet Damage* tab
 and its own text says `{x Higher Mob Power`, so the wiki reached it by an
 inference about the game's arithmetic that no reading of the text supports.
@@ -23,9 +23,9 @@ file is a finding, and a topic invented to absorb it would hide it.
 The run exits non-zero when a repository field carries text that
 ``overrides/names/bonus_fields.toml`` does not classify. That is the loud
 failure the arrangement is for: a new field has to be read by somebody, not
-swept up -- the first sweep found sixteen nobody had looked at, one of them
-`StarSignRepo.bonuses[]`, which is where the wiki's own *Pet Damage* star sign
-lives.
+swept up -- a sweep of the export finds sixteen nobody has looked at, one of
+them `StarSignRepo.bonuses[]`, which is where the wiki's own *Pet Damage* star
+sign lives.
 """
 
 from __future__ import annotations
@@ -56,7 +56,8 @@ REPORT = paths.REPORTS_ROOT / "bonuses.md"
 SAMPLE = 30
 
 #: Everything that is not a letter or a digit, for comparing a wiki entry's
-#: name against ours. The wiki writes `Giant's Eye` and the game writes
+#: name against this project's. The wiki writes `Giant's Eye` and the game
+#: writes
 #: `Giants Eye`; correcting the transcription instead would make it uncheckable
 #: against the page.
 _LOOSE = re.compile(r"[^a-z0-9]+")
@@ -79,18 +80,18 @@ def loose(name: str) -> str:
 
 @dataclass(frozen=True, slots=True)
 class Check:
-    """One wiki tab against our own bonus, in both directions."""
+    """One wiki tab against this project's own bonus, in both directions."""
 
     tab: str
     page: str
     read: str
     topic: str
-    #: Wiki entries we found, the name we found them under, and whether that
-    #: pairing is strong enough to reach the export.
+    #: Wiki entries this index reaches, the name it reaches them under, and
+    #: whether that pairing is strong enough to reach the export.
     matched: list[tuple[str, str, bool]]
-    #: Wiki entries nothing of ours reaches.
+    #: Wiki entries nothing in this index reaches.
     missed: list[str]
-    #: Rows we have that the tab does not list.
+    #: Rows this index has that the tab does not list.
     extra: list[Grant]
 
 
@@ -123,7 +124,7 @@ def check(tabs_topic: str, entries: tuple[str, ...], found: list[Grant]) -> Chec
 
 
 def checks(found: list[Grant]) -> list[Check]:
-    """Every transcribed tab, checked against our own index."""
+    """Every transcribed tab, checked against this project's own index."""
     by_topic: dict[str, list[Grant]] = collections.defaultdict(list)
     for grant in found:
         by_topic[grant.topic].append(grant)
@@ -201,7 +202,7 @@ def _coverage_table(
 
 
 def _wiki_section(results: list[Check]) -> list[str]:
-    """The wiki's tabs against ours, both directions, entry by entry."""
+    """The wiki's tabs against this project's, both directions, entry by entry."""
     lines = ["## The wiki's own tabs, both directions", ""]
     for one in results:
         lines += [

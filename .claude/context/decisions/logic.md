@@ -834,3 +834,203 @@ that turns on a row having no reader wants re-running now.
 `.claude/context/decisions/identification.md` still carries the figure of one.
 **It is not corrected here**: task 71 has that file open, and a stale number is
 cheaper than a merge conflict in somebody else's tree.
+
+---
+
+## A function with no chain in it (Task 115, 2026-09-07)
+
+**251. A function that dispatches on nothing is one rule, and the rule is the
+function.** Measured on 1.21 (`47a60ba994e6`): the bundle holds **236 distinct
+`_customBlock_` functions** and 84 of them have a string chain a reader can name
+branches by. The other 152 have one body. **100 of those return a value of their
+own, and each is now one rule**: the key is the function's own name, because
+there is no other, and **every parameter is an input** -- nothing was spent
+selecting a branch, which is what `Branch.params` drops the key for elsewhere.
+
+**The key is enough to tell one apart, so nothing is saved to say so.** No branch
+key in the corpus is its own function's name -- 0 of 1,578 -- so
+`getLOG.getLOG` in `_rules.json` says what it is, and the record's shape, which
+the archive and the logic diff depend on, does not move.
+
+**The corpus goes 1,578 rules to 1,678 and 87 functions to 187, with all 1,578
+existing rules byte-identical** -- record for record, formula, calls, state and
+inputs alike.
+
+**What the count is for.** **49 of the 100 are called by an already-rendered
+rule, from 908 call sites, and 356 of the 1,578 rendered rules -- 23% of the
+corpus -- reach at least one of them.** A reader following a formula out of a
+rendered rule was landing on a name with no page behind it, at that rate:
+
+```
+GetTalentNumber 225 sites in 100 rules · Companions 124 in 74 · EtcBonuses 118 in 69
+StampBonusOfTypeX 112 in 81 · getLOG 110 in 58 · AchieveStatus 98 in 43
+CardBonusREAL 75 in 59 · ArcadeBonus 72 in 61 · MainframeBonus 60 in 38
+```
+
+The other 51 are called by no rendered rule and 8 by nothing in the bundle at
+all. They are taken anyway: the boundary would otherwise need re-deciding every
+build, and a function nothing calls today is exactly what the next patch turns
+on.
+
+**No size cap, and the largest is 58 KB.** `TalentCalc` is 58,368 source
+characters against the corpus's previous largest rule at 17,788, and
+`CastAttackofID1` is 50,768. The 100 are 322,848 characters against the
+corpus's 975,524 -- a third more source for 6% more rules. A cap is a filter,
+and a dropped rule is invisible to the next reader while a long one is on the
+page.
+
+**252. Which functions may be taken whole is decided by the author's marker,
+and it is the one place here that is not decided by shape.** A chain is
+recognisable -- a string tested against a parameter is a shape and nothing else
+has it. *"The whole function"* is not: every function in the bundle returns
+something, so shape cannot separate a rule from a helper or from the runtime.
+`_customBlock_` is the game's own statement that a function is one of its
+blocks.
+
+Measured, and it is not theoretical: walking every function the bundle writes as
+a property finds **`handleTouch`, `addEventListener`, `assemble` and `__onKey`**,
+which dispatch on strings -- of touch phases and device events -- and would have
+arrived as four rules of the engine's own.
+
+**253. A zero-argument function that carries the marker is not a data section.**
+Every data section takes no arguments, and `Definition.is_data_function` says so
+for the whole pipeline. **32 unrendered `_customBlock_` functions take none
+either, and 16 of them return a value**: `CritChance`, `CritDamage`,
+`PlayerHPmax`, `PlayerMPmax`, `PlayerSpeed`, `Dungon` and ten more -- blocks
+that read everything they need out of the save. The exception is made in
+`dispatch_by_function` alone and `is_data_function` is untouched, so what
+section extraction evaluates is exactly what it evaluated before.
+
+**254. A whole-function rule takes the shortened name; a branch keeps the
+bundle's.** `RENAME` existed to print a call more readably, and now four of its
+five entries name a page: `GetTalentNumber` is cited as `Talent` by 100 rendered
+rules, `StampBonusOfTypeX` as `StampBonus` by 81, `CardBonusREAL` as `CardBonus`
+by 59, `EtcBonuses` as `EtcBonus` by 69. A page under the long name would leave
+every one of those citations pointing at a name the index does not list, which
+is the dead link this task is about, moved rather than closed. A branch is
+untouched: its function and key are what every saved rule and every archived
+capture is keyed by.
+
+## What an event definition is, measured (Task 115, 2026-09-07)
+
+**255. An event definition returns no value, and the dispatch walk finds nothing
+in one.** The bundle holds **1,391 event definitions spelling 631 distinct
+names** -- a handler is written once per actor that answers to it. Measured
+across all of them:
+
+| | |
+| --- | ---: |
+| definitions | 1,391 |
+| distinct names | 631 |
+| returning a value of their own | **0** |
+| branches the dispatch walk takes | **0** |
+| branches it refuses | **0** |
+
+**Their parameter is an event code compared numerically** -- `5 == e` is a
+click -- and never a string, so there is no chain to find. **The 46 that a
+count of `return` in the text reports is 55 measured, and every one of them is
+inside a nested `runLater` callback**: that is the callback's value and not the
+handler's, and reading it as the handler's makes a function that only spawns and
+draws look like a rule. This is 112's warning about counting text, on a second
+subject.
+
+**They are walked anyway, and that is the point of the change.** The locator
+could not see one before -- they are object properties and `find_definitions`
+matches assignments -- so `find_property_definitions` is the second walk, and
+`dispatch_by_function` puts the handlers through the same scan as everything
+else. Today it finds nothing, and the build that gives a handler a string chain
+has it rendered without anybody noticing the gap first.
+
+**Only the handlers, of 7,663 property functions.** The rest are the engine's
+own, and four of them do dispatch on strings; see decision 252.
+
+## Where the corpus stops: a function that returns nothing (Task 117, 2026-09-08)
+
+**257. A function that computes no answer is not a rule, and the corpus stops
+there. That line is now a decision rather than an accident of what `scan`
+finds.** Measured 2026-09-08 on 1.21 (`47a60ba994e6`).
+
+| | distinct | in the corpus | left out |
+| --- | ---: | ---: | ---: |
+| `_customBlock_*` returning nothing | 66 | 14 | **52** |
+| `_event_*` | 463 | 0 | **463** |
+| `_customEvent_*` | 168 | 0 | **168** |
+| **total** | **697** | **14** | **683** |
+
+**The 14 are in because they hold a string chain, and that test has never been
+about whether a function returns anything.** `GrowImgInstREAL`, `ActionBlock`,
+`killmonsterQuest`, `DungAction`, `AFKcode`, `TaskProgress`, `ItemUsed`,
+`KilledMonsterType`, `performETCaction`, `AdjustImgInst`, `ColosseumAction`,
+`DoActionOnActor`, `OfficeboxOrders`, `givReward`. So "a rule returns a value"
+is a line the whole-function mode draws (decision 251) and the chain does not,
+and the corpus already holds side-effect code -- `GrowImgInstREAL` is also one
+of the 41 rules that carry what they draw, from
+`overrides/names/logic_kinds.toml`.
+
+**The reason is that nothing this project has can check a procedure.** The value
+check runs a rule against the game's own answer and needs a return; the
+changelog reports arithmetic that changed and a procedure has none. A rendered
+run of engine calls would be the only thing in the corpus that no check reaches,
+sitting under a heading that says these are the game's rules.
+
+### The three measurements that settle it, and not taste
+
+**The cross-link argument that carried the whole-function mode does not carry
+here.** Decision 251 turned on how many unrendered functions a rendered rule
+calls: **49 of 100, from 908 sites**, reached by 356 of the 1,578 rules of the
+time. For these it is **17 of the 683, from 39 sites**, reached by only **24 of
+the 1,678** --
+`CreateMonster` at 8 sites, `AddStatusToMonster` at 6, `DropSomething` and
+`giveEXP` at 5 each, and thirteen more at one or two. The dangling link this
+would repair barely exists.
+
+**The name is not the unit, so the volume is not the one a count of names
+gives.** 631 handler names are **1,391 definitions**: `_event_Updating` is
+written 37 times with 36 different bodies, `_event_Portal1` 144 times,
+`_event_OffscreenPortals` 109. Keying on the name would render one arbitrary
+body per name and drop 928 others silently. **They can be named, and this is the
+part worth not re-deriving**: each sits in a prototype object literal reachable
+by a walk --
+
+```js
+A["scripts.ActorEvents_198"] = Oq, Oq.__name__ = "scripts.ActorEvents_198",
+Oq.prototype = E(ua.prototype, { _event_Updating: function (e) { ... } })
+```
+
+-- and matching each handler's enclosing object against the `X.prototype =`
+assignment, then `X` against its own `__name__`, resolves **all 1,391 of 1,391
+across 212 classes with no collisions**. The honest unit is
+`scripts.ActorEvents_198._event_Updating` and the honest volume is **1,443
+documents and 9,147,826 characters of source -- 7.0 times the 1,298,372 the
+whole corpus is cut from**.
+
+**The output is not fit to publish, and that is a fact about the renderer.** All
+683 render without one failure in 189 seconds, to 5,908,816 characters and
+89,866 lines against the corpus's 906,771 and 12,001. But the simplifier was
+built for an expression and these are runs of statements:
+
+| | |
+| --- | ---: |
+| carrying the compiler's temporaries raw (`e = Engine.engine`, then `e.gameAttributes.X = ...`) | **498 of 683**, 9,821 lines |
+| printing an assignment inside a comparison -- `if null == g = 59:` | **271 lines across 40**, against 6 lines in 1 rule of the corpus today |
+| opening with `this.wrapper.enabled`, the behaviour's own on-switch | 462 of 683 |
+| rendering to nothing, the body being `{}` | 6, five of them blocks |
+
+### What would change the answer
+
+**A renderer that renders a statement.** The blocker is not the question of
+whether behaviour belongs on a page -- `LevelUp` reads well and says something
+true about the game -- it is that two thirds of the output states the minifier's
+plumbing as though it were the game's, and 40 functions state something that is
+not valid at all. Fix that and the question is worth putting again.
+
+**The event handlers and the `_customBlock_` procedures go together, and that
+holds under test.** Splitting them looks attractive -- the 52 blocks are
+uniquely named and called from the corpus, the 1,391 handlers are neither -- but
+`_event_KILL` is **211 rendered lines of drop logic that also calls
+`MonsterKill`**, not a forwarder to it. A split puts half of what happens on a
+kill in each document.
+
+**`_customBlock_GiveItem` is the case the table cannot express.** It is defined
+twice, once returning a value (13,649 characters) and once not (610). Returning
+a value is a property of a definition and not of a name.

@@ -10,12 +10,16 @@ bundle. One session-scoped fixture makes it once.
 
 from __future__ import annotations
 
+import json
 import shutil
 from collections.abc import Callable, Iterable, Mapping
+from functools import cache
 from pathlib import Path
 
 import pytest
 
+from idleonwikibot.core.extract.runner import MANIFEST
+from idleonwikibot.core.extract.sections import safe_filename
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
@@ -32,6 +36,60 @@ NOT_EXTRACTED = "{label} is not extracted in this checkout"
 
 #: The same, for what `export` writes rather than what `extract` writes.
 NOT_EXPORTED = "{label} has not been exported in this checkout"
+
+#: What a skip says when a build's directory is there and its contents are not.
+#: Worded as its own case rather than folded into :data:`NOT_EXTRACTED`, because
+#: the two are fixed by different commands: one build was never extracted here,
+#: the other was extracted and interrupted, and the second needs the directory
+#: cleared before the same command will do anything.
+HALF_EXTRACTED = "{label} is half-extracted in this checkout, missing {what}"
+
+#: What a skip says when the installed game itself could not be read. Its own
+#: wording because the two are fixed differently and used to share one: a
+#: worktree holding no sections skipped with "game bundle not available", which
+#: was untrue in both halves -- the bundle was there and the sections were what
+#: was missing -- and the run then reported ninety skips with nothing to act on.
+NO_BUNDLE = "the installed game could not be read"
+
+#: The build the real-corpus checks annotate against. Named here rather than in
+#: the fixture because :func:`pytest_terminal_summary` has to recognise its skip
+#: in order to say the corpus went unchecked.
+REAL_CORPUS = "1.20d"
+
+#: How many missing section names a skip lists before it stops. A half-extracted
+#: build is usually missing hundreds, and a reason that prints all of them
+#: buries the summary it is part of.
+NAMED_MISSING = 3
+
+
+@cache
+def _missing_sections(directory: Path) -> tuple[str, ...]:
+    """Sections the build's own manifest claims, and its directory lacks.
+
+    **The manifest is the marker, and it is written last.** `extract` writes it
+    after every pass has run (`extract.runner.extract_all`), so a directory
+    holding one has been through the whole pipeline, and a directory without one
+    was interrupted -- whatever else is in it. That is the difference an
+    `is_dir()` test cannot see, and the reason a half-extracted build used to
+    pass as present and then fail its tests as though the data were wrong.
+
+    Only the sections the manifest recorded as `extracted` are looked for. The
+    empty and failed ones have no file by design, and expecting them would
+    report every complete build as half a build.
+
+    Cached per directory: the manifest names 719 sections and every test that
+    asks for a build asks through here.
+    """
+    manifest = directory / MANIFEST
+    if not manifest.is_file():
+        return ()
+    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    return tuple(
+        str(section["name"])
+        for section in payload.get("sections", [])
+        if section.get("status") == "extracted"
+        and not (directory / f"{safe_filename(str(section['name']))}.json").is_file()
+    )
 
 
 @pytest.fixture(scope="session")
@@ -59,8 +117,23 @@ def extracted() -> Callable[[str], Version]:
     """
 
     def look_up(label: str, strict: bool = False) -> Version:
-        if not (SECTIONS_ROOT / label).is_dir():
+        directory = SECTIONS_ROOT / label
+        if not (directory / MANIFEST).is_file():
+            # Not `directory.is_dir()`: a directory that exists and is half
+            # written passes that, and the tests then run against data that is
+            # not there and fail as though the data were wrong -- the opposite
+            # of what this skip is for.
             pytest.skip(NOT_EXTRACTED.format(label=label))
+        missing = _missing_sections(directory)
+        if missing:
+            named = ", ".join(sorted(missing)[:NAMED_MISSING])
+            more = len(missing) - NAMED_MISSING
+            pytest.skip(
+                HALF_EXTRACTED.format(
+                    label=label,
+                    what=f"{named} and {more} more" if more > 0 else named,
+                )
+            )
         return Version(label, strict=strict)
 
     return look_up
@@ -84,39 +157,57 @@ def exported() -> Callable[[str], Path]:
 
 
 def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
-    """Name every build a test asked for and this checkout does not hold.
+    """Name every build a test asked for and this checkout does not hold, and
+    say outright when the real corpus was not one of the things checked.
 
     A skip count says how many checks did not happen; it does not say what would
     make them happen, and a bare run does not print the reasons at all. Without
     this, a checkout missing one capture quietly stops checking twenty-odd
     things and still reports success.
 
+    **The corpus line is separate because a passing run without it is not a
+    passing run**, and the count alone does not say so. Task 115 grew the corpus
+    by a hundred rules, took the engine-namespace residue from 22 to 28, and
+    shipped on a worktree run of ``3346 passed, 90 skipped`` -- the two checks
+    that would have caught it were among the ninety.
+
     Read off the skip reports rather than off a counter, because those are what
     ``-n auto`` brings back from the workers.
     """
     missing: dict[str, int] = {}
+    unread = 0
     for report in terminalreporter.stats.get("skipped", []):
         longrepr = getattr(report, "longrepr", None)
         if not isinstance(longrepr, tuple) or len(longrepr) != 3:
             continue
         reason = str(longrepr[2])
-        for wording in (NOT_EXTRACTED, NOT_EXPORTED):
-            tail = wording.partition("{label}")[2]
+        if NO_BUNDLE in reason:
+            unread += 1
+            continue
+        for wording in (NOT_EXTRACTED, NOT_EXPORTED, HALF_EXTRACTED):
+            # Up to the next placeholder, not to the end: a half-extracted skip
+            # names what it was missing, so the whole tail never matches.
+            tail = wording.partition("{label}")[2].partition("{")[0]
             if tail in reason:
                 label = reason.split(tail)[0].removeprefix("Skipped: ").strip()
                 missing[label] = missing.get(label, 0) + 1
-    if not missing:
-        return
     write = terminalreporter.write_line
-    write("")
-    write("builds a test names and this checkout does not hold:")
-    for label, count in sorted(missing.items()):
-        write(f"  {label:<8} {count} test(s) skipped")
-    write("  bring one in with:")
-    write(
-        "    python -m idleonwikibot extract --version <label> "
-        "--pak <that build's default.pak>"
-    )
+    if missing:
+        write("")
+        write("builds a test names and this checkout does not hold:")
+        for label, count in sorted(missing.items()):
+            write(f"  {label:<8} {count} test(s) skipped")
+        write("  bring one in with:")
+        write(
+            "    python -m idleonwikibot extract --version <label> "
+            "--pak <that build's default.pak>"
+        )
+    blind = missing.get(REAL_CORPUS, 0) + unread
+    if blind:
+        write("")
+        write(f"THE REAL CORPUS WAS NOT CHECKED: {blind} test(s) skipped for it.")
+        write("  This run says nothing about the corpus's size, its residue, or")
+        write("  whether a rule still reads as pseudocode. It is not a green run.")
 
 
 @pytest.fixture(scope="session")
@@ -149,10 +240,16 @@ def real_decipherer() -> Decipherer:
     broken import -- as "game not installed" and skip every test that depends on
     this fixture, silently, for the whole session.
     """
+    if not (SECTIONS_ROOT / REAL_CORPUS / MANIFEST).is_file():
+        # Which of the two is missing, decided before the parse rather than out
+        # of whatever the constructor raised. A fresh worktree lacks the
+        # sections and a machine without the game lacks the bundle; one command
+        # fixes each, and they are not the same command.
+        pytest.skip(NOT_EXTRACTED.format(label=REAL_CORPUS))
     try:
-        return Decipherer("1.20d")
+        return Decipherer(REAL_CORPUS)
     except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
-        pytest.skip("game bundle not available")
+        pytest.skip(NO_BUNDLE)
 
 
 def fake_overrides(

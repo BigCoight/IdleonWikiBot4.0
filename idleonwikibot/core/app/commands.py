@@ -57,7 +57,7 @@ class Kind(StrEnum):
 
 
 class Tier(StrEnum):
-    """What running a command costs at worst, which argparse cannot tell us."""
+    """What running a command costs at worst, which argparse cannot state."""
 
     #: Reads and prints. Runs on a click.
     READS = "reads"

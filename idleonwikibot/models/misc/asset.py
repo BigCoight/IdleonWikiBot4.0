@@ -71,7 +71,7 @@ class Asset(Model):
         #: cutting that same name in two, which is this project's derivation and
         #: not the game's data; ``preload`` is a flag in the packer's manifest,
         #: and it moves when the packing changes rather than when the game does;
-        #: ``named_by`` is how *we* arrived at a display name.
+        #: ``named_by`` is how *this project* arrived at a display name.
         #:
         #: The name and the kind stay, so a new asset still says what it is.
         hide = ("path", "preload", "named_by", "family", "index")

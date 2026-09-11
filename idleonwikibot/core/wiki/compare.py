@@ -1,4 +1,4 @@
-"""Compare the pages we write against a reference export of the same pages.
+"""Compare the pages this project writes against a reference export of the same.
 
 The reference is 3.0's ``exported/wikitext``, and the comparison has to be a
 count rather than an impression: how many pages are the same byte for byte, and
@@ -50,13 +50,14 @@ class Kind(StrEnum):
 
     #: Identical once the reference's lost commas and quotes are ignored.
     PUNCTUATION = "punctuation"
-    #: The reference holds a suffix of what we hold, having lost leading
+    #: The reference holds a suffix of what this project holds, having lost
+    #: leading
     #: characters. Its reader stripped a set of letters, not a prefix.
     TRUNCATION = "truncation"
     #: A parameter holding prose somebody wrote about the thing.
     PROSE = "prose"
-    #: The reference states ``Unknown`` where it has no value and we write
-    #: nothing. A field nobody has filled in, said two ways.
+    #: The reference states ``Unknown`` where it has no value and this project
+    #: writes nothing. A field nobody has filled in, said two ways.
     PLACEHOLDER = "placeholder"
     #: A parameter one side writes and the other leaves out.
     ABSENT = "absent parameter"
@@ -80,9 +81,9 @@ class Report:
 
     identical: list[str] = field(default_factory=list)
     differing: list[str] = field(default_factory=list)
-    #: Pages the reference has and we do not write.
+    #: Pages the reference has and this project does not write.
     missing: list[str] = field(default_factory=list)
-    #: Pages we write that the reference does not have.
+    #: Pages this project writes that the reference does not have.
     added: list[str] = field(default_factory=list)
     differences: list[Difference] = field(default_factory=list)
 

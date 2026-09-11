@@ -158,9 +158,9 @@ def runs(rows: tuple[MarkedRow, ...]) -> tuple[MarkedSpan, ...]:
     """The changed runs of a marked rule, as a reader would count them.
 
     This is where a repeat count comes from. *"9 times"* on
-    ``Sailing.BoatUpgCostQty`` used to be counted by the term matcher and
-    printed above a rule the reader could not check it against; counted here,
-    the number and the marks are one thing and cannot come apart.
+    ``Sailing.BoatUpgCostQty`` counted by the term matcher instead is printed
+    above a rule the reader cannot check it against; counted here, the number
+    and the marks are one thing and cannot come apart.
 
     Two rules, both of them undoing something the display did rather than
     something the game did:

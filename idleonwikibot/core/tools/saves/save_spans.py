@@ -25,9 +25,8 @@ conclusion; this supplies what they draw it from.
   "Tower something" would be naming the run after the container it is in.
 - **The row's name on a member.** A block as wide as the table the container is
   aligned to is that table's rows offset, and ``save.TowerInfo[27]`` is still not
-  "3D Printer" -- it is something *about* the 3D Printer. That is decision 22's
-  failure by the wrong-depth route, and this project has already made it once
-  with ``Holes[11]``.
+  "3D Printer" -- it is something *about* the 3D Printer. That is a name taken
+  at the wrong depth, and ``Holes[11]`` is the standing example of it.
 - **Silence about a run with nothing.** 77 of the 204 have no named function, no
   aligned table and no comparison, and they say so in the same shape as the rest.
 """

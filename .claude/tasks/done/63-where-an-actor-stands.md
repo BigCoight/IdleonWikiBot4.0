@@ -4,9 +4,35 @@
 against screenshots of the same three towns, it is wrong in two separate ways,
 and only one of them is a placement rule.
 
-**Everything below was measured on 1.20d against five screenshots of
-`GrasslandaTown`, `zDesertaTown` and `ySnowaTown`, supplied by the maintainer.
-Re-take it; do not trust it.**
+**Everything below was measured on 1.20d against five screenshots of three
+towns. Re-take it; do not trust it.**
+
+## The screenshots, which are now seven towns
+
+Supplied 2026-09-08 and committed at `.claude/screenshots/`, so a worktree has
+them. All **960 x 572**, one per world:
+
+| file | scene | id | town |
+| --- | --- | ---: | --- |
+| `w1-town.png` | `GrasslandaTown` | 0 | Blunder Hills |
+| `w2-town.png` | `zDesertaTown` | 50 | YumYum Grotto |
+| `w3-town.png` | `ySnowaTown` | 100 | Frostbite Towndra |
+| `w4-town.png` | `xSpaceaaTown` | 150 | Outer World Town |
+| `w5-town.png` | `wLavaaTown` | 200 | Magma Rivertown |
+| `w6-town.png` | `vSpiritaTown` | 250 | Spirit Village |
+| `w7-town.png` | `uAquaaTown` | 300 | Shimmerfin Grove |
+
+**The image is not all map.** Each carries the game window's title bar at the
+top and the HUD along the bottom -- neither is drawn by the scene, and a
+template search that includes them will match against furniture.
+
+**Four of the seven are new**, and the three the original measurement used are
+`w1` to `w3`. The fit that produced the placement rule was *"eleven points in
+four groups fitting eight constants"* and was called generous on that basis;
+these four towns are what settles it or overturns it. **Say the new counts.**
+
+**`uAquaaTown` moved in 1.21** -- `scene-137.mbs` went from 1,451 to 1,485
+bytes in that patch -- so measure it against a 1.21 render, not 1.20d.
 
 ## The placement rule, which is now known
 
@@ -117,9 +143,17 @@ exactly the kind of plausible wrong value decision 22 exists to stop.
 - **`sendToBack` and `setZIndex` change the draw order**, or a stated reason they
   cannot be honoured.
 - **`growTo` applied**, negative factors as flips.
-- **The five screenshots compared against the render, before and after**, with
+- **All seven screenshots compared against the render, before and after**, with
   the per-actor error in pixels. The number that matters is how many actors are
-  within a few pixels, and it goes in the report.
+  within a few pixels, and it goes in the report. **Four towns are evidence the
+  rule has not seen**; if it does not hold on them, that is the result.
+- **The scene renderer reaches the changelog.** `core/tools/scenes/map_diff.py`
+  and `map_picture.py` are built, tested and imported by nothing but their own
+  tests: there is no command and the changelog has four sections, none of them
+  scenes. **Wire it in once the per-actor error is small**, and not before -- a
+  picture captioned *this is what the place looks like now* is worse than no
+  picture when every actor sits seven pixels out. Say which section it becomes
+  and what a patch that changed no map prints.
 - The page says which of an actor's properties came from the file and which from
   `init`. They are different sources and the page already keeps that distinction
   for animations; keep it for the rest.

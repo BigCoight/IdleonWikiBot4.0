@@ -16,13 +16,16 @@ import pytest
 from idleonwikibot.core.extract.locate import find_definitions, parse
 from idleonwikibot.core.logic.annotate import Annotator
 from idleonwikibot.core.logic.dispatch import (
+    Branch,
     Dispatch,
     branches_of,
+    dispatch_by_function,
     find_branch,
     logic_functions,
+    returns_a_value,
     scan,
 )
-from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.logic.report import Decipherer, _wrap
 from idleonwikibot.core.logic.rewrite import Rewriter
 from idleonwikibot.core.logic.rewrite_base import plain_number
 from idleonwikibot.repos import overrides
@@ -163,6 +166,115 @@ class TestDispatch:
         assert branch.params == ("t", "i")
 
 
+class TestAFunctionWithNoChainIsOneRule:
+    """A function that dispatches on nothing is a rule, and it is all of it.
+
+    Most of the game's blocks have no chain in them: they take their arguments
+    and compute an answer. Before this they reached the corpus as nothing at
+    all, and a reader following `CritChance` out of a rendered rule landed on a
+    name with no page behind it.
+    """
+
+    def taken(self, js: bytes) -> list[str]:
+        tree = parse(js)
+        return sorted(
+            name for name, found in dispatch_by_function(tree, js).items() if found.taken
+        )
+
+    def one(self, js: bytes) -> Branch:
+        found = dispatch_by_function(parse(js), js)
+        assert len(found) == 1, sorted(found)
+        rules = next(iter(found.values())).taken
+        assert len(rules) == 1
+        return rules[0]
+
+    def test_the_rule_is_named_after_the_function(self) -> None:
+        rule = self.one(b"r._customBlock_Thing = function (e) { return e + 1; };")
+        assert (rule.function, rule.key) == ("Thing", "Thing")
+        assert rule.whole
+
+    def test_every_parameter_is_an_input(self) -> None:
+        # A branch drops the dispatch key, which was spent selecting it. Here
+        # nothing was spent, so dropping the first would leave the formula
+        # naming a value the header never declares.
+        rule = self.one(b"r._customBlock_T = function (e, t) { return e + t; };")
+        assert rule.params == ("e", "t")
+
+    def test_a_function_that_only_acts_is_not_a_rule(self) -> None:
+        assert self.taken(b"r._customBlock_Act = function (e) { spawn(e); };") == []
+
+    def test_a_bare_return_is_not_a_value(self) -> None:
+        # An early exit out of a run of side effects. Counting it makes every
+        # guarded procedure in the bundle look like a rule.
+        assert self.taken(
+            b"r._customBlock_Act = function (e) { if (e) return; spawn(e); };"
+        ) == []
+
+    def test_a_return_inside_a_callback_is_not_the_function_returning(self) -> None:
+        # This is the whole of what separates a rule from an event handler. The
+        # game's 631 event definitions return no value of their own, and every
+        # value-returning `return` in them is inside a `runLater` callback like
+        # this one. Reading those as the function's own makes 55 handlers that
+        # only draw and spawn look like rules.
+        assert self.taken(
+            b"r._customBlock_Later = function (e) {"
+            b" c.runLater(1, function (t) { return t * 2; }); };"
+        ) == []
+
+    def test_a_function_with_no_arguments_at_all_is_still_a_rule(self) -> None:
+        # A zero-argument function is a data section everywhere else in the
+        # pipeline, and `CritChance`, `PlayerHPmax` and fourteen others are
+        # marked blocks that read everything they need from the save.
+        rule = self.one(b"r._customBlock_CritChance = function () { return 5; };")
+        assert (rule.key, rule.params) == ("CritChance", ())
+
+    def test_a_function_the_game_does_not_mark_is_left_alone(self) -> None:
+        # The one place in this pipeline gated on the author's marker rather
+        # than on shape, because "the whole function" has no shape: every
+        # function in the bundle returns something, engine and minifier
+        # plumbing included.
+        assert self.taken(b"la.JadeHelper = function (e) { return e + 1; };") == []
+
+    def test_a_function_with_a_chain_is_not_also_taken_whole(self) -> None:
+        # Rendering both would put one body in the corpus twice, once under its
+        # keys and once under the function's name.
+        source = b'r._customBlock_D = function (e) { if ("A" == e) return 1; };'
+        rules = dispatch_by_function(parse(source), source)["D"].taken
+        assert [(r.key, r.whole) for r in rules] == [("A", False)]
+
+    def test_an_event_handler_is_walked_for_a_chain(self) -> None:
+        # The locator can see event handlers now, and they go through the same
+        # walk as everything else. On 1.21 not one of the 1,391 yields a branch
+        # -- they compare an event code, not a string -- so this pins the reach
+        # rather than a count: the build that gives one a string chain has it
+        # rendered without anyone noticing the gap first.
+        source = b'Qa.prototype = { _event_KILL: function (e) { if ("A" == e) return 1; } };'
+        rules = dispatch_by_function(parse(source), source)["_event_KILL"].taken
+        assert [r.key for r in rules] == ["A"]
+
+    def test_an_event_handler_is_never_taken_whole(self) -> None:
+        # A handler with no chain stays out. Taking the 631 of them whole is a
+        # separate document -- a list of engine calls -- and not this corpus.
+        source = b"Qa.prototype = { _event_KILL: function (e) { return e; } };"
+        assert dispatch_by_function(parse(source), source) == {}
+
+    def test_the_engine_s_own_property_functions_stay_out(self) -> None:
+        # 7,663 functions in the bundle are written as properties and only 1,391
+        # are the game's. `handleTouch`, `addEventListener` and `assemble` all
+        # dispatch on strings -- of touch phases and device events -- and would
+        # render as four rules of the runtime's own.
+        source = b'Ga.prototype = { handleTouch: function (e) { if ("end" == e) return 1; } };'
+        assert dispatch_by_function(parse(source), source) == {}
+
+
+def test_a_return_is_read_at_the_function_s_own_level_only() -> None:
+    source = b"r._customBlock_D = function (e) { return e; };"
+    definition = next(
+        d for d in find_definitions(parse(source)) if d.name == "_customBlock_D"
+    )
+    assert returns_a_value(definition.body)
+
+
 def scan_source(js: bytes) -> Dispatch:
     """Scan one ``_customBlock_D(e)`` body written out in full."""
     source = b"r._customBlock_D = function (e) {" + js + b"};"
@@ -262,13 +374,19 @@ class TestAGuardIsSettledAgainstTheKey:
             ("A", "guarded by save.On == 1")
         ]
 
-    def test_a_guard_that_assigns_before_it_tests_refuses_the_branch(self) -> None:
-        # The assignment runs before the branch does. Taking the branch out of
-        # the guard would drop it, and the rule would be quietly wrong rather
-        # than absent.
+    def test_a_guard_that_assigns_before_it_tests_keeps_the_assignment(self) -> None:
+        # The assignment runs before the branch does, so it is carried on the
+        # branch and rendered in front of the formula. **This test said the
+        # opposite until Task 112**: the branch was refused, on the same worry
+        # -- that taking it would drop the assignment and leave the rule quietly
+        # wrong. Refusing cost 33 branches in seven functions that then rendered
+        # nothing at all, `AFKgains`'s MINING and CHOPPIN among them, and a
+        # sequence's value is its last element either way. See
+        # `logic.dispatch._effects_and_test`.
         found = scan_source(b'if ((save.N = 0), 0 == e.indexOf("M")) { if ("Mx" == e) return 1; }')
-        assert found.taken == []
-        assert [r.key for r in found.refused] == ["Mx"]
+        assert [b.key for b in found.taken] == ["Mx"]
+        kept = found.taken[0].prelude
+        assert [one.text.decode() if one.text else "" for one in kept] == ["save.N = 0"]
 
     def test_a_branch_inside_a_loop_refuses(self) -> None:
         found = scan_source(b'for (i = 0; i < 3; i++) { if ("A" == e) return 1; }')
@@ -484,6 +602,86 @@ class TestAgainstTheRealBundle:
         result = real_decipherer.decipher("Summoning", "GrimoireUpgTotal")
         assert result.params == []
         assert "inputs:" not in result.render()
+
+
+class TestTheCorpusHoldsNothingThatComputesNothing:
+    """The boundary of what the corpus is, against the bundle itself.
+
+    697 functions in the game return no value of their own -- 66 marked blocks
+    and all 631 event definitions -- and 14 are in the corpus because they hold
+    a string chain, which is a separate test. The other 683 stay out: nothing
+    here can check a run of engine calls, because the value check needs a return
+    and the changelog reports arithmetic that changed.
+
+    These pin the property rather than the 683, so a new game build cannot fail
+    them by adding a handler.
+    """
+
+    pytestmark = pytest.mark.slow
+
+    def test_a_rule_taken_whole_always_returns_a_value(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        # Lifting the gate renders 5.9 million characters that no check reaches,
+        # under a heading saying these are the game's rules.
+        whole = [
+            (name, branch)
+            for name, branches in real_decipherer.functions.items()
+            for branch in branches
+            if branch.whole
+        ]
+        assert len(whole) > 50, "the whole-function mode found nothing to check"
+        assert [name for name, branch in whole if not returns_a_value(branch.body)] == []
+
+    def test_no_event_handler_is_in_the_corpus_whole(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        # The 631 handlers are the bulk of what stays out. One reaching the
+        # corpus whole means the marker gate moved, which is a decision and not
+        # a side effect of another change.
+        assert [
+            name
+            for name, branches in real_decipherer.functions.items()
+            if name.startswith(("_event_", "_customEvent_"))
+            and any(branch.whole for branch in branches)
+        ] == []
+
+
+class TestTheConsoleFold:
+    """`logic --function X --key Y` folds a long line; the file keeps the line.
+
+    Only this renderer. `Deciphered.formula` is unwrapped, `_rules.json` holds
+    that, and the markdown pages fold with `logic.layout.wrap` instead.
+    """
+
+    LONG = "save.Thing[0] * " * 12 + "1"
+
+    def test_an_indented_line_keeps_its_indent_on_the_first_piece(self) -> None:
+        # It did not. `line.split(" ")` gives an empty token per space of the
+        # indent and the accumulator drops every one, so the statement came back
+        # at column zero with its continuations indented -- reading as a line
+        # that had left its block. Invisible because the lines that fold are the
+        # long ones and nobody reads those in a terminal.
+        shown = _wrap(f"    {self.LONG}", 96).splitlines()
+        assert len(shown) > 1
+        assert shown[0].startswith("    save.Thing")
+        assert all(one.startswith("        *") for one in shown[1:])
+
+    def test_a_line_at_column_zero_folds_exactly_as_before(self) -> None:
+        shown = _wrap(self.LONG, 96).splitlines()
+        assert shown[0].startswith("save.Thing")
+        assert all(one.startswith("    *") for one in shown[1:])
+
+    def test_folding_rebuilds_the_line_word_for_word(self) -> None:
+        # The indent is the only thing added: what is between the words is what
+        # was there, at every depth of block.
+        for indent in ("", "    ", "        "):
+            line = f"{indent}{self.LONG}"
+            shown = _wrap(line, 96).splitlines()
+            assert " ".join(one.strip() for one in shown) == " ".join(line.split())
+
+    def test_a_line_that_fits_is_returned_untouched(self) -> None:
+        assert _wrap("    cache.DNSM.X = 1", 96) == "    cache.DNSM.X = 1"
 
 
 class TestInlining:

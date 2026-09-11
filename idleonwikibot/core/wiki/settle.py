@@ -1,4 +1,4 @@
-"""Which side is right where a reference page and ours simply disagree.
+"""Which side is right where a reference page and this project's disagree.
 
 :mod:`wiki.compare` names four reasons a line differs and refuses to classify
 the rest, because nothing in the two files can tell the last two apart: either
@@ -6,18 +6,19 @@ the game changed between the reference being written and now, or this project
 renders the value differently. **That answer is not in the two files. It is in
 the archive**, and this is the instrument that asks it.
 
-The rule is one sentence. *If a value differs between two builds we hold, the
-game moved it. If it is the same in every build we hold and different from the
-reference's, it is ours.* The first is proof; the second is the absence of it,
-and the two are reported as different kinds of answer rather than blended.
+The rule is one sentence. *If a value differs between two archived builds, the
+game moved it. If it is the same in every archived build and different from the
+reference's, it is this project's.* The first is proof; the second is the absence
+of it, and the two are reported as different kinds of answer rather than
+blended.
 
-**A reference older than our oldest capture limits what this can prove.** Where
-the reference predates the archive, a value the game changed before our first
-build looks exactly like a value we render differently -- our side never moves,
-because we were not watching yet. That verdict is therefore
-:data:`UNMOVED` and not "ours": it says the archive has no evidence, which is a
-different claim from ours being wrong, and the count of it is the honest size of
-what a person still has to judge.
+**A reference older than the oldest capture limits what this can prove.** Where
+the reference predates the archive, a value the game changed before the first
+archived build looks exactly like a value this project renders differently: this
+side never moves, because nothing was watching yet. That verdict is therefore
+:data:`UNMOVED` and not "this project's": it says the archive has no evidence,
+which is a different claim from this project being wrong, and the count of it is
+the honest size of what a person still has to judge.
 """
 
 from __future__ import annotations
@@ -40,11 +41,12 @@ PARAMETER = re.compile(r"^\|([A-Za-z0-9_]+) ?=(.*)$", re.DOTALL)
 #: and the reference is simply old.
 MOVED = "the game"
 
-#: The value is the same in every build we hold. The reference disagrees with
+#: The value is the same in every archived build. The reference disagrees with
 #: all of them, and the archive cannot say why.
 UNMOVED = "unmoved in the archive"
 
-#: The parameter is on no page of ours in any build, so there is nothing to
+#: The parameter is on no page of this project's in any build, so there is
+#: nothing to
 #: compare. Counted rather than dropped: a difference nobody can reach is not a
 #: difference anybody has settled.
 UNREACHED = "not on any build's page"
@@ -58,7 +60,7 @@ class Verdict:
     parameter: str
     reference: str
     verdict: str
-    #: Every value our own builds gave this parameter, oldest first, with
+    #: Every value the archived builds gave this parameter, oldest first, with
     #: repeats collapsed. Two or more of them is what :data:`MOVED` means.
     ours: tuple[str, ...] = ()
 

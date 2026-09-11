@@ -1,10 +1,9 @@
 """Arguments and error reporting that every command shares.
 
 Three data roots and one error format recur across sixteen commands. Declared
-once, they cannot drift. Before this module existed they had: ``--exported-root``
-carried three different help strings depending on which command declared it, and
-each of the twenty-odd handlers printed its own ``error:`` line and picked its own
-exit code by hand.
+once, they cannot drift: declared per command, ``--exported-root`` carries a
+different help string in each of them and each of the twenty-odd handlers prints
+its own ``error:`` line and picks its own exit code by hand.
 
 The roots are *defaults*, not constants the code reaches for. A handler is always
 given ``args.sections_root``, never ``SECTIONS_ROOT``, so a run pointed at another

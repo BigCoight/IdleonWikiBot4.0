@@ -72,3 +72,22 @@ sitting in a task brief instead of in the document that goes to the developer.
 - **The report's build is the build it read**, or is said to be a pinned one on
   purpose.
 - Tests, `ruff`, `mypy --strict` clean; test count has not fallen.
+
+
+---
+
+## Two more, from Task 105
+
+105 settled 681 marks and recorded two as unsayable **for a reason that is not
+*the save has it*** — they are numbers sitting in the row, and nothing says
+which column. The residue is kept at
+`.claude/tasks/done/two-columns-nobody-has-identified.md`.
+
+**`GuildBonuses`, the small-guild bonus.** The sentence is *"+}% GP earned if
+your guild has ] members or less"*, and the row holds the number — but which
+column is the member threshold is not written anywhere.
+
+These are the same shape as the two above: a question the report cannot derive,
+because the answer is not in the bundle. **Whatever home this task builds should
+hold all four**, and the count in question 3's opening line should not pretend
+they are column questions it can generate.

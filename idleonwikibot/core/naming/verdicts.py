@@ -164,7 +164,7 @@ class Route:
 #: rather than "they are different functions" because two routes reading the
 #: same evidence agree whatever their code looks like.
 #:
-#: ``write`` against ``idleon-efficiency`` is the pair Task 24 checked: 3.0
+#: ``write`` against ``idleon-efficiency`` is the pair checked: 3.0
 #: never named a save index, so nothing this project holds shares an origin with
 #: that project's atlas. **A new route is not independent of anything until it
 #: is checked and added here**, so it can corroborate nothing by arriving.

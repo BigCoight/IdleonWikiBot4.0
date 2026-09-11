@@ -17,10 +17,10 @@ NOTHING = "Nothing"
 class MapRepo(Repository[Map]):
     """Every map slot, keyed by internal name, with what each table adds.
 
-    Three repositories used to publish a third of a map each -- the names, the
-    portal costs, the scene tables -- and all three keyed by the map's position,
-    so a reader wanting one map opened three files and joined them by an index
-    none of the files explained. This is that join, done once.
+    Three tables hold a third of a map each -- the names, the portal costs, the
+    scene tables -- all keyed by the map's position, so published apart a reader
+    wanting one map opens three files and joins them by an index none of them
+    explains. This is that join, done once.
 
     **The index is the map, and that is established rather than assumed.** The
     game's own code reads ``MapAFKtarget.indexOf(<monster>)`` straight into

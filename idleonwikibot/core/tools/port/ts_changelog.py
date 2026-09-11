@@ -1,9 +1,9 @@
-"""What our TypeScript export says that the 3.0 fork's did not, and the reverse.
+"""What this TypeScript export says that the 3.0 fork's does not, and the reverse.
 
 The export has one real reader outside this project, and it vendors the fork's
 generated `model/`, `enum/` and `data/` verbatim. So this answers the question a
 count of repositories cannot: not *which repositories exist*, but **whether the
-shape we hand that reader is the shape they had**.
+shape handed to that reader is the shape it had**.
 
 The page has two halves and they answer different questions. `ts_declarations`
 reads what each side declares -- interfaces, enums, row counts -- and finds a
@@ -22,7 +22,7 @@ page rather than left to whoever ran the command.
 
 **A difference here has two possible causes and this cannot tell them apart.**
 The fork's export was produced from a different build of the game, so a value
-that differs may be one we changed or one the game changed. What the page says
+that differs may be one this project changed or one the game changed. What the page says
 is *what* changed between the two outputs, which is what somebody migrating a
 consumer needs either way; `overrides/names/export_differences.toml` is where a
 person states which of the two it was.
@@ -92,7 +92,8 @@ def render(
 
 
 def _only_theirs(ours: Side, theirs: Side) -> list[str]:
-    """Every repository they emit and we do not, and what became of it.
+    """Every repository the fork emits and this project does not, and what
+    became of it.
 
     Read out of `overrides/names/port_map.toml`, which is the same triage
     `still-to-port.md` renders and is verified on every run of it: a rename
@@ -250,7 +251,7 @@ def _values_changed(verdicts: dict[str, Verdict]) -> list[str]:
 
 
 def _values_gone(verdicts: dict[str, Verdict]) -> list[str]:
-    """Every field of theirs our rows carry under no name at all."""
+    """Every field of theirs this project's rows carry under no name at all."""
     rows = [
         (name, one) for name, verdict in sorted(verdicts.items()) for one in verdict.gone
     ]
@@ -270,7 +271,7 @@ def _values_gone(verdicts: dict[str, Verdict]) -> list[str]:
 
 
 def _values_renamed(verdicts: dict[str, Verdict]) -> list[str]:
-    """Fields whose values reappear on our side under another name."""
+    """Fields whose values reappear on this project's side under another name."""
     rows = [
         (name, was, now, kind)
         for name, verdict in sorted(verdicts.items())

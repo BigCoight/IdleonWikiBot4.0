@@ -39,12 +39,12 @@ to corroborates by a route that owes the bundle nothing, and one shorter refutes
 the tail outright, which is why a slot past the end of the save is left unnamed
 however clearly the table names its row.
 
-**Decision 76 still binds.** It refuses a name taken because the names match, and
-nothing here reads a name to find a pairing: ``save.AnvilPA`` is aligned to
-``AnvilProductionInfo`` and ``save.UpgVault`` to ``UpgradeVault`` on the index
-expression alone. ``save.Research[1]`` against ``Research[1]`` -- 76's own
-failure -- is refused before it reaches this module, because a literal index is
-evidence of nothing.
+**A shared name is still not evidence.** Nothing here reads a name to find a
+pairing: ``save.AnvilPA`` is aligned to ``AnvilProductionInfo`` and
+``save.UpgVault`` to ``UpgradeVault`` on the index expression alone.
+``save.Research[1]`` against ``Research[1]`` -- the shipped namesake -- is
+refused before it reaches this module, because a literal index is evidence of
+nothing.
 """
 
 from __future__ import annotations
@@ -202,10 +202,11 @@ def _length_said(container: str, held: int, rows: int) -> str:
     """What a save's length is worth against a table, said so a reader can weigh it.
 
     **A length that merely clears the table corroborates almost nothing**, and
-    saying "long enough" of both cases hid that: `AchieveReg` holds exactly the
-    420 the table has, while `TowerInfo` holds 93 against 27 rows and would have
-    cleared any table under 93. Both used to read the same in the review queue,
-    and the second is a refutation test that never fires rather than support.
+    saying "long enough" of both cases hides that: `AchieveReg` holds exactly the
+    420 the table has, while `TowerInfo` holds 93 against 27 rows and clears any
+    table under 93. Said the same way the two are indistinguishable in a review
+    queue, and the second is a refutation test that never fires rather than
+    support.
     """
     if held == rows:
         return (

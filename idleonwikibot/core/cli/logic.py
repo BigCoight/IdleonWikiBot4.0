@@ -22,8 +22,8 @@ label *is* how the bundle is chosen -- ``--version 1.19`` reads
 What survives is the reporting: which bundle was read is printed before anything
 is written, every time. And a label the archive does not hold still falls back to
 the installed build, so that path prints an unmissable block rather than a line
-(:func:`core.cli.resolve.warn`) -- a fallback nobody notices would put us back
-where we started.
+(:func:`core.cli.resolve.warn`) -- a fallback nobody notices is a report about a
+build nobody asked for.
 
 **``--with-proposals`` is opt-in and marks every name it shows.** Default
 output -- printed or ``--markdown`` -- is unchanged; asking for it shows

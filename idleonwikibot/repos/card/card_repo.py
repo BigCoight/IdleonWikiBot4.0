@@ -16,10 +16,13 @@ class CardRepo(Repository[Card]):
     set A -- so the sets are flattened and the id kept as the key.
 
     **A card's name is not worked out here.** It was, and the rule reached only
-    the readers that thought to ask this repository -- the item export got it,
-    684 rows elsewhere printed `DONTFILL`. `DisplayNameRepo` holds it now, along
-    with every other name, and this repository takes its own from there like any
-    other. The rule did not change: a card is named after what it depicts, and
+    the readers that thought to ask this repository: the item export through
+    `SpecificItemRepo`, the card export, and `AssetRepo`'s family route, which
+    reaches a card through `2CardsA7.png`. Everything else printed `DONTFILL`
+    -- 684 rows of it. `DisplayNameRepo` holds the rule now, along with every
+    other name, and this repository takes its own from there like any other.
+
+    The rule itself did not change: a card is named after what it depicts, and
     which namespace that subject is in comes from the game's own `Type`.
     """
 

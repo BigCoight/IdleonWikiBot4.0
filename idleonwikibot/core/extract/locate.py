@@ -6,11 +6,21 @@ heuristic end pattern, switched on which build this is. A registry of ~180
 such entries is edited by hand, produces an empty string when a name changes,
 and needs the bundle run through prettier first so the patterns match.
 
-Here we parse the bundle once with tree-sitter and walk the tree for assignments of
-the shape ``<anything>.Name = function () { ... }``. Formatting is irrelevant, brace
+Here the bundle is parsed once with tree-sitter and the tree walked for
+assignments of the shape ``<anything>.Name = function () { ... }``. Formatting is irrelevant, brace
 matching is the parser's problem, and the result is a complete inventory rather than
 only the sections someone remembered to register -- which is what makes the
 version-to-version "what appeared this patch" report possible.
+
+**A function the bundle writes as an object property is a different shape and
+:func:`find_definitions` does not see one.** The game's event handlers are all
+written that way -- ``_event_KILL: function (e, i, s) { ... }`` -- so there are
+7,663 functions in the bundle that the assignment walk is blind to, 1,391 of
+them events. :func:`find_property_definitions` is the second walk that finds
+them, and it is deliberately not folded into the first: a data section is
+recognised by taking no arguments, and 334 of those event handlers take none, so
+one combined inventory would hand section extraction thousands of new candidates
+that hold no data at all.
 """
 
 from __future__ import annotations
@@ -113,6 +123,56 @@ def _as_definition(node: Node) -> Definition | None:
     )
 
 
+def find_property_definitions(tree: Tree) -> list[Definition]:
+    """Every ``name: function (...) { body }`` the bundle writes as a property.
+
+    The other half of the inventory. The game's event handlers reach the bundle
+    this way and :func:`find_definitions` cannot see one of them, so anything
+    asking what the bundle defines has to ask both.
+
+    A property has no owner expression to read, so :attr:`Definition.owner` is
+    empty rather than guessed -- the object literal it sits in is the actor's
+    behaviour table, which is not a module alias and would not resolve as one.
+
+    Returns:
+        Every such definition, in source order. Names repeat: one handler is
+        written once per actor that answers to it, and 1,391 definitions on 1.21
+        spell 631 distinct names.
+    """
+    found: list[Definition] = []
+    stack: list[Node] = [tree.root_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "pair":
+            definition = _as_property_definition(node)
+            if definition is not None:
+                found.append(definition)
+        stack.extend(node.children)
+    found.sort(key=lambda definition: definition.offset)
+    return found
+
+
+def _as_property_definition(node: Node) -> Definition | None:
+    key = node.child_by_field_name("key")
+    value = node.child_by_field_name("value")
+    if key is None or value is None:
+        return None
+    if value.type not in {"function_expression", "arrow_function"}:
+        return None
+    body = value.child_by_field_name("body")
+    if body is None or body.type != "statement_block":
+        return None
+    return Definition(
+        # A property key is written bare, quoted or single-quoted, and the three
+        # spellings name the same handler.
+        name=_node_text(key).strip("\"'"),
+        owner="",
+        body=body,
+        parameters=_parameter_names(value),
+        offset=node.start_byte,
+    )
+
+
 def find_module_aliases(tree: Tree) -> dict[str, str]:
     """Map each minified module object back to its Stencyl script name.
 
@@ -160,8 +220,8 @@ def find_module_constants(tree: Tree) -> dict[str, dict[str, Node]]:
 
     Returns:
         Owner alias, to constant name, to the unevaluated value node. Evaluation is
-        left to the caller so that a constant we cannot evaluate only breaks the
-        sections that actually use it.
+        left to the caller so that a constant nothing here can evaluate only
+        breaks the sections that actually use it.
     """
     constants: dict[str, dict[str, Node]] = {}
     stack: list[Node] = [tree.root_node]

@@ -72,6 +72,21 @@ def rule_section(
     """One rule, as a markdown section."""
     lines = [f"### {item.key}", ""]
 
+    # A whole-function rule repeats its page's own name as its heading, which
+    # on its own reads like a rule that happens to share the name. Saying which
+    # it is costs a line and stops a reader looking for the other rules.
+    if item.whole:
+        lines += [
+            "**The whole function.** It dispatches on no key, so all of it is "
+            "one rule and every argument is an input.",
+            "",
+        ]
+
+    # Said before the formula, not after it. A reader who is told at the end
+    # that they were reading a tween curve has already read it as a bonus.
+    if item.draws:
+        lines += [f"**Presentation:** {item.draws}, rather than a game rule.", ""]
+
     # The formula reads parameters (`t`, `i`) the rewriter's stripped-away function
     # wrapper declared; naming them here is what stops a reader hunting for where
     # `t` was set inside the body, where it never was.
@@ -134,7 +149,8 @@ def function_page(
     lines = [
         f"# {function}",
         "",
-        f"{len(rules)} rules, rewritten from the game bundle.",
+        f"{len(rules)} rule{'' if len(rules) == 1 else 's'}, rewritten from "
+        "the game bundle.",
         "",
         "[← index](README.md)",
         "",
@@ -163,8 +179,9 @@ def index_page(
         "",
         f"Rewritten from the game bundle, version **{version}**.",
         "",
-        "The game keeps its rules in large functions that dispatch on a string.",
-        "Each of those is a page here, and each named rule inside it a section.",
+        "The game keeps its rules in large functions. Most of those dispatch on a",
+        "string, and each named rule inside one is a section here; the rest compute",
+        "one answer, and the rule is the whole function, named after it.",
         "",
         "These are a faithful rewrite, not an evaluation: nothing is computed or",
         "guessed, and anything that could not be simplified is shown as it was.",
@@ -201,12 +218,11 @@ def write_all(
     default, so what lands in the export stays readable as text; see
     :func:`painted`.
 
-    The decipherer is required rather than defaulted. It used to fall back to
-    ``Decipherer(version)``, which reads whatever Steam has installed -- so a
-    caller naming an old version got the *new* build's rules written under the
-    old name, silently. Making it an argument means the bundle is always a
-    caller's decision, which is a structural fix rather than a check that has to
-    be remembered.
+    The decipherer is required rather than defaulted. Falling back to
+    ``Decipherer(version)`` reads whatever Steam has installed, so a caller
+    naming an old version gets the *new* build's rules written under the old
+    name, silently. As an argument the bundle is always a caller's decision,
+    which is structural rather than a check that has to be remembered.
 
     Returns:
         The paths written.

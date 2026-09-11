@@ -42,7 +42,8 @@ SCALARS: dict[Any, str] = {
 
 #: The `GameText` class, shipped with every export. It carries the rule that
 #: turns the game's text into readable text, so a consumer derives the readable
-#: form the same way we do rather than being handed two strings that can drift.
+#: form the same way this project does rather than being handed two strings
+#: that can drift.
 #:
 #: It extends `String`, so `${text}`, `text.split(...)` and `text.length` all
 #: work on the readable form. **`text === "..."` does not**, because the value

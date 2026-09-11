@@ -61,17 +61,15 @@ def _default_version(archive: Archive, artefact: Artefact) -> ArchivedVersion:
     """The newest **build** that actually holds this artefact.
 
     Build order, not capture order, and the difference is not academic: 48
-    builds were recovered from Steam and re-captured in one afternoon, so the
-    register now runs ``1.20b, 1.20, 1.20a, 1.19b ... 1.00`` and the last row of
-    it is the *oldest* build. This read ``reversed(archive.entries())`` and
-    therefore defaulted both browsers to **1.00** while the picker beside them
-    listed 1.20b first.
+    builds recovered from Steam and re-captured in one afternoon put the
+    register in the order ``1.20b, 1.20, 1.20a, 1.19b ... 1.00``, whose last row
+    is the *oldest* build. Reading ``reversed(archive.entries())`` therefore
+    defaults a browser to **1.00** while the picker beside it lists 1.20b first.
 
-    The archive already knew better -- ``in_build_order`` exists for exactly
-    this and the changelog uses it -- and the app's browsers were missed when it
-    landed. Rule 4 makes it this task's: a bare command means the newest
-    capture, so a page that means the oldest by the same word is the app and the
-    CLI disagreeing about which build you are looking at.
+    A bare command means the newest capture, so a page that means the oldest by
+    the same word is the app and the CLI disagreeing about which build is on
+    screen. ``in_build_order`` is the archive's answer to this and is what the
+    changelog reads.
 
     Raises:
         MissingArtefact: If nothing in the archive holds it.
@@ -89,15 +87,14 @@ def _default_version(archive: Archive, artefact: Artefact) -> ArchivedVersion:
 def picker_versions(archive: Archive) -> list[VersionEntry]:
     """Every capture, newest **build** first, for a version picker.
 
-    **Capture order is not build order**, and every picker in this app was
-    showing capture order: 48 builds were recovered from Steam and re-captured
-    in one afternoon, so the register runs ``1.20b, 1.20, 1.20a ... 1.00`` and
-    the two newest builds appended after the sweep sit at the *bottom* of the
-    list, under ``1.00``.
+    **Capture order is not build order.** 48 builds recovered from Steam and
+    re-captured in one afternoon put the register in the order ``1.20b, 1.20,
+    1.20a ... 1.00``, so a picker showing capture order puts the two newest
+    builds at the *bottom* of the list, under ``1.00``.
 
     One function rather than four call sites, because four answers to *what
-    order are the versions in* is how the app came to disagree with itself: the
-    default version was fixed to build order and the picker beside it was not.
+    order are the versions in* is how the app comes to disagree with itself:
+    a default version fixed to build order and a picker beside it that is not.
     Every list of captures the app shows a person comes through here, and
     nothing under ``core/app/`` calls :meth:`Archive.entries` -- a count taken
     off this list is the same count.
@@ -198,7 +195,7 @@ class AssetPreview:
     """One redrawn asset, and what can honestly be shown for it.
 
     **Only an IMAGE gets a side-by-side of itself.** Eleven of one patch's
-    thirty redrawn assets were not pictures -- six font metric files and five
+    thirty redrawn assets are not pictures -- six font metric files and five
     ``.mbs`` tables -- and an ``<img>`` for one of those renders as a broken
     slot that loses the news. Each kind has an answer this project already
     holds:
@@ -307,10 +304,9 @@ def image_cache() -> ImageCache:
     """The unpacked-image cache the app reads and fills.
 
     One accessor rather than an ``ImageCache()`` at each call site, so a test has
-    a single thing to point somewhere harmless. It is not hypothetical: before
-    this existed, a test that added a blob to a temporary archive seeded the
-    project's real cache with it, because the cache defaults to the project root
-    while the archive did not.
+    a single thing to point somewhere harmless. Without it, a test that adds a
+    blob to a temporary archive seeds the project's real cache with it, because
+    the cache defaults to the project root while the archive does not.
     """
     return ImageCache()
 
@@ -415,8 +411,8 @@ def _font_preview(
     """A font's metrics, shown as the glyphs they measure.
 
     **Whether the two moved together is the news.** On one patch three of the
-    six changed fonts were redrawn and three were only respaced, and both used
-    to render as the same broken image slot.
+    six changed fonts are redrawn and three only respaced, and an ``<img>`` of
+    the metrics file renders both as the same broken slot.
     """
     companion = str(Path(change.id).with_suffix(".png")).replace("\\", "/")
     old_hash = old_rows.get(companion, {}).get("hash")
@@ -826,8 +822,8 @@ class KindSwatch:
 def colour_key() -> list[KindSwatch]:
     """Every kind a rule is drawn in, in the enum's own order.
 
-    There are seventeen and the page had no key at all, so three colour
-    systems shared it and nothing said which was which.
+    There are seventeen, and without a key three colour systems share the page
+    with nothing saying which is which.
 
     Raises:
         KeyError: If :class:`Kind` has gained a member :data:`KIND_WORDS` does
@@ -848,9 +844,8 @@ def colour_key() -> list[KindSwatch]:
 def marked_rule_html(rows: tuple[MarkedRow, ...], where: Destination | None) -> str:
     """One changed rule, marked *and* drawn in its kinds, as a `<pre>` body.
 
-    The changelog is where a rule is read most and it was the one surface
-    drawing them as plain text, so the diff stripe carried the only colour on
-    the page.
+    The changelog is where a rule is read most, and drawn there as plain text
+    the diff stripe is the only colour on the page.
 
     **The line is classified whole and then cut at the marks**, never the other
     way round: a mark covers a slice and does not respect a token -- half of

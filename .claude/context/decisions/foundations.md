@@ -1977,3 +1977,278 @@ says the filter was nearest and not an interpolating one.
 scale is a function both call rather than a step inside one. One command writes
 both trees, and a reader opening `images/` should not have to know which folder
 is the exception.
+
+## Derivation is a pure function, and nothing in the project said so
+
+**Re-deriving one bundle twice gives the same four artefacts, and there is now a
+standing test that says it.** Task 88 made every surface re-derive on demand and
+all of it rested on this; nothing stated it, so the same class of defect was
+found twice in two different passes -- once in the GIFs, traced to an unseeded
+`randrange`, and once in rule rendering -- and treated both times as belonging to
+the pass. Measured on 1.20d across ten hash seeds: `manifest.json`,
+`assets.json` and `data.json` are the same bytes at every seed and always were;
+`rules.json` came out two ways, five seeds each, differing in **exactly one rule
+of 1,497**.
+
+**A determinism test has to derive in two processes.** Python seeds its string
+hashing once per process, so the order a set yields is fixed for the life of one
+and differs between them -- which means two derivations inside a single pytest
+process agree whether the code is a function or not. Written the obvious way, the
+test that exists to catch this is green against it.
+
+**The order a set yields is not an order, and a pass choosing a best candidate
+breaks its ties on the candidate itself.** `logic/values.py:_candidates` collects
+every complete operand at every level and answers with a set, which is right --
+the same operand is reached many ways over and that is where it is collapsed.
+`_next_value` then scanned it keeping `saved > best`, so two equally-worthwhile
+values were separated by nothing but how their text happened to hash.
+`DungAction.SwitchActivated` holds two of exactly that shape, and `_value` and
+`_value2` swapped between runs. The archive stores deciphered logic as text, so a
+comparison reports that as the game having changed it -- the distortion
+re-derivation exists to remove, arriving from inside re-derivation.
+
+**The suspect both findings named was not the cause and is not a defect.**
+`simplify_hoists._repeated_reads` ends `sorted(found, key=len, reverse=True)`,
+which is not a total order. Its input is a list built from a dict built from a
+list, Python's sort is stable, and the whole chain is a function of the rendered
+text: ten seeds, one answer. Making that sort total would change which of two
+equal-length reads is hoisted first and move rendered text with nothing measured
+saying it is wrong, so it is left exactly as it is.
+
+## A cache entry appears whole or not at all
+
+**A run builds into a sibling of the entry and takes the entry's name by
+rename.** `generated/cache/rederived/<hash>.building-<pid>-<n>` becomes `<hash>`
+once it is complete and stamped; whatever is at the name is renamed aside first
+and removed afterwards, a file at a time. Two runs building one capture is the
+ordinary case and not a rare one -- the app's run lock is the app's alone, and a
+`changelog` typed in a terminal neither takes it nor is seen by it -- and built
+in place the entry is whichever file each run wrote last, which `complete` and
+`stale` both pass and nothing detects.
+
+**A lock is the worse fix and was not taken.** The second run would wait five
+minutes or refuse, and refusing is what the page offering the comparison exists
+not to do. A rename costs nothing at 124 MB, every run's work is whole whether or
+not it ends up at the name, and the loser's build is removed rather than mixed
+into the winner's.
+
+**Removing what is there before the rename is the tempting wrong answer.**
+`remove_entry` walks 124 MB one file at a time, and for the whole of that the
+name holds nothing -- so a reader arriving during it is told the build is not
+cached and starts its own 145 seconds, which is the wait the cache exists to
+remove.
+
+**Neither rename can be made atomic with the question in front of it**, so the
+swap retries for three seconds. Two things make it lose and both were seen:
+another run taking the name in the same instant, and -- on Windows, where a
+directory holding an open file cannot be renamed -- a reader part way through the
+entry being replaced. A build that cannot take the name after that says so and
+stays where it is, whole, under its own name.
+
+**An entry is named by a bundle's short hash, and nothing else in that tree is.**
+Twelve hex characters hold no dot, so a directory whose name has one belongs to a
+run rather than to the cache, and nothing serves, counts or prunes it. Nothing
+reclaims one either: the pid in the name may belong to a run still going and pids
+are reused, so `archive rederived` lists what is left and removing it is a
+person's call.
+
+## Which template a published number takes is a property of its field
+
+The wiki has two number templates and they cover each other exactly.
+`{{Numdisplay}}` writes `3 E35` with the full figure in a tooltip;
+`{{Chancedisplay}}` writes `1 in 500 M` where the other writes `2 E-9`, and takes
+the notation the other refuses. Neither is right everywhere.
+
+**A rule that reads the value cannot choose between them.** A `0.5` meaning half
+a level published through `Chancedisplay` reads `1 in 2`, and a quantity there
+reads `1 in` its own reciprocal. Both are wrong and both look like answers. So
+the choice is looked up by field, in `overrides/wiki/number_templates.toml`, and
+the value is never inspected to make it.
+
+**A field name is not enough on its own either, and that is measured.**
+`ArtifactRepo`'s `Base find chance` runs to 1,500,000,000 and `DiscoveryRepo`'s
+`Chance` to 60,000,000; neither is a probability, and a rule reading the word
+*chance* would publish `1 in 6.7 E-10`. An entry names the repository as well,
+and a field of the same name on another page is a separate entry.
+
+**A field nobody has written down is published exactly as it is.** The
+alternative is a default that guesses, and a guess here is a wrong number on a
+public page rather than an error somebody can see. `plain` is written down all
+the same, for a field that looks like it wants a template and must not have one:
+the entry is where the reason lives.
+
+**The list is as long as it has to be and no longer.** Over every consecutive
+pair of the 52 captures, 50,693 numbers reach a changelog page under 825
+(repository, field) pairs, and 140 of those ever reach 1,000 -- which is where
+`Numdisplay` starts abbreviating. Below a thousand it writes the digits, so a
+field that never gets there renders the same wrapped or not.
+
+## Three significant figures can publish a change as no change
+
+`Module:NumberFormater` keeps three significant figures and rounds up, so
+261,725 and 261,410 both come out `262 K` and 10,000 and 9,999 are both `10 K`.
+On a changelog line that is a field which changed, published as a line saying it
+did not -- and the tooltip carrying both exact figures does not fix it, because
+the visible text says nothing happened.
+
+Measured over every pair: **50 of 1,548 changed numeric lines**, and every one is
+a price or a level -- 32 sell prices, 17 recipe sell prices, one `Max level`.
+All three are written plainly for that reason, which is the answer task 108
+reached for the arcade shop from the other direction: right for a bonus you read
+past, wrong for a price you save up for.
+
+**The check is the template's own arithmetic, in Python.** `wiki.numbers.readable`
+reproduces it and was verified against `{{Numdisplay}}` itself over 100 values
+from 1e3 to 1e24: the two group values identically. Only whether two values group
+together carries any meaning -- the strings it returns are not the wiki's text.
+
+## A negative exponent is the one thing a number template refuses outright
+
+Re-measured after task 108 rewrote `Module:NumberFormater` from the game's own
+display code, `{{Numdisplay}}` no longer destroys small numbers: `0.001` renders
+`0.001` and `0.000000002` renders `2 E-9`. What it will not take is scientific
+notation with a negative exponent, or a negative mantissa with any exponent --
+`2e-09` and `-2e33` both produce `<BAD NUMBER>` **and file the page under
+`Category:Error Template NumberFormater`**. It shows no message, so a page that
+hits it looks fine to whoever published it.
+
+**So a value is handed to a template written out in full, whatever its
+magnitude.** `wiki.values.reading` falls back to `2x10^33` at both ends of the
+scale, which is this project's own notation and no template parses; it is read
+back and written positionally at the point of wrapping. That makes the refusal
+unreachable by construction rather than by a range check that the next patch
+walks past.
+
+## A section stored the other way up has purposes where another has columns
+
+An ordinary section is a list of rows and a row is a list of columns, so column
+12 says the same thing on every row. Four -- `NinjaInfo`, `Research`, `Spelunky`
+and `EmperorBon` -- are a list of **purposes**, and each purpose is a whole table
+of sentences: `NinjaInfo[38]` is 35 summoning bonuses and `NinjaInfo[38][0]` is
+one of their descriptions. "Column 33" is not a column of anything.
+
+**The section says which way up it is and the reading follows.**
+`transposed = true` on the block, and a reading writes `index` where an upright
+one writes `column`. `covers` is then counted inside that one purpose, so the
+checked-not-asserted property holds unchanged: a patch that adds rows carrying
+the mark moves the number and the reading is refused.
+
+**A mark in a transposed section can never be said from its own row, and that is
+structural.** In an upright section a `}` can be a number sitting three columns
+along, which is what `presentation` means. A transposed row *is* the sentence:
+there is no row of numbers beside it to point at. So all 151 marks across the
+four are `unsayable`, and an entry claiming otherwise would be reading a number
+out of a string.
+
+**Fourteen of the twenty purposes carrying a mark are identified by nothing.** No
+rule in the rendered logic reads them and `overrides/names/section_indexes/` does
+not name them, so their entries say that and no more. Guessing from the shape of
+the contents is what the naming file exists to keep out.
+
+## A question nobody can derive still belongs in the document that asks it
+
+Every question in the developer report is derived by sweeping the models and the
+bundle, which is why the file says *do not hand-edit* and why it can be re-taken
+on any build. That is the right design.
+
+But some findings are not about a column of a table and not about a slot of a
+save, and nothing in the bundle holds the answer -- what `Qindicator6.png` means
+is a picture's meaning. No sweep can raise those, so they sat in task briefs,
+where nobody sends them.
+
+**They are written by hand in `overrides/tables/written_questions.toml`, and a
+regeneration keeps them.** One section of their own at the end of the report,
+headed as hand-written, so a reader can tell which questions the code found and
+which a person added. **Every entry says why it cannot be derived**, and is
+refused without it: otherwise the file becomes where a derivable question goes to
+stop being re-taken on the day the code could have found it.
+
+**A report's build is the build it read.** The default was a version number
+somebody typed once, so a run that named none measured the newest build and said
+it was measuring a patch two releases back. It is now the newest build with both
+extracted sections and exported logic, worked out rather than written down, and
+refused outright when there is none.
+
+## A residue bound counts a shape, so it moves when the shape does not
+
+`engine-namespace` flags a method called on a one-or-two-character receiver. The
+bound was `<= 6` and is `22`, and the whole of the increase is two functions that
+had no rules at all until the dispatch key became the parameter the branches
+test: `GrowImgInstREAL` went from 0 rules to 24 and `mapToList` from 0 to 1.
+
+**Every one of the 22 was read before the bound moved.** The receiver is the
+enclosing function's own parameter in 20 of them -- `AdjustImgInst(t, i)` calls
+`t.set_scaleX`, `GrowImgInstREAL(e, i, n, s)` calls `e.get_width` on the image it
+was handed -- is assigned in the rule body in `createPolygon.MbsWireframe`, and
+in `mapToList.keys` is the `var i = []` the function declares above the branch.
+None is the thing the category was made for: a receiver bound to nothing
+anywhere, `c.getCurrentSceneName()` with no `c` in sight.
+
+**A count cannot tell those apart, so the functions are named as well.** A
+seventeenth `GrowImgInstREAL` origin key would fail the count and be fine; a
+receiver nobody has read, in a function nobody has looked at, would pass a count
+raised for it. The second assertion lists the seven functions whose receivers
+have each been placed, and a new name in that set is the signal.
+
+## `tables/` against `wiki/` is settled by what could contradict the file
+
+Both hold something a person wrote down, so "hand-written" does not separate
+them and the folder rule was inconsistent for as long as `wiki_pages.toml`,
+`wiki_prose.toml` and `wiki_bonus_tabs.toml` sat in `tables/`.
+
+**The question is what would make the file wrong.** The bundle can contradict a
+table of cauldron bonuses; nothing in the game has an opinion about which tab a
+bonus is shown under, what the wiki's pages say, or which template a published
+number goes through. The four are in `wiki/` and `tables/` is again what its
+line claims.
+
+## The question list is three modules and one of them is the document
+
+`questions.py` was 1,643 lines against a cap of 400. It is one document -- eleven
+kinds of question, one vocabulary rule that outranks all of them, two renderings
+-- so it does not split into unrelated halves.
+
+**It splits along the shape it already had.** `question_finders.py` is the ten
+sweeps, each over one thing, each returning records and no text.
+`question_renderers.py` is the sections, each turning what a sweep found into the
+game author's own words, with `check_vocabulary` at the top of it rather than
+1,400 lines from most of what it guards. `questions.py` is the order of the
+sections, the two documents and `main`.
+
+**Two of the three are still over the cap, and stop there on purpose.** Cutting
+further means grouping the sweeps by what they read, which is a division the file
+does not already make and one a reader would have to learn. The standard's own
+sentence is that the split follows what the file already groups.
+
+**The four roots stayed in one module and are read through it.** `questions.py`
+says `finders.SECTIONS`, never `from ... import SECTIONS`: a second binding is
+how a run points half of itself at a fixture tree and publishes a document about
+two builds at once.
+
+## A narrative marker is a register fault, and three kinds of it are not
+
+Sweeping the package for first person, past-tense discovery, decision numbers,
+task numbers and dates takes 148 first-person occurrences to 11 and 69
+past-tense ones to 6. What is left is not residue, and a later sweep that
+"finishes the job" would be making the code worse. Three kinds are exempt.
+
+**A word that names an identifier.** `ts_values.py` documents its tuples as
+`(theirs, ours)` because the field beside them is `only_ours`, `compare.py` and
+`prose_drift.py` take an argument called `ours`, and `talent_names.toml` keys its
+entries on `ours`. The prose is naming the code and has to spell it the way the
+code does.
+
+**A quotation.** `weekly_shop.py` quotes the developer's own note -- *"Do we get
+a literal item in our inventory"* -- and a quotation is evidence. Rewriting one
+is falsifying it.
+
+**A date on a measurement.** A number that will drift wants the day it was
+taken: how long a re-derivation runs, what the re-derivation cache held, when a
+recording was made. The standard forbids saying *when a decision was made*, which
+is a different thing, and `overrides/*.toml` keeps its dates outright.
+
+**The rule that decides the rest is the standard's own**: the rule that still
+binds stays and the story of how it was found goes. *"`intToWiki` filtered,
+which meant a field nobody had thought to list changing was invisible"* is
+history; *"a filter that drops hidden fields makes a change to a field nobody
+listed invisible"* is the same fact as a rule, and it is one sentence shorter.

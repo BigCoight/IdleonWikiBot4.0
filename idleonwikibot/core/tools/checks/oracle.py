@@ -1,14 +1,14 @@
 """Check a rule against the game's own answer to the same question.
 
-Every other check in this tree compares two of *our* readings of the bundle. This
-one compares ours against the game's. ``outside_data/oracle/`` holds 431 calls
+Every other check in this tree compares two of *this project's* readings of the
+bundle. This one compares a reading against the game's. ``outside_data/oracle/`` holds 431 calls
 made on a running client and what it returned::
 
     idleon.callFunction("ArcaneType", "ArcaneUpgBonus", 45, 0)  ->  6
 
 ``callFunction`` is a thin wrapper: it finds ``_customBlock_ArcaneType`` on the
-game's own script objects and calls it. So a disagreement means our rule is
-wrong, or the extraction is stale. It never means two implementations differ.
+game's own script objects and calls it. So a disagreement means the deciphered
+rule is wrong, or the extraction is stale. It never means two implementations differ.
 
 **The pairing was the risk and it is settled.** A recorded answer is true of one
 account at one moment, so reproducing it needs that save and that build. Both
@@ -59,7 +59,7 @@ DEPTH = 12
 
 #: Rules the three builds that accept `GameVERSION` 136 do not agree about. A
 #: recorded answer could have come from any of them, so a comparison on these
-#: two proves nothing about our reading and is reported apart.
+#: two proves nothing about this project's reading and is reported apart.
 AMBIGUOUS = frozenset({"RoyalG.MarbleDrop", "Thingies.Filterslots"})
 
 
@@ -208,8 +208,8 @@ class Game:
         Two kinds. A shipped table, which is in the extracted sections; and a
         call to another rule, which is answered by running that rule -- the
         game's own answer to `Spelunk("ShopUpgBonus", 61, 0)` is what
-        `Spelunk.ShopUpgBonus` computes, so ours has to be too or the outer
-        comparison is against a random number.
+        `Spelunk.ShopUpgBonus` computes, so that has to be the answer here too
+        or the outer comparison is against a random number.
         """
         found = self.sections.value(key)
         if found is not None:
@@ -251,7 +251,7 @@ class Game:
         depth: int = 0,
         draws: Draws | None = None,
     ) -> tuple[Any, int, int]:
-        """What our rule computes, and how many reads had to be invented.
+        """What the deciphered rule computes, and how many reads were invented.
 
         The second half is what makes this honest. A read nothing could answer
         gets a random number, and an answer resting on one is not a check --
@@ -265,7 +265,7 @@ class Game:
         # One table of answers for the whole evaluation, nested calls
         # included. A rule that delegates to three others reads the save
         # through them, and a fresh table per call would report the outer rule
-        # as reading nothing -- which is the difference between "our rule is
+        # as reading nothing -- which is the difference between "the rule is
         # wrong" and "this account moved between the two moments".
         if draws is None:
             draws = Draws(rng, self.save)
@@ -345,7 +345,7 @@ def unwrap(value: Any) -> Any:
 
 
 def compare(expected: Any, got: Any) -> bool:
-    """Whether our answer is the game's, allowing for float drift.
+    """Whether this project's answer is the game's, allowing for float drift.
 
     Numeric strings count as numbers, because the game's own tables spell them
     that way and its own `==` compares them as numbers. Insisting on the type
@@ -379,7 +379,8 @@ class Verdicts:
     """How the recorded answers came out, split by what each outcome means."""
 
     agreed: list[str] = dataclasses.field(default_factory=list)
-    #: name, the game's answer, ours, and how many save reads it rests on.
+    #: name, the game's answer, this project's, and how many save reads it
+    #: rests on.
     differed: list[tuple[str, Any, Any, int]] = dataclasses.field(default_factory=list)
     #: Ran, but only by making a number up somewhere. Not a check.
     invented: list[str] = dataclasses.field(default_factory=list)
@@ -387,7 +388,8 @@ class Verdicts:
     unrunnable: collections.Counter[str] = dataclasses.field(
         default_factory=collections.Counter
     )
-    #: No rule of ours has that name. Their own finding -- see the report.
+    #: No rule of this project's has that name. The recording's own finding --
+    #: see the report.
     no_rule: collections.Counter[str] = dataclasses.field(
         default_factory=collections.Counter
     )
@@ -398,7 +400,7 @@ class Verdicts:
 def check(
     answers: list[Recorded], game: Game, rng: random.Random
 ) -> Verdicts:
-    """Every recorded answer, against what our rule computes for the same call."""
+    """Every recorded answer, against what the rule computes for the same call."""
     verdicts = Verdicts()
     for one in answers:
         name = f"{one.function}.{one.branch}"

@@ -68,10 +68,10 @@ def sections_read(version: str) -> set[str]:
 
     Args:
         version: The build whose section list a declared **prefix** is expanded
-            against. It is the build being reported on, and it used to be
-            whichever one this module named for itself -- so a report on any
-            other build expanded `ItemDetailRepo`'s prefix against a different
-            build's tables and called the difference unread.
+            against. It is the build being reported on. Expanded against
+            whichever build this module named for itself, a report on any other
+            build expands `ItemDetailRepo`'s prefix against a different build's
+            tables and calls the difference unread.
     """
     from idleonwikibot.repos.registry import all_repositories
 

@@ -14,7 +14,8 @@ those was rejected for a reason:
   `internal`, against 7 under `core`.
 * `engine` is already taken by the game's own Stencyl/OpenFL runtime, which
   `extract/shims.py` stubs and `logic/residue.py` reports on. One word would
-  mean our machinery in an import line and the game's runtime three lines below.
+  mean this project's machinery in an import line and the game's runtime three
+  lines below.
 * `lib` is where vendored or third-party code usually sits. Every line here is
   first-party.
 * `pipeline` is true of `extract/`, `export/` and `logic/` and false of `app/`,

@@ -34,7 +34,7 @@ from dataclasses import dataclass
 from PIL import Image, ImageChops
 
 #: The ground both sides are drawn onto before they are compared, and the same
-#: light plate the side-by-side above already stands them on (decision 186).
+#: light plate the side-by-side above already stands them on.
 #: **Not the page's background**: a plate that followed the theme would make
 #: the same two pictures differ in light mode and agree in dark, which is a
 #: comparison that answers a question about the reader.

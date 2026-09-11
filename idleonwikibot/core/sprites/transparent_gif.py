@@ -20,7 +20,8 @@ fills every unused slot of the 256-entry table with it. Two runs of identical
 code over identical frames therefore produce **different bytes** -- measured at
 590 GIFs of which 0 were byte-identical, same sizes, first difference inside the
 global colour table. An export that differs from itself cannot be compared
-across builds, because our own noise and the game's redrawing look the same.
+across builds, because this project's own noise and the game's redrawing look
+the same.
 
 The colour is now found by walking a fixed lattice of RGB values and taking the
 first that no palette entry already uses. Three constraints decide the search,

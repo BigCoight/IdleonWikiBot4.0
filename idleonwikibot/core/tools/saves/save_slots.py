@@ -2,9 +2,9 @@
 
 The shipped data cannot say. ``save.OptionsListAccount[369]`` is a slot in a
 cloud save, not a row of a table, and the reads only take the value and use it.
-The code that knows is the code that *puts something there*, and until this tool
-existed nobody had looked at it: the deciphered rules corpus holds 22 indexed
-writes, because it holds formulas, which read. The bundle holds eight thousand.
+The code that knows is the code that *puts something there*, and the deciphered
+rules corpus barely reaches it: 22 indexed writes, because it holds formulas,
+which read. The bundle holds eight thousand.
 
 Five kinds of evidence, strongest first, and every proposal says which it rests
 on:

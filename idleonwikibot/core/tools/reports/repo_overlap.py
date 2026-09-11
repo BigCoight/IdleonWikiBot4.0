@@ -414,7 +414,7 @@ def by_name_only(
     """Pairs that share their subjects by name and do not share keys.
 
     The pairs a key comparison is blind to, and where every family this report
-    was written to find actually turned out to be. Sorted largest first.
+    exists to find actually is. Sorted largest first.
 
     A pair already visible on keys is left out: it is in one of the four kinds
     above, and repeating it here would make the same finding look like two.

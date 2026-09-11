@@ -18,62 +18,105 @@
 #   TaskShopDesc        "Unlocks recipe to craft        A NAME. Not a number at
 #                        Amarok }"                      all.
 #
-# So a reading is written per row and never generalised. A rule read off one
-# section and applied to the others puts arithmetic where a word goes.
+# So a reading never crosses a section. Inside one it may cover a whole column,
+# and then the repository checks it against every row it claims. A rule read off
+# one section and applied to another puts arithmetic where a word goes.
 #
-# WHAT AN ENTRY NEEDS.
+# WHAT A SECTION BLOCK NEEDS.
 #
-# `row` is the position in the section, counting from 0. `named` is what the row
-# is called there. Both, because the row number is how the game addresses it and
-# the name is how we tell that it is still the same row: a patch that inserts an
-# upgrade moves every later one, and an entry that carried only the number would
-# publish a reading of upgrade 38 against whatever now sits at 38. The
-# repository refuses an entry whose row no longer carries its name, the way
+#   name         the game's own section name.
+#   depth        1 where the section is a list of rows, 2 where it is a list of
+#                groups of rows. `SpelunkChapters` is seven chapters of bonuses
+#                and `TalentDescriptions` is 680 talents of four lines each;
+#                both are 2, and a row in one of those is addressed by `group`
+#                and `row` together.
+#   name_column  which column holds the name a row's own entry is checked
+#                against. Omit it where the section has no name and the text is
+#                its own identity.
+#
+# TWO KINDS OF READING, AND WHY BOTH.
+#
+# `[[section.reading]]` settles a mark for a whole column. `[[section.readout]]`
+# settles one for a single row and wins over its column's.
+#
+# That is the shape the game's own code has. `ShopUpgBonus` computes every
+# spelunking upgrade the same way and then adjusts four indices; `Grid_Bonus`
+# does the same and adjusts eight. A file that could only speak per row had to
+# write one sentence twenty-six times to say what `SummonUPG` says once, and a
+# real difference then hides in the repetition.
+#
+# **A column reading is checked, not asserted.** `covers` is how many rows of
+# that column carry the mark, and the repository counts them. A patch that adds
+# rows carrying it moves the number and the reading is refused -- which is the
+# signal to go and read the new rows, not to raise the count.
+#
+# A row entry carries `row` (and `group`, in a depth-2 section), `named`, and
+# `occurrence`: which one of that mark in the row's text, counting from 1.
+# **Occurrences are counted in the column the game ships**, not in what a page
+# prints, so a page that drops a clause does not renumber the marks left behind.
+#
+# `named` is there because the row number is how the game addresses a row and
+# the name is how we tell it is still the same one. A patch that inserts an
+# upgrade moves every later one, and an entry carrying only the number would
+# publish upgrade 38's reading against whatever now sits at 38. The repository
+# refuses one whose row no longer carries its name, the way
 # `spelunking_amber.toml`'s ladder is refused when its upgrade stops naming a
 # colour.
 #
-# `mark` is which mark, and `occurrence` which one of them in that row's
-# description, counting from 1. They are counted **in the column the game
-# ships**, not in what a page prints: a page that drops a clause does not
-# renumber the marks that are left.
+# EVERY READING CARRIES EXACTLY ONE VERDICT.
 #
-# Then exactly one of:
+#   `says`         the value, written in the game's own marks. `{` stays a mark,
+#                  because how a page writes a per-level bonus is the page's
+#                  business, and the wiki's shape for one is bold (N/Lvl).
+#                  Bounds go in the expression -- `max(10, 50 - {)`, not a
+#                  separate floor -- so the entry is a transcription of the game
+#                  and not an interpretation of it.
 #
-#   `says`      the value, written in the game's own marks. `{` is the
-#               per-level bonus and stays a mark, because how a page writes a
-#               per-level bonus is the page's business -- the wiki's shape is
-#               '''(N/Lvl)'''. Bounds go in the expression: `max(10, 50 - {)`,
-#               not a separate floor, so the entry is a transcription of the
-#               game and not an interpretation of it.
+#                  **Bracket it where the sentence carries on.** The value is
+#                  dropped in where the mark was, and the game writes a `%` or
+#                  an `x` straight after one: "}x more amber". `1 + {%` there
+#                  reads "1 + (1/Lvl)%x more amber", which is not a quantity;
+#                  `(1 + {%)` reads "(1 + (1/Lvl)%)x more amber", which is.
 #
-#               **Bracket it where the sentence carries on.** The value is
-#               dropped in where the mark was, and the game's own sentence
-#               writes a `%` or an `x` straight after one -- "}x more amber".
-#               `1 + {%` there reads `1 + (1/Lvl)%x more amber`, which is not
-#               a quantity; `(1 + {%)` reads `(1 + (1/Lvl)%)x more amber`,
-#               which is. The entry knows its own sentence and this is where
-#               that is decided.
+#   `unsayable`    why no page can ever fill this one, in a sentence. **A mark
+#                  the save answers still gets an entry.** It is one somebody
+#                  has looked at and settled, and leaving it out makes it
+#                  indistinguishable from one nobody has read.
 #
-#   `unsayable` why a page can never fill this one, in a sentence. **A row the
-#               save answers still gets an entry.** It is a row somebody has
-#               looked at and settled, and leaving it out makes it
-#               indistinguishable from a row nobody has read yet.
+#   `presentation` the number is in the row's own columns and how to write it is
+#                  the page's business, exactly as `{` always is. The value names
+#                  the column. A talent's `}` is its second table; a chapter
+#                  bonus's `}` is its own curve written as a multiplier. The
+#                  character is left in the text for the page.
 #
-# `from` quotes the bundle expression the entry was read off, as
-# `spelunking_amber.toml` quotes `AmberDenominator`. An entry without one is not
-# evidence and the repository refuses it.
+#   `not_a_mark`   the character is the game's own text and not a substitution.
+#                  `DungeonTraitRepo` writes `~` for *and*, a dialogue line ends
+#                  in `#` as a flourish, a talent is named `Symbols Of Beyond
+#                  ~r`. The value says what it is. Left in the text untouched --
+#                  **without an entry these would be filled with `?`**, which is
+#                  a wrong answer that looks like a careful one.
+#
+# `from` quotes the evidence, as `spelunking_amber.toml` quotes
+# `AmberDenominator`: the bundle expression, or the search that found none. An
+# entry without one is refused.
 #
 # `^` and `#` are always a tally of the reader's own -- "You have ^ Discoveries",
-# "You've found # of these so far" -- so a `says` on one is refused. They need no
-# entry at all; write an `unsayable` one only where the sentence around it is
-# worth explaining.
+# "You've found # of these so far" -- so a `says` on one is refused. The other
+# three verdicts are open to them.
+#
+# ONLY THE GAME'S OWN TEXT. This file is about columns the game ships. Text this
+# project assembles is not a source of marks and gets no entry: an item's
+# `misc2` holds a wiki link written by an override and a published quest reward
+# holds an ItemDisplay template call. Counted as marks those come to over
+# fifteen hundred, more than the game's own `}`.
 #
 # DEFAULT. A mark with no entry prints `?`. A section nobody has written entries
 # for keeps exactly the behaviour it has, and adding the first entry for a
 # section cannot change any other.
 #
-# Measured 2026-09-06 on 1.21 from `generated/exported/latest/logic/Spelunk.md`.
-# Re-take it if the shop grows.
+# Measured on 1.21 against `generated/exported/latest/logic/`. Each block below
+# names the rule it was read from. Re-take a block when its section grows: the
+# `covers` count is what tells you it has.
 
 # ---------------------------------------------------------------------------
 # The spelunking shop. `$` is the upgrade's own running total -- the game's
@@ -93,12 +136,12 @@
 
 [[section]]
 name = "SpelunkUpg"
-# Which column of a row holds the name the entries are checked against, and
-# which holds the description the marks are counted in.
+# Which column of a row holds the name an entry is checked against. Every
+# reading below names the column its text is in.
 name_column = 0
-text_column = 12
 
 [[section.readout]]
+column = 12
 row = 6
 named = "Overstim Meter"
 mark = "$"
@@ -107,6 +150,7 @@ says = "(30 + {)"
 from = 'Spelunk("OverstimBonus_PerLV") = 30 + Spelunk("ShopUpgBonus", 6, 0)'
 
 [[section.readout]]
+column = 12
 row = 19
 named = "Less Taxes"
 mark = "$"
@@ -115,6 +159,7 @@ says = "max(10, 50 - {)"
 from = 'ShopUpgBonus: TOT[19] = max(10, 50 - TOT[19]) · Spelunk("TollExitTax") = 1 - Spelunk("ShopUpgBonus", 19, 0) / 100'
 
 [[section.readout]]
+column = 12
 row = 25
 named = "Duplicate Elixirs"
 mark = "$"
@@ -123,6 +168,7 @@ says = "min(5, 1 + {)"
 from = 'ShopUpgBonus: TOT[25] = 1 + TOT[25] · the game reads it as round(min(5, Spelunk("ShopUpgBonus", 25, 0)))'
 
 [[section.readout]]
+column = 12
 row = 38
 named = "Nova Blast"
 mark = "$"
@@ -131,6 +177,7 @@ says = "(20 + {)"
 from = 'ShopUpgBonus: TOT[38] = 20 + TOT[38] · Spelunk("NovaBlastHitChance") = Spelunk("ShopUpgBonus", 38, 0) / 100'
 
 [[section.readout]]
+column = 12
 row = 49
 named = "Turquoise Hardhat"
 mark = "}"
@@ -139,6 +186,7 @@ says = "(1 + {%)"
 from = 'Summoning("AllMasterclassDropz"): ... * (1 + Spelunk("ShopUpgBonus", 49, 0) / 100)'
 
 [[section.readout]]
+column = 12
 row = 65
 named = "Striped Hardhat"
 mark = "}"
@@ -149,6 +197,7 @@ from = 'RoyalG("BarExpRate_Base"): cache.DNSM.rBarXPdn *= (1 + Spelunk("ShopUpgB
 # --- The ones a page cannot fill. Each has been read and settled. ------------
 
 [[section.readout]]
+column = 12
 row = 5
 named = "Stamina Resurgence"
 mark = "$"
@@ -157,6 +206,7 @@ unsayable = "the regen rate is a rate per hour built from every player's own sta
 from = 'Spelunk("StaminaRegenRate") adds Spelunk("ShopUpgBonus", 5, 0) to four other terms and reads save.PlayerDATABASE'
 
 [[section.readout]]
+column = 12
 row = 7
 named = "Amber on the Rocks"
 mark = "~"
@@ -165,6 +215,7 @@ unsayable = "the chance is this upgrade's total plus two other upgrades' levels,
 from = 'Spelunk("AmberDropChance") = min(0.8, 1 / (1 + 9 * ShopUpgBonus(67, 0)) * ((ShopUpgBonus(7, 0) + ShopUpgBonus(52, 0)) / 100))'
 
 [[section.readout]]
+column = 12
 row = 18
 named = "Uncanny Ability to Find Narrow Passages"
 mark = "}"
@@ -173,6 +224,7 @@ unsayable = "it is not a multiplier: the game adds this total to an alchemy bubb
 from = 'Spelunk("HolesToNextFloor") = floor(min(3, 1 + (randomFloat() + (Spelunk("ShopUpgBonus", 18, 0) + cache.DNSM.AlchBubbles.M11) / 100)))'
 
 [[section.readout]]
+column = 12
 row = 21
 named = "Deep Pockets"
 mark = "$"
@@ -181,6 +233,7 @@ unsayable = "the example reads the depth you are on, which is an unnamed live va
 from = 'Spelunk("AmberGain"): ... * (1 + Spelunk("ShopUpgBonus", 21, 0) * (save.PixelHelperActor[26].ActorEvents_713._GenINFO[70] + 1) / 150)'
 
 [[section.readout]]
+column = 12
 row = 22
 named = "Rope Subsidy"
 mark = "}"
@@ -189,6 +242,7 @@ unsayable = "no rule reads upgrade 22 anywhere in the extracted logic, so there 
 from = 'searched every rule in generated/exported/latest/logic/ for Spelunk("ShopUpgBonus", 22 -- there is none'
 
 [[section.readout]]
+column = 12
 row = 27
 named = "A Truly Exalted Find"
 mark = "$"
@@ -197,6 +251,7 @@ unsayable = "the chance divides by a power of the reader's own Exalted count"
 from = 'Spelunk("ExaltDropChance") = 1 / (60 * pow(8, save.Spelunk[4][3] + ...)) * (1 + Spelunk("ShopUpgBonus", 27, 0) / 100)'
 
 [[section.readout]]
+column = 12
 row = 28
 named = "A Scintillatingly Prismatic Find"
 mark = "$"
@@ -205,6 +260,7 @@ unsayable = "the chance divides by a power of the reader's own Prisma count"
 from = 'Spelunk("PrismaDropChance") = 1 / (100 * pow(1.5, save.Spelunk[4][4] + ...)) * (1 + Spelunk("ShopUpgBonus", 28, 0) / 100)'
 
 [[section.readout]]
+column = 12
 row = 40
 named = "Min-Maxed Nova Blasts"
 mark = "$"
@@ -213,6 +269,7 @@ unsayable = "it is the name of the best tool the reader has unlocked, not a numb
 from = 'the sentence reads "the $ that does #x Damage"; the tool is whichever of the ones the reader has unlocked is furthest along'
 
 [[section.readout]]
+column = 12
 row = 40
 named = "Min-Maxed Nova Blasts"
 mark = "#"
@@ -221,9 +278,937 @@ unsayable = "the damage of the best tool the reader has unlocked"
 from = 'the sentence reads "the $ that does #x Damage"; the tool is whichever of the ones the reader has unlocked is furthest along'
 
 [[section.readout]]
+column = 12
 row = 43
 named = "Grand Discoveries"
 mark = "$"
 occurrence = 1
 unsayable = "the chance halves for each Grand Discovery already made in that tunnel, and reads the reader's own level"
 from = 'Spelunk("GrandDiscoveries_FindChance") = 0.00004 * (1 + Spelunk("ShopUpgBonus", 43, 0) / 100) * ... * (1 / pow(2, save.Spelunk[44][t])) * (1 + save.Lv0[19] * ...)'
+
+# ---------------------------------------------------------------------------
+# The spelunking lore chapters. Seven chapters of three or four bonuses, so the
+# section is a list of groups and a row is addressed group-first.
+#
+# Both marks in a bonus's sentence are the row's own curve, columns 3, 1 and 2 --
+# `Spelunk("ChapterBonus", t, i)` is `ArbitraryCode5Inputs(func, x1, x2, level)`
+# and nothing else. What differs between the two marks is how the game writes
+# that one number: `{` as a percentage or a flat amount, `}` as a multiplier.
+# The `}` rows are the three `decayMulti`/`decay` curves the game reads back as
+# `max(1, ChapterBonus(...))` rather than as `1 + it/100`.
+#
+# So neither is a readout and neither is filled here. The page writes both from
+# Form/X1/X2, which is why those three are published beside the sentence.
+# ---------------------------------------------------------------------------
+
+[[section]]
+name = "SpelunkChapters"
+depth = 2
+
+[[section.reading]]
+column = 0
+mark = "}"
+presentation = "the bonus's own curve, columns 3/1/2, written as a multiplier"
+from = 'Spelunk("ChapterBonus", t, i) = chapterMulti * ArbitraryCode5Inputs(SpelunkChapters[t][i][3], [1], [2], save.Spelunk[8][4t+i]) · read back as max(1, ChapterBonus(5, 1)) in AmberGain'
+# Eight, not the six a page shows: chapter 6 holds two `}x Filler` rows the
+# published view drops as placeholders. The count is of the section.
+covers = 8
+
+# ---------------------------------------------------------------------------
+# THE UPGRADE TABLES, AND THE ONE READING THEY SHARE.
+#
+# Two dozen of the game's tables are the same table: a row holds a coefficient,
+# the save holds a level, and the bonus is the two multiplied. So the sentence
+# carries two marks and they are not the same thing --
+#
+#     "+{% Green Essence per Green circuit win. @ Total bonus: +}%"
+#
+# `{` is the coefficient, which is the row's own column and so the page's to
+# write. `}` is the product, which needs a level, and a page has no player. Each
+# block below quotes the rule that multiplies them; the reading is the same and
+# the evidence is not, which is why it is written once per section and never
+# once for all of them.
+# ---------------------------------------------------------------------------
+
+[[section]]
+name = "SummonUPG"
+name_column = 3
+
+[[section.reading]]
+column = 11
+mark = "}"
+unsayable = "the upgrade's running total: its own coefficient times a level only the save holds"
+from = 'Summoning("SummUpgBonus", t) = multiplier * save.Summon[0][t] * CustomLists.SummonUPG[t][6]'
+covers = 26
+
+[[section]]
+name = "UpgradeVault"
+name_column = 0
+
+[[section.reading]]
+column = 9
+mark = "}"
+unsayable = "the vault upgrade's running total, which reads the level out of the save"
+from = 'Summoning("VaultUpgBonus", t) = save.UpgVault[t] * CustomLists.UpgradeVault[t][5]'
+covers = 14
+
+[[section.reading]]
+column = 9
+mark = "$"
+unsayable = "the same running total, written as a discount rather than a bonus"
+from = 'Summoning("VaultUpgBonus", t) = save.UpgVault[t] * CustomLists.UpgradeVault[t][5]'
+covers = 1
+
+[[section.reading]]
+column = 9
+mark = "^"
+unsayable = "a total of the ores the reader has mined"
+from = 'the sentence reads "Boosts Coins based on total ores mined (Total:+^%)"'
+covers = 1
+
+[[section]]
+name = "ArmoryUpg"
+name_column = 0
+
+[[section.reading]]
+column = 9
+mark = "}"
+unsayable = "the armoury upgrade's running total, which reads the level out of the save"
+from = 'RoyalG("ArmoryUpgBonus", t) = save.RoyalG[2][t] * CustomLists.ArmoryUpg[t][5]'
+covers = 4
+
+[[section.reading]]
+column = 9
+mark = "$"
+unsayable = "the same running total; this table writes most of its bonuses with `$` and four with `}`"
+from = 'RoyalG("ArmoryUpgBonus", t) = save.RoyalG[2][t] * CustomLists.ArmoryUpg[t][5]'
+covers = 32
+
+[[section]]
+name = "ArcaneUpg"
+name_column = 0
+
+[[section.reading]]
+column = 9
+mark = "}"
+unsayable = "the tesseract upgrade's running total, which reads the level out of the save"
+from = 'ArcaneType("ArcaneUpgBonus", t) = save.Arcane[t] * CustomLists.ArcaneUpg[t][5], nineteen indices then multiplied by upgrade 39'
+covers = 5
+
+[[section.reading]]
+column = 9
+mark = "$"
+unsayable = "the same running total"
+from = 'ArcaneType("ArcaneUpgBonus", t) = save.Arcane[t] * CustomLists.ArcaneUpg[t][5]'
+covers = 6
+
+[[section]]
+name = "CompassUpg"
+name_column = 0
+
+[[section.reading]]
+column = 11
+mark = "}"
+unsayable = "the compass upgrade's running total, which reads the level out of the save"
+from = 'Windwalker("CompassBonus", t) = save.Compass[0][t] * the row coefficient, some indices then multiplied by upgrades 39 and 80'
+covers = 7
+
+[[section.reading]]
+column = 11
+mark = "$"
+unsayable = "the same running total"
+from = 'Windwalker("CompassBonus", t) reads save.Compass[0][t]'
+covers = 12
+
+[[section]]
+name = "GrimoireUpg"
+name_column = 0
+
+[[section.reading]]
+column = 9
+mark = "}"
+unsayable = "the grimoire upgrade's running total, which reads the level out of the save"
+from = 'Summoning reads CustomLists.GrimoireUpg beside save.Grimoire, the shape every upgrade table in this file has'
+covers = 5
+
+[[section.reading]]
+column = 9
+mark = "$"
+unsayable = "the same running total"
+from = 'Summoning reads CustomLists.GrimoireUpg beside save.Grimoire'
+covers = 3
+
+[[section]]
+name = "MineheadUPG"
+name_column = 0
+
+[[section.reading]]
+column = 5
+mark = "}"
+unsayable = "the minehead upgrade's running total, which reads the level out of the save"
+from = 'Minehead("UpgradeQTY", t) = CustomLists.MineheadUPG[t][3] * save.Research[8][t]'
+covers = 5
+
+[[section.reading]]
+column = 5
+mark = "$"
+unsayable = "the same running total"
+from = 'Minehead("UpgradeQTY", t) = CustomLists.MineheadUPG[t][3] * save.Research[8][t]'
+covers = 9
+
+[[section]]
+name = "BubbaUpg"
+name_column = 0
+
+[[section.reading]]
+column = 7
+mark = "}"
+unsayable = "the upgrade's running total, which reads Bubba's own level out of the save"
+from = 'Bubbastuff("TotUpgBonus", t) = Bubbastuff("RealLV", t, 0) * CustomLists.BubbaUpg[t][3]'
+covers = 3
+
+[[section.reading]]
+column = 7
+mark = "$"
+unsayable = "the same running total"
+from = 'Bubbastuff("TotUpgBonus", t) = Bubbastuff("RealLV", t, 0) * CustomLists.BubbaUpg[t][3]'
+covers = 6
+
+[[section.reading]]
+column = 7
+mark = "~"
+unsayable = "a third running total on the same row, where the sentence already spends `{` and `$`"
+from = 'Bubbastuff("TotUpgBonus", t) = Bubbastuff("RealLV", t, 0) * CustomLists.BubbaUpg[t][3]'
+covers = 3
+
+[[section]]
+name = "NinjaUpg"
+name_column = 0
+
+[[section.reading]]
+column = 6
+mark = "}"
+unsayable = "the knowledge upgrade's running total, which reads the level out of the save"
+from = 'Ninja("NLbonuses", t) = save.Ninja[103][t] * CustomLists.NinjaUpg[t][5]'
+covers = 14
+
+[[section]]
+name = "GamingPalette"
+name_column = 0
+
+[[section.reading]]
+column = 10
+mark = "}"
+unsayable = "the palette's running total, which reads how many of it the reader has out of the save"
+from = 'GamingStatType("PaletteBonus", t): save.Spelunk[9][i] * CustomLists.GamingPalette[i][4], or the same decayed by i/(i+25)'
+covers = 12
+
+[[section.reading]]
+column = 10
+mark = "#"
+unsayable = "a count of the reader's own"
+from = 'GamingStatType("PaletteBonus") reads save.Spelunk[9][i], which is how many of that palette the reader holds'
+covers = 8
+
+[[section]]
+name = "ZenithMarket"
+name_column = 0
+
+[[section.reading]]
+column = 6
+mark = "}"
+unsayable = "the market upgrade's running total, which reads the level out of the save"
+from = 'Thingies("ZenithMarketBonus", t) = floor(CustomLists.ZenithMarket[t][4] * save.Spelunk[45][t])'
+covers = 6
+
+[[section]]
+name = "OrbletMarket"
+name_column = 0
+
+[[section.reading]]
+column = 6
+mark = "}"
+unsayable = "the market upgrade's running total, which reads the level out of the save"
+from = 'Thingies("OrbletMarketBonus", t) = floor(CustomLists.OrbletMarket[t][4] * save.RoyalG[23][t])'
+covers = 1
+
+[[section.reading]]
+column = 6
+mark = "$"
+unsayable = "the same running total"
+from = 'Thingies("OrbletMarketBonus", t) = floor(CustomLists.OrbletMarket[t][4] * save.RoyalG[23][t])'
+covers = 1
+
+[[section]]
+name = "MarketExoticInfo"
+name_column = 0
+
+[[section.reading]]
+column = 1
+mark = "}"
+unsayable = "the market upgrade's running total, which reads the level out of the save"
+from = 'FarmingStuffs("ExoticBonusQTY"): CustomLists.MarketExoticInfo[i][3] * save.FarmUpg[20+i], or the same decayed by lvl/(1000+lvl)'
+covers = 17
+
+[[section.reading]]
+column = 1
+mark = "$"
+unsayable = "the same running total"
+from = 'FarmingStuffs("ExoticBonusQTY") reads save.FarmUpg[20+i]'
+covers = 1
+
+[[section]]
+name = "LegendTalents"
+name_column = 0
+
+[[section.reading]]
+column = 4
+mark = "}"
+unsayable = "the legend talent's running total, which reads its level out of the save"
+from = 'Thingies("LegendPTS_bonus", t) = round(save.Spelunk[18][t] * CustomLists.LegendTalents[t][2])'
+covers = 19
+
+[[section.reading]]
+column = 4
+mark = "$"
+unsayable = "the same running total"
+from = 'Thingies("LegendPTS_bonus", t) = round(save.Spelunk[18][t] * CustomLists.LegendTalents[t][2])'
+covers = 1
+
+[[section.reading]]
+column = 5
+mark = "}"
+unsayable = "the same bonus in the fuller of the row's two wordings"
+from = 'Thingies("LegendPTS_bonus", t) = round(save.Spelunk[18][t] * CustomLists.LegendTalents[t][2])'
+covers = 19
+
+[[section.reading]]
+column = 5
+mark = "$"
+unsayable = "the same running total"
+from = 'Thingies("LegendPTS_bonus", t) = round(save.Spelunk[18][t] * CustomLists.LegendTalents[t][2])'
+covers = 4
+
+[[section]]
+name = "SushiUPG"
+name_column = 0
+
+[[section.reading]]
+column = 5
+mark = "}"
+unsayable = "the sushi upgrade's running total, which reads the level out of the save"
+from = 'SushiStuff("UpgradeQTY", t) = CustomLists.SushiUPG[t][3] * save.Sushi[2][t]'
+covers = 1
+
+[[section.reading]]
+column = 5
+mark = "$"
+unsayable = "the same running total"
+from = 'SushiStuff("UpgradeQTY", t) = CustomLists.SushiUPG[t][3] * save.Sushi[2][t]'
+covers = 21
+
+[[section]]
+name = "ResGridSquares"
+name_column = 0
+
+[[section.reading]]
+column = 5
+mark = "}"
+unsayable = "the grid bonus's running total, which reads the square's level out of the save"
+from = 'ResearchStuff("Grid_Bonus", t) = CustomLists.ResGridSquares[t][2] * save.Research[0][t] * ..., with eight indices adjusted further -- 31, 67, 68, 94, 107, 112, 151, 168'
+covers = 19
+
+[[section.reading]]
+column = 5
+mark = "$"
+unsayable = "the same running total"
+from = 'ResearchStuff("Grid_Bonus", t) reads save.Research[0][t]'
+covers = 5
+
+[[section.reading]]
+column = 5
+mark = "^"
+unsayable = "a count of the reader's own, and on three rows the total the grid bonus multiplies"
+from = 'ResearchStuff("Grid_Bonus", t, 2) multiplies by len(save.Research[11]), TotalObsLVs or TotalOccurrencesFound at indices 67, 68, 94, 107, 112 and 168'
+covers = 3
+
+[[section]]
+name = "ArtifactInfo"
+name_column = 0
+
+[[section.reading]]
+column = 4
+mark = "}"
+unsayable = "the artifact's running total, which reads the tier the reader has it at out of the save"
+from = 'Sailing("ArtifactBonus", t, 1) picks a column of CustomLists.ArtifactInfo[t] by save.Sailing[3][t]'
+covers = 13
+
+[[section.reading]]
+column = 4
+mark = "$"
+unsayable = "the same running total"
+from = 'Sailing("ArtifactBonus", t, 1) reads save.Sailing[3][t]'
+covers = 1
+
+[[section]]
+name = "JewelDesc"
+name_column = 3
+
+[[section.reading]]
+column = 3
+mark = "}"
+unsayable = "the jewel's bonus once the lab is drawn: it depends on which jewels are active and on the chips the reader owns, neither of which a page has"
+from = 'Labb("ChipRepoJEWEL", "QTYowned", i, s) reads save.PixelHelperActor[5]._ItemsAndStorageOWNED, and the jewel only counts while it is placed'
+covers = 24
+
+[[section]]
+name = "DreamUpg"
+name_column = 0
+
+[[section.reading]]
+column = 1
+mark = "}"
+unsayable = "the running total the sentence calls Total Bonus, which needs the upgrade's level"
+from = 'Dreamstuff reads CustomLists.DreamUpg[t][2] beside save.Dream, and every one of these sentences writes the mark after the words Total Bonus'
+covers = 9
+
+[[section]]
+name = "PetUpgradeINFO"
+name_column = 10
+
+[[section.reading]]
+column = 10
+mark = "}"
+unsayable = "the breeding upgrade's running total, which reads its level out of the save"
+from = 'Breeding reads CustomLists.PetUpgradeINFO[i][4 + 2*s] and [8] beside the save, the shape every upgrade table has'
+covers = 12
+
+[[section]]
+name = "CosmoUpgrades"
+depth = 2
+name_column = 3
+
+[[section.reading]]
+column = 3
+mark = "}"
+unsayable = "the monument upgrade's running total, which reads the opals invested out of the save"
+from = 'Holes("CosmoBonusQTY", t, i) = floor(CustomLists.CosmoUpgrades[t][i][0] * save.Holes[4+t][i])'
+covers = 2
+
+[[section.reading]]
+column = 3
+mark = "$"
+unsayable = "the same running total"
+from = 'Holes("CosmoBonusQTY", t, i) = floor(CustomLists.CosmoUpgrades[t][i][0] * save.Holes[4+t][i])'
+covers = 1
+
+[[section]]
+name = "TowerInfo"
+name_column = 1
+
+[[section.reading]]
+column = 1
+mark = "}"
+unsayable = "the tower's running total, which reads the tower's own level out of the save"
+from = 'TowerStats("damage", t) reads save.TowerInfo[9+t] beside CustomLists.TowerInfo[9+t][2]'
+covers = 9
+
+[[section.reading]]
+column = 1
+mark = "$"
+unsayable = "a count of what the reader has unlocked -- player slots, available upgrades"
+from = 'the sentences read "$ Player Slots Unlocked" and "$ Available Upgrades"'
+covers = 2
+
+[[section]]
+name = "ShrineInfo"
+name_column = 1
+
+[[section.reading]]
+column = 1
+mark = "}"
+unsayable = "the AFK time to the shrine's next level, which is a clock reading and not a fact about the shrine"
+from = 'every one of the nine sentences reads "AFK Time to next Lv: @ }"; no rule reads CustomLists.ShrineInfo'
+covers = 9
+
+[[section]]
+name = "AtomInfo"
+name_column = 5
+
+[[section.reading]]
+column = 5
+mark = "}"
+unsayable = "the running total the sentence calls Total bonus, which counts the reader's own wizard towers"
+from = 'the sentence reads "+2% damage for each wizard tower level above 50 in construction. Total bonus: }% wizard dmg"'
+covers = 1
+
+[[section]]
+name = "CoralReef"
+name_column = 0
+
+[[section.reading]]
+column = 0
+mark = "}"
+unsayable = "a second value on a row that already spends `{`, and nothing in the bundle says which of the row's columns it is"
+from = 'no rule reads CustomLists.CoralReef[...][slots]; the row holds ten unnamed numbers and more than one could be a slot count'
+covers = 1
+
+[[section]]
+name = "GuildBonuses"
+name_column = 0
+
+[[section.reading]]
+column = 3
+mark = "}"
+unsayable = "the guild bonus's running total, which reads the bonus's level out of the save"
+from = 'no rule reads CustomLists.GuildBonuses; the row carries a decay curve at columns 5/7/6, and a curve needs a level'
+covers = 1
+
+[[section.reading]]
+column = 3
+mark = "]"
+unsayable = "the guild size the bonus stops at, and nothing says which column it is -- the row holds both 200 and 50 and either reads as a guild"
+from = 'no rule reads CustomLists.GuildBonuses; the row is [name, 194, 335, text, 200, 50, decay, 50, 0, 2, 10, 10]'
+covers = 1
+
+[[section]]
+name = "MarketInfo"
+name_column = 1
+
+[[section.reading]]
+column = 1
+mark = "}"
+unsayable = "the market upgrade's running total, which reads the level out of the save"
+from = 'FarmingStuffs reads CustomLists.MarketInfo beside save.FarmUpg, as it does the exotic market'
+covers = 2
+
+[[section.reading]]
+column = 1
+mark = "~"
+not_a_mark = "the word *and*: the sentence reads Each OG doubles crop value ~ EXP"
+from = 'CustomLists.MarketInfo[...] = "Unlocks Overgrowth (OG). Each OG doubles crop value ~ EXP" -- no number fits between two nouns'
+covers = 1
+
+[[section]]
+name = "TraitDescriptions"
+name_column = 0
+
+[[section.reading]]
+column = 0
+mark = "~"
+not_a_mark = "the word *and*, as in `MarketInfo`: weapons drop instead of armor ~ jewelry"
+from = 'CustomLists.TraitDescriptions holds "Weapons_drop_instead_of_armor_~_jewelry_25%_more_often" and its mirror; the percentage is written out beside it'
+covers = 2
+
+[[section]]
+name = "HolesBuildings"
+name_column = 0
+
+[[section.reading]]
+column = 0
+mark = "~"
+not_a_mark = "part of the building's name"
+from = 'the names are the game’s own words and hold no substitution; the descriptions are column 5'
+covers = 4
+
+[[section.reading]]
+column = 5
+mark = "}"
+unsayable = "the running total the sentence calls Total bonus, which needs every Improvement Method level"
+from = 'the sentence reads "For every 25 LVs across all Improvement Methods upgrades at the Bell ... @ Total bonus: }x"'
+covers = 1
+
+[[section.reading]]
+column = 5
+mark = "$"
+unsayable = "a count of the reader's own -- strings on their harp, opals invested"
+from = 'the sentence reads "I see you currently have $ different strings on your harp"'
+covers = 2
+
+[[section.reading]]
+column = 5
+mark = "#"
+unsayable = "a count of the reader's own"
+from = 'the sentence reads "You have mined # so far!"'
+covers = 3
+
+[[section]]
+name = "LampWishes"
+name_column = 4
+
+[[section.reading]]
+column = 4
+mark = "}"
+unsayable = "the second of the wish's three bonuses, each of which needs the lamp's level"
+from = 'Holes("LampWishCost") is the only rule reading CustomLists.LampWishes; the sentence lists three bonuses marked `{`, `}` and `~`'
+covers = 3
+
+[[section.reading]]
+column = 4
+mark = "~"
+unsayable = "the third of the same three bonuses"
+from = 'the sentence reads "+{% Cooking Speed @ +}% Shiny Mob LV Up & Breedability Rate @ +~% Lab EXP gain"'
+covers = 3
+
+[[section.reading]]
+column = 4
+mark = "$"
+unsayable = "a second multiplier on the one wish that grants two"
+from = 'the sentence reads "a #x bonus to Well and Harp resource gain! Oh, and $x for Jar Rupie gain"'
+covers = 1
+
+[[section.reading]]
+column = 4
+mark = "#"
+unsayable = "the first of that wish’s two multipliers"
+from = 'the sentence reads "a #x bonus to Well and Harp resource gain! Oh, and $x for Jar Rupie gain"'
+covers = 1
+
+[[section]]
+name = "Owlz"
+name_column = 0
+
+[[section.reading]]
+column = 5
+mark = "}"
+unsayable = "the owl upgrade's running total, which reads its level out of the save"
+from = 'Summoning and Summoning2 read CustomLists.Owlz beside the save, the shape every upgrade table has'
+covers = 5
+
+[[section.reading]]
+column = 5
+mark = "]"
+unsayable = "the same running total, on the three rows that write it with a bracket instead"
+from = 'the sentences read "Bluefin fishing speed is ]x Faster" and "Shiny fishing speed is ]x faster"'
+covers = 3
+
+[[section.reading]]
+column = 5
+mark = "~"
+unsayable = "the same running total again, on the two rows that write it with a tilde"
+from = 'the sentence reads "All fish upgrades are ~% cheaper"'
+covers = 2
+
+[[section]]
+name = "GodsInfo"
+name_column = 0
+
+[[section.reading]]
+column = 1
+mark = "$"
+unsayable = "a level granted per day played, which is a clock reading"
+from = 'the sentence reads "Every day you play, you get +$ LV for these Alchemy Bubbles"'
+covers = 1
+
+[[section.reading]]
+column = 1
+mark = "#"
+unsayable = "which bubbles the god links to, listed by the running game"
+from = 'the sentence reads "you get +$ LV for these Alchemy Bubbles: @ # @"'
+covers = 1
+
+[[section]]
+name = "GamingUpg"
+name_column = 0
+
+[[section.reading]]
+column = 0
+mark = "}"
+unsayable = "a count of the achievements the reader has unlocked"
+from = 'the sentence reads "x1.03 per Achievement you have unlocked (}). Total bonus: x{"'
+covers = 1
+
+[[section]]
+name = "AlchemyDescription"
+depth = 2
+name_column = 9
+
+[[section.reading]]
+column = 9
+mark = "$"
+unsayable = "the bubble's second value, which needs the reader's own stat above a threshold"
+from = 'CauldronStats reads CustomLists.AlchemyDescription beside the save; the sentences read "Increases base damage by +$. This bonus increases based on how much Max HP you have above 250"'
+covers = 8
+
+# ---------------------------------------------------------------------------
+# THE THREE THAT ARE NOT READOUTS AT ALL.
+#
+# In these the number is already in the row, so the mark is the page's to write
+# and not ours to fill. They are the reason `presentation` exists as a verdict:
+# marked unsayable they would print `?` where the page has the answer in hand,
+# and left unwritten they would print `?` for the same reason.
+# ---------------------------------------------------------------------------
+
+[[section]]
+name = "TalentDescriptions"
+depth = 2
+
+[[section.reading]]
+column = 0
+mark = "}"
+presentation = "the talent's second growth table, which the wiki writes as (Table 2)"
+from = 'a talent carries two curves -- CustomLists.TalentDescriptions[t][1] holds both, and Template:TalentStore publishes them as Form1/X1/X2 and Form2/Y1/Y2 -- and Module:Talent already writes `{` as (Table 1) and `}` as (Table 2)'
+covers = 176
+
+[[section]]
+name = "StarQuests"
+name_column = 7
+
+[[section.reading]]
+column = 7
+mark = "}"
+presentation = "the target of Progress:{/}, which is the row's own column 5"
+from = 'no rule reads CustomLists.StarQuests. Column 5 is the count the sentence asks for: it agrees on all 44 rows whose sentence names one -- "on four players" with 4, "on 3 players" with 3 -- and disagrees on none. The `{` beside it is progress the reader has made, which no page holds.'
+covers = 49
+
+[[section]]
+name = "TaskShopDesc"
+depth = 2
+name_column = 0
+
+[[section.reading]]
+column = 0
+mark = "}"
+presentation = "a name, not a number: the next entry of the row's own `|`-separated list at column 9"
+from = 'CustomLists.TaskShopDesc[0][0] is "Inventory_Bag_}_is_applied_to_everyone," with column 9 "B|C|E|F|H|..." and [0][5] is "Unlocks_recipe_to_craft_Amarok_}." with column 9 "Shoes|Pants|Torso|Helmet|Pendant|SoldOut" -- the mark steps through that list as the shop level rises'
+covers = 8
+
+# ---------------------------------------------------------------------------
+# THE FOUR SECTIONS STORED THE OTHER WAY UP.
+#
+# An ordinary section is a list of rows and a row is a list of columns, so
+# column 12 says the same thing on every row. These four are a list of
+# **purposes**, and each purpose is a whole table: `NinjaInfo[38]` is 35
+# summoning bonuses and `NinjaInfo[38][0]` is one of their sentences. "Column
+# 33" is not a column of anything, so the section says `transposed = true` and a
+# reading covers a **purpose**, written `index` where the others write `column`.
+# `covers` counts that mark inside that one purpose, and is checked the same way.
+#
+# **A mark in a transposed section can never be said from its own row, and that
+# is structural rather than a gap in this file.** In an upright section a row is
+# a list of columns, so a `}` can be a number sitting three columns along --
+# which is what `presentation` means, and what most of the entries above are. A
+# transposed row *is* the sentence: there is no row of numbers beside it to
+# point at. So every mark here is settled `unsayable`, and the reason is written
+# once per purpose rather than 151 times.
+#
+# Measured on 1.21: 20 purposes carry 151 marks, and `covers` on each entry
+# below is that purpose's own count.
+#
+#   NinjaInfo    3 purposes,  43 marks
+#   Research     6 purposes,  62 marks
+#   Spelunky    10 purposes,  39 marks
+#   EmperorBon   1 purpose,    7 marks
+#
+# **Fourteen of the twenty purposes are not identified.** `NinjaInfo[38]`,
+# `NinjaInfo[41]`, `Research[34]`, `Research[36]`, `Spelunky[18]` and
+# `Spelunky[20]` are named in `overrides/names/section_indexes/`; the rest are
+# read by no rule in the rendered logic and named by nothing, so their entries
+# say that and no more. They are on the developer question list, which is where
+# a table nobody has identified goes.
+# ---------------------------------------------------------------------------
+
+[[section]]
+name = "NinjaInfo"
+transposed = true
+
+[[section.reading]]
+index = 31
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule in the rendered logic reads CustomLists.NinjaInfo[31], and overrides/names/section_indexes/NinjaInfo.toml does not name it. Ten short bonus labels -- +{%_DMG, }x_Gaming_Evo -- with nothing saying whose'''
+covers = 2
+
+[[section.reading]]
+index = 38
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Summoning("VotingBonusz", t) = CustomLists.NinjaInfo[38][round(1 + 3 * t)] * Summoning("VotingBonuszMulti", 0, 0), gated on save.PixelHelperActor[25].ActorEvents_670._GenINFO[36] -- so which bonus applies and how much it is multiplied by are both the save's'''
+covers = 14
+
+[[section.reading]]
+index = 41
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Summoning("MeritocBonusz", t) = CustomLists.NinjaInfo[41 = MeritocBonusz][round(1 + 3 * t)] * Summoning("MeritocBonuszMulti", 0, 0), gated on t == save.OptionsListAccount[453]'''
+covers = 27
+
+[[section]]
+name = "Research"
+transposed = true
+
+[[section.reading]]
+index = 4
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Research[4] and section_indexes does not name it. Ten sentences, eight of them Multiplies_highlighted_bonuses_by_}x'''
+covers = 8
+
+[[section.reading]]
+index = 19
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Research[19] and section_indexes does not name it. 32 sentences, of which nine read Nothing..._yet...'''
+covers = 8
+
+[[section.reading]]
+index = 19
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose, whose $ runs are written Current_Research_Rate:$ and you're_getting_$x_Damage -- a running total of a table nobody has identified'''
+covers = 3
+
+[[section.reading]]
+index = 24
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Research[24] and section_indexes does not name it. Twelve sentences, the last five of which are jokes -- Infinite_Gems, 200%_Character_Size'''
+covers = 5
+
+[[section.reading]]
+index = 34
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Research[34] is named KnowledgeBonusTOT in section_indexes, from the rule that reads it. TOT is the running total itself, and }x_higher_Fuel_Capacity is that total written as a multiplier'''
+covers = 3
+
+[[section.reading]]
+index = 34
+mark = "^"
+unsayable = "a count of the reader's own, which no page holds"
+from = '''+^%_chance_for_+1_Tier_for_cooked_sushi. ^ is always a tally of the reader's own, which core/bonuses/marks.py records for every section at once'''
+covers = 4
+
+[[section.reading]]
+index = 36
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Research[36] is named SushiUnlockBonus by its own contents; no rule reads it, and every sentence -- }x_multiplier_to_Research_EXP_gain -- is a total the running game computes'''
+covers = 27
+
+[[section.reading]]
+index = 40
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Research[40] and section_indexes does not name it. Eight entries: four sentences, then the numbers 4, 5, 6 and 7'''
+covers = 4
+
+[[section]]
+name = "Spelunky"
+transposed = true
+
+[[section.reading]]
+index = 2
+mark = "$"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''no rule reads CustomLists.Spelunky[2]; its thirteen entries are the run's own heads-up display -- $%_Stamina_Returned, $_Booms_Left -- every one a value the running game is holding'''
+covers = 8
+
+[[section.reading]]
+index = 18
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Spelunky[18] is named BigFishCost in section_indexes, from the rule that reads it; }x_Class_EXP_Gain is a total that rises with the upgrade's level'''
+covers = 1
+
+[[section.reading]]
+index = 20
+mark = "}"
+unsayable = "the running total the game shows while you play, which reads a level or a count out of the save. The row is the sentence and there is no column beside it holding the number"
+from = '''Spelunky[20] is named LoreEpiBon in section_indexes, from the rule that reads it; }x_Bones, }x_Dust and the rest are that bonus's running total'''
+covers = 7
+
+[[section.reading]]
+index = 23
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[23] and section_indexes does not name it. Nine sentences, three of which read +{%_who_knows'''
+covers = 1
+
+[[section.reading]]
+index = 25
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[25] and section_indexes does not name it. Six divinity sentences'''
+covers = 1
+
+[[section.reading]]
+index = 25
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose: Total_Bonus:$x_Class_EXP and Your_Divinity_LV_of_$ are running totals of a table nobody has identified'''
+covers = 3
+
+[[section.reading]]
+index = 25
+mark = "^"
+unsayable = "a count of the reader's own, which no page holds"
+from = '''the same purpose; ^ is always a tally of the reader's own'''
+covers = 1
+
+[[section.reading]]
+index = 27
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[27] and section_indexes does not name it. Nine pearl and clam sentences'''
+covers = 4
+
+[[section.reading]]
+index = 27
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose: Pearls_you_find_are_worth_$_instead_of_just_1 is a running total of a table nobody has identified'''
+covers = 5
+
+[[section.reading]]
+index = 30
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[30] and section_indexes does not name it. Nine reward sentences, eight of them written with plain numbers'''
+covers = 1
+
+[[section.reading]]
+index = 35
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[35] and section_indexes does not name it. Six entries, the first of which is the placeholder }x____'''
+covers = 2
+
+[[section.reading]]
+index = 35
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose: -$%_Costs is a running total of a table nobody has identified'''
+covers = 1
+
+[[section.reading]]
+index = 38
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[38] and section_indexes does not name it. Twelve Bubba sentences, ten of them written with plain numbers'''
+covers = 2
+
+[[section.reading]]
+index = 40
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''no rule reads CustomLists.Spelunky[40] and section_indexes does not name it. Six sentences, each carrying a triggered effect after the break'''
+covers = 2
+
+[[section]]
+name = "EmperorBon"
+transposed = true
+
+[[section.reading]]
+index = 0
+mark = "}"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''reports/unknown-indexes.md records EmperorBon[0] as read by nothing that carries a name, and section_indexes does not name it. Twelve sentences, one per world's own currency'''
+covers = 6
+
+[[section.reading]]
+index = 0
+mark = "$"
+unsayable = "what this list of sentences is has not been identified, so a reading on it would be a reading about a table nobody can check"
+from = '''the same purpose: $%_cheaper_Farming_Upgrades is a running total of a table nobody has identified'''
+covers = 1

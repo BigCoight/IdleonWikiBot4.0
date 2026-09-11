@@ -796,6 +796,45 @@ guarantee is unchanged and only the attribution is.
 
 ---
 
+## The fifth comparison
+
+**256. The changelog's fifth comparison is the maps, and it reads the merged
+export rather than an artefact of its own.**
+2026-09-08, wiring the scene renderer in once the placement error was a pixel.
+
+- **A map is a place, and a coordinate cannot answer the question a reader has.**
+  The data comparison already reports `Actors -> NPCs 18 -> X: 273 -> 254`, which
+  is exact and is hard to picture. The maps comparison says the same fact as a
+  town, drawn twice with a third pane marking every pixel that moved -- and a
+  person reading those finds a shop that moved without being told where to look.
+- **It comes last.** Order is most consequential to least, and this is the one
+  comparison whose facts are all in another one already.
+- **No fifth artefact.** A capture holds four files and the map rows are in the
+  merged export, keyed as `MapLayoutRepo` -- so a comparison keyed to a fifth
+  artefact would answer for no capture ever taken. The extracted section is not
+  an option either: re-derivation collects the four artefacts and drops the
+  sections, so half of any pair would have none.
+  The repository is found by the **last segment** of its key, because the leading
+  folders are where this project files the model rather than anything the game
+  says, and a repository that moves folder has not changed a map.
+- **The words always, the pictures only when asked for.** Drawing reads both
+  captures' bundles, resource tables and packed art, so ``build_changelog``
+  draws nothing unless it is given somewhere to draw: a comparison that writes
+  files nobody asked for cannot be run to answer a question. The command passes
+  the directory when it is writing a report, and ``--no-map-pictures`` is the way
+  out. A pair one side of which was archived without its inputs gets the words.
+- **A patch that changed no map prints "No map changed between these two
+  builds."** A comparison that found nothing and one that could not be made are
+  different answers and only one of them is good news, which is what this whole
+  package exists to keep apart.
+- **Its body is markdown and is not fenced**, unlike the other four, whose bodies
+  are laid out in columns. Fencing it would print the link to every picture
+  instead of showing it, which is the whole reason it exists.
+- Measured, 1.20d against 1.21: **1 of 161 maps changed** -- `uAquaaTown` gained
+  `NPCs 18` -- and the difference pane counts 7,050 pixels.
+
+---
+
 ## Closed, do not reopen
 
 **37 / 71. The 93 historical bundles in the 3.0 tree are not back-filled.**

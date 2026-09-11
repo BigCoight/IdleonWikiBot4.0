@@ -1,8 +1,11 @@
-"""The four comparisons in one report.
+"""The five comparisons in one report.
 
 Order is inventory first: a section that appeared means the bot is not reading
 something the game now ships, and that outranks any number that moved. Then the
-data, then the rules, then the art -- roughly most consequential to least.
+data, then the rules, then the art, then the maps -- roughly most consequential
+to least. The maps come last because they are the same facts as the data, said
+again as a place: `Actors -> NPCs 18 -> X: 273 -> 254` is exact and it is hard
+to picture, and a reader who has read the row still wants to see the town.
 
 Each comparison is run against the archive rather than the live tree, so a
 version whose bundle Steam overwrote months ago still answers. Where a capture
@@ -11,7 +14,7 @@ command that writes it. It must never come back "no changes"; a comparison that
 could not be made and one that found nothing are different answers, and only one
 of them is good news.
 
-The four ``render()`` signatures genuinely differ -- one takes a context width,
+The ``render()`` signatures genuinely differ -- one takes a context width,
 one takes a field switch -- so they are called out one at a time here rather than
 funnelled through a common ``**kwargs``. A shared shape belongs in the diff
 package, where the comparisons themselves live, if one is wanted.
@@ -34,10 +37,12 @@ from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.store.archive import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.rederive import read_or_rederive
+from idleonwikibot.core.tools.scenes import map_diff
 
 #: What produced the artefacts a report compared. Printed in every header,
 #: because the two answer different questions: at-the-time is "what changed
-#: between these builds as we saw them", re-derived is "what changed in the
+#: between these builds as this project saw them", re-derived is "what changed
+#: in the
 #: game". A reader who cannot tell which they hold reads this project's own model
 #: changes as the game's.
 AT_THE_TIME = "at-the-time artefacts, as each capture recorded them"
@@ -54,14 +59,31 @@ ASSET_LIMIT = 40
 #: Where the per-repository and per-function pages go, beside the index.
 PAGES_DIR = "changelog"
 
+#: Where a changed map's three pictures go, relative to the index that links
+#: them, and the repository the maps comparison reads.
+MAP_PICTURES = f"{PAGES_DIR}/maps"
+
+#: How many changed maps are drawn. Every one that changed is named either way;
+#: this is only how many are pictured, because a picture is three renders of a
+#: whole map and a patch that moved forty of them would take the report with it.
+MAPS_LIMIT = 12
+
 
 @dataclass(frozen=True)
 class Comparison:
-    """One of the four, or the reason it could not be made."""
+    """One of the five, or the reason it could not be made."""
 
-    artefact: Artefact
+    #: Which of a capture's four files this reads. ``None`` for the maps, which
+    #: read the export's own `MapLayoutRepo` rather than a file of their own:
+    #: a capture keeps the merged export and not the sections, so a comparison
+    #: keyed to a fifth artefact would answer for no capture ever taken.
+    artefact: Artefact | None
     title: str
     body: str
+    #: Whether the body is laid out in columns and belongs in a fenced block.
+    #: The maps' is markdown of its own, and fencing it would print the link to
+    #: every picture instead of showing it.
+    fenced: bool = True
     #: False when the capture did not hold what this comparison reads.
     made: bool = True
     needs_attention: bool = False
@@ -280,9 +302,12 @@ class Changelog:
             if not one.made:
                 lines.append("Not comparable from the archive.")
                 lines.append("")
-            lines.append("```")
-            lines.append(one.body)
-            lines.append("```")
+            if one.fenced:
+                lines.append("```")
+                lines.append(one.body)
+                lines.append("```")
+            else:
+                lines.append(one.body)
             lines.append("")
         return "\n".join(lines)
 
@@ -405,23 +430,96 @@ def _assets(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Compariso
     )
 
 
+def _maps(
+    old: ArchivedVersion, new: ArchivedVersion, limit: int, pictures: Path | None
+) -> Comparison:
+    """Which places changed, said in words and -- where it can -- in pictures.
+
+    The rows come from the same export the data comparison reads, so a map is
+    here exactly when the changelog has something to say about it, and no
+    capture needs an artefact it was never taken with.
+
+    A picture is drawn only where both captures kept the build it would be drawn
+    from. **A map is a place, and the question a reader has is what it looks
+    like now**, which the coordinates above cannot answer; where the bundle or
+    the packed art is gone the words stand alone and this says which is missing
+    rather than leaving a reader to wonder where the pictures went.
+    """
+    title = "5. MAPS -- which places changed, and what they look like now"
+    try:
+        was = map_diff.from_export(map_diff.maps_repo(_read(old, Artefact.DATA)))
+        now = map_diff.from_export(map_diff.maps_repo(_read(new, Artefact.DATA)))
+    except MissingArtefact as error:
+        return Comparison(artefact=None, title=title, body=str(error), made=False)
+    if not was or not now:
+        return Comparison(
+            artefact=None,
+            title=title,
+            body=(
+                f"Neither capture's export holds {map_diff.MAPS_REPO}, so no "
+                f"map can be "
+                f"compared. It is written by:\n    "
+                f"{Artefact.DATA.produced_by(new.label)}"
+            ),
+            made=False,
+        )
+    moved = map_diff.changed_rows(was, now)
+    changes = _drawn(old, new, moved, limit, pictures)
+    return Comparison(
+        artefact=None,
+        title=title,
+        body=map_diff.summary(moved, changes, MAP_PICTURES, len(now)),
+        fenced=False,
+    )
+
+
+def _drawn(
+    old: ArchivedVersion,
+    new: ArchivedVersion,
+    moved: dict[str, list[str]],
+    limit: int,
+    pictures: Path | None,
+) -> list[map_diff.Change]:
+    """The maps that were drawn, which is none unless both sides can be.
+
+    Drawing reads a whole capture -- its bundle, its resource table and its
+    packed art -- so a run that was not asked for pictures, or a pair one side
+    of which was archived without its inputs, gets the words alone.
+    """
+    if pictures is None or not moved:
+        return []
+    if old.archive is None or not (old.has_bundle and old.has_pak):
+        return []
+    if new.archive is None or not (new.has_bundle and new.has_pak):
+        return []
+    return map_diff.draw_changed(
+        old.archive, old.entry, new.entry, moved, sorted(moved)[:limit], pictures
+    )
+
+
 def build_changelog(
     old: ArchivedVersion,
     new: ArchivedVersion,
     limit: int | None = None,
     mode: str = AT_THE_TIME,
+    pictures: Path | None = None,
 ) -> Changelog:
-    """Run all four comparisons over two captures.
+    """Run all five comparisons over two captures.
 
     Args:
         old: The earlier capture.
         new: The later one.
         limit: One cut-off for every list, overriding the per-comparison
-            defaults. Left alone by default, since the four are tuned to very
+            defaults. Left alone by default, since the five are tuned to very
             different row counts.
         mode: What produced the artefacts being compared. The caller re-derives
             -- this only records which question the answer belongs to, because
             re-deriving here would make it happen as a side effect of asking.
+        pictures: Where a changed map's three pictures are drawn. ``None`` --
+            the default -- names every map that changed and draws none of them,
+            which is what a caller that is not writing a report wants: the
+            pictures are files, and a comparison that writes files nobody asked
+            for is one that cannot be run to answer a question.
     """
     return Changelog(
         old=old,
@@ -432,6 +530,7 @@ def build_changelog(
             _data(old, new, limit or DATA_LIMIT),
             _logic(old, new, limit or LOGIC_LIMIT),
             _assets(old, new, limit or ASSET_LIMIT),
+            _maps(old, new, limit or MAPS_LIMIT, pictures),
         ],
     )
 

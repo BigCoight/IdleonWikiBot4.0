@@ -43,18 +43,26 @@ which the ``Backgrounds`` actor turns into ``Plat10.png``. The game ships 217 of
 those. Nothing in the map file mentions any of it, and without it a decoded map
 comes out as its furniture and its people floating on an empty background.
 
-**How it is arranged.** ``setAnimation`` is one of ten calls a scene makes on an
-actor its file placed, and the other nine are just as much a statement about how
-the map looks::
+**How it is arranged.** ``setAnimation`` is one of twenty-five calls a scene
+makes on an actor its file placed, and the rest are just as much a statement
+about how the map looks::
 
     c.getActor(14).setY(374)
     c.getActor(14).growTo(2, 2, 0)
     c.getActor(31).recycleActor()
 
 A picture built from the file alone draws the first at a position the game
-overrides, the second at half the size, and the third at all. There are **1,495
+overrides, the second at half the size, and the third at all. There are **1,496
 such calls across 161 map behaviours**, and every one of them joins to an actor
 the file places.
+
+**Not every call is layout.** Twelve of the twenty-five are read here; the
+others say nothing a still picture can show -- ``fadeTo`` and ``set_alpha`` are
+a change over time, ``makeAlwaysSimulate`` is about what the engine keeps
+running, and ``getZIndex``, ``getY`` and the other readers ask rather than
+tell. A call is read where it changes where an actor is, how big it is, which
+picture it shows, what colour it is, whether it is drawn, or where in the draw
+order it sits.
 
 **Only ``init`` counts.** It runs once as the map loads, so what it says is the
 arrangement the map has when a player arrives. The same calls appear in
@@ -97,20 +105,31 @@ INIT = "init"
 #: Leading, because a call carries more than its value. ``growTo`` is written
 #: ``growTo(2, 2, .3, t.linear)``: two factors, then how long the change takes
 #: and how it eases, neither of which is a size. Requiring every argument to be
-#: a number found none of the 63.
+#: a number finds none of the 63.
 ARRANGING: dict[str, int] = {
     "setX": 1,
     "setY": 1,
     "growTo": 2,
     "setCurrentFrame": 1,
-    "setZIndex": 1,
     "disableActorDrawing": 0,
+    "enableActorDrawing": 0,
     "recycleActor": 0,
     "sendToBack": 0,
     "bringToFront": 0,
     "moveToTop": 0,
     "moveToBottom": 0,
 }
+
+#: Calls whose argument is not a number and is still worth reading. Each reader
+#: returns the numbers to record or ``None`` to refuse the call outright.
+#:
+#: **No ``setZIndex`` in the game takes a number.** All 13 are
+#: ``<some actor>.getZIndex() + 1``, so requiring a number finds none of them
+#: and leaves the field set on nothing. Nine name an actor: three name one of the
+#: same map by its own number, which is an order this can keep, and five name
+#: ``OriginPixelActor[0]``, which is the player -- who is not in the map file
+#: and not in a picture of it, so those are refused rather than guessed at.
+SPECIAL = ("setZIndex", "setFilter")
 
 #: The calls this looks for, compared as bytes because the walk visits every
 #: node of a 25 MB bundle.
@@ -164,13 +183,13 @@ PROTOTYPE = b"prototype"
 
 #: The attribute holding the map's terrain, and the slot of it the drawing
 #: reads. Slot 0 is written beside it and is not what names a picture.
+#:
+#: The ``Backgrounds`` actor turns that number into ``Plat<n>.png``. The game
+#: also ships a ``PlatE<n>`` for an event and a ``Plat144_<x>`` for one map with
+#: a variant, and neither is what a map is normally drawn on.
 PLATFORMS = '"Platforms"'
 PLATFORM_SLOT = 1
 
-#: What the ``Backgrounds`` actor makes of that number. The game also has a
-#: ``PlatE<n>`` for an event and a ``Plat144_<x>`` for one map with a variant,
-#: and neither is what a map is normally drawn on.
-PLATFORM_IMAGE = "Plat{number}.png"
 
 #: The actor type whose behaviour hangs a map's parallax picture, and the
 #: two lists it builds the map groups in. Its own sprite is two pixels
@@ -178,9 +197,6 @@ PLATFORM_IMAGE = "Plat{number}.png"
 STATIC_BACKGROUND = 81
 HOLDER = "_DummyList"
 GROUPS = "_AllMapsForAnimationX"
-
-#: What that behaviour makes of the group's position.
-BACKGROUND_IMAGE = "{number}bg.png"
 
 
 def find_scene_animations(tree: Tree) -> dict[int, dict[int, tuple[str, ...]]]:
@@ -380,6 +396,17 @@ class Arrangement:
     #: `GrasslandaTown` is exactly this: `init` keeps it and
     #: ``_event_Updating`` takes it away.
     removed_running: tuple[tuple[str, str], ...] = ()
+    #: The degrees ``setFilter`` turns the actor's colours by. Every filter a
+    #: map's ``init`` applies is ``createHueFilter(<degrees>)`` on one actor,
+    #: so this is a hue rotation and nothing else; a filter of any other kind
+    #: is refused rather than recorded as a rotation of nothing.
+    hue: float | None = None
+    #: The instance this one is drawn beside, and on which side. ``(5, 1)`` is
+    #: ``setZIndex(getActor(5).getZIndex() + 1)`` -- immediately in front of
+    #: actor 5. Only where the call names an actor of this map: the five that
+    #: name the player are refused, since a map picture has no player to
+    #: measure from.
+    beside: tuple[int, int] | None = None
     #: What the code does to its place in the draw order, and **where in the
     #: handler it said so**. Each ``sendToBack`` puts that actor behind
     #: everything at the moment it runs, so of two actors sent back the later
@@ -389,7 +416,6 @@ class Arrangement:
     to_back: bool = False
     to_front: bool = False
     ordered_at: int = 0
-    z_index: int | None = None
 
     @property
     def touched(self) -> bool:
@@ -403,7 +429,8 @@ class Arrangement:
             or not self.drawn
             or self.to_back
             or self.to_front
-            or self.z_index is not None
+            or self.hue is not None
+            or self.beside is not None
         )
 
 
@@ -675,10 +702,10 @@ def find_actor_growth(tree: Tree) -> dict[int, tuple[float, float]]:
         "Secretkeeper" != this._NPCname && this.actor.growTo(2, 2, .01, t.linear)
 
     That is the NPCs, and it is why they come out half size in a picture built
-    from the map file and the scene code alone. It was found by measurement
-    before it was found in the bundle: of thirteen actors located in five
-    screenshots not one was an NPC, and searching again at twice the size put
-    `Grasslands_Gary` at 5.4 error against 50.1.
+    from the map file and the scene code alone. The measurement says the same:
+    of thirteen actors located in five screenshots not one is an NPC, and
+    searching again at twice the size puts `Grasslands_Gary` at 5.4 error
+    against 50.1.
 
     **Only a behaviour that resizes itself exactly once is read.** Sixteen of the
     nineteen that grow themselves do it several times over -- `Scenery2` has
@@ -713,7 +740,7 @@ def _holds_by_default(node: Node) -> bool:
 
     The first holds for every NPC but one and is a property of the type. The
     second holds only for the portals a map asks to be flipped, and reading it
-    as the type's own turned **every** portal in the game back to front.
+    as the type's own turns **every** portal in the game back to front.
 
     So a guard that tests an instance's own value for **equality** is refused --
     it is per-instance state, and :func:`find_scene_creations` carries the value
@@ -772,8 +799,8 @@ class Event:
     had that event switched on at any given moment is not in the bundle and
     cannot be recovered from it -- and the archive's own date is no help, since
     it records when a build was *captured* rather than when it was live: 1.20a
-    and 1.20d were both taken on the same afternoon, minutes apart, and 1.20a
-    names an event whose deadline was two months earlier.
+    and 1.20d are both taken on the same afternoon, minutes apart, and 1.20a
+    names an event whose deadline is two months earlier.
 
     So the event a build names is treated as the event that build shows, which
     is a stated assumption rather than a measurement, and the page says which
@@ -1010,13 +1037,13 @@ def find_actor_animation_growth(
         D.contains("Wheelz Ticketz Event_cardo Chesto ...".split(" "),
                    "" + this.actor.getAnimation()) && this.actor.growTo(2, 2, .01)
 
-    That is `Scenery3`, and it is the reason a card on `GrasslandaTown` came out
-    at half the size of everything around it: the type is one of the sixteen
+    That is `Scenery3`, and without it a card on `GrasslandaTown` comes out at
+    half the size of everything around it: the type is one of the sixteen
     whose behaviour grows itself several ways, so :func:`find_actor_growth`
     refuses it -- rightly, because there is no single answer -- and the answer is
     per animation rather than per type.
 
-    **The map's own code already told us which animation each actor shows**, so
+    **The map's own code already says which animation each actor shows**, so
     the guard is one this can evaluate rather than state the game holds. Only
     two shapes are read, and between them they cover every case in the bundle: a
     membership test against a list written out as a literal, and an equality
@@ -1201,7 +1228,16 @@ def _arrange(
     elif method == "setCurrentFrame":
         one.frame = int(values[0])
     elif method == "setZIndex":
-        one.z_index = int(values[0])
+        one.beside = (int(values[0]), int(values[1]))
+    elif method == "setFilter":
+        one.hue = values[0]
+    elif method == "enableActorDrawing":
+        # One actor in the game: an `init` that hides it and shows it again,
+        # both times unconditionally. Where either arm is conditional this says
+        # nothing, because the hiding is kept as a candidate rather than
+        # applied and there is nothing to take back.
+        if sure:
+            one.drawn, one.removed = True, ""
     elif method in ("disableActorDrawing", "recycleActor"):
         if sure:
             one.drawn = False
@@ -1249,26 +1285,31 @@ def _one_edit(
     if name is None:
         return None
     method = _text(name)
-    if method not in ARRANGING:
+    if method not in ARRANGING and method not in SPECIAL:
         return None
-    needed = ARRANGING[method]
+    needed = ARRANGING.get(method, 0)
     arguments = _arguments(node)
     values: tuple[float, ...] = ()
 
     instance = _actor_number(function.child_by_field_name("object"))
     if instance is None:
         # The actor is the argument rather than the subject.
-        if needed or len(arguments) != 1:
+        if method in SPECIAL or needed or len(arguments) != 1:
             return None
         instance = _actor_number(arguments[0])
         if instance is None:
             return None
+    elif method in SPECIAL:
+        special = _beside(arguments) if method == "setZIndex" else _hue(arguments)
+        if special is None:
+            return None
+        values = special
     elif needed:
         if len(arguments) < needed:
             return None
         read = [_number(one) for one in arguments[:needed]]
-        # `setZIndex(getGameAttribute("OriginPixelActor")[0].getZIndex())` is a
-        # value the game works out as it runs. Refused, not guessed at.
+        # `setY(getActor(3).getY() - 40)` is a value the game works out as it
+        # runs. Refused, not guessed at.
         if any(one is None for one in read):
             return None
         values = tuple(one for one in read if one is not None)
@@ -1287,6 +1328,67 @@ def _one_edit(
         None if sure else _guard_of(node),
         handler,
     )
+
+
+def _beside(arguments: list[Node]) -> tuple[float, ...] | None:
+    """``setZIndex(getActor(N).getZIndex() + k)`` as that actor and the step.
+
+    Returns:
+        ``None`` unless the call reads one actor of this map. A depth measured
+        from ``OriginPixelActor`` is the player's, and a map picture has no
+        player to measure from; a depth worked out any other way is refused for
+        the same reason a computed position is.
+    """
+    if len(arguments) != 1 or arguments[0].type != "binary_expression":
+        return None
+    node = arguments[0]
+    left = node.child_by_field_name("left")
+    right = node.child_by_field_name("right")
+    operator = node.child_by_field_name("operator")
+    if left is None or right is None or operator is None:
+        return None
+    step = _number(right)
+    if step is None or _text(operator) not in ("+", "-"):
+        return None
+    if left.type != "call_expression":
+        return None
+    function = left.child_by_field_name("function")
+    if function is None or function.type != "member_expression":
+        return None
+    name = function.child_by_field_name("property")
+    if name is None or _text(name) != "getZIndex":
+        return None
+    other = _actor_number(function.child_by_field_name("object"))
+    if other is None:
+        return None
+    return (float(other), step if _text(operator) == "+" else -step)
+
+
+def _hue(arguments: list[Node]) -> tuple[float, ...] | None:
+    """``setFilter([createHueFilter(<degrees>)])`` as those degrees.
+
+    Returns:
+        ``None`` for a filter of any other kind, or for a list of more than one.
+        Every filter a map's ``init`` applies is a single hue rotation, and
+        recording a brightness filter as a rotation of nothing would draw the
+        actor in a colour nothing asked for.
+    """
+    if len(arguments) != 1 or arguments[0].type != "array":
+        return None
+    inside = [one for one in arguments[0].children if one.is_named]
+    if len(inside) != 1 or inside[0].type != "call_expression":
+        return None
+    function = inside[0].child_by_field_name("function")
+    if function is None or function.type != "member_expression":
+        return None
+    name = function.child_by_field_name("property")
+    if name is None or _text(name) != "createHueFilter":
+        return None
+    made = _arguments(inside[0])
+    if len(made) != 1:
+        return None
+    degrees = _number(made[0])
+    return None if degrees is None else (degrees,)
 
 
 def _guard_of(node: Node) -> Gate | None:
@@ -1468,9 +1570,8 @@ def _unconditional(node: Node) -> bool:
         if (..., createRecycledActor(getActorType(47), 3, 234, 2), ...,
             "On" == eventStatus() && 0 == CurrentMap) { ... }
 
-    Those portals run every time. Treating the whole ``if`` as a guard, which is
-    what this did first, refused them and left every map without a way out of
-    it.
+    Those portals run every time. Treating the whole ``if`` as a guard refuses
+    them and leaves every map without a way out of it.
 
     So the walk asks which child it came up through: the condition of an ``if``
     or a ternary, or the left of an ``&&``, is on the always-run side; the body,

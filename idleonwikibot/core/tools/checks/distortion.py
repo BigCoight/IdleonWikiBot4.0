@@ -49,7 +49,8 @@ LOOPS = frozenset(
     {"for_statement", "for_in_statement", "while_statement", "do_statement"}
 )
 
-#: A standalone identifier in our own rendered text. The lookbehind keeps the
+#: A standalone identifier in this project's own rendered text. The lookbehind
+#: keeps the
 #: `s` of `save` and the `x` of `a.x` out.
 _NAME = re.compile(r"(?<![\w.])([A-Za-z_]\w*)")
 

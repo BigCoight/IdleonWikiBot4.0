@@ -23,7 +23,7 @@ class QuestNameRepo(Repository[QuestName]):
     first *character* publishes the three quests at difficulty 10 as difficulty
     1, and gets the one row reading `4f` right by luck rather than by reading.
 
-    Two tables beside it had never been read. `SceneNPCquestOrder` is 349 long,
+    **Two tables beside it are read as well.** `SceneNPCquestOrder` is 349 long,
     the same as this one, and its *n*th entry is the internal name of the quest
     the *n*th row describes -- so a row gains the string `NpcRepo` already
     carries, and the two join directly instead of by position.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 
 from idleonwikibot.core.extract.locate import parse
@@ -26,8 +26,30 @@ def readable_names() -> dict[str, str]:
         return {}
     return {str(k): str(v) for k, v in table.items()}
 
+
+def presentation() -> dict[str, str]:
+    """Functions whose rules draw rather than decide, from the overrides.
+
+    A judgement about what a rule is for, so it is a hand-worked fact and lives
+    in ``overrides/names/logic_kinds.toml`` with its evidence, not in a set
+    here. Returns the function name to what it is for, which is the sentence
+    the page prints.
+    """
+    try:
+        table = load("logic_kinds").get("presentation", [])
+    except FileNotFoundError:
+        return {}
+    return {str(one["function"]): str(one["is"]) for one in table}
+
+
 #: Names that read better shortened. The game's own name is kept in the id
 #: lookup table, so renaming here does not break annotation.
+#:
+#: **A whole-function rule takes its page name from here too**, and has to:
+#: `GetTalentNumber` is cited as `Talent` by a hundred rendered rules, and a
+#: page under the long name would leave every one of those citations pointing at
+#: a name the index does not list. A branch keeps the bundle's own name, which
+#: is what it always had.
 RENAME = {
     "GetTalentNumber": "Talent",
     "GetTalentNumberNoTalentTome": "TalentNoTome",
@@ -57,6 +79,18 @@ class Deciphered:
     #: a fact about the rendering, and the saved record's shape is what the
     #: archive and the logic diff already depend on.
     reused: list[str] = field(default_factory=list)
+    #: True where this rule is a whole function rather than one branch of one.
+    #: Not written to `_rules.json` and not needed there: such a rule's key is
+    #: its function's name, no branch key in the corpus is, and a reader of a
+    #: saved record can see it from the key alone.
+    whole: bool = False
+    #: What this rule draws, where it draws rather than decides, and empty
+    #: otherwise. The corpus is defined by shape and drawing code has the same
+    #: shape as a bonus, so `GrowImgInstREAL`'s twenty-four easing curves arrive
+    #: beside `SkillStats`'s thirty-seven skill bonuses. Saying so is the
+    #: alternative to filtering them out, which would leave a reader no way to
+    #: find out they were ever there. See `overrides/names/logic_kinds.toml`.
+    draws: str = ""
 
     def input_line(self) -> str:
         """The inputs, with a reused one saying so.
@@ -73,6 +107,10 @@ class Deciphered:
 
     def render(self, width: int = 96) -> str:
         lines = [f"{self.function}.{self.key}", "=" * (len(self.function) + len(self.key) + 1), ""]
+        if self.whole:
+            lines += ["the whole function: it dispatches on nothing", ""]
+        if self.draws:
+            lines += [f"presentation: {self.draws}", ""]
         if self.params:
             lines += [f"inputs: {self.input_line()}", ""]
         lines.append(_wrap(self.formula, width))
@@ -93,21 +131,28 @@ def _wrap(text: str, width: int) -> str:
 
 
 def _wrap_line(line: str, width: int) -> str:
+    """One long line folded, with every piece still inside its own block.
+
+    **The indent is put back afterwards rather than carried through the loop.**
+    Splitting an indented line on a space yields an empty token per space, and
+    the accumulator drops those, so the first piece arrives at column zero while
+    the continuations are indented -- a statement that has left its block.
+    """
     if len(line) <= width:
         return line
     indent = " " * (len(line) - len(line.lstrip()))
-    out: list[str] = []
+    pieces: list[str] = []
     current, depth = "", 0
     for token in line.split(" "):
         depth += token.count("(") - token.count(")")
         breakable = depth == 0 and token in {"+", "*", "-", "/"}
         if current and breakable and len(current) > width // 2:
-            out.append(current)
+            pieces.append(current)
             current = f"{indent}    {token}"
         else:
             current = f"{current} {token}" if current else token
-    out.append(current)
-    return "\n".join(out)
+    pieces.append(current)
+    return "\n".join([f"{indent}{pieces[0]}", *pieces[1:]])
 
 
 class Decipherer:
@@ -138,9 +183,18 @@ class Decipherer:
         self.source = bundle if bundle is not None else load_bundle().data
         self.tree = parse(self.source)
         dispatch = dispatch_by_function(self.tree, self.source)
-        self.functions = {
-            name: found.taken for name, found in dispatch.items() if found.taken
-        }
+        self.functions: dict[str, list[Branch]] = {}
+        for name, found in dispatch.items():
+            if not found.taken:
+                continue
+            branches = found.taken
+            if branches[0].whole and name in RENAME:
+                # A whole function is filed under the name its callers print.
+                # A branch is not: its function and key are what every saved
+                # rule and every archived capture is keyed by. See `RENAME`.
+                name = RENAME[name]
+                branches = [replace(one, function=name, key=name) for one in branches]
+            self.functions[name] = branches
         #: Branches the bundle holds that a guard keeps out of the corpus. Named
         #: rather than counted: each is a rule the game runs conditionally, and
         #: the guard is the only thing that could ever change that.
@@ -157,6 +211,8 @@ class Decipherer:
             Version(version, sections_root), rename=RENAME, with_proposals=with_proposals
         )
         self.with_proposals = with_proposals
+        #: Which functions draw rather than decide, read once for the run.
+        self.presentation = presentation()
         #: How many input names this run has printed, by verdict. The save-slot
         #: counts live on the annotator, which is where those names are applied;
         #: these are applied in the rewriter, so they are counted here.
@@ -212,6 +268,14 @@ class Decipherer:
             self.shadowed_inputs.extend(
                 f"{name} ({param})" for param in inputs.shadowed
             )
+            # The side effects the minifier folded into this branch's guard,
+            # rewritten as the statements they were written as and put back in
+            # front of the branch. Dropping them would state the branch's
+            # arithmetic without the assignment that set up one of its terms;
+            # see `logic.dispatch._effects_and_test`.
+            prelude = [
+                self.rewriter.rewrite(effect, inputs.shown) for effect in branch.prelude
+            ]
             rewritten = self.rewriter.rewrite(branch.body, inputs.shown)
             # A ternary arm is an expression, and it is the function's value for
             # this key. Saying `return` puts it in the same shape as every rule
@@ -222,6 +286,8 @@ class Decipherer:
                 if branch.returns_expression
                 else rewritten.text
             )
+            if prelude:
+                text = "\n".join([*(piece.text for piece in prelude), text])
             simplified, spans = simplify_counted(text)
             shown = shown_inputs(branch.params, branch.body, simplified)
             for counter in fields(Spans):
@@ -237,11 +303,15 @@ class Decipherer:
                 # hoisted locals are named from do not exist until the
                 # annotator has put them there.
                 formula=rename_hoists(self.annotator.annotate(simplified)),
-                calls=sorted(rewritten.calls),
-                state=sorted(rewritten.state),
+                # The prelude's own reads count as this rule's: it is one
+                # rule on the page and the cross-links come from these.
+                calls=sorted(rewritten.calls.union(*(p.calls for p in prelude))),
+                state=sorted(rewritten.state.union(*(p.state for p in prelude))),
                 size=branch.size,
                 params=[inputs.shown.get(p, p) for p in shown.kept],
                 reused=[inputs.shown.get(p, p) for p in shown.reused],
+                whole=branch.whole,
+                draws=self.presentation.get(branch.function, ""),
             )
         available = ", ".join(b.key for b in self.keys(function)[:10])
         raise KeyError(f"{function} has no branch {key!r}. Some it does have: {available}")

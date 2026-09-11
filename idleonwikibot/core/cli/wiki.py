@@ -57,9 +57,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of, title_of
 from idleonwikibot.repos.version import Version
 
-#: Differences that belong to the reference rather than to what we render: text
-#: it lost, values it truncated, and prose it holds because somebody typed it
-#: onto the wiki. A page differing only in these is a page we agree about.
+#: Differences that belong to the reference rather than to what this project
+#: renders: text it lost, values it truncated, and prose it holds because
+#: somebody typed it onto the wiki. A page differing only in these is a page the
+#: two agree about.
 REFERENCE_OWN = frozenset(
     {Kind.PUNCTUATION, Kind.TRUNCATION, Kind.PROSE, Kind.PLACEHOLDER}
 )
@@ -273,9 +274,10 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     why = needs_rederiving((old, new))
     if not args.at_the_time and (why is not None or args.rebuild):
         # A changelog page is published, so an unlike-for-unlike comparison is
-        # worse here than in the terminal: a reader has no way to tell our own
-        # models moving from the game moving, and the page does not say. On
-        # 1.19b -> 1.20 that was 9,243 of 29,895 field lines and 29 whole pages.
+        # worse here than in the terminal: a reader has no way to tell this
+        # project's own models moving from the game moving, and the page does
+        # not say. On 1.19b -> 1.20 that is 9,243 of 29,895 field lines and 29
+        # whole pages.
         if why is not None:
             print(f"  {why}")
         try:
@@ -425,8 +427,8 @@ def _written_pages(
             directory is a category (`Item`), the file is the repository
             (`SpecificItemRepo`) and the page is neither (`Items`). Asking for
             one name and getting nothing back, because the tree files things
-            under a name the wiki never shows, is a refusal about our own
-            filing convention.
+            under a name the wiki never shows, is a refusal about this
+            project's own filing convention.
     """
     found: list[tuple[str, str]] = []
     for folder in sorted((root / tree.value).iterdir()):

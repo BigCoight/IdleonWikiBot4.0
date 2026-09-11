@@ -17,6 +17,24 @@ A chapter is a heading over three or four bonuses, and a Cargo row is one thing.
 So each '''bonus''' is a row carrying the chapter it belongs to, and a page
 draws the heading by grouping on <code>ChapterName</code>.
 
+=== The bonus keeps the game's marks, and Form/X1/X2 fill them ===
+<code>Bonus</code> is the game's own sentence, marks and all. Both of its marks
+are '''the row's own curve''': <code>{</code> where the game writes that curve as
+a percentage or a flat number, <code>}</code> where it writes it as a multiplier
+&mdash; ''}x Total Spelunking POW''.
+
+<code>Form</code>, <code>X1</code> and <code>X2</code> are that curve: the
+game's function and the two arguments it takes. '''All three or none.''' What
+<code>X2</code> means depends on the function beside it &mdash; a rate under
+<code>add</code>, an interval under <code>decay</code> &mdash; so one without the
+other is a number nobody can read. Same three fields, same reason, as
+[[Template:TalentStore]].
+
+[[Module:Spelunking]] writes the marks from them. Before it had them it could
+only drop the mark, and the cell read ''"x Total Spelunking POW"'' &mdash; a
+finished sentence with its number missing, which is harder to spot than a
+sentence that admits it.
+
 === RequiredPages ===
 How many pages of that chapter the bonus needs. It is the game's own column, and
 it agrees with the hand-written table on '''all twenty''' bonuses that table
@@ -29,6 +47,9 @@ lists.
  |ChapterItem=String
  |Ordering=Integer
  |Bonus=Wikitext
+ |Form=String
+ |X1=Float
+ |X2=Float
  |RequiredPages=Float
 }}</noinclude><includeonly>{{#cargo_store:_table=SpelunkingChapters
  |Chapter={{{chapter|}}}
@@ -36,5 +57,8 @@ lists.
  |ChapterItem={{{chapterItem|}}}
  |Ordering={{{order|}}}
  |Bonus={{{bonus|}}}
+ |Form={{{form|}}}
+ |X1={{{x1|}}}
+ |X2={{{x2|}}}
  |RequiredPages={{{requiredPages|}}}
 }}</includeonly>

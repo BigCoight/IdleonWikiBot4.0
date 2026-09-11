@@ -105,8 +105,8 @@ def _assemble(fragments: list[Fragment]) -> Any:
     Most attributes are one key. `Cards` is four -- two account-wide, two per
     character -- and `EquipmentMap` is two plus their lengths. Taking only the
     fragment that *is* the whole attribute drops those entirely, and the rules
-    that read them then compute from an empty map and quietly disagree. That was
-    a real defect and it looked like the game disagreeing with us.
+    that read them then compute from an empty map and quietly disagree, which
+    reads as the game disagreeing with this project's rules.
     """
     whole = [one for one in fragments if not one.steps]
     if whole:

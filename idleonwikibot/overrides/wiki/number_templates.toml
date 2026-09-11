@@ -1,0 +1,311 @@
+# Which of the wiki's number templates a changelog field's value is written
+# through, and which are deliberately written through none.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+#
+# WHICH TEMPLATE A NUMBER GETS IS A PROPERTY OF THE FIELD, NOT OF THE VALUE.
+# A `0.5` meaning half a level sent to `Chancedisplay` publishes as `1 in 2`,
+# and both templates take anything without complaint. So the field is named
+# here and the value is never inspected to decide.
+#
+# A FIELD NAME IS NOT ENOUGH ON ITS OWN, so an entry names the repository too.
+# `ArtifactRepo`'s `Base find chance` runs to 1,500,000,000 and
+# `DiscoveryRepo`'s `Chance` to 60,000,000 -- neither is a probability, and a
+# rule reading the word "chance" would publish `1 in 6.7 E-10` on a public page.
+#
+# WHAT A FIELD IS, MEASURED. Over every consecutive pair of the 52 captures,
+# 50,693 numbers reach a changelog page under 825 (repository, field) pairs,
+# and 140 of those pairs ever reach 1,000 -- which is where `Numdisplay` starts
+# abbreviating. Below a thousand it writes the digits, so a field that never
+# gets there renders identically wrapped or not and needs no entry. That is why
+# this list is 39 entries and not 825.
+#
+#   name         the field's label, as the changelog's own first column prints
+#                it. The last segment only: a drop's `Sources > 3 > Chance` is
+#                `Chance`, because the same field inside a different element of
+#                the same list is not a different question.
+#   repository   the class name whose page it appears on. A field of the same
+#                name on another page is a separate entry, and must be.
+#   template     `numdisplay`, `chancedisplay` or `plain`.
+#   from         the evidence: what the field holds, and the range it takes
+#                across every capture. An entry without one is refused.
+#
+# `plain` IS AN ANSWER AND NOT AN ABSENCE. A field with no entry is written
+# exactly as it is today, so a `plain` entry is only ever written for one that
+# looks like it wants a template and must not have one. Those are the entries
+# worth reading before adding to this file.
+#
+# THE TRAP, AND IT IS MEASURED. `Numdisplay` keeps three significant figures and
+# rounds up, so 261,725 and 261,410 both come out `262 K` -- a field that
+# changed, published as a line saying it did not. Across every consecutive pair
+# of the captures that is **50 of 1,548 changed numeric lines**: 32 on
+# `Sell price`, 17 on a recipe's `Sell price`, and one on `Max level`, where
+# 10,000 and 9,999 are both `10 K`. All three are `plain` below, which is the
+# answer task 108 reached for the arcade shop from the other direction -- and
+# **no field on `numdisplay` has a single one**.
+#
+# WHAT THE TEMPLATES DO, re-measured 2026-09-07 through `action=expandtemplates`
+# after `Module:NumberFormater` was rewritten from the game's own display code:
+#
+#   Numdisplay      3e35 -> `3 E35`   9999 -> `10 K`   999 -> `999`
+#                   0.001 -> `0.001`  0.000000002 -> `2 E-9`
+#                   2e-09 -> <BAD NUMBER>, and two error categories on the page
+#                   -2e33 -> <BAD NUMBER>
+#   Chancedisplay   0.000000002 and 2e-09 -> `1 in 500 M`   0 -> `1 in INF`
+#                   0.5 -> `1 in 2`   1.8 -> `1 in 0.556`
+#
+# **A negative exponent is the one hard refusal.** `Numdisplay` files the page
+# under `Category:Error Template NumberFormater` rather than showing a message,
+# so nothing that could be written as one may reach it. The renderer hands it
+# the positional form for that reason and never the notation.
+
+# ---------------------------------------------------------------------------
+# Probabilities. Every one is a fraction of 1, and every one reaches values
+# small enough that this project writes them as an exponent -- which is the
+# notation `Numdisplay` refuses and `Chancedisplay` takes.
+# ---------------------------------------------------------------------------
+
+[[field]]
+name = "Chance"
+repository = "SourceRepo"
+template = "chancedisplay"
+from = "a drop chance: 483 values across the captures, 0 to 1, of which 450 are below 1 and 105 are small enough to be written as an exponent"
+
+[[field]]
+name = "Chance"
+repository = "DetDropsRepo"
+template = "chancedisplay"
+from = "the same drop chance inside a detailed drop table, down to 1e-12"
+
+[[field]]
+name = "Chance"
+repository = "SubTableRepo"
+template = "chancedisplay"
+from = "the same drop chance inside a sub-table"
+
+[[field]]
+name = "Drop chance"
+repository = "CardDropChanceRepo"
+template = "chancedisplay"
+from = "156 values, every one below 1, from 3e-08 to 0.1 -- a card's chance per kill"
+
+[[field]]
+name = "Drop chance"
+repository = "SpecificItemRepo"
+template = "chancedisplay"
+from = "the same field on the item page, the same range"
+
+[[field]]
+name = "Base shiny rate"
+repository = "CritterRepo"
+template = "chancedisplay"
+from = "22 values, 18 of them below 1, 1e-05 to 5. The model types it `Fraction`, which is this project's own word for a chance the game ships in percentage points"
+
+# ---------------------------------------------------------------------------
+# Quantities, where the magnitude is what a reader wants and the exact figure
+# is one hover away in the tooltip.
+# ---------------------------------------------------------------------------
+
+[[field]]
+name = "Monster hp total"
+repository = "MonsterRepo"
+template = "numdisplay"
+from = "154 values, 5 to 1e37, of which 64 are past 2**53. The largest monster in 1.21 has 3e35 health, which written out is 36 digits in a table cell"
+
+[[field]]
+name = "Monster hp total"
+repository = "EnemyRepo"
+template = "numdisplay"
+from = "the same field on the enemy page"
+
+[[field]]
+name = "Exp given"
+repository = "MonsterRepo"
+template = "numdisplay"
+from = "130 values, 1 to 2.8e13"
+
+[[field]]
+name = "Exp given"
+repository = "EnemyRepo"
+template = "numdisplay"
+from = "the same field on the enemy page"
+
+[[field]]
+name = "Defence"
+repository = "MonsterRepo"
+template = "numdisplay"
+from = "256 values, 1 to 8e12"
+
+[[field]]
+name = "Defence"
+repository = "EnemyRepo"
+template = "numdisplay"
+from = "the same field on the enemy page"
+
+[[field]]
+name = "Damages"
+repository = "EnemyRepo"
+template = "numdisplay"
+from = "47 values, 0 to 600,000 -- the monster's attack"
+
+[[field]]
+name = "Damages 1"
+repository = "MonsterRepo"
+template = "numdisplay"
+from = "4 values, 600,000 to 6e8"
+
+[[field]]
+name = "Damages 1"
+repository = "EnemyRepo"
+template = "numdisplay"
+from = "the same field on the enemy page"
+
+[[field]]
+name = "Health"
+repository = "TerritoryFightRepo"
+template = "numdisplay"
+from = "4 values, 5e10 to 1.7e11 -- a territory opponent's health"
+
+[[field]]
+name = "Enemy attack"
+repository = "TerritoryFightRepo"
+template = "numdisplay"
+from = "3e6 on the one row that has moved across the captures"
+
+[[field]]
+name = "Cooking req"
+repository = "MealRepo"
+template = "numdisplay"
+from = "21 values, 10 to 1e66, of which 5 are written as an exponent today. A meal's ladder of requirements is the steepest number this project publishes"
+
+[[field]]
+name = "Quantity"
+repository = "SourceRepo"
+template = "numdisplay"
+from = "882 values, 0 to 5e9 -- how many of an item a source gives"
+
+[[field]]
+name = "Quantity"
+repository = "DetDropsRepo"
+template = "numdisplay"
+from = "the same field inside a detailed drop table"
+
+[[field]]
+name = "Quantity"
+repository = "SubTableRepo"
+template = "numdisplay"
+from = "the same field inside a sub-table"
+
+# ---------------------------------------------------------------------------
+# `plain`. Every one of these looks like it wants a template, and the reason it
+# does not have one is the entry.
+# ---------------------------------------------------------------------------
+
+[[field]]
+name = "Sell price"
+repository = "ItemRepo"
+template = "plain"
+from = "a price, and the measured collision: 909 values to 1.5e12, and 32 changed lines whose two sides both come out `262 K` under three significant figures. Task 108 reached the same answer for the arcade shop -- right for a bonus you read past, wrong for a price you save up for"
+
+[[field]]
+name = "Sell price"
+repository = "ItemDetailRepo"
+template = "plain"
+from = "the same price on the detail page"
+
+[[field]]
+name = "Sell price"
+repository = "SpecificItemRepo"
+template = "plain"
+from = "the same price on the item page"
+
+[[field]]
+name = "Sell price"
+repository = "RecipeRepo"
+template = "plain"
+from = "a recipe's summed material value, and 17 more changed lines whose two sides come out alike"
+
+[[field]]
+name = "Base find chance"
+repository = "ArtifactRepo"
+template = "plain"
+from = "**not a probability**, whatever it is called: 41 values from 5 to 1,500,000,000, none of them below 1. Through `Chancedisplay` the largest publishes as `1 in 6.7 E-10`"
+
+[[field]]
+name = "Chance"
+repository = "DiscoveryRepo"
+template = "plain"
+from = "**not a probability** either: 31 values from 1 to 60,000,000. A spelunking discovery's chance is a weight in a draw and not a fraction of one"
+
+[[field]]
+name = "Id"
+repository = "BehaviourRepo"
+template = "plain"
+from = "an identifier and not a magnitude: 8,038 of them, up to 2,147,483,647. `2.15 B` is not a number anybody can look up"
+
+[[field]]
+name = "Order"
+repository = "BehaviourRepo"
+template = "plain"
+from = "a position in a list, the same range and the same reason"
+
+[[field]]
+name = "Order"
+repository = "SlabItemSortRepo"
+template = "plain"
+from = "the Picture Book position, 1 to 1,927, where the position is the whole content of the row. `1.66 K` addresses nothing"
+
+[[field]]
+name = "X"
+repository = "MapLayoutRepo"
+template = "plain"
+from = "a pixel coordinate, -15 to 2,838. Abbreviating a coordinate loses the thing it addresses"
+
+[[field]]
+name = "Y"
+repository = "MapLayoutRepo"
+template = "plain"
+from = "a pixel coordinate, -14 to 1,243"
+
+[[field]]
+name = "Width"
+repository = "MapLayoutRepo"
+template = "plain"
+from = "a map's width in pixels, 23 to 2,912"
+
+[[field]]
+name = "Height"
+repository = "MapLayoutRepo"
+template = "plain"
+from = "a map's height in pixels, 24 to 1,440"
+
+[[field]]
+name = "Size"
+repository = "AssetRepo"
+template = "plain"
+from = "a file's size in bytes, 1,522 of them, 37 to 220,900. A byte count is the shipped file and not a bonus a reader reads past"
+
+[[field]]
+name = "Max level"
+repository = "UpgradeRepo"
+template = "plain"
+from = "a level cap, 0 to 1e9. A level is counted to rather than read past, and `1 B` cannot be reached one at a time. It also collides: the one changed line here is 10,000 to 9,999, and both come out `10 K`"
+
+[[field]]
+name = "Level req to craft"
+repository = "ItemDetailRepo"
+template = "plain"
+from = "a level, 2 to 69,420"
+
+[[field]]
+name = "Level req to craft"
+repository = "SpecificItemRepo"
+template = "plain"
+from = "the same level on the item page"
+
+[[field]]
+name = "Next index"
+repository = "NpcRepo"
+template = "plain"
+from = "a position in the NPC's own dialogue, 1 to 9,999, with 99999 where the conversation never ends. A position, not a quantity"

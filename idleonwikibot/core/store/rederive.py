@@ -53,16 +53,17 @@ from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.capture import collect
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact, VersionEntry
+from idleonwikibot.core.store.rederived_build import BUILDING, beside, swap_in
 from idleonwikibot.core.store.rederived_cache import (
     REDERIVED,
     Progress,
     complete,
     quiet,
-    remove_entry,
     stale,
     stamp,
     stamped_as,
 )
+from idleonwikibot.core.store.rederived_follow import Heartbeat, follow
 from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.repos.version import Version
 
@@ -176,6 +177,13 @@ def rederive(
 ) -> Rederived:
     """Rebuild one capture's four artefacts from its archived inputs.
 
+    **The entry appears whole or not at all.** The pipeline builds into a
+    sibling of the entry's name and the finished directory takes that name with
+    a rename, so two runs over one capture -- a terminal ``changelog`` and the
+    app, which is the ordinary case rather than a rare one -- produce one run's
+    work rather than half of each. It costs both entries' space for as long as
+    the swap takes, which is what the alternative buys nothing for.
+
     Args:
         archive: The archive holding the bundle and pak.
         entry: Which capture.
@@ -220,30 +228,48 @@ def rederive(
     else:
         reason = "nothing is cached for this build"
 
-    if work.is_dir():
-        gone = remove_entry(work)
-        progress(f"{entry.label}: {reason} -- {gone.render()}, rebuilding")
-    else:
-        progress(f"{entry.label}: {reason}, rebuilding")
+    # **Before starting 145 seconds of work, ask whether it is already being
+    # done.** A terminal `changelog` and the app share no lock -- the app's is
+    # the app's alone -- so both extracting, exporting and deciphering one
+    # bundle at once is the ordinary patch-day sequence rather than a rare one.
+    # Following is never a refusal and never waits on a run that has stopped;
+    # see `store.rederived_follow`.
+    if not rebuild and follow(work, entry.label, progress):
+        return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=False)
 
-    _run_pipeline(archive, entry, work, progress)
-    stamp(work, rebuilt)
+    progress(f"{entry.label}: {reason}, rebuilding")
+    building = beside(work, BUILDING)
+    with Heartbeat(building) as beat:
+
+        def said(step: str) -> None:
+            beat.say(step)
+            progress(step)
+
+        _run_pipeline(archive, entry, building, said)
+    stamp(building, rebuilt)
+    gone = swap_in(building, work)
+    replaced = f", {gone.render()} of the entry it replaced" if gone.files else ""
+    progress(f"{entry.label}: moved into place{replaced}")
     return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=True)
 
 
-
 def _run_pipeline(
-    archive: Archive, entry: VersionEntry, work: Path, progress: Progress
+    archive: Archive, entry: VersionEntry, into: Path, progress: Progress
 ) -> None:
-    """Extract, export and decipher the archived bundle into ``work``.
+    """Extract, export and decipher the archived bundle into ``into``.
+
+    **``into`` is where this run builds, which is never where the entry lives.**
+    The caller renames the finished directory into place; writing to the entry
+    itself would put a second run's files under the first run's stamp, and
+    nothing downstream can see that it happened.
 
     The version directory is named by short hash rather than by label, for the
     same reason the archive's is: a label can change, and a cache keyed on
     something changeable goes stale in a way nobody notices.
     """
     name = entry.short_hash
-    sections_root = work / "sections"
-    exported_root = work / "exported"
+    sections_root = into / "sections"
+    exported_root = into / "exported"
     source = BundleSource(
         data=archive.read_bundle(entry.sha256),
         origin=str(archive.bundle_path(entry.sha256)),
@@ -265,12 +291,12 @@ def _run_pipeline(
         Decipherer(name, source.data, sections_root),
     )
 
-    work.mkdir(parents=True, exist_ok=True)
+    into.mkdir(parents=True, exist_ok=True)
     collect(
         name,
         {"sections": sections_root / name, "exported": exported_root / name},
         exported_root,
-        work,
+        into,
     )
 
 

@@ -45,9 +45,8 @@ TAGS = {ADDED: ("<b>", "</b>"), REMOVED: ("<s>", "</s>"), CHANGED: ("<i>", "</i>
 #: and these pages are pushed there, so all of this is an extra a local viewer
 #: gets and the emphasis is what always lands.
 #:
-#: Removed used to take no colour, on the reasoning that strikethrough says it
-#: on its own. It still does -- this is the stripe's colour, and a line has to
-#: have one.
+#: Removed takes a colour even though strikethrough already says it: this is
+#: the stripe's colour, and a line has to have one.
 COLOURS = {ADDED: "#2da44e", CHANGED: "#cf222e", REMOVED: "#6e7781"}
 
 #: The wash behind a marked run. **Translucent rather than a flat tint**: the
@@ -134,15 +133,6 @@ def render_page(page: Page, full: bool = False, colour: bool = False) -> str:
     if page.more:
         lines.append(f"    ... and {page.more} more")
     return "\n".join(lines)
-
-
-def render_index(pages: PatchPages, kind: str) -> str:
-    """The list of one kind of page, for a terminal."""
-    chosen = pages.data if kind == "data" else pages.logic
-    if not chosen:
-        return "Nothing changed."
-    width = max(len(one.title) for one in chosen)
-    return "\n".join(f"    {one.title:<{width}}  {one.summary}" for one in chosen)
 
 
 # ----------------------------------------------------------------------

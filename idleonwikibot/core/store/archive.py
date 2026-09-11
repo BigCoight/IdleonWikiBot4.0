@@ -6,7 +6,7 @@
       index.json              the register, in capture order
       bundles/<hash>.js.gz    the game's N.js, gzipped 5.5:1
       paks/<hash>.pak         default.pak, stored raw -- it does not compress
-      <hash>/                 what our code made of that bundle, at the time
+      <hash>/                 what this code made of that bundle, at the time
         manifest.json         section inventory
         assets.json           asset list, with content hashes
         rules.json            deciphered logic
@@ -218,9 +218,9 @@ class ArchivedVersion:
             elif row.get("namedBy") == "Sprite":
                 display = str(row.get("displayName") or "")
                 # Not `key`: that is the asset's path and the loop variable, and
-                # shadowing it filed 219 categories under a monster id instead
-                # of under a picture. Nothing failed; the sheets just quietly
-                # stopped being categorised.
+                # shadowing it files 219 categories under a monster id rather
+                # than under a picture. Nothing fails; the sheets quietly stop
+                # being categorised.
                 monster = keys.get(display, "")
                 folder = sprite_folder(
                     monster, worlds.get(display, ""), monster in companions
@@ -508,17 +508,15 @@ class Archive:
         meaningful when a version is re-captured: a rebuilt 1.18 is still the
         1.18 that came before 1.19, whatever day the rebuild happened.
 
-        Matched on the hash alone. It used to also match on the label, and take a
-        ``force`` flag to say which of two clashing bundles won -- which is what
-        made the label an identity, since a re-capture under a new name left two
-        entries for one bundle. Labels now live in the version table and clash
-        there, where the fix is one line.
+        Matched on the hash alone, because the bundle is the identity. Matching
+        on the label as well makes the label one, and a re-capture under a new
+        name then leaves two entries for a single bundle. Labels live in the
+        version table and clash there, where the fix is one line.
 
         The label is written to that table here rather than by the caller, so
         that a row in the register always has a name. A hash the table already
         knows keeps the name it has: a re-capture must not undo a label somebody
-        corrected by hand, which is the whole reason the label stopped being a
-        directory name.
+        corrected by hand, which is why the label is not a directory name.
 
         Returns:
             True if this call named the bundle for the first time.
@@ -691,8 +689,8 @@ def _worlds(data: dict[str, Any]) -> dict[str, str]:
 
     Covers **112 of 223** sprite sheets. The rest are bosses, pets, crystals and
     spawned-only enemies, which appear in no map table -- so they have no world
-    in the data, and inventing one from the shape of their ids would be decision
-    22 in a new place.
+    in the data, and inventing one from the shape of their ids would be a guess
+    that reads as a fact.
     """
     rows = data.get("Enemies/MapDataRepo", {})
     if not isinstance(rows, dict):

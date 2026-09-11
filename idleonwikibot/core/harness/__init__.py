@@ -1,13 +1,13 @@
 """Run the game's own functions without running the game.
 
-Every check before this one compares two of *our* readings of the bundle against
-each other. This runs **the game's own compiled code**, in a real JavaScript
-engine, over a real cloud save -- so when it answers 6 for
-``ArcaneType("ArcaneUpgBonus", 45, 0)``, that is the game's arithmetic and not
-ours.
+Every check before this one compares two of *this project's* readings of the
+bundle against each other. This runs **the game's own compiled code**, in a real
+JavaScript engine, over a real cloud save -- so when it answers 6 for
+``ArcaneType("ArcaneUpgBonus", 45, 0)``, that is the game's arithmetic and not a
+reading of it.
 
-It came out of a wrong turn worth recording. The obvious route is to attach to
-the running client over the Chrome DevTools Protocol, which is what
+The obvious route is to attach to the running client over the Chrome DevTools
+Protocol, which is what
 `idleon-efficiency`'s debug tool does. **That route is not taken**: it needs a
 person's account logged in, it claims their idle time every run, it cannot go in
 the suite, and it is not reproducible. The game's code can be isolated instead.

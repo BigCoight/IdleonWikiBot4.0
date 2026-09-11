@@ -15,18 +15,26 @@ right still puts the furniture in the wrong place::
 
 The actor's own point is its stated position plus the origin of its sprite's
 **default** animation; whatever animation is shown hangs from that point by its
-own origin; and growth happens about the shown frame's centre. Measured against
-five screenshots of three towns it is 0.5 pixels out in x and 1.0 in y, worst
-case 3.5.
+own origin; and growth happens about the shown frame's centre.
+
+Measured against seven screenshots, one town per world: of 34 actors found in
+them by a template search, **31 land within 2 pixels and 24 within 1**, with the
+camera measured off the painted ground and nothing else fitted. The other three
+are not placement errors and neither is a rule that would move them --
+`GrasslandaTown`'s anvil is one of two animations the ``init`` names, so the
+picture shows the other one, and `wLavaaTown`'s three volcanoes are stopped on a
+frame by a handler that is not ``init``, whose plume is the same shape 25 pixels
+higher. **A picture drawn from ``init`` shows the map, and a screenshot shows a
+moment**; where those differ the difference is the answer rather than an error.
 
 The middle term is the one that hides. An actor is built from its type's sprite
 and takes the default animation's origin, and the ``setAnimation`` in the map's
 ``init`` changes the picture afterwards **without moving the actor** -- so
 leaving it out costs nothing whenever the default is what gets drawn, and is
-wrong by a whole sprite whenever it is not. It showed up as a residual that was
-constant per sprite once everything else was right: every actor of sprite 54 was
-out by (+26.5, +60), which is where ``Sewer``'s origin is, and every actor of
-sprite 359 by (+35.8, +25.2), which is ``BoxTrap``'s.
+wrong by a whole sprite whenever it is not. Left out, it reads as a residual
+constant per sprite once everything else is right: every actor of sprite 54 out
+by (+26.5, +60), which is where ``Sewer``'s origin is, and every actor of sprite
+359 by (+35.8, +25.2), which is ``BoxTrap``'s.
 
 The growth term is not fitted either: the engine's own ``createActor`` moves a
 scaled actor by ``(origin - centre) * (scale - 1)``, and its ``setOriginPoint``
@@ -37,8 +45,8 @@ the platforms, the trees -- and the map file does not mention it. The scene name
 it by number and the ``Backgrounds`` actor turns that into ``Plat13.png``. It is
 drawn **where that actor stands, in that actor's place in the draw order**, which
 is what puts it in front of the parallax sky and behind everything else. Every
-map places a ``Backgrounds``, and until this it was the one actor that came out
-blank.
+map places a ``Backgrounds``, and without this it is the one actor that comes
+out blank.
 
 **From the game's code, not the file, and counted separately.** *Which picture
 an actor shows.* An actor instance names an actor type and nothing else, so the
@@ -58,21 +66,30 @@ Nothing is invented to fill a hole. An actor whose sprite ships no sheet is left
 out and counted, which is the one thing a picture cannot say for itself.
 
 **How the map arranges itself, which the file does not say either.**
-``setAnimation`` is one of ten calls a map's ``init`` makes on an actor its file
-placed -- 265 are moved, 63 grown, 46 stopped on a chosen frame, 351 sent to the
-back of their layer. All of them are read (:mod:`extract.scene_code`) and all of
-them are counted on the page, because each is a statement the map file does not
-make.
+``setAnimation`` is one of twelve calls a map's ``init`` makes on an actor its
+file placed -- 265 are moved, 63 grown, 46 stopped on a chosen frame, 351 sent
+to the back of their layer, 10 tinted, and 3 put next to a named neighbour in
+the draw order. All of them are read (:mod:`extract.scene_code`) and all of them
+are counted on the page, because each is a statement the map file does not make.
+
+**Two of the twelve say something a number cannot.** A tint is
+``setFilter([createHueFilter(200)])``, a rotation round the hue circle, and it
+is applied -- an actor the map recolours and a picture draws in the sprite's own
+colour is wrong in the same way as one drawn at half size. A depth is
+``setZIndex(getActor(6).getZIndex() + 1)``, which is a place in the order rather
+than a number: **no ``setZIndex`` in the game gives one**, and the five that
+measure from ``OriginPixelActor`` measure from the player, who is not in the map
+file and not in a picture of it, so those are named on the page and not obeyed.
 
 Only ``init`` is followed. The same calls appear in the handlers that run while
 the game is played, where they are animation rather than layout: of 309 ``setY``
 calls, 277 are in ``init`` and the rest move something mid-play. And a call
-inside a branch is kept as a candidate rather than applied -- **51 of the 55
+inside a branch is kept as a candidate rather than applied -- **51 of the 54
 actors some ``init`` hides or recycles are hidden conditionally**, so obeying
 them all empties maps of furniture a player can plainly see.
 
 **Whose map it is.** Most of what a map hides, it hides for some players and not
-others: of the 55 actors a map takes out, **51 it takes out conditionally**, on
+others: of the 54 actors a map takes out, **51 it takes out conditionally**, on
 a quest, an account option or whether an event is running. Given a save
 (``--save``) those questions are put and answered, and the picture is that
 player's -- 20 of the 51 removed, 18 kept, 12 the save cannot answer. Without
@@ -98,6 +115,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import math
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
@@ -207,10 +225,25 @@ SKY_ACTOR = "StaticBG"
 PORTAL = 47
 FLIP_SLOT = 1
 
-#: The view the game shows at once, and the width past which `StaticBG`
-#: starts scrolling itself against it. Both are its behaviour's own numbers.
+#: The view the game shows at once, the sizes past which `StaticBG` starts
+#: sliding itself against it, and how far it slides across a whole map. All six
+#: are its behaviour's own literals::
+#:
+#:     970 < getSceneWidth()  && setX(round(screenX - screenX/(sceneWidth-960)*240))
+#:     550 < getSceneHeight() && setY(round(screenY + _YinitialBG
+#:                                         - screenY/(sceneHeight-540)*135))
+#:
+#: **The slide is exactly the picture's slack.** Every sky the game ships is
+#: 1200 by 675 against a 960 by 540 view, and 1200 - 960 is 240 while 675 - 540
+#: is 135. So the picture covers the view at every camera position and **never
+#: repeats and never runs out**, which is what makes repeating one to fill a
+#: wide map a thing the game does not draw.
 VIEW_WIDTH = 960
+VIEW_HEIGHT = 540
 SCROLLS_PAST = 970
+SLIDES_PAST = 550
+SLIDE_X = 240
+SLIDE_Y = 135
 
 
 @dataclass
@@ -254,6 +287,11 @@ class Drawn:
     gated: dict[str, str] = field(default_factory=dict)
     #: Which save the answers came from, empty where none was given.
     player: str = ""
+    #: The camera the parallax sky was drawn for, where the map has one. A
+    #: whole-map picture cannot show a parallax layer at every camera at once,
+    #: so the page says which one it chose rather than leaving a reader to
+    #: wonder why the sky does not reach the end of the map.
+    camera: tuple[int, int] | None = None
     #: ``actor type name -> how many of it the map's `init` created``.
     #: Portals are almost all of these, and none of them is in the map file.
     made: dict[str, int] = field(default_factory=dict)
@@ -359,7 +397,35 @@ def _on_layer(found: Map, layer_id: int) -> list[Actor]:
                 rank, at = 1, one.arrangement.ordered_at
         return rank, at, one.order_in_layer
 
-    return sorted((one for one in found.actors if one.layer_id == layer_id), key=order)
+    here = sorted((one for one in found.actors if one.layer_id == layer_id), key=order)
+    return _beside_neighbours(here)
+
+
+def _beside_neighbours(here: list[Actor]) -> list[Actor]:
+    """Put each actor whose depth is measured from another one next to it.
+
+    ``setZIndex(getActor(5).getZIndex() + 1)`` says *immediately in front of
+    actor 5*, which is a place in the order rather than a number -- and it is
+    the only form the game uses, so an actor's own depth is never stated and
+    this is the whole of what ``setZIndex`` can be honoured as.
+
+    An actor whose neighbour is on another layer is left where it is, because a
+    layer is drawn as a whole and moving one actor between two would put it in
+    front of or behind everything on both.
+    """
+    order = list(here)
+    for one in here:
+        arranged = one.arrangement
+        if arranged is None or arranged.beside is None:
+            continue
+        other, step = arranged.beside
+        anchor = next((two for two in order if two.instance_id == other), None)
+        if anchor is None or anchor is one:
+            continue
+        order.remove(one)
+        where = order.index(anchor)
+        order.insert(where + 1 if step > 0 else where, one)
+    return order
 
 
 def _paste_terrain(
@@ -412,7 +478,16 @@ def _paste_sky(
     and the picture is attached to it as the map loads. Without it `zDesertaTown`
     has a white sky -- it declares no background layer at all -- and
     `ySnowaTown` has clouds and no mountains or conifers, both of which live in
-    `9bg.png` rather than in the layer the file does declare.
+    its own `bg.png` rather than in the layer the file does declare.
+
+    **It is drawn once and never repeated.** The picture is 1200 wide against a
+    map that can be 2912, and that is not a mistake in it: it is a parallax
+    layer whose slide is exactly its slack over the view, so the game covers
+    every camera position with it and never shows two copies. Repeating it to
+    fill a wide map draws seams the game has not got -- at x 1200 on
+    `uAquaaTown` that puts the picture's first column where the game puts its
+    147th -- so the rest of the width is left as the map's own backdrop colour
+    and the page says which camera this is.
     """
     if actor.type_name != SKY_ACTOR or background is None:
         return False
@@ -420,25 +495,74 @@ def _paste_sky(
     picture = _picture(identifier, read)
     if picture is None:
         return False
-    # Where the actor puts itself once the camera is at the origin. Its
-    # `_event_Updating` sets `x = screenX - screenX / (sceneWidth - 960) * 240`,
-    # which is 0 at the left edge -- so a wide map's sky does not sit at the
-    # position the file gives it, and drawing it there leaves a bare strip down
-    # the left of `zDesertaTown`.
-    left = 0 if canvas.width > SCROLLS_PAST else round(actor.placed_x)
-    top = round(actor.placed_y)
-    # **The picture is 1200 wide against a map that can be 1600, and that is not
-    # a mistake in it.** It is a parallax layer sized for the 960-wide view and
-    # it slides as the player walks, so it covers every part of a wide map at
-    # some moment and no part of one at all moments. A picture of the whole map
-    # has to choose; repeating it shows what is behind each place, which is what
-    # somebody comparing this against the game is looking for.
-    for at in range(left, canvas.width, max(1, picture.width)):
-        canvas.alpha_composite(picture, (at, top))
+    camera = _middle_camera(canvas.width, canvas.height)
+    left, top = _slid(camera, canvas.width, canvas.height, actor)
+    canvas.alpha_composite(picture, (left, top))
     drawn.sky = PurePosixPath(identifier).name
+    drawn.camera = camera
     drawn.actors += 1
     drawn.drawn_as[actor.name] = drawn.sky
     return True
+
+
+def _middle_camera(width: int, height: int) -> tuple[int, int]:
+    """The camera position a picture of a whole map is drawn for.
+
+    A parallax layer has no place on a picture of a whole map, because what is
+    behind a given spot depends on where the player is standing: a spot is in
+    view from any camera in a 960-wide range, and the sky moves 842 pixels
+    across that range on the widest map. **So a still picture has to choose one
+    camera and say which**, and this chooses the middle -- the view a player
+    standing in the middle of the map has.
+    """
+    return (max(0, width - VIEW_WIDTH) // 2, max(0, height - VIEW_HEIGHT) // 2)
+
+
+def _slid(
+    camera: tuple[int, int], width: int, height: int, actor: Actor
+) -> tuple[int, int]:
+    """Where `StaticBG` puts its picture when the camera is there.
+
+    Its own arithmetic, and its own thresholds: a map no wider than 970 does not
+    scroll sideways at all, so the sky stays where the file put it, and the same
+    downwards at 550. ``_YinitialBG`` is the actor's own y as the map loads,
+    which is :attr:`Actor.placed_y`.
+
+    Both halves are confirmed against the town screenshots: the horizontal to a
+    tenth of a pixel on three towns, and the vertical **exactly** -- 0 pixels out
+    -- on `zDesertaTown`, `wLavaaTown`, `vSpiritaTown` and `uAquaaTown`, whose
+    skies sit at three different `_YinitialBG` values and three different
+    cameras.
+
+    **`camera` is the game's `getScreenY()`, which a screenshot's top row is
+    not.** Every screenshot of this game carries a 32-pixel window title bar, so
+    the scene row shown at image row 0 is 32 above the one the engine calls the
+    camera. Everywhere else that difference cancels -- an actor is drawn at
+    `y - camera`, and measuring the camera off the same image puts the 32 into
+    both terms -- but here the camera is an argument to a formula rather than an
+    origin, and 32 of it survives as ``32 * SLIDE_Y / (height - VIEW_HEIGHT)``.
+    That is 8.9 pixels on a map 1024 tall, which is the nine this was reported
+    as being out by before the bar was taken off.
+    """
+    left, top = _rounded(actor.placed_x), _rounded(actor.placed_y)
+    if width > SCROLLS_PAST:
+        across = width - VIEW_WIDTH
+        left = camera[0] - _rounded(camera[0] * SLIDE_X / across)
+    if height > SLIDES_PAST:
+        down = height - VIEW_HEIGHT
+        top = camera[1] + _rounded(actor.placed_y) - _rounded(camera[1] * SLIDE_Y / down)
+    return left, top
+
+
+def _rounded(value: float) -> int:
+    """``Math.round``, which is what the behaviour being copied here uses.
+
+    Python rounds a half to the nearest even number and JavaScript rounds it up,
+    so 66.5 is 66 to one and 67 to the other. That is half a pixel on a
+    background and it is free to get right, which is the only reason to write
+    this rather than call ``round``.
+    """
+    return math.floor(value + 0.5)
 
 
 def _paste_background(canvas: Image.Image, resource: int, read: Source) -> bool:
@@ -451,7 +575,7 @@ def _paste_background(canvas: Image.Image, resource: int, read: Source) -> bool:
     repeats it, and so does this.
 
     Where the tile is as large as the map, which is the common case, the loop
-    runs once and this is what it always was.
+    runs once and this is a single paste.
     """
     picture = _picture(f"assets/graphics/1x/background-{resource}-0.png", read)
     if picture is None:
@@ -526,6 +650,8 @@ def _paste_actor(
         frame = frame.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     if actor.angle:
         frame = frame.rotate(-actor.angle, expand=True)
+    if actor.arrangement is not None and actor.arrangement.hue is not None:
+        frame = _turned(frame, actor.arrangement.hue)
     canvas.alpha_composite(
         frame,
         _corner(actor, animation, _anchor(sprite, read), width, height),
@@ -534,6 +660,25 @@ def _paste_actor(
     drawn.drawn_as[actor.name] = animation.name
     if actor.arrangement is not None and actor.arrangement.touched:
         drawn.arranged[actor.name] = _describe(actor)
+
+
+def _turned(frame: Image.Image, degrees: float) -> Image.Image:
+    """The frame with its colours turned round the hue circle.
+
+    Ten actors are tinted by their map's ``init`` and every one of them is
+    ``setFilter([createHueFilter(<degrees>)])`` -- a hue rotation, which leaves
+    what is transparent transparent. So the alpha is carried across rather than
+    run through the conversion: taking it through `HSV` and back would flatten
+    every soft edge the sprite has into a hard one.
+    """
+    alpha = frame.getchannel("A")
+    hue, saturation, value = frame.convert("RGB").convert("HSV").split()
+    step = round(degrees / 360 * 256) % 256
+    turned = Image.merge(
+        "HSV", (hue.point(lambda one: (one + step) % 256), saturation, value)
+    ).convert("RGB")
+    turned.putalpha(alpha)
+    return turned
 
 
 def _anchor(sprite: Sprite, read: Source) -> tuple[float, float]:
@@ -586,26 +731,25 @@ def _corner(
     animation is shown hangs from that point by its own origin, grown about its
     own centre.**
 
-    Each part was measured. The engine's own ``createActor`` shifts a scaled
+    Each part is measured. The engine's own ``createActor`` shifts a scaled
     actor by ``(origin - centre) * (scale - 1)`` and its ``setOriginPoint``
     defines ``currOffset`` as ``origin - centre``, which together give the growth
-    term without any fitting. Applying only that left a residual that was
-    **constant per sprite** -- (+26.5, +60) for every actor of sprite 54 across
-    four different camera positions, (+35.8, +25.2) for sprite 359 -- and that
-    is the centre of each sprite's *default* frame: ``Sewer`` is 53 by 116 and
-    ``BoxTrap`` 70 by 50.
+    term without any fitting. That term alone leaves a residual **constant per
+    sprite** -- (+26.5, +60) for every actor of sprite 54 across four different
+    camera positions, (+35.8, +25.2) for sprite 359 -- and that is the centre of
+    each sprite's *default* frame: ``Sewer`` is 53 by 116 and ``BoxTrap`` 70 by
+    50.
 
     That is the engine keeping the actor where its type put it. An actor is
     built from its sprite's default animation, and the ``setAnimation`` in the
     map's ``init`` changes the picture afterwards **without moving the actor**.
 
-    **It is the centre and not the origin, which those two sprites could not
-    tell apart** -- both have their default animation's origin exactly at its
-    centre, so either reading fitted them and the wrong one was chosen. The NPCs
-    settled it: sprite 84's default is ``TP_Pete``, 41 by 33, with its origin at
-    (20, 33) -- the foot, 16.5 below the centre -- and every NPC was drawn 16 to
-    17 pixels into the ground until this used the centre. That 16.5 was also the
-    half-pixel of x error the earlier measurement reported and shrugged at.
+    **It is the centre and not the origin, which those two sprites cannot tell
+    apart** -- both have their default animation's origin exactly at its centre,
+    so either reading fits them. The NPCs separate the two: sprite 84's default
+    is ``TP_Pete``, 41 by 33, with its origin at (20, 33) -- the foot, 16.5
+    below the centre -- and reading the origin draws every NPC 16 to 17 pixels
+    into the ground. That 16.5 is the half-pixel of x error as well.
     """
     grow_x, grow_y = abs(actor.grown_x), abs(actor.grown_y)
     left = actor.placed_x + anchor[0] - animation.origin_x - (grow_x - 1) * width / 2
@@ -614,7 +758,7 @@ def _corner(
 
 
 def _describe(actor: Actor) -> str:
-    """What the map's code did to one actor, for the page."""
+    """What the map's code does to one actor, for the page."""
     one = actor.arrangement
     assert one is not None
     said = []
@@ -628,6 +772,12 @@ def _describe(actor: Actor) -> str:
         said.append("sent to the back")
     if one.to_front:
         said.append("brought to the front")
+    if one.hue is not None:
+        said.append(f"tinted {one.hue:g} degrees round the hue circle")
+    if one.beside is not None:
+        other, step = one.beside
+        where = "in front of" if step > 0 else "behind"
+        said.append(f"drawn {where} actor {other}")
     return ", ".join(said)
 
 
@@ -704,7 +854,7 @@ def _paste_created(
 def _gated_away(actor: Actor, drawn: Drawn, player: Reader | None) -> bool:
     """Whether this player's own save says the map takes this actor out.
 
-    **51 of the 55 actors a map hides, it hides conditionally**, and until a
+    **51 of the 54 actors a map hides, it hides conditionally**, and until a
     save is read there is no answer -- so the picture draws them and says it is
     showing what a map holds rather than what anybody sees. With a save the
     question can be put: `Town_Marble` is gone until that NPC's dialogue passes
@@ -901,14 +1051,31 @@ def note(found: Map, drawn: Drawn, picture: Path) -> list[str]:
             "is drawn without one rather than with a guessed one."
         ),
         "",
+        "### From the game's code: the sky, and which camera it is",
+        "",
+        (
+            f"`{drawn.sky}`, hung on this map's `StaticBG`. It is a **parallax "
+            f"layer**: it slides as the player walks, and its slide is exactly "
+            f"its slack over the 960 by 540 view, so the game covers every "
+            f"camera position with it and never shows two copies. A picture of "
+            f"a whole map has to pick one camera -- what is behind a given spot "
+            f"depends on where the player stands -- and this is drawn for the "
+            f"camera at **({drawn.camera[0]}, {drawn.camera[1]})**, a player in "
+            f"the middle of the map. The rest of the width is the map's own "
+            f"backdrop colour rather than a repeat of the picture."
+            if drawn.sky and drawn.camera is not None
+            else "**Nothing.** This map's code hangs no parallax picture, so "
+            "what the file's own layers draw is all there is."
+        ),
+        "",
         "### Not from the file: how the map arranges itself",
         "",
-        "`setAnimation` is one of ten calls a map's `init` makes on an actor its "
-        "file placed. The others move it, resize it, stop it on a frame, take it "
-        "out of the picture, or change where it sits in the draw order -- and a "
-        "picture built from the file alone gets every one of them wrong. Only "
-        "`init` is followed: the same calls elsewhere run while the game is "
-        "played and are animation rather than layout.",
+        "`setAnimation` is one of twelve calls a map's `init` makes on an actor "
+        "its file placed. The others move it, resize it, stop it on a frame, "
+        "turn its colours, take it out of the picture, or change where it sits "
+        "in the draw order -- and a picture built from the file alone gets every "
+        "one of them wrong. Only `init` is followed: the same calls elsewhere "
+        "run while the game is played and are animation rather than layout.",
         "",
         "| | |",
         "| --- | ---: |",
@@ -932,7 +1099,7 @@ def note(found: Map, drawn: Drawn, picture: Path) -> list[str]:
         "",
         (
             "Every actor below is one the map takes out for some players and "
-            "not others. **51 of the 55 actors a map hides, it hides "
+            "not others. **51 of the 54 actors a map hides, it hides "
             "conditionally**, so a picture drawn without answering these shows "
             "what a map holds rather than what anybody sees."
         ),
@@ -1184,8 +1351,7 @@ def _by_name(backgrounds: dict[int, int], version: str) -> dict[str, int]:
     the scene id**: `GrasslandaTown` is scene 3 and map 0, `ySnowaTown` is scene
     53 and map 100. `MapName` is that numbering, one name per position, so the
     translation is a lookup rather than a guess -- and keying by the scene id
-    instead silently draws the desert sky over the snow, which is what it did
-    before this said so.
+    instead silently draws the desert sky over the snow.
 
     Returns:
         Empty where `MapName` has not been extracted for this build. The sky is

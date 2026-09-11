@@ -11,6 +11,8 @@ import pytest
 from conftest import fake_overrides as build_overrides
 
 from idleonwikibot.core.logic.rules import RuleRecord
+from idleonwikibot.core.tools.reports import question_finders as finders
+from idleonwikibot.core.tools.reports import question_renderers as renderers
 from idleonwikibot.core.tools.reports import questions
 from idleonwikibot.core.tools.reports.unnamed_columns import (
     field_sites,
@@ -24,16 +26,20 @@ from idleonwikibot.repos.overrides import save_verdicts
 @pytest.fixture
 def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     """An isolated project tree: overrides, a version's sections, and its docs."""
+    # `written_questions` is copied rather than stubbed, so the vocabulary
+    # check below runs against the real hand-written entries -- which are the
+    # one part of the document a person types and the likeliest place for a
+    # word only this project uses to reach somebody outside it.
     fake_overrides = build_overrides(
-        tmp_path, copy=("section_indexes", "save_containers")
+        tmp_path,
+        copy=("section_indexes", "save_containers", "written_questions"),
     )
     monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake_overrides)
     # Three roots, not one: `generated/` is a sibling of the documents, not a
     # child of them, so pointing the tool at a fixture tree has to say both.
-    monkeypatch.setattr(questions, "ROOT", tmp_path)
-    monkeypatch.setattr(questions, "REPORTS", tmp_path / "reports")
-    monkeypatch.setattr(questions, "SECTIONS", tmp_path / "sections")
-    monkeypatch.setattr(questions, "EXPORTED", tmp_path / "exported")
+    monkeypatch.setattr(finders, "REPORTS", tmp_path / "reports")
+    monkeypatch.setattr(finders, "SECTIONS", tmp_path / "sections")
+    monkeypatch.setattr(finders, "EXPORTED", tmp_path / "exported")
     overrides.forget_everything_read()
     save_verdicts.cache_clear()
     (tmp_path / "docs").mkdir()
@@ -61,7 +67,7 @@ def write_section(project: Path, name: str, rows: object, version: str = "1.19")
 
 def test_a_container_with_no_matching_section_is_unshipped(project: Path) -> None:
     rules = {"Fn.Rule": RuleRecord(formula="save.NONdummies[8] + save.NONdummies[9]")}
-    containers = questions.save_containers(rules, "1.19")
+    containers = finders.save_containers(rules, "1.19")
     assert containers["NONdummies"].shipped is False
     assert set(containers["NONdummies"].slots) == {8, 9}
 
@@ -69,7 +75,7 @@ def test_a_container_with_no_matching_section_is_unshipped(project: Path) -> Non
 def test_a_container_sharing_a_section_name_is_flagged_shipped(project: Path) -> None:
     write_section(project, "Research", [["a"], ["b"], ["c"]])
     rules = {"Fn.Rule": RuleRecord(formula="1 + save.Research[1]")}
-    containers = questions.save_containers(rules, "1.19")
+    containers = finders.save_containers(rules, "1.19")
     research = containers["Research"]
     assert research.shipped is True
     assert research.shipped_rows == 3
@@ -81,7 +87,7 @@ def test_a_bare_index_with_no_save_prefix_is_not_counted(project: Path) -> None:
     # thing from `save.Research[1]` -- the player's own slot 1. Conflating the
     # two is the exact bug the `save.` prefix exists to prevent.
     rules = {"Fn.Rule": RuleRecord(formula="Research[1] + save.Research[2]")}
-    containers = questions.save_containers(rules, "1.19")
+    containers = finders.save_containers(rules, "1.19")
     assert set(containers["Research"].slots) == {2}
 
 
@@ -90,21 +96,21 @@ def test_site_counts_add_up_across_rules(project: Path) -> None:
         "Fn.A": RuleRecord(formula="save.Holes[0] + save.Holes[0]"),
         "Fn.B": RuleRecord(formula="save.Holes[1]"),
     }
-    containers = questions.save_containers(rules, "1.19")
+    containers = finders.save_containers(rules, "1.19")
     assert containers["Holes"].sites == 3
 
 
 def test_span_compacts_consecutive_runs() -> None:
     from collections import Counter
 
-    assert questions._span(Counter({0: 1, 1: 1, 2: 1, 5: 1})) == "0-2, 5"
+    assert renderers._span(Counter({0: 1, 1: 1, 2: 1, 5: 1})) == "0-2, 5"
 
 
 def test_span_falls_back_to_a_count_when_the_range_is_too_scattered() -> None:
     from collections import Counter
 
     scattered = Counter(dict.fromkeys(range(0, 400, 4), 1))
-    result = questions._span(scattered)
+    result = renderers._span(scattered)
     assert result.endswith(f"between 0 and {max(scattered)}")
 
 
@@ -120,7 +126,7 @@ def test_an_answered_container_is_dropped_from_the_public_document(
     save_verdicts.cache_clear()
     from collections import Counter
 
-    container = questions.SaveContainer("DNSM")
+    container = finders.SaveContainer("DNSM")
     container.slots = Counter({1: 5})
     text = questions.render_public({"DNSM": container}, [], [], [], "1.19")
     assert "DNSM" not in text
@@ -145,7 +151,7 @@ def test_a_ragged_index_shows_its_row_and_width(project: Path) -> None:
         "| `Spelunky` | 8 | read, but by nothing that carries a name | 3 |\n",
         encoding="utf-8",
     )
-    found = questions.ragged_indexes("1.19")
+    found = finders.ragged_indexes("1.19")
     assert len(found) == 1
     assert found[0].section == "Spelunky"
     assert found[0].index == 8
@@ -171,7 +177,7 @@ def test_an_index_already_bound_is_dropped_even_if_the_report_is_stale(
         "| `HolesInfo` | 54 | read, but by nothing that carries a name | 2 |\n",
         encoding="utf-8",
     )
-    assert questions.ragged_indexes("1.19") == []
+    assert finders.ragged_indexes("1.19") == []
 
 
 def test_a_same_width_named_neighbour_is_proposed(project: Path) -> None:
@@ -190,7 +196,7 @@ def test_a_same_width_named_neighbour_is_proposed(project: Path) -> None:
         "| `Spelunky` | 1 | read, but by nothing that carries a name | 1 |\n",
         encoding="utf-8",
     )
-    found = questions.ragged_indexes("1.19")
+    found = finders.ragged_indexes("1.19")
     assert found[0].matching_neighbour == (0, "PlayerSelectSlots", 6)
 
 
@@ -200,7 +206,7 @@ def test_a_missing_row_is_reported_rather_than_crashing(project: Path) -> None:
         "| `WeeklySHOP` | 9 | read, but by nothing that carries a name | 1 |\n",
         encoding="utf-8",
     )
-    found = questions.ragged_indexes("1.19")
+    found = finders.ragged_indexes("1.19")
     assert found[0].row is None
     assert found[0].width is None
 
@@ -223,7 +229,7 @@ def test_a_missing_row_is_reported_rather_than_crashing(project: Path) -> None:
     ],
 )
 def test_project_vocabulary_is_caught(text: str) -> None:
-    assert questions.check_vocabulary(text)
+    assert renderers.check_vocabulary(text)
 
 
 def test_the_game_own_vocabulary_is_not_flagged() -> None:
@@ -231,7 +237,7 @@ def test_the_game_own_vocabulary_is_not_flagged() -> None:
         "`Spelunky[36]` holds `Hustle, Rizz, Joy` -- Charisma trait names? "
         "`HolesInfo[54]` is read 3 times."
     )
-    assert questions.check_vocabulary(text) == []
+    assert renderers.check_vocabulary(text) == []
 
 
 def test_render_public_never_contains_project_vocabulary(project: Path) -> None:
@@ -240,13 +246,13 @@ def test_render_public_never_contains_project_vocabulary(project: Path) -> None:
         "| `Spelunky` | 1 | read, but by nothing that carries a name | 1 |\n",
         encoding="utf-8",
     )
-    containers = questions.save_containers(
+    containers = finders.save_containers(
         {"Fn.A": RuleRecord(formula="save.Foo[3]")}, "1.19"
     )
-    ragged = questions.ragged_indexes("1.19")
+    ragged = finders.ragged_indexes("1.19")
     columns = unnamed_columns("1.19", project / "sections")
     text = questions.render_public(containers, ragged, columns, [], "1.19")
-    assert questions.check_vocabulary(text) == []
+    assert renderers.check_vocabulary(text) == []
 
 
 # ----------------------------------------------------------------------
@@ -262,7 +268,7 @@ def test_port_sections_reads_repository_names_by_section(project: Path) -> None:
         "**unverified** |\n",
         encoding="utf-8",
     )
-    found = questions.port_sections(project / "reports/still-to-port.md")
+    found = finders.port_sections(project / "reports/still-to-port.md")
     assert found == {"HolesInfo": ["HoleJarRepo"]}
 
 
@@ -355,8 +361,8 @@ def test_the_column_question_uses_no_vocabulary_of_this_project(
     # gained: section names and column numbers are the game's own words, and
     # `CardRepo` and `Card.x1` are not.
     columns = unnamed_columns("1.19", project / "sections")
-    text = "\n".join(questions._unnamed_column_question(columns))
-    assert questions.check_vocabulary(text) == []
+    text = "\n".join(renderers.unnamed_column_question(columns))
+    assert renderers.check_vocabulary(text) == []
 
 
 def test_models_no_repository_declares_are_counted_not_asked_about() -> None:
@@ -391,9 +397,9 @@ def test_a_column_holding_one_value_throughout_says_so_in_the_public_question(
         [[["a", "1", "0", "x"], ["b", "2", "0", "y"], ["c", "3", "0", "z"]]],
     )
     columns = unnamed_columns("1.19", project / "sections")
-    public = questions._unnamed_column_question(columns)
+    public = renderers.unnamed_column_question(columns)
     assert any("`0` in all 3 rows" in line for line in public)
-    assert questions.check_vocabulary(" ".join(public)) == []
+    assert renderers.check_vocabulary(" ".join(public)) == []
 
 
 def test_one_row_is_not_enough_to_call_a_column_constant(project: Path) -> None:
@@ -445,7 +451,7 @@ def test_a_model_repr_is_never_asked_about() -> None:
     # `row_id` falls back to the model's repr for a row whose id field it cannot
     # read. That is a defect here, not a question for anyone, and printing it
     # would send this project's own internals to someone outside it.
-    from idleonwikibot.core.tools.reports.questions import _askable
+    from idleonwikibot.core.tools.reports.question_finders import _askable
 
     assert not _askable("PetStat(pet_id='_', x1=0.0, unlock_order=1)")
     assert not _askable("")
@@ -455,7 +461,7 @@ def test_a_model_repr_is_never_asked_about() -> None:
 def test_the_games_own_padding_is_not_asked_about() -> None:
     # `FILLER` is not a thing anybody forgot to name, and neither is the single
     # `Z` that fills 161 of the map table's 327 slots.
-    from idleonwikibot.core.tools.reports.questions import _askable
+    from idleonwikibot.core.tools.reports.question_finders import _askable
 
     assert not _askable("FILLER")
     assert not _askable("Z")
@@ -465,15 +471,15 @@ def test_the_games_own_padding_is_not_asked_about() -> None:
 def test_the_unnamed_row_question_names_the_table_not_the_repository() -> None:
     # The public document must be readable by someone who has never seen this
     # project, so a question says which of the game's tables an id came from.
-    from idleonwikibot.core.tools.reports.questions import (
-        UnnamedRow,
-        _unnamed_row_question,
+    from idleonwikibot.core.tools.reports.question_finders import UnnamedRow
+    from idleonwikibot.core.tools.reports.question_renderers import (
+        unnamed_row_question,
     )
 
-    lines = _unnamed_row_question([UnnamedRow("monster", "BirchTree2", {"MonsterDrops"})])
+    lines = unnamed_row_question([UnnamedRow("monster", "BirchTree2", {"MonsterDrops"})])
     text = "\n".join(lines)
     assert "`MonsterDrops`" in text
-    assert not questions.check_vocabulary(text)
+    assert not renderers.check_vocabulary(text)
 
 
 def test_the_public_column_bullet_is_an_address_and_the_samples_are_internal(
@@ -500,7 +506,7 @@ def test_the_public_column_bullet_is_an_address_and_the_samples_are_internal(
     ]
     assert sampled, "nothing to tell the two documents apart"
 
-    public = "\n".join(questions._unnamed_column_question(columns))
+    public = "\n".join(renderers.unnamed_column_question(columns))
     internal = "\n".join(questions._internal_columns(columns))
     for value in sampled:
         assert f"`{value}`" not in public
@@ -518,7 +524,7 @@ def test_one_table_asks_on_one_line(project: Path) -> None:
 
     bullets = [
         line
-        for line in questions._unnamed_column_question(columns)
+        for line in renderers.unnamed_column_question(columns)
         if line.startswith("- ")
     ]
     assert len(bullets) == len(columns)
@@ -556,9 +562,9 @@ def test_an_entry_of_numbers_nothing_reads_is_asked_about_with_its_values(
     write_section(project, "RANDOlist", [["a", "b"], [3600, 7200, 14400]])
     randolist_stores(project)
     (project / "reports/unknown-indexes.md").write_text("", encoding="utf-8")
-    found = questions.unreached_rows("1.19", {"RANDOlist"})
+    found = finders.unreached_rows("1.19", {"RANDOlist"})
     assert [(e.section, e.index, e.width) for e in found] == [("RANDOlist", 1, 3)]
-    rendered = "\n".join(questions._unreached_row_question(found))
+    rendered = "\n".join(renderers.unreached_row_question(found))
     # The values are the question here, unlike question 2 where the address is.
     # An entry nothing reads cannot be answered from its address alone.
     assert "3600, 7200, 14400" in rendered
@@ -574,7 +580,7 @@ def test_an_entry_of_words_is_not_asked_about_because_it_says_what_it_is(
     write_section(project, "RANDOlist", [["Pebble_Cove", "Sedimeadow"]])
     randolist_stores(project)
     (project / "reports/unknown-indexes.md").write_text("", encoding="utf-8")
-    assert questions.unreached_rows("1.19", {"RANDOlist"}) == []
+    assert finders.unreached_rows("1.19", {"RANDOlist"}) == []
 
 
 def test_an_entry_named_in_the_second_store_is_not_asked_about(project: Path) -> None:
@@ -588,7 +594,7 @@ def test_an_entry_named_in_the_second_store_is_not_asked_about(project: Path) ->
         tables='[[entry]]\nindex = 0\nname = "cog_lv_req"\nsample = ["1", "2"]\n',
     )
     (project / "reports/unknown-indexes.md").write_text("", encoding="utf-8")
-    assert questions.unreached_rows("1.19", {"RANDOlist"}) == []
+    assert finders.unreached_rows("1.19", {"RANDOlist"}) == []
 
 
 def test_an_entry_something_reads_is_left_to_the_address_question(
@@ -603,7 +609,7 @@ def test_an_entry_something_reads_is_left_to_the_address_question(
         "| `RANDOlist` | 0 | read, but by nothing that carries a name | 4 |\n",
         encoding="utf-8",
     )
-    assert questions.unreached_rows("1.19", {"RANDOlist"}) == []
+    assert finders.unreached_rows("1.19", {"RANDOlist"}) == []
 
 
 def test_a_number_the_game_spelled_as_text_still_counts_as_a_number(
@@ -615,11 +621,11 @@ def test_a_number_the_game_spelled_as_text_still_counts_as_a_number(
     write_section(project, "RANDOlist", [["1", ".20", "-1"]])
     randolist_stores(project)
     (project / "reports/unknown-indexes.md").write_text("", encoding="utf-8")
-    assert [e.index for e in questions.unreached_rows("1.19", {"RANDOlist"})] == [0]
+    assert [e.index for e in finders.unreached_rows("1.19", {"RANDOlist"})] == [0]
 
 
 def test_the_unreached_question_uses_no_vocabulary_of_this_project() -> None:
-    rows = [questions.UnreachedRow("RANDOlist", 88, [6, 7, 5])]
-    assert not questions.check_vocabulary(
-        "\n".join(questions._unreached_row_question(rows))
+    rows = [finders.UnreachedRow("RANDOlist", 88, [6, 7, 5])]
+    assert not renderers.check_vocabulary(
+        "\n".join(renderers.unreached_row_question(rows))
     )

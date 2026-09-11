@@ -37,7 +37,7 @@ call every correct cut suspect.
 **A verdict is not proof.** Twenty samples is a narrow base and they are all
 world-6 and rift monsters, so a genuinely long monster can fall outside the
 aspect band and be cut perfectly. What :attr:`Verdict.suspect` claims is exactly
-what it says -- this cut does not look like the cuts we know are right -- and the
+what it says -- this cut does not look like the cuts known to be right -- and the
 report ranks by how far outside, so the worst are the ones to look at first. The
 fix is to look at the sheet and write the grid into
 ``overrides/sprites/sprite_grids.toml``, which always wins.

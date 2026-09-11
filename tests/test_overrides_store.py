@@ -1,4 +1,4 @@
-"""The shape of `overrides/`: five folders, two of them split into files."""
+"""The shape of `overrides/`: six folders, two of them split into files."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def test_every_override_file_is_declared() -> None:
 
 
 def test_a_stem_nobody_declared_is_refused_rather_than_searched_for() -> None:
-    # Falling back to a search would let a file land in any of the five folders
+    # Falling back to a search would let a file land in any of the six folders
     # and still load, which throws away the only thing the folders say: whether
     # an entry there needs evidence.
     with pytest.raises(KeyError):
@@ -89,14 +89,19 @@ def test_a_split_stem_refuses_two_files_claiming_one_scalar(tmp_path: Path) -> N
         overrides.forget_everything_read()
 
 
-def test_the_folders_are_the_five_that_were_agreed() -> None:
+def test_the_folders_are_the_six_that_were_agreed() -> None:
     # The split that carries information is `names/` against `layout/`: one
-    # needs evidence and the other cannot have any. Adding a sixth folder is a
+    # needs evidence and the other cannot have any. Adding a seventh folder is a
     # decision about what kinds of claim this project makes, not a tidy-up.
+    #
+    # `wiki/` is the sixth, and the one whose claim is not about the game at
+    # all: how the wiki writes something we already hold, wrong only on a
+    # published page, evidenced by what the wiki's own templates do.
     assert set(overrides.FOLDER_OF.values()) == {
         "names",
         "tables",
         "sprites",
         "layout",
         "archive",
+        "wiki",
     }
