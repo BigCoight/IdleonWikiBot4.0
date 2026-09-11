@@ -1,0 +1,7 @@
+Ancient Card Pack          38 calls,   38 rows stored  ok
+Dungeon Card Pack          23 calls,   23 rows stored  ok
+Eternal Card Pack          49 calls,   49 rows stored  ok
+Galaxy Card Pack           40 calls,   40 rows stored  ok
+Gold Food Coupon            6 calls,    6 rows stored  ok
+Newbie Card Pack           33 calls,   33 rows stored  ok
+Smolderin Card Pack        32 calls,   32 rows stored  ok
