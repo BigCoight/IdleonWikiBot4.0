@@ -44,6 +44,8 @@ local LINKED = { Drop = true, TaskUnlock = true }
 -- because that is the page a reader wants and the quest itself has none.
 local function cell(one)
     local name = one.SourceName or ''
+    -- A row an editor wrote carries its own link already.
+    if one.Written then return name end
     local page = one.Page or ''
     if page ~= '' then
         return '[[' .. page .. '|' .. (name ~= '' and name or page) .. ']]'
@@ -209,6 +211,7 @@ function p.render(frame)
     -- where the Type column says Drop and nothing has to be invented.
     local name = one.Name or mw.title.getCurrentTitle().subpageText
     local hand = written(name)
+    local seen = {}
 
     local dropped, rest = {}, {}
     for _, row in ipairs(rows) do
@@ -224,8 +227,18 @@ function p.render(frame)
             end
         end
         if mine ~= nil then
-            -- skipped: the written row is drawn in its place
-        elseif row.Kind == 'Drop' and (row.Chance or '') ~= '' then
+            -- **The written row replaces the label, not the row.** Dropping
+            -- ours and appending theirs moved a drop into the table that has no
+            -- Chance column, so a 100% drop lost its rate on the way. Their
+            -- link and blurb are better than our name; our chance and quantity
+            -- are better than nothing.
+            row = {
+                Kind = row.Kind, Chance = row.Chance, Quantity = row.Quantity,
+                SourceName = written_cell(mine), Page = '', Written = true,
+            }
+            seen[mine] = true
+        end
+        if row.Kind == 'Drop' and (row.Chance or '') ~= '' then
             dropped[#dropped + 1] = row
         else
             rest[#rest + 1] = row
@@ -238,7 +251,11 @@ function p.render(frame)
         return "''No source recorded.''"
     end
     local parts = {}
-    for _, part in ipairs({ drops(dropped, name), others(rest, name, hand) }) do
+    local spare = {}
+    for _, said in ipairs(hand) do
+        if not seen[said] then spare[#spare + 1] = said end
+    end
+    for _, part in ipairs({ drops(dropped, name), others(rest, name, spare) }) do
         if part ~= '' then parts[#parts + 1] = part end
     end
     return frame:preprocess(table.concat(parts, '\n'))
