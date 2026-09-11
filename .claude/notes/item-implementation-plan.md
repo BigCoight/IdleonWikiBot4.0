@@ -145,6 +145,35 @@ a table, which is the same mistake in the other direction.
 blocks and one `Data:` page can make seven store calls, so the cost is a handful
 of small store templates and declarations rather than seven of everything.
 
+## The pages this puts on the wiki
+
+**Five data pages, not eleven.** A data page is JSON the bot rewrites every run;
+one module reads one of them and can fill any number of tables from it, which is
+what `Data:Spelunking` does for seven. So the table count and the page count are
+different questions.
+
+| data page | fills | size | of the 2 MB limit | store templates |
+| --- | --- | --- | --- | --- |
+| `Module:Item/data.json` | `ItemData` | 909 KB | 44% | 1 |
+| `Module:ItemSource/data.json` | `ItemSourceData` | ~1,143 KB | 56% | 1 |
+| `Module:ItemRecipe/data.json` | `ItemRecipeSteps` | ~419 KB | 21% | 1 |
+| `Module:ItemUses/data.json` | `ItemUses` | ~197 KB | 10% | 1 |
+| `Module:ItemExtras/data.json` | the seven nested blocks | 197 KB | 10% | 7 |
+
+**`ItemData` and `ItemSourceData` cannot share a page**: 44% and 56% is 100%, so
+the split is forced by size and not only by tidiness. The seven small blocks
+share one because together they are 909 rows and 197 KB.
+
+Each data page brings a `Module:X` that reads it and a `Data:X` that runs the
+module. So the bot's side comes to **26 pages**: 5 data, 5 modules, 5 `Data:`,
+11 store templates. Plus the five display templates -- `ItemInfobox`,
+`ItemSections`, `ItemSources`, `ItemUsedIn`, `ItemRecipe` -- for **31 in all**.
+
+**Stage 1 is four of them**: `Template:ItemDataStore`, `Module:Item`,
+`Data:Item`, and `Module:Item/data.json`. The first three are written once by a
+person and created by `wiki-pages`; the fourth is the bot's and is rewritten by
+`wiki-data` on every run.
+
 ## The execution plan
 
 Ten stages. **Stages 1 to 5 touch no article**, and nothing goes near an item
