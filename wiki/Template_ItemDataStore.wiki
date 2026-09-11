@@ -1,0 +1,130 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Item/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemData''' table.
+}}
+
+Declares and fills the '''ItemData''' Cargo table — every item the game defines,
+2,461 of them. [[Data:Item]] calls it once per item.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/ItemDataStore]].
+
+=== The key is <code>InternalName</code> ===
+Not the name. '''2,461 items carry 2,341 distinct names''' — <code>Infinite
+Forge</code> sits on 23 ids and <code>Strung Jewels</code> on 23 more — so a
+name cannot identify an item. Nor is a name stable: <code>PetEgg</code> is
+called ''Mob Egg'' today and was ''Pet Egg'' in 2023, and the id never moved.
+Keyed on the name that reads as a deletion and an insertion; keyed on the id it
+is one row with a new label.
+
+=== Name and NameKey ===
+<code>Name</code> is '''what the wiki calls the item''', which is not always
+what the game calls it. The game ships <code>Goldfish</code> for the fish you
+keep ''and'' for the dungeon copy that evaporates, and a wiki has one page per
+title — so the copy is published as ''Goldfish (Dungeon)''. Eight names are
+disambiguated this way.
+
+<code>NameKey</code> is <code>Name</code> with apostrophes removed, and '''it is
+what a query should match on'''. Cargo strips backslashes before building SQL,
+so an apostrophe cannot be escaped: it ends the string and the query ''fails''
+rather than missing. 24 item names carry one, and across all 2,461 no two names
+share a key.
+
+=== SlabOrder ===
+Where the Picture Book lists it, counting from '''0''' — Copper Ore is 0. Absent
+for the 534 items the Slab does not hold. A query for everything in the Slab is
+<code>SlabOrder >= 0</code>, and a query written <code>SlabOrder</code> alone
+loses the first item.
+
+=== What is not here ===
+'''The nested blocks are tables of their own.''' A card's own row, a stamp's
+curve, a statue's bonus, a fishing toolkit, a golden food, a trap box and an
+item's set are objects, and Cargo has no nesting — so each is its own table
+rather than forty more columns that are empty on nine rows in ten.
+
+<code>DropChance</code>, <code>ItemId</code> and <code>Bonus</code> are absent
+for the same reason one level down: each belongs to a kind that has a table, so
+each lives there. <code>Bonus</code> is the one that shows why — it is carried
+by stamps and statues and nothing else, so a column here would hold two
+different quantities under one name.
+
+=== An empty parameter is a missing field, not a zero ===
+A row carries only the fields its kind has: seven for the plainest item,
+twenty-four for a helmet. A helmet with '''0''' weapon power stores 0, because
+that is a fact about the helmet; a card stores nothing there, because weapon
+power is not a thing a card has.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ItemData
+ |InternalName=String
+ |Name=String
+ |NameKey=String
+ |SlabOrder=Integer
+ |Type=String
+ |TypeGen=String
+ |Kind=String
+ |CraftCategory=String
+ |Description=Text
+ |SellPrice=Integer
+ |ItemClass=String
+ |Level=Integer
+ |LevelReqToCraft=Integer
+ |LevelReqToEquip=Integer
+ |WeaponPower=Integer
+ |Defence=Integer
+ |Strength=Integer
+ |Agility=Integer
+ |Wisdom=Integer
+ |Luck=Integer
+ |Speed=Integer
+ |Reach=Integer
+ |UpgradeSlotsLeft=Integer
+ |MaxCharge=Integer
+ |Skill=String
+ |SkillPower=Integer
+ |Family=String
+ |Rarity=String
+ |Tier=String
+ |Ordering=Integer
+ |Misc1=String
+ |Misc2=String
+}}</noinclude><includeonly>{{#cargo_store:_table=ItemData
+ |InternalName={{{internalName|}}}
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |SlabOrder={{{slabOrder|}}}
+ |Type={{{type|}}}
+ |TypeGen={{{typeGen|}}}
+ |Kind={{{kind|}}}
+ |CraftCategory={{{craftCategory|}}}
+ |Description={{{description|}}}
+ |SellPrice={{{sellPrice|}}}
+ |ItemClass={{{itemClass|}}}
+ |Level={{{level|}}}
+ |LevelReqToCraft={{{levelReqToCraft|}}}
+ |LevelReqToEquip={{{levelReqToEquip|}}}
+ |WeaponPower={{{weaponPower|}}}
+ |Defence={{{defence|}}}
+ |Strength={{{strength|}}}
+ |Agility={{{agility|}}}
+ |Wisdom={{{wisdom|}}}
+ |Luck={{{luck|}}}
+ |Speed={{{speed|}}}
+ |Reach={{{reach|}}}
+ |UpgradeSlotsLeft={{{upgradeSlotsLeft|}}}
+ |MaxCharge={{{maxCharge|}}}
+ |Skill={{{skill|}}}
+ |SkillPower={{{skillPower|}}}
+ |Family={{{family|}}}
+ |Rarity={{{rarity|}}}
+ |Tier={{{tier|}}}
+ |Ordering={{{order|}}}
+ |Misc1={{{misc1|}}}
+ |Misc2={{{misc2|}}}
+}}</includeonly>

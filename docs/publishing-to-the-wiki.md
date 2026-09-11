@@ -278,6 +278,7 @@ checked rather than rewriting eight nobody has looked at.
 | `Module:Arcade/data.json` | `ArcadeShop` |
 | `Module:Companion/data.json` | `Companions` |
 | `Module:Gemshop/data.json` | `GemShop` |
+| `Module:Item/data.json` | `ItemData` |
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
 | `Module:Quest/data.json` | `QuestData` |
