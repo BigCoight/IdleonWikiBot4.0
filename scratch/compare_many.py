@@ -18,7 +18,7 @@ sys.path.insert(0, ".")
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 WIKI = Wiki(DEFAULT_API)
-LUA = pathlib.Path("scratch/itembox.lua").read_text(encoding="utf-8")
+LUA = pathlib.Path("wiki/Module_ItemBox.lua").read_text(encoding="utf-8")
 HOW_MANY = 60
 
 

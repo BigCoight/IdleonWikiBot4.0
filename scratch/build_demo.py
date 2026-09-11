@@ -55,19 +55,33 @@ def first_call(text: str) -> tuple[str, str] | None:
 def parameter(call: str, wanted: str) -> str:
     """One named argument of a template call, brace- and bracket-aware."""
     body = call[2:-2]
-    depth, bracket, start, parts = 0, 0, 0, []
-    for i, ch in enumerate(body):
-        if body[i : i + 2] == "{{":
+    # A `while`, stepping two over a brace pair. With a `for` the second
+    # character of `}}}}` starts a fresh match, so four closing braces read as
+    # three closes and the argument is truncated -- which is what happened to
+    # the one card pack whose notes nest a template inside a template.
+    depth, bracket, start, parts, i = 0, 0, 0, [], 0
+    while i < len(body):
+        pair = body[i : i + 2]
+        if pair == "{{":
             depth += 1
-        elif body[i : i + 2] == "}}":
+            i += 2
+            continue
+        if pair == "}}":
             depth -= 1
-        elif body[i : i + 2] == "[[":
+            i += 2
+            continue
+        if pair == "[[":
             bracket += 1
-        elif body[i : i + 2] == "]]":
+            i += 2
+            continue
+        if pair == "]]":
             bracket -= 1
-        elif ch == "|" and depth == 0 and bracket == 0:
+            i += 2
+            continue
+        if body[i] == "|" and depth == 0 and bracket == 0:
             parts.append(body[start:i])
             start = i + 1
+        i += 1
     parts.append(body[start:])
     for part in parts[1:]:
         key, sep, value = part.partition("=")
