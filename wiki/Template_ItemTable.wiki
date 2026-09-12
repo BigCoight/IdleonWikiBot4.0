@@ -1,0 +1,51 @@
+<noinclude>
+Lists the items of a type in two tables: what can be obtained, and what cannot.
+
+'''A column is drawn when some item in the list has something to put in it.'''
+A list of food gets no Weapon Power column because no food has weapon power,
+and a list of weapons gets no Description column because none of them carries
+one. Nothing says which columns a type takes; the data decides.
+
+This replaces the fourteen <code>InfoItem/*row</code> templates and the queries
+that feed them, which differ from each other only in the columns they name.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>type</code> || One or more <code>ItemData.Type</code> values, separated by commas. <code>type=Bow, Wand</code> lists both.
+|-
+| <code>where</code> || An extra condition, for a list a type alone does not describe &mdash; <code>where=Skill="Mining"</code>.
+|-
+| <code>caption</code> || What to call the two tables. Each gets ''obtainable'' or ''not obtainable'' after it.
+|-
+| <code>columns</code> || The columns to draw, comma separated, where the data should not decide. Name, Image and Source are always drawn.
+|}
+
+=== The two tables ===
+An item is obtainable when something gives it out: a row in
+[[Template:ItemSourceStore|ItemSourceData]], which the bot reads from the game,
+or one in [[Template:ItemWrittenSourceStore|WrittenSourceData]], which an editor
+wrote. An item with neither goes in the second table. That is a narrower claim
+than the wiki's old ''Unobtainable'': it says nothing gives the item out that
+anybody has recorded, not that nothing can.
+
+Three rows of <code>ItemData</code> are not items at all &mdash; the game marks
+them <code>NothingERROR</code> and their type falls through to the first in its
+list. They are never listed.
+
+=== Column names ===
+<code>name</code>, <code>image</code>, <code>type</code>, <code>class</code>,
+<code>level</code>, <code>set</code>, <code>speed</code>,
+<code>weaponpower</code>, <code>defence</code>, <code>str</code>,
+<code>agi</code>, <code>wis</code>, <code>luck</code>, <code>reach</code>,
+<code>skill</code>, <code>skillpower</code>, <code>charge</code>,
+<code>misc</code>, <code>misc2</code>, <code>upgrade</code>,
+<code>rarity</code>, <code>tier</code>, <code>family</code>,
+<code>description</code>, <code>sellprice</code>, <code>source</code>.
+
+=== Usage ===
+<pre>{{ItemTable|type=Fisticuff|caption=Fisticuffs}}
+{{ItemTable|type=Bow, Wand|caption=Ranged weapons}}
+{{ItemTable|type=Boost Food|caption=Boost Food}}</pre>
+</noinclude><includeonly>{{#invoke:ItemTable|render|type={{{type|}}}|where={{{where|}}}|caption={{{caption|}}}|columns={{{columns|}}}}}</includeonly>

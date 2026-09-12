@@ -1,0 +1,199 @@
+local p = {}
+
+local Sources = require('Module:ItemSources')
+
+-- Lists the items of a type, in two tables: what can be obtained and what
+-- cannot. Called by {{ItemTable}}.
+--
+-- One table for every list the wiki keeps. The fourteen `InfoItem/*row`
+-- templates it replaces differ only in which columns they draw, and a column is
+-- drawn here when some item in the list has something to put in it. A list of
+-- food has no Weapon Power column because no food has weapon power, and nothing
+-- says so anywhere: the data does.
+
+-- Every column a list can show, in the order they are drawn. `field` is the
+-- `ItemData` column behind it; the ones without a field are built.
+local COLUMNS = {
+    { key = 'name',        label = 'Name' },
+    { key = 'image',       label = 'Image' },
+    { key = 'type',        label = 'Type',        field = 'Type' },
+    { key = 'class',       label = 'Class',       field = 'ItemClass' },
+    { key = 'level',       label = 'Level',       field = 'LevelReqToEquip' },
+    { key = 'set',         label = 'Set' },
+    { key = 'speed',       label = 'Speed',       field = 'Speed' },
+    { key = 'weaponpower', label = 'WP',          field = 'WeaponPower' },
+    { key = 'defence',     label = 'Def',         field = 'Defence' },
+    { key = 'str',         label = 'Str',         field = 'Strength' },
+    { key = 'agi',         label = 'Agi',         field = 'Agility' },
+    { key = 'wis',         label = 'Wis',         field = 'Wisdom' },
+    { key = 'luck',        label = 'Luk',         field = 'Luck' },
+    { key = 'reach',       label = 'Reach',       field = 'Reach' },
+    { key = 'skill',       label = 'Skill',       field = 'Skill' },
+    { key = 'skillpower',  label = 'Skill POW',   field = 'SkillPower' },
+    { key = 'charge',      label = 'Max Charge',  field = 'MaxCharge' },
+    { key = 'misc',        label = 'Misc',        field = 'Misc1' },
+    { key = 'misc2',       label = 'Misc 2',      field = 'Misc2' },
+    { key = 'upgrade',     label = 'Slots',       field = 'UpgradeSlotsLeft' },
+    { key = 'rarity',      label = 'Rarity',      field = 'Rarity' },
+    { key = 'tier',        label = 'Tier',        field = 'Tier' },
+    { key = 'family',      label = 'Family',      field = 'Family' },
+    { key = 'description', label = 'Description', field = 'Description' },
+    { key = 'sellprice',   label = 'Sell Price',  field = 'SellPrice' },
+    { key = 'source',      label = 'Source' },
+}
+
+-- Columns a list always draws, however empty. A row with no name is not a row,
+-- and a source column that disappears reads as an item with no source rather
+-- than a list where nobody has one.
+local ALWAYS = { name = true, image = true, source = true }
+
+-- The game's own sentinel for a row that is not an item. Three carry it, and
+-- their `Type` falls through to the first one in the list.
+local NOT_AN_ITEM = 'NothingERROR'
+
+-- How many items one list may hold.
+local MOST = '500'
+
+local function blank(value)
+    return value == nil or value == '' or value == '0'
+end
+
+--- Which columns have anything to show, in the order `COLUMNS` gives them.
+local function filled(rows, asked)
+    local out = {}
+    for _, column in ipairs(COLUMNS) do
+        local keep = ALWAYS[column.key]
+        if asked ~= nil then
+            keep = asked[column.key] or false
+        end
+        if not keep then
+            for _, row in ipairs(rows) do
+                if not blank(row[column.key]) then
+                    keep = true
+                    break
+                end
+            end
+        end
+        if keep then out[#out + 1] = column end
+    end
+    return out
+end
+
+local function draw(rows, columns, caption)
+    if #rows == 0 then return '' end
+    local out = {
+        '{| class="wikitable sortable"',
+        '|+ ' .. caption,
+    }
+    local head = {}
+    for _, column in ipairs(columns) do head[#head + 1] = column.label end
+    out[#out + 1] = '! ' .. table.concat(head, ' !! ')
+    for _, row in ipairs(rows) do
+        out[#out + 1] = '|-'
+        for _, column in ipairs(columns) do
+            local said = row[column.key] or ''
+            if column.key == 'name' or column.key == 'image' then
+                out[#out + 1] = '|' .. said
+            elseif column.key == 'sellprice' then
+                out[#out + 1] = '|style="text-align:center"|' ..
+                    (blank(said) and '' or
+                     ('<span style="display:none">' .. said .. '</span>{{Coindisplay|' ..
+                      said .. '}}'))
+            else
+                out[#out + 1] = '|style="text-align:center"|' .. said
+            end
+        end
+    end
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
+end
+
+--- The list.
+--
+-- @param type one or more `ItemData.Type` values, separated by commas
+-- @param where an extra condition, for a list a type alone does not describe
+-- @param columns the columns to draw, if the data should not decide
+-- @param caption what to call the two tables
+function p.render(frame)
+    local kinds = {}
+    for one in mw.text.gsplit(frame.args.type or '', ',') do
+        one = mw.text.trim(one)
+        if one ~= '' then kinds[#kinds + 1] = '"' .. one .. '"' end
+    end
+    local where = { 'TypeGen != "' .. NOT_AN_ITEM .. '"' }
+    if #kinds > 0 then
+        where[#where + 1] = 'Type IN (' .. table.concat(kinds, ',') .. ')'
+    end
+    if (frame.args.where or '') ~= '' then
+        where[#where + 1] = '(' .. frame.args.where .. ')'
+    end
+
+    local wanted = 'InternalName,Name'
+    for _, column in ipairs(COLUMNS) do
+        if column.field then wanted = wanted .. ',' .. column.field end
+    end
+    local got = mw.ext.cargo.query('ItemData', wanted,
+        { where = table.concat(where, ' AND '), orderBy = 'Name', limit = MOST })
+    if #got == 0 then
+        return "''No item matches.''"
+    end
+
+    -- One query for the sets, rather than a join: an item in no set has no row
+    -- and a join would drop it from its own list.
+    local names = {}
+    for _, one in ipairs(got) do names[#names + 1] = '"' .. one.InternalName .. '"' end
+    local sets = {}
+    for _, one in ipairs(mw.ext.cargo.query('ItemSets', 'Item,SetName',
+        { where = 'Item IN (' .. table.concat(names, ',') .. ')', limit = '5000' })) do
+        if (one.SetName or '') ~= '' then sets[one.Item] = one.SetName end
+    end
+
+    local asking = {}
+    for _, one in ipairs(got) do
+        asking[#asking + 1] = { internal = one.InternalName, name = one.Name or '' }
+    end
+    local said, known = Sources.bulk(asking)
+
+    local asked = nil
+    if (frame.args.columns or '') ~= '' then
+        asked = {}
+        for one in mw.text.gsplit(frame.args.columns, ',') do
+            asked[mw.text.trim(one)] = true
+        end
+    end
+
+    local have, lost = {}, {}
+    for _, one in ipairs(got) do
+        local name = one.Name or ''
+        local row = {
+            name = '[[' .. name .. ']]',
+            image = '[[File:' .. name .. '.png|40px|link=' .. name .. ']]',
+            set = sets[one.InternalName] and
+                ('[[Equipment Sets#' .. sets[one.InternalName] .. '|' ..
+                 sets[one.InternalName] .. ']]') or '',
+            source = said[one.InternalName] or '',
+        }
+        for _, column in ipairs(COLUMNS) do
+            if column.field then row[column.key] = one[column.field] or '' end
+        end
+        if known[one.InternalName] then
+            have[#have + 1] = row
+        else
+            lost[#lost + 1] = row
+        end
+    end
+
+    local caption = frame.args.caption or ''
+    local parts = {}
+    if #have > 0 then
+        parts[#parts + 1] = draw(have, filled(have, asked),
+            (caption ~= '' and caption or 'Items') .. ' &mdash; obtainable')
+    end
+    if #lost > 0 then
+        parts[#parts + 1] = draw(lost, filled(lost, asked),
+            (caption ~= '' and caption or 'Items') .. ' &mdash; not obtainable')
+    end
+    return frame:preprocess(table.concat(parts, '\n\n'))
+end
+
+return p

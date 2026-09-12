@@ -237,6 +237,70 @@ function p.summary(internal, name)
     return table.concat(out, ', ')
 end
 
+--- The Source line for many items at once, for a list table.
+--
+-- Two queries for the whole list rather than two per item: a list of 280 cards
+-- asking one at a time is 560 Cargo queries and the page runs out of Lua time
+-- before it finishes.
+--
+-- @param wanted list of { internal = ..., name = ... }
+-- @return a map from internal name to wikitext, and one to whether anything
+--         gives the item out at all
+function p.bulk(wanted)
+    local internals, names = {}, {}
+    for _, one in ipairs(wanted) do
+        internals[#internals + 1] = '"' .. one.internal .. '"'
+        names[#names + 1] = '"' .. likeness(one.name) .. '"'
+    end
+    if #internals == 0 then return {}, {} end
+
+    local read, hand = {}, {}
+    for _, row in ipairs(mw.ext.cargo.query('ItemSourceData',
+        'Item,Kind,Reference,SourceName,Page,Chance',
+        { where = 'Item IN (' .. table.concat(internals, ',') .. ')',
+          orderBy = 'Item,Ordering', limit = '5000' })) do
+        read[row.Item] = read[row.Item] or {}
+        table.insert(read[row.Item], row)
+    end
+    for _, row in ipairs(mw.ext.cargo.query('WrittenSourceData',
+        'Item,Source,Link,SpecialText,Category',
+        { where = 'Item IN (' .. table.concat(names, ',') .. ')', limit = '5000' })) do
+        if (row.Source or '') ~= '' and not mw.ustring.find(row.Source, '{{{', 1, true) then
+            hand[row.Item] = hand[row.Item] or {}
+            table.insert(hand[row.Item], row)
+        end
+    end
+
+    local said, known = {}, {}
+    for _, one in ipairs(wanted) do
+        local mine, theirs = read[one.internal] or {}, hand[one.name] or {}
+        local out, seen = {}, {}
+        for _, row in ipairs(mine) do
+            local text = cell(row)
+            if text ~= '' and text ~= '&mdash;' and not seen[text] then
+                seen[text] = true
+                out[#out + 1] = text
+            end
+        end
+        for _, row in ipairs(theirs) do
+            local text = written_cell(row)
+            if not seen[text] then
+                seen[text] = true
+                out[#out + 1] = text
+            end
+        end
+        known[one.internal] = #mine > 0 or #theirs > 0
+        if #out > SUMMARY_MOST then
+            local kept = {}
+            for at = 1, SUMMARY_MOST do kept[at] = out[at] end
+            kept[#kept + 1] = "''and more''"
+            out = kept
+        end
+        said[one.internal] = table.concat(out, ', ')
+    end
+    return said, known
+end
+
 --- The Source cell for a row of a list, as `{{#invoke:ItemSources|line|...}}`.
 --
 -- `p.summary` takes its two arguments directly, which is how `Module:ItemBox`

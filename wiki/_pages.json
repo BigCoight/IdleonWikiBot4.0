@@ -168,6 +168,10 @@
   "title": "Module:ItemSources"
  },
  {
+  "file": "Module_ItemTable.lua",
+  "title": "Module:ItemTable"
+ },
+ {
   "file": "Module_ItemUsedIn.lua",
   "title": "Module:ItemUsedIn"
  },
@@ -354,6 +358,10 @@
  {
   "file": "Template_ItemStatueBonus.wiki",
   "title": "Template:ItemStatueBonus"
+ },
+ {
+  "file": "Template_ItemTable.wiki",
+  "title": "Template:ItemTable"
  },
  {
   "file": "Template_ItemTrapRow.wiki",
