@@ -304,6 +304,14 @@ going empty is traced to the right place:
 `AutolinkTerms`, `CompanionNotes`, `GemShopNotes`, `NPCNotes`, `QuestNotes`,
 `SpelunkingNotes`, `TalentNotes`, `TomeNotes`.
 
+`WrittenSourceData` is not fed by a `Data:` page either, but it is not an
+editors' table in the same way: `wiki-item-migrate` writes its rows onto the
+item pages, one `{{ItemWrittenSourceStore}}` call per source. It holds where an
+item comes from when the game's own files do not say — transcribed from the hub
+pages that record it, and from `overrides/tables/custom_sources.toml`. It is
+separate from `ItemSourceData` so that one table answers *what the game says*
+and the other *what a person wrote down*, and a query can tell which it has.
+
 ### Create data is not part of a patch
 
 `Special:RecreateCargoData/<Store>` builds a table from its declaration. It is

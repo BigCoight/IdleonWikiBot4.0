@@ -93,3 +93,38 @@ class TestTheLossGuard:
     def test_nothing_lost_is_an_empty_answer(self):
         before = "{{InfoItem|type=Ore}}"
         assert item_page.kept(before, item_page.build(before).text) == []
+
+
+class TestTheWrittenSourcesBlock:
+    def test_it_sits_under_the_box_and_above_the_tables(self):
+        block = "{{ItemWrittenSourceStore|Item=Gem|Source=Gem Shop|Link=Gem Shop}}"
+        built = item_page.build("{{InfoItem|type=Gem}}", written=block)
+        lines = built.text.splitlines()
+        assert lines[0].startswith("{{ItemInfobox")
+        assert lines[1] == block
+        assert lines[2] == "{{ItemSources}}"
+
+    def test_the_count_is_said(self):
+        block = ("{{ItemWrittenSourceStore|Item=Gem|Source=A|Link=A}}\n"
+                 "{{ItemWrittenSourceStore|Item=Gem|Source=B|Link=B}}")
+        assert "2 written source(s)" in item_page.build("{{InfoItem}}", written=block).note
+
+    def test_a_page_given_none_keeps_the_block_it_has(self):
+        block = "{{ItemWrittenSourceStore|Item=Gem|Source=Gem Shop|Link=Gem Shop}}"
+        once = item_page.build("{{InfoItem|type=Gem}}", written=block).text
+        again = item_page.build(once).text
+        assert block in again
+        assert again.count(item_page.WRITTEN_SOURCE) == 1
+
+    def test_building_twice_with_the_block_gives_the_same_page(self):
+        block = "{{ItemWrittenSourceStore|Item=Gem|Source=Gem Shop|Link=Gem Shop}}"
+        once = item_page.build("{{InfoItem|type=Gem}}", written=block).text
+        assert item_page.build(once, written=block).text == once
+
+    def test_a_replacement_block_replaces_the_old_one(self):
+        first = "{{ItemWrittenSourceStore|Item=Gem|Source=Old|Link=Old}}"
+        later = "{{ItemWrittenSourceStore|Item=Gem|Source=New|Link=New}}"
+        once = item_page.build("{{InfoItem}}", written=first).text
+        again = item_page.build(once, written=later).text
+        assert later in again
+        assert first not in again

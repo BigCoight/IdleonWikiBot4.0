@@ -32,7 +32,8 @@ REGENERATED = re.compile(
     r"\{\{\s*(InfoItem|detdrops/head|detdrops|detrecipe/tab|detrecipe"
     r"|detrecipe/totals|stampdata|Statuedata|gfoodbonus|Traps/row|Usedin"
     r"|Vendoritem/head|Vendoritem/row"
-    r"|ItemInfobox|ItemSources|ItemRecipe|ItemSections|ItemUsedIn)\s*[|}]",
+    r"|ItemInfobox|ItemSources|ItemRecipe|ItemSections|ItemUsedIn"
+    r"|ItemWrittenSourceStore)\s*[|}]",
     re.I,
 )
 
@@ -48,6 +49,10 @@ BLOCKS = ("ItemSources", "ItemRecipe", "ItemSections", "ItemUsedIn")
 #: What an editor writes to record a source the game's files do not carry. Every
 #: one of these has to survive, or the row leaves the wiki with the page.
 DATAROW = "{{Sources/datarow"
+
+#: The same thing, transcribed onto the item's own page and filling the bot's
+#: own table. Written by the migration, so a rebuild has to recognise it.
+WRITTEN_SOURCE = "{{ItemWrittenSourceStore"
 
 
 @dataclass(frozen=True, slots=True)
@@ -141,13 +146,35 @@ def residue(text: str, drop_first_call: bool = True) -> str:
     return re.sub(r"\n{3,}", "\n\n", rest).strip()
 
 
-def build(text: str, internal: str = "", has_item: bool = True) -> Built:
+def existing_written(text: str) -> str:
+    """The ``{{ItemWrittenSourceStore}}`` calls a page already carries.
+
+    A build given no replacement keeps these rather than dropping them: the
+    calls are stripped with the rest of the regenerated blocks, and a rebuild
+    that is not transcribing has nothing to put back.
+    """
+    out, at = [], 0
+    while True:
+        at = text.find(WRITTEN_SOURCE, at)
+        if at < 0:
+            return "\n".join(out)
+        end = closes_at(text, at)
+        out.append(text[at:end])
+        at = end
+
+
+def build(text: str, internal: str = "", has_item: bool = True,
+          written: str = "") -> Built:
     """The page's new text, or None with a reason for leaving it alone.
 
     ``has_item`` is whether any item is called what this page is called. Where
     none is, the page keeps what it has, and why is not something this can tell:
     the game may have dropped the item, or renamed it, or the wiki may title the
     page something the game does not call it. All three want a person.
+
+    ``written`` is the item's hand-written sources, transcribed from the hub
+    pages that record them, as ``{{ItemWrittenSourceStore}}`` calls. They go
+    under the box and above the tables that draw them.
     """
     if text.lstrip().upper().startswith("#REDIRECT"):
         return Built(None, "a redirect, not an item page")
@@ -166,7 +193,15 @@ def build(text: str, internal: str = "", has_item: bool = True) -> Built:
             note = "generated infobox" + (", notes carried" if notes else "")
         else:
             note = "generated infobox, head was {{" + name + "}}"
-    parts = [head] + [f"{{{{{one}{arg}}}}}" for one in BLOCKS]
+    # The block is regenerated from the hub pages, so it is stripped with the
+    # rest. A build given none keeps the one the page already had rather than
+    # dropping it: a rebuild that is not transcribing must not delete it.
+    written = written or existing_written(text)
+    parts = [head]
+    if written:
+        parts.append(written)
+        note += f", {written.count(WRITTEN_SOURCE)} written source(s)"
+    parts += [f"{{{{{one}{arg}}}}}" for one in BLOCKS]
     left = residue(text)
     if left:
         parts.append("")

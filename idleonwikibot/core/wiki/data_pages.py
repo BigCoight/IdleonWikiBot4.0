@@ -48,7 +48,7 @@ from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.item_set_repo import ItemSetRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
-from idleonwikibot.repos.item.source_repo import SourceRepo
+from idleonwikibot.repos.item.source_repo import CUSTOM_ORIGIN, SourceRepo
 from idleonwikibot.repos.item.uses_repo import UsesRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
@@ -1577,10 +1577,19 @@ def item_source_data(source: Source, version: str) -> DataPage:
     column here that is not about the game: a row saying `DropTableRepo` is a
     row whose evidence can be found again. It is what makes a disagreement with
     the wiki's own tables a question somebody can answer.
+
+    **Only what the game says.** The sources a person wrote down --
+    `custom_sources.toml`, whose evidence is the wiki rather than the bundle --
+    are not here. They are published to `WrittenSourceData` instead, on the page
+    of the item each is about, beside the wiki's own hand-written rows. A table
+    holding both kinds cannot be asked which it is looking at.
     """
     rows: list[dict[str, Any]] = []
     for item, held in source.repo(SourceRepo).items():
-        for at, one in enumerate(held.sources, start=1):
+        # Filtered before numbering: `ordering` is the source's place in the
+        # item's list, and skipping mid-count would leave gaps in it.
+        from_game = [one for one in held.sources if one.origin != CUSTOM_ORIGIN]
+        for at, one in enumerate(from_game, start=1):
             said = one.model_dump(by_alias=True)
             said["name"] = _source_name(source, one)
             # A skilling node's page, where the item has not already been given
