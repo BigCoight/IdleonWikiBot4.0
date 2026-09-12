@@ -369,7 +369,11 @@ function p.render(frame)
     if worth ~= nil and worth ~= 0 then
         price = '{{Coindisplay|' .. string.format('%d', worth) .. '}}'
     end
-    local last = {
+    -- A card's own rows lead and the source closes, as the card box this
+    -- replaces ordered them.
+    local last = {}
+    for _, one in ipairs(extra) do last[#last + 1] = one end
+    for _, one in ipairs({
         { 'Sell Price', price },
         { 'Type', blank(kind) and ''
             or kind_link(frame, kind) },
@@ -379,8 +383,7 @@ function p.render(frame)
         { 'Tier', one.Tier },
         { 'Family', one.Family },
         { 'Source', Sources.summary(internal, name) },
-    }
-    for _, one in ipairs(extra) do last[#last + 1] = one end
+    }) do last[#last + 1] = one end
     group(out, card and 'Other Details' or 'Other', rows_of(last))
     for _, one_part in ipairs(depicted) do out[#out + 1] = one_part end
 

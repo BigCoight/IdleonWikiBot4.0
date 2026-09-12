@@ -14,9 +14,15 @@ same text, and every ``{{Sources/datarow}}`` call and ``notes=`` it holds is
 still in the new text. A page failing any of those is reported and left alone,
 and the rest of the run continues.
 
-**Nothing is created.** These are articles people wrote. A title with no page
-behind it is a page this command will not bring into existence. ``--pages``
-holds a run to a list somebody has read, and ``--limit`` to a tranche of it.
+**Nothing is created unless ``--create`` says so.** These are articles people
+wrote, and a title with no page behind it is not one this brings into existence
+by accident. With the flag it will, for an item in the Slab that has no article:
+the Slab is the game's own list of what a player collects, and an item on it
+with no page is a gap rather than a decision. A page it creates holds the blocks
+and nothing else -- there is no prose to lose and none is invented.
+
+``--pages`` holds a run to a list somebody has read, and ``--limit`` to a
+tranche of it.
 
 **No marker is written.** The marker promises the next run replaces the page,
 which would be a lie: the bot has no more claim on an article after this than
@@ -80,6 +86,11 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     migrate.add_argument(
         "--summary", default=SUMMARY,
         help="The edit summary. Says why on somebody else's page.",
+    )
+    migrate.add_argument(
+        "--create", action="store_true",
+        help="Also create a page for an item that is in the Slab and has none. "
+        "Off by default: this command edits articles, it does not invent them.",
     )
     migrate.add_argument(
         "--diff", action="store_true",
@@ -188,11 +199,17 @@ def _titles(wiki: Wiki, given: Path | None) -> list[str]:
     return sorted(set(found))
 
 
-def _check(title: str, current: str | None, items, written=None
+def _check(title: str, current: str | None, items, written=None, create=False
            ) -> tuple[str | None, str]:
     """One page's new text, or None and why it is being left alone."""
     if current is None:
-        return None, "not on the wiki -- this command creates nothing"
+        if not create:
+            return None, "not on the wiki -- pass --create to make it"
+        if title not in items:
+            return None, "no item is called this, so there is nothing to write"
+        if not any(one["SlabOrder"] is not None for one in items[title]):
+            return None, "not in the Slab -- the wiki does not give it a page"
+        current = ""
     if upload.is_ours(current):
         return None, "carries the generated marker; it is not an article"
     arg = _argument_for(title, items)
@@ -241,7 +258,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
             continue
         for title in batch:
             current = got.get(title)
-            wanted, why = _check(title, current, items, written)
+            wanted, why = _check(title, current, items, written, args.create)
             if wanted is None:
                 left.setdefault(why, []).append(title)
                 continue
@@ -308,7 +325,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
         except WikiError as error:
             print(f"  skipped {title}: could not re-read it ({error})")
             continue
-        again, why = _check(title, now, items, written)
+        again, why = _check(title, now, items, written, args.create)
         if again is None:
             print(f"  skipped {title}: {why}")
             continue
