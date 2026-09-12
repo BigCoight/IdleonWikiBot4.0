@@ -23,7 +23,7 @@ def box(page: str) -> list[str]:
         return []
     inside = got.group(0)
     out = []
-    title = re.search(r'class="pi-title"[^>]*>(.*?)</h2>', inside, re.S)
+    title = re.search(r'class="[^"]*pi-title"[^>]*>(.*?)</h2>', inside, re.S)
     if title:
         out.append("TITLE: " + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", title.group(1))).strip())
     for tab in re.findall(r'class="pi-tab-link[^"]*"[^>]*>([^<]*)<', inside):
@@ -41,7 +41,7 @@ picks = json.loads(pathlib.Path("scratch/type_pages.json").read_text(encoding="u
 verdict: collections.Counter[str] = collections.Counter()
 examples: dict[str, list[str]] = collections.defaultdict(list)
 for at, one in enumerate(picks, start=1):
-    if not one["live"] or one["note"] != "generated infobox":
+    if not one["live"]:
         verdict["skipped: article has no {{InfoItem}}"] += 1
         continue
     title = one["name"]
@@ -56,6 +56,13 @@ for at, one in enumerate(picks, start=1):
     m, t = box(ours), box(live)
     # The Source row is the one we changed on purpose; compare the rest apart
     # from it so a deliberate change does not hide an accidental one.
+    def slabless(rows):
+        return [re.sub(r"^TITLE: \d+ ", "TITLE: ", r) for r in rows]
+    if [r for r in m if r.startswith("TITLE")] != [r for r in t if r.startswith("TITLE")]:
+        if slabless(m) != slabless(t):
+            pass
+        verdict["slab number differs (ours is the game's order)"] += 1
+    m, t = slabless(m), slabless(t)
     m_src = [r for r in m if r.startswith("Source:")]
     t_src = [r for r in t if r.startswith("Source:")]
     m = [r for r in m if not r.startswith("Source:")]

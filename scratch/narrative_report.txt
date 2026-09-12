@@ -1,0 +1,195 @@
+
+### Module_Arcade.lua  (2)
+  51: -- A whole number with thousands separators: 284977 -> 284,977.
+  192: -- `Special:RecreateCargoData` -- and drawing it would put a blank line
+
+### Module_Autolink.lua  (1)
+  10: -- a word is adding a line there; nobody has to edit Lua to change what links.
+
+### Module_Item.lua  (1)
+  66: -- `#data.items` is 0 here, not 2,461. mw.loadJsonData hands back a read-only
+
+### Module_ItemExtras.lua  (1)
+  52: -- is around 3,000 rows at eleven fields and scales with the field count, so
+
+### Module_ItemRecipe.lua  (2)
+  37: -- 410 headers and 3,404 steps at five fields each. The preprocessor's limit is
+  38: -- about 3,000 rows at eleven fields and scales with the field count, so these
+
+### Module_ItemRecipeTable.lua  (1)
+  29: -- depth-first, which would put the deepest ingredient at the top.
+
+### Module_ItemSections.lua  (1)
+  113: -- literal would hold nils and `ipairs` stops at the first.
+
+### Module_ItemSource.lua  (1)
+  58: -- `#data.sources` is 0 here, not 6,284. mw.loadJsonData hands back a read-only
+
+### Module_ItemSources.lua  (8)
+  42: -- What goes in a Source cell: a link where we know a page, and plain words
+  43: -- where we do not.
+  81: -- free text and ours is built from the game, so `Mining-Copper Vein` has to
+  102: -- single shared word is `Gold Ore` against `Gold Chest`, which is not it.
+  223: -- and a craftable item whose only source is the anvil would
+  271: -- A source an editor has written down replaces ours describing the same
+  272: -- thing: theirs links the section that explains it and names the exact
+  283: -- The label only. Their link and blurb replace our name; our chance
+
+### Module_ItemUsedIn.lua  (3)
+  130: -- game's `{` and would need a level to fill it in.
+  183: -- parameter appends `.png` and an NPC is a `.gif`: 59 of the 61
+  206: -- brewed from and never how many, and an editor has counted it.
+
+### Module_ItemUses.lua  (3)
+  20: -- 1,813 rows at six fields fits one page comfortably: the preprocessor's limit
+  21: -- is about 3,000 rows at eleven fields and it scales with the field count, so
+  38: -- `#data.uses` is 0, not 1,813. mw.loadJsonData hands back a read-only proxy
+
+### Module_NPCDialogue.lua  (1)
+  11: -- 1,550 lines is the largest of these pages. If a run of Data:NPCDialogue hits
+
+### Module_NumberFormater.lua  (2)
+  61: -- `string.format` rounds half to even and would put 15.25 at 15.2.
+  131: -- reader below would take that as 122. A caller handing over a number
+
+### Module_Spelunking.lua  (3)
+  125: -- Counted by walking. `mw.loadJsonData` hands back a read-only proxy, on which
+  198: -- and a width would leave them uneven on one line.
+  262: -- Counted in digits rather than divided: the shop's prices pass 1e38 and Lua's
+
+### Template_ArcadeShop.wiki  (1)
+  47: '''Cost to Max is the undiscounted figure.''' The [[Gold Ball Stamp]] takes up
+
+### Template_Autolink.wiki  (1)
+  33: published data would also make it stale the day a page is renamed. So the bot
+
+### Template_AutolinkTerm.wiki  (1)
+  21: | <code>hide</code> || Anything non-empty keeps the row '''listed but not linked'''. For a candidate somebody has looked at and decided against, so the next person does not raise it again.
+
+### Template_CompanionTable.wiki  (3)
+  26: companion in each tab is in the group named, 35 of 35 across the three pulled
+  31: reproduce '''Legacy 11 of 11, Fallen Spirits 12 of 12 and Shallow Waters 12 of
+  44: That does not change what this table shows: a banner's odds are what they would
+
+### Template_CompanionTable_row.wiki  (1)
+  7: upgraded power is higher, 93 of 93.
+
+### Template_DialogueStore.wiki  (1)
+  21: 348 of the 1,550 lines carry a quest's title, because that is the line offering
+
+### Template_GemShopNote.wiki  (2)
+  45: found without an entry here. '''105 of the 109 find a file.'''
+  52: '''It cannot add a row.''' The table shows what the shop sells today, and a
+
+### Template_GemShopTable_row.wiki  (2)
+  23: them, so Royal Egg Cap, Richelin Kitchen and Console Chip would all draw the
+  38: would be wrong for every section that climbs.
+
+### Template_ItemDataStore.wiki  (3)
+  41: nesting, and a column here would be empty on nine rows in ten.
+  45: is carried by stamps and statues alone, and a column here would hold two
+  50: '''2,147,483,647'''. Some items ask for more: <code>StampC10</code> sells for a
+
+### Template_ItemRecipeStepStore.wiki  (1)
+  28: Storing either would be a second copy of the same fact, kept true by hand.
+
+### Template_ItemSourceStore.wiki  (1)
+  45: reaches 9,000,000 and is fractional on a few rows. Cargo's <code>Integer</code>
+
+### Template_ItemUsesStore.wiki  (1)
+  39: It reaches 500,000,000. Cargo's <code>Integer</code> is a MySQL
+
+### Template_NPCDialogueTable.wiki  (1)
+  33: reads in the order the game holds them rather than the order somebody typed
+
+### Template_NPCInfobox_Box.wiki  (2)
+  12: * '''Total Quests''' and '''Dialogue Lines''' — counted from the game, so they cannot drift from the tables that list them.
+  18: columns and this box does not read them: a lookup inside the infobox XML would
+
+### Template_NPCNote.wiki  (2)
+  48: The joke fields take no override on purpose. Nothing in the game holds a star
+  50: NPC's name; a hand-set one would be a second invention competing with the
+
+### Template_NPCQuestTable.wiki  (1)
+  19: This one takes the same parameters on purpose, so a page can be moved from one
+
+### Template_NPCStore.wiki  (3)
+  30: are '''nobody's'''. Nothing in the game holds a star sign, a maiden name or a
+  35: <code>QuestCount</code> and <code>DialogueLines</code> are counted from the
+  40: where somebody adding one would look.
+
+### Template_QuestNote.wiki  (1)
+  12: where somebody wanting to add a note would look for one. It is not collected on
+
+### Template_QuestStore.wiki  (1)
+  35: somebody wanting to add one would look.
+
+### Template_SlabGrid_Cell.wiki  (3)
+  7: would need a module to lay out. These wrap themselves and reflow to whatever
+  21: === Position is the slab's own numbering, counted from 1 ===
+  42: <code>#ifexist</code> would hide them and '''must not be used here''': it is an
+
+### Template_SpelunkingAmberStore.wiki  (1)
+  33: as <code>1000000000000000042420637374017961984</code>, which would print as the
+
+### Template_SpelunkingAmberTable.wiki  (1)
+  27: top tier is 1e36 and a float cannot hold that, so a division would print a
+
+### Template_SpelunkingBossTable_Row.wiki  (2)
+  7: naming for these. A boss whose picture nobody has uploaded red-links
+  10: Note that a boss has '''two''' pictures on this wiki: this one, and the
+
+### Template_SpelunkingChapterStore.wiki  (1)
+  30: other is a number nobody can read. Same three fields, same reason, as
+
+### Template_SpelunkingHaulStore.wiki  (2)
+  17: <code>255,206,70</code>. Kept that way rather than turned into a hex code:
+  24: label here would be read as a fact. It is asked about in the bot's
+
+### Template_SpelunkingHaulTable.wiki  (1)
+  22: how the game paints a particle, and the column is named for that so nobody reads
+
+### Template_SpelunkingHaulTable_Row.wiki  (2)
+  7: <code>rgb(255,206,70)</code> takes them exactly as the game writes them, so
+  12: square with no shape in it, so a tinted copy of it would be this swatch as an
+
+### Template_SpelunkingNote.wiki  (1)
+  32: an editor's, which is what this row carries. A bot that guessed the links would
+
+### Template_SpelunkingPOW.wiki  (1)
+  32: the bot as though the game had said it. '''If somebody establishes what the
+
+### Template_SpelunkingShopStore.wiki  (3)
+  25: '''They are the price with nobody behind it.''' A talent, a meal and a Sushi
+  60: that wants the arithmetic has that. Replacing <code>Description</code> would
+  72: quoted beside it. It is per row on purpose: <code>}</code> means at least six
+
+### Template_SpelunkingShopTable_Row.wiki  (2)
+  25: which says nothing on a page, and the hand-written table never printed one.
+  29: renders <code>0.07</code> as <code>0</code>, which would say the cheapest
+
+### Template_SpelunkingStore.wiki  (2)
+  24: the two on <code>Tunnel = Position</code>. A copy here would put one fact in two
+  25: places, and a tunnel's bonus would be findable only through whichever rock
+
+### Template_SpelunkingTable.wiki  (1)
+  29: and it would apply to all ten at once.
+
+### Template_SpelunkingTable_Row.wiki  (3)
+  10: time would put a network call in the page-writing path.
+  13: object nobody has drawn is where an editor should be told.
+  25: game never raises anything to a power, so a multiplier of 1 would read as a fact
+
+### Template_TalentStore.wiki  (1)
+  13: key would collide.
+
+### Template_TalentTable.wiki  (1)
+  56: A tab slot whose talent the game has not named is left out: 50 of the 485
+
+### Template_TalentTable_row.wiki  (1)
+  5: an inner join, and 389 of the 485 tab slots have no note.
+
+### Template_TomeStore.wiki  (1)
+  27: It reproduces all 118 levels this page used to list by hand. '''A line added in
+
+TOTAL 89
