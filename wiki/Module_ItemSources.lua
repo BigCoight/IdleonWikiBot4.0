@@ -144,44 +144,31 @@ local function written_kind(row)
     return 'Noted by an editor'
 end
 
--- The drop table, built out of the wiki's own row template.
+--- Every way the item is obtained, in one table.
 --
--- `{{ItemDropRow}}` draws it, taking source, chance and quantity positionally.
-local function drops(rows, name)
-    if #rows == 0 then return '' end
-    local out = { '{{ItemDropHead|Detailed Drop Details for ' .. name .. '}}' }
-    for _, one in ipairs(rows) do
+-- One table rather than two. The split was `{{detdrops}}`'s: it has a Chance
+-- column and nothing else, so a quest reward and a shop purchase had to go
+-- somewhere separate. This draws the Type column itself, and a source that is
+-- given rather than rolled for shows a dash where a rate would be.
+--
+-- Drops lead, because a rate is what most readers come for, and the sources an
+-- editor wrote that match nothing the bot found close the table.
+local function sources(dropped, rest, hand, name)
+    if #dropped == 0 and #rest == 0 and #hand == 0 then return '' end
+    local out = { '{{ItemDropHead|Sources for ' .. name .. '}}' }
+    for _, one in ipairs(dropped) do
         out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. '|' ..
+            (KIND[one.Kind] or one.Kind or '') .. '|' ..
             number(one.Chance) .. '|' .. number(one.Quantity) .. '}}'
     end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
-end
-
--- Everything that is not a drop, which is everything with no chance attached:
--- a quest reward is given, not rolled for, and a shop sells what it sells.
--- `{{ItemDropRow}}` has a Chance column and cannot hold these.
-local function others(rows, name, hand)
-    hand = hand or {}
-    if #rows == 0 and #hand == 0 then return '' end
-    local out = {
-        '{|class="wikitable sortable mw-collapsible mw-collapsed" style="width:45%"',
-        '|+ Other Sources for ' .. name,
-        '! Source !! Type !! Quantity',
-    }
-    for _, one in ipairs(rows) do
-        local qty = number(one.Quantity)
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. cell(one)
-        out[#out + 1] = '|' .. (KIND[one.Kind] or one.Kind or '')
-        out[#out + 1] = '|style="text-align:center;"|' ..
-            (qty ~= '' and qty or '&mdash;')
+    for _, one in ipairs(rest) do
+        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. '|' ..
+            (KIND[one.Kind] or one.Kind or '') .. '||' ..
+            number(one.Quantity) .. '}}'
     end
     for _, said in ipairs(hand) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. written_cell(said)
-        out[#out + 1] = '|' .. written_kind(said)
-        out[#out + 1] = '|style="text-align:center;"|&mdash;'
+        out[#out + 1] = '{{ItemDropRow|' .. written_cell(said) .. '|' ..
+            written_kind(said) .. '||}}'
     end
     out[#out + 1] = '|}'
     return table.concat(out, '\n')
@@ -304,18 +291,14 @@ function p.render(frame)
         -- than the wiki's.
         return "''No source recorded.''"
     end
-    local parts = {}
     local spare = {}
     for _, said in ipairs(hand) do
         if not seen[said] then spare[#spare + 1] = said end
     end
-    for _, part in ipairs({ drops(dropped, name), others(rest, name, spare) }) do
-        if part ~= '' then parts[#parts + 1] = part end
-    end
     -- Wrapped so the infobox's Source row has somewhere to send a reader when
     -- there are more sources than a line can hold.
     return frame:preprocess('<div id="' .. ANCHOR .. '">\n' ..
-                            table.concat(parts, '\n') .. '\n</div>')
+                            sources(dropped, rest, spare, name) .. '\n</div>')
 end
 
 return p
