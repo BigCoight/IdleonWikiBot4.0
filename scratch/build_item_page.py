@@ -21,15 +21,23 @@ from __future__ import annotations
 import re
 
 #: Blocks the templates draw, so their presence in the old text is not content.
+#:
+#: The blocks this migration writes are here too, so building a page that has
+#: already been built gives the same text rather than a second copy of each.
 REGENERATED = re.compile(
     r"\{\{\s*(InfoItem|detdrops/head|detdrops|detrecipe/tab|detrecipe"
     r"|detrecipe/totals|stampdata|Statuedata|gfoodbonus|Traps/row|Usedin"
-    r"|Vendoritem/head|Vendoritem/row)\b",
+    r"|Vendoritem/head|Vendoritem/row"
+    r"|ItemInfobox|ItemSources|ItemRecipe|ItemSections|ItemUsedIn)\s*[|}]",
     re.I,
 )
 #: The infoboxes {{ItemInfobox}} replaces. Every parameter they take is a column
 #: the new box reads for itself, except `notes`, which it carries.
-REPLACES = ("infoitem", "infostamp", "infocard", "fishingaccessory")
+#:
+#: {{ItemInfobox}} replaces itself, so building a page twice keeps its notes
+#: rather than dropping them on the second pass.
+REPLACES = ("infoitem", "infostamp", "infocard", "fishingaccessory",
+            "iteminfobox")
 BLOCKS = ("ItemSources", "ItemRecipe", "ItemSections", "ItemUsedIn")
 
 
