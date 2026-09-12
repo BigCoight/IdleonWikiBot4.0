@@ -109,10 +109,18 @@ def residue(text: str, drop_first_call: bool = True) -> str:
     return re.sub(r"\n{3,}", "\n\n", rest).strip()
 
 
-def build(text: str, internal: str = "") -> tuple[str | None, str]:
-    """The page's new text, or None with a reason for leaving it alone."""
+def build(text: str, internal: str = "", has_item: bool = True) -> tuple[str | None, str]:
+    """The page's new text, or None with a reason for leaving it alone.
+
+    `has_item` is whether the game still defines the item this page is about.
+    Where it does not, the page keeps what it has: the blocks are drawn from
+    tables with no row to draw, and the hand-written infobox is the only record
+    of the item left.
+    """
     if text.lstrip().upper().startswith("#REDIRECT"):
         return None, "a redirect, not an item page"
+    if not has_item:
+        return None, "no item of this name -- the game has dropped it"
     arg = "|" + internal if internal else ""
     found = first_call(text)
     head, note = "{{ItemInfobox" + arg + "}}", "generated infobox"
