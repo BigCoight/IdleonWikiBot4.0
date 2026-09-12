@@ -146,6 +146,22 @@ def residue(text: str, drop_first_call: bool = True) -> str:
     return re.sub(r"\n{3,}", "\n\n", rest).strip()
 
 
+def existing_notes(text: str) -> str:
+    """The text a page already carries under its infobox, if it is notes.
+
+    On a page this has built, what an editor wrote sits between the box and the
+    first generated block. On a page it has not, the first thing after the box
+    is a block this regenerates, and the notes are still a parameter -- so there
+    is nothing here to find and the empty answer is the right one.
+    """
+    found = first_call(text)
+    if found is None:
+        return ""
+    rest = text[found[3]:]
+    stop = REGENERATED.search(rest)
+    return rest[: stop.start()].strip() if stop else rest.strip()
+
+
 def existing_written(text: str) -> str:
     """The ``{{ItemWrittenSourceStore}}`` calls a page already carries.
 
@@ -184,12 +200,14 @@ def build(text: str, internal: str = "", has_item: bool = True,
     arg = "|" + internal if internal else ""
     found = first_call(text)
     head, note = "{{ItemInfobox" + arg + "}}", "generated infobox"
+    notes = ""
     if found is not None:
         name, call, _, _ = found
         if name.lower() in REPLACES:
-            notes = parameter(call, "notes")
-            head = ("{{ItemInfobox" + arg + "|notes=" + notes + "}}") if notes \
-                else "{{ItemInfobox" + arg + "}}"
+            # What an editor wrote goes on the page as text, under the box.
+            # It was a parameter of the infobox it replaces, which put prose
+            # inside a template call and left it uneditable in place.
+            notes = parameter(call, "notes") or existing_notes(text)
             note = "generated infobox" + (", notes carried" if notes else "")
         else:
             note = "generated infobox, head was {{" + name + "}}"
@@ -198,11 +216,17 @@ def build(text: str, internal: str = "", has_item: bool = True,
     # dropping it: a rebuild that is not transcribing must not delete it.
     written = written or existing_written(text)
     parts = [head]
+    if notes:
+        parts.append(notes)
     if written:
         parts.append(written)
         note += f", {written.count(WRITTEN_SOURCE)} written source(s)"
     parts += [f"{{{{{one}{arg}}}}}" for one in BLOCKS]
     left = residue(text)
+    # Notes already under the box are residue by every other measure, and would
+    # be appended a second time at the bottom.
+    if notes and notes in left:
+        left = left.replace(notes, "", 1).strip()
     if left:
         parts.append("")
         parts.append(left)
@@ -225,9 +249,9 @@ def kept(before: str, after: str) -> list[str]:
         )
     found = first_call(before)
     if found is not None and found[0].lower() in REPLACES:
-        notes = parameter(found[1], "notes")
+        notes = parameter(found[1], "notes") or existing_notes(before)
         if notes and notes not in after:
-            lost.append(f"the notes= parameter, {len(notes)} characters of it")
+            lost.append(f"the notes, {len(notes)} characters of them")
     return lost
 
 

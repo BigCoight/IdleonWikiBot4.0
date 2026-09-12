@@ -105,10 +105,15 @@ end
 
 --- What an editor has written down about where this item comes from.
 --
--- Mostly sources the game's tables do not hold: Copper Ore's chest is read from
--- the game, and the vein it is mined from is written here.
+-- Sources the game's tables do not hold: Copper Ore's chest is read from the
+-- game, and the vein it is mined from is written here.
+--
+-- `WrittenSourceData` and not `ExtraSourceData`. The two hold the same sources
+-- -- the hub pages still make their `{{Sources/datarow}}` calls -- so reading
+-- both would draw every written source twice. The new table is the one filled
+-- from the item's own page.
 local function written(name)
-    local rows = mw.ext.cargo.query('ExtraSourceData',
+    local rows = mw.ext.cargo.query('WrittenSourceData',
         'Source,Link,SpecialText,Category',
         { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '200' })
     local out = {}

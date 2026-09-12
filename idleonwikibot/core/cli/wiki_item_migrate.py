@@ -35,7 +35,7 @@ import html as H
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_api, api_for, fail
-from idleonwikibot.core.wiki import client, item_page, upload
+from idleonwikibot.core.wiki import client, item_page, upload, written_source
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 
 #: What the edit summary says, on somebody else's page.
@@ -114,6 +114,41 @@ def _items(wiki: Wiki) -> dict[str, list[dict[str, str]]]:
             return found
 
 
+def _written(wiki: Wiki, items: dict[str, list[dict[str, str]]]
+             ) -> dict[str, list[written_source.Written]]:
+    """Every hand-written source, by the item it is about.
+
+    Two feeds, both a person's word rather than the game's: `ExtraSourceData`,
+    which the wiki's hub pages fill, and the bot's own `custom_sources.toml`.
+    The hub pages are not touched -- they keep their calls, and the old table
+    goes on holding what it holds.
+
+    The table is read rather than the pages: `{{Skilling/row}}` makes a call for
+    every mining, fishing, choppin and catching node, so about a hundred rows
+    are in no page's wikitext at all.
+    """
+    found: dict[str, list[written_source.Written]] = {}
+    rows, at = [], 0
+    while True:
+        got = wiki._call({
+            "action": "cargoquery", "format": "json", "tables": "ExtraSourceData",
+            "fields": "Item,Source,Link,SpecialText,Category,EventRules",
+            "limit": "500", "offset": str(at),
+        })
+        page = [one["title"] for one in got.get("cargoquery", [])]
+        rows += page
+        at += len(page)
+        if len(page) < 500:
+            break
+    for row in written_source.from_table(rows):
+        found.setdefault(row.item, []).append(row)
+    named = {one["InternalName"]: name
+             for name, rivals in items.items() for one in rivals}
+    for row in written_source.from_override(named):
+        found.setdefault(row.item, []).append(row)
+    return found
+
+
 def _argument_for(title: str, items: dict[str, list[dict[str, str]]]) -> str:
     """The internal name a page must pass, or '' where its title is enough.
 
@@ -153,14 +188,16 @@ def _titles(wiki: Wiki, given: Path | None) -> list[str]:
     return sorted(set(found))
 
 
-def _check(title: str, current: str | None, items, ) -> tuple[str | None, str]:
+def _check(title: str, current: str | None, items, written=None
+           ) -> tuple[str | None, str]:
     """One page's new text, or None and why it is being left alone."""
     if current is None:
         return None, "not on the wiki -- this command creates nothing"
     if upload.is_ours(current):
         return None, "carries the generated marker; it is not an article"
     arg = _argument_for(title, items)
-    built = item_page.build(current, arg, has_item=title in items)
+    block = written_source.block((written or {}).get(title, []))
+    built = item_page.build(current, arg, has_item=title in items, written=block)
     if built.text is None:
         return None, built.note
     if built.text == current:
@@ -168,7 +205,7 @@ def _check(title: str, current: str | None, items, ) -> tuple[str | None, str]:
     lost = item_page.kept(current, built.text)
     if lost:
         return None, "WOULD LOSE " + "; ".join(lost)
-    if not item_page.stable(current, arg):
+    if item_page.build(built.text, arg, written=block).text != built.text:
         return None, "building it twice does not give the same page"
     return built.text, built.note
 
@@ -178,12 +215,15 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
     try:
         items = _items(wiki)
         titles = _titles(wiki, args.pages)
+        written = _written(wiki, items)
     except (WikiError, OSError) as error:
         return fail(error)
     if not titles:
         return fail("no pages to consider")
 
-    print(f"{len(titles)} item articles; {len(items)} items the game defines")
+    print(f"{len(titles)} item articles; {len(items)} items the game defines; "
+          f"{sum(len(one) for one in written.values())} hand-written sources "
+          f"over {len(written)} items")
     writing: list[tuple[str, str, str]] = []
     left: dict[str, list[str]] = {}
     # Read in batches rather than one page at a time: 2,000 separate round trips
@@ -198,7 +238,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
             continue
         for title in batch:
             current = got.get(title)
-            wanted, why = _check(title, current, items)
+            wanted, why = _check(title, current, items, written)
             if wanted is None:
                 left.setdefault(why, []).append(title)
                 continue
@@ -265,7 +305,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
         except WikiError as error:
             print(f"  skipped {title}: could not re-read it ({error})")
             continue
-        again, why = _check(title, now, items)
+        again, why = _check(title, now, items, written)
         if again is None:
             print(f"  skipped {title}: {why}")
             continue

@@ -128,8 +128,6 @@ local function filled(effect, bonus)
     return (said:gsub('}', string.format('%.10g', 1 + number / 100)))
 end
 
--- A card's bonus at each star, side by side: the bonus times one through
--- `most`. Seven on a card's own page, six on the item it depicts.
 --- The Type row: a link to the type's page where it has one, the game's own
 --- word where it does not.
 --
@@ -153,6 +151,8 @@ local function required_level(one)
     return (tonumber(said) or 0) > NO_REQUIREMENT and said or ''
 end
 
+-- A card's bonus at each star, side by side: the bonus times one through
+-- `most`. Seven on a card's own page, six on the item it depicts.
 local function stars(bonus, most)
     local number = tonumber(bonus)
     if number == nil then return '' end
@@ -324,11 +324,7 @@ function p.render(frame)
     }))
     for _, one_part in ipairs(depicted) do out[#out + 1] = one_part end
 
-    -- `notes` is whatever the page's editor wrote, and goes after the box as
-    -- {{InfoItem}} puts it. On some pages it carries the {{Sources/datarow}}
-    -- calls that fill ExtraSourceData.
-    return frame:preprocess('<infobox>' .. table.concat(out) .. '</infobox>' ..
-        (frame.args.notes or ''))
+    return frame:preprocess('<infobox>' .. table.concat(out) .. '</infobox>')
 end
 
 return p

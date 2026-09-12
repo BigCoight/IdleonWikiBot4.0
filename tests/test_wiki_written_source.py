@@ -1,76 +1,93 @@
-"""Transcribing a hub page's hand-written sources onto the item's own page."""
+"""Transcribing hand-written sources onto the page of the item each is about."""
 
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import written_source
 
 
-class TestReadingTheHubPage:
-    def test_a_page_with_none_records_none(self):
-        assert written_source.written_on("Gem Shop", "Just prose.") == []
-
-    def test_each_call_is_read_with_its_item(self):
-        text = ("{{Sources/datarow|Item=Gem}}\n"
-                "{{Sources/datarow|Item=Copper Ore|Source=Mining}}")
-        rows = written_source.written_on("Gem Shop", text)
-        assert [one.item for one in rows] == ["Gem", "Copper Ore"]
-        assert rows[0].page == "Gem Shop"
-
-    def test_a_call_naming_no_item_is_not_a_source(self):
-        rows = written_source.written_on("Gem Shop", "{{Sources/datarow|Source=x}}")
-        assert rows == []
-
-    def test_a_call_holding_a_nested_template_is_read_whole(self):
-        text = "{{Sources/datarow|Item=Gem|SpecialText={{Tooltip|a note}}}}"
-        rows = written_source.written_on("Arcade", text)
-        assert len(rows) == 1
-        assert "Tooltip" in rows[0].values["SpecialText"]
+def rows(*many):
+    return written_source.from_table(list(many))
 
 
-class TestTheDefaultsThatWouldChangeMeaning:
-    def test_a_bare_call_gains_the_hub_page_it_came_from(self):
-        rows = written_source.written_on("Ancient Card Pack",
-                                         "{{Sources/datarow|Item=Sandy Pot Card}}")
-        call = rows[0].call()
-        assert "|Source=Ancient Card Pack" in call
-        assert "|Link=Ancient Card Pack" in call
+class TestReadingTheTable:
+    def test_a_row_becomes_a_call_for_its_item(self):
+        got = rows({"Item": "Gem", "Source": "Gem Shop", "Link": "Gem Shop"})
+        assert got[0].item == "Gem"
+        assert got[0].call() == (
+            "{{ItemWrittenSourceStore|Item=Gem|Source=Gem Shop|Link=Gem Shop}}")
 
-    def test_a_call_that_says_them_keeps_what_it_says(self):
-        text = "{{Sources/datarow|Item=Gem|Source=The Arcade|Link=Arcade#Copper}}"
-        call = written_source.written_on("Gem Shop", text)[0].call()
-        assert "|Source=The Arcade" in call
-        assert "|Link=Arcade#Copper" in call
-        assert "Gem Shop" not in call
+    def test_a_row_naming_no_item_is_not_a_source(self):
+        assert rows({"Item": "", "Source": "Gem Shop"}) == []
 
-    def test_only_the_missing_one_is_filled_in(self):
-        text = "{{Sources/datarow|Item=Gem|Source=The Arcade}}"
-        call = written_source.written_on("Arcade", text)[0].call()
-        assert "|Source=The Arcade" in call
-        assert "|Link=Arcade" in call
-
-
-class TestTheBlockItWrites:
-    def test_it_calls_the_new_template_not_the_old_one(self):
-        rows = written_source.written_on("Gem Shop", "{{Sources/datarow|Item=Gem}}")
-        said = written_source.block(rows)
-        assert said.startswith("{{ItemWrittenSourceStore")
-        assert "Sources/datarow" not in said
-
-    def test_one_line_per_source(self):
-        text = ("{{Sources/datarow|Item=Gem|Source=A}}"
-                "{{Sources/datarow|Item=Gem|Source=B}}")
-        said = written_source.block(written_source.written_on("Gem Shop", text))
-        assert len(said.splitlines()) == 2
-
-    def test_the_same_source_written_twice_is_kept_once(self):
-        rows = (written_source.written_on("Gem Shop", "{{Sources/datarow|Item=Gem}}")
-                + written_source.written_on("Gem Shop", "{{Sources/datarow|Item=Gem}}"))
-        assert len(written_source.block(rows).splitlines()) == 1
+    def test_a_row_from_a_call_somebody_got_wrong_is_dropped(self):
+        assert rows({"Item": "{{{Item}}}", "Source": "x"}) == []
+        assert rows({"Item": "Gem", "Source": "{{{Source}}}"}) == []
 
     def test_the_optional_parts_are_carried(self):
-        text = ("{{Sources/datarow|Item=Gem|Source=A|Link=B"
-                "|SpecialText=World 3|Category=Skilling|EventRules=1}}")
-        call = written_source.block(written_source.written_on("Gem Shop", text))
+        got = rows({"Item": "Gem", "Source": "A", "Link": "B",
+                    "SpecialText": "World 3", "Category": "Skilling",
+                    "EventRules": "1"})
+        call = got[0].call()
         assert "|SpecialText=World 3" in call
         assert "|Category=Skilling" in call
         assert "|EventRules=1" in call
+
+    def test_the_words_the_wiki_stores_for_nothing_are_left_off(self):
+        got = rows({"Item": "Gem", "Source": "A", "Link": "B",
+                    "SpecialText": "None", "Category": "None", "EventRules": "0"})
+        call = got[0].call()
+        assert "SpecialText" not in call
+        assert "Category" not in call
+        assert "EventRules" not in call
+
+    def test_an_escaped_name_comes_back_readable(self):
+        got = rows({"Item": "Adam&#039;s Leaf", "Source": "A", "Link": "B"})
+        assert got[0].item == "Adam's Leaf"
+
+
+class TestTheOverride:
+    def test_an_entry_becomes_a_call_per_item_it_names(self, monkeypatch):
+        monkeypatch.setattr(
+            "idleonwikibot.repos.overrides.load",
+            lambda name: {"source": [
+                {"items": ["CardsY1", "Nope"], "name": "Choco Box",
+                 "page": "Choco Box"}]},
+        )
+        got = written_source.from_override({"CardsY1": "Valenslime Card"})
+        assert len(got) == 1
+        assert "|Item=Valenslime Card" in got[0].call()
+        assert "|Source=Choco Box" in got[0].call()
+
+    def test_an_entry_with_no_page_links_its_name(self, monkeypatch):
+        monkeypatch.setattr(
+            "idleonwikibot.repos.overrides.load",
+            lambda name: {"source": [{"items": ["A"], "name": "Somewhere"}]},
+        )
+        got = written_source.from_override({"A": "Thing"})
+        assert "|Link=Somewhere" in got[0].call()
+
+
+class TestTheBlock:
+    def test_one_line_per_source(self):
+        said = written_source.block(rows(
+            {"Item": "Gem", "Source": "A", "Link": "A"},
+            {"Item": "Gem", "Source": "B", "Link": "B"}))
+        assert len(said.splitlines()) == 2
+
+    def test_the_same_source_recorded_twice_is_written_once(self):
+        said = written_source.block(rows(
+            {"Item": "Gem", "Source": "A", "Link": "A"},
+            {"Item": "Gem", "Source": "A", "Link": "A"}))
+        assert len(said.splitlines()) == 1
+
+    def test_the_order_does_not_depend_on_the_order_read(self):
+        one = written_source.block(rows(
+            {"Item": "Gem", "Source": "B", "Link": "B"},
+            {"Item": "Gem", "Source": "A", "Link": "A"}))
+        two = written_source.block(rows(
+            {"Item": "Gem", "Source": "A", "Link": "A"},
+            {"Item": "Gem", "Source": "B", "Link": "B"}))
+        assert one == two
+
+    def test_no_rows_is_no_block(self):
+        assert written_source.block([]) == ""

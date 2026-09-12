@@ -1,91 +1,110 @@
-"""Transcribing a hand-written source onto the page of the item it is about.
+"""Where an item comes from when the game's own files do not say.
 
-``{{Sources/datarow}}`` calls sit on hub pages -- the Gem Shop, an event, a card
-pack, a boss -- each naming an item that page gives out. The item's own page
-says nothing about it. This reads those calls and writes each one onto its
-item's page as a ``{{ItemWrittenSourceStore}}`` call, filling **WrittenSourceData**.
+The wiki keeps these on hub pages -- the Gem Shop, an event, a card pack, a boss
+-- each recording what that page gives out. The item's own page says nothing
+about it. This reads them and writes each as an
+``{{ItemWrittenSourceStore}}`` call for the page of the item it is about,
+filling **WrittenSourceData**.
 
-**The hub pages keep their calls.** They are not edited, and **ExtraSourceData**
-goes on holding what it holds. The new table stands beside the old one, and
+**Read from the table, not from the pages.** A call is not always written in a
+page's wikitext: ``{{Skilling/row}}`` on the Mining page makes one for every
+node, so parsing for the literal call misses about a hundred rows, every mining,
+fishing, choppin and catching node among them. ``ExtraSourceData`` holds them
+all, already resolved -- including the 318 calls that leave ``Source`` and
+``Link`` to default to the page they sit on.
+
+**The hub pages keep their calls.** Nothing is stripped, and ``ExtraSourceData``
+goes on holding what it holds. The new table stands beside the old one and
 ``Module:ItemSources`` reads the new one, so a source is drawn once.
-
-**Source and Link are written out.** ``{{Sources/datarow}}`` defaults both to
-``{{PAGENAME}}``, which means the hub page a call sits on. The same call on the
-item's page would mean the item, so the hub's name is written in as the call is
-transcribed. 318 of the calls leave one or both out.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import html as H
+from dataclasses import dataclass, field
 
-from idleonwikibot.core.wiki.item_page import closes_at, parameter
-
-#: The call being read.
-DATAROW = "{{Sources/datarow"
-
-#: The call being written.
+#: The call this writes.
 STORE = "{{ItemWrittenSourceStore"
 
-#: Parameters ``{{Sources/datarow}}`` fills from the page it sits on, which is
-#: why they have to be written out before the call can move.
-FROM_PAGE = ("Source", "Link")
-
-#: Every parameter carried across, in the order the new call writes them.
+#: Every parameter carried, in the order the call writes them.
 CARRIED = ("Item", "Source", "Link", "SpecialText", "Category", "EventRules")
+
+#: What the wiki's own template stores for an optional part left unsaid. Written
+#: out it would say the word rather than leave the column empty.
+NOTHING = ("", "None", "0")
 
 
 @dataclass(frozen=True, slots=True)
 class Written:
-    """One hand-written source, and the hub page it was written on."""
+    """One hand-written source, for one item."""
 
     item: str
-    page: str
-    values: dict[str, str]
+    values: dict[str, str] = field(default_factory=dict)
 
     def call(self) -> str:
-        """The ``{{ItemWrittenSourceStore}}`` call for the item's own page."""
+        """The store call for the item's own page."""
         said = [STORE]
         for name in CARRIED:
-            value = self.values.get(name, "")
-            if not value and name in FROM_PAGE:
-                value = self.page
-            if value:
+            value = (self.values.get(name) or "").strip()
+            if value and value not in NOTHING:
                 said.append(f"|{name}={value}")
         return "".join(said) + "}}"
 
 
-def calls_in(text: str) -> list[str]:
-    """Every ``{{Sources/datarow}}`` call a page makes, whole."""
-    out, at = [], 0
-    while True:
-        at = text.find(DATAROW, at)
-        if at < 0:
-            return out
-        end = closes_at(text, at)
-        out.append(text[at:end])
-        at = end
+def from_table(rows: list[dict[str, str]]) -> list[Written]:
+    """The rows of ``ExtraSourceData``, as calls for the item pages.
 
-
-def written_on(page: str, text: str) -> list[Written]:
-    """Every hand-written source a hub page records."""
+    A row whose ``Source`` still holds ``{{{`` came from a call somebody got
+    wrong and belongs to no item, so it is dropped rather than copied forward.
+    """
     out = []
-    for call in calls_in(text):
-        values = {name: parameter(call, name.lower()) for name in CARRIED}
-        item = values.get("Item", "")
-        if item:
-            out.append(Written(item, page, values))
+    for row in rows:
+        item = H.unescape(row.get("Item") or "").strip()
+        said = H.unescape(row.get("Source") or "")
+        if not item or "{{{" in said or "{{{" in item:
+            continue
+        out.append(Written(item, {
+            name: H.unescape(row.get(name) or "") for name in CARRIED
+        } | {"Item": item}))
+    return out
+
+
+def from_override(named: dict[str, str]) -> list[Written]:
+    """The bot's own hand-written sources, read from its override file.
+
+    ``overrides/tables/custom_sources.toml`` records where an item comes from
+    when the game says nothing, and its own header says its evidence is the
+    wiki. It is published here rather than to ``ItemSourceData``, which holds
+    what the game states.
+
+    Args:
+        named: internal name to the item's name, from ``ItemData``. An item the
+            wiki does not name is skipped: there is no page to write a call on.
+    """
+    from idleonwikibot.repos.overrides import load
+
+    out = []
+    for entry in load("custom_sources").get("source", []):
+        name = str(entry.get("name", ""))
+        page = str(entry.get("page", "")) or name
+        for internal in entry.get("items", []):
+            item = named.get(str(internal))
+            if item:
+                out.append(Written(item, {
+                    "Item": item, "Source": name, "Link": page,
+                }))
     return out
 
 
 def block(rows: list[Written]) -> str:
-    """The calls for one item, one per line, in the order they were found.
+    """The calls for one item, one per line, in a settled order.
 
-    The same source written twice on two hub pages is kept once: two identical
-    rows would draw the source twice.
+    The same source recorded twice -- by the wiki and by the override, or by two
+    hub pages -- is written once, or the tables would draw it twice.
     """
     said, seen = [], set()
-    for row in sorted(rows, key=lambda one: (one.page, one.values.get("Source", ""))):
+    for row in sorted(rows, key=lambda one: (one.values.get("Source") or "",
+                                             one.values.get("Link") or "")):
         call = row.call()
         if call in seen:
             continue
