@@ -15,8 +15,8 @@ still in the new text. A page failing any of those is reported and left alone,
 and the rest of the run continues.
 
 **Nothing is created.** These are articles people wrote. A title with no page
-behind it is a page this command will not bring into existence, and
-``--only-listed`` is how a run is held to a list somebody has read.
+behind it is a page this command will not bring into existence. ``--pages``
+holds a run to a list somebody has read, and ``--limit`` to a tranche of it.
 
 **No marker is written.** The marker promises the next run replaces the page,
 which would be a lie: the bot has no more claim on an article after this than
@@ -35,7 +35,7 @@ import html as H
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_api, api_for, fail
-from idleonwikibot.core.wiki import item_page, upload
+from idleonwikibot.core.wiki import client, item_page, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 
 #: What the edit summary says, on somebody else's page.
@@ -183,20 +183,29 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
     if not titles:
         return fail("no pages to consider")
 
-    print(f"{len(titles)} item articles; {len(items)} items the game defines\n")
+    print(f"{len(titles)} item articles; {len(items)} items the game defines")
     writing: list[tuple[str, str, str]] = []
     left: dict[str, list[str]] = {}
-    for title in titles:
+    # Read in batches rather than one page at a time: 2,000 separate round trips
+    # is minutes of nothing happening, and the wiki answers 50 at once.
+    for at in range(0, len(titles), client.BATCH):
+        batch = titles[at : at + client.BATCH]
         try:
-            current = wiki.read(title)
+            got = wiki.read_many(batch)
         except WikiError as error:
-            left.setdefault(f"could not be read: {error}", []).append(title)
+            for title in batch:
+                left.setdefault(f"could not be read: {error}", []).append(title)
             continue
-        wanted, why = _check(title, current, items)
-        if wanted is None:
-            left.setdefault(why, []).append(title)
-            continue
-        writing.append((title, current or "", wanted))
+        for title in batch:
+            current = got.get(title)
+            wanted, why = _check(title, current, items)
+            if wanted is None:
+                left.setdefault(why, []).append(title)
+                continue
+            writing.append((title, current or "", wanted))
+        print(f"\r  read {min(at + client.BATCH, len(titles))}/{len(titles)}",
+              end="", flush=True)
+    print("\n")
 
     for why, which in sorted(left.items(), key=lambda kv: -len(kv[1])):
         print(f"  {len(which):>5}  left alone: {why}")
