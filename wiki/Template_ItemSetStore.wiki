@@ -1,0 +1,43 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemExtras/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemSets''' table.
+}}
+
+Declares and fills the '''ItemSets''' Cargo table — one row per item that belongs to a set. [[Data:ItemExtras]] calls it once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration: [[Special:RecreateCargoData/ItemSetStore]].
+
+=== About this table ===
+'''The game's own 19 sets''', 192 memberships over 189 items, from its <code>EquipmentSets</code> table.
+
+'''A row is a membership, not an item.''' Two items are in more than one set — <code>WorshipSkull2</code> in Copper, Iron and Gold — so the item alone cannot address a row.
+
+<code>Slot</code> is which of the game's three groups the item is in: the armour, the tools or the weapons. A set can have any combination; Amarok is four pieces of armour and nothing else.
+
+<code>Effect</code> keeps the game's mark, and <code>Bonus</code> is what the mark stands for: <code>+{% Mining and Chopping Efficiency</code> with a bonus of 60 is the ''+60%'' the wiki has always shown. The wiki's own hand-written list of set effects turns out to be a transcription of this table.
+
+'''An earlier version of this was invented.''' It grouped items by the first word of their display name, four sharing one being taken for a set — which produced a <code>Green</code> set, a <code>Wooden</code> set and 30 more the game has never had, and got <code>Amarok</code> right by coincidence.
+
+<code>Item</code> is the item's internal name, which is what [[Template:ItemDataStore|ItemData]] is keyed by, so the two join on it.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ItemSets
+ |Item=String
+ |SetName=String
+ |Slot=String
+ |Members=Integer
+ |Bonus=Float
+ |Effect=String
+}}</noinclude><includeonly>{{#cargo_store:_table=ItemSets
+ |Item={{{item|}}}
+ |SetName={{{setName|}}}
+ |Slot={{{slot|}}}
+ |Members={{{members|}}}
+ |Bonus={{{bonus|}}}
+ |Effect={{{effect|}}}
+}}</includeonly>

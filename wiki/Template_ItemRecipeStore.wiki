@@ -1,0 +1,35 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemRecipe/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemRecipes''' table.
+}}
+
+Declares and fills the '''ItemRecipes''' Cargo table &mdash; one row per
+craftable item. The tree of what each takes is
+[[Template:ItemRecipeStepStore|ItemRecipeSteps]], a row per line.
+[[Data:ItemRecipe]] calls both.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/ItemRecipeStore]].
+
+=== LevelRequired is not ItemData's LevelReqToCraft ===
+Two different quantities sharing a name in the game's files. This is the
+recipe's own requirement; <code>ItemData.LevelReqToCraft</code> comes off the
+item. Boxing Gloves is 1 here and 2 there.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ItemRecipes
+ |Item=String
+ |LevelRequired=Integer
+ |ExpGiven=Float
+ |CraftNumber=Integer
+ |Tab=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=ItemRecipes
+ |Item={{{item|}}}
+ |LevelRequired={{{levelRequired|}}}
+ |ExpGiven={{{expGiven|}}}
+ |CraftNumber={{{craftNumber|}}}
+ |Tab={{{tab|}}}
+}}</includeonly>

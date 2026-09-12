@@ -115,6 +115,61 @@ EXP = "Experience"
 # monster the name "Ghost", and both an item and an NPC the name "Dog Bone";
 # a wiki page can only have one of each. The parenthesised form is the name the
 # wiki already uses, which is the evidence for both entries.
-[name_conflicts]
-Ghost = "Ghost (Event)"
-"Dog Bone" = "Dog Bone (NPC)"
+# WHAT THE WIKI CALLS A THING, where that is not what the game calls it.
+#
+# Read by the renderer, never by a repository. `DisplayNameRepo` publishes the
+# game's own answer and the exported data keeps saying it; a wiki has one page
+# per title and the game does not care, so the disambiguation is applied on the
+# way out. Nothing has to be reconciled because nothing disagrees: the two
+# layers are answering different questions.
+#
+# KEYED THE WAY THE RESOLVER KEYS A ROW -- `namespace:id`. The namespace is
+# needed: 52 ids are in both the item and monster tables and mean different
+# things. Keying by the *name* instead is what the old `name_conflicts` did,
+# and it could not express any of this -- both halves of a colliding pair map
+# to one replacement, so renaming `Goldfish` renamed the real fish too, and
+# `Ghost = "Ghost (Event)"` renamed both monsters called Ghost rather than the
+# one that wanted it.
+[wiki_names]
+
+# THE RULE: where a dungeon item and an ordinary one ship the same name, the
+# dungeon one takes `(Dungeon)`. The plain name belongs to the item you can
+# keep. Every such collision is below -- checked across all 2,461 items, by
+# `craftCategory = DUNGEON`, a `Dungeon` type, or a `Dung` key.
+#
+# The game ships a second row for the dungeon version of an item, evaporating
+# rather than kept, and gives it the same name -- so the Slab lists Goldfish at
+# 49 and again at 1770, the second link pointing at the wrong item.
+"item:Fish1D" = "Goldfish (Dungeon)"
+"item:Fish3D" = "Jellyfish (Dungeon)"
+"item:PlatD" = "Platinum Ore (Dungeon)"
+"item:FoodHealth1d" = "Nomwich (Dungeon)"
+"item:DungEquipmentHats4" = "The Crow Perch (Dungeon)"
+"item:DungEquipmentShoes1" = "Flap Flops (Dungeon)"
+"item:DungEquipmentPendant0" = "Quartz Pendant (Dungeon)"
+
+# `Wooden Spear` is the ninth collision of this shape and takes no entry.
+# The dungeon side is three items -- `DungWeaponSword1`, `DungWeaponWand1`,
+# `DungWeaponBow1` -- so one suffix cannot separate them from each other, and
+# none of the three is in the Slab, so none gets a page. `TestObj1` holds the
+# plain name and the wiki's page already describes it: level 4, weapon power 10.
+# Revisit if any of the three ever needs a page.
+
+# The sixth tier of dungeon fisticuffs, shipped under the fifth tier's name.
+# `(Dungeon)` cannot separate these -- both tiers are dungeon weapons. The
+# numerals continue instead, because the power curve does: A-F run 4 to 50
+# rising by two, unbroken across the E/F seam, so the ten read as one run whose
+# numbering was restarted by mistake.
+"item:DungWeaponPunchF1" = "Eclectic Ordeal VI"
+"item:DungWeaponPunchF2" = "Eclectic Ordeal VII"
+"item:DungWeaponPunchF3" = "Eclectic Ordeal VIII"
+"item:DungWeaponPunchF4" = "Eclectic Ordeal IX"
+"item:DungWeaponPunchF5" = "Eclectic Ordeal X"
+
+# Two monsters are called Ghost and an item is as well. The card is of the
+# event one, which is what the wiki published before this table existed.
+"item:CardsY0" = "Ghost (Event) Card"
+"card:Y0" = "Ghost (Event) Card"
+
+# An NPC and an item share the name. The NPC takes the suffix.
+"npc:Dog_Bone" = "Dog Bone (NPC)"

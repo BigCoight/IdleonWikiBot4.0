@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores the '''ItemRecipes''' and '''ItemRecipeSteps''' Cargo tables, from the data [[Module:ItemRecipe/data.json]] holds. IdleonWikiBot writes that data from the game&apos;s own files.<br/>Two tables from one page because the headers and the steps are one subject.<br/>Blanking this page empties both tables, and every page querying them goes blank with it.
+}}
+
+{{#invoke:ItemRecipe|store}}

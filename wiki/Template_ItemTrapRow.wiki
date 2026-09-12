@@ -1,0 +1,34 @@
+<noinclude>
+One tier of a trap box: how long it runs, what it multiplies, and what that
+comes to an hour. Drawn by [[Template:ItemSections]] on a trap box's page, once
+per tier.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>minutes</code> || How long the tier runs. Written as minutes below an hour and hours above one. Sorts on the raw number.
+|-
+| <code>qty</code> || The quantity multiplier. 1 if not given.
+|-
+| <code>xp</code> || The experience multiplier. 1 if not given.
+|-
+| <code>shiny</code> || The shiny multiplier. Its cell is drawn only when given, a <code>0x</code> reading as a trap that gives nothing.
+|-
+| <code>dayform</code> || Anything non-empty writes a tier of a day or more in days rather than hours.
+|}
+
+The last three columns are the multiplier over the tier's length, to two
+decimals.
+
+=== Usage ===
+<pre>{{ItemTrapRow|minutes=20|qty=1|shiny=2}}
+{{ItemTrapRow|minutes=1200|qty=20|shiny=30}}</pre>
+</noinclude><includeonly>|-
+|data-sort-value="{{{minutes|0}}}"|{{#ifexpr: {{{minutes|0}}} >= 1440|{{#if:{{{dayform|}}}|{{#expr:{{{minutes}}} / 1440}} Days|{{#expr:{{{minutes}}} / 60}} Hours}}|{{#ifexpr: {{{minutes|0}}} >= 60|{{#expr:{{{minutes}}} / 60}} Hours|{{#ifexpr: {{{minutes|0}}} > 0|{{{minutes}}} Minutes|No Time}}}}}}
+|{{{qty|1}}}x
+|{{#if:{{{xp|}}}|{{{xp}}}x}}
+|{{#if:{{{shiny|}}}|{{{shiny}}}x}}
+|{{#expr: 60 / {{{minutes|1}}} * {{{qty|1}}} round 2}}x/h
+|{{#expr: 60 / {{{minutes|1}}} * {{{xp|1}}} round 2}}x/h
+|{{#expr: 60 / {{{minutes|1}}} * {{{shiny|1}}} round 2}}x/h</includeonly>

@@ -1,0 +1,25 @@
+<noinclude>
+One row of the table [[Template:ItemUsedIn]] draws: what the item is spent on,
+how many, and what kind of thing it is.
+
+It emits a <code>&lt;tr&gt;</code>, so it belongs inside a
+<code>&lt;table&gt;</code> its caller opened.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || What the item is spent on. Wikitext, so it may be a link.
+|-
+| <code>2</code> || How many. Rendered by [[Template:Numdisplay]], which passes <code>&infin;</code> and <code>Lots</code> through and calls anything else a bad number.
+|-
+| <code>3</code> || The kind of thing, e.g. ''Smithing'' or ''Alchemy Bubble''.
+|-
+| <code>Icon</code> || A file name without its extension, drawn at 40px before the name, with a non-breaking space after it. <code>.png</code> is appended, so an NPC's <code>.gif</code> goes in parameter 1 instead.
+|-
+| <code>TooltipString</code> || Hover text on the kind, for a bonus worth stating.
+|}
+
+=== Usage ===
+<pre>{{ItemUsedInRow|[[Copper Bar]]|4|Smithing|Icon=Copper Bar}}</pre>
+</noinclude><includeonly><tr><td>{{#if:{{{Icon|}}}|[[File:{{{Icon}}}.png|40px|link=]]&#160;}}{{{1|}}}</td><td>{{Numdisplay|{{{2|}}}}}</td><td>{{{3|}}}{{#if:{{{TooltipString|}}}|{{Tooltip|{{{TooltipString}}}}}}}</td></tr></includeonly>

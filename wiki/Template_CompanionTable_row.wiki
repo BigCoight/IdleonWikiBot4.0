@@ -3,8 +3,7 @@ One row of [[Template:CompanionTable]], called by its Cargo query.
 Presentation only; safe to edit.
 
 Tournament power comes from the game: <code>PetTournyPOW</code> reads one
-column for a companion and another for its upgraded copy. Every companion's
-upgraded power is higher, 93 of 93.
+column for a companion and another for its upgraded copy.
 
 The upgrade price is what Pet Mart+ charges. Seven companions the shop does not
 sell carry a sentinel in that column and publish no price.

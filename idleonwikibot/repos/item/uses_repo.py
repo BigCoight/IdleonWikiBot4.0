@@ -12,14 +12,27 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.world2.bubble_repo import BubbleRepo
+from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.world2.bubble_repo import VIALS, BubbleRepo
 from idleonwikibot.repos.world2.post_office_repo import PostOfficeRepo
 from idleonwikibot.repos.world2.vial_repo import VialRepo
 from idleonwikibot.repos.world3.building_repo import BuildingRepo
+from idleonwikibot.repos.world3.prayer_repo import PrayerRepo
 from idleonwikibot.repos.world3.refinery_cost_repo import RefineryCostRepo
 from idleonwikibot.repos.world3.salt_lick_repo import SaltLickRepo
 from idleonwikibot.repos.world4.chip_repo import ChipRepo
 from idleonwikibot.repos.world4.jewel_repo import JewelRepo
+
+
+def _vials_cauldron() -> str:
+    """What `overrides/tables/cauldrons.toml` calls the vials' group.
+
+    Read rather than spelled out here. The name is a wiki decision recorded in
+    that file and `BubbleRepo` already says which group it is; a second spelling
+    kept here is how the skip quietly stops skipping when somebody renames it.
+    """
+    names = [str(one) for one in load("cauldrons")["names"]]
+    return names[VIALS] if VIALS < len(names) else ""
 
 
 class UsesRepo(Repository[ItemUses]):
@@ -37,7 +50,16 @@ class UsesRepo(Repository[ItemUses]):
     **Every repository the routes file calls a use is read here**, and only
     those. That file is where the decision lives; a route added without an entry
     there is a route nobody has decided about, and a repository marked a use with
-    no route here is a table whose costs are silently missing.
+    no route here is a table whose costs are silently missing. `PrayerRepo` was
+    exactly that for as long as both existed: marked `Use`, read by nothing.
+
+    **A stamp's material is a use this cannot reach.** It is a real cost --
+    128 of them, and the wiki lists them by hand -- but it lives on `StampItem`
+    inside `SpecificItemRepo`, and the item core may carry no verdict: a verdict
+    there would be noise on rows that are all items, and `SourceRepo` called a
+    source of its own rows is circular. So the field is unclassifiable where it
+    sits, and reading it from here would be mining a repository the routes file
+    is not allowed to describe. Moving it wants a decision, not a workaround.
 
     **Only components that name an item are indexed.** A recipe or a bubble can
     ask for a meal, a liquid, a spice or a quantity of jade, and
@@ -60,6 +82,7 @@ class UsesRepo(Repository[ItemUses]):
     refinery: RefineryCostRepo
     salt_lick: SaltLickRepo
     buildings: BuildingRepo
+    prayers: PrayerRepo
 
     def build(self) -> None:
         found: dict[str, list[Use]] = defaultdict(list)
@@ -73,6 +96,7 @@ class UsesRepo(Repository[ItemUses]):
         self._refinery(found)
         self._salt_lick(found)
         self._buildings(found)
+        self._prayers(found)
         self._post_office(found)
         self._quests(found)
 
@@ -112,8 +136,18 @@ class UsesRepo(Repository[ItemUses]):
         A negative quantity is the game's way of saying the cost is worked out
         rather than fixed, so it is left absent rather than published as less
         than nothing.
+
+        **The vials are skipped here because `_vials` has them.** The game files
+        the vials as a cauldron and `BubbleRepo` reads them as one, so walking
+        every bubble reaches all 86 of them a second time -- one row saying
+        `Vials: SEAWATER` is a bubble and another saying `SEAWATER` is a vial,
+        for the same item and the same brew. Every one of the 86 was a
+        duplicate.
         """
+        skip = _vials_cauldron()
         for bubble in self.bubbles.as_list:
+            if bubble.cauldron == skip:
+                continue
             for part in bubble.requirements:
                 if not self._is_item(part):
                     continue
@@ -191,6 +225,31 @@ class UsesRepo(Repository[ItemUses]):
                     repository="SaltLickRepo",
                     key=str(lick.desc),
                     quantity=lick.base_cost,
+                )
+            )
+
+    def _prayers(self, found: dict[str, list[Use]]) -> None:
+        """The soul each prayer is bought with.
+
+        **`overrides/names/item_routes.toml` has called `PrayerRepo` a use all
+        along and nothing read it**, which is the failure this class's own
+        docstring names: a repository marked a use with no route here is a table
+        whose costs are silently missing. The wiki has the rows by hand, in
+        `UsedinExtraData`, under `Prayers`.
+
+        No quantity: what a prayer costs grows with its level, so the game gives
+        a base and a multiplier rather than a number, and the wiki writes
+        `Lots`. An absent quantity says that; a base published as the cost would
+        be wrong at every level but the first.
+        """
+        for prayer in self.prayers.as_list:
+            if not str(prayer.soul):
+                continue
+            found[str(prayer.soul)].append(
+                Use(
+                    kind=UseKind.Prayer,
+                    repository="PrayerRepo",
+                    key=str(prayer.name),
                 )
             )
 

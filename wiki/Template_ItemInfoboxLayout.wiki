@@ -1,0 +1,254 @@
+<noinclude>The '''Items''' table this stores into is declared by [[Template:InfoItem]]. A Cargo table is declared once.</noinclude><!--
+
+### Cargo Store ###
+--><includeonly>{{#invoke:SlabStuff|SlabNumGrab|Item={{{name|{{PAGENAME}}}}}}}{{#if:{{NAMESPACE}}||{{#cargo_store:_table=Items
+  |Image=[[File:{{{image|{{{name|{{PAGENAME}}}}}}}}.png]]
+  |Type={{{type|Typeless}}}
+  |Level={{{level|0}}}
+  |Class={{{class|Null}}}
+  |WeaponPower={{{weaponpower|0}}}
+  |SkillPower={{{skillpower|0}}}
+  |UseSpeed={{{speed|0}}}
+  |Bonus={{{bonus|Null}}}
+  |STR={{{str|0}}}
+  |AGI={{{agi|0}}}
+  |WIS={{{wis|0}}}
+  |LUCK={{{luck|0}}}
+  |MISC={{{misc|Null}}}
+  |MISC2={{{misc2|Null}}}
+  |WorshipCharge={{{charge|{{#ifeq:{{{type|}}}|Worship Skull|100|0}}}}}<!-- Default is 100% for Skulls, but 0 for everything else. -->
+  |Reach={{{reach|0}}}
+  |Upgrade={{{upgrade|0}}}
+  |Defence={{{defence|0}}}
+  |Skill={{{skill|Null}}}
+  |Quest={{{quest|Null}}}
+  |Description={{{description|Null}}}
+  |SellPrice={{#switch:{{{type|}}}|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol=|#default={{{sellprice|1}}}}}
+  |Rarity={{#switch:{{{rarity|}}}|Bronze=1|Silver=2|Golden|Gold=3|Platinum=4|Dementia=5|Void=6|Lustre=7|Dreadlo=8|#default=0}}
+  |Tier={{{tier|Null}}}
+  |Family={{{family|Null}}}
+  |SetName={{{setname|Null}}}
+}}}}<!--
+
+--><Infobox>
+  <title><default>{{#if:{{#var:SlabNum}}|<div class="SlabNum">[[File:The Slab Icon.png|28px|link=The Slab]][[The Slab|<span>{{#var:SlabNum}}</span>]]</div>}} {{{name|{{PAGENAME}}}}}</default></title>
+  <panel>
+      <section>
+          <image>
+              <default>
+                  {{#switch:{{{type|}}}
+                  |Cape={{#tag:gallery|
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}}.png{{!}}Item Icon
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}} Full Spread.{{#ifeq:{{{name|{{PAGENAME}}}}}|Molten Cloak|gif|png}}{{!}}Full View
+                      }}
+                  |Nametag={{#tag:gallery|
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}}.png{{!}}Item Icon
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}} Nameplate.png{{!}}Nameplate
+                      }}
+                  |Statue={{#tag:gallery|
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}}.png{{!}}Normal
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}} Gold.png{{!}}Gold
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}} Void.png{{!}}Onyx
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}} Zenith.png{{!}}Zenith
+                      }}
+                  |Chat Ring={{#tag:gallery|
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}}.png{{!}}Item Icon
+                      File:{{#titleparts:{{{name|{{PAGENAME}}}}}}} Chat Box.png{{!}}Chat Message
+                      }}
+                  |File:{{#titleparts:{{{image|{{{name|{{PAGENAME}}}}}}}}}}.png}}<!-- Using Titleparts fixes issues with apostrophes -->
+              </default>
+              <caption source="description" />
+          </image>
+      </section>
+  </panel>
+  <group name="TrophySection">
+      <header>Character Effect</header>
+      <data>
+          <label>Title</label>
+          <default>{{#ifeq:{{{type|}}}|Trophy|[[File:{{{name|{{PAGENAME}}}}}_Title.png]]}}</default>
+      </data>
+  </group>
+  <group name="RequirementsSection">
+      <header>Requirements</header>
+      <data source="class">
+          <label>Class</label>
+      </data>
+      <data source="level">
+          <label>Level</label>
+          <format>{{skillicon|{{{type|}}}}} {{{level|}}}</format>
+      </data>
+  </group>
+  <group name="SetSection">
+      <header>Set Info</header>
+      <data source="setname">
+          <label>Set(s)</label>
+          <format>{{#invoke:Loops|parseLoop|list1={{{setname|}}}|replaceString=[[Equipment_Sets#(1)|(1)]]|returnDelimiter=,&nbsp;}}</format>
+      </data>
+      <data source="setname">
+          <label>Effect</label>
+          <format>{{{seteffect|N/A}}}</format>
+      </data>
+  </group>
+  <group name="StatsSection">
+      <header>Stats</header>
+      <data source="weaponpower">
+          <label>Weapon Power</label>
+      </data>
+      <data source="skillpower">
+          <label>{{#ifeq:{{lc:{{{type|}}}}}|dna splicer|Splice|{{{skill|Skill}}}}} Power</label>
+          <format>{{skillicon|{{{skill|{{{type}}}}}}}} {{{skillpower|}}}</format>
+      </data>
+      <data source="bonus">
+          <label>Bonus</label>
+      </data>
+      <data source="speed">
+          <label>Speed</label>
+          <format>{{{speed|}}} ({{#switch:{{{speed|}}}|0=Immobile|1=Molasses|2=Sluggish|3=Slower|4=Slow|5=Medium|6=Quick|7=Fast|8=Faster|9=Turbo|10=Supersonic|11=Warpspeed}})</format>
+      </data>
+      <data source="str">
+          <label>Strength</label>
+      </data>
+      <data source="agi">
+          <label>Agility</label>
+      </data>
+      <data source="wis">
+          <label>Wisdom</label>
+      </data>
+      <data source="luck">
+          <label>Luck</label>
+      </data>
+      <data source="reach">
+          <label>Reach</label>
+      </data>
+      <data source="misc">
+          <label>Misc</label>
+      </data>
+      <data source="misc2">
+          <label>Misc2</label>
+      </data>
+      <data source="charge">
+          <label>Max Charge</label>
+          <format>{{{charge|}}}%</format>
+      </data>
+      <data source="defence">
+          <label>Defence</label>
+      </data>
+      <data source="upgrade">
+          <label>Upgrade Slots</label>
+      </data>
+  </group>
+  <group name="QuestSection">
+      <header>Quest Specifics</header>
+      <data source="quest">
+          <label>Quest</label>
+      </data>
+  </group>
+  <group name="OtherSection">
+      <header>Other</header>
+      <data source="sellprice">
+          <label>Sell Price</label>
+          <format>{{#switch:{{{type|}}}|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol=|#default={{Coindisplay|{{{sellprice}}}}} }}</format>
+      </data>
+      <data source="type">
+          <label>Type</label>
+          <format>[[{{Pluralizer|{{{type|Uncategorized Item}}}}}|{{Pluralizer|{{{type|Uncategorized Item}}}}}]]</format>
+      </data>
+      <data source="rarity">
+          <label>Rarity</label>
+      </data>
+      <data source="tier">
+          <label>Tier</label>
+      </data>
+      <data name="Sources">
+          <label>Source</label>
+          <default>{{{sources|}}}</default>
+      </data>
+  </group>
+  <group name="CardSection">
+      <header>Card Info</header>
+      <data source="hascard">
+        <label>Card</label>
+        <format>{{ItemDisplay|{{{name|{{PAGENAME}}}}} Card|24px}}</format>
+      </data>
+      <data source="hascard">
+        <label>Effect</label>
+        <format>{{#dpl:|uses=Template:InfoCard|includepage={InfoCard}:effect|title={{{name|{{PAGENAME}}}}} Card|count=1|mode=inline|format=,}}</format>
+      </data>
+      <data source="hascard">
+        <format>{{#dpl:|uses=Template:InfoCard|includepage={InfoCard}:bonus:bonus:bonus:bonus:bonus:bonus|title={{{name|{{PAGENAME}}}}} Card|count=1|mode = userformat|table = class="pi-horizontal-group",-, [[File:Star0.png|class=CardStar|link=]], [[File:Star1.png|class=CardStar|link=]], [[File:Star2.png|class=CardStar|link=]], [[File:Star3.png|class=CardStar|link=]], [[File:Star4.png|class=CardStar|link=]], [[File:Star5.png|class=CardStar|link=]]|tablerow=%%, <!-- Star1 -->²{#expr:%% * 2}², <!-- Star2 -->²{#expr:%% * 3}², <!-- Star3 -->²{#expr:%% * 4}², <!-- Star4 -->²{#expr:%% * 5}², <!-- Star5 -->²{#expr:%% * 6}²}}</format>
+      </data>
+      <data source="hascard">
+        <label>Category</label>
+        <format>{{#dpl:|uses=Template:InfoCard|includepage={InfoCard}:category|title={{{name|{{PAGENAME}}}}} Card|count=1|mode=inline|format=,}}</format>
+      </data>
+      <data source="hascard">
+        <label>Dropchance</label>
+        <format>{{Chancedisplay|{{#invoke:SourcesQuery|DropChance|item={{{name|{{PAGENAME}}}}} Card}}}}</format>
+        <!--{{#dpl:|uses=Template:InfoCard|includepage={InfoCard}:dropchance|title={{{name|{{PAGENAME}}}}} Card|count=1|mode=inline|format=,}}-->
+      </data>
+  </group>
+</infobox><!--
+
+-->{{{notes|}}}
+{{#cargo_query:tables=VendorItems
+ |fields=Vendor=vendor,OrderNumber=number,Price=buyprice,Stock=stock
+ |where=Item LIKE "{{{name|{{PAGENAME}}}}}"
+ |format=template
+ |template=Vendoritem/row
+ |named args=yes
+ |default=
+ |intro={{Vendoritem/head}}
+ |outro=</table>
+ |order by=OrderNumber
+}}
+{{#switch:{{{type}}}
+|Exp Balloon|Fisticuff=[[Category:{{{type}}}s]]
+|Trash=[[Category:Trash]][[Category:Misc Items]]
+|Obol Fragment|Summon Item|Hunk Of Junk|Lava Letter=[[Category:Misc Items]]
+|Time Candy=[[Category:Consumables]] [[Category:Character Consumables]] [[Category:{{Pluralizer|{{{type}}}}}]]
+|Exp Balloon|Reset Potion|Fragment|Teleport=[[Category:Consumables]] [[Category:Character Consumables]] [[Category:{{Pluralizer|{{{type}}}}}]]
+|Ticket|Boss Key|Gem|Office Pen|Talent Point=[[Category:Consumables]] [[Category:Account Consumables]] [[Category:{{Pluralizer|{{{type}}}}}]]
+|Barrel|Box|Card Pack|Event Item=[[Category:Misc Items]] [[Category:{{Pluralizer|{{{type}}}}}]]
+|#default=[[Category:{{Pluralizer|{{{type}}}}}]]
+}}
+{{#seo:
+|image={{{name|{{PAGENAME}}}}}.png
+|description=Type:&nbsp;{{{type}}}
+{{#if:{{{description|}}}|{{{description}}}}}{{#if: {{{speed|}}}|Speed:&nbsp;{{{speed}}}&#10;}}{{#if: {{{defence|}}}|Defence: {{{defence}}}&#10;}}{{#if: {{{weaponpower|}}}| Weapon Power:&nbsp;{{{weaponpower}}}&#10;}}{{#if: {{{skillpower|}}}| Skill Power:&nbsp;{{{skillpower}}} ({{{skill}}})&#10;}}{{#if: {{{str|}}}| Str:&nbsp;{{{str}}}&#10;}}{{#if: {{{agi|}}}|Agi:&nbsp;{{{agi}}}&#10;}}{{#if: {{{wis|}}}| Wis:&nbsp;{{{wis}}}&#10;}}{{#if: {{{luck|}}}| Luck:&nbsp;{{{luck}}}&#10;}}{{#if: {{{misc|}}}| Misc:&nbsp;{{{misc}}}&#10;}}{{#if: {{{upgrade|}}}|Upgrade Slots:&nbsp;{{{upgrade}}}}}
+}}</includeonly><noinclude><pre>
+Usage:
+{{ItemInfoBox
+|type=example (needs to be included every time)
+|class=example
+|level=example
+|skill=example
+|skillpower=example (needs a defined skill to display correctly)
+|weaponpower=example
+|str=example
+|agi=example
+|wis=example
+|luck=example
+|reach=example (only for weapons)
+|speed=example (only for weapons)
+|misc=example
+|defence=example
+|upgrade=example
+|quest=example (only for quest items)
+|description=example
+|notes=example 
+|sellprice=example
+|rarity=example (for obols)
+|tier=example (for upgrade stones)
+|quest=example
+|hascard=Yes/No (for ores, logs, fish and bugs)
+|setname=Amarok (For any items that are part of a themed set and have a page made)
+}}
+
+Don't have empty definitions, that will produce empty fields. If there is no description for example, don't include a description= at all.</pre>
+[[category:infobox templates]]
+<!-- Derived from Template:InfoItem by scratch/make_iteminfobox.py.
+     Changes: the item's name rather than the page's, the set effect and
+     the source row from the bot's tables, and no anvil or used-in block
+     because {{ItemRecipe}} and {{ItemUsedIn}} draw those. Everything else
+     is that template's markup unaltered. -->
+</noinclude>

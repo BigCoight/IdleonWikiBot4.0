@@ -27,10 +27,10 @@ They are published from there so every page reads the same answer, not because
 the game agrees.
 
 <code>BirthWeight</code>, <code>Starsign</code> and <code>MomsMaidenName</code>
-are '''nobody's'''. Nothing in the game holds a star sign, a maiden name or a
-birth weight and no code makes one — they are the wiki's running joke, assigned
-at random. The bot rolls all three from the NPC's name, so they never move
-between runs. They are not a record of anything and should not be read as one.
+are '''not from the game'''. Nothing in it holds a star sign, a maiden name or a
+birth weight; they are the wiki's running joke. The bot rolls all three from the
+NPC's name, so they never move between runs. They are not a record of anything
+and should not be read as one.
 
 <code>QuestCount</code> and <code>DialogueLines</code> are counted from the
 game, so they cannot drift from the tables that list them.

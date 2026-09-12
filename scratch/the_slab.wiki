@@ -1,0 +1,58 @@
+The Slab is a list of all items found while playing. It can be found in the World 5 town.</br>
+For an item to count as "found" it must be picked up off the ground, or be in the inventory while interacting with the slab.</br>
+This page consists of a list of all items in the slab, in the order the game lists them.
+
+<tabber>
+1–500=
+<div style="text-align:center">
+{{#cargo_query:tables=ItemData
+|fields=Name,CONCAT(SlabOrder+1)=Position
+|where=SlabOrder >= 0 AND SlabOrder < 500
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=550
+|more results text=
+}}
+</div>
+|-|501–1000=
+<div style="text-align:center">
+{{#cargo_query:tables=ItemData
+|fields=Name,CONCAT(SlabOrder+1)=Position
+|where=SlabOrder >= 500 AND SlabOrder < 1000
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=550
+|more results text=
+}}
+</div>
+|-|1001–1500=
+<div style="text-align:center">
+{{#cargo_query:tables=ItemData
+|fields=Name,CONCAT(SlabOrder+1)=Position
+|where=SlabOrder >= 1000 AND SlabOrder < 1500
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=550
+|more results text=
+}}
+</div>
+|-|1501–1927=
+<div style="text-align:center">
+{{#cargo_query:tables=ItemData
+|fields=Name,CONCAT(SlabOrder+1)=Position
+|where=SlabOrder >= 1500 AND SlabOrder < 1927
+|order by=SlabOrder
+|format=template
+|template=SlabGrid/Cell
+|named args=yes
+|limit=550
+|more results text=
+}}
+</div>
+</tabber>

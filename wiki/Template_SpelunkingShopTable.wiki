@@ -20,12 +20,6 @@ Draws the spelunking shop, in the layout the hand-written table used.
 | <code>limit</code> || Rows to fetch. Defaults to 200; the shop has 68.
 |}
 
-=== What updates itself now ===
-* '''A new upgrade appears''', and so does a new column. The hand-written table stopped at column 15 while the game had 22 — seven whole columns, twenty-five upgrades, that nobody had added.
-* '''The description''' is the game's own sentence with its per-level bonus filled in, so a rebalance moves the number without anybody retyping the words.
-* '''Both prices''' are worked out from the game's own <code>ShopUpgCost</code>, and written again in the biggest amber they are worth one of.
-* '''Max level and the unlock requirement''' are read per upgrade.
-
 === Why this calls a module ===
 The '''Column''' cell spans a column's upgrades, and how many that is varies —
 two in some columns, five in others. A Cargo query emits one row after another

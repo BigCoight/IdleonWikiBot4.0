@@ -1,0 +1,41 @@
+<noinclude>
+A stamp's bonus, cost and material, as a calculator a reader types a level into.
+Drawn by [[Template:ItemSections]] on a stamp's page.
+
+The arithmetic is the wiki's own script, which reads the curve off this block's
+<code>data-</code> attributes. The parameters below are the columns of
+[[Template:StampDataStore|StampData]].
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Fills !! Notes
+|-
+| <code>name</code> || the heading and the picture || Defaults to the page's name.
+|-
+| <code>func</code> || <code>ScalingFunc</code> || The growth function. <code>decay</code> and <code>decayMulti</code> also get a ''percent of maximum'' field.
+|-
+| <code>x1</code>, <code>x2</code> || <code>ScalingX1</code>, <code>ScalingX2</code> || Its two arguments.
+|-
+| <code>interval</code> || <code>UpgradeInterval</code> || How many levels between the max-level increases.
+|-
+| <code>offset</code> || <code>MaterialTextOffset</code> || Where in that interval the increase falls. 0 if not given.
+|-
+| <code>materialBase</code>, <code>materialGrowth</code> || <code>MaterialCostBase</code>, <code>MaterialCostGrowth</code> || The material cost and how it climbs.
+|-
+| <code>coinBase</code>, <code>coinGrowth</code> || <code>CoinCostBase</code>, <code>CoinCostGrowth</code> || The same for coins.
+|-
+| <code>material</code> || <code>MaterialItem</code> || By the name a reader knows it under, not the internal one.
+|-
+| <code>text</code> || <code>UpgradeText</code> || The bonus sentence. Its <code>{}</code> is where the figure goes.
+|}
+
+=== Usage ===
+<pre>{{ItemStampBonus|func=add|x1=1|x2=0|interval=5|offset=3
+ |materialBase=3|materialGrowth=5|coinBase=10|coinGrowth=1.2
+ |material=Spore Cap|text={} Base Damage}}</pre>
+</noinclude><includeonly><div class="bonusDiv stampDiv" data-x1="{{{x1|0}}}" data-x2="{{{x2|0}}}" data-i4="{{{interval|1}}}" data-i6="{{{materialBase|0}}}" data-i7="{{{materialGrowth|0}}}" data-i8="{{{coinBase|0}}}" data-i9="{{{coinGrowth|0}}}" data-func="{{{func|add}}}" data-offset="{{{offset|0}}}"><div class="bonusHead">{{{name|{{PAGENAME}}}}} Bonus</div>
+[[File:{{{name|{{PAGENAME}}}}}.png|36px]]<br><span class="valInput"></span>
+<p>{{#replace:+ {{{text|}}}|{}|<span class="resultB"></span>}}</p>
+<p>'''Cost:''' <span class="resultC"></span></p>
+<p><span class="resultM"></span><span class="resultN"></span> {{ItemDisplay|{{{material|}}}|24}}</p>
+</div></includeonly>

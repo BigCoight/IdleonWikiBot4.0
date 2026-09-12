@@ -13,11 +13,9 @@
 -- HOW A TERM IS MATCHED
 --   * Longest first, so 'Royal Guardian' wins over 'Royal'.
 --   * Whole words only: 'Sigil' does not match inside 'Sigils'.
---   * The FIRST occurrence in a sentence, once. Linking the same word four
---     times in one cell is what the style guide tells people not to do by hand.
---   * Never inside an existing [[link]], and a term somebody has linked by hand
---     counts as already done wherever it sits -- their link is the one that
---     stands.
+--   * The FIRST occurrence in a sentence, once.
+--   * Never inside an existing [[link]]. A term already linked by hand counts
+--     as done wherever it sits, and that link is the one that stands.
 
 local p = {}
 
@@ -82,10 +80,8 @@ local function linkPlain(chunk, done)
     return table.concat(out)
 end
 
--- A term inside a link somebody already wrote counts as done. Without this, a
--- sentence that links Farming by hand and says Farming again gets a second
--- link, which is what 'first occurrence only' exists to stop -- and the
--- hand-written one is the one that should stand.
+-- A term inside an existing link counts as done, so a sentence that links
+-- Farming by hand and says it again does not get a second link.
 local function claim(chunk, done)
     for _, term in ipairs(order) do
         if not done[term] and chunk:find(term, 1, true) then

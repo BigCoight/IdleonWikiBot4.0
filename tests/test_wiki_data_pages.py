@@ -21,7 +21,12 @@ from idleonwikibot.core.wiki import handover
 DOC = paths.DOCS_ROOT / "publishing-to-the-wiki.md"
 
 #: `{{CompanionStore` -- a module calling a store template.
-CALLS = re.compile(r"\{\{(\w+Store)\b")
+#: A store template a module calls. Matched by name alone rather than by
+#: `{{Name`, because a module may build the call rather than write it out:
+#: `Module:ItemExtras` keeps its seven in a table of blocks and concatenates
+#: the braces on. A false match costs nothing -- every name is looked up among
+#: the templates that actually declare a table, and anything else is dropped.
+CALLS = re.compile(r"\b(\w+Store)\b")
 
 #: `#cargo_declare:_table=Companions` -- a store template declaring its table.
 DECLARES = re.compile(r"#cargo_declare:\s*_table\s*=\s*(\w+)")
@@ -103,3 +108,50 @@ def test_the_tables_editors_fill_are_named_apart() -> None:
     listed = text.split("### Tables the bot never fills")[1].split("###")[0]
     missing = sorted(one for one in editors if f"`{one}`" not in listed)
     assert not missing, f"not listed as editors' tables: {', '.join(missing)}"
+
+
+class TestTheItemPipelineAgreesWithItself:
+    """The data page, the module and the store template name the same fields.
+
+    Four places list them and a typo in any one loses a column silently: the
+    bot writes it, the module never emits it, Cargo never stores it, and the
+    table is simply missing a field nobody notices until a page is blank.
+    """
+
+    @staticmethod
+    def _module_fields() -> list[str]:
+        text = (handover.FOLDER / "Module_Item.lua").read_text(encoding="utf-8")
+        block = text.split("local FIELDS = {", 1)[1].split("}", 1)[0]
+        return [one.strip().strip("'") for one in block.split(",") if one.strip()]
+
+    @staticmethod
+    def _template() -> tuple[set[str], set[str], set[str]]:
+        text = (handover.FOLDER / "Template_ItemDataStore.wiki").read_text(
+            encoding="utf-8"
+        )
+        stored = text.split("<includeonly>", 1)[1]
+        declared = text.split("#cargo_declare", 1)[1].split("}}", 1)[0]
+        return (
+            set(re.findall(r"\{\{\{(\w+)\|\}\}\}", stored)),
+            set(re.findall(r"^ \|(\w+)=", declared, re.MULTILINE)),
+            set(re.findall(r"^ \|(\w+)=", stored, re.MULTILINE)),
+        )
+
+    def test_the_module_emits_every_parameter_the_template_takes(self) -> None:
+        takes, _declared, _stores = self._template()
+        # `Type` is capitalised in the data because the game's own column is,
+        # and lowercase as a parameter like every other one.
+        emits = {"type" if one == "Type" else one for one in self._module_fields()}
+        assert emits == takes
+
+    def test_every_declared_column_is_stored_and_every_stored_one_declared(
+        self,
+    ) -> None:
+        # A column declared and never stored is always null; one stored and
+        # never declared is dropped on the floor. Cargo reports neither.
+        _takes, declared, stores = self._template()
+        assert declared == stores
+
+    def test_the_module_lists_each_field_once(self) -> None:
+        fields = self._module_fields()
+        assert len(fields) == len(set(fields))

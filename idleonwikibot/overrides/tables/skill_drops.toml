@@ -1,0 +1,79 @@
+# Where a skilling node's drops link to, and what the link is called.
+#
+# A node is not a monster and the wiki does not give it a page. It writes the
+# skill's own Drops section instead, labelled with the skill and the node:
+#
+#     {{detdrops|[[Mining#Drops|Mining Copper]]|0.6|30}}
+#
+# **The game says which skill a node belongs to and this does not.**
+# `MonsterDetails.afkType` is MINING, CHOPPIN, CATCHING, FISHING or SPELUNKING
+# on the 60 nodes and FIGHTING on everything else, so the grouping is read, not
+# written here. What is written here is the wiki's half: which page that skill
+# is, and what to call the link. Both were read off the hand-written drop
+# tables rather than chosen.
+#
+# ## The one that is not obvious
+#
+# `SPELUNKING` links to **Mining**, not to Spelunking, although a Spelunking
+# page exists. All six spelunking nodes do it -- Fearful Tunnel, Decaying
+# Crevasse, Buried Church, One Way Opening, Plunder Cranny and Kelp Forest --
+# so it is the wiki's settled choice rather than an oversight on one page.
+#
+# ## The anchor is the wiki's, and four of the five do not exist
+#
+# `#Drops` is a section on **Fishing** and on no other skill page. Mining's
+# sections are Ores, Choppin's are Trees, Catching's are Bugs; Spelunking has
+# Cave Nodes and Tunnels. So the 681 hand-written links that say
+# `[[Mining#Drops|...]]` land at the top of Mining rather than at a section.
+#
+# **This copies them anyway.** They reach the right page, they are what every
+# existing drop table says, and a bot quietly linking somewhere else would be a
+# presentation change nobody asked for -- the point of reusing the wiki's own
+# markup is that the migration is invisible. Fixing it is an editorial choice
+# between adding the anchors to four skill pages and rewriting 681 links, and
+# either way it is one edit per row here.
+#
+# The anchors that do exist, for whoever makes that call: Mining#Ores,
+# Choppin#Trees, Catching#Bugs, Fishing#Drops.
+#
+# ## What is deliberately absent
+#
+# `COOKING`, `DIVINITY` and `LABORATORY` are one node each, named after the
+# skill itself, and **they drop nothing**: 0 rows of 4,153. Nothing on the wiki
+# shows how they would be written, so there is nothing here to copy, and a
+# fourth guessed entry would be a link nobody has ever checked.
+#
+# A forge, a bug nest and the Shark are `FIGHTING` -- monsters, not nodes --
+# and stay unlinked. They have no page, and inventing one for them would be a
+# plausible wrong link rather than a visible gap.
+#
+# Evidence: the wiki's own drop tables, read on every skill that has one.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+
+[[skill]]
+afk_type = "MINING"
+page = "Mining#Drops"
+label = "Mining"
+
+[[skill]]
+afk_type = "CHOPPIN"
+page = "Choppin#Drops"
+label = "Choppin"
+
+[[skill]]
+afk_type = "CATCHING"
+page = "Catching#Drops"
+label = "Catching"
+
+[[skill]]
+afk_type = "FISHING"
+page = "Fishing#Drops"
+label = "Fishing"
+
+# Mining, not Spelunking. Measured on all six nodes; see above.
+[[skill]]
+afk_type = "SPELUNKING"
+page = "Mining#Drops"
+label = "Mining"

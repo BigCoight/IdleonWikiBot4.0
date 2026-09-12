@@ -8,15 +8,22 @@ the wrong table -- which reads as an answer.
 
 from __future__ import annotations
 
+import inspect
 import json
+import pathlib
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
 
-from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
-from idleonwikibot.repos.names import NameSource, ShippedNames
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.version import Version
 
 
@@ -78,6 +85,12 @@ def both(build: BuildVersion) -> Version:
     )
 
 
+def resolver(version: Version) -> DisplayNameRepo:
+    """The one thing that resolves a name, built the way anything else gets it."""
+    found: DisplayNameRepo = Loader.for_version(version).get(DisplayNameRepo)
+    return found
+
+
 class TestNamespaces:
     def test_the_same_id_resolves_differently_in_each_namespace(
         self, both: Version
@@ -85,21 +98,21 @@ class TestNamespaces:
         # `Copper` is a mining node and an ore, and the two have different names.
         # 52 ids are like this. A flat map over both tables would pick whichever
         # table it read last -- silently, and on data that looks well behaved.
-        names = ShippedNames.for_version(both)
-        assert names.get(NameSource.MONSTER, "Copper") == "Copper"
-        assert names.get(NameSource.ITEM, "Copper") == "Copper Ore"
+        names = resolver(both)
+        assert names.resolved(NameSource.MONSTER, "Copper") == "Copper"
+        assert names.resolved(NameSource.ITEM, "Copper") == "Copper Ore"
 
     def test_a_namespace_never_falls_back_to_the_other(self, both: Version) -> None:
         # The failure this exists to prevent: six companions are monsters whose
         # ids are also gemstone items, so a fallback would name them after gems.
-        names = ShippedNames.for_version(both)
-        assert names.get(NameSource.ITEM, "babaMummy") is None
-        assert names.get(NameSource.MONSTER, "TrapBoxSet1") is None
+        names = resolver(both)
+        assert names.resolved(NameSource.ITEM, "babaMummy") is None
+        assert names.resolved(NameSource.MONSTER, "TrapBoxSet1") is None
 
     def test_an_id_the_game_never_named_resolves_to_none(self, both: Version) -> None:
         # Not to the id itself. Repeating it back would hide a real gap behind
         # something that reads like an answer.
-        assert ShippedNames.for_version(both).get(NameSource.ITEM, "shovel") is None
+        assert resolver(both).resolved(NameSource.ITEM, "shovel") is None
 
     def test_a_version_with_no_definition_tables_names_nothing(
         self, build: BuildVersion
@@ -107,12 +120,12 @@ class TestNamespaces:
         # Structural absence belongs to the version, not to whatever repository
         # happened to ask. An old capture with no `scripts.ItemDefinitions` must
         # still build every repository that opted in.
-        names = ShippedNames.for_version(build(CompanionDB=[]))
+        names = resolver(build(CompanionDB=[]))
         assert names.count(NameSource.ITEM) == 0
-        assert names.get(NameSource.ITEM, "Copper") is None
+        assert names.resolved(NameSource.ITEM, "Copper") is None
 
     def test_the_table_is_built_once_per_version(self, both: Version) -> None:
-        assert ShippedNames.for_version(both) is ShippedNames.for_version(both)
+        assert resolver(both) is resolver(both)
 
 
 class TestOptIn:
@@ -203,9 +216,50 @@ class TestEveryOptInIsCoherent:
             # Both are lists of monsters the game names by registration key.
             "DeathNoteRepo": NameSource.MONSTER,
             "RiftMonsterRepo": NameSource.MONSTER,
+            # Keyed by the card's own id, which is neither an item id nor a
+            # monster's registration key. The same card is in the item namespace
+            # too, as `CardsA0`.
+            "CardRepo": NameSource.CARD,
         }
         for repo_cls in all_repositories():
             if repo_cls.names_from is None:
                 continue
             want = expected.get(repo_cls.__name__, NameSource.ITEM)
             assert repo_cls.names_from is want, repo_cls.__name__
+
+
+class TestTheResolverIsNotCircular:
+    """The naming runs one way: `CardRepo` is named, and does no naming."""
+
+    def test_the_resolver_does_not_read_the_card_repository(self) -> None:
+        # This is the whole reason the resolver reads `CardStuff` itself. A card
+        # of a resource type is named after an *item*, so `CardRepo` asks for an
+        # item name -- and if the resolver asked `CardRepo` for the card list,
+        # the two would wait on each other. Measured, when it did:
+        # `DependencyCycle: SpecificItemRepo -> CardRepo -> SpecificItemRepo`.
+        source = pathlib.Path(inspect.getfile(DisplayNameRepo)).read_text(
+            encoding="utf-8"
+        )
+        assert "CardStuff" in source
+        # The prose says `CardRepo` often, explaining why it is not read. What
+        # must not appear is the import: no import, no dependency, no cycle.
+        assert "from idleonwikibot.repos.card" not in source
+
+    def test_the_resolvers_own_sources_name_themselves(self) -> None:
+        # A source of the resolver cannot be named by it: opting in would ask
+        # the resolver to build itself. `CardRepo` is deliberately not in this
+        # list -- the resolver reads its section, never the repository, so it is
+        # named like anything else.
+        for repo_cls in (ItemDetailRepo, MonsterRepo, NpcRepo):
+            assert repo_cls.names_from is None, repo_cls.__name__
+        assert CardRepo.names_from is NameSource.CARD
+
+    def test_every_namespace_the_hook_can_ask_for_is_resolved(self) -> None:
+        # A repository may name any member of `NameSource`, so the resolver has
+        # to fill all of them. A namespace added without a source here would
+        # resolve to None on every row rather than failing.
+        source = pathlib.Path(inspect.getfile(DisplayNameRepo)).read_text(
+            encoding="utf-8"
+        )
+        for member in NameSource:
+            assert f"NameSource.{member.name}" in source, member.name

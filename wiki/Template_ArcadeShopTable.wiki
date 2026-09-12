@@ -21,24 +21,17 @@ instead. Both read the same table, so they cannot disagree.
 |-
 | <code>purchasable</code> || The nine bonuses on offer now, by the number on their picture. Everything else is still listed, just unmarked. Omit for a plain list of all of them.
 |-
-| <code>caption</code> || A caption over the table, e.g. the rotation and the date it was checked. Omitted if not given.
+| <code>caption</code> || A caption over the table. Omitted if not given.
 |}
 
 === It filters, it does not sort ===
 <code>wikitable-sortable</code> is the wiki's own gadget and it '''filters''':
 the dropdown offers '''Purchasable''' and the table opens on it, so a reader
 sees the current rotation first and clears the filter to see all of them. The
-search box takes <code>Bonus=Drop</code> and <code>Cost to Max=32,457</code> as
-well, because those are the column headings.
+search box matches on the column headings as well.
 
 === The one thing still kept by hand ===
-'''Which nine are on offer.''' A rotation is an event, and the game's files
-carry no date for it — so <code>purchasable</code> is set by a person. That is
-one line to change per rotation, where the hand-written table was sixty-seven
-rows.
-
-=== What updates itself now ===
-* '''Every bonus is listed.''' The hand-written table had 67 of the game's 72: it was missing <code>% Refinery Speed</code> outright, and the four newest had never been added.
-* '''Cost to Max is a number, per bonus.''' It replaces a ''this bonus is more expensive'' note that was on the six bonuses costing 139,478 balls and on none of the five costing 216,306 — the most expensive in the shop.
-* '''A rebalance''' moves a maximum without anybody retyping it.
+'''Which nine are on offer.''' A rotation is an event and the game's files carry
+no date for it, so <code>purchasable</code> is set by a person, one line per
+rotation.
 </noinclude><includeonly>{{#invoke:Arcade|all|purchasable={{{purchasable|}}}|caption={{{caption|}}}}}</includeonly>

@@ -33,7 +33,8 @@ from pathlib import Path
 from idleonwikibot import paths
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Loader
-from idleonwikibot.repos.names import NameSource, ShippedNames
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
 
@@ -108,7 +109,7 @@ def gather(version: Version) -> list[Census]:
 def render(version: Version, census: Iterable[Census]) -> str:
     """The report, as markdown."""
     entries = list(census)
-    names = ShippedNames.for_version(version)
+    names = Loader.for_version(version).get(DisplayNameRepo)
     rows = sum(entry.rows for entry in entries)
     named = sum(entry.named for entry in entries)
 

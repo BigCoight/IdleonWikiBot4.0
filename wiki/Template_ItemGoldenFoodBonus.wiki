@@ -1,0 +1,27 @@
+<noinclude>
+A golden food's bonus, as a calculator a reader types an amount into. Drawn by
+[[Template:ItemSections]] on a golden food's page.
+
+The arithmetic is the wiki's own script, which reads the amount off this block's
+<code>data-amount</code>.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Fills !! Notes
+|-
+| <code>1</code> || <code>GoldenFoods.Amount</code> || What one food is worth.
+|-
+| <code>2</code> || <code>GoldenFoods.Effect</code> || The bonus sentence. Its <code>[</code> is where the figure goes.
+|-
+| <code>name</code> || the heading and the picture || Defaults to the page's name.
+|}
+
+=== Usage ===
+<pre>{{ItemGoldenFoodBonus|30|+[% Mining Efficiency}}</pre>
+</noinclude><includeonly><!--
+  --><div class="bonusDiv gfoodDiv" data-amount="{{{1|0}}}"><!--
+    --><div class="bonusHead">{{{name|{{PAGENAME}}}}} Bonus</div><!--
+    -->{{#vardefine:ItemGoldenFoodBonus|{{#replace:{{{2|}}}|[|<span class="result"></span>}}}}<!--
+    --><p>[[File:{{{name|{{PAGENAME}}}}}.png|36px]]<br><span class="valInput"></span></p><!--
+    --><p>{{#var:ItemGoldenFoodBonus}}</p><!--
+  --></div></includeonly>

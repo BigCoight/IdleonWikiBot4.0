@@ -1,358 +1,562 @@
 [
-  {
-    "file": "Data_Arcade.wiki",
-    "title": "Data:Arcade"
-  },
-  {
-    "file": "Data_Autolink.wiki",
-    "title": "Data:Autolink"
-  },
-  {
-    "file": "Data_Companion_notes.wiki",
-    "title": "Data:Companion notes"
-  },
-  {
-    "file": "Data_Companions.wiki",
-    "title": "Data:Companions"
-  },
-  {
-    "file": "Data_Gem_shop.wiki",
-    "title": "Data:Gem shop"
-  },
-  {
-    "file": "Data_Gem_shop_notes.wiki",
-    "title": "Data:Gem shop notes"
-  },
-  {
-    "file": "Data_NPCDialogue.wiki",
-    "title": "Data:NPCDialogue"
-  },
-  {
-    "file": "Data_NPCNotes.wiki",
-    "title": "Data:NPCNotes"
-  },
-  {
-    "file": "Data_NPCs.wiki",
-    "title": "Data:NPCs"
-  },
-  {
-    "file": "Data_Quests.wiki",
-    "title": "Data:Quests"
-  },
-  {
-    "file": "Data_Spelunking.wiki",
-    "title": "Data:Spelunking"
-  },
-  {
-    "file": "Data_Spelunking_Notes.wiki",
-    "title": "Data:Spelunking Notes"
-  },
-  {
-    "file": "Data_Talent_notes.wiki",
-    "title": "Data:Talent notes"
-  },
-  {
-    "file": "Data_Talent_tabs.wiki",
-    "title": "Data:Talent tabs"
-  },
-  {
-    "file": "Data_Talents.wiki",
-    "title": "Data:Talents"
-  },
-  {
-    "file": "Data_Tome.wiki",
-    "title": "Data:Tome"
-  },
-  {
-    "file": "Data_Tome_notes.wiki",
-    "title": "Data:Tome notes"
-  },
-  {
-    "file": "Module_Arcade.lua",
-    "title": "Module:Arcade"
-  },
-  {
-    "file": "Module_Autolink.lua",
-    "title": "Module:Autolink"
-  },
-  {
-    "file": "Module_Chancedisplay.lua",
-    "title": "Module:Chancedisplay"
-  },
-  {
-    "file": "Module_Companion.lua",
-    "title": "Module:Companion"
-  },
-  {
-    "file": "Module_Gemshop.lua",
-    "title": "Module:Gemshop"
-  },
-  {
-    "file": "Module_NPC.lua",
-    "title": "Module:NPC"
-  },
-  {
-    "file": "Module_NPCDialogue.lua",
-    "title": "Module:NPCDialogue"
-  },
-  {
-    "file": "Module_NumberFormater.lua",
-    "title": "Module:NumberFormater"
-  },
-  {
-    "file": "Module_Quest.lua",
-    "title": "Module:Quest"
-  },
-  {
-    "file": "Module_Spelunking.lua",
-    "title": "Module:Spelunking"
-  },
-  {
-    "file": "Module_Talent.lua",
-    "title": "Module:Talent"
-  },
-  {
-    "file": "Module_TalentTab.lua",
-    "title": "Module:TalentTab"
-  },
-  {
-    "file": "Module_Tome.lua",
-    "title": "Module:Tome"
-  },
-  {
-    "file": "Template_ArcadeShop.wiki",
-    "title": "Template:ArcadeShop"
-  },
-  {
-    "file": "Template_ArcadeShopStore.wiki",
-    "title": "Template:ArcadeShopStore"
-  },
-  {
-    "file": "Template_ArcadeShopTable.wiki",
-    "title": "Template:ArcadeShopTable"
-  },
-  {
-    "file": "Template_Autolink.wiki",
-    "title": "Template:Autolink"
-  },
-  {
-    "file": "Template_AutolinkTerm.wiki",
-    "title": "Template:AutolinkTerm"
-  },
-  {
-    "file": "Template_CompanionNote.wiki",
-    "title": "Template:CompanionNote"
-  },
-  {
-    "file": "Template_CompanionStore.wiki",
-    "title": "Template:CompanionStore"
-  },
-  {
-    "file": "Template_CompanionTable.wiki",
-    "title": "Template:CompanionTable"
-  },
-  {
-    "file": "Template_CompanionTable_image.wiki",
-    "title": "Template:CompanionTable/image"
-  },
-  {
-    "file": "Template_CompanionTable_row.wiki",
-    "title": "Template:CompanionTable/row"
-  },
-  {
-    "file": "Template_DialogueStore.wiki",
-    "title": "Template:DialogueStore"
-  },
-  {
-    "file": "Template_GemShopNote.wiki",
-    "title": "Template:GemShopNote"
-  },
-  {
-    "file": "Template_GemShopStore.wiki",
-    "title": "Template:GemShopStore"
-  },
-  {
-    "file": "Template_GemShopTable.wiki",
-    "title": "Template:GemShopTable"
-  },
-  {
-    "file": "Template_GemShopTable_image.wiki",
-    "title": "Template:GemShopTable/image"
-  },
-  {
-    "file": "Template_GemShopTable_row.wiki",
-    "title": "Template:GemShopTable/row"
-  },
-  {
-    "file": "Template_NPCDialogueTable.wiki",
-    "title": "Template:NPCDialogueTable"
-  },
-  {
-    "file": "Template_NPCDialogueTable_Row.wiki",
-    "title": "Template:NPCDialogueTable/Row"
-  },
-  {
-    "file": "Template_NPCInfobox.wiki",
-    "title": "Template:NPCInfobox"
-  },
-  {
-    "file": "Template_NPCInfobox_Box.wiki",
-    "title": "Template:NPCInfobox/Box"
-  },
-  {
-    "file": "Template_NPCNote.wiki",
-    "title": "Template:NPCNote"
-  },
-  {
-    "file": "Template_NPCNotes_Row.wiki",
-    "title": "Template:NPCNotes/Row"
-  },
-  {
-    "file": "Template_NPCQuestTable.wiki",
-    "title": "Template:NPCQuestTable"
-  },
-  {
-    "file": "Template_NPCQuestTable_Row.wiki",
-    "title": "Template:NPCQuestTable/Row"
-  },
-  {
-    "file": "Template_NPCStore.wiki",
-    "title": "Template:NPCStore"
-  },
-  {
-    "file": "Template_QuestNote.wiki",
-    "title": "Template:QuestNote"
-  },
-  {
-    "file": "Template_QuestStore.wiki",
-    "title": "Template:QuestStore"
-  },
-  {
-    "file": "Template_SpelunkingAmberStore.wiki",
-    "title": "Template:SpelunkingAmberStore"
-  },
-  {
-    "file": "Template_SpelunkingAmberTable.wiki",
-    "title": "Template:SpelunkingAmberTable"
-  },
-  {
-    "file": "Template_SpelunkingBossTable.wiki",
-    "title": "Template:SpelunkingBossTable"
-  },
-  {
-    "file": "Template_SpelunkingBossTable_Row.wiki",
-    "title": "Template:SpelunkingBossTable/Row"
-  },
-  {
-    "file": "Template_SpelunkingChapterStore.wiki",
-    "title": "Template:SpelunkingChapterStore"
-  },
-  {
-    "file": "Template_SpelunkingChapterTable.wiki",
-    "title": "Template:SpelunkingChapterTable"
-  },
-  {
-    "file": "Template_SpelunkingElixirStore.wiki",
-    "title": "Template:SpelunkingElixirStore"
-  },
-  {
-    "file": "Template_SpelunkingElixirTable.wiki",
-    "title": "Template:SpelunkingElixirTable"
-  },
-  {
-    "file": "Template_SpelunkingHaulStore.wiki",
-    "title": "Template:SpelunkingHaulStore"
-  },
-  {
-    "file": "Template_SpelunkingHaulTable.wiki",
-    "title": "Template:SpelunkingHaulTable"
-  },
-  {
-    "file": "Template_SpelunkingHaulTable_Row.wiki",
-    "title": "Template:SpelunkingHaulTable/Row"
-  },
-  {
-    "file": "Template_SpelunkingNote.wiki",
-    "title": "Template:SpelunkingNote"
-  },
-  {
-    "file": "Template_SpelunkingPOW.wiki",
-    "title": "Template:SpelunkingPOW"
-  },
-  {
-    "file": "Template_SpelunkingShopStore.wiki",
-    "title": "Template:SpelunkingShopStore"
-  },
-  {
-    "file": "Template_SpelunkingShopTable.wiki",
-    "title": "Template:SpelunkingShopTable"
-  },
-  {
-    "file": "Template_SpelunkingShopTable_Row.wiki",
-    "title": "Template:SpelunkingShopTable/Row"
-  },
-  {
-    "file": "Template_SpelunkingStore.wiki",
-    "title": "Template:SpelunkingStore"
-  },
-  {
-    "file": "Template_SpelunkingTable.wiki",
-    "title": "Template:SpelunkingTable"
-  },
-  {
-    "file": "Template_SpelunkingTable_Row.wiki",
-    "title": "Template:SpelunkingTable/Row"
-  },
-  {
-    "file": "Template_SpelunkingTunnelStore.wiki",
-    "title": "Template:SpelunkingTunnelStore"
-  },
-  {
-    "file": "Template_TalentFromStore.wiki",
-    "title": "Template:TalentFromStore"
-  },
-  {
-    "file": "Template_TalentFromStore_row.wiki",
-    "title": "Template:TalentFromStore/row"
-  },
-  {
-    "file": "Template_TalentNote.wiki",
-    "title": "Template:TalentNote"
-  },
-  {
-    "file": "Template_TalentStore.wiki",
-    "title": "Template:TalentStore"
-  },
-  {
-    "file": "Template_TalentTabStore.wiki",
-    "title": "Template:TalentTabStore"
-  },
-  {
-    "file": "Template_TalentTable.wiki",
-    "title": "Template:TalentTable"
-  },
-  {
-    "file": "Template_TalentTable_icon.wiki",
-    "title": "Template:TalentTable/icon"
-  },
-  {
-    "file": "Template_TalentTable_row.wiki",
-    "title": "Template:TalentTable/row"
-  },
-  {
-    "file": "Template_TomeNote.wiki",
-    "title": "Template:TomeNote"
-  },
-  {
-    "file": "Template_TomeStore.wiki",
-    "title": "Template:TomeStore"
-  },
-  {
-    "file": "Template_TomeTable.wiki",
-    "title": "Template:TomeTable"
-  },
-  {
-    "file": "Template_TomeTable_row.wiki",
-    "title": "Template:TomeTable/row"
-  }
+ {
+  "file": "Data_Arcade.wiki",
+  "title": "Data:Arcade"
+ },
+ {
+  "file": "Data_Autolink.wiki",
+  "title": "Data:Autolink"
+ },
+ {
+  "file": "Data_Companion_notes.wiki",
+  "title": "Data:Companion notes"
+ },
+ {
+  "file": "Data_Companions.wiki",
+  "title": "Data:Companions"
+ },
+ {
+  "file": "Data_Gem_shop.wiki",
+  "title": "Data:Gem shop"
+ },
+ {
+  "file": "Data_Gem_shop_notes.wiki",
+  "title": "Data:Gem shop notes"
+ },
+ {
+  "file": "Data_ItemExtras.wiki",
+  "title": "Data:ItemExtras"
+ },
+ {
+  "file": "Data_ItemRecipe.wiki",
+  "title": "Data:ItemRecipe"
+ },
+ {
+  "file": "Data_ItemSource_1.wiki",
+  "title": "Data:ItemSource 1"
+ },
+ {
+  "file": "Data_ItemSource_2.wiki",
+  "title": "Data:ItemSource 2"
+ },
+ {
+  "file": "Data_ItemSource_3.wiki",
+  "title": "Data:ItemSource 3"
+ },
+ {
+  "file": "Data_ItemSource_4.wiki",
+  "title": "Data:ItemSource 4"
+ },
+ {
+  "file": "Data_ItemUses.wiki",
+  "title": "Data:ItemUses"
+ },
+ {
+  "file": "Data_Item_1.wiki",
+  "title": "Data:Item 1"
+ },
+ {
+  "file": "Data_Item_2.wiki",
+  "title": "Data:Item 2"
+ },
+ {
+  "file": "Data_Item_3.wiki",
+  "title": "Data:Item 3"
+ },
+ {
+  "file": "Data_Item_4.wiki",
+  "title": "Data:Item 4"
+ },
+ {
+  "file": "Data_NPCDialogue.wiki",
+  "title": "Data:NPCDialogue"
+ },
+ {
+  "file": "Data_NPCNotes.wiki",
+  "title": "Data:NPCNotes"
+ },
+ {
+  "file": "Data_NPCs.wiki",
+  "title": "Data:NPCs"
+ },
+ {
+  "file": "Data_Quests.wiki",
+  "title": "Data:Quests"
+ },
+ {
+  "file": "Data_Spelunking.wiki",
+  "title": "Data:Spelunking"
+ },
+ {
+  "file": "Data_Spelunking_Notes.wiki",
+  "title": "Data:Spelunking Notes"
+ },
+ {
+  "file": "Data_Talent_notes.wiki",
+  "title": "Data:Talent notes"
+ },
+ {
+  "file": "Data_Talent_tabs.wiki",
+  "title": "Data:Talent tabs"
+ },
+ {
+  "file": "Data_Talents.wiki",
+  "title": "Data:Talents"
+ },
+ {
+  "file": "Data_Tome.wiki",
+  "title": "Data:Tome"
+ },
+ {
+  "file": "Data_Tome_notes.wiki",
+  "title": "Data:Tome notes"
+ },
+ {
+  "file": "Module_Arcade.lua",
+  "title": "Module:Arcade"
+ },
+ {
+  "file": "Module_Autolink.lua",
+  "title": "Module:Autolink"
+ },
+ {
+  "file": "Module_Chancedisplay.lua",
+  "title": "Module:Chancedisplay"
+ },
+ {
+  "file": "Module_Companion.lua",
+  "title": "Module:Companion"
+ },
+ {
+  "file": "Module_Gemshop.lua",
+  "title": "Module:Gemshop"
+ },
+ {
+  "file": "Module_Item.lua",
+  "title": "Module:Item"
+ },
+ {
+  "file": "Module_ItemBox.lua",
+  "title": "Module:ItemBox"
+ },
+ {
+  "file": "Module_ItemExtras.lua",
+  "title": "Module:ItemExtras"
+ },
+ {
+  "file": "Module_ItemLookup.lua",
+  "title": "Module:ItemLookup"
+ },
+ {
+  "file": "Module_ItemRecipe.lua",
+  "title": "Module:ItemRecipe"
+ },
+ {
+  "file": "Module_ItemRecipeTable.lua",
+  "title": "Module:ItemRecipeTable"
+ },
+ {
+  "file": "Module_ItemSections.lua",
+  "title": "Module:ItemSections"
+ },
+ {
+  "file": "Module_ItemSource.lua",
+  "title": "Module:ItemSource"
+ },
+ {
+  "file": "Module_ItemSources.lua",
+  "title": "Module:ItemSources"
+ },
+ {
+  "file": "Module_ItemUsedIn.lua",
+  "title": "Module:ItemUsedIn"
+ },
+ {
+  "file": "Module_ItemUses.lua",
+  "title": "Module:ItemUses"
+ },
+ {
+  "file": "Module_NPC.lua",
+  "title": "Module:NPC"
+ },
+ {
+  "file": "Module_NPCDialogue.lua",
+  "title": "Module:NPCDialogue"
+ },
+ {
+  "file": "Module_NumberFormater.lua",
+  "title": "Module:NumberFormater"
+ },
+ {
+  "file": "Module_Quest.lua",
+  "title": "Module:Quest"
+ },
+ {
+  "file": "Module_Spelunking.lua",
+  "title": "Module:Spelunking"
+ },
+ {
+  "file": "Module_Talent.lua",
+  "title": "Module:Talent"
+ },
+ {
+  "file": "Module_TalentTab.lua",
+  "title": "Module:TalentTab"
+ },
+ {
+  "file": "Module_Tome.lua",
+  "title": "Module:Tome"
+ },
+ {
+  "file": "Template_ArcadeShop.wiki",
+  "title": "Template:ArcadeShop"
+ },
+ {
+  "file": "Template_ArcadeShopStore.wiki",
+  "title": "Template:ArcadeShopStore"
+ },
+ {
+  "file": "Template_ArcadeShopTable.wiki",
+  "title": "Template:ArcadeShopTable"
+ },
+ {
+  "file": "Template_Autolink.wiki",
+  "title": "Template:Autolink"
+ },
+ {
+  "file": "Template_AutolinkTerm.wiki",
+  "title": "Template:AutolinkTerm"
+ },
+ {
+  "file": "Template_CardDataStore.wiki",
+  "title": "Template:CardDataStore"
+ },
+ {
+  "file": "Template_CompanionNote.wiki",
+  "title": "Template:CompanionNote"
+ },
+ {
+  "file": "Template_CompanionStore.wiki",
+  "title": "Template:CompanionStore"
+ },
+ {
+  "file": "Template_CompanionTable.wiki",
+  "title": "Template:CompanionTable"
+ },
+ {
+  "file": "Template_CompanionTable_image.wiki",
+  "title": "Template:CompanionTable/image"
+ },
+ {
+  "file": "Template_CompanionTable_row.wiki",
+  "title": "Template:CompanionTable/row"
+ },
+ {
+  "file": "Template_DialogueStore.wiki",
+  "title": "Template:DialogueStore"
+ },
+ {
+  "file": "Template_FishingToolkitStore.wiki",
+  "title": "Template:FishingToolkitStore"
+ },
+ {
+  "file": "Template_GemShopNote.wiki",
+  "title": "Template:GemShopNote"
+ },
+ {
+  "file": "Template_GemShopStore.wiki",
+  "title": "Template:GemShopStore"
+ },
+ {
+  "file": "Template_GemShopTable.wiki",
+  "title": "Template:GemShopTable"
+ },
+ {
+  "file": "Template_GemShopTable_image.wiki",
+  "title": "Template:GemShopTable/image"
+ },
+ {
+  "file": "Template_GemShopTable_row.wiki",
+  "title": "Template:GemShopTable/row"
+ },
+ {
+  "file": "Template_GoldenFoodStore.wiki",
+  "title": "Template:GoldenFoodStore"
+ },
+ {
+  "file": "Template_ItemDataStore.wiki",
+  "title": "Template:ItemDataStore"
+ },
+ {
+  "file": "Template_ItemDropHead.wiki",
+  "title": "Template:ItemDropHead"
+ },
+ {
+  "file": "Template_ItemDropRow.wiki",
+  "title": "Template:ItemDropRow"
+ },
+ {
+  "file": "Template_ItemGoldenFoodBonus.wiki",
+  "title": "Template:ItemGoldenFoodBonus"
+ },
+ {
+  "file": "Template_ItemInfobox.wiki",
+  "title": "Template:ItemInfobox"
+ },
+ {
+  "file": "Template_ItemInfoboxLayout.wiki",
+  "title": "Template:ItemInfoboxLayout"
+ },
+ {
+  "file": "Template_ItemRecipe.wiki",
+  "title": "Template:ItemRecipe"
+ },
+ {
+  "file": "Template_ItemRecipeRow.wiki",
+  "title": "Template:ItemRecipeRow"
+ },
+ {
+  "file": "Template_ItemRecipeStepStore.wiki",
+  "title": "Template:ItemRecipeStepStore"
+ },
+ {
+  "file": "Template_ItemRecipeStore.wiki",
+  "title": "Template:ItemRecipeStore"
+ },
+ {
+  "file": "Template_ItemRecipeTabs.wiki",
+  "title": "Template:ItemRecipeTabs"
+ },
+ {
+  "file": "Template_ItemRecipeTotalRow.wiki",
+  "title": "Template:ItemRecipeTotalRow"
+ },
+ {
+  "file": "Template_ItemSections.wiki",
+  "title": "Template:ItemSections"
+ },
+ {
+  "file": "Template_ItemSetStore.wiki",
+  "title": "Template:ItemSetStore"
+ },
+ {
+  "file": "Template_ItemSourceStore.wiki",
+  "title": "Template:ItemSourceStore"
+ },
+ {
+  "file": "Template_ItemSources.wiki",
+  "title": "Template:ItemSources"
+ },
+ {
+  "file": "Template_ItemStampBonus.wiki",
+  "title": "Template:ItemStampBonus"
+ },
+ {
+  "file": "Template_ItemStatueBonus.wiki",
+  "title": "Template:ItemStatueBonus"
+ },
+ {
+  "file": "Template_ItemTrapRow.wiki",
+  "title": "Template:ItemTrapRow"
+ },
+ {
+  "file": "Template_ItemUsedIn.wiki",
+  "title": "Template:ItemUsedIn"
+ },
+ {
+  "file": "Template_ItemUsedInRow.wiki",
+  "title": "Template:ItemUsedInRow"
+ },
+ {
+  "file": "Template_ItemUsesStore.wiki",
+  "title": "Template:ItemUsesStore"
+ },
+ {
+  "file": "Template_NPCDialogueTable.wiki",
+  "title": "Template:NPCDialogueTable"
+ },
+ {
+  "file": "Template_NPCDialogueTable_Row.wiki",
+  "title": "Template:NPCDialogueTable/Row"
+ },
+ {
+  "file": "Template_NPCInfobox.wiki",
+  "title": "Template:NPCInfobox"
+ },
+ {
+  "file": "Template_NPCInfobox_Box.wiki",
+  "title": "Template:NPCInfobox/Box"
+ },
+ {
+  "file": "Template_NPCNote.wiki",
+  "title": "Template:NPCNote"
+ },
+ {
+  "file": "Template_NPCNotes_Row.wiki",
+  "title": "Template:NPCNotes/Row"
+ },
+ {
+  "file": "Template_NPCQuestTable.wiki",
+  "title": "Template:NPCQuestTable"
+ },
+ {
+  "file": "Template_NPCQuestTable_Row.wiki",
+  "title": "Template:NPCQuestTable/Row"
+ },
+ {
+  "file": "Template_NPCStore.wiki",
+  "title": "Template:NPCStore"
+ },
+ {
+  "file": "Template_QuestNote.wiki",
+  "title": "Template:QuestNote"
+ },
+ {
+  "file": "Template_QuestStore.wiki",
+  "title": "Template:QuestStore"
+ },
+ {
+  "file": "Template_SlabGrid_Cell.wiki",
+  "title": "Template:SlabGrid/Cell"
+ },
+ {
+  "file": "Template_SpelunkingAmberStore.wiki",
+  "title": "Template:SpelunkingAmberStore"
+ },
+ {
+  "file": "Template_SpelunkingAmberTable.wiki",
+  "title": "Template:SpelunkingAmberTable"
+ },
+ {
+  "file": "Template_SpelunkingBossTable.wiki",
+  "title": "Template:SpelunkingBossTable"
+ },
+ {
+  "file": "Template_SpelunkingBossTable_Row.wiki",
+  "title": "Template:SpelunkingBossTable/Row"
+ },
+ {
+  "file": "Template_SpelunkingChapterStore.wiki",
+  "title": "Template:SpelunkingChapterStore"
+ },
+ {
+  "file": "Template_SpelunkingChapterTable.wiki",
+  "title": "Template:SpelunkingChapterTable"
+ },
+ {
+  "file": "Template_SpelunkingElixirStore.wiki",
+  "title": "Template:SpelunkingElixirStore"
+ },
+ {
+  "file": "Template_SpelunkingElixirTable.wiki",
+  "title": "Template:SpelunkingElixirTable"
+ },
+ {
+  "file": "Template_SpelunkingHaulStore.wiki",
+  "title": "Template:SpelunkingHaulStore"
+ },
+ {
+  "file": "Template_SpelunkingHaulTable.wiki",
+  "title": "Template:SpelunkingHaulTable"
+ },
+ {
+  "file": "Template_SpelunkingHaulTable_Row.wiki",
+  "title": "Template:SpelunkingHaulTable/Row"
+ },
+ {
+  "file": "Template_SpelunkingNote.wiki",
+  "title": "Template:SpelunkingNote"
+ },
+ {
+  "file": "Template_SpelunkingPOW.wiki",
+  "title": "Template:SpelunkingPOW"
+ },
+ {
+  "file": "Template_SpelunkingShopStore.wiki",
+  "title": "Template:SpelunkingShopStore"
+ },
+ {
+  "file": "Template_SpelunkingShopTable.wiki",
+  "title": "Template:SpelunkingShopTable"
+ },
+ {
+  "file": "Template_SpelunkingShopTable_Row.wiki",
+  "title": "Template:SpelunkingShopTable/Row"
+ },
+ {
+  "file": "Template_SpelunkingStore.wiki",
+  "title": "Template:SpelunkingStore"
+ },
+ {
+  "file": "Template_SpelunkingTable.wiki",
+  "title": "Template:SpelunkingTable"
+ },
+ {
+  "file": "Template_SpelunkingTable_Row.wiki",
+  "title": "Template:SpelunkingTable/Row"
+ },
+ {
+  "file": "Template_SpelunkingTunnelStore.wiki",
+  "title": "Template:SpelunkingTunnelStore"
+ },
+ {
+  "file": "Template_StampDataStore.wiki",
+  "title": "Template:StampDataStore"
+ },
+ {
+  "file": "Template_StatueDataStore.wiki",
+  "title": "Template:StatueDataStore"
+ },
+ {
+  "file": "Template_TalentFromStore.wiki",
+  "title": "Template:TalentFromStore"
+ },
+ {
+  "file": "Template_TalentFromStore_row.wiki",
+  "title": "Template:TalentFromStore/row"
+ },
+ {
+  "file": "Template_TalentNote.wiki",
+  "title": "Template:TalentNote"
+ },
+ {
+  "file": "Template_TalentStore.wiki",
+  "title": "Template:TalentStore"
+ },
+ {
+  "file": "Template_TalentTabStore.wiki",
+  "title": "Template:TalentTabStore"
+ },
+ {
+  "file": "Template_TalentTable.wiki",
+  "title": "Template:TalentTable"
+ },
+ {
+  "file": "Template_TalentTable_icon.wiki",
+  "title": "Template:TalentTable/icon"
+ },
+ {
+  "file": "Template_TalentTable_row.wiki",
+  "title": "Template:TalentTable/row"
+ },
+ {
+  "file": "Template_TomeNote.wiki",
+  "title": "Template:TomeNote"
+ },
+ {
+  "file": "Template_TomeStore.wiki",
+  "title": "Template:TomeStore"
+ },
+ {
+  "file": "Template_TomeTable.wiki",
+  "title": "Template:TomeTable"
+ },
+ {
+  "file": "Template_TomeTable_row.wiki",
+  "title": "Template:TomeTable/row"
+ },
+ {
+  "file": "Template_TrapBoxTierStore.wiki",
+  "title": "Template:TrapBoxTierStore"
+ }
 ]

@@ -1,0 +1,22 @@
+<noinclude>
+One line of a crafting tree, indented to its depth. Drawn by
+[[Template:ItemRecipe]], once per step.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || Left padding in pixels, before the half-and-five it is turned into: <code>(n/2)+5</code>. The top level is <code>3</code> and each level below it is worth 40.
+|-
+| <code>2</code> || The item, by the name a reader knows. Nothing is drawn without it.
+|-
+| <code>3</code> || How many.
+|}
+
+=== Usage ===
+<pre>{{ItemRecipeRow|3|Copper Bar|5}}
+{{ItemRecipeRow|40|Copper Ore|10}}</pre>
+</noinclude><includeonly>
+{{#if:{{{2|}}}|{{!}}-
+{{!}}style="padding-left:{{#expr:({{{1|3}}}/2)+5}}px"{{!}}{{ItemDisplay|{{{2}}}}}
+{{!}}{{Numdisplay|{{{3|}}}}}}}</includeonly>

@@ -1,0 +1,20 @@
+<noinclude>
+Draws an item's crafting recipe from '''ItemRecipeSteps'''.
+
+=== Usage ===
+<pre>{{ItemRecipe}}                  on an item page
+{{ItemRecipe|EquipmentHats3}}   naming the item outright</pre>
+
+It resolves the item as [[Template:ItemInfobox]] does, and draws nothing for an
+item that is not craftable.
+
+=== Two tabs ===
+'''Recipe''' is the tree as the game holds it, indented by depth. '''Totals'''
+is what the raw materials come to: the leaves, a leaf being a step no deeper
+step follows, summed per item and listed shallowest first.
+
+Where one material is a leaf at two depths, the shallower one places it.
+[[Protectors Pride]] needs Distilled Water twice &mdash; 15 for the ring it is
+built from and 35 for the ring itself &mdash; and the 50 belongs with the
+top-level ingredients.
+</noinclude><includeonly>{{#invoke:ItemRecipeTable|render|{{{1|}}}}}</includeonly>

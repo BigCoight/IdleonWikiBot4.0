@@ -42,15 +42,23 @@ from typing import Any
 from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
+from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.item_set_repo import ItemSetRepo
+from idleonwikibot.repos.item.recipe_repo import RecipeRepo
+from idleonwikibot.repos.item.source_repo import SourceRepo
+from idleonwikibot.repos.item.uses_repo import UsesRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
+from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import placeholder_names
+from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.overrides import load, placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 from idleonwikibot.repos.world7.spelunking.amber_repo import AmberRepo
@@ -74,9 +82,6 @@ NOT_FOR_SALE = 9999
 #: things the game holds elsewhere. They resolve in the item data and the name
 #: they resolve to is a placeholder shared across the block.
 PLACEHOLDER_IDS = ("GemP", "GemQ", "Pdaily")
-
-#: The game's word for an item row nobody has written yet. 278 carry it.
-UNWRITTEN = "DONTFILL"
 
 #: What the gem shop writes where a purchase has no limit. Not a count: the
 #: 31 rows carrying it are the card packs, the arcade balls, the obol stacks
@@ -411,8 +416,10 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     ends the SQL string early: `Section='Dailies N' Resets'`. The same reason
     `nameKey` exists, and the same fix.
     """
-    items = source.repo(ItemRepo)
-    named = {key: str(item.display_name) for key, item in items.items()}
+    # Asked of the renderer rather than read off the row: what the wiki calls a
+    # thing is the renderer's answer, and a page taking the repository's instead
+    # would print the game's name beside another page printing the wiki's.
+    named = {key: source.item_name(key) for key, _ in source.repo(ItemRepo).items()}
     rows: list[dict[str, Any]] = []
     order = 0
     for key, one in source.repo(GemShopRepo).items():
@@ -457,12 +464,13 @@ def _item_named(named: dict[str, str], item: str) -> str:
     it.
 
     Returns empty where there is no name, which is a page's cue to fall back to
-    the purchase's own.
+    the purchase's own. The renderer hands back the id where nothing names a
+    row, so that is what "no name" looks like here.
     """
     if item.startswith(PLACEHOLDER_IDS):
         return ""
     name = named.get(item, "")
-    return "" if name == UNWRITTEN else name
+    return "" if name in ("", item) else name
 
 
 def _whole(number: object) -> object:
@@ -1340,6 +1348,494 @@ def arcade_data(source: Source, version: str) -> DataPage:
     )
 
 
+#: The scalar fields an item's kind-specific block can hold, in the order the
+#: declaration lists them. **Only scalars**: Cargo has no nesting, so the seven
+#: blocks that are objects -- `cardData`, `stampData`, `statueData`,
+#: `fishingToolkit`, `goldenFoodData`, `trapBox`, and the set on the item itself
+#: -- become tables of their own rather than forty more mostly-empty columns.
+#:
+#: `dropChance`, `itemId` and `bonus` are absent for the same reason one level
+#: down: each is carried by kinds that have a table, so each belongs to that
+#: table. `bonus` is the one that shows why -- it is on stamps and statues and
+#: nothing else, so a column here would hold two different quantities under one
+#: name.
+ITEM_FIELDS: tuple[str, ...] = (
+    "Type",
+    "typeGen",
+    "kind",
+    "craftCategory",
+    "description",
+    "sellPrice",
+    "itemClass",
+    "level",
+    "levelReqToCraft",
+    "levelReqToEquip",
+    "weaponPower",
+    "defence",
+    "strength",
+    "agility",
+    "wisdom",
+    "luck",
+    "speed",
+    "reach",
+    "upgradeSlotsLeft",
+    "maxCharge",
+    "skill",
+    "skillPower",
+    "family",
+    "rarity",
+    "tier",
+    "order",
+    "misc1",
+    "misc2",
+)
+
+
+def _item_field(field: str, value: Any) -> dict[str, Any]:
+    """One field of an item's row, or nothing where it holds nothing.
+
+    A nested block is skipped here rather than flattened: those are tables of
+    their own. Everything else is written as the kind Cargo declares -- a whole
+    number as a number, and anything else as the text it renders to, because an
+    enum written straight out reaches the page as ``TypeGen.dQuest``.
+    """
+    if value is None or value == "" or isinstance(value, (dict, list)):
+        return {}
+    if isinstance(value, bool):
+        # A false flag is left off, where a zero is kept. They are not the same
+        # fact: a helmet with 0 weapon power *has* weapon power and it is zero,
+        # while a source that is not worked out at runtime simply has nothing to
+        # say about it. 110 of 6,284 source rows are true, so writing the other
+        # 6,174 out costs 80 KB of a 2 MB page to say nothing.
+        return {field: 1} if value else {}
+    if isinstance(value, int):
+        return {field: value}
+    if isinstance(value, float):
+        return {field: _whole(value)}
+    return {field: str(value)}
+
+
+def item_data(source: Source, version: str) -> DataPage:
+    """Every item the game defines, as the spine the other item tables join to.
+
+    **`name` is asked of the renderer, not read off the row.** What the wiki
+    calls a thing is the renderer's answer -- `Goldfish (Dungeon)` for the
+    dungeon copy where the game says `Goldfish` for both -- and a page taking
+    the repository's instead would print the game's name beside another page
+    printing the wiki's.
+
+    **`nameKey` is the title with apostrophes removed**, and it is what a query
+    matches on. 24 item names carry one, and an apostrophe in a Cargo query is
+    not a mismatch but a failure: Cargo strips backslashes before building SQL,
+    so it cannot be escaped and it ends the string. Checked across all 2,461
+    items, no two names share a key.
+
+    **Empty fields are left out of the row.** Every item carries the seven
+    fields its kind shares with every other, and beyond that the blocks differ
+    -- a helmet has fourteen more, a description item one. Writing all of them
+    on every row costs about 290 KB of a 2 MB page limit for nothing, since a
+    missing field and an empty one say the same thing to the module.
+    """
+    items = source.repo(ItemRepo)
+    rows: list[dict[str, Any]] = []
+    for key, one in items.items():
+        name = source.item_name(key)
+        row: dict[str, Any] = {
+            "internalName": key,
+            "name": name,
+            "nameKey": _name_key(name),
+        }
+        if one.slab_order is not None:
+            row["slabOrder"] = int(one.slab_order)
+        held = one.specific.model_dump(by_alias=True) if one.specific else {}
+        for field in ITEM_FIELDS:
+            row.update(_item_field(field, held.get(field)))
+        rows.append(row)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "items": len(rows),
+        },
+        "items": rows,
+    }
+    return DataPage(
+        title="Module:Item/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Item-data.json",
+    )
+
+
+#: What one source row carries, in the order the declaration lists it. `name`
+#: is published as `SourceName`: a query joining this to `ItemData` has both
+#: tables' names in scope, and two columns called `Name` is how the wrong one
+#: gets drawn.
+SOURCE_FIELDS: tuple[str, ...] = (
+    "kind",
+    "reference",
+    "name",
+    "page",
+    "quantity",
+    "chance",
+    "namedBy",
+    "origin",
+    "runtime",
+)
+
+
+def _skill_drops() -> dict[str, tuple[str, str]]:
+    """The game's `afkType` to the wiki's page and label for that skill."""
+    return {
+        str(one["afk_type"]): (str(one["page"]), str(one["label"]))
+        for one in load("skill_drops")["skill"]
+    }
+
+
+def _skilling(source: Source, one: Any) -> tuple[str, str] | None:
+    """The page and label a skilling node's drops link to, or None.
+
+    A node is not a monster and the wiki gives it no page of its own: it links
+    the skill's Drops section and labels it with the skill and the node, so
+    `Copper` is written ``[[Mining#Drops|Mining Copper]]``. That holds even
+    where the node does have a page -- `Copper Vein` exists and the drop tables
+    do not use it.
+
+    **Which skill is the game's answer, not ours.** `MonsterDetails.afkType`
+    says MINING, CHOPPIN, CATCHING, FISHING or SPELUNKING on the 60 nodes and
+    FIGHTING on everything else, so a forge or a bug nest is not swept in by a
+    name that looks like a node's. `overrides/tables/skill_drops.toml` holds
+    only the wiki's half of it.
+    """
+    if one.kind != SourceKind.Drop or not one.reference:
+        return None
+    enemy = source.repo(EnemyRepo).get(one.reference)
+    if enemy is None or enemy.details is None:
+        return None
+    return _skill_drops().get(str(enemy.details.afk_type))
+
+
+def _source_name(source: Source, one: Any) -> str:
+    """A drop's source as the wiki spells it, and every other kind unchanged.
+
+    `SourceRepo` stores what the game calls a monster, which is right for the
+    repository and wrong on a page: the game says ``Bronze Chest(W1)`` where
+    the wiki has always written ``Dewdrop Bronze Chest``, naming the colosseum
+    rather than the world. Applying the wiki's own naming is the renderer's
+    job and this is the renderer, so it happens on the way out and the
+    repository keeps saying what the game says.
+
+    **Only a drop is renamed.** Its `reference` is a monster and
+    `Source.enemy_name` knows what to do with one. A quest's reference is an
+    NPC and its name is the quest; a vendor's is a map index and its name is
+    the town. Neither is a monster and neither would survive the lookup.
+
+    **An id is never published as a name.** `enemy_name` answers with the
+    internal id where nothing spells one out, which is the right answer to
+    `what is this` and the wrong one to print on a page -- `GrasslandsBoss` on
+    46 rows reads as a typo rather than as the gap it is. Where that is all the
+    resolver has, the name stays empty and `NamedBy` goes on saying so.
+
+    **A name the repository never found is filled where the resolver has one.**
+    103 drop rows arrive unnamed and the resolver names 28 of them -- the
+    fishing spots, which the drop tables reference but do not spell out. Those
+    are a real name from the game, not a guess, and leaving them empty would
+    hide a source the bot can see.
+    """
+    was = (one.name or "").strip()
+    if one.kind != SourceKind.Drop or not one.reference:
+        return was
+    # `resolved` is the question, `enemy_name` is the answer. Asking whether
+    # the name came back equal to the id would blank the mining nodes, whose
+    # name is their id: `Copper` names the vein on 15 rows and is not a
+    # fallback. `resolved` says None where nothing names one, which is the
+    # thing actually being asked.
+    known = source.repo(DisplayNameRepo).resolved(NameSource.MONSTER, one.reference)
+    if known is None or known.strip().lower() in placeholder_names():
+        return ""
+    found = source.enemy_name(one.reference).strip() or was
+    skill = _skilling(source, one)
+    # `Mining Copper`, not `Copper`: the label the wiki writes beside the
+    # skill's Drops section, and the node alone would read as an ore.
+    return f"{skill[1]} {found}" if skill and found else found
+
+
+def item_source_data(source: Source, version: str) -> DataPage:
+    """Every way the game gives out an item, one row per way.
+
+    6,284 rows over 1,977 items, against the wiki's own cache of 2,041 rendered
+    blobs. **Ours is structured where theirs is a sentence**, so a page can ask
+    for drops above a rate, or every item a vendor sells, which the blob cannot
+    answer at all.
+
+    `ordering` is the source's place in that item's list, published so a page
+    can draw them in the order the bot found them rather than whatever order
+    Cargo hands back.
+
+    `origin` says **which part of the bot claimed this**, and it is the one
+    column here that is not about the game: a row saying `DropTableRepo` is a
+    row whose evidence can be found again. It is what makes a disagreement with
+    the wiki's own tables a question somebody can answer.
+    """
+    rows: list[dict[str, Any]] = []
+    for item, held in source.repo(SourceRepo).items():
+        for at, one in enumerate(held.sources, start=1):
+            said = one.model_dump(by_alias=True)
+            said["name"] = _source_name(source, one)
+            # A skilling node's page, where the item has not already been given
+            # one by hand: `custom_sources.toml` is a person's decision and
+            # outranks a rule.
+            skill = _skilling(source, one)
+            if skill and not said.get("page"):
+                said["page"] = skill[0]
+            row: dict[str, Any] = {"item": item, "ordering": at}
+            for field in SOURCE_FIELDS:
+                row.update(_item_field(field, said.get(field)))
+            rows.append(row)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "items": len(source.repo(SourceRepo).items()),
+            "sources": len(rows),
+        },
+        "sources": rows,
+    }
+    return DataPage(
+        title="Module:ItemSource/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="ItemSource-data.json",
+    )
+
+
+def item_uses_data(source: Source, version: str) -> DataPage:
+    """Everything an item is spent on, one row per use.
+
+    1,813 rows over 613 items. The wiki answers this today with
+    `{{Usedin}}`, **a live compound query run on 1,849 article pages** -- so
+    every reader of every item page pays for it. A table is asked once.
+
+    `repository` is provenance, as `origin` is on the sources: a row saying
+    `RecipeRepo` is a row whose evidence can be found again.
+    """
+    rows: list[dict[str, Any]] = []
+    for item, held in source.repo(UsesRepo).items():
+        for at, one in enumerate(held.uses, start=1):
+            said = one.model_dump(by_alias=True)
+            row: dict[str, Any] = {"item": item, "ordering": at}
+            for field in ("kind", "key", "repository", "quantity"):
+                row.update(_item_field(field, said.get(field)))
+            rows.append(row)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "items": len(source.repo(UsesRepo).items()),
+            "uses": len(rows),
+        },
+        "uses": rows,
+    }
+    return DataPage(
+        title="Module:ItemUses/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="ItemUses-data.json",
+    )
+
+
+def item_recipe_data(source: Source, version: str) -> DataPage:
+    """Every anvil recipe: its header, and the tree of what it takes.
+
+    Two tables from one page. `recipes` is 410 rows, one per craftable item;
+    `steps` is 3,404, one per line of the expanded tree, carrying the `indent`
+    that makes it a tree rather than a list.
+
+    **Neither the totals nor the components are stored, because both are the
+    steps read differently** -- checked on all 410, not assumed. The components
+    are the steps at indent 0, and the totals are the leaf steps summed. Storing
+    either would be a second copy to keep true.
+
+    `levelRequired` is the recipe's own requirement and is **not**
+    `ItemData.LevelReqToCraft`, which comes off the item. They disagree on 267
+    of the 410, so they are two quantities that happen to share a name in the
+    game's files, and giving them one column would merge them.
+    """
+    recipes: list[dict[str, Any]] = []
+    steps: list[dict[str, Any]] = []
+    for item, held in source.repo(RecipeRepo).items():
+        said = held.model_dump(by_alias=True)
+        header: dict[str, Any] = {"item": item}
+        for field, column in (
+            ("levelReqToCraft", "levelRequired"),
+            ("expGiven", "expGiven"),
+            ("craftNumber", "craftNumber"),
+            ("tab", "tab"),
+        ):
+            header.update(_item_field(column, said.get(field)))
+        recipes.append(header)
+        detailed = said.get("detailedRecipe") or {}
+        for at, one in enumerate(detailed.get("steps") or [], start=1):
+            row: dict[str, Any] = {"recipe": item, "ordering": at}
+            for field in ("indent", "item", "quantity"):
+                row.update(_item_field(field, one.get(field)))
+            steps.append(row)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "recipes": len(recipes),
+            "steps": len(steps),
+        },
+        "recipes": recipes,
+        "steps": steps,
+    }
+    return DataPage(
+        title="Module:ItemRecipe/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="ItemRecipe-data.json",
+    )
+
+
+def item_extras_data(source: Source, version: str) -> DataPage:
+    """The kind-specific blocks, which Cargo cannot hold on the item itself.
+
+    Seven tables from one page. Each is an object hanging off an item -- a
+    card's own row, a stamp's curve, a statue's bonus, a fishing toolkit, a
+    golden food, a set membership, a trap box's tiers -- and **Cargo has no
+    nesting**, so an object becomes a table rather than forty more columns on
+    `ItemData` that are empty on nine rows in ten.
+
+    **What duplicates something already published is left out**, checked rather
+    than assumed: a card's `displayName`, a toolkit's `name` and `displayName`
+    and a trap box's `displayName` are all `ItemData.Name`, and a set's `item`
+    is the row's own key. Dropping the trap box's name leaves that block with
+    nothing but its tiers, which is why there is no `TrapBoxes` table.
+
+    **A constant is not a column.** A stamp's material carries
+    ``quantity: -1`` on all 128 and ``kind: Item`` on all 128 -- the real cost
+    is in `materialCostBase` and `materialCostGrowth`, and -1 is the sentinel
+    saying so. Only the material's item is worth publishing.
+    """
+    sets: list[dict[str, Any]] = []
+    cards: list[dict[str, Any]] = []
+    stamps: list[dict[str, Any]] = []
+    statues: list[dict[str, Any]] = []
+    toolkits: list[dict[str, Any]] = []
+    foods: list[dict[str, Any]] = []
+    tiers: list[dict[str, Any]] = []
+
+    for item, one in source.repo(ItemRepo).items():
+        said = one.model_dump(by_alias=True)
+        held = said.get("specific") or {}
+
+        # Every membership, not the item's first: `ItemSetRepo` is keyed by set
+        # and item together because two items are in more than one set, and the
+        # row on `Item` carries only the first of them.
+        for joined in source.repo(ItemSetRepo).for_item(item):
+            membership = joined.model_dump(by_alias=True)
+            row: dict[str, Any] = {"item": item}
+            for field in ("setName", "slot", "members", "bonus", "effect"):
+                row.update(_item_field(field, membership.get(field)))
+            sets.append(row)
+
+        card = held.get("cardData")
+        if isinstance(card, dict):
+            row = {"item": item}
+            row.update(_item_field("cardId", card.get("id")))
+            for field in ("monster", "tierRequirement", "effect", "bonus",
+                          "category", "order"):
+                row.update(_item_field(field, card.get(field)))
+            row.update(_item_field("dropChance", held.get("dropChance")))
+            cards.append(row)
+
+        stamp = held.get("stampData")
+        if isinstance(stamp, dict):
+            row = {"item": item}
+            row.update(_item_field("itemId", held.get("itemId")))
+            # The item's own `bonus` is the sentence a reader sees -- "+{ Base
+            # Damage" -- and the block's `effect` is the game's code for it,
+            # "BaseDmg". Two different things, so two columns.
+            row.update(_item_field("effectText", held.get("bonus")))
+            row.update(_item_field("effectCode", stamp.get("effect")))
+            scaling = stamp.get("scaling") or {}
+            for field, column in (("func", "scalingFunc"), ("x1", "scalingX1"),
+                                  ("x2", "scalingX2")):
+                row.update(_item_field(column, scaling.get(field)))
+            material = stamp.get("material") or {}
+            row.update(_item_field("materialItem", material.get("item")))
+            for field in ("materialCostBase", "materialCostGrowth",
+                          "coinCostBase", "coinCostGrowth", "upgradeInterval",
+                          "materialTextOffset", "overlevelSkill", "upgradeText"):
+                row.update(_item_field(field, stamp.get(field)))
+            stamps.append(row)
+
+        statue = held.get("statueData")
+        if isinstance(statue, dict):
+            row = {"item": item}
+            row.update(_item_field("statueName", statue.get("name")))
+            for field, column in (("effect", "effect"),
+                                  ("bonus", "bonusPerLevel"), ("dk", "dk")):
+                row.update(_item_field(column, statue.get(field)))
+            statues.append(row)
+
+        toolkit = held.get("fishingToolkit")
+        if isinstance(toolkit, dict):
+            row = {"item": item}
+            for field in ("fishingExp", "fishingPower", "fishingSpeed",
+                          "depth1", "depth2", "depth3", "depth4"):
+                row.update(_item_field(field, toolkit.get(field)))
+            toolkits.append(row)
+
+        food = held.get("goldenFoodData")
+        if isinstance(food, dict):
+            row = {"item": item}
+            for field in ("effect", "amount"):
+                row.update(_item_field(field, food.get(field)))
+            foods.append(row)
+
+        box = held.get("trapBox")
+        if isinstance(box, dict):
+            for at, tier in enumerate(box.get("times") or [], start=1):
+                row = {"item": item, "ordering": at}
+                for field in ("time", "qtyX", "expX", "shinyX"):
+                    row.update(_item_field(field, tier.get(field)))
+                tiers.append(row)
+
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "sets": len(sets),
+            "cards": len(cards),
+            "stamps": len(stamps),
+            "statues": len(statues),
+            "toolkits": len(toolkits),
+            "goldenFoods": len(foods),
+            "trapBoxTiers": len(tiers),
+        },
+        "sets": sets,
+        "cards": cards,
+        "stamps": stamps,
+        "statues": statues,
+        "toolkits": toolkits,
+        "goldenFoods": foods,
+        "trapBoxTiers": tiers,
+    }
+    return DataPage(
+        title="Module:ItemExtras/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="ItemExtras-data.json",
+    )
+
+
 def pages(source: Source, version: str) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -1359,4 +1855,9 @@ def pages(source: Source, version: str) -> list[DataPage]:
         quest_data(source, version),
         npc_data(source, version),
         dialogue_data(source, version),
+        item_data(source, version),
+        item_source_data(source, version),
+        item_uses_data(source, version),
+        item_recipe_data(source, version),
+        item_extras_data(source, version),
     ]

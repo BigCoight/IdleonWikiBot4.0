@@ -1,73 +1,119 @@
-"""Which set each equipment item belongs to."""
+"""The game's equipment sets, and which items are in them."""
 
 from __future__ import annotations
 
-from collections import Counter
+import re
+from typing import Any
 
 from idleonwikibot.models.item.item_set import ItemSet
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 from idleonwikibot.repos.names import NameSource
 
-#: How many items must share a first word before it is a set rather than a
-#: coincidence. At three, ordinary adjectives start winning.
-MINIMUM_MEMBERS = 4
+#: The section lists a set's members in three groups, in this order, and writes
+#: ``none`` where a set has none of that kind. Amarok is four pieces of armour
+#: and nothing else; Kattlekruk has armour and weapons but no tools.
+SLOTS = ("Armour", "Tool", "Weapon")
 
-#: First words that are never a set. `The` clears the threshold easily -- 19
-#: items begin with it on 1.20a -- and "the The set" is exactly the invented
-#: label to refuse -- a set nobody named, named anyway. English, not game data,
-#: which is why it is here and not in an override.
-NOT_A_SET = frozenset({"the", "a", "an"})
+#: What the game writes where a group is empty. Not an item id.
+EMPTY = "none"
+
+#: The set's own row, after the three groups. Only three of its five entries
+#: are published: the bonus and the two spellings of the effect, which say the
+#: same words and differ only in where they break the line.
+DETAIL = 3
+BONUS = 2
+EFFECT = 4
+
+#: The first of the detail row's five entries, which is **not published and not
+#: understood**. It is non-zero exactly when a set has tools -- 19 of 19 -- but
+#: runs 1 to 6 rather than being a flag, so it is a tier or a world and this
+#: cannot tell which. The second entry is plainly whether the set has weapons,
+#: checked on all 19, and is not published either: the groups say it.
+UNREAD = 0
 
 
 class ItemSetRepo(Repository[ItemSet]):
-    """Equipment items grouped by the first word of their display name.
+    """Every membership of the game's 19 equipment sets: 192 rows over 189 items.
 
-    No section: this is derived from `SpecificItemRepo`, which already carries
-    every item's shipped name and knows which of them are equipment. The
-    attribute is `specific`, not `items` -- that name is a `Repository` method,
-    and shadowing it breaks at export time rather than here.
+    **Read from `EquipmentSets`, which is the game's own table.** What stood here
+    before grouped items by the first word of their display name, four sharing
+    one being taken for a set -- and the model beside it said so, reasoning that
+    the wiki showed a looser grouping than the game's. It does not: the wiki's
+    19 sets and its hand-written list of set effects are a transcription of this
+    section, and the grouping invented `Green`, `Wooden` and 30 more that the
+    game has never had.
 
-    The grouping is inference, and the threshold is the whole of what makes it
-    safe -- so the count that cleared it is kept on the row. A reader can see
-    that `Amarok` was 6 items and judge it; a bare set name would hide that.
+    **Keyed by set and item together.** Two items are in more than one set, so
+    the item alone cannot address a row.
     """
 
-    sections = ()
+    sections = ("EquipmentSets",)
     category = "Item"
-    #: Keyed by item internal names, all 420 of them, and it carries no
-    #: `display_name` for `names_from` to fill in.
+    #: The keys are pairs rather than item ids, so `names_from` has nothing to
+    #: resolve; `ItemSet.display_name` is filled from the item where a caller
+    #: wants it.
     keys_are = NameSource.ITEM
 
-    specific: SpecificItemRepo
-
     def build(self) -> None:
-        first_words = {}
-        for item in self.specific.as_list:
-            name = str(getattr(item, "display_name", "") or "")
-            if not name or not self._is_equipment(item):
+        for raw, groups in self.section().items():
+            name = self._set_name(str(raw))
+            if len(groups) <= DETAIL:
+                self.version.problem(
+                    f"EquipmentSets[{raw!r}] has {len(groups)} group(s); "
+                    f"expected three of members and one of detail"
+                )
                 continue
-            first_words[str(item.internal_name)] = name.split(" ")[0]
-
-        counts = Counter(first_words.values())
-        for internal_name, word in first_words.items():
-            if counts[word] < MINIMUM_MEMBERS or word.lower() in NOT_A_SET:
-                continue
-            self.add(
-                internal_name,
-                ItemSet(item=internal_name, set_name=word, members=counts[word]),
+            detail = groups[DETAIL]
+            members = sum(
+                1
+                for group in groups[:DETAIL]
+                for one in group
+                if str(one) != EMPTY
             )
+            for slot, group in zip(SLOTS, groups[:DETAIL], strict=True):
+                for one in group:
+                    item = str(one)
+                    if item == EMPTY:
+                        continue
+                    self.add(
+                        f"{name}:{item}",
+                        ItemSet(
+                            key=f"{name}:{item}",
+                            item=item,
+                            set_name=name,
+                            slot=slot,
+                            members=members,
+                            bonus=self._number(detail, BONUS),
+                            effect=self._said(detail, EFFECT),
+                        ),
+                    )
 
-    def _is_equipment(self, item: object) -> bool:
-        """Whether the item is something worn.
+    def for_item(self, internal_name: str) -> list[ItemSet]:
+        """Every set the item is in, in the order the section lists them."""
+        return [one for _key, one in self.items() if one.item == internal_name]
 
-        Asked of the item's own model rather than of its `typeGen` string: the
-        20 subtypes are what decide this, and `SpecificItemRepo` has already
-        classified every row.
+    @staticmethod
+    def _set_name(raw: str) -> str:
+        """``COPPER_SET`` as the wiki writes it, ``Copper``."""
+        return raw.removesuffix("_SET").title()
+
+    def _number(self, detail: list[Any], at: int) -> float:
+        if at >= len(detail):
+            return 0
+        try:
+            return float(str(detail[at]))
+        except ValueError:
+            self.version.problem(f"EquipmentSets detail[{at}] is {detail[at]!r}")
+            return 0
+
+    @staticmethod
+    def _said(detail: list[Any], at: int) -> str:
+        """The effect as a sentence, with the game's own marks left in.
+
+        The section writes it twice, breaking the line in two different places
+        for two different widths. Both say the same words -- checked on all 19 --
+        so the breaks and the underscores come out and either will do.
         """
-        return type(item).__name__ in {
-            "ArmourItem",
-            "WeaponItem",
-            "ToolItem",
-            "ObolItem",
-        }
+        if at >= len(detail):
+            return ""
+        return re.sub(r"\s+", " ", str(detail[at]).replace("|", " ").replace("_", " ")).strip()

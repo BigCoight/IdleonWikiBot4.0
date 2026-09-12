@@ -1,0 +1,35 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemExtras/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''StatueData''' table.
+}}
+
+Declares and fills the '''StatueData''' Cargo table — one row per statue. [[Data:ItemExtras]] calls it once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration: [[Special:RecreateCargoData/StatueDataStore]].
+
+=== About this table ===
+32 statues. <code>StatueName</code> is the statue's short name -- ''Power'' -- where <code>ItemData.Name</code> is the item's, ''Power Statue''.
+
+<code>BonusPerLevel</code> is a '''number''', and the item's own <code>bonus</code> field is a '''sentence'''. They share a name in the game's files and mean different things, so only the number is here.
+
+<code>Item</code> is the item's internal name, which is what [[Template:ItemDataStore|ItemData]] is keyed by, so the two join on it.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=StatueData
+ |Item=String
+ |StatueName=String
+ |Effect=String
+ |BonusPerLevel=Float
+ |Dk=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=StatueData
+ |Item={{{item|}}}
+ |StatueName={{{statueName|}}}
+ |Effect={{{effect|}}}
+ |BonusPerLevel={{{bonusPerLevel|}}}
+ |Dk={{{dk|}}}
+}}</includeonly>

@@ -36,16 +36,16 @@ class CardItem(BaseItem):
     def from_definition(
         cls,
         definition: ItemDefinition,
-        display_name: str = "",
         card: Card | None = None,
         drop_chance: float | None = None,
     ) -> Self:
+        # No `display_name` argument: a card's name is `DisplayNameRepo`'s
+        # answer and is filled in as the row is recorded, like every other
+        # item's. This took one because the item table calls all 278 cards
+        # `DONTFILL` and the repository had to reach past it here.
         base = BaseItem.from_definition(definition)
         return cls(
-            **{
-                **base.model_dump(),
-                "display_name": display_name or base.display_name,
-            },
+            **base.model_dump(),
             card_data=card,
             drop_chance=drop_chance,
         )

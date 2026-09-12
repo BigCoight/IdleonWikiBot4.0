@@ -27,7 +27,7 @@ from idleonwikibot.models.item.specific.tool_item import ToolItem
 from idleonwikibot.models.item.specific.trap_box_item import TrapBoxItem
 from idleonwikibot.models.item.specific.weapon_item import WeaponItem
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.card.card_repo import UNNAMED_CARD, CardRepo
+from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.dungeons.keychain_bonus_repo import KeychainBonusRepo
 from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
@@ -123,11 +123,12 @@ class SpecificItemRepo(Repository[BaseItem]):
 
     section_prefix = ITEM_SECTION_PREFIX
     category = "Item"
-    #: Keyed by item internal names. `names_from` is deliberately unset -- it would
-    #: overwrite the 280 display names this repository is the answer for -- so the
-    #: namespace is declared on its own, for the renderers that draw a row as the
-    #: thing it names.
-    keys_are = NameSource.ITEM
+    #: Keyed by item internal names, and named by `DisplayNameRepo` like every
+    #: other repository. This was unset while the item table was the name source,
+    #: because that table calls all 278 cards `DONTFILL` and setting it would
+    #: have replaced the real names this repository had resolved itself. The
+    #: resolver holds those names now, so the two cannot disagree.
+    names_from = NameSource.ITEM
     ts_keyed = True
 
     details: ItemDetailRepo
@@ -262,18 +263,17 @@ class SpecificItemRepo(Repository[BaseItem]):
         return FishingToolkitItem.from_definition(definition, toolkit=toolkit)
 
     def _card(self, definition: ItemDefinition) -> BaseItem:
-        """A card, named by the repository that owns the naming rule.
+        """A card, with the card's own row and its drop chance attached.
 
-        The rule -- crystals, the ore collision, the two Ghosts -- lives in
-        `CardRepo` and not here, because `AssetRepo` reaches a card through its
-        artwork and needs the same answer.
+        **Not its name.** The naming rule -- crystals, the ore collision, the
+        two Ghosts -- lives in `CardRepo`, and `DisplayNameRepo` is what asks it,
+        so every repository gets that answer rather than only this one.
         """
         internal_name = definition.detail.internal_name
         card = self.cards.get(internal_name.removeprefix("Cards"))
         chance = self.drop_chances.get(internal_name)
         return CardItem.from_definition(
             definition,
-            display_name=UNNAMED_CARD if card is None else card.display_name,
             card=card,
             drop_chance=None if chance is None else chance.drop_chance,
         )

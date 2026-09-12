@@ -1,0 +1,29 @@
+<noinclude>
+Draws what an item is spent on, from '''ItemUses''', '''StampData''' and the
+editors' '''UsedinExtraData'''.
+
+=== Usage ===
+<pre>{{ItemUsedIn}}                  on an item page
+{{ItemUsedIn|EquipmentHats3}}   naming the item outright</pre>
+
+It resolves the item as [[Template:ItemInfobox]] does, and draws nothing for an
+item nothing spends.
+
+=== Rows ===
+Smithing first, then stamps, then everything the editors wrote down, then
+quests. A quest row shows the NPC's idle animation and links the quest's section
+of their page.
+
+Where a written row and a read one describe the same thing, the written one
+supplies the icon, the link and the tooltip.
+
+=== <code>&infin;</code> in the Quantity column ===
+The cost grows with the level, so there is no single number: a bubble, the Post
+Office, refining, the salt lick, a prayer and a stamp's material. The game's
+base cost is still in <code>ItemUses.Quantity</code>.
+
+=== It links a name only where the name is a page ===
+Crafting and refining link the item they make, construction its building, and a
+quest the NPC that gives it. Bubbles, vials, the Post Office, the jeweller and
+the chip bench are not linked.
+</noinclude><includeonly>{{#invoke:ItemUsedIn|render|{{{1|}}}}}</includeonly>

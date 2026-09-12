@@ -36,3 +36,5 @@ class UseKind(StrEnum):
     SaltLick = "SaltLick"
     #: Spent levelling a town building.
     Building = "Building"
+    #: The soul a prayer is bought with.
+    Prayer = "Prayer"

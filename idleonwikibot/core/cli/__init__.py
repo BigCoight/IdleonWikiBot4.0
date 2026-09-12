@@ -78,6 +78,7 @@ from idleonwikibot.core.cli import (
     wiki,
     wiki_data,
     wiki_edit_once,
+    wiki_item_migrate,
     wiki_pages,
     wiki_prose,
 )
@@ -95,6 +96,7 @@ COMMAND_MODULES = (
     wiki_data,
     wiki_pages,
     wiki_edit_once,
+    wiki_item_migrate,
     logic,
     sections,
     new_repo,

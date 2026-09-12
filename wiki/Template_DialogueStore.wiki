@@ -18,11 +18,9 @@ NPCDialogue table — a declaration alone does not build the table. That wiki's
 [[Special:RecreateCargoData/DialogueStore]] directly.
 
 === Quest is a title, not a link to a quest ===
-348 of the 1,550 lines carry a quest's title, because that is the line offering
-it. '''A title does not make a line a quest''': two lines carry one without
-being quests at all — Scripticus's <code>Git Gud</code> and Desert Davey's
-task-board introduction. That is why this table is not joined to the quest
-table and the title is stored as text.
+A line offering a quest carries its title. '''A title does not make a line a
+quest''': some lines carry one without being quests at all, which is why this
+table is not joined to the quest table and the title is stored as text.
 
 ### Cargo Declare ###
 {{#cargo_declare:_table=NPCDialogue

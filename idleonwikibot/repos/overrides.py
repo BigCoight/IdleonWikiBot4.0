@@ -85,6 +85,7 @@ FOLDER_OF: dict[str, str] = {
     "randolist": "tables",
     "randolisto2": "tables",
     "sailing_islands": "tables",
+    "skill_drops": "tables",
     "readouts": "tables",
     "spelunking_amber": "tables",
     "spelunking_chapters": "tables",
@@ -1140,9 +1141,19 @@ def obol_families() -> dict[str, str]:
 
 
 @lru_cache(maxsize=1)
-def name_conflicts() -> dict[str, str]:
-    """Display name -> the disambiguated name the wiki uses instead."""
-    return {str(k): str(v) for k, v in load("item_tables")["name_conflicts"].items()}
+def wiki_names() -> dict[str, str]:
+    """`namespace:id` -> what the wiki calls it, where that differs.
+
+    **Read by the renderer, never by a repository.** `DisplayNameRepo` holds
+    what the game calls a thing and the exported data keeps saying that; a wiki
+    has one page per title and the game ships the same name twice, so the
+    disambiguation happens on the way out.
+
+    Keyed by namespace and id together, the way the resolver keys a row: 52 ids
+    are in both the item and monster tables, and keying by the name instead
+    renames every thing that shares it rather than the one that needs it.
+    """
+    return {str(k): str(v) for k, v in load("item_tables")["wiki_names"].items()}
 
 
 @lru_cache(maxsize=1)

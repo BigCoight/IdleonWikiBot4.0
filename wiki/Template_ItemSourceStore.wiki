@@ -1,0 +1,79 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemSource/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemSourceData''' table.
+}}
+
+Declares and fills the '''ItemSourceData''' Cargo table &mdash; every way the
+game gives out an item, one row per way. The
+[[Data:ItemSource 1|Data:ItemSource]] pages call it once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one. An editor adding a source
+the game's files do not carry wants
+[[Template:Sources/datarow|<nowiki>{{Sources/datarow}}</nowiki>]], a separate
+table.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/ItemSourceStore]].
+
+=== One row per source, not one per item ===
+The wiki's own <code>ItemSources</code> table holds one rendered sentence per
+item, which can be printed and nothing else. A row here can be queried: every
+drop above a rate, every item a given vendor sells, every source of a kind.
+
+<code>Item</code> is the item's internal name, which is what
+[[Template:ItemDataStore|ItemData]] is keyed by, so the two join on it.
+
+<code>Ordering</code> is the source's place in that item's list, from 1. Cargo
+returns rows in no particular order, so a page wanting the bot's order asks for
+it.
+
+=== SourceName, not Name ===
+A query joining this to '''ItemData''' has both tables in scope, and two columns
+called <code>Name</code> is how the wrong one gets drawn.
+
+=== Origin ===
+Which part of the bot claimed the row &mdash; <code>DropTableRepo</code>,
+<code>NpcRepo</code>, <code>overrides/tables/custom_sources.toml</code>. The one
+column here not about the game.
+
+=== Quantity and Chance are Floats ===
+<code>Chance</code> runs 0 to 1 and is mostly fractional. <code>Quantity</code>
+reaches 9,000,000 and is fractional on a few rows. Cargo's <code>Integer</code>
+is a MySQL <code>INT</code> that fails the insert rather than rounding, taking
+every later row on the page with it.
+
+=== Runtime ===
+Set where the game works the source out while running rather than holding it in
+a table. '''Absent means false''': a flag with nothing to say is left off rather
+than written as 0.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ItemSourceData
+ |Item=String
+ |Ordering=Integer
+ |Kind=String
+ |Reference=String
+ |SourceName=String
+ |Page=String
+ |Quantity=Float
+ |Chance=Float
+ |NamedBy=String
+ |Origin=String
+ |Runtime=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=ItemSourceData
+ |Item={{{item|}}}
+ |Ordering={{{ordering|}}}
+ |Kind={{{kind|}}}
+ |Reference={{{reference|}}}
+ |SourceName={{{name|}}}
+ |Page={{{page|}}}
+ |Quantity={{{quantity|}}}
+ |Chance={{{chance|}}}
+ |NamedBy={{{namedBy|}}}
+ |Origin={{{origin|}}}
+ |Runtime={{{runtime|}}}
+}}</includeonly>

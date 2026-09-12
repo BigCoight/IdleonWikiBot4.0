@@ -33,7 +33,7 @@ from typing import Any, get_type_hints
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.models.base import Model
-from idleonwikibot.repos.names import NameSource, ShippedNames
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.version import Version
 
@@ -242,9 +242,14 @@ class Repository[T: Model](ABC):
                 f"but {type(value).__name__} has no `display_name` field to hold "
                 f"the resolved name."
             )
-        value.display_name = ShippedNames.for_version(self.version).get(  # type: ignore[attr-defined]
-            self.names_from, key
-        )
+        # Imported here rather than at module scope: that repository is built
+        # on this class. Reached through the loader, so a repository that put
+        # itself in its own name source is caught as a cycle rather than
+        # deadlocking -- which is how the one real cycle here was found.
+        from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
+
+        resolver = Loader.for_version(self.version).get(DisplayNameRepo)
+        value.display_name = resolver.resolved(self.names_from, key)  # type: ignore[attr-defined]
 
     @classmethod
     def key_namespace(cls) -> NameSource | None:

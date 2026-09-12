@@ -1,0 +1,58 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:ItemUses/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemUses''' table.
+}}
+
+Declares and fills the '''ItemUses''' Cargo table &mdash; everything an item is
+spent on, one row per use. [[Data:ItemUses]] calls it once per row.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one. An editor recording a use
+the game's files do not carry wants
+[[Template:Usedin/datarow|<nowiki>{{Usedin/datarow}}</nowiki>]], a separate
+table.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/ItemUsesStore]].
+
+=== A table, not a live query ===
+<nowiki>{{Usedin}}</nowiki> is a compound query run on every item page as a
+reader opens it. These rows are worked out once, when the bot publishes.
+
+=== Item and Reference ===
+<code>Item</code> is the item being spent, by internal name, which is what
+[[Template:ItemDataStore|ItemData]] is keyed by.
+
+<code>Reference</code> is what it is spent on, and what that is depends on
+<code>Kind</code>: a recipe's internal name for <code>Recipe</code>, a post
+office box's title for <code>PostOffice</code>, a bubble's id for
+<code>Bubble</code>. It is not always an item, so it is not always something
+<code>ItemData</code> can be joined to.
+
+The kinds: Recipe, Quest, Bubble, PostOffice, Vial, Refinery, Building, Jewel,
+Chip, SaltLick.
+
+=== Quantity is a Float ===
+It reaches 500,000,000. Cargo's <code>Integer</code> is a MySQL
+<code>INT</code> that fails the insert rather than rounding, taking every later
+row on the page with it, so a number that grows with the game is a Float.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ItemUses
+ |Item=String
+ |Ordering=Integer
+ |Kind=String
+ |Reference=String
+ |Repository=String
+ |Quantity=Float
+}}</noinclude><includeonly>{{#cargo_store:_table=ItemUses
+ |Item={{{item|}}}
+ |Ordering={{{ordering|}}}
+ |Kind={{{kind|}}}
+ |Reference={{{key|}}}
+ |Repository={{{repository|}}}
+ |Quantity={{{quantity|}}}
+}}</includeonly>

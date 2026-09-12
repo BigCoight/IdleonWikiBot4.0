@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores rows 801 to 1,600 of the '''ItemData''' Cargo table, from the data [[Module:Item/data.json]] holds. IdleonWikiBot writes that data from the game&apos;s own files.<br/>The storing is split across several pages because MediaWiki&apos;s preprocessor builds the whole expansion in memory, and all 2,461 rows at once exhausts it. The data page is not split: one page is still the truth.<br/>Blanking this page empties its share of the table.
+}}
+
+{{#invoke:Item|store|from=801|to=1600}}

@@ -862,23 +862,23 @@ def test_which_namespace_a_repositorys_rows_are_named_in_is_declared() -> None:
     assert style_for("SourceRepo").names is NameSource.ITEM
     assert style_for("RecipeRepo").names is NameSource.ITEM
     assert style_for("EnemyRepo").names is NameSource.MONSTER
-    # Keyed by item names while resolving its own: `names_from` there would
-    # overwrite the 280 display names it is the answer for, so it declares
-    # `keys_are` instead and the renderer asks `key_namespace()`.
     assert style_for("SpecificItemRepo").names is NameSource.ITEM
+    # Named by itself, not by the resolver, and `key_namespace()` is what the
+    # renderer asks so that both kinds answer.
     assert style_for("ItemDetailRepo").names is NameSource.ITEM
     assert style_for("MapRepo").names is None
 
 
 def test_saying_the_keys_are_items_does_not_resolve_any_name() -> None:
-    # The two questions are separate on purpose. `SpecificItemRepo` is the
-    # answer to take where it and `ItemDetailRepo` disagree on a display name,
-    # and asking it to resolve names would replace all 280 of those with the
-    # other repository's.
-    from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+    # The two questions are separate on purpose, and `ItemDetailRepo` is why
+    # they must stay separate: it is one of the tables `DisplayNameRepo` reads,
+    # so resolving its own rows through the resolver would ask the resolver to
+    # build itself. It says where its keys live and names them from the block it
+    # already parses.
+    from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 
-    assert SpecificItemRepo.names_from is None
-    assert SpecificItemRepo.key_namespace() is NameSource.ITEM
+    assert ItemDetailRepo.names_from is None
+    assert ItemDetailRepo.key_namespace() is NameSource.ITEM
 
 
 def test_a_collapse_note_is_not_written_on_a_page() -> None:

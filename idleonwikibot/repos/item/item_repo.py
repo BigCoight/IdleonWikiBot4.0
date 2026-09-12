@@ -51,7 +51,12 @@ class ItemRepo(Repository[Item]):
     def build(self) -> None:
         for name, _ in self.details.items():
             found = self.sources.get(name)
-            in_set = self.sets.get(name)
+            # `ItemSetRepo` is keyed by set and item together, because two
+            # items are in more than one set. The item carries the first, which
+            # is the only one for 187 of the 189 in a set at all; a page wanting
+            # every membership queries the table.
+            memberships = self.sets.for_item(name)
+            in_set = memberships[0] if memberships else None
             place = self.slab.get(name)
             self.add(
                 name,

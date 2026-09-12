@@ -1,0 +1,39 @@
+<noinclude>
+Draws an item's infobox from the Cargo tables IdleonWikiBot writes.
+
+=== Usage ===
+<pre>{{ItemInfobox}}                  on an item page
+{{ItemInfobox|EquipmentHats7}}   naming the item outright</pre>
+
+No item page needs the argument. Where a title is shared, the item in the Slab
+is the one drawn, and an item page's item is always the Slab one. Pass the
+internal name on a page whose title is not an item's, or where no candidate is
+in the Slab.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The item's internal name. Only needed where the page's title is not an item's, or where no candidate is in the Slab.
+|-
+| <code>notes</code> || Wikitext to place under the box. Whatever the page's editor wrote; the bot never fills it.
+|}
+
+=== What it draws ===
+One of four shapes, chosen by the data rather than by the item's type: a card, a
+stamp, a fishing toolkit, or an ordinary item. Every shape ends with the sell
+price, the type and the source.
+
+The '''sell price''' is the craft value where the item is craftable &mdash; its
+raw materials summed, each at its own price &mdash; and the game's own price
+where it is not.
+
+The '''source''' names up to six, then links the tables below the box.
+
+A '''statue''', '''cape''', '''nametag''' and '''chat ring''' draw a gallery
+rather than one picture.
+
+=== It stores nothing ===
+The <code>Items</code> table is [[Template:InfoItem]]'s. This fills no Cargo
+table of its own.
+</noinclude><includeonly>{{#invoke:ItemBox|render|{{{1|}}}|notes={{{notes|}}}}}</includeonly>

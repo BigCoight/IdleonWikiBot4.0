@@ -22,9 +22,9 @@ Run '''Create data''' after changing the declaration:
 <code>9.5<sup>Column</sup></code> and <code>6.3<sup>Tier</sup></code> and then
 jumps at the 52nd and 66th upgrade.
 
-'''They are the price with nobody behind it.''' A talent, a meal and a Sushi
-bonus each discount what a particular player pays, and none of those is a fact
-about the upgrade.
+'''They are the undiscounted price.''' A talent, a meal and a Sushi bonus each
+discount what a particular player pays, and none of those is a fact about the
+upgrade.
 
 '''They are Strings, not Integers.''' The last upgrade in the shop costs about
 4.3 × 10<sup>38</sup> amber, which no integer column holds.

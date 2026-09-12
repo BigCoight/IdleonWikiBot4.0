@@ -1,0 +1,127 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Item/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemData''' table.
+}}
+
+Declares and fills the '''ItemData''' Cargo table &mdash; every item the game
+defines. [[Data:Item]] calls it once per item.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/ItemDataStore]].
+
+=== The key is <code>InternalName</code> ===
+A name identifies no item: <code>Infinite Forge</code> sits on 23 ids and
+<code>Strung Jewels</code> on 23 more. A name can also change while the id
+stays, so keying on the id keeps the row.
+
+=== Name and NameKey ===
+<code>Name</code> is what the wiki calls the item, which is not always what the
+game calls it. Where two items share a title, one is published disambiguated:
+the dungeon copy of <code>Goldfish</code> is ''Goldfish (Dungeon)''.
+
+<code>NameKey</code> is <code>Name</code> with apostrophes removed, and it is
+what a query should match on. Cargo strips backslashes before building SQL, so
+an apostrophe cannot be escaped: it ends the string and the query fails rather
+than missing. No two names share a key.
+
+=== SlabOrder ===
+Where the Picture Book lists it, counting from '''0'''. Absent for an item the
+Slab does not hold. Query everything in the Slab as <code>SlabOrder >= 0</code>;
+<code>SlabOrder</code> alone loses the first item.
+
+=== What is not here ===
+A card's own row, a stamp's curve, a statue's bonus, a fishing toolkit, a golden
+food, a trap box and an item's set are each their own table. Cargo has no
+nesting, and a column here would be empty on nine rows in ten.
+
+<code>DropChance</code>, <code>ItemId</code> and <code>Bonus</code> are absent
+for the same reason: each belongs to a kind that has a table. <code>Bonus</code>
+is carried by stamps and statues alone, and a column here would hold two
+different quantities under one name.
+
+=== SellPrice is a Float ===
+Cargo's <code>Integer</code> is a MySQL <code>INT</code> and stops at
+'''2,147,483,647'''. Some items ask for more: <code>StampC10</code> sells for a
+trillion and <code>InvBag115</code> for 2.5&times;10&sup3;&#8312;. A value past
+the column's range does not round or truncate &mdash; the insert fails, and
+Cargo abandons every row after it on the page.
+
+=== An empty parameter is a missing field, not a zero ===
+A row carries only the fields its kind has. A helmet with '''0''' weapon power
+stores 0; a card stores nothing there, weapon power not being a thing a card
+has.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=ItemData
+ |InternalName=String
+ |Name=String
+ |NameKey=String
+ |SlabOrder=Integer
+ |Type=String
+ |TypeGen=String
+ |Kind=String
+ |CraftCategory=String
+ |Description=Text
+ |SellPrice=Float
+ |ItemClass=String
+ |Level=Integer
+ |LevelReqToCraft=Integer
+ |LevelReqToEquip=Integer
+ |WeaponPower=Integer
+ |Defence=Integer
+ |Strength=Integer
+ |Agility=Integer
+ |Wisdom=Integer
+ |Luck=Integer
+ |Speed=Integer
+ |Reach=Integer
+ |UpgradeSlotsLeft=Integer
+ |MaxCharge=Integer
+ |Skill=String
+ |SkillPower=Integer
+ |Family=String
+ |Rarity=String
+ |Tier=String
+ |Ordering=Integer
+ |Misc1=String
+ |Misc2=String
+}}</noinclude><includeonly>{{#cargo_store:_table=ItemData
+ |InternalName={{{internalName|}}}
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |SlabOrder={{{slabOrder|}}}
+ |Type={{{type|}}}
+ |TypeGen={{{typeGen|}}}
+ |Kind={{{kind|}}}
+ |CraftCategory={{{craftCategory|}}}
+ |Description={{{description|}}}
+ |SellPrice={{{sellPrice|}}}
+ |ItemClass={{{itemClass|}}}
+ |Level={{{level|}}}
+ |LevelReqToCraft={{{levelReqToCraft|}}}
+ |LevelReqToEquip={{{levelReqToEquip|}}}
+ |WeaponPower={{{weaponPower|}}}
+ |Defence={{{defence|}}}
+ |Strength={{{strength|}}}
+ |Agility={{{agility|}}}
+ |Wisdom={{{wisdom|}}}
+ |Luck={{{luck|}}}
+ |Speed={{{speed|}}}
+ |Reach={{{reach|}}}
+ |UpgradeSlotsLeft={{{upgradeSlotsLeft|}}}
+ |MaxCharge={{{maxCharge|}}}
+ |Skill={{{skill|}}}
+ |SkillPower={{{skillPower|}}}
+ |Family={{{family|}}}
+ |Rarity={{{rarity|}}}
+ |Tier={{{tier|}}}
+ |Ordering={{{order|}}}
+ |Misc1={{{misc1|}}}
+ |Misc2={{{misc2|}}}
+}}</includeonly>

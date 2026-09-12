@@ -3,29 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models.card.card import Card
-from idleonwikibot.models.item.specific.tables import name_conflicts
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
-from idleonwikibot.repos.names import NameSource, ShippedNames
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import card_sets, is_placeholder
-
-#: What a card is called when its id is in no card set. Spelled the way the
-#: placeholder rules already recognise.
-UNNAMED_CARD = "FILLER"
-
-#: The `Type` values `MonsterDefinitions` gives the things that are registered
-#: as monsters but are really resource nodes -- an ore vein, a tree, a fish, a
-#: bug. **A card of one of these is named after what it yields**, not after the
-#: node: the copper vein is called `Copper` and its card is the `Copper Ore`
-#: card. Every other card is named after the monster.
-#:
-#: This is the game saying so, in a field it ships: 76 of 410 registrations are
-#: one of these four and the other 334 are `Monster`. It replaces a
-#: hand-written table of three crystal ids, which had gone stale -- `Crystal4`,
-#: `Crystal5` and `Crystal6` arrived later and were published as `Magma Geode`,
-#: `Spirit Diamond` and `Gem to W7`, gemstones that merely share an id with
-#: them -- the game's two id namespaces colliding, live in the export.
-RESOURCE_TYPES = frozenset({"Ore", "Tree", "Fish", "Bug"})
 
 
 class CardRepo(Repository[Card]):
@@ -35,20 +15,24 @@ class CardRepo(Repository[Card]):
     already carried by the first letter of its id -- ``A0`` is the first card of
     set A -- so the sets are flattened and the id kept as the key.
 
-    **This is where a card's name is worked out**, and three places want it:
-    the item export through `SpecificItemRepo`, the card export, and
-    `AssetRepo`'s family route, which reaches a card through `2CardsA7.png`. A rule with this many exceptions -- crystals, ore
-    collisions, the two Ghosts -- computed in one place and read in the other two
-    is the only arrangement where they cannot disagree.
+    **A card's name is not worked out here.** It was, and the rule reached only
+    the readers that thought to ask this repository: the item export through
+    `SpecificItemRepo`, the card export, and `AssetRepo`'s family route, which
+    reaches a card through `2CardsA7.png`. Everything else printed `DONTFILL`
+    -- 684 rows of it. `DisplayNameRepo` holds the rule now, along with every
+    other name, and this repository takes its own from there like any other.
+
+    The rule itself did not change: a card is named after what it depicts, and
+    which namespace that subject is in comes from the game's own `Type`.
     """
 
     sections = ("CardStuff",)
     category = "Cards"
-
-    #: For the one field that decides which namespace a card's name comes from.
-    #: The names themselves come through `ShippedNames`, so a version with no
-    #: item table still yields cards -- unnamed, which is true.
-    monsters: MonsterRepo
+    #: Keyed by the card's own id. The resolver reads `CardStuff` itself rather
+    #: than reading this repository, which is what lets the naming go this way
+    #: round: a card of a resource type is named after an *item*, so a resolver
+    #: that asked here would be waiting on the repository waiting on it.
+    names_from = NameSource.CARD
 
     def is_placeholder(self, key: str, value: Card) -> bool:
         """Padding here is recognisable from the monster, not the id.
@@ -79,32 +63,6 @@ class CardRepo(Repository[Card]):
                 except (ValueError, IndexError) as error:
                     self.version.problem(f"CardStuff[{group}][{index}]: {error}")
                     continue
-                card.display_name = self._card_name(card)
                 card.category = category
                 card.order = index + 1
                 self.add(card.id, card)
-
-    def _card_name(self, card: Card) -> str:
-        """What a card is called: the thing it is a card of, plus " Card".
-
-        The card's own display name is a placeholder in the item table, so the
-        name comes from whatever the card depicts -- and **which namespace that
-        is comes from the game, not from trying one and then the other**. 58 of
-        273 card subjects exist in both namespaces,
-        and asking the item table first got 52 of them right and six wrong. The
-        registration's own `Type` says which is which.
-
-        Reached through :class:`ShippedNames` rather than through declared
-        dependencies, so a version that ships no item table still yields cards.
-        The names are then missing, which is true, rather than the build failing.
-        """
-        monster = self.monsters.get(card.monster)
-        kind = monster.type if monster is not None else ""
-        source = (
-            NameSource.ITEM if kind in RESOURCE_TYPES else NameSource.MONSTER
-        )
-        subject = ShippedNames.for_version(self.version).get(source, card.monster)
-        # Two monsters are called "Ghost" and the wiki can only have one page
-        # under that name, so the card takes the disambiguated form.
-        subject = name_conflicts().get(subject or "", subject or "")
-        return f"{subject} Card" if subject else UNNAMED_CARD

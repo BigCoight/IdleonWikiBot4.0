@@ -1,0 +1,26 @@
+<noinclude>
+Draws the section an item gets for being the kind of thing it is: a stamp's
+upgrade block, a statue's bonus, a golden food's bonus, or a trap box's tiers.
+
+=== Usage ===
+<pre>{{ItemSections}}                     on an item page
+{{ItemSections|EquipmentStatues8}}   naming the item outright</pre>
+
+It resolves the item as [[Template:ItemInfobox]] does, and draws nothing for an
+item that is none of those kinds.
+
+=== What it calls ===
+[[Template:Stampdata|stampdata]], [[Template:Statuedata|Statuedata]],
+[[Template:Gfoodbonus|gfoodbonus]], and a Trap Data table of
+[[Template:Traps/row|Traps/row]].
+
+A trap box's tier times are seconds in <code>TrapBoxTiers</code> and minutes in
+<nowiki>{{Traps/row}}</nowiki>. A shiny multiplier of zero is left off rather
+than drawn as <code>0x</code>.
+
+=== Two stamps the game and the wiki disagree about ===
+[[Cool Diggy Tool Stamp]] &mdash; the page passes <code>i10=-1</code> where the
+game says <code>1</code>. [[Gold Ball Stamp]] &mdash; the page's upgrade line is
+about golden ball cost, and the game's <code>UpgradeText</code> for that slot
+still reads ''HP Food Effect''. This draws the game's columns.
+</noinclude><includeonly>{{#invoke:ItemSections|render|{{{1|}}}}}</includeonly>
