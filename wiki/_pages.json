@@ -288,6 +288,18 @@
   "title": "Template:ItemDataStore"
  },
  {
+  "file": "Template_ItemDropHead.wiki",
+  "title": "Template:ItemDropHead"
+ },
+ {
+  "file": "Template_ItemDropRow.wiki",
+  "title": "Template:ItemDropRow"
+ },
+ {
+  "file": "Template_ItemGoldenFoodBonus.wiki",
+  "title": "Template:ItemGoldenFoodBonus"
+ },
+ {
   "file": "Template_ItemInfobox.wiki",
   "title": "Template:ItemInfobox"
  },
@@ -300,12 +312,24 @@
   "title": "Template:ItemRecipe"
  },
  {
+  "file": "Template_ItemRecipeRow.wiki",
+  "title": "Template:ItemRecipeRow"
+ },
+ {
   "file": "Template_ItemRecipeStepStore.wiki",
   "title": "Template:ItemRecipeStepStore"
  },
  {
   "file": "Template_ItemRecipeStore.wiki",
   "title": "Template:ItemRecipeStore"
+ },
+ {
+  "file": "Template_ItemRecipeTabs.wiki",
+  "title": "Template:ItemRecipeTabs"
+ },
+ {
+  "file": "Template_ItemRecipeTotalRow.wiki",
+  "title": "Template:ItemRecipeTotalRow"
  },
  {
   "file": "Template_ItemSections.wiki",
@@ -322,6 +346,18 @@
  {
   "file": "Template_ItemSources.wiki",
   "title": "Template:ItemSources"
+ },
+ {
+  "file": "Template_ItemStampBonus.wiki",
+  "title": "Template:ItemStampBonus"
+ },
+ {
+  "file": "Template_ItemStatueBonus.wiki",
+  "title": "Template:ItemStatueBonus"
+ },
+ {
+  "file": "Template_ItemTrapRow.wiki",
+  "title": "Template:ItemTrapRow"
  },
  {
   "file": "Template_ItemUsedIn.wiki",

@@ -6,8 +6,8 @@
 | content = Its parameters match the data [[Module:ItemRecipe/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemRecipes''' table.
 }}
 
-Declares and fills the '''ItemRecipes''' Cargo table — '''one row per craftable
-item''', 410 of them. The tree of what each takes is
+Declares and fills the '''ItemRecipes''' Cargo table &mdash; one row per
+craftable item. The tree of what each takes is
 [[Template:ItemRecipeStepStore|ItemRecipeSteps]], a row per line.
 [[Data:ItemRecipe]] calls both.
 
@@ -15,11 +15,9 @@ Run '''Create data''' after changing the declaration:
 [[Special:RecreateCargoData/ItemRecipeStore]].
 
 === LevelRequired is not ItemData's LevelReqToCraft ===
-'''They disagree on 267 of the 410''' and are two different quantities that
-happen to share a name in the game's files: this is the recipe's own
-requirement, and <code>ItemData.LevelReqToCraft</code> comes off the item.
-Boxing Gloves is 1 here and 2 there. Giving them one column would merge two
-facts into a wrong one, so they are named apart.
+Two different quantities sharing a name in the game's files. This is the
+recipe's own requirement; <code>ItemData.LevelReqToCraft</code> comes off the
+item. Boxing Gloves is 1 here and 2 there.
 
 === Cargo Declare ===
 {{#cargo_declare:_table=ItemRecipes

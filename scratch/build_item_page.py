@@ -3,11 +3,11 @@
 The rule, in order:
 
   * a redirect is not an item page and is left alone entirely;
-  * the infobox becomes {{ItemInfobox}}, unless it is {{InfoStamp}},
-    {{InfoCard}} or {{Fishingaccessory}}, which this migration does not replace
-    and which are carried across untouched;
+  * the infobox becomes {{ItemInfobox}}, whichever one the page had. A card and
+    a stamp are shapes {{ItemInfobox}} draws, so {{InfoCard}} and {{InfoStamp}}
+    are replaced like any other;
   * `notes=` goes across verbatim -- it is the one parameter no table holds, and
-    on seven pages it carries the {{Sources/datarow}} calls that fill
+    on some pages it carries the {{Sources/datarow}} calls that fill
     ExtraSourceData, which leave the wiki the moment the page stops making them;
   * the four generated blocks follow;
   * **and whatever else the page held is appended.** 1,681 of the 1,698 item
@@ -27,8 +27,9 @@ REGENERATED = re.compile(
     r"|Vendoritem/head|Vendoritem/row)\b",
     re.I,
 )
-#: Infoboxes this migration leaves to their own templates.
-KEEP = ("infostamp", "infocard", "fishingaccessory")
+#: The infoboxes {{ItemInfobox}} replaces. Every parameter they take is a column
+#: the new box reads for itself, except `notes`, which it carries.
+REPLACES = ("infoitem", "infostamp", "infocard", "fishingaccessory")
 BLOCKS = ("ItemSources", "ItemRecipe", "ItemSections", "ItemUsedIn")
 
 
@@ -88,10 +89,8 @@ def parameter(call: str, wanted: str) -> str:
 def residue(text: str, drop_first_call: bool = True) -> str:
     """Whatever the page holds that the new text does not already carry.
 
-    The leading infobox goes first and by position, not by name. `{{InfoStamp}}`
-    and its two siblings are kept as the page's head rather than regenerated, so
-    matching on a list of names leaves them in the residue as well and the page
-    ends up with two of them.
+    The leading infobox goes first and by position, not by name, so an infobox
+    this migration does not know about is still not left behind as a second one.
     """
     rest = text
     if drop_first_call:
@@ -119,13 +118,13 @@ def build(text: str, internal: str = "") -> tuple[str | None, str]:
     head, note = "{{ItemInfobox" + arg + "}}", "generated infobox"
     if found is not None:
         name, call, _, _ = found
-        if name.lower() in KEEP:
-            head, note = call, f"kept {{{{{name}}}}}"
-        elif name.lower() == "infoitem":
+        if name.lower() in REPLACES:
             notes = parameter(call, "notes")
             head = ("{{ItemInfobox" + arg + "|notes=" + notes + "}}") if notes \
                 else "{{ItemInfobox" + arg + "}}"
             note = "generated infobox" + (", notes carried" if notes else "")
+        else:
+            note = "generated infobox, head was {{" + name + "}}"
     parts = [head] + [f"{{{{{one}{arg}}}}}" for one in BLOCKS]
     left = residue(text)
     if left:

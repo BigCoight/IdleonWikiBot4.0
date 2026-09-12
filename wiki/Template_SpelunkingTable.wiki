@@ -41,12 +41,6 @@ and it would apply to all ten at once.
 | <code>bosses</code> || <code>yes</code> puts the tunnel's lore boss back in. Left out by default — see below.
 |}
 
-=== What updates itself now ===
-* '''A new object''' appears without anybody adding a row, and '''a new tunnel''' needs one call rather than a table.
-* '''Health, amber multiplier and minimum depth''' are read per object.
-* '''The POW requirement''' is the game's own arithmetic — <code>100 x the tunnel's factor x the object's base</code> — so a rebalance moves it here without anybody recomputing a column by hand.
-* '''A new object''' in an existing tunnel appears without anybody noticing it should.
-
 === The lore boss is left out ===
 The game keeps a tunnel's boss in the same list as its rocks, and it is always
 the '''last''' one — its minimum depth is the tunnel's boss depth, which picks

@@ -1,39 +1,20 @@
 <noinclude>
-Draws an item's crafting recipe from the '''ItemRecipeSteps''' Cargo table,
-which IdleonWikiBot writes from the game's own files.
+Draws an item's crafting recipe from '''ItemRecipeSteps'''.
 
 === Usage ===
-<pre>{{ItemRecipe}}                  on a page whose title names exactly one item
+<pre>{{ItemRecipe}}                  on an item page
 {{ItemRecipe|EquipmentHats3}}   naming the item outright</pre>
 
-It resolves the item exactly as [[Template:ItemInfobox]] does, so '''no item
-page needs the argument''': 69 titles are shared by more than one item and the
-Slab settles every one, an item page's item always being the Slab member.
+It resolves the item as [[Template:ItemInfobox]] does, and draws nothing for an
+item that is not craftable.
 
-It draws '''nothing at all''' for an item that is not craftable &mdash; most
-items are not, and a line saying so on every one of them is noise.
+=== Two tabs ===
+'''Recipe''' is the tree as the game holds it, indented by depth. '''Totals'''
+is what the raw materials come to: the leaves, a leaf being a step no deeper
+step follows, summed per item and listed shallowest first.
 
-=== What it does not change ===
-It calls '''[[Template:Detrecipe/tab]]''' with the rows an editor would have
-typed: <nowiki>{{detrecipe}}</nowiki> per step and
-<nowiki>{{detrecipe/totals}}</nowiki> per material, in that order. So the table
-'''looks exactly as it does today''' and any difference is a difference in the
-data rather than in the drawing.
-
-'''Measured against every hand-written recipe on the wiki: 410 of 410 agree''',
-both the step rows and the totals, item for item and quantity for quantity.
-
-=== Two rules read off the existing pages ===
-'''The indent is 40 a level, and 3 at the top.''' A nested recipe walks 3, 40,
-80, 120, 160, 200, 240 &mdash; [[Prehistoric Bracers]] goes six deep and uses
-all seven. <nowiki>{{detrecipe}}</nowiki> turns that into
-<code>(n/2)+5</code> pixels of padding.
-
-'''Totals are the leaves, shallowest first.''' A leaf is a step no deeper step
-follows &mdash; the tree read as a list, the same walk that gives a craftable
-item its sell price. Where one material is a leaf at two depths, '''the
-shallower one places it''': [[Protectors Pride]] needs Distilled Water twice, 15
-for the ring it is built from and 35 for the ring itself, and the 50 belongs
-with the top-level ingredients. Filing it by first sight instead puts it in the
-wrong group on 16 of the 410.
+Where one material is a leaf at two depths, the shallower one places it.
+[[Protectors Pride]] needs Distilled Water twice &mdash; 15 for the ring it is
+built from and 35 for the ring itself &mdash; and the 50 belongs with the
+top-level ingredients.
 </noinclude><includeonly>{{#invoke:ItemRecipeTable|render|{{{1|}}}}}</includeonly>

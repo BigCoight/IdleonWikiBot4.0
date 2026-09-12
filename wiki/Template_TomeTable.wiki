@@ -20,15 +20,6 @@ the page looks unchanged.
 |-
 | <code>limit</code> || Rows to fetch. Defaults to 500; the game has 121.
 |}
-
-=== What updates itself now ===
-* '''A new metric''' appears without anybody adding a row. The bot walks the game's list rather than counting to a number it was told.
-* '''Point changes''' — the key quantity and the total — are read per line.
-* '''The unlock level''' comes from the game's own formula, so a metric inserted in the middle moves every level after it correctly. By hand that was an edit to the whole table.
-* '''A metric whose scaling shape is new to the bot still appears''', with its numbers and a blank shape, rather than being dropped.
-
-What does not update itself is the wording: links, the wiki's Pet-for-Mob
-naming, and the notes all live in [[Data:Tome notes]], keyed on the game's name.
 </noinclude><includeonly>{|class="wikitable sortable"
 |+{{{caption|Tome Metrics}}}
 !Account Level<br/>Needed

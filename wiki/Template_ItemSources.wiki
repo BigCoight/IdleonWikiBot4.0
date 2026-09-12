@@ -1,55 +1,34 @@
 <noinclude>
-Draws an item's sources from the '''ItemSourceData''' Cargo table, which
-IdleonWikiBot writes from the game's own files.
+Draws where an item comes from, from '''ItemSourceData''' and the editors'
+'''ExtraSourceData'''.
 
 === Usage ===
-<pre>{{ItemSources}}                  on a page whose title names exactly one item
+<pre>{{ItemSources}}                  on an item page
 {{ItemSources|EquipmentHats7}}   naming the item outright</pre>
 
-It resolves the item exactly as [[Template:ItemInfobox]] does, so '''no item
-page needs the argument''': 69 titles are shared by more than one item and the
-Slab settles every one, an item page's item always being the Slab member.
+It resolves the item as [[Template:ItemInfobox]] does.
 
-=== What it does not change ===
-The drop table is built out of '''[[Template:Detdrops]]''', the same row
-template every hand-written drop table on the wiki calls. It takes source,
-chance and quantity positionally and this passes them in that order, so the
-table renders identically to one an editor typed &mdash; by construction,
-rather than by a stylesheet kept in step.
-
-=== Two tables, because a drop has a chance and nothing else does ===
-Of 6,284 source rows, the 4,153 drops carry a chance and '''none of the other
-2,131 do''': a quest reward is given rather than rolled for, and a shop sells
-what it sells. Those go in a second table with the chance column replaced by
-what kind of source it is.
-
-=== It links a name only where the name is a page ===
-'''A source's name is not its page title''', and the bot's own data says so:
-only <code>Page</code> promises to be one and only a person can fill it, so it
-wins wherever it is set. A quest links '''the NPC that gives it''' rather than
-the quest, which has no page &mdash; measured, the NPC is a page on all 595
-quest rows and the quest name on 5. Drops and task unlocks link their name;
-shops, the Post Office, bundles and the refinery do not, because their names
-are pages on a fifth of rows or none, and linking them would put red links on
-pages that have never had one.
+=== Two tables ===
+A '''drop table''' for sources with a chance, and '''Other Sources''' for those
+without &mdash; a quest reward is given rather than rolled for, and a shop sells
+what it sells.
 
 === A written source outranks a read one ===
-'''<code>ExtraSourceData</code> is where an editor writes down what the game's
-tables do not say''', and this draws it. [[Copper Ore]] is the plain case: the
-bot sees the chest that drops it and an editor wrote down the vein it is mined
-from, so the page now shows both.
+<code>ExtraSourceData</code> is where an editor writes down what the game's
+tables do not say. Where a written row names a source this already publishes,
+the written one is drawn: it links the section that explains the source and
+names the exact node.
 
-Measured across the wiki: of 1,224 usable rows, '''1,085 name a source that is
-not in the game's tables at all''' &mdash; 816 for items that have some other
-source here and 236 for items that had none. The remaining 139 name one this
-already publishes, '''and there the written row wins''': it links the section
-that explains the source and names the exact node, which is more than a name.
-No item loses its last source to that rule.
+Two labels mean the same source when one says everything the other does, or when
+they share two words.
 
-Two labels are taken to mean the same source when one says everything the other
-does, or when they share two words. ''Mining-Copper Vein'' has to be recognised
-as ''Mining Copper'' &mdash; one is free text an editor typed and the other is
-built from the game, so they cannot be compared as strings. A single shared word
-is not enough: ''Gold Ore'' and ''Gold Chest'' are different things.
+=== It links a name only where the name is a page ===
+<code>Page</code> is the only column that promises to be a page title, so it
+wins wherever it is set. A quest links the NPC that gives it, the quest itself
+having no page. Drops and task unlocks link their name; shops, the Post Office,
+bundles and the refinery do not.
 
+=== <code><nowiki>{{#invoke:ItemSources|summary}}</nowiki></code> ===
+The same sources joined into one line, for the infobox. Up to six, then a link
+to the tables here.
 </noinclude><includeonly>{{#invoke:ItemSources|render|{{{1|}}}}}</includeonly>

@@ -2,7 +2,7 @@
 One row of [[Template:TalentTable]]. Presentation only; safe to edit.
 
 Notes are looked up per row rather than joined: Cargo's <code>join on</code> is
-an inner join, and 389 of the 485 tab slots have no note.
+an inner join, and most tab slots have no note.
 
 Each lookup carries three guards:
 

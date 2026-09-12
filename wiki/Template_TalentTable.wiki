@@ -53,9 +53,7 @@ and renders as literal text.
 Each talent is its own heading, so a class page wants <code>__NOTOC__</code> to
 suppress the contents box, as the hand-written pages did.
 
-A tab slot whose talent the game has not named is left out: 50 of the 485
-slots hold an id with no name, and a fourth special page of thirteen shows the
-four it has.
+A tab slot whose talent the game has not named is left out.
 
 Notes, level caps and sources come from [[Template:TalentNote]] and are not
 written by the bot.

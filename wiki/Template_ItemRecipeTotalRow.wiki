@@ -1,0 +1,19 @@
+<noinclude>
+One line of a recipe's totals: a raw material and how much of it the whole craft
+comes to. Drawn by [[Template:ItemRecipe]] under its Totals tab.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The item, by the name a reader knows. Nothing is drawn without it.
+|-
+| <code>2</code> || How many.
+|}
+
+=== Usage ===
+<pre>{{ItemRecipeTotalRow|Copper Ore|50}}</pre>
+</noinclude><includeonly>
+{{#if:{{{1|}}}|{{!}}-
+{{!}}style="text-align:right"{{!}}{{ItemDisplay|{{{1}}}}}
+{{!}}{{Numdisplay|{{{2|}}}}}}}</includeonly>

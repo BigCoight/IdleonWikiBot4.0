@@ -21,8 +21,8 @@ Then it goes through [[Template:Autolink]], so a mention of Gaming or Sailing
 links without the bot having to know this wiki exists.
 
 '''<code>Total Bonus</code> is not shown''', and is not lost either: the bot
-splits that line off into its own field. It is a live readout of your own total,
-which says nothing on a page, and the hand-written table never printed one.
+splits that line off into its own field. It is a live readout of a player's own
+total, which says nothing on a page.
 
 === The Cost column ===
 <code>Base</code> is printed plainly when it is under 1 — <code>{{tl|Numdisplay}}</code>

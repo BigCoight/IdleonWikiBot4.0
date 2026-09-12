@@ -3,66 +3,101 @@ local p = {}
 local Lookup = require('Module:ItemLookup')
 local Sources = require('Module:ItemSources')
 
--- A set's sentence with its mark filled in. `{` stands for the bonus and `}`
--- for the bonus as a multiplier, which is how the game writes a percentage
--- increase either way: 25 is `+25%` or `1.25x`.
-local function filled(effect, bonus)
-    if effect == nil or effect == '' then return '' end
-    local number = tonumber(bonus) or 0
-    local whole = (number % 1 == 0) and string.format('%d', number)
-                                    or tostring(number)
-    local times = 1 + number / 100
-    local said = effect:gsub('{', whole)
-    said = said:gsub('}', (string.format('%.10g', times)))
-    return said
+-- Draws an item's infobox from the bot's Cargo tables. Called by
+-- {{ItemInfobox}}.
+--
+-- One of four shapes, in this order: a card, a stamp, a fishing toolkit, or an
+-- ordinary item. The shape follows the data -- a `CardData` row makes it a
+-- card, a `StampData` row a stamp -- not the item's `Type`.
+--
+-- Stores nothing.
+
+-- How fast a weapon swings, in the game's own words.
+local SPEED = {
+    [0] = 'Immobile', 'Molasses', 'Sluggish', 'Slower', 'Slow', 'Medium',
+    'Quick', 'Fast', 'Faster', 'Turbo', 'Supersonic', 'Warpspeed',
+}
+
+-- A rarity is a number in the data and a word on the page.
+local RARITY = {
+    [0] = '', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void',
+    'Lustre', 'Dreadlo',
+}
+
+-- Types whose picture is several pictures. The gallery captions are the wiki's.
+local GALLERY = {
+    Statue = { { '', 'Normal' }, { ' Gold', 'Gold' }, { ' Void', 'Onyx' },
+               { ' Zenith', 'Zenith' } },
+    Nametag = { { '', 'Item Icon' }, { ' Nameplate', 'Nameplate' } },
+    ['Chat Ring'] = { { '', 'Item Icon' }, { ' Chat Box', 'Chat Message' } },
+    Cape = { { '', 'Item Icon' }, { ' Full Spread', 'Full View' } },
+}
+
+-- A sentence with the game's marks taken out: `+{% Catching Away Gains` reads
+-- `+% Catching Away Gains`. `{`, `}` and `@` are where the running game writes
+-- a number, and the box shows the number in its own row.
+local function unmarked(text)
+    if text == nil then return '' end
+    return (text:gsub('[{}@]', ''))
 end
 
--- ItemData column -> the {{InfoItem}} parameter it fills. Only what the box
--- draws: the table carries more, and a parameter the box has no use for would
--- be noise in the call.
-local ARGUMENT = {
-    Type = 'type', ItemClass = 'class', LevelReqToEquip = 'level',
-    Level = 'level', Rarity = 'rarity',
-    WeaponPower = 'weaponpower', SkillPower = 'skillpower', Speed = 'speed',
-    Strength = 'str', Agility = 'agi', Wisdom = 'wis', Luck = 'luck',
-    Misc1 = 'misc', Misc2 = 'misc2', MaxCharge = 'charge', Reach = 'reach',
-    UpgradeSlotsLeft = 'upgrade', Defence = 'defence', Skill = 'skill',
-    Description = 'description', SellPrice = 'sellprice', Tier = 'tier',
-    Family = 'family',
-}
+local function blank(value)
+    return value == nil or value == '' or value == '0'
+end
 
--- `LevelReqToEquip` first and `Level` after it, both filling `level`: a bag
--- or a chest has no equip requirement and carries its level in the other
--- column, and the first one present wins.
-local ORDER = {
-    'Type', 'ItemClass', 'LevelReqToEquip', 'Level', 'Rarity',
-    'WeaponPower', 'SkillPower',
-    'Speed', 'Strength', 'Agility', 'Wisdom', 'Luck', 'Misc1', 'Misc2',
-    'MaxCharge', 'Reach', 'UpgradeSlotsLeft', 'Defence', 'Skill',
-    'Description', 'Tier', 'Family',
-}
+--- One row, or nothing where there is no value to show.
+local function row(out, label, value)
+    if blank(value) then return end
+    out[#out + 1] = '<data><label>' .. label .. '</label><default>' ..
+        value .. '</default></data>'
+end
 
--- What the wiki calls an item's sell price, for anything craftable: the raw
--- materials it comes to, each at its own price.
+local function group(out, header, rows)
+    local kept = {}
+    for _, one in ipairs(rows) do
+        if one ~= nil and one ~= '' then kept[#kept + 1] = one end
+    end
+    if #kept == 0 then return end
+    out[#out + 1] = '<group><header>' .. header .. '</header>' ..
+        table.concat(kept) .. '</group>'
+end
+
+--- The rows of one group, built into a list this can hand to `group`.
+local function rows_of(pairs_list)
+    local out = {}
+    for _, one in ipairs(pairs_list) do
+        row(out, one[1], one[2])
+    end
+    return out
+end
+
+local function picture(name, kind)
+    local shots = GALLERY[kind]
+    if shots == nil then
+        return '[[File:' .. name .. '.png|link=]]'
+    end
+    local out = { '<gallery>' }
+    for _, shot in ipairs(shots) do
+        out[#out + 1] = 'File:' .. name .. shot[1] .. '.png|' .. shot[2]
+    end
+    out[#out + 1] = '</gallery>'
+    return table.concat(out, '\n')
+end
+
+-- A craftable item's sell price: its raw materials summed, each at its own
+-- price. Not the game's `SellPrice`, which is a different number -- Wooden
+-- Spear is 265 in the files and 7 here.
 --
--- **Not the game's own `SellPrice`**, which is a different number entirely --
--- Wooden Spear sells for 265 in the files and the wiki has always shown 7.
--- Checked against 80 hand-written pages: 80 agree, and the 22 that can tell the
--- two apart follow the *expanded* materials rather than the direct ingredients.
---
--- Computed here rather than stored, for the reason the recipe totals are not
--- stored: it is the steps read differently, and a second copy is a second thing
--- to keep true.
---
--- A leaf is a step no deeper step follows -- the tree read as a list.
-local function craftValue(item)
+-- The materials are the recipe's leaves, a leaf being a step no deeper step
+-- follows. Nil where the item is not craftable.
+local function craft_value(internal)
     local steps = mw.ext.cargo.query(
         'ItemRecipeSteps,ItemData',
-        'ItemRecipeSteps.Ordering=Ordering,ItemRecipeSteps.Indent=Indent,' ..
-        'ItemRecipeSteps.Quantity=Quantity,ItemData.SellPrice=SellPrice',
+        'ItemRecipeSteps.Indent=Indent,ItemRecipeSteps.Quantity=Quantity,' ..
+        'ItemData.SellPrice=SellPrice',
         {
             join = 'ItemRecipeSteps.Item=ItemData.InternalName',
-            where = 'ItemRecipeSteps.Recipe="' .. item .. '"',
+            where = 'ItemRecipeSteps.Recipe="' .. internal .. '"',
             orderBy = 'ItemRecipeSteps.Ordering',
             limit = '500',
         })
@@ -79,81 +114,193 @@ local function craftValue(item)
     return total
 end
 
+local function one_row(table_name, fields, internal)
+    local got = mw.ext.cargo.query(table_name, fields,
+        { where = 'Item="' .. internal .. '"', limit = '1' })
+    return got[1]
+end
+
+-- A set's sentence with its mark filled in. `{` is the bonus and `}` the bonus
+-- as a multiplier, so 25 gives `+25%` one way and `1.25x` the other.
+local function filled(effect, bonus)
+    if blank(effect) then return '' end
+    local number = tonumber(bonus) or 0
+    local whole = (number % 1 == 0) and string.format('%d', number) or tostring(number)
+    local said = effect:gsub('{', whole)
+    return (said:gsub('}', string.format('%.10g', 1 + number / 100)))
+end
+
+-- A card's bonus at each star, side by side: the bonus times one through
+-- `most`. Seven on a card's own page, six on the item it depicts.
+local function stars(bonus, most)
+    local number = tonumber(bonus)
+    if number == nil then return '' end
+    local out = { '<group layout="horizontal">' }
+    for at = 1, most do
+        out[#out + 1] = '<data><label>[[File:Star' .. (at - 1) ..
+            '.png|class=CardStar|link=]]</label><default>' ..
+            string.format('%g', number * at) .. '</default></data>'
+    end
+    out[#out + 1] = '</group>'
+    return table.concat(out)
+end
+
 function p.render(frame)
-    local item = frame.args[1] or frame.args.item or ''
-    local one, problem = Lookup.one(item, table.concat(ORDER, ',') .. ',SellPrice')
+    local given = frame.args[1] or frame.args.item or ''
+    local one, problem = Lookup.one(given, table.concat({
+        'Type', 'ItemClass', 'LevelReqToEquip', 'Level', 'Rarity', 'WeaponPower',
+        'SkillPower', 'Speed', 'Strength', 'Agility', 'Wisdom', 'Luck', 'Misc1',
+        'Misc2', 'MaxCharge', 'Reach', 'UpgradeSlotsLeft', 'Defence', 'Skill',
+        'Description', 'SellPrice', 'Tier', 'Family',
+    }, ','))
     if problem then return problem end
-    local call = { '{{ItemInfoboxLayout' }
-    -- The item's own name, so the box titles and pictures itself from the
-    -- item rather than from whatever page it is drawn on.
-    call[#call + 1] = '|name=' .. (one.Name or '')
-    local given = {}
-    for _, column in ipairs(ORDER) do
-        local value = one[column]
-        local argument = ARGUMENT[column]
-        -- A zero is left out, not passed as 0. `ItemData` stores it because a
-        -- helmet with 0 weapon power has weapon power and it is zero -- but
-        -- {{InfoItem}} draws a row for every argument it is given, and an
-        -- editor writing the page by hand simply omitted the zeroes. Passing
-        -- them adds `Weapon Power 0`, `Agility 0`, `Defence 0` to boxes that
-        -- have never shown them.
-        --
-        -- `given` is what makes the order above matter: `LevelReqToEquip` and
-        -- `Level` both fill `level`, and the first one an item has wins.
-        if value ~= nil and value ~= '' and value ~= '0' and not given[argument] then
-            given[argument] = true
-            call[#call + 1] = '|' .. argument .. '=' .. value
+
+    local internal = one.InternalName
+    local name = one.Name or mw.title.getCurrentTitle().subpageText
+    local kind = one.Type or ''
+    local card = one_row('CardData', 'Effect,Bonus,TierRequirement,Category,Ordering,DropChance', internal)
+    local stamp = one_row('StampData', 'EffectText,MaterialItem,ItemId', internal)
+    local toolkit = one_row('FishingToolkits',
+        'Depth1,Depth2,Depth3,Depth4,FishingExp,FishingSpeed,FishingPower', internal)
+    local statue = one_row('StatueData', 'Effect', internal)
+    local sets = mw.ext.cargo.query('ItemSets', 'SetName,Effect,Bonus',
+        { where = 'Item="' .. internal .. '"', limit = '1' })
+
+    local out = {}
+    -- Slab order 0 is a place in the Slab like any other, so it is compared
+    -- against the empty string rather than tested for truth.
+    local slab = ''
+    if not blank(one.SlabOrder) or one.SlabOrder == '0' then
+        slab = '<div class="SlabNum">[[File:The Slab Icon.png|28px|link=The Slab]]' ..
+            '[[The Slab|<span>' .. one.SlabOrder .. '</span>]]</div> '
+    end
+    out[#out + 1] = '<title><default>' .. slab .. name .. '</default></title>'
+    out[#out + 1] = '<panel><section><image><default>' ..
+        picture(name, kind) .. '</default>' ..
+        (blank(one.Description) and ''
+            or ('<caption><default>' .. one.Description .. '</default></caption>')) ..
+        '</image></section></panel>'
+
+    if kind == 'Trophy' then
+        group(out, 'Character Effect',
+              rows_of({ { 'Title', '[[File:' .. name .. '_Title.png|link=]]' } }))
+    end
+
+    if card then
+        group(out, 'Card Info', rows_of({ { 'Effect', unmarked(card.Effect) } }))
+        out[#out + 1] = stars(card.Bonus, 7)
+        out[#out + 1] = stars(card.TierRequirement, 6)
+        group(out, 'Other', rows_of({
+            { 'Dropchance', blank(card.DropChance) and ''
+                or ('{{Chancedisplay|' .. card.DropChance .. '}}') },
+            { 'Category', card.Category },
+            { 'Order', card.Ordering },
+        }))
+    elseif stamp then
+        local material = stamp.MaterialItem or ''
+        if material ~= '' then
+            local got = mw.ext.cargo.query('ItemData', 'Name',
+                { where = 'InternalName="' .. material .. '"', limit = '1' })
+            if got[1] then material = '{{ItemDisplay|' .. got[1].Name .. '}}' end
+        end
+        -- Type is drawn once, by the Other group below.
+        group(out, 'Stamp Info', rows_of({
+            { 'Number', stamp.ItemId },
+            { 'Bonus', unmarked(stamp.EffectText) },
+            { 'Material', material },
+        }))
+    elseif toolkit then
+        group(out, 'Fishing', rows_of({
+            { '[[File:Fishing Depth G.png|link=]]', toolkit.Depth1 },
+            { '[[File:Fishing Depth Y.png|link=]]', toolkit.Depth2 },
+            { '[[File:Fishing Depth R.png|link=]]', toolkit.Depth3 },
+            { '[[File:Fishing Depth P.png|link=]]', toolkit.Depth4 },
+            { 'Fish Exp', toolkit.FishingExp },
+            { 'Fish Speed', toolkit.FishingSpeed },
+            { 'Fish POW', toolkit.FishingPower },
+        }))
+    else
+        group(out, 'Requirements', rows_of({
+            { 'Class', one.ItemClass },
+            { 'Level', blank(one.LevelReqToEquip) and one.Level or one.LevelReqToEquip },
+        }))
+        if #sets > 0 and not blank(sets[1].SetName) then
+            group(out, 'Set Info', rows_of({
+                { 'Set(s)', '[[Equipment_Sets#' .. sets[1].SetName .. '|' ..
+                            sets[1].SetName .. ']]' },
+                { 'Effect', filled(sets[1].Effect, sets[1].Bonus) },
+            }))
+        end
+        local speed = ''
+        if not blank(one.Speed) then
+            speed = one.Speed .. (SPEED[tonumber(one.Speed)] and
+                    (' (' .. SPEED[tonumber(one.Speed)] .. ')') or '')
+        end
+        group(out, 'Stats', rows_of({
+            { 'Weapon Power', one.WeaponPower },
+            { (one.Skill or 'Skill') .. ' Power', one.SkillPower },
+            { 'Bonus', statue and unmarked(statue.Effect) or '' },
+            { 'Speed', speed },
+            { 'Strength', one.Strength },
+            { 'Agility', one.Agility },
+            { 'Wisdom', one.Wisdom },
+            { 'Luck', one.Luck },
+            { 'Reach', one.Reach },
+            { 'Misc', one.Misc1 },
+            { 'Misc2', one.Misc2 },
+            { 'Max Charge', blank(one.MaxCharge) and '' or (one.MaxCharge .. '%') },
+            { 'Defence', one.Defence },
+            { 'Upgrade Slots', one.UpgradeSlotsLeft },
+        }))
+    end
+
+    -- The card depicting this item, which is not the same as this item being a
+    -- card: an ore, a log, a fish and a bug each have one. The card's `Monster`
+    -- column holds the internal name of what it depicts.
+    if card == nil then
+        local depicts = mw.ext.cargo.query('CardData,ItemData',
+            'ItemData.Name=Name,CardData.Effect=Effect,CardData.Bonus=Bonus,' ..
+            'CardData.Category=Category,CardData.DropChance=DropChance',
+            {
+                join = 'CardData.Item=ItemData.InternalName',
+                where = 'CardData.Monster="' .. internal .. '"',
+                limit = '1',
+            })
+        if #depicts > 0 then
+            local its = depicts[1]
+            group(out, 'Card Info', rows_of({
+                { 'Card', '{{ItemDisplay|' .. its.Name .. '|24px}}' },
+                { 'Effect', unmarked(its.Effect) },
+                { 'Category', its.Category },
+                { 'Dropchance', blank(its.DropChance) and ''
+                    or ('{{Chancedisplay|' .. its.DropChance .. '}}') },
+            }))
+            -- Six here, seven on the card's own page.
+            out[#out + 1] = stars(its.Bonus, 6)
         end
     end
-    -- `hascard` draws the Card Info panel, and the card that depicts this item
-    -- is the one whose `Monster` is its internal name -- the game files a
-    -- resource's card against the resource.
-    local cards = mw.ext.cargo.query('CardData', 'Item',
-                                     { where = 'Monster="' .. one.InternalName .. '"', limit = '1' })
-    if #cards > 0 then
-        call[#call + 1] = '|hascard=yes'
-    end
-    -- The price a reader sees: the craft value where the item is craftable,
-    -- and the game's own where it is not.
-    local price = craftValue(one.InternalName) or tonumber(one.SellPrice)
-    if price ~= nil and price ~= 0 then
-        call[#call + 1] = '|sellprice=' .. string.format('%d', price)
-    end
 
-    -- A statue's bonus sentence. It is `StatueData.Effect` with the game's `@`
-    -- taken out: the mark is where the running game writes your own total, and
-    -- the wiki has always printed the words without it -- `@Base Defence` is
-    -- shown as `Base Defence`.
-    local statue = mw.ext.cargo.query('StatueData', 'Effect',
-                                      { where = 'Item="' .. one.InternalName .. '"', limit = '1' })
-    if #statue > 0 and statue[1].Effect ~= '' then
-        call[#call + 1] = '|bonus=' .. (statue[1].Effect:gsub('@', ''))
+    -- The craft value where there is one, the game's price otherwise.
+    local worth = craft_value(internal) or tonumber(one.SellPrice)
+    local price = ''
+    if worth ~= nil and worth ~= 0 then
+        price = '{{Coindisplay|' .. string.format('%d', worth) .. '}}'
     end
+    group(out, 'Other', rows_of({
+        { 'Sell Price', price },
+        { 'Type', blank(kind) and ''
+            or ('[[{{Pluralizer|' .. kind .. '}}|{{Pluralizer|' .. kind .. '}}]]') },
+        { 'Rarity', RARITY[tonumber(one.Rarity) or 0] },
+        { 'Tier', one.Tier },
+        { 'Family', one.Family },
+        { 'Source', Sources.summary(internal, name) },
+    }))
 
-    -- The set is a second table, and a query per page is cheaper than carrying
-    -- a column on every item that 2,041 of them leave empty.
-    local sets = mw.ext.cargo.query('ItemSets', 'SetName,Effect,Bonus',
-                                    { where = 'Item="' .. one.InternalName .. '"', limit = '1' })
-    if #sets > 0 and sets[1].SetName ~= '' then
-        call[#call + 1] = '|setname=' .. sets[1].SetName
-        -- The effect the set gives, from `ItemSets` rather than from a list
-        -- typed by hand. The game writes the sentence with a mark in it: `{` is
-        -- the bonus and `}` is the bonus as a multiplier, so 25 reads as `+25%`
-        -- one way and `1.25x` the other. Checked against the wiki's own list:
-        -- 16 of 19 identical, two differing only in an editor's capitals, and
-        -- the list is missing Prehistoric while carrying a joke set the game
-        -- has never had.
-        local said = filled(sets[1].Effect, sets[1].Bonus)
-        if said ~= '' then call[#call + 1] = '|seteffect=' .. said end
-    end
-
-    -- The Source row: the same sources `{{ItemSources}}` draws below, joined
-    -- into the one line the box has room for.
-    local summary = Sources.summary(one.InternalName, one.Name)
-    if summary ~= '' then call[#call + 1] = '|sources=' .. summary end
-    call[#call + 1] = '|notes=' .. (frame.args.notes or '')
-    call[#call + 1] = '}}'
-    return frame:preprocess(table.concat(call))
+    -- `notes` is whatever the page's editor wrote, and goes after the box as
+    -- {{InfoItem}} puts it. On some pages it carries the {{Sources/datarow}}
+    -- calls that fill ExtraSourceData.
+    return frame:preprocess('<infobox>' .. table.concat(out) .. '</infobox>' ..
+        (frame.args.notes or ''))
 end
 
 return p

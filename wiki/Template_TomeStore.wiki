@@ -24,7 +24,7 @@ unlocks at, from the game's own <code>Summoning.TomeLvReq</code>:
 
  40t + 5max(0, t-35) + 10max(0, t-60) + 10max(0, t-80) + 15max(0, t-100) + 350
 
-It reproduces all 118 levels this page used to list by hand. '''A line added in
+It carries every level the game defines. '''A line added in
 the middle moves every level after it''', which is why this is published rather
 than typed.
 

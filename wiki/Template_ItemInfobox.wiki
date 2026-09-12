@@ -1,48 +1,39 @@
 <noinclude>
-Draws an item's infobox from the '''ItemData''' Cargo table, which IdleonWikiBot
-writes from the game's own files.
+Draws an item's infobox from the Cargo tables IdleonWikiBot writes.
 
 === Usage ===
-<pre>{{ItemInfobox}}                  on a page whose title names exactly one item
+<pre>{{ItemInfobox}}                  on an item page
 {{ItemInfobox|EquipmentHats7}}   naming the item outright</pre>
 
-'''No item page needs the argument.''' 69 titles are shared by more than one
-item, but '''the Slab settles every one of them''': in 63 exactly one rival is
-in the Slab, in six none are, and in none are two. An item page exists because
-its item is in the Slab, so the title always finds exactly one of those.
+No item page needs the argument. Where a title is shared, the item in the Slab
+is the one drawn, and an item page's item is always the Slab one. Pass the
+internal name on a page whose title is not an item's, or where no candidate is
+in the Slab.
 
-The rivals are trophy and nametag replicas, gem shop services and
-<code>REPLACE ME</code> &mdash; things the wiki writes no page about. Asking an
-editor to disambiguate against them would be asking about items that do not
-exist as far as the wiki is concerned.
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The item's internal name. Only needed where the page's title is not an item's, or where no candidate is in the Slab.
+|-
+| <code>notes</code> || Wikitext to place under the box. Whatever the page's editor wrote; the bot never fills it.
+|}
 
-The argument is still there for a page whose title is not an item's at all,
-which is how the sandbox draws these. Where the title finds none, or several
-with no Slab member between them, the box says so rather than guessing.
+=== What it draws ===
+One of four shapes, chosen by the data rather than by the item's type: a card, a
+stamp, a fishing toolkit, or an ordinary item. Every shape ends with the sell
+price, the type and the source.
 
-=== What it does not change ===
-It calls [[Template:InfoItem]] with the arguments an editor would have typed, so
-'''the box looks exactly as it does today''' and any difference is a difference
-in the data rather than in the drawing. Measured on 60 item pages: 53 render
-identically, 4 differ only by set information the wiki had never filled in, and
-3 lose a set membership the wiki asserts and the game does not record.
+The '''sell price''' is the craft value where the item is craftable &mdash; its
+raw materials summed, each at its own price &mdash; and the game's own price
+where it is not.
 
-=== Two things it works out rather than reads ===
-'''The sell price''' is the craft value &mdash; the raw materials an item comes
-to, each at its own price &mdash; where the item is craftable, and the game's own
-price where it is not. Those are different numbers: Wooden Spear sells for 265
-in the game's files and the wiki has always shown 7. Checked on 80 hand-written
-pages, all 80 agree, and the 22 that can tell the two apart follow the expanded
-materials rather than the direct ingredients.
+The '''source''' names up to six, then links the tables below the box.
 
-'''A statue's bonus''' is its effect with the game's <code>@</code> taken out.
-The mark is where the running game writes your own total, and the wiki prints the
-words without it.
+A '''statue''', '''cape''', '''nametag''' and '''chat ring''' draw a gallery
+rather than one picture.
 
-=== A zero is not passed ===
-<code>ItemData</code> stores <code>0</code> where a helmet has no weapon power,
-because that is a fact about the helmet. The infobox draws a row for every
-argument it is given, and the editors who wrote these pages simply left the
-zeroes out &mdash; so this does too, or every box would grow a `Weapon Power 0`
-it has never had.
+=== It stores nothing ===
+The <code>Items</code> table is [[Template:InfoItem]]'s. This fills no Cargo
+table of its own.
 </noinclude><includeonly>{{#invoke:ItemBox|render|{{{1|}}}|notes={{{notes|}}}}}</includeonly>

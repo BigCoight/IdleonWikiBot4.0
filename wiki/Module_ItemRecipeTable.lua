@@ -2,13 +2,11 @@ local p = {}
 
 local Lookup = require('Module:ItemLookup')
 
--- What `{{detrecipe}}` is given as its first argument: it computes
+-- What `{{ItemRecipeRow}}` is given as its first argument: it computes
 -- `(n/2)+5` pixels of left padding from it.
 --
--- **Read off the hand-written pages, not chosen.** A nested recipe there walks
--- 3, 40, 80, 120, 160, 200, 240 -- so every level below the first is worth 40
--- and the top level is 3 rather than 0. Prehistoric Bracers goes six deep and
--- uses all seven.
+-- The top level is 3 and every level below it is worth 40, as the hand-written
+-- pages are numbered.
 local TOP = 3
 local STEP = 40
 
@@ -24,20 +22,15 @@ end
 
 -- The leaves of the tree, summed per item, shallowest first.
 --
--- **A leaf is a step no deeper step follows** -- the tree read as a list, which
--- is the same walk `Module:ItemBox` does to work out a craftable item's sell
--- price. It is what the raw materials actually come to.
+-- A leaf is a step no deeper step follows -- the raw materials, the same walk
+-- `Module:ItemBox` sums for a craftable item's sell price.
 --
--- **Shallowest first, because that is the order the hand-written pages use.**
--- The steps arrive depth-first, so taking the leaves as they come puts the
--- deepest ingredient at the top and an editor's table has it at the bottom.
+-- Shallowest first, as the hand-written pages order them: the steps arrive
+-- depth-first, which would put the deepest ingredient at the top.
 --
--- **An item can be a leaf at two depths, and then the shallower one places
--- it.** Protectors Pride wants Distilled Water twice -- 15 for the ring it is
--- built from and 35 for the ring itself -- and the editors list the 50 among
--- the top-level ingredients, not among the deeper ones. Filing it by where it
--- was first seen puts it in the wrong group on 16 of 410 recipes; filing it by
--- its shallowest gets all 410.
+-- An item that is a leaf at two depths is placed by its shallowest. Protectors
+-- Pride wants Distilled Water 15 deep and 35 at the top, and the 50 belongs
+-- with the top-level ingredients.
 local function totals(steps)
     local sum, depth, at, order = {}, {}, {}, {}
     for place, one in ipairs(steps) do
@@ -70,9 +63,8 @@ function p.render(frame)
     local one, problem = Lookup.one(given)
     if problem then return problem end
     -- Joined to `ItemData` for the name: the steps hold internal names and
-    -- `{{ItemDisplay}}` wants the name a reader knows. Checked on all 3,404
-    -- steps: every one of them has an `ItemData` row, so an inner join drops
-    -- nothing.
+    -- `{{ItemDisplay}}` wants the name a reader knows. Every step has an
+    -- `ItemData` row, so an inner join drops nothing.
     local steps = mw.ext.cargo.query(
         'ItemRecipeSteps,ItemData',
         'ItemRecipeSteps.Indent=Indent,ItemRecipeSteps.Quantity=Quantity,' ..
@@ -84,26 +76,25 @@ function p.render(frame)
             limit = '500',
         })
     if #steps == 0 then
-        -- Silent on purpose. Most items are not craftable and a page saying so
-        -- on every one of them is noise; the sources table already says where
-        -- the item does come from.
+        -- Silent. Most items are not craftable, and the sources table above
+        -- already says where the item comes from.
         return ''
     end
     local recipe = {}
     for _, step in ipairs(steps) do
-        recipe[#recipe + 1] = '{{detrecipe|' ..
+        recipe[#recipe + 1] = '{{ItemRecipeRow|' ..
             padding(tonumber(step.Indent) or 0) .. '|' ..
             step.Name .. '|' .. number(step.Quantity) .. '}}'
     end
     local sum, order = totals(steps)
     local total = {}
     for _, name in ipairs(order) do
-        total[#total + 1] = '{{detrecipe/totals|' .. name .. '|' ..
+        total[#total + 1] = '{{ItemRecipeTotalRow|' .. name .. '|' ..
             string.format('%g', sum[name]) .. '}}'
     end
     return frame:preprocess(
-        '{{detrecipe/tab\n|reci=\n' .. table.concat(recipe, '\n') ..
-        '\n|tot=\n' .. table.concat(total, '\n') .. '\n}}')
+        '{{ItemRecipeTabs\n|recipe=\n' .. table.concat(recipe, '\n') ..
+        '\n|totals=\n' .. table.concat(total, '\n') .. '\n}}')
 end
 
 return p

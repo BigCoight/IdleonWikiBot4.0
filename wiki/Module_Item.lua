@@ -38,15 +38,10 @@ local PARAMETER = { Type = 'type' }
 
 -- One slice of the items, as {{ItemDataStore}} calls.
 --
--- `from` and `to` count from 1 and are inclusive. **The storing is split across
--- several Data: pages and the data page is not** -- one JSON page stays the
--- truth, and only the calling is divided.
---
--- It has to be. MediaWiki's preprocessor builds the whole expansion in PHP
--- memory, and 2,461 calls of 32 parameters exhausts the 128 MB limit outright:
--- a fatal error, not a slow page. Measured on this wiki -- 1,000 rows expand in
--- 1.9 seconds, 1,500 rows die. 800 leaves room for the game to grow without
--- anybody having to notice.
+-- `from` and `to` count from 1 and are inclusive. The calling is split across
+-- several Data: pages; the JSON page holding the data is not. MediaWiki's
+-- preprocessor builds the whole expansion in PHP memory and dies outright at
+-- the 128 MB limit, so a slice is 800 rows.
 function p.store(frame)
     local from = tonumber(frame.args.from) or 1
     local to = tonumber(frame.args.to) or math.huge

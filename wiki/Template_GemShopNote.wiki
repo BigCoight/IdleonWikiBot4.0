@@ -42,18 +42,16 @@ The table draws the item's own picture where the game names an item, and the
 purchase's own name where it does not. The two names often differ — the shop's
 <code>Legion Commander Hat</code> is the game's <code>Legion Commander
 Bicorne</code> — so the table tries both, and a picture filed under either is
-found without an entry here. '''105 of the 109 find a file.'''
+found without an entry here.
 
 Naming a file here fixes one of the rest without touching the bot or a
 template, and the entry can be removed once a picture is uploaded under either
 name.
 
 === What this cannot do ===
-'''It cannot add a row.''' The table shows what the shop sells today, and a
-purchase the game has stopped offering is not in the data at all. Six are on
-this wiki and not in the current build, all of them former Limited Specials:
-Arcanist Crown, Deathblossom Pendant, Demon Horns, Storage Chest, Summer
-Cooler and Summer Shovel Nametag. A record of those is a hand-written list on
+'''It cannot add a row.''' The table shows what the shop sells now, and a
+purchase the game has stopped offering is not in the data at all. A record of a
+withdrawn purchase is a hand-written list on
 the article, not an entry here.
 
 ### Cargo Declare ###

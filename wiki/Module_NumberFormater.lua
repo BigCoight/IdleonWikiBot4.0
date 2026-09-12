@@ -73,14 +73,10 @@ local TINY = 0.001
 -- Three significant figures, which is what a fraction gets when no mode is
 -- asked for.
 --
--- **This rule is the wiki's, and it is here because the game has none.** Its
--- finest mode stops at three decimals, so 0.004 is the smallest number it can
--- write: 0.0004 and everything below it comes out of the game as `0`. A page
--- saying a bonus is `0` when it is not is worse than a page saying `0.0004`.
---
--- Three figures rather than some other count because that is what the suffix
--- ladder gives at the other end -- `1.24 M`, `124 M` -- so one rule now covers
--- the whole range instead of two that meet in the middle.
+-- The wiki's rule, the game having none: its finest mode stops at three
+-- decimals, so anything below 0.004 comes out of the game as `0`. Three figures
+-- is what the suffix ladder gives at the other end -- `1.24 M`, `124 M` -- so
+-- one rule covers the whole range.
 local function significant(value)
     if value == 0 then return '0' end
     if value < TINY then
@@ -136,10 +132,8 @@ function p.formatnumber(arg, mode)
     -- rather than a string gets that for free, so it is undone here rather
     -- than at every call site.
     --
-    -- Only above 1. A small one is never read as digits: it is not equal to
-    -- its own floor, so it goes to `significant`, which works from the value.
-    -- Writing it out instead would need a fixed number of decimals, and any
-    -- number chosen is a cliff -- 20 of them turns 1e-21 into zero.
+    -- Only above 1. A small number is not equal to its own floor, so it goes
+    -- to `significant`, which works from the value rather than the digits.
     if text:lower():find('e') ~= nil and tonumber(text) ~= nil
             and math.abs(tonumber(text)) >= 1 then
         text = NumberParser.parse(text)
@@ -156,14 +150,14 @@ function p.formatnumber(arg, mode)
     elseif SMALL[mode or ''] ~= nil and value ~= nil and math.abs(value) < 100 then
         said = SMALL[mode](math.abs(value))
     elseif value ~= nil and math.abs(value) < 1000 and value ~= math.floor(value) then
-        -- Tested on the VALUE, not on whether the text holds a point. Lua
-        -- writes a small float as `2e-06`, which has no point in it and whose
-        -- digits read as 206 -- so a millionth came out as two hundred and six.
-        -- A fraction, and no mode asked for. The game floors here and the
-        -- value disappears, so it is written to three significant figures
-        -- instead -- see `significant`, which is the wiki's rule and not the
-        -- game's. A big whole number never reaches here: it equals its own
-        -- floor, so it goes on to the digit-string path that keeps it exact.
+        -- Tested on the VALUE, not on whether the text holds a point: Lua
+        -- writes a small float as `2e-06`, which has no point and whose digits
+        -- read as 206.
+        --
+        -- A fraction with no mode asked for. The game floors here and the value
+        -- disappears, so it is written to three significant figures instead --
+        -- see `significant`. A big whole number equals its own floor and goes
+        -- on to the digit-string path, which keeps it exact.
         said = significant(math.abs(value))
     elseif #whole <= 3 then
         said = whole

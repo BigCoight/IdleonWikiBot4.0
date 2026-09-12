@@ -6,8 +6,8 @@
 | content = Its parameters match the data [[Module:Arcade/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ArcadeShop''' table.
 }}
 
-Declares and fills the '''ArcadeShop''' Cargo table — the 72 bonuses the Gold
-Ball Shop sells. [[Data:Arcade]] calls it once per bonus.
+Declares and fills the '''ArcadeShop''' Cargo table — every bonus the Gold Ball
+Shop sells. [[Data:Arcade]] calls it once per bonus.
 
 '''Do not call this by hand on an article.''' A row stored from anywhere else is
 a duplicate the queries cannot tell from a real one.
@@ -34,10 +34,8 @@ alone does not always say which.
 Every gold ball the hundred levels cost, from the game's <code>ArcadeCost</code>.
 
 '''Levels 0 to 99, not 1 to 100.''' The price of the next level is worked out
-from the level you are on, so the hundredth is bought at level 99. The
-[[Arcade]] article's Bonus Cost table totals 1 to 100 instead and so prints
-every figure one step high — 33,155 for a standard bonus where the game charges
-'''32,457'''.
+from the level a player is on, so the hundredth is bought at level 99. Totalling
+1 to 100 gives every figure one step high.
 
 The [[Gold Ball Stamp]] takes up to 40% off. That reads a save, so it is not
 here.

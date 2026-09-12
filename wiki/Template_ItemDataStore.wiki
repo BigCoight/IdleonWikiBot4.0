@@ -6,8 +6,8 @@
 | content = Its parameters match the data [[Module:Item/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemData''' table.
 }}
 
-Declares and fills the '''ItemData''' Cargo table — every item the game defines,
-2,461 of them. [[Data:Item]] calls it once per item.
+Declares and fills the '''ItemData''' Cargo table &mdash; every item the game
+defines. [[Data:Item]] calls it once per item.
 
 '''Do not call this by hand on an article.''' A row stored from anywhere else is
 a duplicate the queries cannot tell from a real one.
@@ -16,58 +16,46 @@ Run '''Create data''' after changing the declaration:
 [[Special:RecreateCargoData/ItemDataStore]].
 
 === The key is <code>InternalName</code> ===
-Not the name. '''2,461 items carry 2,341 distinct names''' — <code>Infinite
-Forge</code> sits on 23 ids and <code>Strung Jewels</code> on 23 more — so a
-name cannot identify an item. Nor is a name stable: <code>PetEgg</code> is
-called ''Mob Egg'' today and was ''Pet Egg'' in 2023, and the id never moved.
-Keyed on the name that reads as a deletion and an insertion; keyed on the id it
-is one row with a new label.
+A name identifies no item: <code>Infinite Forge</code> sits on 23 ids and
+<code>Strung Jewels</code> on 23 more. A name can also change while the id
+stays, so keying on the id keeps the row.
 
 === Name and NameKey ===
-<code>Name</code> is '''what the wiki calls the item''', which is not always
-what the game calls it. The game ships <code>Goldfish</code> for the fish you
-keep ''and'' for the dungeon copy that evaporates, and a wiki has one page per
-title — so the copy is published as ''Goldfish (Dungeon)''. Eight names are
-disambiguated this way.
+<code>Name</code> is what the wiki calls the item, which is not always what the
+game calls it. Where two items share a title, one is published disambiguated:
+the dungeon copy of <code>Goldfish</code> is ''Goldfish (Dungeon)''.
 
-<code>NameKey</code> is <code>Name</code> with apostrophes removed, and '''it is
-what a query should match on'''. Cargo strips backslashes before building SQL,
-so an apostrophe cannot be escaped: it ends the string and the query ''fails''
-rather than missing. 24 item names carry one, and across all 2,461 no two names
-share a key.
+<code>NameKey</code> is <code>Name</code> with apostrophes removed, and it is
+what a query should match on. Cargo strips backslashes before building SQL, so
+an apostrophe cannot be escaped: it ends the string and the query fails rather
+than missing. No two names share a key.
 
 === SlabOrder ===
-Where the Picture Book lists it, counting from '''0''' — Copper Ore is 0. Absent
-for the 534 items the Slab does not hold. A query for everything in the Slab is
-<code>SlabOrder >= 0</code>, and a query written <code>SlabOrder</code> alone
-loses the first item.
+Where the Picture Book lists it, counting from '''0'''. Absent for an item the
+Slab does not hold. Query everything in the Slab as <code>SlabOrder >= 0</code>;
+<code>SlabOrder</code> alone loses the first item.
 
 === What is not here ===
-'''The nested blocks are tables of their own.''' A card's own row, a stamp's
-curve, a statue's bonus, a fishing toolkit, a golden food, a trap box and an
-item's set are objects, and Cargo has no nesting — so each is its own table
-rather than forty more columns that are empty on nine rows in ten.
+A card's own row, a stamp's curve, a statue's bonus, a fishing toolkit, a golden
+food, a trap box and an item's set are each their own table. Cargo has no
+nesting, and a column here would be empty on nine rows in ten.
 
 <code>DropChance</code>, <code>ItemId</code> and <code>Bonus</code> are absent
-for the same reason one level down: each belongs to a kind that has a table, so
-each lives there. <code>Bonus</code> is the one that shows why — it is carried
-by stamps and statues and nothing else, so a column here would hold two
+for the same reason: each belongs to a kind that has a table. <code>Bonus</code>
+is carried by stamps and statues alone, and a column here would hold two
 different quantities under one name.
 
-=== SellPrice is a Float, and it has to be ===
+=== SellPrice is a Float ===
 Cargo's <code>Integer</code> is a MySQL <code>INT</code> and stops at
-'''2,147,483,647'''. '''24 items ask for more''' — <code>StampC10</code> sells
-for a trillion and <code>InvBag115</code> for 2.5×10³⁸ — and a value past the
-column's range does not round or truncate: the insert '''fails''', and Cargo
-abandons every row after it on the page. Measured before this was a Float:
-<code>Data:Item 1</code> expanded all 800 of its calls and stored 595, stopping
-at the first oversized price.
+'''2,147,483,647'''. Some items ask for more: <code>StampC10</code> sells for a
+trillion and <code>InvBag115</code> for 2.5&times;10&sup3;&#8312;. A value past
+the column's range does not round or truncate &mdash; the insert fails, and
+Cargo abandons every row after it on the page.
 
 === An empty parameter is a missing field, not a zero ===
-A row carries only the fields its kind has: seven for the plainest item,
-twenty-four for a helmet. A helmet with '''0''' weapon power stores 0, because
-that is a fact about the helmet; a card stores nothing there, because weapon
-power is not a thing a card has.
+A row carries only the fields its kind has. A helmet with '''0''' weapon power
+stores 0; a card stores nothing there, weapon power not being a thing a card
+has.
 
 === Cargo Declare ===
 {{#cargo_declare:_table=ItemData

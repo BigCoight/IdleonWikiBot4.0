@@ -3,12 +3,9 @@
 -- Takes a probability -- 0.00025 -- and shows what a reader wants, which is
 -- how often rather than how likely: `1 in 4 K`, with the percentage on hover.
 --
--- **The formatting is not done here.** Module:NumberFormater carries the
--- game's own rules, read off its bundle, and this calls into them: three
--- significant figures, the K/M/B/T/Q/QQ ladder, and an exponent below 0.001.
--- This module used to keep its own copies of significant figures, thousands
--- separators and a tiny-value cutoff; three copies of one rule is three places
--- for it to drift.
+-- The formatting is Module:NumberFormater's, which carries the game's own
+-- rules: three significant figures, the K/M/B/T/Q/QQ ladder, and an exponent
+-- below 0.001.
 --
 -- What is still this module's own business is everything that makes a chance a
 -- chance: turning it upside down, the rare-table marker, the sort value, and

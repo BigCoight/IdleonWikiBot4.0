@@ -1,0 +1,32 @@
+<noinclude>
+The two tabs a recipe is drawn in: the tree as the anvil asks for it, and the
+raw materials it comes to. Drawn by [[Template:ItemRecipe]].
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>recipe</code> || The tree's rows, each a [[Template:ItemRecipeRow]].
+|-
+| <code>totals</code> || The totals' rows, each a [[Template:ItemRecipeTotalRow]].
+|}
+
+=== Usage ===
+<pre>{{ItemRecipeTabs
+|recipe={{ItemRecipeRow|3|Copper Bar|5}}
+|totals={{ItemRecipeTotalRow|Copper Ore|50}}
+}}</pre>
+</noinclude><includeonly><div class="detrecipe"><tabber>
+Recipe=
+{| class="wikitable"
+! style="width:80%;"|Item
+! Qty
+|-{{{recipe|}}}
+|}
+|-|Totals=
+{| class="wikitable"
+! style="width:80%;"|Item
+! Qty
+|-{{{totals|}}}
+|}
+</tabber></div></includeonly>

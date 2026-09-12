@@ -2,11 +2,8 @@ local p = {}
 
 local Lookup = require('Module:ItemLookup')
 
--- The words the Type column uses, taken from the wiki's own vocabulary rather
--- than invented: `Module:Usedin` calls a recipe `Smithing` and a quest
--- `Quests`, and `UsedinExtraData` -- the table editors fill by hand -- already
--- spells Post Office, Construction, Refining, Chip Repository Purchase, Jewel
--- Spinner Purchase and Alchemy Bubble.
+-- The words the Type column uses, as `Module:Usedin` and `UsedinExtraData`
+-- spell them.
 local KIND = {
     Recipe = 'Smithing',
     Quest = 'Quests',
@@ -21,13 +18,11 @@ local KIND = {
     Prayer = '[[Worship#Prayers|Prayers]]',
 }
 
--- Kinds whose `Reference` is an item's internal name and has to be joined to
--- `ItemData` before a reader sees it. **Measured**: 1,067 of 1,067 recipe rows
--- and 39 of 39 refinery rows resolve, and no other kind resolves at all.
+-- Kinds whose `Reference` is an item's internal name, joined to `ItemData`
+-- before a reader sees it.
 local BY_ITEM = { Recipe = true, Refinery = true }
 
--- Kinds whose `Reference` is already a page title. `Building` names all 27 of
--- its constructions and nothing else names anything.
+-- Kinds whose `Reference` is already a page title.
 local BY_NAME = { Building = true }
 
 -- Where each group sits, following the order the hand-written table uses:
@@ -36,25 +31,13 @@ local SMITHING, STAMPS, MIDDLE, QUESTS = 1, 2, 3, 99
 
 -- What a quantity column says where there is no single number to give.
 --
--- `{{Numdisplay}}` renders `<BAD NUMBER>` for anything it cannot parse, and
--- passes through exactly two literals: `Lots`, which the hand-written rows have
--- always used, and this one, which was added beside it.
+-- `{{Numdisplay}}` passes this and `Lots` through and calls anything else a bad
+-- number.
 local UNCOUNTED = '∞'
 
--- Kinds whose stored quantity is a **base cost that grows with the level**, not
--- the cost. Publishing the base as though it were the price is the one way this
--- column can mislead: a bubble wants more of an item at every level, and `10`
--- reads as the whole of it.
---
--- **Which kinds, read off the wiki rather than guessed.** `UsedinExtraData` is
--- unanimous per type: Alchemy Bubble says `Lots` on all 162 rows, Post Office on
--- all 118, Refining on all 24, Prayers on all 19, and every other type writes a
--- number on every row -- Construction 58, Vials 84, Chips 22, Jewels 21. The
--- salt lick is not in their table and the game's own column is named
--- `base_cost`, which settles it the same way.
---
--- **The number stays in the data.** `ItemUses.Quantity` is what the game says
--- and a page that wants the base can still ask; this is the reading of it.
+-- Kinds whose stored quantity is a base cost that grows with the level, not the
+-- cost. A bubble wants more of an item at every level, so the base read as a
+-- price is wrong. The number stays in `ItemUses.Quantity`.
 local SCALES = {
     Bubble = true, PostOffice = true, Refinery = true,
     SaltLick = true, Prayer = true,
@@ -68,11 +51,8 @@ local function quantity(value, kind)
     return text
 end
 
--- Which picture an NPC has, or nil for the two that have none.
---
--- `mw.title(...).file.exists` is an expensive parser call and a page is allowed
--- 100, so the answer is remembered: a page has one or two quest rows and the
--- same NPC can give several of them.
+-- Which picture an NPC has, `gif` or `png`, or nil for one that has neither.
+-- Remembered per NPC: `file.exists` is an expensive parser call.
 local KNOWN = {}
 
 local function quest_icon(who)
@@ -108,16 +88,10 @@ end
 
 --- Every hand-written row for this item, by the label it shows and in order.
 --
--- **`UsedinExtraData` is mostly this table's own facts with a picture on
--- them.** For Fly it holds five rows -- the Post Office, the chip, the bubble,
--- the refinery, the vial -- which are the five `ItemUses` already has, written
--- out with an icon and a link to the section that explains them. Measured
--- across the wiki: 369 item-and-kind pairs appear in both and 363 hold the same
--- number of rows, so pairing them up adds presentation and claims nothing new.
---
--- What it holds beyond that is real and is drawn as written: Bonus Levels,
--- Smithing Points, Forging and one Secret, 73 rows no table of the game's
--- describes.
+-- Mostly the same facts `ItemUses` holds, with an icon and a link to the
+-- section that explains them, which supply the presentation for a matching
+-- row. What it holds beyond them -- Bonus Levels, Smithing Points, Forging --
+-- is drawn as written.
 local function hand_written(name)
     local rows = mw.ext.cargo.query('UsedinExtraData', 'Icon,Source,Amount,Type',
         { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '100' })
@@ -206,10 +180,8 @@ function p.render(frame)
                 shown = what
                 -- The NPC's idle animation, as the hand-written table shows it.
                 -- It goes in the label rather than through `Icon`, because that
-                -- parameter appends `.png` and an NPC is a `.gif`: 59 of the 61
-                -- quest-giving NPCs have one. The two that do not -- Dog Bone
-                -- has only a `.png`, Wavey Wayne has neither -- get no picture
-                -- rather than a broken one.
+                -- parameter appends `.png` and an NPC is a `.gif`. An NPC with
+                -- neither gets no picture rather than a broken one.
                 local picture = quest_icon(who)
                 label = (picture and ('[[File:' .. who .. '.' .. picture ..
                                       '|40px|link=]] ') or '') ..
@@ -217,10 +189,9 @@ function p.render(frame)
             end
         end
         local kind = KIND[row.Kind] or row.Kind or ''
-        -- The hand-written row for the same thing, found by the label both
-        -- draw: ours says `Power Cauldron: WYOMING BLOOD` and theirs
-        -- `Wyoming Blood`, and the part after the colon is the half that
-        -- matches.
+        -- The written row for the same thing, matched on the label both draw:
+        -- `Power Cauldron: WYOMING BLOOD` meets `Wyoming Blood` after the
+        -- colon.
         local plain = shown:match('^.*: (.*)$') or shown
         local mine = extra[mw.ustring.lower(plain)]
         local amount = quantity(row.Quantity, row.Kind)
@@ -268,7 +239,7 @@ function p.render(frame)
 
     local drawn = {}
     for _, row in ipairs(out) do
-        drawn[#drawn + 1] = '{{Usedin/row|1=' .. row.label ..
+        drawn[#drawn + 1] = '{{ItemUsedInRow|1=' .. row.label ..
             '|2=' .. row.amount .. '|3=' .. row.kind ..
             (row.icon ~= '' and ('|Icon=' .. row.icon) or '') ..
             (row.tip ~= '' and ('|TooltipString=' .. row.tip) or '') .. '}}'

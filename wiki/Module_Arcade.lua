@@ -50,9 +50,8 @@ end
 
 -- A whole number with thousands separators: 284977 -> 284,977.
 --
--- Not {{Numdisplay}}, which writes 285 K above a hundred thousand. That is the
--- right thing for a bonus you are reading past and the wrong thing for a price
--- you are saving up for, and the hand-written table gave the exact figure.
+-- Not {{Numdisplay}}, which writes 285 K above a hundred thousand. A price is
+-- given exactly.
 local function commas(number)
     local digits = tostring(number or ''):gsub('[^%d]', '')
     if digits == '' then return '' end
@@ -73,16 +72,12 @@ local ICON = '48px'
 
 -- A rotation of the gold ball shop: the bonuses named by `ids`, as a grid.
 --
--- Drawn here rather than by a Cargo query for two reasons, and either alone
--- would be enough. A query returns rows in the TABLE's order, and a rotation is
--- given in the game's own order -- so the ids have to be put back the way they
--- were asked for. And a query fills a table's rows one after another and cannot
--- wrap them every third, which is what makes this a grid rather than a list.
+-- Drawn here rather than by a Cargo query: a query returns rows in the table's
+-- order and a rotation is given in the game's, and a query cannot wrap its rows
+-- every third, which is what makes this a grid.
 --
--- Everything shown is the bonus at full: there is no save behind a wiki page,
--- so the level you are on and what your next level costs are not facts this can
--- state. What it can state is where the bonus tops out and what getting there
--- costs.
+-- Everything shown is the bonus at full. A wiki page has no save behind it, so
+-- the level a reader is on is not a fact this can state.
 function p.shop(frame)
     local ids = {}
     for one in tostring(frame.args.ids or ''):gmatch('%d+') do
@@ -114,11 +109,10 @@ function p.shop(frame)
     local classes = 'wikitable'
     if collapsed then classes = classes .. ' mw-collapsible mw-collapsed' end
 
-    -- A collapsed table needs a caption, or only part of it collapses.
-    -- `jquery.makeCollapsible` puts the toggle in the caption when there is
-    -- one and folds every row away; with no caption it puts the toggle in the
-    -- first row and leaves that row showing, which here is the first three
-    -- cards. So one is supplied rather than left to the caller.
+    -- A collapsed table needs a caption, so one is always supplied.
+    -- `jquery.makeCollapsible` puts the toggle in the caption and folds every
+    -- row away; with no caption the toggle goes in the first row, which stays
+    -- showing.
     local caption = frame.args.caption
     if (caption == nil or caption == '') and collapsed then
         caption = 'Bonuses'
@@ -133,8 +127,8 @@ function p.shop(frame)
         if (at - 1) % ACROSS == 0 then out[#out + 1] = '|-' end
         local row = byId[id]
         if row == nil then
-            -- Named but not in the table. Said rather than skipped: a silently
-            -- shorter grid looks like a rotation with fewer bonuses in it.
+            -- Named but not in the table. Drawn as a gap rather than skipped,
+            -- so the grid is not silently short.
             missing[#missing + 1] = tostring(id)
             out[#out + 1] = "|style='vertical-align:top'|<span class=\"error\">" ..
                 'no bonus ' .. tostring(id) .. '</span>'
@@ -147,9 +141,8 @@ function p.shop(frame)
                 '|link=]] ',
                 "'''", tostring(row.Bonus or ''), "'''<br>",
                 -- No max level on a card: it is 100 for every bonus in the
-                -- shop, so saying it nine times a rotation is nine times the
-                -- same sentence. `MaxLevel` stays in Cargo for a page that
-                -- wants to state it once.
+                -- shop. `MaxLevel` is in Cargo for a page that wants to state
+                -- it once.
                 "<small>'''Max Bonus:''' ", most, '<br>',
                 -- No ball beside the number: the wiki has no file for a plain
                 -- gold ball, and a red link is worse than a bare figure.
@@ -169,9 +162,8 @@ end
 -- `data-sortable-default` picks one to start on, so the table opens showing the
 -- current rotation and the reader clears the filter to see all of them.
 --
--- Which nine are on offer is the one thing here a person still has to say. A
--- rotation is an event with no date in the game's files, so `purchasable` is
--- hand-set -- one line per rotation, against the sixty-odd rows it used to be.
+-- Which nine are on offer is hand-set in `purchasable`: a rotation is an event
+-- with no date in the game's files.
 function p.all(frame)
     local ok, rows = pcall(mw.ext.cargo.query, 'ArcadeShop',
         'Ordering,Bonus,MaxBonus,IsPercent,CostToMax',

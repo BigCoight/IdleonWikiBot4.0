@@ -22,14 +22,10 @@ Spectacular Pets, which the wiki files under Exclusive — so it takes both:
 === Group names ===
 <code>Legacy</code>, <code>Fallen Spirits</code>, <code>Shallow Waters</code>,
 <code>Exclusive Pets</code>, <code>Spectacular Pets</code>. These are the
-game's own banner headings and match this wiki's tabs one for one: every
-companion in each tab is in the group named, 35 of 35 across the three pulled
-banners.
+game's own banner headings and match this wiki's tabs one for one.
 
 === Chances ===
-All three pulled banners carry them, and against this wiki's own figures they
-reproduce '''Legacy 11 of 11, Fallen Spirits 12 of 12 and Shallow Waters 12 of
-12'''.
+All three pulled banners carry them.
 
 '''Legacy has five food tiers, the others four''', because the game prices it
 differently: a weight per companion scaled by the tier, against a shared table

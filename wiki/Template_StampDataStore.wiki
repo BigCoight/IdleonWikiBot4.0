@@ -6,18 +6,19 @@
 | content = Its parameters match the data [[Module:ItemExtras/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''StampData''' table.
 }}
 
-Declares and fills the '''StampData''' Cargo table — one row per stamp. [[Data:ItemExtras]] calls it once per row.
+Declares and fills the '''StampData''' Cargo table &mdash; one row per stamp and
+its upgrade curve. [[Data:ItemExtras]] calls it once per row.
 
 '''Do not call this by hand on an article.''' A row stored from anywhere else is a duplicate the queries cannot tell from a real one.
 
 Run '''Create data''' after changing the declaration: [[Special:RecreateCargoData/StampDataStore]].
 
 === About this table ===
-128 stamps and their upgrade curves.
-
 '''EffectText and EffectCode are not the same thing.''' The first is the sentence a reader sees, <code>+{ Base Damage</code>; the second is the game's own code for it, <code>BaseDmg</code>.
 
-'''The material has one column, not three.''' Its quantity is <code>-1</code> on all 128 and its kind is <code>Item</code> on all 128 -- the real cost is <code>MaterialCostBase</code> and <code>MaterialCostGrowth</code>, and -1 is the sentinel saying so.
+'''The material has one column, not three.''' Its stored quantity is the
+sentinel <code>-1</code> and its kind is always <code>Item</code>. The cost is
+<code>MaterialCostBase</code> and <code>MaterialCostGrowth</code>.
 
 <code>ScalingFunc</code>, <code>ScalingX1</code> and <code>ScalingX2</code> are the growth function and its two arguments, the same shape [[Template:ArcadeShopStore|ArcadeShop]] publishes.
 

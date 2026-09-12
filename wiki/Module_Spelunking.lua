@@ -122,10 +122,9 @@ function p.store(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
--- `#data.rocks` is 0 here, not 115. mw.loadJsonData hands back a read-only
--- proxy table, and the length operator is not implemented on it -- `ipairs`
--- walks it correctly, so the two disagree and only the count is wrong. Counted
--- by walking for that reason.
+-- Counted by walking. `mw.loadJsonData` hands back a read-only proxy, on which
+-- the length operator is not implemented and returns 0; `ipairs` walks it
+-- correctly.
 function p.count()
     local found = 0
     for _ in ipairs(data.rocks) do found = found + 1 end
@@ -174,10 +173,8 @@ function p.elixirs(frame)
         local said = row.Description or ''
         said = said:gsub('{', tostring(row.Quantity or ''))
         -- `@` last: the game writes a space either side of it, and the two left
-        -- behind collapse into one when the page is drawn. No elixir carries
-        -- any of the other marks today, so `?` never appears here; it is the
-        -- same placeholder the shop uses, so that one added by a patch does not
-        -- read differently three tables apart.
+        -- behind collapse into one when the page is drawn. Any other mark
+        -- becomes `?`, the same placeholder the shop uses.
         said = said:gsub('[%$#%^]', '?'):gsub('@', '')
         out[#out + 1] = table.concat({
             '|style="text-align: center"|[[File:Spelunking Elixir ',
@@ -196,10 +193,9 @@ end
 
 -- How big an amber icon is drawn.
 --
--- The files are uploaded at twice the game's size, so left to itself one draws
--- 60 pixels wide and towers over the sentence it sits in. Held to a height
--- rather than a width: the five tiers are 27 pixels tall and between 27 and 30
--- wide, so a width would leave them at four different heights on one line.
+-- The files are uploaded at twice the game's size, so a size is given. Held to
+-- a height rather than a width: the five tiers are one height and four widths,
+-- and a width would leave them uneven on one line.
 local AMBER = 'x20px'
 
 -- The amber ladder: a bullet per tier, saying what one is worth in every tier
@@ -263,10 +259,9 @@ end
 -- A price, and the same price again in the biggest amber it is worth at least
 -- one of -- `238.1 K (blue 238)`.
 --
--- Counted in digits rather than divided. The far corner of the shop costs more
--- than 1e38 and Lua's number is a float, so dividing would round the answer
--- before it reached the page. Every denominator is a power of ten, so dropping
--- that many digits off the end IS the division, and it is exact.
+-- Counted in digits rather than divided: the shop's prices pass 1e38 and Lua's
+-- number is a float. Every denominator is a power of ten, so dropping that many
+-- digits off the end is the division, exactly.
 local function priced(value, ladder)
     local digits = tostring(value or ''):gsub('[^%d]', '')
     if digits == '' then return '' end
@@ -330,11 +325,10 @@ function p.shop(frame)
         -- the per-level bonus, which the wiki writes as '''(N/Lvl)''', and `@`,
         -- a line break the game already puts a space either side of.
         --
-        -- `Description` is the fallback, and it is the raw sentence: a wiki
-        -- whose store has not been re-run since `Filled` was declared has an
-        -- empty column, and printing the game's marks at a reader is worse than
-        -- printing `?`. **The placeholder is not `x`** -- the game writes `x`
-        -- after a multiplier itself, and `x` here printed "xx more amber".
+        -- `Description` is the fallback and is the raw sentence, for a wiki
+        -- whose store has not been re-run since `Filled` was declared. Its
+        -- marks become `?` rather than `x`: the game writes `x` after a
+        -- multiplier itself.
         local sentence = row.Filled
         if sentence == nil or sentence == '' then
             sentence = (row.Description or ''):gsub('[%$#%^~%[%]}]', '?')
@@ -372,8 +366,7 @@ end
 -- second means depends on the first, so both are shown with the function that
 -- reads them.
 --
--- **Dropping the mark is not an option.** That is what this did before Form
--- reached the table, and the cell read "x Total Spelunking POW": a finished
+-- The mark is never simply dropped: "x Total Spelunking POW" is a finished
 -- sentence missing its number, which reads as if there were none.
 local function curved(row)
     local text = row.Bonus or ''

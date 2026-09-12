@@ -1,19 +1,25 @@
 <noinclude>
-'''Superseded, and left here only so the name is not silently reused.'''
+One row of the table [[Template:ItemUsedIn]] draws: what the item is spent on,
+how many, and what kind of thing it is.
 
-This was a copy of [[Template:Usedin/row]] with one cell changed, made so that
-[[Template:ItemUsedIn]] could draw <code>&infin;</code> without touching
-[[Template:Numdisplay]]. That turned out to be unnecessary: Numdisplay passes
-the symbol through now, exactly as it has always passed <code>Lots</code>
-through, so [[Template:ItemUsedIn]] uses '''the wiki's own row template'''
-again.
+It emits a <code>&lt;tr&gt;</code>, so it belongs inside a
+<code>&lt;table&gt;</code> its caller opened.
 
-That matters for more than tidiness. Calling the real row template is what makes
-the generated table render the way a hand-written one does '''by construction'''
-rather than by a copy kept in step &mdash; the same reason
-[[Template:ItemSources]] calls <nowiki>{{detdrops}}</nowiki> and
-[[Template:ItemRecipe]] calls <nowiki>{{detrecipe}}</nowiki>. A copy is a second
-thing to keep true, and this one is not needed.
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || What the item is spent on. Wikitext, so it may be a link.
+|-
+| <code>2</code> || How many. Rendered by [[Template:Numdisplay]], which passes <code>&infin;</code> and <code>Lots</code> through and calls anything else a bad number.
+|-
+| <code>3</code> || The kind of thing, e.g. ''Smithing'' or ''Alchemy Bubble''.
+|-
+| <code>Icon</code> || A file name without its extension, drawn at 40px before the name, with a non-breaking space after it. <code>.png</code> is appended, so an NPC's <code>.gif</code> goes in parameter 1 instead.
+|-
+| <code>TooltipString</code> || Hover text on the kind, for a bonus worth stating.
+|}
 
-Nothing transcludes this.
-</noinclude>
+=== Usage ===
+<pre>{{ItemUsedInRow|[[Copper Bar]]|4|Smithing|Icon=Copper Bar}}</pre>
+</noinclude><includeonly><tr><td>{{#if:{{{Icon|}}}|[[File:{{{Icon}}}.png|40px|link=]]&#160;}}{{{1|}}}</td><td>{{Numdisplay|{{{2|}}}}}</td><td>{{{3|}}}{{#if:{{{TooltipString|}}}|{{Tooltip|{{{TooltipString}}}}}}}</td></tr></includeonly>

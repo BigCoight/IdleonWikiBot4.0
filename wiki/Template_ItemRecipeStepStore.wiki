@@ -6,10 +6,9 @@
 | content = Its parameters match the data [[Module:ItemRecipe/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''ItemRecipeSteps''' table.
 }}
 
-Declares and fills the '''ItemRecipeSteps''' Cargo table — the expanded crafting
-tree, '''one row per line'''. 3,404 rows over 410 recipes. [[Data:ItemRecipe]]
-calls it once per row, beside
-[[Template:ItemRecipeStore|<nowiki>{{ItemRecipeStore}}</nowiki>]] for the
+Declares and fills the '''ItemRecipeSteps''' Cargo table &mdash; the expanded
+crafting tree, one row per line. [[Data:ItemRecipe]] calls it once per row,
+beside [[Template:ItemRecipeStore|<nowiki>{{ItemRecipeStore}}</nowiki>]] for the
 headers.
 
 Run '''Create data''' after changing the declaration:
@@ -18,17 +17,15 @@ Run '''Create data''' after changing the declaration:
 === Indent is what makes it a tree ===
 A step at indent 1 is an ingredient of the step above it at indent 0. This is
 what <nowiki>{{detrecipe}}</nowiki> draws, and the reason the rows have an
-<code>Ordering</code>: read out of order, a tree is just a list.
+<code>Ordering</code>: read out of order, a tree is a list.
 
 === Neither the totals nor the components are stored ===
-Both are these rows read differently, and '''this was checked on all 410 rather
-than assumed''':
+Both are these rows read differently:
 
-* the '''components''' — what the anvil asks for directly — are the steps at indent 0. Identical on 410 of 410.
-* the '''totals''' — the raw materials a craft comes to — are the leaf steps summed, a leaf being a step no deeper step follows. Identical on 410 of 410.
+* the '''components''' &mdash; what the anvil asks for directly &mdash; are the steps at indent 0.
+* the '''totals''' &mdash; the raw materials a craft comes to &mdash; are the leaf steps summed, a leaf being a step no deeper step follows.
 
-Storing either would be a second copy of the same fact, to be kept true by hand
-forever after.
+Storing either would be a second copy of the same fact, kept true by hand.
 
 === Cargo Declare ===
 {{#cargo_declare:_table=ItemRecipeSteps

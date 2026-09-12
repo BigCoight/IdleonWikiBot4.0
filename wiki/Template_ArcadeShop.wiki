@@ -24,36 +24,26 @@ nine bonuses on offer at once, so nine ids is three rows.
 |}
 
 === A collapsed grid always has a caption ===
-The caption is where the '''[Expand]''' link goes, and that is what makes the
-whole grid fold away. Without one the link goes in the first row instead and
-that row stays showing — the top three cards, which is not a collapsed table.
-So <code>collapsed</code> supplies <code>Bonuses</code> when nothing else is
-given.
+The caption is where the '''[Expand]''' link goes. Without one the link goes in
+the first row instead and that row stays showing, so <code>collapsed</code>
+supplies <code>Bonuses</code> when nothing else is given.
 
 === The order is the order you write ===
 The ids are drawn in the order given, not in table order, so a rotation keeps
-the arrangement the game shows. A id with no bonus behind it says so in place
-rather than being skipped — a grid that quietly came back one card short would
-look like a rotation with eight bonuses in it.
+the arrangement the game shows. An id with no bonus behind it says so in place
+rather than being skipped, so the grid is never silently short.
 
 === What is on a card, and what is not ===
 Every figure is the bonus '''at full''': where it tops out, and what the whole
 hundred levels cost.
 
 '''The maximum level is not on a card.''' It is 100 for every bonus in the
-shop, so a grid saying it nine times says nothing nine times. It is in the
-'''ArcadeShop''' table as <code>MaxLevel</code> for a page that wants to state
-it once.
+shop, and is in the '''ArcadeShop''' table as <code>MaxLevel</code> for a page
+that wants to state it once.
 
-'''There is no level and no next-level price.''' Both are read from a save and a
-wiki page has none. A site that reads your cloud save can show ''Lv 50/100,
-Cost 317''; this cannot, and a number invented for the look of it would be
-worse than the space.
+'''There is no level and no next-level price.''' Both are read from a save, and
+a wiki page has none.
 
 '''Cost to Max is the undiscounted figure.''' The [[Gold Ball Stamp]] takes up
 to 40% off, which is also a save.
-
-=== What updates itself now ===
-* '''A new bonus appears''' and it is in the table the same patch, with its curve, its maximum and its cost.
-* '''A rebalance''' moves the maximum without anybody retyping it. The [[Arcade]] article and [[Arcade/Gold Ball Shop Rotations]] between them list 105 maximums by hand, and every one of them agrees with the game today — which is what a hand-kept list looks like right up until it does not.
 </noinclude><includeonly>{{#invoke:Arcade|shop|ids={{{ids|}}}|caption={{{caption|}}}|collapsed={{{collapsed|}}}}}</includeonly>

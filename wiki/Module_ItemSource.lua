@@ -29,14 +29,11 @@ local FIELDS = {
 
 -- One slice of the rows, as {{ItemSourceStore}} calls.
 --
--- `from` and `to` count from 1 and are inclusive. **The storing is split across
--- several Data: pages and the data page is not** -- one JSON page stays the
--- truth, and only the calling is divided.
---
--- It has to be. MediaWiki's preprocessor builds the whole expansion in PHP
--- memory and dies outright when it runs out -- a fatal error, not a slow page.
--- The slice size is measured against this template rather than guessed: see
--- Data:ItemSource 1 for what it came to.
+-- `from` and `to` count from 1 and are inclusive. The calling is split across
+-- several Data: pages; the JSON page holding the data is not. MediaWiki's
+-- preprocessor builds the whole expansion in PHP memory and dies outright when
+-- it runs out, so the slice size is set against this template: see
+-- Data:ItemSource 1.
 function p.store(frame)
     local from = tonumber(frame.args.from) or 1
     local to = tonumber(frame.args.to) or math.huge
