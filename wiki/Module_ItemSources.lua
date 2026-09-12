@@ -108,12 +108,11 @@ end
 -- Sources the game's tables do not hold: Copper Ore's chest is read from the
 -- game, and the vein it is mined from is written here.
 --
--- `ExtraSourceData` until `WrittenSourceData` is built. Cargo throws on a
--- table that is declared and not created, which takes the whole module with
--- it, so the switch waits for Special:RecreateCargoData/ItemWrittenSourceStore
--- and for the item pages to carry their calls.
+-- `WrittenSourceData`, which the item pages fill themselves, a call per source.
+-- `ExtraSourceData` still holds the same sources, written on the hub pages that
+-- record them, so reading both would draw every one of them twice.
 local function written(name)
-    local rows = mw.ext.cargo.query('ExtraSourceData',
+    local rows = mw.ext.cargo.query('WrittenSourceData',
         'Source,Link,SpecialText,Category',
         { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '200' })
     local out = {}

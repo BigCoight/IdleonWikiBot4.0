@@ -200,7 +200,10 @@ def _check(title: str, current: str | None, items, written=None
     built = item_page.build(current, arg, has_item=title in items, written=block)
     if built.text is None:
         return None, built.note
-    if built.text == current:
+    # Compared without the trailing newline: the wiki strips it on save, so a
+    # page that already says this reads one byte shorter than what is built,
+    # and every run would rewrite every page to change nothing.
+    if built.text.rstrip("\n") == current.rstrip("\n"):
         return None, "already says exactly this"
     lost = item_page.kept(current, built.text)
     if lost:
@@ -249,7 +252,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
 
     for why, which in sorted(left.items(), key=lambda kv: -len(kv[1])):
         print(f"  {len(which):>5}  left alone: {why}")
-        if why.startswith("WOULD LOSE") or len(which) <= 6:
+        if why.startswith("WOULD LOSE") or "twice" in why or len(which) <= 6:
             for one in which[:6]:
                 print(f"            {one}")
     print(f"\n  {len(writing):>5}  would be rewritten")
