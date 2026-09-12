@@ -43,6 +43,20 @@ Three answers and the maintainer picks:
 
 **Do not choose this alone.** Ask, with the count either way.
 
+## A second collapsed distinction, in the same shape
+
+`wiki_item_migrate.py` now reads in batches of `client.BATCH`. `read_many`
+documents that a title the wiki refuses as malformed is **absent** from its
+result, where a page that does not exist is **None** -- the two are different
+answers, and its docstring says so. The caller does `got.get(title)`, which
+makes both None, so a malformed title is reported as `not on the wiki -- this
+command creates nothing`.
+
+Nothing is created either way, so no page is harmed; the report names the wrong
+reason. Default runs take their titles from the wiki's own `embeddedin`
+listing and cannot carry a malformed one -- a `--pages` file can. Separate the
+two, and say `refused as a page name` for the absent case.
+
 ## Acceptance
 
 - **`ruff` and `mypy` clean**, by whichever route the maintainer picks for
@@ -50,6 +64,8 @@ Three answers and the maintainer picks:
 - **`item_page.py`'s two names separated**, and a test that exercises both
   branches -- the bug is invisible at runtime today and would stay invisible.
 - **`test_wiki_item_page.py` annotated.** 47 functions, mechanical.
+- **The batch reader's two absences separated**, with a test for a title
+  the wiki refuses.
 - **`pytest` still 3,547 or more**, and no test weakened to pass.
 
 ## If you need more
