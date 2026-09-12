@@ -37,6 +37,28 @@ change(
     1,
 )
 
+# 1b. The store only fires in the article namespace.
+#
+#     {{InfoItem}} stores from wherever it is called, so drafting an item page
+#     in userspace writes a row into the live `Items` table as though the draft
+#     were the article -- 200 of them, before this was noticed. {{Fishingaccessory}}
+#     already guards the same way and stored nothing.
+#
+#     `SlabNumGrab` is left outside the guard: it queries `SlabOrder` and sets a
+#     variable, and writes nothing.
+change(
+    "guard the #cargo_store by namespace",
+    r"(\{\{#invoke:SlabStuff\|SlabNumGrab\|Item=[^\n]*?\}\})(\{\{#cargo_store:_table=Items)",
+    r"\1{{#if:{{NAMESPACE}}||\2",
+    1,
+)
+change(
+    "close the namespace guard",
+    r"(\|SetName=\{\{\{setname\|Null\}\}\}\n\}\})<!--",
+    r"\1}}<!--",
+    1,
+)
+
 # 2. The set effect comes from ItemSets now, not from a list typed by hand. The
 #    hand list is missing Prehistoric and carries `The = +727% Wiki Lies`.
 change("set effect switch -> {{{seteffect}}}",

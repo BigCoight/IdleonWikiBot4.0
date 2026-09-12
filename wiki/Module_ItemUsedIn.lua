@@ -68,6 +68,29 @@ local function quantity(value, kind)
     return text
 end
 
+-- Which picture an NPC has, or nil for the two that have none.
+--
+-- `mw.title(...).file.exists` is an expensive parser call and a page is allowed
+-- 100, so the answer is remembered: a page has one or two quest rows and the
+-- same NPC can give several of them.
+local KNOWN = {}
+
+local function quest_icon(who)
+    if KNOWN[who] ~= nil then
+        return KNOWN[who] or nil
+    end
+    local answer = false
+    for _, ext in ipairs({ 'gif', 'png' }) do
+        local file = mw.title.makeTitle('File', who .. '.' .. ext)
+        if file and file.file and file.file.exists then
+            answer = ext
+            break
+        end
+    end
+    KNOWN[who] = answer
+    return answer or nil
+end
+
 -- An apostrophe cannot reach a Cargo query: Cargo strips backslashes before
 -- building SQL, so the string ends early and the query fails rather than
 -- missing. `LIKE` with `_` matches any one character, which finds the row and
@@ -181,7 +204,16 @@ function p.render(frame)
             local who, what = reference:match('^(.-): (.*)$')
             if who then
                 shown = what
-                label = '[[' .. who .. '#' .. what .. '|' .. what .. ']]'
+                -- The NPC's idle animation, as the hand-written table shows it.
+                -- It goes in the label rather than through `Icon`, because that
+                -- parameter appends `.png` and an NPC is a `.gif`: 59 of the 61
+                -- quest-giving NPCs have one. The two that do not -- Dog Bone
+                -- has only a `.png`, Wavey Wayne has neither -- get no picture
+                -- rather than a broken one.
+                local picture = quest_icon(who)
+                label = (picture and ('[[File:' .. who .. '.' .. picture ..
+                                      '|40px|link=]] ') or '') ..
+                    '[[' .. who .. '#' .. what .. '|' .. what .. ']]'
             end
         end
         local kind = KIND[row.Kind] or row.Kind or ''

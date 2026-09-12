@@ -7,7 +7,7 @@ local Lookup = require('Module:ItemLookup')
 -- line, and these are those lines shortened to fit a cell.
 local KIND = {
     Drop = 'Drop',
-    Recipe = 'Crafted at the anvil',
+    Recipe = 'Smithing',
     AnvilProduce = 'Anvil production',
     Vendor = 'Shop',
     GemShop = 'Gem Shop',
@@ -38,6 +38,10 @@ local LINKED = { Drop = true, TaskUnlock = true }
 -- How many sources the infobox's one-line Source row names before it stops.
 -- See `p.summary`.
 local SUMMARY_MOST = 6
+
+-- Where the infobox's Source row sends a reader for the rest. The tables below
+-- are wrapped in it.
+local ANCHOR = 'ItemSources'
 
 -- What goes in a Source cell: a link where we know a page, and plain words
 -- where we do not.
@@ -255,12 +259,17 @@ function p.summary(internal, name)
     -- **Capped, because the row is a line and some items have 224 of these.**
     -- Silver Pen and Lucky Lad drop from every monster in the game. The median
     -- item has one source and the mean is three, so a cap at six leaves 92% of
-    -- them whole and stops the other 8% filling the box with a list nobody
-    -- reads -- the table below the box has all of them, with rates.
-    if #out > SUMMARY_MOST then
-        local more = #out - SUMMARY_MOST
+    -- them whole.
+    --
+    -- **The overflow is a link to the table, not a count.** `and 34 more` tells
+    -- a reader nothing they can act on; the tables this module draws are on the
+    -- same page and hold every source with its rate, so the row points at them.
+    -- Only capped when the tail hides more than it costs: standing in for a
+    -- single source is not worth a line of its own.
+    if #out > SUMMARY_MOST + 1 then
+        local all = #out
         while #out > SUMMARY_MOST do table.remove(out) end
-        out[#out + 1] = "''and " .. more .. " more below''"
+        out[#out + 1] = '[[#' .. ANCHOR .. '|all ' .. all .. ' sources]]'
     end
     return table.concat(out, ', ')
 end
@@ -331,7 +340,10 @@ function p.render(frame)
     for _, part in ipairs({ drops(dropped, name), others(rest, name, spare) }) do
         if part ~= '' then parts[#parts + 1] = part end
     end
-    return frame:preprocess(table.concat(parts, '\n'))
+    -- Wrapped so the infobox's Source row has somewhere to send a reader when
+    -- there are more sources than a line can hold.
+    return frame:preprocess('<div id="' .. ANCHOR .. '">\n' ..
+                            table.concat(parts, '\n') .. '\n</div>')
 end
 
 return p

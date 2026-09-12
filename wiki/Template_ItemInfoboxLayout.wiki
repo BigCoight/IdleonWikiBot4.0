@@ -1,7 +1,7 @@
 <noinclude>The '''Items''' table this stores into is declared by [[Template:InfoItem]]. A Cargo table is declared once.</noinclude><!--
 
 ### Cargo Store ###
---><includeonly>{{#invoke:SlabStuff|SlabNumGrab|Item={{{name|{{PAGENAME}}}}}}}{{#cargo_store:_table=Items
+--><includeonly>{{#invoke:SlabStuff|SlabNumGrab|Item={{{name|{{PAGENAME}}}}}}}{{#if:{{NAMESPACE}}||{{#cargo_store:_table=Items
   |Image=[[File:{{{image|{{{name|{{PAGENAME}}}}}}}}.png]]
   |Type={{{type|Typeless}}}
   |Level={{{level|0}}}
@@ -28,7 +28,7 @@
   |Tier={{{tier|Null}}}
   |Family={{{family|Null}}}
   |SetName={{{setname|Null}}}
-}}<!--
+}}}}<!--
 
 --><Infobox>
   <title><default>{{#if:{{#var:SlabNum}}|<div class="SlabNum">[[File:The Slab Icon.png|28px|link=The Slab]][[The Slab|<span>{{#var:SlabNum}}</span>]]</div>}} {{{name|{{PAGENAME}}}}}</default></title>
