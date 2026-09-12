@@ -1,0 +1,48 @@
+<noinclude>
+One row of a weapon list, for a <code>#cargo_query</code> over
+[[Template:ItemDataStore|ItemData]] with <code>format=template</code>.
+
+It draws the picture and the source itself, from the item's name and internal
+name, so a query need only ask for the item's own columns.
+[[Template:InfoItem|InfoItem]]'s row wanted both as text, which is why its
+queries had to join the old <code>ItemSources</code> blob.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>name</code> || The item's name. Draws the link and the picture.
+|-
+| <code>internal</code> || The item's internal name, which is what the source is looked up by.
+|-
+| <code>class</code>, <code>level</code>, <code>speed</code>, <code>weaponpower</code> || From <code>ItemClass</code>, <code>LevelReqToEquip</code>, <code>Speed</code>, <code>WeaponPower</code>.
+|-
+| <code>str</code>, <code>agi</code>, <code>wis</code>, <code>luck</code>, <code>reach</code> || From <code>Strength</code>, <code>Agility</code>, <code>Wisdom</code>, <code>Luck</code>, <code>Reach</code>.
+|-
+| <code>misc</code>, <code>misc2</code> || From <code>Misc1</code> and <code>Misc2</code>. The second is drawn under the first.
+|-
+| <code>upgrade</code>, <code>sellprice</code> || From <code>UpgradeSlotsLeft</code> and <code>SellPrice</code>.
+|-
+| <code>setname</code> || From <code>ItemSets.SetName</code>. A dash where the item is in no set.
+|}
+
+=== Usage ===
+See [[Template:ItemWeaponTable]] for the query that feeds it.
+</noinclude><includeonly>
+{{!}}-
+{{!}}{{#if:{{{name|}}}|[[{{{name}}}]]}}
+{{!}}{{#if:{{{name|}}}|[[File:{{{name}}}.png{{!}}40px{{!}}link={{{name}}}]]}}
+{{!}} align="center"{{!}}{{{class|}}}
+{{!}} align="center"{{!}}{{{level|}}}
+{{!}} align="center"{{!}}{{#if:{{{setname|}}}|[[Equipment Sets#{{{setname}}}{{!}}{{{setname}}}]]|&mdash;}}
+{{!}} align="center"{{!}}{{{speed|}}}
+{{!}} align="center"{{!}}{{{weaponpower|}}}
+{{!}} align="center"{{!}}{{{str|}}}
+{{!}} align="center"{{!}}{{{agi|}}}
+{{!}} align="center"{{!}}{{{wis|}}}
+{{!}} align="center"{{!}}{{{luck|}}}
+{{!}} align="center"{{!}}{{{reach|}}}
+{{!}} align="center"{{!}}{{{misc|}}}{{#if:{{{misc2|}}}|<br/>{{{misc2}}}}}
+{{!}} align="center"{{!}}{{{upgrade|}}}
+{{!}} align="center"{{!}}{{#if:{{{sellprice|}}}|<div style="display:none">{{{sellprice}}}</div>{{Coindisplay|{{{sellprice}}}}}}}
+{{!}} align="center"{{!}}{{#invoke:ItemSources|line|{{{internal|}}}|{{{name|}}}}}</includeonly>

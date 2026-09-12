@@ -237,6 +237,18 @@ function p.summary(internal, name)
     return table.concat(out, ', ')
 end
 
+--- The Source cell for a row of a list, as `{{#invoke:ItemSources|line|...}}`.
+--
+-- `p.summary` takes its two arguments directly, which is how `Module:ItemBox`
+-- calls it. An `#invoke` hands over a frame instead, so a list needs this to
+-- reach the same answer.
+--
+-- @param 1 the item's internal name
+-- @param 2 the item's name, for the sources an editor wrote
+function p.line(frame)
+    return p.summary(frame.args[1] or '', frame.args[2] or '')
+end
+
 function p.render(frame)
     local given = frame.args[1] or frame.args.item or ''
     local one, problem = Lookup.one(given)
