@@ -42,12 +42,19 @@ class Written:
     values: dict[str, str] = field(default_factory=dict)
 
     def call(self) -> str:
-        """The store call for the item's own page."""
+        """The store call for the item's own page.
+
+        A pipe inside a value is written ``{{!}}``. The table stores what the
+        wiki's own call expanded to, so a link naming a section --
+        ``Events/Anniversary|4th Anniversary Event`` -- arrives with a real pipe
+        in it, which would end the parameter and leave the rest as a positional
+        one.
+        """
         said = [STORE]
         for name in CARRIED:
             value = (self.values.get(name) or "").strip()
             if value and value not in NOTHING:
-                said.append(f"|{name}={value}")
+                said.append(f"|{name}=" + value.replace("|", "{{!}}"))
         return "".join(said) + "}}"
 
 

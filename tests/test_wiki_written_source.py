@@ -91,3 +91,19 @@ class TestTheBlock:
 
     def test_no_rows_is_no_block(self):
         assert written_source.block([]) == ""
+
+
+class TestAPipeInsideAValue:
+    def test_a_link_naming_a_section_keeps_its_label(self):
+        got = rows({"Item": "Gem", "Source": "4th Anniversary Event",
+                    "Link": "Events/Anniversary|4th Anniversary Event"})
+        call = got[0].call()
+        assert "|Link=Events/Anniversary{{!}}4th Anniversary Event}}" in call
+        # Three pipes, one starting each parameter, and none left loose in a
+        # value to become a fourth.
+        assert call.count("|") == 3
+
+    def test_a_blurb_holding_a_pipe_is_escaped_too(self):
+        got = rows({"Item": "Gem", "Source": "A", "Link": "B",
+                    "SpecialText": "[[Arcade#Copper|Arcade]]"})
+        assert "{{!}}Arcade]]" in got[0].call()
