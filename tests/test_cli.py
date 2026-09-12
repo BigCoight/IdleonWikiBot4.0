@@ -36,6 +36,7 @@ COMMANDS = (
     "wiki-data",
     "wiki-pages",
     "wiki-edit-once",
+    "wiki-item-migrate",
     "logic",
     "sections",
     "new-repo",

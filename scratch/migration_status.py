@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, "scratch")
 sys.path.insert(0, ".")
-from build_item_page import build  # noqa: E402
+from idleonwikibot.core.wiki.item_page import build  # noqa: E402
 
 pages = json.loads(pathlib.Path("item-pages/pages.json").read_text(encoding="utf-8"))
 
@@ -17,7 +17,8 @@ tally: collections.Counter[str] = collections.Counter()
 notes_kept = residue_kept = 0
 datarows_before = datarows_after = 0
 for title, text in pages.items():
-    new, note = build(text)
+    _built = build(text)
+    new, note = _built.text, _built.note
     tally[note] += 1
     if new is None:
         continue

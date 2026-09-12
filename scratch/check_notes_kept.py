@@ -7,7 +7,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, "scratch")
-from build_item_page import build, first_call, parameter  # noqa: E402
+from idleonwikibot.core.wiki.item_page import build, first_call, parameter  # noqa: E402
 
 pages = json.loads(pathlib.Path("item-pages/pages.json").read_text(encoding="utf-8"))
 
@@ -20,7 +20,8 @@ for title, text in pages.items():
     if not notes:
         continue
     had += 1
-    new, _note = build(text)
+    _built = build(text)
+    new, _note = _built.text, _built.note
     if new is None or notes not in new:
         lost += 1
         print(f"LOST on {title}: {notes[:90]}")

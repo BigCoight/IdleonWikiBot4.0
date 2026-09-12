@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, "scratch")
 sys.path.insert(0, "../IdleonWikiBot4.0")
 sys.path.insert(0, ".")
-from build_item_page import first_call, parameter  # noqa: E402
+from idleonwikibot.core.wiki.item_page import first_call, parameter  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 WIKI = Wiki(DEFAULT_API)

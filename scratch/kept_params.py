@@ -13,7 +13,7 @@ import re
 import sys
 
 sys.path.insert(0, "scratch")
-from build_item_page import closes_at, first_call  # noqa: E402
+from idleonwikibot.core.wiki.item_page import closes_at, first_call  # noqa: E402
 
 pages = json.loads(pathlib.Path("item-pages/pages.json").read_text(encoding="utf-8"))
 

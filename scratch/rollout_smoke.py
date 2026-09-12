@@ -18,7 +18,7 @@ import sys
 sys.path.insert(0, "scratch")
 sys.path.insert(0, "../IdleonWikiBot4.0")
 sys.path.insert(0, ".")
-from build_item_page import build  # noqa: E402
+from idleonwikibot.core.wiki.item_page import build  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki, WikiError  # noqa: E402
 from infobox import read  # noqa: E402
 
@@ -57,7 +57,8 @@ def argument_for(title: str) -> str:
 
 built = {}
 for title, text in pages.items():
-    new, note = build(text, argument_for(title), has_item=title in by_name)
+    _built = build(text, argument_for(title), has_item=title in by_name)
+    new, note = _built.text, _built.note
     if new is not None:
         built[title] = (new, note)
 

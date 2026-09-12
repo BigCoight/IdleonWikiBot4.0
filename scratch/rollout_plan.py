@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, "scratch")
 sys.path.insert(0, "../IdleonWikiBot4.0")
 sys.path.insert(0, ".")
-from build_item_page import build  # noqa: E402
+from idleonwikibot.core.wiki.item_page import build  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 WIKI = Wiki(DEFAULT_API)
@@ -58,7 +58,8 @@ tally: collections.Counter[str] = collections.Counter()
 named, notes, residue, datarows_in, datarows_out = [], 0, 0, 0, 0
 for title, text in sorted(pages.items()):
     arg = argument_for(title)
-    new, note = build(text, arg, has_item=title in by_name)
+    _built = build(text, arg, has_item=title in by_name)
+    new, note = _built.text, _built.note
     tally[note] += 1
     if new is None:
         continue

@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, "scratch")
 sys.path.insert(0, "../IdleonWikiBot4.0")
 sys.path.insert(0, ".")
-from build_item_page import build  # noqa: E402
+from idleonwikibot.core.wiki.item_page import build  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki, WikiError  # noqa: E402
 
 WIKI = Wiki(DEFAULT_API)
@@ -44,7 +44,8 @@ sample = random.sample(sorted(pages), 45)
 bad = 0
 for title in sample:
     text = pages[title]
-    new, _note = build(text)
+    _built = build(text)
+    new, _note = _built.text, _built.note
     if new is None:
         continue
     internal = internal_of(title)

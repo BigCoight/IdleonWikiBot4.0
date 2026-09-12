@@ -16,7 +16,7 @@ import sys
 sys.path.insert(0, "scratch")
 sys.path.insert(0, "../IdleonWikiBot4.0")
 sys.path.insert(0, ".")
-from build_item_page import build  # noqa: E402
+from idleonwikibot.core.wiki.item_page import build  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 WIKI = Wiki(DEFAULT_API)
@@ -55,11 +55,13 @@ def argument_for(title: str) -> str:
 unstable, grew, checked = [], [], 0
 for title, text in sorted(pages.items()):
     arg = argument_for(title)
-    once, _ = build(text, arg, has_item=title in by_name)
+    _built = build(text, arg, has_item=title in by_name)
+    once, _ = _built.text, _built.note
     if once is None:
         continue
     checked += 1
-    twice, _ = build(once, arg, has_item=True)
+    _built = build(once, arg, has_item=True)
+    twice, _ = _built.text, _built.note
     if twice != once:
         unstable.append(title)
         if twice is not None and len(twice) > len(once):

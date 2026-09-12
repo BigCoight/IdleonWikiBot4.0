@@ -16,7 +16,7 @@ import sys
 sys.path.insert(0, "scratch")
 sys.path.insert(0, "../IdleonWikiBot4.0")
 sys.path.insert(0, ".")
-from build_item_page import build  # noqa: E402
+from idleonwikibot.core.wiki.item_page import build  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki, WikiError  # noqa: E402
 
 WIKI = Wiki(DEFAULT_API)
@@ -53,7 +53,8 @@ for title in WANTED:
     if text is None:
         print(f"{title:38} not among the fetched pages")
         continue
-    new, _note = build(text)
+    _built = build(text)
+    new, _note = _built.text, _built.note
     if new is None:
         continue
     try:
