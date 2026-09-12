@@ -18,11 +18,9 @@ local SPEED = {
     'Quick', 'Fast', 'Faster', 'Turbo', 'Supersonic', 'Warpspeed',
 }
 
--- A rarity is a number in the data and a word on the page.
-local RARITY = {
-    [0] = '', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Dementia', 'Void',
-    'Lustre', 'Dreadlo',
-}
+-- Level requirements at or below this are no requirement: a character starts at
+-- level 1, and half the items carrying one say 1.
+local NO_REQUIREMENT = 1
 
 -- Types whose picture is several pictures. The gallery captions are the wiki's.
 local GALLERY = {
@@ -132,6 +130,29 @@ end
 
 -- A card's bonus at each star, side by side: the bonus times one through
 -- `most`. Seven on a card's own page, six on the item it depicts.
+--- The Type row: a link to the type's page where it has one, the game's own
+--- word where it does not.
+--
+-- 53 of the 116 types have no page, so linking every one of them would put a
+-- red link on the box of the items carrying them. `exists` is an expensive
+-- parser call and a page is allowed 100, which is ample for the one this asks.
+local function kind_link(frame, kind)
+    local plural = frame:preprocess('{{Pluralizer|' .. kind .. '}}')
+    local page = mw.title.new(plural)
+    if page and page.exists then
+        return '[[' .. plural .. ']]'
+    end
+    return kind
+end
+
+--- The level a reader has to reach, or '' where there is none to reach.
+local function required_level(one)
+    local said = one.LevelReqToEquip
+    if blank(said) then said = one.Level end
+    if blank(said) then return '' end
+    return (tonumber(said) or 0) > NO_REQUIREMENT and said or ''
+end
+
 local function stars(bonus, most)
     local number = tonumber(bonus)
     if number == nil then return '' end
@@ -222,7 +243,7 @@ function p.render(frame)
     else
         group(out, 'Requirements', rows_of({
             { 'Class', one.ItemClass },
-            { 'Level', blank(one.LevelReqToEquip) and one.Level or one.LevelReqToEquip },
+            { 'Level', required_level(one) },
         }))
         if #sets > 0 and not blank(sets[1].SetName) then
             group(out, 'Set Info', rows_of({
@@ -257,6 +278,10 @@ function p.render(frame)
     -- The card depicting this item, which is not the same as this item being a
     -- card: an ore, a log, a fish and a bug each have one. The card's `Monster`
     -- column holds the internal name of what it depicts.
+    --
+    -- Held back until the item's own rows are drawn, so the page is about the
+    -- item before it is about the card of it.
+    local depicted = {}
     if card == nil then
         local depicts = mw.ext.cargo.query('CardData,ItemData',
             'ItemData.Name=Name,CardData.Effect=Effect,CardData.Bonus=Bonus,' ..
@@ -268,7 +293,7 @@ function p.render(frame)
             })
         if #depicts > 0 then
             local its = depicts[1]
-            group(out, 'Card Info', rows_of({
+            group(depicted, 'Card Info', rows_of({
                 { 'Card', '{{ItemDisplay|' .. its.Name .. '|24px}}' },
                 { 'Effect', unmarked(its.Effect) },
                 { 'Category', its.Category },
@@ -276,7 +301,7 @@ function p.render(frame)
                     or ('{{Chancedisplay|' .. its.DropChance .. '}}') },
             }))
             -- Six here, seven on the card's own page.
-            out[#out + 1] = stars(its.Bonus, 6)
+            depicted[#depicted + 1] = stars(its.Bonus, 6)
         end
     end
 
@@ -289,12 +314,15 @@ function p.render(frame)
     group(out, 'Other', rows_of({
         { 'Sell Price', price },
         { 'Type', blank(kind) and ''
-            or ('[[{{Pluralizer|' .. kind .. '}}|{{Pluralizer|' .. kind .. '}}]]') },
-        { 'Rarity', RARITY[tonumber(one.Rarity) or 0] },
+            or kind_link(frame, kind) },
+        -- `Rarity` is the word already -- Bronze, Granite, Molten -- not a
+        -- number standing for one.
+        { 'Rarity', one.Rarity },
         { 'Tier', one.Tier },
         { 'Family', one.Family },
         { 'Source', Sources.summary(internal, name) },
     }))
+    for _, one_part in ipairs(depicted) do out[#out + 1] = one_part end
 
     -- `notes` is whatever the page's editor wrote, and goes after the box as
     -- {{InfoItem}} puts it. On some pages it carries the {{Sources/datarow}}
