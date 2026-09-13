@@ -23,6 +23,20 @@ local KIND = {
     Custom = 'Other',
 }
 
+-- Where a kind's own page is, for a source the game never names: a recipe's
+-- source is the anvil and nothing else, so `Smithing` is the whole answer.
+-- Only the kinds that have a page are here; `Flurbo Shop` and `Skull Shop` have
+-- none, so they are drawn as words.
+local KIND_PAGE = {
+    Recipe = 'Smithing',
+    AnvilProduce = 'Anvil',
+    Refinery = 'Refinery',
+    PostOffice = 'Post Office',
+    GemShop = 'Gem Shop',
+    Bundle = 'Bundle',
+    Keychain = 'Keychains',
+}
+
 -- Kinds whose `SourceName` is reliably a page title, so the name may be linked
 -- without being told which page it is.
 --
@@ -59,10 +73,15 @@ local function cell(one)
     if LINKED[one.Kind] and name ~= '' then
         return '[[' .. name .. ']]'
     end
-    -- Empty. `NamedBy` says `Kind` where the kind is the whole answer -- a
-    -- recipe's source is the anvil -- and `Unnamed` where nothing in the game
-    -- spells one out. The Type column beside this one says what it is.
-    return name ~= '' and name or '&mdash;'
+    -- No name of its own. `NamedBy` says `Kind` where the kind is the whole
+    -- answer -- a recipe's source is the anvil -- so the kind is drawn, linked
+    -- where it has a page. `Unnamed` is where nothing in the game spells one
+    -- out, and a dash is the honest answer to that.
+    if name ~= '' then return name end
+    local page = KIND_PAGE[one.Kind]
+    if page ~= nil then return '[[' .. page .. ']]' end
+    local said = KIND[one.Kind]
+    return said ~= nil and said or '&mdash;'
 end
 
 local function number(text)
