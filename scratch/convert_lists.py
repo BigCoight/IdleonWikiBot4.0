@@ -42,9 +42,17 @@ ONLY_EVENT = re.compile(r'SourcesList\s+LIKE\s+"%Event%"', re.I)
 BY_NAME = re.compile(r'(NOT\s+)?Items\._pageName\s+(NOT\s+)?LIKE\s+"([^"]+)"', re.I)
 IS_NAME = re.compile(r'(NOT\s+)?Items\._pageName\s*=\s*"([^"]+)"', re.I)
 
+#: Columns the old `Items` table spelled differently from `ItemData`. A filter
+#: on one of these carries over as a `where` with the new name.
+RENAMED = {"misc": "Misc1", "misc2": "Misc2", "skill": "Skill",
+           "defence": "Defence", "level": "LevelReqToEquip",
+           "class": "ItemClass", "rarity": "Rarity", "tier": "Tier"}
+BY_COLUMN = re.compile(
+    r"\b(" + "|".join(RENAMED) + r')\s*(=|LIKE)\s*"([^"]*)"', re.I)
+
 #: Everything a `where` may say that this knows how to drop.
 KNOWN = [NOT_OBTAINABLE, ONLY_UNOBTAINABLE, NOT_EVENT, ONLY_EVENT,
-         ONE_TYPE, MANY_TYPES, BY_NAME, IS_NAME]
+         ONE_TYPE, MANY_TYPES, BY_NAME, IS_NAME, BY_COLUMN]
 
 
 #: `{{Resource/head|Materials}}` -- the head template names the section on a
@@ -78,8 +86,13 @@ def convert(title: str, text: str) -> tuple[str, list[str], int]:
         if not kinds:
             found = ONE_TYPE.search(said)
             kinds = [found.group(1)] if found else []
-        if not kinds:
-            problems.append(f"no type in: {said[:70]}")
+        # A section may name no type and pick its items by name instead, as the
+        # obol lists do. {{ItemTable}} takes an empty type, so what matters is
+        # that something narrows the list.
+        narrowed = (BY_NAME.search(said) or IS_NAME.search(said)
+                    or BY_COLUMN.search(said))
+        if not kinds and not narrowed:
+            problems.append(f"nothing to select on: {said[:70]}")
             return block
 
         group = "main"
@@ -96,6 +109,12 @@ def convert(title: str, text: str) -> tuple[str, list[str], int]:
             extra.append(f'Name {"NOT " if no or no2 else ""}LIKE "{like}"')
         for found in IS_NAME.finditer(said):
             extra.append(f'Name {"!=" if found.group(1) else "="} "{found.group(2)}"')
+        for found in BY_COLUMN.finditer(said):
+            column = RENAMED[found.group(1).lower()]
+            # The old pages wrote `misc2 LIKE "&Money%"`, meaning `%Money%`:
+            # an ampersand where a per cent was meant matches nothing.
+            value = found.group(3).replace("&", "%") if found.group(2).upper() == "LIKE" else found.group(3)
+            extra.append(f'{column} {found.group(2).upper()} "{value}"')
 
         # Whatever the where says beyond the type, the group and the name is a condition
         # this cannot turn into a group, and the section is left alone.
@@ -109,8 +128,14 @@ def convert(title: str, text: str) -> tuple[str, list[str], int]:
 
         caption = caption_for(block, text, match.start(), title)
         changed += 1
-        return ("{{ItemTable|type=" + ", ".join(kinds) +
-                "|caption=" + caption + "|groups=" + group + "}}\n")
+        said_type = ("|type=" + ", ".join(kinds)) if kinds else ""
+        # The old queries wrote their alternatives as `(a OR b)` -- a money obol
+        # says so in either Misc column. Joining those with AND would ask for
+        # both and find nothing.
+        joiner = " OR " if re.search(r"\bOR\b", said, re.I) else " AND "
+        said_where = ("|where=" + joiner.join(extra)) if extra else ""
+        return ("{{ItemTable" + said_type + "|caption=" + caption +
+                said_where + "|groups=" + group + "}}\n")
 
     return SECTION.sub(one, text), problems, changed
 
