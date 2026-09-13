@@ -20,6 +20,8 @@ that feed them, which differ from each other only in the columns they name.
 | <code>caption</code> || What to call the two tables. Each gets ''obtainable'' or ''not obtainable'' after it.
 |-
 | <code>columns</code> || The columns to draw, comma separated, where the data should not decide. Name, Image and Source are always drawn.
+|-
+| <code>groups</code> || Which tables to draw, comma separated. All of them if not given. Ask for one and it keeps the caption you gave it, for a page that puts each under its own heading.
 |}
 
 === The tables ===
@@ -62,8 +64,27 @@ list. They are never listed.
 <code>rarity</code>, <code>tier</code>, <code>family</code>,
 <code>description</code>, <code>sellprice</code>, <code>source</code>.
 
+=== Group names ===
+<code>main</code> (also <code>plain</code>, <code>normal</code>,
+<code>obtainable</code>), <code>event</code> (also <code>limited</code>,
+<code>seasonal</code>), <code>dungeon</code>, and <code>unobtainable</code>
+(also <code>none</code>, <code>missing</code>).
+
 === Usage ===
+One call, every table:
+<pre>{{ItemTable|type=Fisticuff|caption=Fisticuffs}}</pre>
+
+One call per heading, each table named by the heading above it:
+<pre>==Helmets==
+{{ItemTable|type=Helmet|caption=Helmets|groups=main}}
+
+==Limited-Time/Event==
+{{ItemTable|type=Helmet|caption=Limited-Time/Event|groups=event}}
+
+==Unobtainable==
+{{ItemTable|type=Helmet|caption=Unobtainable|groups=unobtainable}}</pre>
+
 <pre>{{ItemTable|type=Fisticuff|caption=Fisticuffs}}
 {{ItemTable|type=Bow, Wand|caption=Ranged weapons}}
 {{ItemTable|type=Boost Food|caption=Boost Food}}</pre>
-</noinclude><includeonly>{{#invoke:ItemTable|render|type={{{type|}}}|where={{{where|}}}|caption={{{caption|}}}|columns={{{columns|}}}}}</includeonly>
+</noinclude><includeonly>{{#invoke:ItemTable|render|type={{{type|}}}|where={{{where|}}}|caption={{{caption|}}}|columns={{{columns|}}}|groups={{{groups|}}}}}</includeonly>

@@ -60,6 +60,15 @@ local GROUPS = {
     { mark = 'none',    suffix = ' &mdash; not obtainable' },
 }
 
+-- What a person may call a group in `groups=`, beside its own name. A page
+-- already carrying a heading of its own should not have to know the word this
+-- module happens to use.
+local CALLED = {
+    main = 'plain', normal = 'plain', obtainable = 'plain',
+    limited = 'event', seasonal = 'event',
+    unobtainable = 'none', missing = 'none',
+}
+
 -- The game's own sentinel for a row that is not an item. Three carry it, and
 -- their `Type` falls through to the first one in the list.
 local NOT_AN_ITEM = 'NothingERROR'
@@ -126,7 +135,8 @@ end
 -- @param type one or more `ItemData.Type` values, separated by commas
 -- @param where an extra condition, for a list a type alone does not describe
 -- @param columns the columns to draw, if the data should not decide
--- @param caption what to call the two tables
+-- @param caption what to call the tables
+-- @param groups which of them to draw, by name; all of them if not said
 function p.render(frame)
     local kinds = {}
     for one in mw.text.gsplit(frame.args.type or '', ',') do
@@ -175,6 +185,18 @@ function p.render(frame)
         end
     end
 
+    -- Which tables to draw. A page wanting one under its own heading asks for
+    -- it by name, and gets the caption it gave rather than a suffixed one.
+    local wanted_groups, how_many = {}, 0
+    for one in mw.text.gsplit(frame.args.groups or '', ',') do
+        one = mw.ustring.lower(mw.text.trim(one))
+        if one ~= '' then
+            wanted_groups[CALLED[one] or one] = true
+            how_many = how_many + 1
+        end
+    end
+    if how_many == 0 then wanted_groups = nil end
+
     local kept = {}
     for _, group in ipairs(GROUPS) do kept[group.mark] = {} end
     for _, one in ipairs(got) do
@@ -206,10 +228,16 @@ function p.render(frame)
     local parts = {}
     for _, group in ipairs(GROUPS) do
         local rows = kept[group.mark]
-        if #rows > 0 then
-            parts[#parts + 1] = draw(rows, filled(rows, asked),
-                                     caption .. group.suffix)
+        local asked_for = wanted_groups == nil or wanted_groups[group.mark]
+        if #rows > 0 and asked_for then
+            -- One group asked for by name is a table a heading already
+            -- introduces, so it keeps the caption it was given.
+            local said = (how_many == 1) and caption or (caption .. group.suffix)
+            parts[#parts + 1] = draw(rows, filled(rows, asked), said)
         end
+    end
+    if #parts == 0 and wanted_groups ~= nil then
+        return "''No item matches.''"
     end
     return frame:preprocess(table.concat(parts, '\n\n'))
 end
