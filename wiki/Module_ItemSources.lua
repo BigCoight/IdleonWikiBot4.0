@@ -292,7 +292,14 @@ function p.bulk(wanted)
         local out, seen = {}, {}
         for _, row in ipairs(mine) do
             local text = cell(row)
-            if text ~= '' and text ~= '&mdash;' and not seen[text] then
+            -- A source with no name of its own is named by its kind: a recipe's
+            -- source is the anvil, and `cell` draws a dash rather than repeat
+            -- the item's own name. The item page has a Type column to say so
+            -- and a list has only this one, so the kind goes in it.
+            if text == '' or text == '&mdash;' then
+                text = KIND[row.Kind] or row.Kind or ''
+            end
+            if text ~= '' and not seen[text] then
                 seen[text] = true
                 out[#out + 1] = text
             end
