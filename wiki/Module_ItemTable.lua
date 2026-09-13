@@ -40,6 +40,8 @@ local COLUMNS = {
     { key = 'description', label = 'Description', field = 'Description' },
     { key = 'sellprice',   label = 'Sell Price',  field = 'SellPrice' },
     { key = 'source',      label = 'Source' },
+    { key = 'chance',      label = 'Chance' },
+    { key = 'quantity',    label = 'Quantity' },
 }
 
 -- Columns a list always draws, however empty. A row with no name is not a row,
@@ -176,7 +178,7 @@ function p.render(frame)
     for _, one in ipairs(got) do
         asking[#asking + 1] = { internal = one.InternalName, name = one.Name or '' }
     end
-    local said, known, seasonal, dungeon = Sources.bulk(asking)
+    local said, known, seasonal, dungeon, rate = Sources.bulk(asking)
 
     local asked = nil
     if (frame.args.columns or '') ~= '' then
@@ -209,6 +211,8 @@ function p.render(frame)
                 ('[[Equipment Sets#' .. sets[one.InternalName] .. '|' ..
                  sets[one.InternalName] .. ']]') or '',
             source = said[one.InternalName] or '',
+            chance = (rate[one.InternalName] or {}).chance or '',
+            quantity = (rate[one.InternalName] or {}).quantity or '',
         }
         for _, column in ipairs(COLUMNS) do
             if column.field then row[column.key] = one[column.field] or '' end

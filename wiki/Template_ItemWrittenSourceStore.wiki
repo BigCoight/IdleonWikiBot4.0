@@ -18,6 +18,10 @@ in the tables it draws, beside the sources the bot reads from the game.
 |-
 | <code>SpecialText</code> || no || A few words telling this source from another on the same page &mdash; ''World 3'', ''Any Difficulty''.
 |-
+| <code>Chance</code> || no || How often it drops, 0 to 1. <code>0.05</code> is drawn as ''1 in 20''. Left out where nobody has measured it, which shows a dash rather than a rate.
+|-
+| <code>Quantity</code> || no || How many at a time.
+|-
 | <code>Category</code> || no || What kind of source it is, e.g. ''Skilling''. Shown in the Type column. Two values also decide which table a list puts the item in: <code>Limited</code> for a source that is not always available, and <code>Dungeon</code> for one inside a dungeon.
 |-
 | <code>EventRules</code> || no || Anything non-empty marks a source that only drops during an event.
@@ -59,9 +63,14 @@ A source the game's files do not carry:
  |Link=Mining|SpecialText=[[Copper Vein]]|Category=Skilling}}</pre>
 
 A drop that only happens once something is unlocked. The condition goes in
-<code>SpecialText</code>, which is drawn after the link:
+<code>SpecialText</code>, which is drawn after the link, and the rate in
+<code>Chance</code>:
 <pre>{{ItemWrittenSourceStore|Item=Charcoal Hat|Source=Ricecake|Link=Ricecake
- |SpecialText=Only after unlocking it in [[Sneaking{{!}}Ninja Castle]]}}</pre>
+ |SpecialText=Only after unlocking it in [[Sneaking{{!}}Ninja Castle]]
+ |Chance=0.05|Quantity=1}}</pre>
+
+Leave <code>Chance</code> out where nobody has measured the rate. The cell then
+shows a dash, which says less than a number somebody guessed.
 
 A source that is not always there but is no event &mdash; a Gem Shop special,
 or something retired:
@@ -88,6 +97,8 @@ Run '''Create data''' after changing the declaration:
  |SpecialText=Wikitext
  |Category=String
  |EventRules=Boolean
+ |Chance=Float
+ |Quantity=Float
 }}</noinclude><includeonly><span style="display:none">{{#cargo_store:_table=WrittenSourceData
  |Item={{{Item|}}}
  |Source={{{Source|}}}
@@ -95,4 +106,6 @@ Run '''Create data''' after changing the declaration:
  |SpecialText={{{SpecialText|None}}}
  |Category={{{Category|None}}}
  |EventRules={{#if:{{{EventRules|}}}|1|0}}
+ |Chance={{{Chance|}}}
+ |Quantity={{{Quantity|}}}
 }}</span></includeonly>

@@ -132,7 +132,7 @@ end
 -- record them, so reading both would draw every one of them twice.
 local function written(name)
     local rows = mw.ext.cargo.query('WrittenSourceData',
-        'Source,Link,SpecialText,Category',
+        'Source,Link,SpecialText,Category,Chance,Quantity',
         { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '200' })
     local out = {}
     for _, row in ipairs(rows) do
@@ -186,8 +186,11 @@ local function sources(dropped, rest, hand, name)
             number(one.Quantity) .. '}}'
     end
     for _, said in ipairs(hand) do
+        -- A written row states its own rate where somebody has measured one.
+        -- Left out it draws a dash, which says less than a guess.
         out[#out + 1] = '{{ItemDropRow|' .. written_cell(said) .. '|' ..
-            written_kind(said) .. '||}}'
+            written_kind(said) .. '|' .. number(said.Chance) .. '|' ..
+            number(said.Quantity) .. '}}'
     end
     out[#out + 1] = '|}'
     return table.concat(out, '\n')
@@ -264,8 +267,9 @@ end
 --
 -- @param wanted list of { internal = ..., name = ... }
 -- @return a map from internal name to wikitext, one to whether anything gives
---         the item out at all, one to whether any of it is an event, and one
---         to whether any of it is a dungeon
+--         the item out at all, one to whether any of it is an event, one to
+--         whether any of it is a dungeon, and one holding the rate and
+--         quantity a list can show
 function p.bulk(wanted)
     local internals, names = {}, {}
     for _, one in ipairs(wanted) do
@@ -276,14 +280,14 @@ function p.bulk(wanted)
 
     local read, hand = {}, {}
     for _, row in ipairs(mw.ext.cargo.query('ItemSourceData',
-        'Item,Kind,Reference,SourceName,Page,Chance',
+        'Item,Kind,Reference,SourceName,Page,Chance,Quantity',
         { where = 'Item IN (' .. table.concat(internals, ',') .. ')',
           orderBy = 'Item,Ordering', limit = '5000' })) do
         read[row.Item] = read[row.Item] or {}
         table.insert(read[row.Item], row)
     end
     for _, row in ipairs(mw.ext.cargo.query('WrittenSourceData',
-        'Item,Source,Link,SpecialText,Category,EventRules',
+        'Item,Source,Link,SpecialText,Category,EventRules,Chance,Quantity',
         { where = 'Item IN (' .. table.concat(names, ',') .. ')', limit = '5000' })) do
         if (row.Source or '') ~= '' and not mw.ustring.find(row.Source, '{{{', 1, true) then
             hand[row.Item] = hand[row.Item] or {}
@@ -291,7 +295,7 @@ function p.bulk(wanted)
         end
     end
 
-    local said, known, seasonal, dungeon = {}, {}, {}, {}
+    local said, known, seasonal, dungeon, rate = {}, {}, {}, {}, {}
     for _, one in ipairs(wanted) do
         local mine, theirs = read[one.internal] or {}, hand[one.name] or {}
         -- An event source says so three ways, and any of them counts: the
@@ -344,6 +348,41 @@ function p.bulk(wanted)
                 out[#out + 1] = text
             end
         end
+        -- What a list can put in a Chance or Quantity column. An item with
+        -- several sources has several of each, so the answer is the span they
+        -- cover: one value where they agree, and the two ends where they do
+        -- not. Picking one of them would say a rate the item does not have.
+        local chances, amounts = {}, {}
+        for _, row in ipairs(mine) do
+            local c = tonumber(row.Chance)
+            if c ~= nil then chances[#chances + 1] = c end
+            local q = tonumber(row.Quantity)
+            if q ~= nil then amounts[#amounts + 1] = q end
+        end
+        for _, row in ipairs(theirs) do
+            local c = tonumber(row.Chance)
+            if c ~= nil then chances[#chances + 1] = c end
+            local q = tonumber(row.Quantity)
+            if q ~= nil then amounts[#amounts + 1] = q end
+        end
+        local function span(values, draw)
+            if #values == 0 then return '' end
+            local low, high = values[1], values[1]
+            for _, v in ipairs(values) do
+                if v < low then low = v end
+                if v > high then high = v end
+            end
+            if low == high then return draw(low) end
+            return draw(low) .. ' &ndash; ' .. draw(high)
+        end
+        rate[one.internal] = {
+            chance = span(chances, function(v)
+                return '{{Chancedisplay|' .. string.format('%.10g', v) .. '}}'
+            end),
+            quantity = span(amounts, function(v)
+                return string.format('%.10g', v)
+            end),
+        }
         known[one.internal] = #mine > 0 or #theirs > 0
         if #out > SUMMARY_MOST then
             local kept = {}
@@ -353,7 +392,7 @@ function p.bulk(wanted)
         end
         said[one.internal] = table.concat(out, ', ')
     end
-    return said, known, seasonal, dungeon
+    return said, known, seasonal, dungeon, rate
 end
 
 --- The Source cell for a row of a list, as `{{#invoke:ItemSources|line|...}}`.
