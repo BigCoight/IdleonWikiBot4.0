@@ -244,8 +244,9 @@ end
 -- before it finishes.
 --
 -- @param wanted list of { internal = ..., name = ... }
--- @return a map from internal name to wikitext, and one to whether anything
---         gives the item out at all
+-- @return a map from internal name to wikitext, one to whether anything gives
+--         the item out at all, one to whether any of it is an event, and one
+--         to whether any of it is a dungeon
 function p.bulk(wanted)
     local internals, names = {}, {}
     for _, one in ipairs(wanted) do
@@ -263,7 +264,7 @@ function p.bulk(wanted)
         table.insert(read[row.Item], row)
     end
     for _, row in ipairs(mw.ext.cargo.query('WrittenSourceData',
-        'Item,Source,Link,SpecialText,Category',
+        'Item,Source,Link,SpecialText,Category,EventRules',
         { where = 'Item IN (' .. table.concat(names, ',') .. ')', limit = '5000' })) do
         if (row.Source or '') ~= '' and not mw.ustring.find(row.Source, '{{{', 1, true) then
             hand[row.Item] = hand[row.Item] or {}
@@ -271,9 +272,23 @@ function p.bulk(wanted)
         end
     end
 
-    local said, known = {}, {}
+    local said, known, seasonal, dungeon = {}, {}, {}, {}
     for _, one in ipairs(wanted) do
         local mine, theirs = read[one.internal] or {}, hand[one.name] or {}
+        -- An event source says so three ways, and any of them counts: the
+        -- category an editor picked, the page it links, and the flag for a
+        -- drop that only happens while an event runs.
+        for _, row in ipairs(theirs) do
+            if (row.Category or '') == 'Event'
+                    or (row.EventRules or '0') == '1'
+                    or mw.ustring.find(row.Link or '', '^Events/') then
+                seasonal[one.internal] = true
+            end
+            if mw.ustring.find(mw.ustring.lower((row.Category or '') .. ' ' ..
+                                                (row.Link or '')), 'dungeon') then
+                dungeon[one.internal] = true
+            end
+        end
         local out, seen = {}, {}
         for _, row in ipairs(mine) do
             local text = cell(row)
@@ -298,7 +313,7 @@ function p.bulk(wanted)
         end
         said[one.internal] = table.concat(out, ', ')
     end
-    return said, known
+    return said, known, seasonal, dungeon
 end
 
 --- The Source cell for a row of a list, as `{{#invoke:ItemSources|line|...}}`.

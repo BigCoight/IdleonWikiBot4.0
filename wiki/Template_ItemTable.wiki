@@ -22,13 +22,31 @@ that feed them, which differ from each other only in the columns they name.
 | <code>columns</code> || The columns to draw, comma separated, where the data should not decide. Name, Image and Source are always drawn.
 |}
 
-=== The two tables ===
+=== The tables ===
+Up to four, and only the ones with something in them are drawn:
+
+{| class="wikitable"
+! Table !! What goes in it
+|-
+| the caption alone || Everything not covered below.
+|-
+| ''limited-time or event'' || A source marked <code>Event</code>, flagged <code>EventRules</code>, or linking an <code>Events/</code> page.
+|-
+| ''dungeon'' || A source that names a dungeon.
+|-
+| ''not obtainable'' || Nothing gives the item out.
+|}
+
 An item is obtainable when something gives it out: a row in
 [[Template:ItemSourceStore|ItemSourceData]], which the bot reads from the game,
 or one in [[Template:ItemWrittenSourceStore|WrittenSourceData]], which an editor
-wrote. An item with neither goes in the second table. That is a narrower claim
+wrote. An item with neither goes in the last table. That is a narrower claim
 than the wiki's old ''Unobtainable'': it says nothing gives the item out that
 anybody has recorded, not that nothing can.
+
+A dungeon-only item has no source at all &mdash; nothing in the game's tables
+gives one out &mdash; so it goes in ''not obtainable'' rather than ''dungeon''
+until the bot records one.
 
 Three rows of <code>ItemData</code> are not items at all &mdash; the game marks
 them <code>NothingERROR</code> and their type falls through to the first in its

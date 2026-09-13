@@ -47,6 +47,19 @@ local COLUMNS = {
 -- than a list where nobody has one.
 local ALWAYS = { name = true, image = true, source = true }
 
+-- The tables a list is split into, in the order they are drawn. An item goes in
+-- the first one it belongs to, and in `plain` if it belongs to none.
+--
+-- `dungeon` fills as far as the data allows: a dungeon shop is recorded, and a
+-- dungeon-only item is not, because nothing in the game's tables gives one out.
+-- Those fall to `none` until the bot has something to say about them.
+local GROUPS = {
+    { mark = 'plain',   suffix = '' },
+    { mark = 'event',   suffix = ' &mdash; limited-time or event' },
+    { mark = 'dungeon', suffix = ' &mdash; dungeon' },
+    { mark = 'none',    suffix = ' &mdash; not obtainable' },
+}
+
 -- The game's own sentinel for a row that is not an item. Three carry it, and
 -- their `Type` falls through to the first one in the list.
 local NOT_AN_ITEM = 'NothingERROR'
@@ -152,7 +165,7 @@ function p.render(frame)
     for _, one in ipairs(got) do
         asking[#asking + 1] = { internal = one.InternalName, name = one.Name or '' }
     end
-    local said, known = Sources.bulk(asking)
+    local said, known, seasonal, dungeon = Sources.bulk(asking)
 
     local asked = nil
     if (frame.args.columns or '') ~= '' then
@@ -162,7 +175,8 @@ function p.render(frame)
         end
     end
 
-    local have, lost = {}, {}
+    local kept = {}
+    for _, group in ipairs(GROUPS) do kept[group.mark] = {} end
     for _, one in ipairs(got) do
         local name = one.Name or ''
         local row = {
@@ -176,22 +190,26 @@ function p.render(frame)
         for _, column in ipairs(COLUMNS) do
             if column.field then row[column.key] = one[column.field] or '' end
         end
-        if known[one.InternalName] then
-            have[#have + 1] = row
-        else
-            lost[#lost + 1] = row
+        local put = 'plain'
+        if not known[one.InternalName] then
+            put = 'none'
+        elseif seasonal[one.InternalName] then
+            put = 'event'
+        elseif dungeon[one.InternalName] then
+            put = 'dungeon'
         end
+        table.insert(kept[put], row)
     end
 
-    local caption = frame.args.caption or ''
+    local caption = frame.args.caption
+    if caption == nil or caption == '' then caption = 'Items' end
     local parts = {}
-    if #have > 0 then
-        parts[#parts + 1] = draw(have, filled(have, asked),
-            (caption ~= '' and caption or 'Items') .. ' &mdash; obtainable')
-    end
-    if #lost > 0 then
-        parts[#parts + 1] = draw(lost, filled(lost, asked),
-            (caption ~= '' and caption or 'Items') .. ' &mdash; not obtainable')
+    for _, group in ipairs(GROUPS) do
+        local rows = kept[group.mark]
+        if #rows > 0 then
+            parts[#parts + 1] = draw(rows, filled(rows, asked),
+                                     caption .. group.suffix)
+        end
     end
     return frame:preprocess(table.concat(parts, '\n\n'))
 end
