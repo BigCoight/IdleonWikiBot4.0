@@ -18,7 +18,7 @@ in the tables it draws, beside the sources the bot reads from the game.
 |-
 | <code>SpecialText</code> || no || A few words telling this source from another on the same page &mdash; ''World 3'', ''Any Difficulty''.
 |-
-| <code>Category</code> || no || What kind of source it is, e.g. ''Skilling''. Shown in the Type column. <code>Limited</code> says the source is not always available, and puts the item in a list's ''limited-time'' table.
+| <code>Category</code> || no || What kind of source it is, e.g. ''Skilling''. Shown in the Type column. Two values also decide which table a list puts the item in: <code>Limited</code> for a source that is not always available, and <code>Dungeon</code> for one inside a dungeon.
 |-
 | <code>EventRules</code> || no || Anything non-empty marks a source that only drops during an event.
 |}
@@ -39,7 +39,7 @@ goes in the first group it belongs to:
 |-
 | ''limited-time'' || <code>Category=Limited</code>, <code>Event</code> or <code>Retired</code>; <code>EventRules</code> set; or a <code>Link</code> starting <code>Events</code> or naming a <code>#Limited</code> or <code>#Retired</code> section
 |-
-| ''dungeon'' || a <code>Category</code> or <code>Link</code> naming a dungeon
+| ''dungeon'' || <code>Category=Dungeon</code>, or any <code>Category</code> or <code>Link</code> with ''dungeon'' in it &mdash; <code>Dungeon Shop</code> and a link to <code>Dungeons#Keychains</code> both count
 |-
 | ''not obtainable'' || no row here '''and''' none in [[Template:ItemSourceStore|ItemSourceData]]
 |-
