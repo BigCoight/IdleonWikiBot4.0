@@ -298,14 +298,23 @@ function p.bulk(wanted)
         -- category an editor picked, the page it links, and the flag for a
         -- drop that only happens while an event runs.
         for _, row in ipairs(theirs) do
-            -- `Events` and `Events/Easter` both name an event. The link is
-            -- the inside of one, so what follows the page is `/`, `|` or `#`,
-            -- or nothing at all.
+            -- Limited: here for a while and then not. An event is one way of
+            -- being limited and the shops are another -- the Gem Shop's
+            -- Limited Specials, and what it has retired -- so the test is
+            -- wider than the word `Event`.
+            --
+            -- `Events` and `Events/Easter` both name an event. The link is the
+            -- inside of one, so what follows the page is `/`, `|` or `#`, or
+            -- nothing at all.
             local link = row.Link or ''
-            if (row.Category or '') == 'Event'
+            local category = row.Category or ''
+            if category == 'Event' or category == 'Limited'
+                    or category == 'Retired'
                     or (row.EventRules or '0') == '1'
                     or link == 'Events'
-                    or mw.ustring.find(link, '^Events[/|#]') then
+                    or mw.ustring.find(link, '^Events[/|#]')
+                    or mw.ustring.find(link, '#Limited')
+                    or mw.ustring.find(link, '#Retired') then
                 seasonal[one.internal] = true
             end
             if mw.ustring.find(mw.ustring.lower((row.Category or '') .. ' ' ..

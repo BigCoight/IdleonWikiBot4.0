@@ -1561,6 +1561,12 @@ def _source_name(source: Source, one: Any) -> str:
     return f"{skill[1]} {found}" if skill and found else found
 
 
+#: Kinds the bot works out but does not publish. A `Code` source names the
+#: handler that granted the item, which reads as `Killing a monster` at best and
+#: as nothing at all on a third of them.
+NOT_PUBLISHED = frozenset({SourceKind.Code})
+
+
 def item_source_data(source: Source, version: str) -> DataPage:
     """Every way the game gives out an item, one row per way.
 
@@ -1578,6 +1584,11 @@ def item_source_data(source: Source, version: str) -> DataPage:
     row whose evidence can be found again. It is what makes a disagreement with
     the wiki's own tables a question somebody can answer.
 
+    **Not every kind the bot finds is worth a row.** `Code` is where the game
+    hands an item over from its own code rather than from a table, and what it
+    can be told about the occasion is `Killing a monster` or nothing at all.
+    That is not a source a reader can act on, so those rows are not published.
+
     **Only what the game says.** The sources a person wrote down --
     `custom_sources.toml`, whose evidence is the wiki rather than the bundle --
     are not here. They are published to `WrittenSourceData` instead, on the page
@@ -1588,7 +1599,10 @@ def item_source_data(source: Source, version: str) -> DataPage:
     for item, held in source.repo(SourceRepo).items():
         # Filtered before numbering: `ordering` is the source's place in the
         # item's list, and skipping mid-count would leave gaps in it.
-        from_game = [one for one in held.sources if one.origin != CUSTOM_ORIGIN]
+        from_game = [
+            one for one in held.sources
+            if one.origin != CUSTOM_ORIGIN and one.kind not in NOT_PUBLISHED
+        ]
         for at, one in enumerate(from_game, start=1):
             said = one.model_dump(by_alias=True)
             said["name"] = _source_name(source, one)

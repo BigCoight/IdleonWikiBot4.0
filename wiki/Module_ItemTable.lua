@@ -55,7 +55,7 @@ local ALWAYS = { name = true, image = true, source = true }
 -- Those fall to `none` until the bot has something to say about them.
 local GROUPS = {
     { mark = 'plain',   suffix = '' },
-    { mark = 'event',   suffix = ' &mdash; limited-time or event' },
+    { mark = 'event',   suffix = ' &mdash; limited-time' },
     { mark = 'dungeon', suffix = ' &mdash; dungeon' },
     { mark = 'none',    suffix = ' &mdash; not obtainable' },
 }

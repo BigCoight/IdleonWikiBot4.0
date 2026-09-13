@@ -18,7 +18,7 @@ in the tables it draws, beside the sources the bot reads from the game.
 |-
 | <code>SpecialText</code> || no || A few words telling this source from another on the same page &mdash; ''World 3'', ''Any Difficulty''.
 |-
-| <code>Category</code> || no || What kind of source it is, e.g. ''Skilling''. Shown in the Type column.
+| <code>Category</code> || no || What kind of source it is, e.g. ''Skilling''. Shown in the Type column. <code>Limited</code> says the source is not always available, and puts the item in a list's ''limited-time'' table.
 |-
 | <code>EventRules</code> || no || Anything non-empty marks a source that only drops during an event.
 |}
@@ -37,7 +37,7 @@ goes in the first group it belongs to:
 {| class="wikitable"
 ! Group !! What puts it there
 |-
-| ''limited-time or event'' || <code>Category=Event</code>, or <code>EventRules</code> set, or a <code>Link</code> starting <code>Events</code>
+| ''limited-time'' || <code>Category=Limited</code>, <code>Event</code> or <code>Retired</code>; <code>EventRules</code> set; or a <code>Link</code> starting <code>Events</code> or naming a <code>#Limited</code> or <code>#Retired</code> section
 |-
 | ''dungeon'' || a <code>Category</code> or <code>Link</code> naming a dungeon
 |-
@@ -63,8 +63,13 @@ A drop that only happens once something is unlocked. The condition goes in
 <pre>{{ItemWrittenSourceStore|Item=Charcoal Hat|Source=Ricecake|Link=Ricecake
  |SpecialText=Only after unlocking it in [[Sneaking{{!}}Ninja Castle]]}}</pre>
 
-Putting a hat in the event table &mdash; the <code>Category</code> is what does
-it, and the link names the event's page:
+A source that is not always there but is no event &mdash; a Gem Shop special,
+or something retired:
+<pre>{{ItemWrittenSourceStore|Item=Angel Wings|Source=Gem Shop
+ |Link=Gem Shop#Limited Specials{{!}}Gem Shop|Category=Limited}}</pre>
+
+Putting a hat in the limited-time table as an event &mdash; the
+<code>Category</code> is what does it, and the link names the event's page:
 <pre>{{ItemWrittenSourceStore|Item=Pumpkin Hat|Source=Falloween Event
  |Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}</pre>
 
