@@ -137,6 +137,7 @@ end
 -- @param columns the columns to draw, if the data should not decide
 -- @param caption what to call the tables
 -- @param groups which of them to draw, by name; all of them if not said
+-- @param merge draw the groups asked for as one table rather than several
 function p.render(frame)
     local kinds = {}
     for one in mw.text.gsplit(frame.args.type or '', ',') do
@@ -226,6 +227,23 @@ function p.render(frame)
     local caption = frame.args.caption
     if caption == nil or caption == '' then caption = 'Items' end
     local parts = {}
+
+    -- `merge` puts every group asked for in one table, in the order GROUPS
+    -- gives them. The columns are then chosen across all of them together, so
+    -- the rows line up rather than each group picking its own.
+    if not blank(frame.args.merge) then
+        local together = {}
+        for _, group in ipairs(GROUPS) do
+            if wanted_groups == nil or wanted_groups[group.mark] then
+                for _, row in ipairs(kept[group.mark]) do
+                    together[#together + 1] = row
+                end
+            end
+        end
+        if #together == 0 then return "''No item matches.''" end
+        return frame:preprocess(draw(together, filled(together, asked), caption))
+    end
+
     for _, group in ipairs(GROUPS) do
         local rows = kept[group.mark]
         local asked_for = wanted_groups == nil or wanted_groups[group.mark]

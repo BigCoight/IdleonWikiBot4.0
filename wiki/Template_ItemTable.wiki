@@ -22,6 +22,8 @@ that feed them, which differ from each other only in the columns they name.
 | <code>columns</code> || The columns to draw, comma separated, where the data should not decide. Name, Image and Source are always drawn.
 |-
 | <code>groups</code> || Which tables to draw, comma separated. All of them if not given. Ask for one and it keeps the caption you gave it, for a page that puts each under its own heading.
+|-
+| <code>merge</code> || Anything non-empty draws the groups asked for as '''one''' table instead of several. The columns are then chosen across all of them together, so the rows line up.
 |}
 
 === The tables ===
@@ -87,4 +89,7 @@ One call per heading, each table named by the heading above it:
 <pre>{{ItemTable|type=Fisticuff|caption=Fisticuffs}}
 {{ItemTable|type=Bow, Wand|caption=Ranged weapons}}
 {{ItemTable|type=Boost Food|caption=Boost Food}}</pre>
-</noinclude><includeonly>{{#invoke:ItemTable|render|type={{{type|}}}|where={{{where|}}}|caption={{{caption|}}}|columns={{{columns|}}}|groups={{{groups|}}}}}</includeonly>
+
+Everything obtainable in one table, event items included:
+<pre>{{ItemTable|type=Premium Helmet|caption=Premium Helmets|groups=main,event|merge=yes}}</pre>
+</noinclude><includeonly>{{#invoke:ItemTable|render|type={{{type|}}}|where={{{where|}}}|caption={{{caption|}}}|columns={{{columns|}}}|groups={{{groups|}}}|merge={{{merge|}}}}}</includeonly>

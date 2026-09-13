@@ -30,9 +30,47 @@ sit on the item's own page, where the page name is the item &mdash; never its
 source &mdash; so a call leaving them out would say the item comes from itself.
 They are written out instead.
 
+=== It decides which table an item list puts the item in ===
+[[Template:ItemTable]] reads these rows and splits a list four ways. An item
+goes in the first group it belongs to:
+
+{| class="wikitable"
+! Group !! What puts it there
+|-
+| ''limited-time or event'' || <code>Category=Event</code>, or <code>EventRules</code> set, or a <code>Link</code> starting <code>Events</code>
+|-
+| ''dungeon'' || a <code>Category</code> or <code>Link</code> naming a dungeon
+|-
+| ''not obtainable'' || no row here '''and''' none in [[Template:ItemSourceStore|ItemSourceData]]
+|-
+| the plain table || anything else
+|}
+
+One event row is enough: an item with five sources, one of them an event, is an
+event item.
+
+Adding a row here can only move an item '''into''' a group. The sources the bot
+reads from the game are in <code>ItemSourceData</code> and cannot be edited from
+the wiki, so an item the game gives out never becomes ''not obtainable''.
+
 === Usage ===
+A source the game's files do not carry:
 <pre>{{ItemWrittenSourceStore|Item=Copper Ore|Source=Mining-Copper Vein
  |Link=Mining|SpecialText=[[Copper Vein]]|Category=Skilling}}</pre>
+
+A drop that only happens once something is unlocked. The condition goes in
+<code>SpecialText</code>, which is drawn after the link:
+<pre>{{ItemWrittenSourceStore|Item=Charcoal Hat|Source=Ricecake|Link=Ricecake
+ |SpecialText=Only after unlocking it in [[Sneaking{{!}}Ninja Castle]]}}</pre>
+
+Putting a hat in the event table &mdash; the <code>Category</code> is what does
+it, and the link names the event's page:
+<pre>{{ItemWrittenSourceStore|Item=Pumpkin Hat|Source=Falloween Event
+ |Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}</pre>
+
+'''A pipe inside a value is written''' <code><nowiki>{{!}}</nowiki></code>. A
+plain one would end the parameter and leave the rest as a positional one, so
+<code>Link=Events/Falloween|Falloween Treat</code> silently loses its label.
 
 Run '''Create data''' after changing the declaration:
 [[Special:RecreateCargoData/ItemWrittenSourceStore]].
