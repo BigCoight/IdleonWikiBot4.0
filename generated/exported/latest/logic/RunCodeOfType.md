@@ -30,7 +30,9 @@
 ### AllowUI
 
 ```python
-if save.MenuType2 == 70
+if save.MenuType2 == 108
+    and save.PixelHelperActor[27].ActorEvents_741._GenINFO[221] == 1
+    or save.MenuType2 == 70
     or Holes("PreventUI", 0, 0) == 1
     or save.MenuType2 == 59
     or save.MenuType2 == 35

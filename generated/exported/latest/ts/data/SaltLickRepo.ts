@@ -14,7 +14,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 0.5,
             "maxLevel": 20,
             "costInc": 1.5,
-            "displayName": new GameText("Redox_Salts")
+            "displayName": "Redox Salts"
         }),
         new SaltLickBase(1, <SaltLickModel>{
             "item": new GameText("Refinery1"),
@@ -23,7 +23,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 1,
             "maxLevel": 8,
             "costInc": 2.3,
-            "displayName": new GameText("Redox_Salts")
+            "displayName": "Redox Salts"
         }),
         new SaltLickBase(2, <SaltLickModel>{
             "item": new GameText("Refinery2"),
@@ -32,7 +32,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 2,
             "maxLevel": 100,
             "costInc": 1.15,
-            "displayName": new GameText("Explosive_Salts")
+            "displayName": "Explosive Salts"
         }),
         new SaltLickBase(3, <SaltLickModel>{
             "item": new GameText("Refinery2"),
@@ -41,7 +41,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 0.2,
             "maxLevel": 100,
             "costInc": 1.2,
-            "displayName": new GameText("Explosive_Salts")
+            "displayName": "Explosive Salts"
         }),
         new SaltLickBase(4, <SaltLickModel>{
             "item": new GameText("Refinery3"),
@@ -50,7 +50,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 2,
             "maxLevel": 10,
             "costInc": 2.2,
-            "displayName": new GameText("Spontaneity_Salts")
+            "displayName": "Spontaneity Salts"
         }),
         new SaltLickBase(5, <SaltLickModel>{
             "item": new GameText("Refinery3"),
@@ -59,7 +59,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 1,
             "maxLevel": 100,
             "costInc": 1.122,
-            "displayName": new GameText("Spontaneity_Salts")
+            "displayName": "Spontaneity Salts"
         }),
         new SaltLickBase(6, <SaltLickModel>{
             "item": new GameText("Refinery4"),
@@ -68,7 +68,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 5,
             "maxLevel": 10,
             "costInc": 2.1,
-            "displayName": new GameText("Dioxide_Synthesis")
+            "displayName": "Dioxide Synthesis"
         }),
         new SaltLickBase(7, <SaltLickModel>{
             "item": new GameText("Refinery4"),
@@ -77,7 +77,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 0.4,
             "maxLevel": 25,
             "costInc": 1.4,
-            "displayName": new GameText("Dioxide_Synthesis")
+            "displayName": "Dioxide Synthesis"
         }),
         new SaltLickBase(8, <SaltLickModel>{
             "item": new GameText("Refinery5"),
@@ -86,7 +86,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 3,
             "maxLevel": 10,
             "costInc": 2.2,
-            "displayName": new GameText("Purple_Salt")
+            "displayName": "Purple Salt"
         }),
         new SaltLickBase(9, <SaltLickModel>{
             "item": new GameText("Refinery5"),
@@ -95,7 +95,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 0.1,
             "maxLevel": 250,
             "costInc": 1.04,
-            "displayName": new GameText("Purple_Salt")
+            "displayName": "Purple Salt"
         }),
         new SaltLickBase(10, <SaltLickModel>{
             "item": new GameText("Refinery6"),
@@ -104,7 +104,7 @@ export const initSaltLickRepo = () => {
             "baseBonus": 1,
             "maxLevel": 100,
             "costInc": 1.22,
-            "displayName": new GameText("Nullo_Salt")
+            "displayName": "Nullo Salt"
         })    
 ]
 }

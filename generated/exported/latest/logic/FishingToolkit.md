@@ -1,11 +1,12 @@
 # FishingToolkit
 
-13 rules, rewritten from the game bundle.
+14 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
+- [D0](#d0)
 - [D1](#d1)
 - [D2](#d2)
 - [D3](#d3)
@@ -22,6 +23,45 @@
 
 ---
 
+### D0
+
+```python
+i = []
+t = i
+cache.DNSM.FishTKdl2 = i
+cache.DNSM.FishTKdn3 = 0
+CurrentMap_value = save.CurrentMap == 61
+    and (
+        if cache.DNSM.FishTKdn3 == 2
+        then cache.DNSM.FishTKdl2[2] = 45
+        else if cache.DNSM.FishTKdn3 == 1
+        then cache.DNSM.FishTKdl2[3] = 54
+        else cache.DNSM.FishTKdn3 == 0
+        and cache.DNSM.FishTKdl2[3] = 70
+    )
+i = []
+t = i
+cache.DNSM.FishTKdl3 = i
+cache.DNSM.FishTKdl2.push(0)
+cache.DNSM.FishTKdl2.push(0)
+cache.DNSM.FishTKdl2.push(0)
+cache.DNSM.FishTKdl2.push(0)
+t = cache.DNSM
+t.FishTKdn3 = save.PersonalValuesMap.FishingSpotIndex
+if save.CurrentMap == 54 then if cache.DNSM.FishTKdn3 == 1 then cache.DNSM.FishTKdl2[0] = 40 else CurrentMap_value
+30, cache.DNSM.FishTKdl2[1] = 40 else CurrentMap_value
+5 else cache.DNSM.FishTKdn3 == 0 and cache.DNSM.FishTKdl2[1] = 40 else CurrentMap_value
+25, cache.DNSM.FishTKdl2[2] = 40 else CurrentMap_value
+5 else if save.CurrentMap == 55 then if cache.DNSM.FishTKdn3 == 2 then cache.DNSM.FishTKdl2[2] = 40 else CurrentMap_value
+35 else if cache.DNSM.FishTKdn3 == 1 then cache.DNSM.FishTKdl2[2] = 40 else CurrentMap_value
+15, cache.DNSM.FishTKdl2[3] = 40 else CurrentMap_value
+30 else cache.DNSM.FishTKdn3 == 0 and cache.DNSM.FishTKdl2[3] = 40 else CurrentMap_value
+return cache.DNSM.FishTKdl[0] + cache.DNSM.FishTKdl2[0]
+```
+
+**Uses:** `push`  
+**Reads:** `CurrentMap`, `DNSM`, `PersonalValuesMap`  
+
 ### D1
 
 ```python
@@ -34,6 +74,8 @@ max(
 
 **Uses:** `EtcBonus`, `FishingToolkit`  
 **Reads:** `DNSM`  
+
+**Follows on to:** [D0](#d0)
 
 ### D2
 
@@ -48,6 +90,8 @@ max(
 **Uses:** `EtcBonus`, `FishingToolkit`  
 **Reads:** `DNSM`  
 
+**Follows on to:** [D0](#d0)
+
 ### D3
 
 ```python
@@ -60,6 +104,8 @@ max(
 
 **Uses:** `EtcBonus`, `FishingToolkit`  
 **Reads:** `DNSM`  
+
+**Follows on to:** [D0](#d0)
 
 ### EffReq1
 

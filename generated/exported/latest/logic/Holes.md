@@ -619,8 +619,8 @@ if save.Holes[11][20] < 9
 ### CanWeAfford_Jar
 
 ```python
-if save.Holes[11][37] < 9
-    and save.Holes[9][round(20 + save.Holes[11][37])] >= Holes("JarNewJar_Cost", 0, 0) then 1 else 0
+if save.Holes[11][37 = Jar types owned] < 9
+    and save.Holes[9][round(20 + save.Holes[11][37 = Jar types owned])] >= Holes("JarNewJar_Cost", 0, 0) then 1 else 0
 ```
 
 **Uses:** `Holes`  
@@ -1025,7 +1025,7 @@ return 0.35
 
 ```python
 if t == 1:
-    return if save.Holes[11][37] >= 2 then 1 else 0
+    return if save.Holes[11][37 = Jar types owned] >= 2 then 1 else 0
 elif t == 2 and Holes("B_UPG", 75, 1) >= 1:
     return 1
 else:
@@ -1075,8 +1075,8 @@ return if cache.DNSM.HoleozDN == 0 then 0.25
 
 ```python
 50
-    * pow(1 + save.Holes[11][37], 1.5)
-    * pow(4.8, save.Holes[11][37])
+    * pow(1 + save.Holes[11][37 = Jar types owned], 1.5)
+    * pow(4.8, save.Holes[11][37 = Jar types owned])
 ```
 
 **Reads:** `Holes`  
@@ -1227,7 +1227,7 @@ if Holes("B_UPG", 66, 1) == 1 then 3
 ### JarTypesOwned
 
 ```python
-round(save.Holes[11][37])
+round(save.Holes[11][37 = Jar types owned])
 ```
 
 **Reads:** `Holes`  

@@ -96,7 +96,7 @@ if Windwalker("CompassTempest", 0, 0) == 1 then if t % 50 == 0 then if i == 0
     * (
         1
         + Windwalker("CompassBonus", 22, 0)
-        * getLOG(save.OptionsListAccount[357]) / 100
+        * getLOG(save.OptionsListAccount[357 = Compass stardust]) / 100
     )
     * (
         1
@@ -177,7 +177,7 @@ Windwalker("CompassBonus", 21, 0)
     * (
         1
         + Windwalker("CompassBonus", 30, 0)
-        * getLOG(save.OptionsListAccount[358]) / 100
+        * getLOG(save.OptionsListAccount[358 = Compass moondust]) / 100
     )
     * (1 + EtcBonus("87" = % TEMPEST DEFENCE) / 100)
     * (
@@ -226,7 +226,7 @@ return 5 + (
     * (
         1
         + Windwalker("CompassBonus", 23, 0)
-        * getLOG(save.OptionsListAccount[360]) / 100
+        * getLOG(save.OptionsListAccount[360 = Compass cooldust]) / 100
     )
     * pow(
         1
@@ -700,10 +700,11 @@ min(
     )
     + Thingies("LegendPTS_bonus", 36, 0)
     + SushiStuff("RoG_BonusQTY", 17, 0)
+    + JellyOperation("RoG_BonusQTY", 50, 0) / 100
 )
 ```
 
-**Uses:** `AtomCollider`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `Ninja`, `Summoning`, `SushiStuff`, `Thingies`, `Windwalker`  
+**Uses:** `AtomCollider`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `JellyOperation`, `Ninja`, `Summoning`, `SushiStuff`, `Thingies`, `Windwalker`  
 **Reads:** `Spelunk`  
 
 ### StampDoublersLeft
@@ -781,11 +782,12 @@ Windwalker("TempestAllDropBonus", 0, 0)
 ### TempestMultishotPCT
 
 ```python
-Windwalker("CompassBonus", 18, 0)
-  + (Windwalker("CompassBonus", 125, 0)
-  + Windwalker("CompassBonus", 73, 0)
-  + Talent(2, 426 = ELEMENTAL MAYHEM)
-  * (Windwalker("CompassUpgTotal", 0, 0) / 100))
+min(
+    800, Windwalker("CompassBonus", 18, 0)
+    + Windwalker("CompassBonus", 125, 0)
+    + Windwalker("CompassBonus", 73, 0)
+    + Talent(2, 426 = ELEMENTAL MAYHEM) * (Windwalker("CompassUpgTotal", 0, 0) / 100)
+)
 ```
 
 **Uses:** `Talent`, `Windwalker`  

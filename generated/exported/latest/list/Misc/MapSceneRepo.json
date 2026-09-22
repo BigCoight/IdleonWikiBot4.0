@@ -2693,7 +2693,7 @@
   },
   {
     "mapIndex": 319,
-    "mainNpc": "",
+    "mainNpc": "Jelly",
     "afkTargetSide": "",
     "transitions": [
       {"toMap": 11, "scene": "uAquaB4"},

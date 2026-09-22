@@ -9,7 +9,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 2100000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "Nothing yet..."
   },
   {
@@ -17,13 +17,13 @@
     "green": 200,
     "blue": 0,
     "name": "Mossy Green",
-    "bonusValue": 1,
-    "usesDecay": 0,
+    "bonusValue": 3,
+    "usesDecay": 1,
     "levelUpBase": 2000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 650000,
-    "x9": 9,
-    "bonus": "Nothing yet..."
+    "filler": 9,
+    "bonus": "+{% all Cell DMG in Jelly Operator"
   },
   {
     "red": 145,
@@ -35,7 +35,7 @@
     "levelUpBase": 700,
     "levelUpExponent": 1.25,
     "unlockChanceBase": 110000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x New Collectible Chance from Jars in Cavern 11"
   },
   {
@@ -48,7 +48,7 @@
     "levelUpBase": 600,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 60000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% Palette Luck"
   },
   {
@@ -61,7 +61,7 @@
     "levelUpBase": 2000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 600000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% Extra Dust for Windwalkers"
   },
   {
@@ -74,7 +74,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 1000000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x Artifact Find chance"
   },
   {
@@ -87,7 +87,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 2500000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "Nothing yet..."
   },
   {
@@ -100,7 +100,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.2,
     "unlockChanceBase": 1100000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x extra Bits gained from all Sprouts"
   },
   {
@@ -113,7 +113,7 @@
     "levelUpBase": 700,
     "levelUpExponent": 1.18,
     "unlockChanceBase": 100000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x Sprout Growth speed"
   },
   {
@@ -126,7 +126,7 @@
     "levelUpBase": 250,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 3500,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% higher chance for a Free Log Game"
   },
   {
@@ -139,7 +139,7 @@
     "levelUpBase": 50,
     "levelUpExponent": 1.25,
     "unlockChanceBase": 200,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% All Skill Efficiency"
   },
   {
@@ -152,7 +152,7 @@
     "levelUpBase": 30,
     "levelUpExponent": 1.15,
     "unlockChanceBase": 500,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x Sprout Growth speed"
   },
   {
@@ -165,7 +165,7 @@
     "levelUpBase": 120,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 6000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% Critters when collecting from Trapping Drone"
   },
   {
@@ -178,7 +178,7 @@
     "levelUpBase": 600,
     "levelUpExponent": 1.32,
     "unlockChanceBase": 150000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x Total Spelunking POW"
   },
   {
@@ -191,7 +191,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 800000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "Nothing yet..."
   },
   {
@@ -204,7 +204,7 @@
     "levelUpBase": 900,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 400000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+#% Gold Ball gain from Arcade"
   },
   {
@@ -217,7 +217,7 @@
     "levelUpBase": 500,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 35000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "Gold Sprinkler has +#% chance to not use up charge"
   },
   {
@@ -230,7 +230,7 @@
     "levelUpBase": 40,
     "levelUpExponent": 1.23,
     "unlockChanceBase": 1,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% chance for Double Snail Mail"
   },
   {
@@ -243,7 +243,7 @@
     "levelUpBase": 30,
     "levelUpExponent": 1.15,
     "unlockChanceBase": 1,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x extra Bits gained from all Sprouts"
   },
   {
@@ -256,7 +256,7 @@
     "levelUpBase": 40,
     "levelUpExponent": 1.25,
     "unlockChanceBase": 1,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+#% chance for monsters to drop double Statues"
   },
   {
@@ -269,7 +269,7 @@
     "levelUpBase": 200,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 20000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x Sigil EXP gain"
   },
   {
@@ -282,7 +282,7 @@
     "levelUpBase": 2000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 500000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "Nothing yet..."
   },
   {
@@ -295,7 +295,7 @@
     "levelUpBase": 900,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 300000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% extra Bones for Deathbringers"
   },
   {
@@ -308,7 +308,7 @@
     "levelUpBase": 500,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 80000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+#% higher Exalted Stamp bonus"
   },
   {
@@ -321,7 +321,7 @@
     "levelUpBase": 175,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 15000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+#% chance for monsters to drop double Gold Food"
   },
   {
@@ -334,7 +334,7 @@
     "levelUpBase": 80,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 850,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x higher Construction Build Rate"
   },
   {
@@ -347,7 +347,7 @@
     "levelUpBase": 100,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 1500,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x Mob Damage in Breeding fights"
   },
   {
@@ -360,7 +360,7 @@
     "levelUpBase": 140,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 10000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% Laboratory EXP gain"
   },
   {
@@ -373,7 +373,7 @@
     "levelUpBase": 2000,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 420069,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+#% higher Prisma Bubble bonus"
   },
   {
@@ -386,7 +386,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 1000000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% extra Tachyons for Arcane Cultists"
   },
   {
@@ -399,7 +399,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 1500000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{ Max Charm LV in Sneaking"
   },
   {
@@ -412,7 +412,7 @@
     "levelUpBase": 2000,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 750000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+#% chance for a Mega Nut from Squirrel worth 50x"
   },
   {
@@ -425,7 +425,7 @@
     "levelUpBase": 900,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 400000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+#% Bonus Ballot multiplier"
   },
   {
@@ -438,7 +438,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 1200000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "+{% chance to get an extra Ribbon each day"
   },
   {
@@ -451,7 +451,7 @@
     "levelUpBase": 900,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 300000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x total Damage for all players"
   },
   {
@@ -464,7 +464,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.3,
     "unlockChanceBase": 900000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "{% cheaper Atom costs at the Atom Collider"
   },
   {
@@ -477,7 +477,7 @@
     "levelUpBase": 5000,
     "levelUpExponent": 1.35,
     "unlockChanceBase": 3500000,
-    "x9": 9,
+    "filler": 9,
     "bonus": "}x extra King Tokens per hour"
   }
 ]

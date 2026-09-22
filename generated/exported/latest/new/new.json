@@ -1,578 +1,1790 @@
 {
-  "against": "1.20d",
-  "version": "1.21",
+  "against": "1.21",
+  "version": "1.22",
   "art": [
     {
-      "key": "JellyBG_0.png",
-      "id": "assets/data/JellyBG_0.png",
+      "key": "Atom15.png",
+      "id": "assets/data/Atom15.png",
       "name": "",
       "picture": "",
-      "bytes": 23460,
+      "bytes": 8389,
       "note": "not a picture"
     },
     {
-      "key": "JellyCellBG.png",
-      "id": "assets/data/JellyCellBG.png",
-      "name": "",
+      "key": "EquipmentHats142.png",
+      "id": "assets/data/EquipmentHats142.png",
+      "name": "Bronze Tournament Wrapped Hat",
       "picture": "",
-      "bytes": 826,
+      "bytes": 1110,
       "note": "not a picture"
     },
     {
-      "key": "MfaceT185.png",
-      "id": "assets/data/MfaceT185.png",
-      "name": "",
-      "picture": "",
-      "bytes": 107,
-      "note": "not a picture"
-    },
-    {
-      "key": "MfaceT186.png",
-      "id": "assets/data/MfaceT186.png",
-      "name": "",
-      "picture": "",
-      "bytes": 107,
-      "note": "not a picture"
-    },
-    {
-      "key": "MfaceT187.png",
-      "id": "assets/data/MfaceT187.png",
-      "name": "",
-      "picture": "",
-      "bytes": 107,
-      "note": "not a picture"
-    },
-    {
-      "key": "MfaceT188.png",
-      "id": "assets/data/MfaceT188.png",
-      "name": "",
-      "picture": "",
-      "bytes": 107,
-      "note": "not a picture"
-    },
-    {
-      "key": "MfaceT189.png",
-      "id": "assets/data/MfaceT189.png",
-      "name": "",
-      "picture": "",
-      "bytes": 107,
-      "note": "not a picture"
-    },
-    {
-      "key": "MfaceT190.png",
-      "id": "assets/data/MfaceT190.png",
-      "name": "",
-      "picture": "",
-      "bytes": 107,
-      "note": "not a picture"
-    },
-    {
-      "key": "SushiUpg45.png",
-      "id": "assets/data/SushiUpg45.png",
-      "name": "",
-      "picture": "",
-      "bytes": 769,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchBoard7.png",
-      "id": "assets/data/TaskAchBoard7.png",
-      "name": "",
-      "picture": "",
-      "bytes": 7451,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchBorder7.png",
-      "id": "assets/data/TaskAchBorder7.png",
-      "name": "",
-      "picture": "",
-      "bytes": 565,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG1.png",
-      "id": "assets/data/TaskAchG1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1592,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG10.png",
-      "id": "assets/data/TaskAchG10.png",
-      "name": "",
-      "picture": "",
-      "bytes": 730,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG11.png",
-      "id": "assets/data/TaskAchG11.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1868,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG12.png",
-      "id": "assets/data/TaskAchG12.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1625,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG13.png",
-      "id": "assets/data/TaskAchG13.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1778,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG14.png",
-      "id": "assets/data/TaskAchG14.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1583,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG15.png",
-      "id": "assets/data/TaskAchG15.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1507,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG16.png",
-      "id": "assets/data/TaskAchG16.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1556,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG17.png",
-      "id": "assets/data/TaskAchG17.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1658,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG18.png",
-      "id": "assets/data/TaskAchG18.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1410,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG19.png",
-      "id": "assets/data/TaskAchG19.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1136,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG2.png",
-      "id": "assets/data/TaskAchG2.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1515,
-      "note": "not a picture"
-    },
-    {
-      "key": "TaskAchG20.png",
-      "id": "assets/data/TaskAchG20.png",
+      "key": "EquipmentHats142_x1.png",
+      "id": "assets/data/EquipmentHats142_x1.png",
       "name": "",
       "picture": "",
       "bytes": 790,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG21.png",
-      "id": "assets/data/TaskAchG21.png",
-      "name": "",
+      "key": "EquipmentHats143.png",
+      "id": "assets/data/EquipmentHats143.png",
+      "name": "Silver Tournament Wrapped Hat",
       "picture": "",
-      "bytes": 1106,
+      "bytes": 1146,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG22.png",
-      "id": "assets/data/TaskAchG22.png",
+      "key": "EquipmentHats143_x1.png",
+      "id": "assets/data/EquipmentHats143_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 1661,
+      "bytes": 845,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG23.png",
-      "id": "assets/data/TaskAchG23.png",
-      "name": "",
+      "key": "EquipmentHats144.png",
+      "id": "assets/data/EquipmentHats144.png",
+      "name": "Gold Tournament Wrapped Hat",
       "picture": "",
-      "bytes": 1503,
+      "bytes": 1411,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG24.png",
-      "id": "assets/data/TaskAchG24.png",
+      "key": "EquipmentHats144_x1.png",
+      "id": "assets/data/EquipmentHats144_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 1638,
+      "bytes": 1059,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG25.png",
-      "id": "assets/data/TaskAchG25.png",
+      "key": "GemQ20.png",
+      "id": "assets/data/GemQ20.png",
       "name": "",
       "picture": "",
-      "bytes": 2067,
+      "bytes": 1228,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG26.png",
-      "id": "assets/data/TaskAchG26.png",
+      "key": "GemQ20_x1.png",
+      "id": "assets/data/GemQ20_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 1530,
+      "bytes": 1082,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG27.png",
-      "id": "assets/data/TaskAchG27.png",
+      "key": "JellyBG_1.png",
+      "id": "assets/data/JellyBG_1.png",
       "name": "",
       "picture": "",
-      "bytes": 1353,
+      "bytes": 14615,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG28.png",
-      "id": "assets/data/TaskAchG28.png",
+      "key": "JellyBG_2.png",
+      "id": "assets/data/JellyBG_2.png",
       "name": "",
       "picture": "",
-      "bytes": 1337,
+      "bytes": 14609,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG29.png",
-      "id": "assets/data/TaskAchG29.png",
+      "key": "JellyBG_3.png",
+      "id": "assets/data/JellyBG_3.png",
       "name": "",
       "picture": "",
-      "bytes": 1532,
+      "bytes": 14620,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG3.png",
-      "id": "assets/data/TaskAchG3.png",
+      "key": "JellyBG_4.png",
+      "id": "assets/data/JellyBG_4.png",
       "name": "",
       "picture": "",
-      "bytes": 1230,
+      "bytes": 14710,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG30.png",
-      "id": "assets/data/TaskAchG30.png",
+      "key": "JellyBG_5.png",
+      "id": "assets/data/JellyBG_5.png",
       "name": "",
       "picture": "",
-      "bytes": 1569,
+      "bytes": 14631,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG31.png",
-      "id": "assets/data/TaskAchG31.png",
+      "key": "JellyBullet0.png",
+      "id": "assets/data/JellyBullet0.png",
       "name": "",
       "picture": "",
-      "bytes": 1845,
+      "bytes": 303,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG32.png",
-      "id": "assets/data/TaskAchG32.png",
+      "key": "JellyBullet1.png",
+      "id": "assets/data/JellyBullet1.png",
       "name": "",
       "picture": "",
-      "bytes": 1905,
+      "bytes": 293,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG33.png",
-      "id": "assets/data/TaskAchG33.png",
+      "key": "JellyBullet2.png",
+      "id": "assets/data/JellyBullet2.png",
       "name": "",
       "picture": "",
-      "bytes": 1178,
+      "bytes": 495,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG34.png",
-      "id": "assets/data/TaskAchG34.png",
+      "key": "JellyBullet3.png",
+      "id": "assets/data/JellyBullet3.png",
       "name": "",
       "picture": "",
-      "bytes": 1746,
+      "bytes": 397,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG35.png",
-      "id": "assets/data/TaskAchG35.png",
+      "key": "JellyBullet4.png",
+      "id": "assets/data/JellyBullet4.png",
       "name": "",
       "picture": "",
-      "bytes": 1154,
+      "bytes": 656,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG4.png",
-      "id": "assets/data/TaskAchG4.png",
+      "key": "JellyBullet5.png",
+      "id": "assets/data/JellyBullet5.png",
       "name": "",
       "picture": "",
-      "bytes": 1537,
+      "bytes": 389,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG5.png",
-      "id": "assets/data/TaskAchG5.png",
+      "key": "JellyBullet6.png",
+      "id": "assets/data/JellyBullet6.png",
+      "name": "",
+      "picture": "",
+      "bytes": 405,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyBullet7.png",
+      "id": "assets/data/JellyBullet7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 390,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyBut0_0.png",
+      "id": "assets/data/JellyBut0_0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1427,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyBut0_1.png",
+      "id": "assets/data/JellyBut0_1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1409,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyBut0_2.png",
+      "id": "assets/data/JellyBut0_2.png",
       "name": "",
       "picture": "",
       "bytes": 1444,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG6.png",
-      "id": "assets/data/TaskAchG6.png",
+      "key": "JellyBut0_3.png",
+      "id": "assets/data/JellyBut0_3.png",
       "name": "",
       "picture": "",
-      "bytes": 1844,
+      "bytes": 1463,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG7.png",
-      "id": "assets/data/TaskAchG7.png",
+      "key": "JellyBut0_4.png",
+      "id": "assets/data/JellyBut0_4.png",
       "name": "",
       "picture": "",
-      "bytes": 1491,
+      "bytes": 1445,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG8.png",
-      "id": "assets/data/TaskAchG8.png",
+      "key": "JellyBut0_5.png",
+      "id": "assets/data/JellyBut0_5.png",
       "name": "",
       "picture": "",
-      "bytes": 1639,
+      "bytes": 1450,
       "note": "not a picture"
     },
     {
-      "key": "TaskAchG9.png",
-      "id": "assets/data/TaskAchG9.png",
+      "key": "JellyBut1.png",
+      "id": "assets/data/JellyBut1.png",
       "name": "",
       "picture": "",
-      "bytes": 1222,
+      "bytes": 1516,
       "note": "not a picture"
     },
     {
-      "key": "TaskBGB7.png",
-      "id": "assets/data/TaskBGB7.png",
+      "key": "JellyBut2.png",
+      "id": "assets/data/JellyBut2.png",
       "name": "",
       "picture": "",
-      "bytes": 93,
+      "bytes": 1728,
       "note": "not a picture"
     },
     {
-      "key": "TaskBGBb7.png",
-      "id": "assets/data/TaskBGBb7.png",
+      "key": "JellyBut3.png",
+      "id": "assets/data/JellyBut3.png",
       "name": "",
       "picture": "",
-      "bytes": 93,
+      "bytes": 1441,
       "note": "not a picture"
     },
     {
-      "key": "TaskBGC7.png",
-      "id": "assets/data/TaskBGC7.png",
+      "key": "JellyInfo_0.png",
+      "id": "assets/data/JellyInfo_0.png",
       "name": "",
       "picture": "",
-      "bytes": 54224,
+      "bytes": 1295,
       "note": "not a picture"
     },
     {
-      "key": "TaskBGD7.png",
-      "id": "assets/data/TaskBGD7.png",
+      "key": "JellyInfo_1.png",
+      "id": "assets/data/JellyInfo_1.png",
       "name": "",
       "picture": "",
-      "bytes": 486,
+      "bytes": 1299,
       "note": "not a picture"
     },
     {
-      "key": "TaskBGE7.png",
-      "id": "assets/data/TaskBGE7.png",
+      "key": "JellyInfo_2.png",
+      "id": "assets/data/JellyInfo_2.png",
       "name": "",
       "picture": "",
-      "bytes": 6975,
+      "bytes": 1295,
       "note": "not a picture"
     },
     {
-      "key": "TaskBar7.png",
-      "id": "assets/data/TaskBar7.png",
+      "key": "JellyInfo_3.png",
+      "id": "assets/data/JellyInfo_3.png",
       "name": "",
       "picture": "",
-      "bytes": 99,
+      "bytes": 1295,
       "note": "not a picture"
     },
     {
-      "key": "TaskBoard7.png",
-      "id": "assets/data/TaskBoard7.png",
+      "key": "JellyInfo_4.png",
+      "id": "assets/data/JellyInfo_4.png",
       "name": "",
       "picture": "",
-      "bytes": 1766,
+      "bytes": 1296,
       "note": "not a picture"
     },
     {
-      "key": "TaskBuy7.png",
-      "id": "assets/data/TaskBuy7.png",
+      "key": "JellyInfo_5.png",
+      "id": "assets/data/JellyInfo_5.png",
       "name": "",
       "picture": "",
-      "bytes": 2117,
+      "bytes": 1294,
       "note": "not a picture"
     },
     {
-      "key": "TaskNPCshad7.png",
-      "id": "assets/data/TaskNPCshad7.png",
+      "key": "JellyLV_0.png",
+      "id": "assets/data/JellyLV_0.png",
       "name": "",
       "picture": "",
-      "bytes": 375,
+      "bytes": 1398,
       "note": "not a picture"
     },
     {
-      "key": "TaskRet7.png",
-      "id": "assets/data/TaskRet7.png",
+      "key": "JellyLV_1.png",
+      "id": "assets/data/JellyLV_1.png",
       "name": "",
       "picture": "",
-      "bytes": 2262,
+      "bytes": 1605,
       "note": "not a picture"
     },
     {
-      "key": "TaskShopBoard7.png",
-      "id": "assets/data/TaskShopBoard7.png",
+      "key": "JellyLV_2.png",
+      "id": "assets/data/JellyLV_2.png",
       "name": "",
       "picture": "",
-      "bytes": 3908,
+      "bytes": 1532,
       "note": "not a picture"
     },
     {
-      "key": "TaskShopButton7.png",
-      "id": "assets/data/TaskShopButton7.png",
+      "key": "JellyLV_3.png",
+      "id": "assets/data/JellyLV_3.png",
       "name": "",
       "picture": "",
-      "bytes": 2905,
+      "bytes": 1391,
       "note": "not a picture"
     },
     {
-      "key": "Tasksy1.png",
-      "id": "assets/data/Tasksy1.png",
+      "key": "JellyLV_4.png",
+      "id": "assets/data/JellyLV_4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1546,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyLV_5.png",
+      "id": "assets/data/JellyLV_5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2329,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyLV_6.png",
+      "id": "assets/data/JellyLV_6.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1587,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyLV_7.png",
+      "id": "assets/data/JellyLV_7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1276,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyLV_8.png",
+      "id": "assets/data/JellyLV_8.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1587,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp0.png",
+      "id": "assets/data/JellyOp0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 781,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp1.png",
+      "id": "assets/data/JellyOp1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 917,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp10.png",
+      "id": "assets/data/JellyOp10.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1040,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp11.png",
+      "id": "assets/data/JellyOp11.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1359,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp12.png",
+      "id": "assets/data/JellyOp12.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1301,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp13.png",
+      "id": "assets/data/JellyOp13.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1274,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp14.png",
+      "id": "assets/data/JellyOp14.png",
+      "name": "",
+      "picture": "",
+      "bytes": 916,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp15.png",
+      "id": "assets/data/JellyOp15.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1377,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp16.png",
+      "id": "assets/data/JellyOp16.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1164,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp17.png",
+      "id": "assets/data/JellyOp17.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1484,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp18.png",
+      "id": "assets/data/JellyOp18.png",
+      "name": "",
+      "picture": "",
+      "bytes": 939,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp19.png",
+      "id": "assets/data/JellyOp19.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1383,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp2.png",
+      "id": "assets/data/JellyOp2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 946,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp20.png",
+      "id": "assets/data/JellyOp20.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1099,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp21.png",
+      "id": "assets/data/JellyOp21.png",
+      "name": "",
+      "picture": "",
+      "bytes": 913,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp22.png",
+      "id": "assets/data/JellyOp22.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1165,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp23.png",
+      "id": "assets/data/JellyOp23.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1437,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp24.png",
+      "id": "assets/data/JellyOp24.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1229,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp25.png",
+      "id": "assets/data/JellyOp25.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1006,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp26.png",
+      "id": "assets/data/JellyOp26.png",
+      "name": "",
+      "picture": "",
+      "bytes": 993,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp27.png",
+      "id": "assets/data/JellyOp27.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1213,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp28.png",
+      "id": "assets/data/JellyOp28.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1636,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp29.png",
+      "id": "assets/data/JellyOp29.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1431,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp3.png",
+      "id": "assets/data/JellyOp3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 906,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp30.png",
+      "id": "assets/data/JellyOp30.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1705,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp31.png",
+      "id": "assets/data/JellyOp31.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1155,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp32.png",
+      "id": "assets/data/JellyOp32.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1432,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp33.png",
+      "id": "assets/data/JellyOp33.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1397,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp34.png",
+      "id": "assets/data/JellyOp34.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1579,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp35.png",
+      "id": "assets/data/JellyOp35.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1217,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp36.png",
+      "id": "assets/data/JellyOp36.png",
+      "name": "",
+      "picture": "",
+      "bytes": 951,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp37.png",
+      "id": "assets/data/JellyOp37.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1235,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp38.png",
+      "id": "assets/data/JellyOp38.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1018,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp39.png",
+      "id": "assets/data/JellyOp39.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1156,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp4.png",
+      "id": "assets/data/JellyOp4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 949,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp40.png",
+      "id": "assets/data/JellyOp40.png",
+      "name": "",
+      "picture": "",
+      "bytes": 923,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp41.png",
+      "id": "assets/data/JellyOp41.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1036,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp42.png",
+      "id": "assets/data/JellyOp42.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1367,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp43.png",
+      "id": "assets/data/JellyOp43.png",
+      "name": "",
+      "picture": "",
+      "bytes": 997,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp44.png",
+      "id": "assets/data/JellyOp44.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1193,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp45.png",
+      "id": "assets/data/JellyOp45.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1918,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp46.png",
+      "id": "assets/data/JellyOp46.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1016,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp47.png",
+      "id": "assets/data/JellyOp47.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1399,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp48.png",
+      "id": "assets/data/JellyOp48.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1169,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp49.png",
+      "id": "assets/data/JellyOp49.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1341,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp5.png",
+      "id": "assets/data/JellyOp5.png",
       "name": "",
       "picture": "",
       "bytes": 1212,
       "note": "not a picture"
     },
     {
-      "key": "Tasksy2.png",
-      "id": "assets/data/Tasksy2.png",
+      "key": "JellyOp50.png",
+      "id": "assets/data/JellyOp50.png",
       "name": "",
       "picture": "",
-      "bytes": 1440,
+      "bytes": 823,
       "note": "not a picture"
     },
     {
-      "key": "Tasksy3.png",
-      "id": "assets/data/Tasksy3.png",
+      "key": "JellyOp51.png",
+      "id": "assets/data/JellyOp51.png",
       "name": "",
       "picture": "",
-      "bytes": 882,
+      "bytes": 997,
       "note": "not a picture"
     },
     {
-      "key": "Tasksy4.png",
-      "id": "assets/data/Tasksy4.png",
+      "key": "JellyOp52.png",
+      "id": "assets/data/JellyOp52.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1289,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp53.png",
+      "id": "assets/data/JellyOp53.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1022,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp54.png",
+      "id": "assets/data/JellyOp54.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1574,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp55.png",
+      "id": "assets/data/JellyOp55.png",
+      "name": "",
+      "picture": "",
+      "bytes": 904,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp56.png",
+      "id": "assets/data/JellyOp56.png",
+      "name": "",
+      "picture": "",
+      "bytes": 942,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp57.png",
+      "id": "assets/data/JellyOp57.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1551,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp58.png",
+      "id": "assets/data/JellyOp58.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1311,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp59.png",
+      "id": "assets/data/JellyOp59.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1472,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp6.png",
+      "id": "assets/data/JellyOp6.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1063,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp60.png",
+      "id": "assets/data/JellyOp60.png",
+      "name": "",
+      "picture": "",
+      "bytes": 874,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp61.png",
+      "id": "assets/data/JellyOp61.png",
+      "name": "",
+      "picture": "",
+      "bytes": 801,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp62.png",
+      "id": "assets/data/JellyOp62.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1029,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp63.png",
+      "id": "assets/data/JellyOp63.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1099,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp64.png",
+      "id": "assets/data/JellyOp64.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1103,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp65.png",
+      "id": "assets/data/JellyOp65.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1259,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp66.png",
+      "id": "assets/data/JellyOp66.png",
+      "name": "",
+      "picture": "",
+      "bytes": 966,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp67.png",
+      "id": "assets/data/JellyOp67.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1269,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp68.png",
+      "id": "assets/data/JellyOp68.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1189,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp69.png",
+      "id": "assets/data/JellyOp69.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1072,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp7.png",
+      "id": "assets/data/JellyOp7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1147,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp70.png",
+      "id": "assets/data/JellyOp70.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1264,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp71.png",
+      "id": "assets/data/JellyOp71.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1535,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp8.png",
+      "id": "assets/data/JellyOp8.png",
+      "name": "",
+      "picture": "",
+      "bytes": 843,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyOp9.png",
+      "id": "assets/data/JellyOp9.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1044,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq0_0.png",
+      "id": "assets/data/JellySq0_0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 327,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq0_1.png",
+      "id": "assets/data/JellySq0_1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 327,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq0_2.png",
+      "id": "assets/data/JellySq0_2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 326,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq0_3.png",
+      "id": "assets/data/JellySq0_3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 329,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq0_4.png",
+      "id": "assets/data/JellySq0_4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 328,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq0_5.png",
+      "id": "assets/data/JellySq0_5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 328,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq1_0.png",
+      "id": "assets/data/JellySq1_0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 441,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq1_1.png",
+      "id": "assets/data/JellySq1_1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 439,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq1_2.png",
+      "id": "assets/data/JellySq1_2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 451,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq1_3.png",
+      "id": "assets/data/JellySq1_3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 435,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq1_4.png",
+      "id": "assets/data/JellySq1_4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 450,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellySq1_5.png",
+      "id": "assets/data/JellySq1_5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 440,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit0.png",
+      "id": "assets/data/JellyUnit0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 785,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit1.png",
+      "id": "assets/data/JellyUnit1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1056,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit2.png",
+      "id": "assets/data/JellyUnit2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1953,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit3.png",
+      "id": "assets/data/JellyUnit3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 3026,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit4.png",
+      "id": "assets/data/JellyUnit4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2206,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit5.png",
+      "id": "assets/data/JellyUnit5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1288,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit6.png",
+      "id": "assets/data/JellyUnit6.png",
+      "name": "",
+      "picture": "",
+      "bytes": 5944,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit7.png",
+      "id": "assets/data/JellyUnit7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 6028,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUnit8.png",
+      "id": "assets/data/JellyUnit8.png",
+      "name": "",
+      "picture": "",
+      "bytes": 231,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg0.png",
+      "id": "assets/data/JellyUpg0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1265,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg1.png",
+      "id": "assets/data/JellyUpg1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1326,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg10.png",
+      "id": "assets/data/JellyUpg10.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1231,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg11.png",
+      "id": "assets/data/JellyUpg11.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1724,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg12.png",
+      "id": "assets/data/JellyUpg12.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1233,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg13.png",
+      "id": "assets/data/JellyUpg13.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1393,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg14.png",
+      "id": "assets/data/JellyUpg14.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1445,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg15.png",
+      "id": "assets/data/JellyUpg15.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2228,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg16.png",
+      "id": "assets/data/JellyUpg16.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1507,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg17.png",
+      "id": "assets/data/JellyUpg17.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1167,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg18.png",
+      "id": "assets/data/JellyUpg18.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1774,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg19.png",
+      "id": "assets/data/JellyUpg19.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1847,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg2.png",
+      "id": "assets/data/JellyUpg2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1632,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg20.png",
+      "id": "assets/data/JellyUpg20.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2272,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg21.png",
+      "id": "assets/data/JellyUpg21.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1321,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg22.png",
+      "id": "assets/data/JellyUpg22.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1419,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg23.png",
+      "id": "assets/data/JellyUpg23.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1768,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg24.png",
+      "id": "assets/data/JellyUpg24.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1957,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg25.png",
+      "id": "assets/data/JellyUpg25.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2377,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg26.png",
+      "id": "assets/data/JellyUpg26.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2325,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg27.png",
+      "id": "assets/data/JellyUpg27.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2555,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg28.png",
+      "id": "assets/data/JellyUpg28.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1942,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg29.png",
+      "id": "assets/data/JellyUpg29.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1320,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg3.png",
+      "id": "assets/data/JellyUpg3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1597,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg30.png",
+      "id": "assets/data/JellyUpg30.png",
+      "name": "",
+      "picture": "",
+      "bytes": 971,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg31.png",
+      "id": "assets/data/JellyUpg31.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1459,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg32.png",
+      "id": "assets/data/JellyUpg32.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1635,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg33.png",
+      "id": "assets/data/JellyUpg33.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1584,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg34.png",
+      "id": "assets/data/JellyUpg34.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1349,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg35.png",
+      "id": "assets/data/JellyUpg35.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1738,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg36.png",
+      "id": "assets/data/JellyUpg36.png",
       "name": "",
       "picture": "",
       "bytes": 1106,
       "note": "not a picture"
     },
     {
-      "key": "Tasksy5.png",
-      "id": "assets/data/Tasksy5.png",
+      "key": "JellyUpg37.png",
+      "id": "assets/data/JellyUpg37.png",
       "name": "",
       "picture": "",
-      "bytes": 1272,
+      "bytes": 763,
       "note": "not a picture"
     },
     {
-      "key": "sprite-84-128.png",
-      "id": "assets/graphics/1x/sprite-84-128.png",
+      "key": "JellyUpg38.png",
+      "id": "assets/data/JellyUpg38.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1701,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg39.png",
+      "id": "assets/data/JellyUpg39.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1817,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg4.png",
+      "id": "assets/data/JellyUpg4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1614,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg40.png",
+      "id": "assets/data/JellyUpg40.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg41.png",
+      "id": "assets/data/JellyUpg41.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg42.png",
+      "id": "assets/data/JellyUpg42.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg43.png",
+      "id": "assets/data/JellyUpg43.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg44.png",
+      "id": "assets/data/JellyUpg44.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg45.png",
+      "id": "assets/data/JellyUpg45.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg46.png",
+      "id": "assets/data/JellyUpg46.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg47.png",
+      "id": "assets/data/JellyUpg47.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg48.png",
+      "id": "assets/data/JellyUpg48.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg49.png",
+      "id": "assets/data/JellyUpg49.png",
+      "name": "",
+      "picture": "",
+      "bytes": 105,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg5.png",
+      "id": "assets/data/JellyUpg5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 2081,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg6.png",
+      "id": "assets/data/JellyUpg6.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1953,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg7.png",
+      "id": "assets/data/JellyUpg7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1685,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg8.png",
+      "id": "assets/data/JellyUpg8.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1260,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpg9.png",
+      "id": "assets/data/JellyUpg9.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1068,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpgBG_0.png",
+      "id": "assets/data/JellyUpgBG_0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1730,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpgBG_1.png",
+      "id": "assets/data/JellyUpgBG_1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 5687,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpgBG_2.png",
+      "id": "assets/data/JellyUpgBG_2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1731,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpgBG_3.png",
+      "id": "assets/data/JellyUpgBG_3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 5692,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpgBG_4.png",
+      "id": "assets/data/JellyUpgBG_4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 5633,
+      "note": "not a picture"
+    },
+    {
+      "key": "JellyUpgBG_5.png",
+      "id": "assets/data/JellyUpgBG_5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1731,
+      "note": "not a picture"
+    },
+    {
+      "key": "SummSt0.png",
+      "id": "assets/data/SummSt0.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1208,
+      "note": "not a picture"
+    },
+    {
+      "key": "SummSt1.png",
+      "id": "assets/data/SummSt1.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1418,
+      "note": "not a picture"
+    },
+    {
+      "key": "SummSt2.png",
+      "id": "assets/data/SummSt2.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1311,
+      "note": "not a picture"
+    },
+    {
+      "key": "SummSt3.png",
+      "id": "assets/data/SummSt3.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1492,
+      "note": "not a picture"
+    },
+    {
+      "key": "SummSt4.png",
+      "id": "assets/data/SummSt4.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1349,
+      "note": "not a picture"
+    },
+    {
+      "key": "SummSt5.png",
+      "id": "assets/data/SummSt5.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1291,
+      "note": "not a picture"
+    },
+    {
+      "key": "SummSt6.png",
+      "id": "assets/data/SummSt6.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1440,
+      "note": "not a picture"
+    },
+    {
+      "key": "SummSt7.png",
+      "id": "assets/data/SummSt7.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1442,
+      "note": "not a picture"
+    },
+    {
+      "key": "Sushi63.png",
+      "id": "assets/data/Sushi63.png",
+      "name": "",
+      "picture": "",
+      "bytes": 1830,
+      "note": "not a picture"
+    },
+    {
+      "key": "ban_j.png",
+      "id": "assets/data/ban_j.png",
+      "name": "",
+      "picture": "",
+      "bytes": 43594,
+      "note": "not a picture"
+    },
+    {
+      "key": "sprite-2-249.png",
+      "id": "assets/graphics/1x/sprite-2-249.png",
+      "name": "Bronze Champion Earl",
+      "picture": "",
+      "bytes": 19941,
+      "note": "not a picture"
+    },
+    {
+      "key": "sprite-2-250.png",
+      "id": "assets/graphics/1x/sprite-2-250.png",
+      "name": "Silver Champion Earl",
+      "picture": "",
+      "bytes": 20013,
+      "note": "not a picture"
+    },
+    {
+      "key": "sprite-2-251.png",
+      "id": "assets/graphics/1x/sprite-2-251.png",
+      "name": "Gold Champion Earl",
+      "picture": "",
+      "bytes": 21685,
+      "note": "not a picture"
+    },
+    {
+      "key": "sprite-673-60.png",
+      "id": "assets/graphics/1x/sprite-673-60.png",
+      "name": "Scenery3",
+      "picture": "",
+      "bytes": 23887,
+      "note": "not a picture"
+    },
+    {
+      "key": "sprite-84-129.png",
+      "id": "assets/graphics/1x/sprite-84-129.png",
       "name": "NPCs",
       "picture": "",
-      "bytes": 2924,
+      "bytes": 1343,
       "note": "not a picture"
     }
   ],
   "sheets": [],
   "rules": [
-    "SushiStuff.ComboMulti",
-    "SushiStuff.ComboSysUnlocked"
+    "GrowImgInstREAL.Back InOut",
+    "Thingies.Have_ban_j",
+    "fontorealz.JellyName",
+    "fontorealz.SumCozt"
   ],
-  "functions": [],
+  "functions": [
+    {
+      "name": "JellyOperation",
+      "rules": 40
+    }
+  ],
   "rows": {
-    "Companion": [
-      "Glowfish  (w7b8)",
-      "Ancientfish  (w7b9)"
+    "Arcade Bonus": [
+      "Bonus 72"
     ],
-    "Death Note": [
-      "Pirate Deckhand  (w7b11)",
-      "Dreadnaught Captain  (w7b12)",
-      "Glowfish  (w7b8)",
-      "Ancientfish  (w7b9)",
-      "Magni Pufferfin  (w7b10)"
+    "Enemy": [
+      "Bronze Champion Earl  (T3a)",
+      "Silver Champion Earl  (T3b)",
+      "Gold Champion Earl  (T3c)"
+    ],
+    "Monster": [
+      "T3a",
+      "T3b",
+      "T3c"
+    ],
+    "Code Grant": [
+      "Frostyman Nametag  (EquipmentNametag15)",
+      "Lovely Day Nametag  (EquipmentNametag16)",
+      "Spectacular 4th Year Nametag  (EquipmentNametag17)",
+      "Deadbones Nametag  (EquipmentNametag20)",
+      "Gingerbread Nametag  (EquipmentNametag31)"
+    ],
+    "Item Detail": [
+      "Bronze Tournament Wrapped Hat  (EquipmentHats142)",
+      "Silver Tournament Wrapped Hat  (EquipmentHats143)",
+      "Gold Tournament Wrapped Hat  (EquipmentHats144)"
+    ],
+    "Item": [
+      "Bronze Tournament Wrapped Hat  (EquipmentHats142)",
+      "Silver Tournament Wrapped Hat  (EquipmentHats143)",
+      "Gold Tournament Wrapped Hat  (EquipmentHats144)"
+    ],
+    "Source": [
+      "Arcanist Crown  (EquipmentHats122)",
+      "Relic Chain  (EquipmentKeychain11)",
+      "Frostyman Nametag  (EquipmentNametag15)",
+      "Lovely Day Nametag  (EquipmentNametag16)",
+      "Spectacular 4th Year Nametag  (EquipmentNametag17)",
+      "Deadbones Nametag  (EquipmentNametag20)",
+      "Gingerbread Nametag  (EquipmentNametag31)",
+      "Emerald Bling Pendant  (EquipmentPendant33)",
+      "Hyper Obol Stack Square Edition  (GemP35)",
+      "GemP44",
+      "GemQ20"
+    ],
+    "Specific Item": [
+      "Bronze Tournament Wrapped Hat  (EquipmentHats142)",
+      "Silver Tournament Wrapped Hat  (EquipmentHats143)",
+      "Gold Tournament Wrapped Hat  (EquipmentHats144)"
+    ],
+    "Companion": [
+      "Bronze Champion Earl  (T3a)",
+      "Silver Champion Earl  (T3b)",
+      "Gold Champion Earl  (T3c)"
+    ],
+    "Display Name": [
+      "Bronze Tournament Wrapped Hat  (item:EquipmentHats142)",
+      "Silver Tournament Wrapped Hat  (item:EquipmentHats143)",
+      "Gold Tournament Wrapped Hat  (item:EquipmentHats144)",
+      "Bronze Champion Earl  (monster:T3a)",
+      "Silver Champion Earl  (monster:T3b)",
+      "Gold Champion Earl  (monster:T3c)",
+      "Jelly  (npc:Jelly)"
     ],
     "Gem Shop": [
-      "COSMIC CANDY",
-      "DEATHBLOSSOM PENDANT"
+      "INSTA OPERATION",
+      "EMERALD BLING PENDANT",
+      "ARCANIST CROWN",
+      "DROP RATE KEYCHAIN",
+      "EQUINOX PENGUINS",
+      "SQUARE HYPER OBOL"
     ],
-    "Task Description": [
-      "Marathon Delver",
-      "Record Depths",
-      "Minehead 1HKO",
-      "Smarti Sushi",
-      "Undisclosed Task",
-      "Sinking the Nautilus!",
-      "Achievement Diver"
-    ],
-    "Task Shop Desc": [
-      "6:0",
-      "6:1",
-      "6:2",
-      "6:3",
-      "6:4",
-      "6:5"
-    ],
-    "Account Wide Quest": [
-      "Wavey_Wayne2"
+    "Tome": [
+      "Successful Jelly Operations"
     ],
     "Main Quest": [
-      "Wavey Wayne"
-    ],
-    "Npc Head": [
-      "Wavey Wayne"
+      "Jelly"
     ],
     "Npc": [
-      "Wavey Wayne"
+      "Jelly"
     ],
-    "Quest Name": [
-      "Wavey Wayne2"
+    "Atom Collider": [
+      "Sulfur - Jelly Bloodcell Juicer"
     ],
-    "Sushi Station Upgrade": [
-      "Combo Meter"
+    "Sushi": [
+      "Chromatic Nigiri"
     ]
   },
-  "sections": [],
+  "sections": [
+    "JellyUPG"
+  ],
   "not_comparable": []
 }

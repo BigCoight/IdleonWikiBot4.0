@@ -1,0 +1,20 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Sushi}}
+{{patchnote/bold|Bubba Grand Salmon|0}}
+{{patchnote|Unlock description|Bubba now produced }x more Meat Slice. Business is BOOMING!|Bubba now produces }x more Meat Slices. Business is BOOMING!|1}}
+{{patchnote/bold|Golthulu Roll|0}}
+{{patchnote|Knowledge category| |5|1}}
+{{patchnote|Knowledge label| |+^% chance for free shaker usage|1}}
+{{patchnote|Knowledge base|0|0.05|1}}
+|}
+
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Sushi}}
+{{patchnote/bold|Chromatic Nigiri|0}}
+{{patchnote|Unlock description| |Organelle cell in Jelly Operator boosts adjacent cell SPD by +0.{x more than before|1}}
+{{patchnote|Unlock bonus| |10|1}}
+|}
+
+</div></div>

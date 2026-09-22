@@ -519,13 +519,14 @@ min(
     1, 0.05
     * (1 + 0.5 * GamingStatType("SuperBitType", 60, 0))
     * (1 + SushiStuff("RoG_BonusQTY", 31, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 42, 0) / 100)
     * (1 + (GamingStatType("RatShopBonuses", 2, 0)
       + (save.GamingSprout[33][0] + ArcadeBonus(65 = +{% New Crown Chance)))
       / 100) * pow(1.5, t)
 )
 ```
 
-**Uses:** `ArcadeBonus`, `GamingStatType`, `SushiStuff`  
+**Uses:** `ArcadeBonus`, `GamingStatType`, `JellyOperation`, `SushiStuff`  
 **Reads:** `GamingSprout`  
 
 ### RatCurrencyGain

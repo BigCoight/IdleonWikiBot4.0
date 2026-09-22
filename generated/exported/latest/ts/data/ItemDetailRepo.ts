@@ -23823,6 +23823,39 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 5,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentHats139", <ItemDetailModel>{
+            "internalName": "EquipmentHats139",
+            "displayName": new GameText("Sun_Hat"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 146,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats140", <ItemDetailModel>{
+            "internalName": "EquipmentHats140",
+            "displayName": new GameText("Legion_Commander|Bicorne"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 147,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats141", <ItemDetailModel>{
+            "internalName": "EquipmentHats141",
+            "displayName": new GameText("Fudd_Hat"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 148,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentHats136", <ItemDetailModel>{
             "internalName": "EquipmentHats136",
             "displayName": new GameText("Bronze_Tournament|Spike_Hat"),
@@ -23856,37 +23889,37 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 69420,
             "craftCategory": undefined
         }),
-        new ItemDetailBase("EquipmentHats139", <ItemDetailModel>{
-            "internalName": "EquipmentHats139",
-            "displayName": new GameText("Sun_Hat"),
+        new ItemDetailBase("EquipmentHats142", <ItemDetailModel>{
+            "internalName": "EquipmentHats142",
+            "displayName": new GameText("Bronze_Tournament|Wrapped_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
-            "ID": 146,
+            "ID": 149,
             "Type": "Premium Helmet",
             "kind": "Equip",
-            "levelReqToCraft": 5,
+            "levelReqToCraft": 69420,
             "craftCategory": undefined
         }),
-        new ItemDetailBase("EquipmentHats140", <ItemDetailModel>{
-            "internalName": "EquipmentHats140",
-            "displayName": new GameText("Legion_Commander|Bicorne"),
+        new ItemDetailBase("EquipmentHats143", <ItemDetailModel>{
+            "internalName": "EquipmentHats143",
+            "displayName": new GameText("Silver_Tournament|Wrapped_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
-            "ID": 147,
+            "ID": 150,
             "Type": "Premium Helmet",
             "kind": "Equip",
-            "levelReqToCraft": 5,
+            "levelReqToCraft": 69420,
             "craftCategory": undefined
         }),
-        new ItemDetailBase("EquipmentHats141", <ItemDetailModel>{
-            "internalName": "EquipmentHats141",
-            "displayName": new GameText("Fudd_Hat"),
+        new ItemDetailBase("EquipmentHats144", <ItemDetailModel>{
+            "internalName": "EquipmentHats144",
+            "displayName": new GameText("Gold_Tournament|Wrapped_Hat"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
-            "ID": 148,
+            "ID": 151,
             "Type": "Premium Helmet",
             "kind": "Equip",
-            "levelReqToCraft": 5,
+            "levelReqToCraft": 69420,
             "craftCategory": undefined
         }),
         new ItemDetailBase("RGenh", <ItemDetailModel>{

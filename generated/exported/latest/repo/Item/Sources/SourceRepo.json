@@ -968,7 +968,7 @@
   },
   "CardsA0": {
     "item": "CardsA0",
-    "displayName": "CardsA0",
+    "displayName": "Green Mushroom Card",
     "sources": [
       {
         "kind": "Drop",
@@ -985,7 +985,7 @@
   },
   "CardsA1": {
     "item": "CardsA1",
-    "displayName": "CardsA1",
+    "displayName": "Red Mushroom Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1002,7 +1002,7 @@
   },
   "CardsA10": {
     "item": "CardsA10",
-    "displayName": "DONTFILL",
+    "displayName": "Poop Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1019,7 +1019,7 @@
   },
   "CardsA11": {
     "item": "CardsA11",
-    "displayName": "DONTFILL",
+    "displayName": "Rat Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1036,7 +1036,7 @@
   },
   "CardsA12": {
     "item": "CardsA12",
-    "displayName": "DONTFILL",
+    "displayName": "Walking Stick Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1053,7 +1053,7 @@
   },
   "CardsA13": {
     "item": "CardsA13",
-    "displayName": "DONTFILL",
+    "displayName": "Nutto Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1070,7 +1070,7 @@
   },
   "CardsA14": {
     "item": "CardsA14",
-    "displayName": "DONTFILL",
+    "displayName": "Crystal Carrot Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1087,7 +1087,7 @@
   },
   "CardsA15": {
     "item": "CardsA15",
-    "displayName": "DONTFILL",
+    "displayName": "Boop Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1104,7 +1104,7 @@
   },
   "CardsA16": {
     "item": "CardsA16",
-    "displayName": "DONTFILL",
+    "displayName": "Wood Mushroom Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1121,7 +1121,7 @@
   },
   "CardsA2": {
     "item": "CardsA2",
-    "displayName": "DONTFILL",
+    "displayName": "Frog Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1138,7 +1138,7 @@
   },
   "CardsA3": {
     "item": "CardsA3",
-    "displayName": "DONTFILL",
+    "displayName": "Bored Bean Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1155,7 +1155,7 @@
   },
   "CardsA4": {
     "item": "CardsA4",
-    "displayName": "DONTFILL",
+    "displayName": "Slime Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1172,7 +1172,7 @@
   },
   "CardsA5": {
     "item": "CardsA5",
-    "displayName": "DONTFILL",
+    "displayName": "Baby Boa Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1189,7 +1189,7 @@
   },
   "CardsA6": {
     "item": "CardsA6",
-    "displayName": "DONTFILL",
+    "displayName": "Carrotman Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1206,7 +1206,7 @@
   },
   "CardsA7": {
     "item": "CardsA7",
-    "displayName": "DONTFILL",
+    "displayName": "Glublin Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1223,7 +1223,7 @@
   },
   "CardsA8": {
     "item": "CardsA8",
-    "displayName": "DONTFILL",
+    "displayName": "Wode Board Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1240,7 +1240,7 @@
   },
   "CardsA9": {
     "item": "CardsA9",
-    "displayName": "DONTFILL",
+    "displayName": "Gigafrog Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1257,7 +1257,7 @@
   },
   "CardsB1": {
     "item": "CardsB1",
-    "displayName": "DONTFILL",
+    "displayName": "Sandy Pot Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1274,7 +1274,7 @@
   },
   "CardsB10": {
     "item": "CardsB10",
-    "displayName": "DONTFILL",
+    "displayName": "Sand Giant Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1291,7 +1291,7 @@
   },
   "CardsB11": {
     "item": "CardsB11",
-    "displayName": "DONTFILL",
+    "displayName": "Snelbie Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1308,7 +1308,7 @@
   },
   "CardsB12": {
     "item": "CardsB12",
-    "displayName": "DONTFILL",
+    "displayName": "Dig Doug Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1325,7 +1325,7 @@
   },
   "CardsB13": {
     "item": "CardsB13",
-    "displayName": "DONTFILL",
+    "displayName": "Crystal Crabal Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1342,7 +1342,7 @@
   },
   "CardsB14": {
     "item": "CardsB14",
-    "displayName": "DONTFILL",
+    "displayName": "Bandit Bob Card",
     "sources": [
       {
         "kind": "Code",
@@ -1359,7 +1359,7 @@
   },
   "CardsB2": {
     "item": "CardsB2",
-    "displayName": "DONTFILL",
+    "displayName": "Mimic Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1376,7 +1376,7 @@
   },
   "CardsB3": {
     "item": "CardsB3",
-    "displayName": "DONTFILL",
+    "displayName": "Crabcake Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1393,7 +1393,7 @@
   },
   "CardsB4": {
     "item": "CardsB4",
-    "displayName": "DONTFILL",
+    "displayName": "Mafioso Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1410,7 +1410,7 @@
   },
   "CardsB5": {
     "item": "CardsB5",
-    "displayName": "DONTFILL",
+    "displayName": "Sand Castle Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1427,7 +1427,7 @@
   },
   "CardsB6": {
     "item": "CardsB6",
-    "displayName": "DONTFILL",
+    "displayName": "Pincermin Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1444,7 +1444,7 @@
   },
   "CardsB7": {
     "item": "CardsB7",
-    "displayName": "DONTFILL",
+    "displayName": "Mashed Potato Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1461,7 +1461,7 @@
   },
   "CardsB8": {
     "item": "CardsB8",
-    "displayName": "DONTFILL",
+    "displayName": "Tyson Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1478,7 +1478,7 @@
   },
   "CardsB9": {
     "item": "CardsB9",
-    "displayName": "DONTFILL",
+    "displayName": "Moonmoon Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1495,7 +1495,7 @@
   },
   "CardsC1": {
     "item": "CardsC1",
-    "displayName": "DONTFILL",
+    "displayName": "Copper Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1512,7 +1512,7 @@
   },
   "CardsC10": {
     "item": "CardsC10",
-    "displayName": "DONTFILL",
+    "displayName": "Jellyfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1529,7 +1529,7 @@
   },
   "CardsC11": {
     "item": "CardsC11",
-    "displayName": "DONTFILL",
+    "displayName": "Fly Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1568,7 +1568,7 @@
   },
   "CardsC12": {
     "item": "CardsC12",
-    "displayName": "DONTFILL",
+    "displayName": "Butterfly Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1607,7 +1607,7 @@
   },
   "CardsC2": {
     "item": "CardsC2",
-    "displayName": "DONTFILL",
+    "displayName": "Iron Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1624,7 +1624,7 @@
   },
   "CardsC3": {
     "item": "CardsC3",
-    "displayName": "DONTFILL",
+    "displayName": "Gold Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1641,7 +1641,7 @@
   },
   "CardsC4": {
     "item": "CardsC4",
-    "displayName": "DONTFILL",
+    "displayName": "Oak Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1658,7 +1658,7 @@
   },
   "CardsC5": {
     "item": "CardsC5",
-    "displayName": "DONTFILL",
+    "displayName": "Bleach Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1675,7 +1675,7 @@
   },
   "CardsC6": {
     "item": "CardsC6",
-    "displayName": "DONTFILL",
+    "displayName": "Jungle Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1692,7 +1692,7 @@
   },
   "CardsC7": {
     "item": "CardsC7",
-    "displayName": "DONTFILL",
+    "displayName": "Forest Fibres Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1709,7 +1709,7 @@
   },
   "CardsC8": {
     "item": "CardsC8",
-    "displayName": "DONTFILL",
+    "displayName": "Goldfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1748,7 +1748,7 @@
   },
   "CardsC9": {
     "item": "CardsC9",
-    "displayName": "DONTFILL",
+    "displayName": "Hermit Can Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1765,7 +1765,7 @@
   },
   "CardsD1": {
     "item": "CardsD1",
-    "displayName": "DONTFILL",
+    "displayName": "Dementia Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1782,7 +1782,7 @@
   },
   "CardsD10": {
     "item": "CardsD10",
-    "displayName": "DONTFILL",
+    "displayName": "Sentient Cereal Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1909,7 +1909,7 @@
   },
   "CardsD11": {
     "item": "CardsD11",
-    "displayName": "DONTFILL",
+    "displayName": "Bloach Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1926,7 +1926,7 @@
   },
   "CardsD2": {
     "item": "CardsD2",
-    "displayName": "DONTFILL",
+    "displayName": "Platinum Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1943,7 +1943,7 @@
   },
   "CardsD3": {
     "item": "CardsD3",
-    "displayName": "DONTFILL",
+    "displayName": "Void Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1960,7 +1960,7 @@
   },
   "CardsD4": {
     "item": "CardsD4",
-    "displayName": "DONTFILL",
+    "displayName": "Lustre Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1977,7 +1977,7 @@
   },
   "CardsD5": {
     "item": "CardsD5",
-    "displayName": "DONTFILL",
+    "displayName": "Potty Rolls Card",
     "sources": [
       {
         "kind": "Drop",
@@ -1994,7 +1994,7 @@
   },
   "CardsD6": {
     "item": "CardsD6",
-    "displayName": "DONTFILL",
+    "displayName": "Veiny Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2011,7 +2011,7 @@
   },
   "CardsD7": {
     "item": "CardsD7",
-    "displayName": "DONTFILL",
+    "displayName": "Tropilogs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2028,7 +2028,7 @@
   },
   "CardsD8": {
     "item": "CardsD8",
-    "displayName": "DONTFILL",
+    "displayName": "Tundra Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2045,7 +2045,7 @@
   },
   "CardsD9": {
     "item": "CardsD9",
-    "displayName": "DONTFILL",
+    "displayName": "Fruitfly Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2183,7 +2183,7 @@
   },
   "CardsE0": {
     "item": "CardsE0",
-    "displayName": "DONTFILL",
+    "displayName": "Sheepie Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2200,7 +2200,7 @@
   },
   "CardsE1": {
     "item": "CardsE1",
-    "displayName": "DONTFILL",
+    "displayName": "Frost Flake Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2217,7 +2217,7 @@
   },
   "CardsE10": {
     "item": "CardsE10",
-    "displayName": "DONTFILL",
+    "displayName": "Bop Box Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2234,7 +2234,7 @@
   },
   "CardsE11": {
     "item": "CardsE11",
-    "displayName": "DONTFILL",
+    "displayName": "Neyeptune Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2251,7 +2251,7 @@
   },
   "CardsE12": {
     "item": "CardsE12",
-    "displayName": "DONTFILL",
+    "displayName": "Xylobone Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2268,7 +2268,7 @@
   },
   "CardsE13": {
     "item": "CardsE13",
-    "displayName": "DONTFILL",
+    "displayName": "Bloodbone Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2285,7 +2285,7 @@
   },
   "CardsE14": {
     "item": "CardsE14",
-    "displayName": "DONTFILL",
+    "displayName": "Dedotated Ram Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2302,7 +2302,7 @@
   },
   "CardsE15": {
     "item": "CardsE15",
-    "displayName": "DONTFILL",
+    "displayName": "Crystal Cattle Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2319,7 +2319,7 @@
   },
   "CardsE2": {
     "item": "CardsE2",
-    "displayName": "DONTFILL",
+    "displayName": "Sir Stache Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2336,7 +2336,7 @@
   },
   "CardsE3": {
     "item": "CardsE3",
-    "displayName": "DONTFILL",
+    "displayName": "Bloque Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2353,7 +2353,7 @@
   },
   "CardsE4": {
     "item": "CardsE4",
-    "displayName": "DONTFILL",
+    "displayName": "Mamooth Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2370,7 +2370,7 @@
   },
   "CardsE5": {
     "item": "CardsE5",
-    "displayName": "DONTFILL",
+    "displayName": "Snowman Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2387,7 +2387,7 @@
   },
   "CardsE6": {
     "item": "CardsE6",
-    "displayName": "DONTFILL",
+    "displayName": "Penguin Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2404,7 +2404,7 @@
   },
   "CardsE7": {
     "item": "CardsE7",
-    "displayName": "DONTFILL",
+    "displayName": "Thermister Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2421,7 +2421,7 @@
   },
   "CardsE8": {
     "item": "CardsE8",
-    "displayName": "DONTFILL",
+    "displayName": "Quenchie Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2438,7 +2438,7 @@
   },
   "CardsE9": {
     "item": "CardsE9",
-    "displayName": "DONTFILL",
+    "displayName": "Cryosnake Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2455,7 +2455,7 @@
   },
   "CardsF12": {
     "item": "CardsF12",
-    "displayName": "DONTFILL",
+    "displayName": "Cubed Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2472,7 +2472,7 @@
   },
   "CardsF13": {
     "item": "CardsF13",
-    "displayName": "DONTFILL",
+    "displayName": "Alien Hive Chunk Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2489,7 +2489,7 @@
   },
   "CardsF14": {
     "item": "CardsF14",
-    "displayName": "DONTFILL",
+    "displayName": "Worker Bee Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2506,7 +2506,7 @@
   },
   "CardsF15": {
     "item": "CardsF15",
-    "displayName": "DONTFILL",
+    "displayName": "Fairy Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2523,7 +2523,7 @@
   },
   "CardsF16": {
     "item": "CardsF16",
-    "displayName": "DONTFILL",
+    "displayName": "Starfire Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2540,7 +2540,7 @@
   },
   "CardsF2": {
     "item": "CardsF2",
-    "displayName": "DONTFILL",
+    "displayName": "Wispy Lumber Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2557,7 +2557,7 @@
   },
   "CardsF20": {
     "item": "CardsF20",
-    "displayName": "DONTFILL",
+    "displayName": "Skelefish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2574,7 +2574,7 @@
   },
   "CardsF21": {
     "item": "CardsF21",
-    "displayName": "DONTFILL",
+    "displayName": "Sand Shark Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2591,7 +2591,7 @@
   },
   "CardsF22": {
     "item": "CardsF22",
-    "displayName": "DONTFILL",
+    "displayName": "Manta Ray Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2608,7 +2608,7 @@
   },
   "CardsF23": {
     "item": "CardsF23",
-    "displayName": "DONTFILL",
+    "displayName": "Kraken Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2625,7 +2625,7 @@
   },
   "CardsF24": {
     "item": "CardsF24",
-    "displayName": "DONTFILL",
+    "displayName": "Maple Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2642,7 +2642,7 @@
   },
   "CardsF25": {
     "item": "CardsF25",
-    "displayName": "DONTFILL",
+    "displayName": "Dandielogs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2670,7 +2670,7 @@
   },
   "CardsF26": {
     "item": "CardsF26",
-    "displayName": "DONTFILL",
+    "displayName": "Scarab Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2687,7 +2687,7 @@
   },
   "CardsF27": {
     "item": "CardsF27",
-    "displayName": "DONTFILL",
+    "displayName": "Dust Mote Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2715,7 +2715,7 @@
   },
   "CardsF29": {
     "item": "CardsF29",
-    "displayName": "DONTFILL",
+    "displayName": "Dreadlo Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2743,7 +2743,7 @@
   },
   "CardsF30": {
     "item": "CardsF30",
-    "displayName": "DONTFILL",
+    "displayName": "Icefish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2760,7 +2760,7 @@
   },
   "CardsF31": {
     "item": "CardsF31",
-    "displayName": "DONTFILL",
+    "displayName": "Shellfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2777,7 +2777,7 @@
   },
   "CardsF32": {
     "item": "CardsF32",
-    "displayName": "DONTFILL",
+    "displayName": "Jumbo Shrimp Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2794,7 +2794,7 @@
   },
   "CardsF33": {
     "item": "CardsF33",
-    "displayName": "DONTFILL",
+    "displayName": "Caulifish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2811,7 +2811,7 @@
   },
   "CardsF34": {
     "item": "CardsF34",
-    "displayName": "DONTFILL",
+    "displayName": "Bamboo Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2828,7 +2828,7 @@
   },
   "CardsF35": {
     "item": "CardsF35",
-    "displayName": "DONTFILL",
+    "displayName": "Effervescent Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2845,7 +2845,7 @@
   },
   "CardsF37": {
     "item": "CardsF37",
-    "displayName": "DONTFILL",
+    "displayName": "Ladybug Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2862,7 +2862,7 @@
   },
   "CardsF38": {
     "item": "CardsF38",
-    "displayName": "DONTFILL",
+    "displayName": "Firefly Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2879,7 +2879,7 @@
   },
   "CardsF39": {
     "item": "CardsF39",
-    "displayName": "DONTFILL",
+    "displayName": "Godshard Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2940,7 +2940,7 @@
   },
   "CardsF40": {
     "item": "CardsF40",
-    "displayName": "DONTFILL",
+    "displayName": "Seaweed Logs Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2957,7 +2957,7 @@
   },
   "CardsF41": {
     "item": "CardsF41",
-    "displayName": "DONTFILL",
+    "displayName": "Fearful Tunnel Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2974,7 +2974,7 @@
   },
   "CardsF42": {
     "item": "CardsF42",
-    "displayName": "DONTFILL",
+    "displayName": "Decaying Crevasse Card",
     "sources": [
       {
         "kind": "Drop",
@@ -2991,7 +2991,7 @@
   },
   "CardsF43": {
     "item": "CardsF43",
-    "displayName": "DONTFILL",
+    "displayName": "Buried Church Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3008,7 +3008,7 @@
   },
   "CardsF44": {
     "item": "CardsF44",
-    "displayName": "DONTFILL",
+    "displayName": "Prehistrium Ore Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3025,7 +3025,7 @@
   },
   "CardsF46": {
     "item": "CardsF46",
-    "displayName": "DONTFILL",
+    "displayName": "Fractal Fly Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3042,7 +3042,7 @@
   },
   "CardsF48": {
     "item": "CardsF48",
-    "displayName": "DONTFILL",
+    "displayName": "One Way Opening Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3059,7 +3059,7 @@
   },
   "CardsF49": {
     "item": "CardsF49",
-    "displayName": "DONTFILL",
+    "displayName": "Plunder Cranny Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3076,7 +3076,7 @@
   },
   "CardsF50": {
     "item": "CardsF50",
-    "displayName": "DONTFILL",
+    "displayName": "Kelp Forest Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3093,7 +3093,7 @@
   },
   "CardsF8": {
     "item": "CardsF8",
-    "displayName": "DONTFILL",
+    "displayName": "Mosquisnow Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3110,7 +3110,7 @@
   },
   "CardsF9": {
     "item": "CardsF9",
-    "displayName": "DONTFILL",
+    "displayName": "Flycicle Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3127,7 +3127,7 @@
   },
   "CardsG1": {
     "item": "CardsG1",
-    "displayName": "DONTFILL",
+    "displayName": "Purp Mushroom Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3144,7 +3144,7 @@
   },
   "CardsG10": {
     "item": "CardsG10",
-    "displayName": "DONTFILL",
+    "displayName": "Clammie Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3161,7 +3161,7 @@
   },
   "CardsG11": {
     "item": "CardsG11",
-    "displayName": "DONTFILL",
+    "displayName": "Octodar Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3178,7 +3178,7 @@
   },
   "CardsG12": {
     "item": "CardsG12",
-    "displayName": "DONTFILL",
+    "displayName": "Flombeige Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3195,7 +3195,7 @@
   },
   "CardsG13": {
     "item": "CardsG13",
-    "displayName": "DONTFILL",
+    "displayName": "Stilted Seeker Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3212,7 +3212,7 @@
   },
   "CardsG14": {
     "item": "CardsG14",
-    "displayName": "DONTFILL",
+    "displayName": "Crystal Custard Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3229,7 +3229,7 @@
   },
   "CardsG2": {
     "item": "CardsG2",
-    "displayName": "DONTFILL",
+    "displayName": "TV Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3246,7 +3246,7 @@
   },
   "CardsG3": {
     "item": "CardsG3",
-    "displayName": "DONTFILL",
+    "displayName": "Donut Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3263,7 +3263,7 @@
   },
   "CardsG4": {
     "item": "CardsG4",
-    "displayName": "DONTFILL",
+    "displayName": "Demon Genie Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3280,7 +3280,7 @@
   },
   "CardsG5": {
     "item": "CardsG5",
-    "displayName": "DONTFILL",
+    "displayName": "Flying Worm Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3297,7 +3297,7 @@
   },
   "CardsG6": {
     "item": "CardsG6",
-    "displayName": "DONTFILL",
+    "displayName": "Soda Can Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3314,7 +3314,7 @@
   },
   "CardsG7": {
     "item": "CardsG7",
-    "displayName": "DONTFILL",
+    "displayName": "Gelatinous Cuboid Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3331,7 +3331,7 @@
   },
   "CardsG8": {
     "item": "CardsG8",
-    "displayName": "DONTFILL",
+    "displayName": "Choccie Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3348,7 +3348,7 @@
   },
   "CardsG9": {
     "item": "CardsG9",
-    "displayName": "DONTFILL",
+    "displayName": "Biggole Wurm Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3365,7 +3365,7 @@
   },
   "CardsH1": {
     "item": "CardsH1",
-    "displayName": "DONTFILL",
+    "displayName": "Suggma Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3382,7 +3382,7 @@
   },
   "CardsH10": {
     "item": "CardsH10",
-    "displayName": "DONTFILL",
+    "displayName": "Fire Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3399,7 +3399,7 @@
   },
   "CardsH11": {
     "item": "CardsH11",
-    "displayName": "DONTFILL",
+    "displayName": "Biggole Mole Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3416,7 +3416,7 @@
   },
   "CardsH12": {
     "item": "CardsH12",
-    "displayName": "DONTFILL",
+    "displayName": "Crawler Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3433,7 +3433,7 @@
   },
   "CardsH13": {
     "item": "CardsH13",
-    "displayName": "DONTFILL",
+    "displayName": "Tremor Wurm Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3450,7 +3450,7 @@
   },
   "CardsH14": {
     "item": "CardsH14",
-    "displayName": "DONTFILL",
+    "displayName": "Crystal Capybara Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3467,7 +3467,7 @@
   },
   "CardsH15": {
     "item": "CardsH15",
-    "displayName": "DONTFILL",
+    "displayName": "Gloomie Mushroom Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3484,7 +3484,7 @@
   },
   "CardsH16": {
     "item": "CardsH16",
-    "displayName": "DONTFILL",
+    "displayName": "Ancient Golem Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3501,7 +3501,7 @@
   },
   "CardsH17": {
     "item": "CardsH17",
-    "displayName": "DONTFILL",
+    "displayName": "Crystal Glunko Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3518,7 +3518,7 @@
   },
   "CardsH2": {
     "item": "CardsH2",
-    "displayName": "DONTFILL",
+    "displayName": "Maccie Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3535,7 +3535,7 @@
   },
   "CardsH3": {
     "item": "CardsH3",
-    "displayName": "DONTFILL",
+    "displayName": "Mister Brightside Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3552,7 +3552,7 @@
   },
   "CardsH4": {
     "item": "CardsH4",
-    "displayName": "DONTFILL",
+    "displayName": "Cheese Nub Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3569,7 +3569,7 @@
   },
   "CardsH5": {
     "item": "CardsH5",
-    "displayName": "DONTFILL",
+    "displayName": "Stiltmole Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3586,7 +3586,7 @@
   },
   "CardsH6": {
     "item": "CardsH6",
-    "displayName": "DONTFILL",
+    "displayName": "Molti Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3603,7 +3603,7 @@
   },
   "CardsH7": {
     "item": "CardsH7",
-    "displayName": "DONTFILL",
+    "displayName": "Purgatory Stalker Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3620,7 +3620,7 @@
   },
   "CardsH8": {
     "item": "CardsH8",
-    "displayName": "DONTFILL",
+    "displayName": "Citringe Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3637,7 +3637,7 @@
   },
   "CardsH9": {
     "item": "CardsH9",
-    "displayName": "DONTFILL",
+    "displayName": "Lampar Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3654,7 +3654,7 @@
   },
   "CardsI1": {
     "item": "CardsI1",
-    "displayName": "DONTFILL",
+    "displayName": "Sprout Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3682,7 +3682,7 @@
   },
   "CardsI10": {
     "item": "CardsI10",
-    "displayName": "DONTFILL",
+    "displayName": "Ceramic Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3699,7 +3699,7 @@
   },
   "CardsI11": {
     "item": "CardsI11",
-    "displayName": "DONTFILL",
+    "displayName": "Skydoggie Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3716,7 +3716,7 @@
   },
   "CardsI12": {
     "item": "CardsI12",
-    "displayName": "DONTFILL",
+    "displayName": "Royal Egg Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3733,7 +3733,7 @@
   },
   "CardsI13": {
     "item": "CardsI13",
-    "displayName": "DONTFILL",
+    "displayName": "Minichief Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3750,7 +3750,7 @@
   },
   "CardsI14": {
     "item": "CardsI14",
-    "displayName": "DONTFILL",
+    "displayName": "Samurai Guardian Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3767,7 +3767,7 @@
   },
   "CardsI15": {
     "item": "CardsI15",
-    "displayName": "DONTFILL",
+    "displayName": "Crystal Candalight Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3784,7 +3784,7 @@
   },
   "CardsI2": {
     "item": "CardsI2",
-    "displayName": "DONTFILL",
+    "displayName": "Ricecake Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3801,7 +3801,7 @@
   },
   "CardsI3": {
     "item": "CardsI3",
-    "displayName": "DONTFILL",
+    "displayName": "River Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3818,7 +3818,7 @@
   },
   "CardsI4": {
     "item": "CardsI4",
-    "displayName": "DONTFILL",
+    "displayName": "Baby Troll Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3835,7 +3835,7 @@
   },
   "CardsI5": {
     "item": "CardsI5",
-    "displayName": "DONTFILL",
+    "displayName": "Woodlin Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3852,7 +3852,7 @@
   },
   "CardsI6": {
     "item": "CardsI6",
-    "displayName": "DONTFILL",
+    "displayName": "Bamboo Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3869,7 +3869,7 @@
   },
   "CardsI7": {
     "item": "CardsI7",
-    "displayName": "DONTFILL",
+    "displayName": "Lantern Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3886,7 +3886,7 @@
   },
   "CardsI8": {
     "item": "CardsI8",
-    "displayName": "DONTFILL",
+    "displayName": "Mama Troll Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3903,7 +3903,7 @@
   },
   "CardsI9": {
     "item": "CardsI9",
-    "displayName": "DONTFILL",
+    "displayName": "Leek Spirit Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3920,7 +3920,7 @@
   },
   "CardsJ1": {
     "item": "CardsJ1",
-    "displayName": "DONTFILL",
+    "displayName": "Equinox Broadbass Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3937,7 +3937,7 @@
   },
   "CardsJ10": {
     "item": "CardsJ10",
-    "displayName": "DONTFILL",
+    "displayName": "Spearfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3954,7 +3954,7 @@
   },
   "CardsJ11": {
     "item": "CardsJ11",
-    "displayName": "DONTFILL",
+    "displayName": "Coralcave Crab Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3971,7 +3971,7 @@
   },
   "CardsJ12": {
     "item": "CardsJ12",
-    "displayName": "DONTFILL",
+    "displayName": "Coralcave Guardian Card",
     "sources": [
       {
         "kind": "Drop",
@@ -3988,7 +3988,7 @@
   },
   "CardsJ13": {
     "item": "CardsJ13",
-    "displayName": "DONTFILL",
+    "displayName": "Trench Fish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4005,7 +4005,7 @@
   },
   "CardsJ14": {
     "item": "CardsJ14",
-    "displayName": "DONTFILL",
+    "displayName": "Boomy Mine Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4022,7 +4022,7 @@
   },
   "CardsJ15": {
     "item": "CardsJ15",
-    "displayName": "DONTFILL",
+    "displayName": "Pirate Underling Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4039,7 +4039,7 @@
   },
   "CardsJ16": {
     "item": "CardsJ16",
-    "displayName": "DONTFILL",
+    "displayName": "Eggroll Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4056,7 +4056,7 @@
   },
   "CardsJ17": {
     "item": "CardsJ17",
-    "displayName": "DONTFILL",
+    "displayName": "Jellofish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4073,7 +4073,7 @@
   },
   "CardsJ18": {
     "item": "CardsJ18",
-    "displayName": "DONTFILL",
+    "displayName": "Kelpfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4090,7 +4090,7 @@
   },
   "CardsJ19": {
     "item": "CardsJ19",
-    "displayName": "DONTFILL",
+    "displayName": "Mantaray Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4107,7 +4107,7 @@
   },
   "CardsJ2": {
     "item": "CardsJ2",
-    "displayName": "DONTFILL",
+    "displayName": "Doodlefish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4124,7 +4124,7 @@
   },
   "CardsJ20": {
     "item": "CardsJ20",
-    "displayName": "DONTFILL",
+    "displayName": "Glowfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4141,7 +4141,7 @@
   },
   "CardsJ21": {
     "item": "CardsJ21",
-    "displayName": "DONTFILL",
+    "displayName": "Ancientfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4158,7 +4158,7 @@
   },
   "CardsJ22": {
     "item": "CardsJ22",
-    "displayName": "DONTFILL",
+    "displayName": "Magni Pufferfin Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4175,7 +4175,7 @@
   },
   "CardsJ23": {
     "item": "CardsJ23",
-    "displayName": "DONTFILL",
+    "displayName": "Pirate Deckhand Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4192,7 +4192,7 @@
   },
   "CardsJ24": {
     "item": "CardsJ24",
-    "displayName": "DONTFILL",
+    "displayName": "Dreadnaught Captain Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4209,7 +4209,7 @@
   },
   "CardsJ3": {
     "item": "CardsJ3",
-    "displayName": "DONTFILL",
+    "displayName": "Eamsy Earl Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4226,7 +4226,7 @@
   },
   "CardsJ4": {
     "item": "CardsJ4",
-    "displayName": "DONTFILL",
+    "displayName": "Shellslug Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4243,7 +4243,7 @@
   },
   "CardsJ5": {
     "item": "CardsJ5",
-    "displayName": "DONTFILL",
+    "displayName": "Balloonfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4260,7 +4260,7 @@
   },
   "CardsJ6": {
     "item": "CardsJ6",
-    "displayName": "DONTFILL",
+    "displayName": "Noble Clam Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4277,7 +4277,7 @@
   },
   "CardsJ7": {
     "item": "CardsJ7",
-    "displayName": "DONTFILL",
+    "displayName": "Litterfish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4294,7 +4294,7 @@
   },
   "CardsJ8": {
     "item": "CardsJ8",
-    "displayName": "DONTFILL",
+    "displayName": "Pufferblob Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4311,7 +4311,7 @@
   },
   "CardsJ9": {
     "item": "CardsJ9",
-    "displayName": "DONTFILL",
+    "displayName": "Demonblub Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4328,7 +4328,7 @@
   },
   "CardsJ99": {
     "item": "CardsJ99",
-    "displayName": "DONTFILL",
+    "displayName": "Crystal Cuttlefish Card",
     "sources": [
       {
         "kind": "Drop",
@@ -4345,7 +4345,7 @@
   },
   "CardsX0": {
     "item": "CardsX0",
-    "displayName": "DONTFILL",
+    "displayName": "Poisonic Frog Card",
     "sources": [
       {
         "kind": "Code",
@@ -4373,7 +4373,7 @@
   },
   "CardsX1": {
     "item": "CardsX1",
-    "displayName": "DONTFILL",
+    "displayName": "Globohopper Card",
     "sources": [
       {
         "kind": "Code",
@@ -4401,7 +4401,7 @@
   },
   "CardsX10": {
     "item": "CardsX10",
-    "displayName": "DONTFILL",
+    "displayName": "Crescent Spud Card",
     "sources": [
       {
         "kind": "Code",
@@ -4429,7 +4429,7 @@
   },
   "CardsX11": {
     "item": "CardsX11",
-    "displayName": "DONTFILL",
+    "displayName": "Snakenhotep Card",
     "sources": [
       {
         "kind": "Code",
@@ -4457,7 +4457,7 @@
   },
   "CardsX12": {
     "item": "CardsX12",
-    "displayName": "DONTFILL",
+    "displayName": "Enraged Snakenhotep Card",
     "sources": [
       {
         "kind": "Code",
@@ -4485,7 +4485,7 @@
   },
   "CardsX13": {
     "item": "CardsX13",
-    "displayName": "DONTFILL",
+    "displayName": "Inevitable Snakenhotep Card",
     "sources": [
       {
         "kind": "Code",
@@ -4513,7 +4513,7 @@
   },
   "CardsX14": {
     "item": "CardsX14",
-    "displayName": "DONTFILL",
+    "displayName": "Lava Slimer Card",
     "sources": [
       {
         "kind": "Code",
@@ -4541,7 +4541,7 @@
   },
   "CardsX15": {
     "item": "CardsX15",
-    "displayName": "DONTFILL",
+    "displayName": "Chromatium Frog Card",
     "sources": [
       {
         "kind": "Code",
@@ -4569,7 +4569,7 @@
   },
   "CardsX16": {
     "item": "CardsX16",
-    "displayName": "DONTFILL",
+    "displayName": "Lazlo Card",
     "sources": [
       {
         "kind": "Code",
@@ -4597,7 +4597,7 @@
   },
   "CardsX17": {
     "item": "CardsX17",
-    "displayName": "DONTFILL",
+    "displayName": "Ice Guard Card",
     "sources": [
       {
         "kind": "Code",
@@ -4625,7 +4625,7 @@
   },
   "CardsX18": {
     "item": "CardsX18",
-    "displayName": "DONTFILL",
+    "displayName": "Glaciaxus Card",
     "sources": [
       {
         "kind": "Code",
@@ -4653,7 +4653,7 @@
   },
   "CardsX19": {
     "item": "CardsX19",
-    "displayName": "DONTFILL",
+    "displayName": "Golden Glaciaxus Card",
     "sources": [
       {
         "kind": "Code",
@@ -4681,7 +4681,7 @@
   },
   "CardsX2": {
     "item": "CardsX2",
-    "displayName": "DONTFILL",
+    "displayName": "King Frog Card",
     "sources": [
       {
         "kind": "Code",
@@ -4709,7 +4709,7 @@
   },
   "CardsX20": {
     "item": "CardsX20",
-    "displayName": "DONTFILL",
+    "displayName": "Caustic Glaciaxus Card",
     "sources": [
       {
         "kind": "Code",
@@ -4737,7 +4737,7 @@
   },
   "CardsX21": {
     "item": "CardsX21",
-    "displayName": "DONTFILL",
+    "displayName": "Vengeful Grandfrogger Card",
     "sources": [
       {
         "kind": "Code",
@@ -4765,7 +4765,7 @@
   },
   "CardsX22": {
     "item": "CardsX22",
-    "displayName": "DONTFILL",
+    "displayName": "Eldritch Croaker Card",
     "sources": [
       {
         "kind": "Code",
@@ -4782,7 +4782,7 @@
   },
   "CardsX3": {
     "item": "CardsX3",
-    "displayName": "DONTFILL",
+    "displayName": "Grandfrogger Card",
     "sources": [
       {
         "kind": "Code",
@@ -4810,7 +4810,7 @@
   },
   "CardsX4": {
     "item": "CardsX4",
-    "displayName": "DONTFILL",
+    "displayName": "Rotting Grandfrogger Card",
     "sources": [
       {
         "kind": "Code",
@@ -4838,7 +4838,7 @@
   },
   "CardsX5": {
     "item": "CardsX5",
-    "displayName": "DONTFILL",
+    "displayName": "Forlorn Grandfrogger Card",
     "sources": [
       {
         "kind": "Code",
@@ -4866,7 +4866,7 @@
   },
   "CardsX6": {
     "item": "CardsX6",
-    "displayName": "DONTFILL",
+    "displayName": "Target Card",
     "sources": [
       {
         "kind": "Code",
@@ -4894,7 +4894,7 @@
   },
   "CardsX7": {
     "item": "CardsX7",
-    "displayName": "DONTFILL",
+    "displayName": "Grumblo Card",
     "sources": [
       {
         "kind": "Code",
@@ -4922,7 +4922,7 @@
   },
   "CardsX8": {
     "item": "CardsX8",
-    "displayName": "DONTFILL",
+    "displayName": "Cactopunk Card",
     "sources": [
       {
         "kind": "Code",
@@ -4950,7 +4950,7 @@
   },
   "CardsX9": {
     "item": "CardsX9",
-    "displayName": "DONTFILL",
+    "displayName": "Beefie Card",
     "sources": [
       {
         "kind": "Code",
@@ -4978,7 +4978,7 @@
   },
   "CardsY0": {
     "item": "CardsY0",
-    "displayName": "DONTFILL",
+    "displayName": "Ghost Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5039,7 +5039,7 @@
   },
   "CardsY1": {
     "item": "CardsY1",
-    "displayName": "DONTFILL",
+    "displayName": "Giftmas Blobulyte Card",
     "sources": [
       {
         "kind": "Custom",
@@ -5067,7 +5067,7 @@
   },
   "CardsY10": {
     "item": "CardsY10",
-    "displayName": "DONTFILL",
+    "displayName": "Mr Blueberry Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5084,7 +5084,7 @@
   },
   "CardsY11": {
     "item": "CardsY11",
-    "displayName": "DONTFILL",
+    "displayName": "Coastiolyte Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5112,7 +5112,7 @@
   },
   "CardsY12": {
     "item": "CardsY12",
-    "displayName": "DONTFILL",
+    "displayName": "Summer Spirit Card",
     "sources": [
       {
         "kind": "Custom",
@@ -5129,7 +5129,7 @@
   },
   "CardsY13": {
     "item": "CardsY13",
-    "displayName": "DONTFILL",
+    "displayName": "Plasti Doug Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5146,7 +5146,7 @@
   },
   "CardsY14": {
     "item": "CardsY14",
-    "displayName": "DONTFILL",
+    "displayName": "Golden Giftmas Box Card",
     "sources": [
       {
         "kind": "Custom",
@@ -5163,7 +5163,7 @@
   },
   "CardsY2": {
     "item": "CardsY2",
-    "displayName": "DONTFILL",
+    "displayName": "Meaning of Giftmas Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5290,7 +5290,7 @@
   },
   "CardsY21": {
     "item": "CardsY21",
-    "displayName": "DONTFILL",
+    "displayName": "Big Ol Giftmas Box Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5307,7 +5307,7 @@
   },
   "CardsY3": {
     "item": "CardsY3",
-    "displayName": "DONTFILL",
+    "displayName": "Valenslime Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5357,7 +5357,7 @@
   },
   "CardsY6": {
     "item": "CardsY6",
-    "displayName": "DONTFILL",
+    "displayName": "Floofie Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5396,7 +5396,7 @@
   },
   "CardsY7": {
     "item": "CardsY7",
-    "displayName": "DONTFILL",
+    "displayName": "Shell Snake Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5413,7 +5413,7 @@
   },
   "CardsZ0": {
     "item": "CardsZ0",
-    "displayName": "DONTFILL",
+    "displayName": "Baba Yaga Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5430,7 +5430,7 @@
   },
   "CardsZ1": {
     "item": "CardsZ1",
-    "displayName": "DONTFILL",
+    "displayName": "Dr Defecaus Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5447,7 +5447,7 @@
   },
   "CardsZ10": {
     "item": "CardsZ10",
-    "displayName": "DONTFILL",
+    "displayName": "Massive Troll Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5464,7 +5464,7 @@
   },
   "CardsZ11": {
     "item": "CardsZ11",
-    "displayName": "DONTFILL",
+    "displayName": "Chaotic Troll Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5481,7 +5481,7 @@
   },
   "CardsZ12": {
     "item": "CardsZ12",
-    "displayName": "DONTFILL",
+    "displayName": "Dilapidated Slush Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5498,7 +5498,7 @@
   },
   "CardsZ13": {
     "item": "CardsZ13",
-    "displayName": "DONTFILL",
+    "displayName": "Mutated Mush Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5515,7 +5515,7 @@
   },
   "CardsZ14": {
     "item": "CardsZ14",
-    "displayName": "DONTFILL",
+    "displayName": "Radiant Amarok Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5532,7 +5532,7 @@
   },
   "CardsZ15": {
     "item": "CardsZ15",
-    "displayName": "DONTFILL",
+    "displayName": "Gilded Efaunt Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5549,7 +5549,7 @@
   },
   "CardsZ16": {
     "item": "CardsZ16",
-    "displayName": "DONTFILL",
+    "displayName": "Blighted Chizoar Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5566,7 +5566,7 @@
   },
   "CardsZ17": {
     "item": "CardsZ17",
-    "displayName": "DONTFILL",
+    "displayName": "Blitzkrieg Troll Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5583,7 +5583,7 @@
   },
   "CardsZ18": {
     "item": "CardsZ18",
-    "displayName": "DONTFILL",
+    "displayName": "Kattlekruk Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5600,7 +5600,7 @@
   },
   "CardsZ19": {
     "item": "CardsZ19",
-    "displayName": "DONTFILL",
+    "displayName": "Chaotic Kattlekruk Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5617,7 +5617,7 @@
   },
   "CardsZ2": {
     "item": "CardsZ2",
-    "displayName": "DONTFILL",
+    "displayName": "Amarok Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5645,7 +5645,7 @@
   },
   "CardsZ20": {
     "item": "CardsZ20",
-    "displayName": "DONTFILL",
+    "displayName": "Sacrilegious Kattlekruk Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5662,7 +5662,7 @@
   },
   "CardsZ21": {
     "item": "CardsZ21",
-    "displayName": "DONTFILL",
+    "displayName": "Emperor Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5712,7 +5712,7 @@
   },
   "CardsZ22": {
     "item": "CardsZ22",
-    "displayName": "DONTFILL",
+    "displayName": "Chaotic Emperor Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5762,7 +5762,7 @@
   },
   "CardsZ23": {
     "item": "CardsZ23",
-    "displayName": "DONTFILL",
+    "displayName": "Sovereign Emperor Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5812,7 +5812,7 @@
   },
   "CardsZ24": {
     "item": "CardsZ24",
-    "displayName": "DONTFILL",
+    "displayName": "Domeo Magmus Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5829,7 +5829,7 @@
   },
   "CardsZ25": {
     "item": "CardsZ25",
-    "displayName": "DONTFILL",
+    "displayName": "Demented Spiritlord Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5846,7 +5846,7 @@
   },
   "CardsZ26": {
     "item": "CardsZ26",
-    "displayName": "DONTFILL",
+    "displayName": "Glunko The Massive Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5863,7 +5863,7 @@
   },
   "CardsZ27": {
     "item": "CardsZ27",
-    "displayName": "DONTFILL",
+    "displayName": "Verminous Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5880,7 +5880,7 @@
   },
   "CardsZ3": {
     "item": "CardsZ3",
-    "displayName": "DONTFILL",
+    "displayName": "Efaunt Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5908,7 +5908,7 @@
   },
   "CardsZ4": {
     "item": "CardsZ4",
-    "displayName": "DONTFILL",
+    "displayName": "Chaotic Amarok Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5925,7 +5925,7 @@
   },
   "CardsZ5": {
     "item": "CardsZ5",
-    "displayName": "DONTFILL",
+    "displayName": "Biggie Hours Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5942,7 +5942,7 @@
   },
   "CardsZ6": {
     "item": "CardsZ6",
-    "displayName": "DONTFILL",
+    "displayName": "King Doot Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5959,7 +5959,7 @@
   },
   "CardsZ7": {
     "item": "CardsZ7",
-    "displayName": "DONTFILL",
+    "displayName": "Chaotic Efaunt Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5976,7 +5976,7 @@
   },
   "CardsZ8": {
     "item": "CardsZ8",
-    "displayName": "DONTFILL",
+    "displayName": "Chizoar Card",
     "sources": [
       {
         "kind": "Drop",
@@ -5993,7 +5993,7 @@
   },
   "CardsZ9": {
     "item": "CardsZ9",
-    "displayName": "DONTFILL",
+    "displayName": "Chaotic Chizoar Card",
     "sources": [
       {
         "kind": "Drop",
@@ -10037,6 +10037,23 @@
       }
     ]
   },
+  "EquipmentHats122": {
+    "item": "EquipmentHats122",
+    "displayName": "Arcanist Crown",
+    "sources": [
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "ARCANIST CROWN",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "GemShopRepo",
+        "namedBy": "Row",
+        "runtime": false
+      }
+    ]
+  },
   "EquipmentHats123": {
     "item": "EquipmentHats123",
     "displayName": "Prehistoric Battlehair",
@@ -10332,23 +10349,6 @@
         "chance": null,
         "origin": "overrides/tables/custom_sources.toml",
         "namedBy": "Written",
-        "runtime": false
-      }
-    ]
-  },
-  "EquipmentHats140": {
-    "item": "EquipmentHats140",
-    "displayName": "Legion Commander Bicorne",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "LEGION COMMANDER HAT",
-        "page": "",
-        "quantity": 1,
-        "chance": null,
-        "origin": "GemShopRepo",
-        "namedBy": "Row",
         "runtime": false
       }
     ]
@@ -12277,6 +12277,23 @@
       }
     ]
   },
+  "EquipmentKeychain11": {
+    "item": "EquipmentKeychain11",
+    "displayName": "Relic Chain",
+    "sources": [
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "DROP RATE KEYCHAIN",
+        "page": "",
+        "quantity": 0,
+        "chance": null,
+        "origin": "GemShopRepo",
+        "namedBy": "Row",
+        "runtime": false
+      }
+    ]
+  },
   "EquipmentKeychain17": {
     "item": "EquipmentKeychain17",
     "displayName": "Gilded Key Chain",
@@ -12441,6 +12458,90 @@
       }
     ]
   },
+  "EquipmentNametag15": {
+    "item": "EquipmentNametag15",
+    "displayName": "Frostyman Nametag",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false
+      },
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "The gem shop",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Handler",
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametag16": {
+    "item": "EquipmentNametag16",
+    "displayName": "Lovely Day Nametag",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false
+      },
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "The gem shop",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Handler",
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametag17": {
+    "item": "EquipmentNametag17",
+    "displayName": "Spectacular 4th Year Nametag",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false
+      },
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "The gem shop",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Handler",
+        "runtime": false
+      }
+    ]
+  },
   "EquipmentNametag18": {
     "item": "EquipmentNametag18",
     "displayName": "4th Anniversary IdleOn Nametag",
@@ -12471,6 +12572,34 @@
         "chance": null,
         "origin": "CodeGrantRepo",
         "namedBy": "Unnamed",
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametag20": {
+    "item": "EquipmentNametag20",
+    "displayName": "Deadbones Nametag",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false
+      },
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "The gem shop",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Handler",
         "runtime": false
       }
     ]
@@ -12522,6 +12651,34 @@
         "chance": null,
         "origin": "CodeGrantRepo",
         "namedBy": "Unnamed",
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametag31": {
+    "item": "EquipmentNametag31",
+    "displayName": "Gingerbread Nametag",
+    "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false
+      },
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "The gem shop",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "CodeGrantRepo",
+        "namedBy": "Handler",
         "runtime": false
       }
     ]
@@ -13748,6 +13905,23 @@
       }
     ]
   },
+  "EquipmentPendant33": {
+    "item": "EquipmentPendant33",
+    "displayName": "Emerald Bling Pendant",
+    "sources": [
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "EMERALD BLING PENDANT",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "GemShopRepo",
+        "namedBy": "Row",
+        "runtime": false
+      }
+    ]
+  },
   "EquipmentPendant34": {
     "item": "EquipmentPendant34",
     "displayName": "Charred Pendant",
@@ -14435,23 +14609,6 @@
         "chance": null,
         "origin": "RecipeRepo",
         "namedBy": "Kind",
-        "runtime": false
-      }
-    ]
-  },
-  "EquipmentRings37": {
-    "item": "EquipmentRings37",
-    "displayName": "Spirit Killer Ring",
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "WORLD 6 KILLS RING",
-        "page": "",
-        "quantity": 1,
-        "chance": null,
-        "origin": "GemShopRepo",
-        "namedBy": "Row",
         "runtime": false
       }
     ]
@@ -30080,6 +30237,23 @@
       }
     ]
   },
+  "GemP35": {
+    "item": "GemP35",
+    "displayName": "Hyper Obol Stack Square Edition",
+    "sources": [
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "SQUARE HYPER OBOL",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "origin": "GemShopRepo",
+        "namedBy": "Row",
+        "runtime": false
+      }
+    ]
+  },
   "GemP37": {
     "item": "GemP37",
     "displayName": "Funny 2hr Feather",
@@ -30104,23 +30278,6 @@
         "chance": null,
         "origin": "CodeGrantRepo",
         "namedBy": "Unnamed",
-        "runtime": false
-      }
-    ]
-  },
-  "GemP39": {
-    "item": "GemP39",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "EXALTED STAMPS",
-        "page": "",
-        "quantity": 0,
-        "chance": null,
-        "origin": "GemShopRepo",
-        "namedBy": "Row",
         "runtime": false
       }
     ]
@@ -30201,6 +30358,23 @@
         "kind": "GemShop",
         "reference": "",
         "name": "OPAL",
+        "page": "",
+        "quantity": 0,
+        "chance": null,
+        "origin": "GemShopRepo",
+        "namedBy": "Row",
+        "runtime": false
+      }
+    ]
+  },
+  "GemP44": {
+    "item": "GemP44",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "EQUINOX PENGUINS",
         "page": "",
         "quantity": 0,
         "chance": null,
@@ -30657,14 +30831,14 @@
       }
     ]
   },
-  "GemQ19": {
-    "item": "GemQ19",
-    "displayName": null,
+  "GemQ2": {
+    "item": "GemQ2",
+    "displayName": "Infinite Forge",
     "sources": [
       {
         "kind": "GemShop",
         "reference": "",
-        "name": "6 STAR CARDIFIER",
+        "name": "MORE SAMPLE SPACES",
         "page": "",
         "quantity": 0,
         "chance": null,
@@ -30674,14 +30848,14 @@
       }
     ]
   },
-  "GemQ2": {
-    "item": "GemQ2",
-    "displayName": "Infinite Forge",
+  "GemQ20": {
+    "item": "GemQ20",
+    "displayName": null,
     "sources": [
       {
         "kind": "GemShop",
         "reference": "",
-        "name": "MORE SAMPLE SPACES",
+        "name": "INSTA OPERATION",
         "page": "",
         "quantity": 0,
         "chance": null,
@@ -57696,23 +57870,6 @@
       }
     ]
   },
-  "RibbonBig16": {
-    "item": "RibbonBig16",
-    "displayName": null,
-    "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "LEGEND TIER RIBBON",
-        "page": "",
-        "quantity": 0,
-        "chance": null,
-        "origin": "GemShopRepo",
-        "namedBy": "Row",
-        "runtime": false
-      }
-    ]
-  },
   "SaharanFoal": {
     "item": "SaharanFoal",
     "displayName": "Tundra Logs",
@@ -75596,17 +75753,6 @@
     "item": "Timecandy9",
     "displayName": "Cosmic Time Candy",
     "sources": [
-      {
-        "kind": "GemShop",
-        "reference": "",
-        "name": "COSMIC TIME CANDY",
-        "page": "",
-        "quantity": 1,
-        "chance": null,
-        "origin": "GemShopRepo",
-        "namedBy": "Row",
-        "runtime": false
-      },
       {
         "kind": "Quest",
         "reference": "Carpenter Cardinal",

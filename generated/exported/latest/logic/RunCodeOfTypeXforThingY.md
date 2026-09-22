@@ -166,7 +166,7 @@ return if cache.DNSM.Chnc2HarvDN >= 0.25
 **Uses:** `SkillStats`, `Spelunk`  
 **Reads:** `AFKtarget`, `DummyNumbersStatManager`, `MonsterDefinitionsGET`, `OtherPlayers`, `UserInfo`  
 
-**Follows on to:** [CatchingEfficiency](SkillStats.md#catchingefficiency)
+**Follows on to:** [CatchingEfficiency](SkillStats.md#catchingefficiency), [ChoppinEfficiency](SkillStats.md#choppinefficiency), [FishingEfficiency](SkillStats.md#fishingefficiency), [MiningEfficiency](SkillStats.md#miningefficiency)
 
 ### IsRGsuperAllowed
 

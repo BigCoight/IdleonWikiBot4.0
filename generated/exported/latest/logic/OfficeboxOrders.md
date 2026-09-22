@@ -1,6 +1,6 @@
 # OfficeboxOrders
 
-1 rules, rewritten from the game bundle.
+1 rule, rewritten from the game bundle.
 
 [← index](README.md)
 

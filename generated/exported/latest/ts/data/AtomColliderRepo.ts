@@ -126,6 +126,14 @@ export const initAtomColliderRepo = () => {
             "baseCost": 400000,
             "bonusPerLv": 1,
             "desc": new GameText("Boosts_your_Sushi_Station_Bucks_gain_by_+{%!_This_is_a_new_multiplier,_so_it's_always_relevant!")
+        }),
+        new AtomColliderBase(15, <AtomColliderModel>{
+            "name": new GameText("Sulfur_-_Jelly_Bloodcell_Juicer"),
+            "growthFactor": 500000,
+            "baseExponent": 1.5,
+            "baseCost": 1500000,
+            "bonusPerLv": 1,
+            "desc": new GameText("Boosts_your_Jelly_Operator_Bloodcell_gain_by_+{%!_Can_you_guess_whether_this_is_a_new_multiplier?_I'll_give_you_a_hint,_it's_always_relevant...")
         })    
 ]
 }

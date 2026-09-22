@@ -1,6 +1,6 @@
 export interface MainQuestLineModel {
     npc: string,
-    x1: number[],
-    x2: number[],
+    marker: number[],
+    mainStory: number[],
     x3: number[]
 }

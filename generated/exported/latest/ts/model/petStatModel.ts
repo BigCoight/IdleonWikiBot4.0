@@ -1,9 +1,9 @@
 export interface PetStatModel {
     petId: string,
-    x1?: number,
-    x2?: number,
-    x3?: number,
-    x4?: number,
+    baseGeneType?: number,
+    filler1?: number,
+    filler2?: number,
+    filler3?: number,
     unlockOrder: number,
     world: number,
     displayName?: string

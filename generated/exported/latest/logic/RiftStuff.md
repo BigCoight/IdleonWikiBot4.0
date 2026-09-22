@@ -181,7 +181,7 @@ if save.Rift[0] >= 5 * (t + 1) then 1 else 0
 ### RiftCompleted
 
 ```python
-if save.Rift[1] >= CustomLists.RiftStuff[5 = RiftCompleted][floor(RiftStuff("Task", 0))] then 1 else 0
+if save.Rift[1 = Rift task progress] >= CustomLists.RiftStuff[5 = RiftCompleted][floor(RiftStuff("Task", 0))] then 1 else 0
 ```
 
 **Uses:** `RiftStuff`  

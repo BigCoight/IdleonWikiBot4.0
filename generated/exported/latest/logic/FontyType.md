@@ -1,6 +1,6 @@
 # FontyType
 
-1 rules, rewritten from the game bundle.
+1 rule, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -11,6 +11,8 @@
 ---
 
 ### Gambit
+
+**Presentation:** which font a value is drawn in, by which kind it is, rather than a game rule.
 
 **Inputs:** `t`
 

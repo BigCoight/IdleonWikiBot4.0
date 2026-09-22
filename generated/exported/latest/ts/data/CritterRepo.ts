@@ -1,5 +1,4 @@
 import { CritterModel } from '../model/critterModel';
-import { GameText } from '../model/gameText';
 
 export class CritterBase { constructor(public index: number, public data: CritterModel) { } }
 
@@ -15,7 +14,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 35,
             "baseExp": 2,
             "baseShinyRate": 0.05,
-            "displayName": new GameText("Froge")
+            "displayName": "Froge"
         }),
         new CritterBase(1, <CritterModel>{
             "mapIndex": 54,
@@ -25,7 +24,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 400,
             "baseExp": 8,
             "baseShinyRate": 0.03,
-            "displayName": new GameText("Crabbo")
+            "displayName": "Crabbo"
         }),
         new CritterBase(2, <CritterModel>{
             "mapIndex": 62,
@@ -35,7 +34,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 1500,
             "baseExp": 25,
             "baseShinyRate": 0.02,
-            "displayName": new GameText("Scorpie")
+            "displayName": "Scorpie"
         }),
         new CritterBase(3, <CritterModel>{
             "mapIndex": 15,
@@ -45,7 +44,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 3500,
             "baseExp": 50,
             "baseShinyRate": 0.01,
-            "displayName": new GameText("Mousey")
+            "displayName": "Mousey"
         }),
         new CritterBase(4, <CritterModel>{
             "mapIndex": 18,
@@ -55,7 +54,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 8000,
             "baseExp": 80,
             "baseShinyRate": 0.006,
-            "displayName": new GameText("Owlio")
+            "displayName": "Owlio"
         }),
         new CritterBase(5, <CritterModel>{
             "mapIndex": 104,
@@ -65,7 +64,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 15000,
             "baseExp": 125,
             "baseShinyRate": 0.003,
-            "displayName": new GameText("Pingy")
+            "displayName": "Pingy"
         }),
         new CritterBase(6, <CritterModel>{
             "mapIndex": 109,
@@ -75,7 +74,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 45000,
             "baseExp": 160,
             "baseShinyRate": 0.0015,
-            "displayName": new GameText("Bunny")
+            "displayName": "Bunny"
         }),
         new CritterBase(7, <CritterModel>{
             "mapIndex": 66,
@@ -85,7 +84,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 100000,
             "baseExp": 200,
             "baseShinyRate": 0.0006,
-            "displayName": new GameText("Dung_Beat")
+            "displayName": "Dung Beat"
         }),
         new CritterBase(8, <CritterModel>{
             "mapIndex": 116,
@@ -95,7 +94,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 200000,
             "baseExp": 260,
             "baseShinyRate": 0.0002,
-            "displayName": new GameText("Honker")
+            "displayName": "Honker"
         }),
         new CritterBase(9, <CritterModel>{
             "mapIndex": 158,
@@ -105,7 +104,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 500000,
             "baseExp": 350,
             "baseShinyRate": 3e-05,
-            "displayName": new GameText("Blobfish")
+            "displayName": "Blobfish"
         }),
         new CritterBase(10, <CritterModel>{
             "mapIndex": 256,
@@ -115,7 +114,7 @@ export const initCritterRepo = () => {
             "efficiencyForBonus": 10000000,
             "baseExp": 900,
             "baseShinyRate": 1e-05,
-            "displayName": new GameText("Tuttle")
+            "displayName": "Tuttle"
         })    
 ]
 }

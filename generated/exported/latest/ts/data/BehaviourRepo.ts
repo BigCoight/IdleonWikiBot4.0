@@ -20177,6 +20177,14 @@ export const initBehaviourRepo = () => {
                     "order": 33,
                     "enabled": true,
                     "repeats": true
+                },
+                {
+                    "id": 34,
+                    "name": "event-custom-block-global",
+                    "displayName": "Jelly Operator",
+                    "order": 34,
+                    "enabled": true,
+                    "repeats": true
                 }
             ],
             "blocks": [
@@ -20358,6 +20366,11 @@ export const initBehaviourRepo = () => {
                 {
                     "id": 36,
                     "blockId": 570,
+                    "type": "receiver"
+                },
+                {
+                    "id": 37,
+                    "blockId": 785,
                     "type": "receiver"
                 }
             ]
@@ -27997,6 +28010,16 @@ export const initBehaviourRepo = () => {
                     "name": "_SuperGemPurch",
                     "type": "number",
                     "order": 23,
+                    "hidden": false,
+                    "description": "",
+                    "dropdown": ""
+                },
+                "CanScrollPacks": {
+                    "id": 25,
+                    "fullName": "CanScrollPacks",
+                    "name": "_CanScrollPacks",
+                    "type": "number",
+                    "order": 24,
                     "hidden": false,
                     "description": "",
                     "dropdown": ""
@@ -74426,7 +74449,7 @@ export const initBehaviourRepo = () => {
                     "name": "event-mouse-enter-exit-region",
                     "displayName": "Node",
                     "order": 23,
-                    "enabled": false,
+                    "enabled": true,
                     "repeats": true
                 },
                 {
@@ -75074,6 +75097,16 @@ export const initBehaviourRepo = () => {
                     "hidden": false,
                     "description": "",
                     "dropdown": ""
+                },
+                "OpTime": {
+                    "id": 24,
+                    "fullName": "OpTime",
+                    "name": "_OpTime",
+                    "type": "number",
+                    "order": 23,
+                    "hidden": false,
+                    "description": "",
+                    "dropdown": ""
                 }
             },
             "events": [
@@ -75131,7 +75164,7 @@ export const initBehaviourRepo = () => {
                     "displayName": "TESTING",
                     "order": 4,
                     "enabled": false,
-                    "repeats": true
+                    "repeats": false
                 },
                 {
                     "id": 8,
@@ -75338,6 +75371,38 @@ export const initBehaviourRepo = () => {
                     "name": "event-custom",
                     "displayName": "-",
                     "order": 32,
+                    "enabled": true,
+                    "repeats": true
+                },
+                {
+                    "id": 34,
+                    "name": "step",
+                    "displayName": "Jelly",
+                    "order": 34,
+                    "enabled": true,
+                    "repeats": true
+                },
+                {
+                    "id": 35,
+                    "name": "event-custom",
+                    "displayName": "-",
+                    "order": 35,
+                    "enabled": true,
+                    "repeats": true
+                },
+                {
+                    "id": 36,
+                    "name": "draw",
+                    "displayName": "-",
+                    "order": 36,
+                    "enabled": true,
+                    "repeats": true
+                },
+                {
+                    "id": 37,
+                    "name": "event-mouse-press-release",
+                    "displayName": "-",
+                    "order": 37,
                     "enabled": true,
                     "repeats": true
                 }

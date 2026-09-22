@@ -23,7 +23,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Redox_Salts")
+            "displayName": "Redox Salts"
         }),
         new RefineryCostBase(1, <RefineryCostModel>{
             "name": new GameText("Refinery2"),
@@ -44,7 +44,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Explosive_Salts")
+            "displayName": "Explosive Salts"
         }),
         new RefineryCostBase(2, <RefineryCostModel>{
             "name": new GameText("Refinery3"),
@@ -70,7 +70,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Spontaneity_Salts")
+            "displayName": "Spontaneity Salts"
         }),
         new RefineryCostBase(3, <RefineryCostModel>{
             "name": new GameText("Refinery4"),
@@ -96,7 +96,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Dioxide_Synthesis")
+            "displayName": "Dioxide Synthesis"
         }),
         new RefineryCostBase(4, <RefineryCostModel>{
             "name": new GameText("Refinery5"),
@@ -127,7 +127,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Purple_Salt")
+            "displayName": "Purple Salt"
         }),
         new RefineryCostBase(5, <RefineryCostModel>{
             "name": new GameText("Refinery6"),
@@ -163,7 +163,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Nullo_Salt")
+            "displayName": "Nullo Salt"
         }),
         new RefineryCostBase(6, <RefineryCostModel>{
             "name": new GameText("Refinery7"),
@@ -189,7 +189,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Crosslink_Salt")
+            "displayName": "Crosslink Salt"
         }),
         new RefineryCostBase(7, <RefineryCostModel>{
             "name": new GameText("Refinery8"),
@@ -220,7 +220,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Propagated_Salt")
+            "displayName": "Propagated Salt"
         }),
         new RefineryCostBase(8, <RefineryCostModel>{
             "name": new GameText("Refinery9"),
@@ -256,7 +256,7 @@ export const initRefineryCostRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": new GameText("Anionic_Salt")
+            "displayName": "Anionic Salt"
         })    
 ]
 }

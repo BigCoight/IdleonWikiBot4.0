@@ -258,11 +258,11 @@ if t >= 19 then if randomInt(1, 2) == 1 then (save.MonsterHP[floor(i)] = 0, e = 
 ```python
 SceneEvents_n_value = getValueForScene(
     save.SceneEvents_n, "_RoomID"
-) == 25
+) == 14
 SceneEvents_n_value2 = getValueForScene(
     save.SceneEvents_n, "_RoomID"
-) == 14
-if Dungon() == 2 and (SceneEvents_n_value or SceneEvents_n_value2):
+) == 25
+if Dungon() == 2 and (SceneEvents_n_value2 or SceneEvents_n_value):
     i = 0
     cache.DNSM.DungActDN = 0
     s = getActorsOfType(getActorType(44))
@@ -272,12 +272,12 @@ if Dungon() == 2 and (SceneEvents_n_value or SceneEvents_n_value2):
         if not (null == e
             or e.dead
             or e.recycled
-            or not (SceneEvents_n_value and "Quest54" == e.ActorEvents_44._DropType or SceneEvents_n_value2 and "Quest53" == e.ActorEvents_44._DropType)):
+            or not (SceneEvents_n_value2 and "Quest54" == e.ActorEvents_44._DropType or SceneEvents_n_value and "Quest53" == e.ActorEvents_44._DropType)):
             e = cache.DNSM
             e.DungActDN = cache.DNSM.DungActDN + 1
-    if SceneEvents_n_value
+    if SceneEvents_n_value2
         and cache.DNSM.DungActDN == 25
-        or SceneEvents_n_value2
+        or SceneEvents_n_value
         and cache.DNSM.DungActDN == 20 * ceil(save.NONdummies[24] / 5):
         if save.PixelHelperActor[9].ActorEvents_498._GenINFO[54] < 2:
             e = Engine.engine
@@ -301,10 +301,10 @@ if Dungon() == 2 and (SceneEvents_n_value or SceneEvents_n_value2):
         e = s[i]
         i += 1
         if not (null == e or e.dead or e.recycled):
-            if SceneEvents_n_value:
+            if SceneEvents_n_value2:
                 if "Quest54" == e.ActorEvents_44._DropType:
                     recycleActor(e)
-            elif SceneEvents_n_value2 and "Quest53" == e.ActorEvents_44._DropType:
+            elif SceneEvents_n_value and "Quest53" == e.ActorEvents_44._DropType:
                 recycleActor(e)
     if save.PixelHelperActor[9].ActorEvents_498._DungINFO[0] == 0:
         save.PixelHelperActor[9].ActorEvents_498._DungINFO[0] = 1

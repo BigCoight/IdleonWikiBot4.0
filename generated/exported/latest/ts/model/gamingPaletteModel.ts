@@ -10,6 +10,6 @@ export interface GamingPaletteModel {
     levelUpBase: number,
     levelUpExponent: number,
     unlockChanceBase: number,
-    x9: number,
+    filler: number,
     bonus: GameText
 }

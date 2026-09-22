@@ -191,7 +191,9 @@
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 2, "kind": "Item"},
           {"item": "Experience0", "quantity": 13000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -209,7 +211,9 @@
         "rewards": [
           {"item": "StoneT2", "quantity": 2, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -227,7 +231,9 @@
         "rewards": [
           {"item": "EquipmentTools10", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 30000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -324,7 +330,9 @@
         "rewards": [
           {"item": "Experience0", "quantity": 1337, "kind": "Experience"},
           {"item": "COIN", "quantity": 1337, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -661,7 +669,9 @@
           {"item": "EquipmentStatues8", "quantity": 12, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 3, "kind": "Item"},
           {"item": "Experience0", "quantity": 25000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -680,7 +690,9 @@
           {"item": "EquipmentPants16", "quantity": 1, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 10000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -700,7 +712,9 @@
         "rewards": [
           {"item": "EquipmentShirts17", "quantity": 1, "kind": "Item"},
           {"item": "Experience3", "quantity": 1200, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -719,7 +733,9 @@
           {"item": "NPCtoken12", "quantity": 1, "kind": "Item"},
           {"item": "EquipmentRings12", "quantity": 1, "kind": "Item"},
           {"item": "Experience3", "quantity": 5000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -796,7 +812,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "EquipmentStatues1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -862,7 +880,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "ObolBronzeDamage", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -1050,7 +1070,9 @@
           {"item": "MaxCapBagT1", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 30, "kind": "Experience"},
           {"item": "COIN", "quantity": 100, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -1068,7 +1090,9 @@
         "rewards": [
           {"item": "EquipmentToolsHatchet0", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 200, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -1086,7 +1110,9 @@
         "rewards": [
           {"item": "EquipmentHats4Choppin", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 500, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -1104,7 +1130,9 @@
         "rewards": [
           {"item": "NPCtoken5", "quantity": 1, "kind": "Item"},
           {"item": "Experience3", "quantity": 1000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -1707,7 +1735,9 @@
           {"item": "CraftMat2", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 100, "kind": "Coin"},
           {"item": "Experience0", "quantity": 37, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 9,
@@ -1736,7 +1766,9 @@
         "rewards": [
           {"item": "COIN", "quantity": 30, "kind": "Coin"},
           {"item": "Experience0", "quantity": 20, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 13,
@@ -1766,7 +1798,9 @@
         "rewards": [
           {"item": "InvBag1", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 125, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 17,
@@ -1789,7 +1823,9 @@
         "rewards": [
           {"item": "MaxCapBagM1", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 50, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 20,
@@ -1808,7 +1844,9 @@
           {"item": "EquipmentTools1", "quantity": 1, "kind": "Item"},
           {"item": "Experience1", "quantity": 50, "kind": "Experience"},
           {"item": "COIN", "quantity": 200, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 23,
@@ -1838,7 +1876,9 @@
           {"item": "MaxCapBagM1", "quantity": 1, "kind": "Item"},
           {"item": "SmithingRecipes1", "quantity": 36, "kind": "Recipe"},
           {"item": "Experience0", "quantity": 200, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 25,
@@ -1859,7 +1899,9 @@
           {"item": "MaxCapBagM3", "quantity": 1, "kind": "Item"},
           {"item": "InvBag2", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 100, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 33,
@@ -1877,7 +1919,9 @@
         "rewards": [
           {"item": "InvBag3", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 1250, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 39,
@@ -1897,7 +1941,9 @@
           {"item": "InvBag3", "quantity": 1, "kind": "Item"},
           {"item": "rtt0", "quantity": 10, "kind": "Item"},
           {"item": "Experience0", "quantity": 2500, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 42,
@@ -1927,7 +1973,9 @@
           {"item": "TalentBook1", "quantity": 362050, "kind": "Talent"},
           {"item": "Experience0", "quantity": 5000, "kind": "Experience"},
           {"item": "COIN", "quantity": 4000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 47,
@@ -1946,7 +1994,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy6", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 52,
@@ -1976,7 +2026,9 @@
           {"item": "StoneA1", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy1", "quantity": 2, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 150, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -2175,7 +2227,9 @@
           {"item": "FoodMining1", "quantity": 200, "kind": "Item"},
           {"item": "Experience0", "quantity": 500, "kind": "Experience"},
           {"item": "Experience1", "quantity": 400, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 4,
@@ -2196,7 +2250,9 @@
           {"item": "StoneA1b", "quantity": 5, "kind": "Item"},
           {"item": "InvStorage3", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 1000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -2216,7 +2272,9 @@
         "rewards": [
           {"item": "EquipmentStatues2", "quantity": 2, "kind": "Item"},
           {"item": "Experience0", "quantity": 1000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -2523,7 +2581,9 @@
         "rewards": [
           {"item": "OilBarrel4", "quantity": 1, "kind": "Item"},
           {"item": "Experience1", "quantity": 10, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 6,
@@ -2541,7 +2601,9 @@
         "rewards": [
           {"item": "Experience1", "quantity": 20, "kind": "Experience"},
           {"item": "rtt0", "quantity": 10, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 9,
@@ -2560,7 +2622,9 @@
           {"item": "Quest1", "quantity": 1, "kind": "Item"},
           {"item": "EquipmentTools1", "quantity": 1, "kind": "Item"},
           {"item": "MaxCapBagT2", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 17,
@@ -2578,7 +2642,9 @@
         "rewards": [
           {"item": "TalentBook1", "quantity": 362640, "kind": "Talent"},
           {"item": "Experience1", "quantity": 250, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 24,
@@ -2596,7 +2662,9 @@
         "rewards": [
           {"item": "NPCtoken6", "quantity": 1, "kind": "Item"},
           {"item": "Experience1", "quantity": 1000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -3134,7 +3202,9 @@
           {"item": "MaxCapBag6", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 300, "kind": "Coin"},
           {"item": "Experience0", "quantity": 750, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -3153,7 +3223,9 @@
         "rewards": [
           {"item": "EquipmentPendant9", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 600, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -3176,7 +3248,9 @@
         "rewards": [
           {"item": "FoodG1", "quantity": 5, "kind": "Item"},
           {"item": "Experience0", "quantity": 1000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 21,
@@ -3195,7 +3269,9 @@
         "rewards": [
           {"item": "FoodG1", "quantity": 3, "kind": "Item"},
           {"item": "FoodPotRe2", "quantity": 25, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 24,
@@ -3216,7 +3292,9 @@
           {"item": "FoodG1", "quantity": 5, "kind": "Item"},
           {"item": "FoodPotGr2", "quantity": 50, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 27,
@@ -3237,7 +3315,9 @@
           {"item": "FoodG2", "quantity": 2, "kind": "Item"},
           {"item": "FoodG1", "quantity": 8, "kind": "Item"},
           {"item": "EquipmentStatues6", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 30,
@@ -3263,7 +3343,9 @@
           {"item": "FoodG2", "quantity": 5, "kind": "Item"},
           {"item": "FoodG1", "quantity": 13, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 33,
@@ -3282,7 +3364,9 @@
         "rewards": [
           {"item": "FoodG2", "quantity": 10, "kind": "Item"},
           {"item": "FoodG1", "quantity": 20, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 37,
@@ -3301,7 +3385,9 @@
           {"item": "FoodG3", "quantity": 1, "kind": "Item"},
           {"item": "FoodG2", "quantity": 20, "kind": "Item"},
           {"item": "TalentBook1", "quantity": 3619100, "kind": "Talent"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 40,
@@ -3320,7 +3406,9 @@
           {"item": "PremiumGem", "quantity": 1, "kind": "Item"},
           {"item": "FoodG3", "quantity": 5, "kind": "Item"},
           {"item": "StoneHelm6", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 44,
@@ -3338,7 +3426,9 @@
         "rewards": [
           {"item": "Quest9", "quantity": 1, "kind": "Item"},
           {"item": "FoodG3", "quantity": 10, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 47,
@@ -3355,7 +3445,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -3532,7 +3624,9 @@
         "rewards": [
           {"item": "StampA4", "quantity": 1, "kind": "Item"},
           {"item": "Experience3", "quantity": 100, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -3551,7 +3645,9 @@
           {"item": "StampB6", "quantity": 1, "kind": "Item"},
           {"item": "Experience3", "quantity": 150, "kind": "Experience"},
           {"item": "ResetCompleted", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -3569,7 +3665,9 @@
         "rewards": [
           {"item": "InvStorage1", "quantity": 1, "kind": "Item"},
           {"item": "Experience3", "quantity": 150, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -3808,7 +3906,9 @@
         ],
         "rewards": [
           {"item": "Experience0", "quantity": 150, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -4095,7 +4195,9 @@
         "rewards": [
           {"item": "COIN", "quantity": 500, "kind": "Coin"},
           {"item": "rtt0", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 10,
@@ -4119,7 +4221,9 @@
           {"item": "Experience0", "quantity": 10, "kind": "Experience"},
           {"item": "ResetCompleted", "quantity": 2, "kind": "Item"},
           {"item": "Quest86", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 17,
@@ -4143,7 +4247,9 @@
           {"item": "EquipmentHats29", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 1500, "kind": "Experience"},
           {"item": "ResetCompleted", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 20,
@@ -4166,7 +4272,9 @@
         "rewards": [
           {"item": "InvBag4", "quantity": 1, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -4353,7 +4461,9 @@
         "rewards": [
           {"item": "StoneZ1", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 777, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 4,
@@ -4371,7 +4481,9 @@
         "rewards": [
           {"item": "StoneZ1", "quantity": 2, "kind": "Item"},
           {"item": "COIN", "quantity": 1500, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -4390,7 +4502,9 @@
           {"item": "StoneZ1", "quantity": 3, "kind": "Item"},
           {"item": "PeanutS", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 2500, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -4537,7 +4651,9 @@
         "rewards": [
           {"item": "SmithingRecipes1", "quantity": 51, "kind": "Recipe"},
           {"item": "Experience0", "quantity": 5000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -4555,7 +4671,9 @@
         "rewards": [
           {"item": "StoneZ1", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 5000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -4578,7 +4696,9 @@
         "rewards": [
           {"item": "TalentBook1", "quantity": 362550, "kind": "Talent"},
           {"item": "Trophy3", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -4797,7 +4917,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 50, "kind": "Item"},
           {"item": "Timecandy4", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -4816,7 +4938,9 @@
         ],
         "rewards": [
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -4835,7 +4959,9 @@
           {"item": "ExpBalloon2", "quantity": 20, "kind": "Item"},
           {"item": "ExpBalloon2", "quantity": 10, "kind": "Item"},
           {"item": "ExpBalloon3", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 15,
@@ -4852,7 +4978,9 @@
         ],
         "rewards": [
           {"item": "Trophy13", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -5251,7 +5379,9 @@
           {"item": "EquipmentStatues2", "quantity": 5, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"},
           {"item": "Experience0", "quantity": 3000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -5270,7 +5400,9 @@
           {"item": "EquipmentStatues2", "quantity": 5, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"},
           {"item": "COIN", "quantity": 1000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 16,
@@ -5290,7 +5422,9 @@
           {"item": "Quest6", "quantity": 1, "kind": "Item"},
           {"item": "EquipmentPendant11", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 1000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 23,
@@ -5308,7 +5442,9 @@
         "rewards": [
           {"item": "Timecandy2", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 4000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 26,
@@ -5326,7 +5462,9 @@
         "rewards": [
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 4000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 29,
@@ -5345,7 +5483,9 @@
           {"item": "NPCtoken4", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 4000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -5555,7 +5695,9 @@
           {"item": "MaxCapBag10", "quantity": 1, "kind": "Item"},
           {"item": "Quest104", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 6000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -5574,7 +5716,9 @@
           {"item": "SmithingRecipes1", "quantity": 44, "kind": "Recipe"},
           {"item": "Experience0", "quantity": 10000, "kind": "Experience"},
           {"item": "COIN", "quantity": 5000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -5592,7 +5736,9 @@
         "rewards": [
           {"item": "EquipmentRings13", "quantity": 1, "kind": "Item"},
           {"item": "Experience2", "quantity": 1500, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -5612,7 +5758,9 @@
           {"item": "Experience0", "quantity": 5000, "kind": "Experience"},
           {"item": "Experience3", "quantity": 3000, "kind": "Experience"},
           {"item": "PremiumGem", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 14,
@@ -5630,7 +5778,9 @@
         "rewards": [
           {"item": "NPCtoken9", "quantity": 1, "kind": "Item"},
           {"item": "StoneW6", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -5848,7 +5998,9 @@
         "rewards": [
           {"item": "EquipmentStatues6", "quantity": 50, "kind": "Item"},
           {"item": "FoodG1", "quantity": 30, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -5868,7 +6020,9 @@
         "rewards": [
           {"item": "StampC1", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 7500, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -5897,7 +6051,9 @@
         "rewards": [
           {"item": "ExpBalloon2", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 25000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 14,
@@ -5917,7 +6073,9 @@
           {"item": "NPCtoken11", "quantity": 1, "kind": "Item"},
           {"item": "StoneZ1", "quantity": 2, "kind": "Item"},
           {"item": "COIN", "quantity": 5000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -6134,7 +6292,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Key1", "quantity": 6, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 14,
@@ -6152,7 +6312,9 @@
         "rewards": [
           {"item": "NPCtoken13", "quantity": 1, "kind": "Item"},
           {"item": "Key1", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -6220,7 +6382,9 @@
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"},
           {"item": "COIN", "quantity": 2500, "kind": "Coin"},
           {"item": "ResetCompletedS", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -6297,7 +6461,9 @@
         "rewards": [
           {"item": "ExpBalloon2", "quantity": 3, "kind": "Item"},
           {"item": "COIN", "quantity": 250000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -6494,7 +6660,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 2, "kind": "Item"},
           {"item": "Experience0", "quantity": 2500, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -6513,7 +6681,9 @@
           {"item": "ExpBalloon1", "quantity": 4, "kind": "Item"},
           {"item": "Experience0", "quantity": 2500, "kind": "Experience"},
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -6534,7 +6704,9 @@
           {"item": "StampC6", "quantity": 1, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 3, "kind": "Item"},
           {"item": "COIN", "quantity": 10000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 13,
@@ -6553,7 +6725,9 @@
           {"item": "NPCtoken7", "quantity": 1, "kind": "Item"},
           {"item": "StampA19", "quantity": 1, "kind": "Item"},
           {"item": "EquipmentStatues2", "quantity": 8, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -6663,7 +6837,9 @@
           {"item": "PremiumGem", "quantity": 50, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"},
           {"item": "Timecandy1", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -6863,7 +7039,9 @@
           {"item": "StampA9", "quantity": 1, "kind": "Item"},
           {"item": "InvStorage5", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 2500, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -6881,7 +7059,9 @@
         "rewards": [
           {"item": "StampA14", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -6900,7 +7080,9 @@
         "rewards": [
           {"item": "StampA16", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -6920,7 +7102,9 @@
         "rewards": [
           {"item": "StampC7", "quantity": 1, "kind": "Item"},
           {"item": "StampA26", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -7139,7 +7323,9 @@
           {"item": "Timecandy2", "quantity": 2, "kind": "Item"},
           {"item": "ResetCompleted", "quantity": 1, "kind": "Item"},
           {"item": "ResetFrag", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 8,
@@ -7161,7 +7347,9 @@
         ],
         "rewards": [
           {"item": "COIN", "quantity": 10000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -7318,7 +7506,9 @@
         "rewards": [
           {"item": "StampB17", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -7337,7 +7527,9 @@
           {"item": "NPCtoken22", "quantity": 1, "kind": "Item"},
           {"item": "Weight6", "quantity": 1, "kind": "Item"},
           {"item": "StampC18", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -7527,7 +7719,9 @@
           {"item": "Weight2", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 3, "kind": "Item"},
           {"item": "Experience4", "quantity": 1000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -7546,7 +7740,9 @@
         "rewards": [
           {"item": "Weight3", "quantity": 1, "kind": "Item"},
           {"item": "StoneT2", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -7564,7 +7760,9 @@
         "rewards": [
           {"item": "NPCtoken26", "quantity": 1, "kind": "Item"},
           {"item": "Experience4", "quantity": 10000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -7732,7 +7930,9 @@
           {"item": "Weight1", "quantity": 1, "kind": "Item"},
           {"item": "Experience4", "quantity": 200, "kind": "Experience"},
           {"item": "COIN", "quantity": 2000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 4,
@@ -7756,7 +7956,9 @@
           {"item": "Line11", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 3, "kind": "Item"},
           {"item": "Experience4", "quantity": 2000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -7780,7 +7982,9 @@
           {"item": "Weight12", "quantity": 1, "kind": "Item"},
           {"item": "NPCtoken18", "quantity": 1, "kind": "Item"},
           {"item": "Experience4", "quantity": 8000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -7799,7 +8003,9 @@
           {"item": "Line7", "quantity": 1, "kind": "Item"},
           {"item": "Quest46", "quantity": 1, "kind": "Item"},
           {"item": "Experience4", "quantity": 17500, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -7917,7 +8123,9 @@
           {"item": "Experience0", "quantity": 10000, "kind": "Experience"},
           {"item": "PremiumGem", "quantity": 75, "kind": "Item"},
           {"item": "Timecandy2", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -8195,7 +8403,9 @@
           {"item": "StoneW6", "quantity": 2, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"},
           {"item": "Experience2", "quantity": 2500, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -8213,7 +8423,9 @@
         "rewards": [
           {"item": "EquipmentStatues1", "quantity": 7, "kind": "Item"},
           {"item": "Experience0", "quantity": 20000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 14,
@@ -8236,7 +8448,9 @@
         "rewards": [
           {"item": "Quest20", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 19,
@@ -8253,7 +8467,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken16", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -8491,7 +8707,9 @@
           {"item": "ObolSilver0", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 3, "kind": "Item"},
           {"item": "Experience0", "quantity": 80000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 9,
@@ -8511,7 +8729,9 @@
           {"item": "PureWater", "quantity": 15, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"},
           {"item": "Experience2", "quantity": 6000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 13,
@@ -8529,7 +8749,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 4, "kind": "Item"},
           {"item": "Experience0", "quantity": 120000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 17,
@@ -8553,7 +8775,9 @@
           {"item": "NPCtoken20", "quantity": 1, "kind": "Item"},
           {"item": "Weight2", "quantity": 1, "kind": "Item"},
           {"item": "Line2", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -8771,7 +8995,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Key2", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -8794,7 +9020,9 @@
         ],
         "rewards": [
           {"item": "Key2", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 13,
@@ -8814,7 +9042,9 @@
         "rewards": [
           {"item": "Key2", "quantity": 5, "kind": "Item"},
           {"item": "NPCtoken25", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -9121,7 +9351,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 3, "kind": "Item"},
           {"item": "COIN", "quantity": 10000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -9141,7 +9373,9 @@
           {"item": "PremiumGem", "quantity": 4, "kind": "Item"},
           {"item": "StoneT3", "quantity": 2, "kind": "Item"},
           {"item": "Experience6", "quantity": 10000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -9161,7 +9395,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"},
           {"item": "COIN", "quantity": 10000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 14,
@@ -9179,7 +9415,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 7, "kind": "Item"},
           {"item": "StoneW6", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 17,
@@ -9198,7 +9436,9 @@
           {"item": "Quest27", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 60000, "kind": "Experience"},
           {"item": "COIN", "quantity": 25000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 24,
@@ -9222,7 +9462,9 @@
         "rewards": [
           {"item": "NPCtoken21", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -9459,7 +9701,9 @@
         "rewards": [
           {"item": "BobJoePickle", "quantity": 1, "kind": "Item"},
           {"item": "Grasslands2", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -9479,7 +9723,9 @@
         "rewards": [
           {"item": "EquipmentRingsFishing1", "quantity": 1, "kind": "Item"},
           {"item": "Forest1", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -9498,7 +9744,9 @@
         "rewards": [
           {"item": "ExpBalloon3", "quantity": 5, "kind": "Item"},
           {"item": "Grasslands3", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -9517,7 +9765,9 @@
         "rewards": [
           {"item": "EquipmentRingsFishing2", "quantity": 1, "kind": "Item"},
           {"item": "Jungle3", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 14,
@@ -9538,7 +9788,9 @@
           {"item": "Pearl1", "quantity": 100, "kind": "Item"},
           {"item": "Pearl5", "quantity": 2, "kind": "Item"},
           {"item": "Jungle2", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 17,
@@ -9556,7 +9808,9 @@
         "rewards": [
           {"item": "EquipmentRingsFishing3", "quantity": 1, "kind": "Item"},
           {"item": "Grasslands1", "quantity": 6, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -9682,7 +9936,9 @@
         ],
         "rewards": [
           {"item": "PremiumGem", "quantity": 25, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -9700,7 +9956,9 @@
         "rewards": [
           {"item": "EquipmentRings6", "quantity": 1, "kind": "Item"},
           {"item": "StoneA3b", "quantity": 6, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -9977,7 +10235,9 @@
         "rewards": [
           {"item": "StoneHelm6", "quantity": 3, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 6, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -9995,7 +10255,9 @@
         "rewards": [
           {"item": "InvStorage11", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -10025,7 +10287,9 @@
           {"item": "EquipmentHats44", "quantity": 1, "kind": "Item"},
           {"item": "ExpBalloon2", "quantity": 3, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 20, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 16,
@@ -10049,7 +10313,9 @@
           {"item": "NPCtoken17", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy1", "quantity": 3, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -10267,7 +10533,9 @@
           {"item": "StoneZ1", "quantity": 3, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 8, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -10286,7 +10554,9 @@
           {"item": "StoneZ1", "quantity": 3, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"},
           {"item": "PureWater", "quantity": 15, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -10310,7 +10580,9 @@
           {"item": "StoneZ2", "quantity": 5, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 15, "kind": "Item"},
           {"item": "Quest37", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 15,
@@ -10334,7 +10606,9 @@
           {"item": "NPCtoken24", "quantity": 1, "kind": "Item"},
           {"item": "Weight8", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -10553,7 +10827,9 @@
         "rewards": [
           {"item": "StampB14", "quantity": 1, "kind": "Item"},
           {"item": "StampA24", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -10574,7 +10850,9 @@
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"},
           {"item": "StampB20", "quantity": 1, "kind": "Item"},
           {"item": "StampB22", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -10592,7 +10870,9 @@
         "rewards": [
           {"item": "StampC14", "quantity": 1, "kind": "Item"},
           {"item": "ExpBalloon2", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 15,
@@ -10611,7 +10891,9 @@
           {"item": "NPCtoken23", "quantity": 1, "kind": "Item"},
           {"item": "TalentBook1", "quantity": 3622100, "kind": "Talent"},
           {"item": "ExpBalloon3", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -10768,7 +11050,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -10788,7 +11072,9 @@
         "rewards": [
           {"item": "NPCtoken14", "quantity": 1, "kind": "Item"},
           {"item": "ExpBalloon2", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -11445,7 +11731,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"},
           {"item": "Experience0", "quantity": 50000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 4,
@@ -11464,7 +11752,9 @@
           {"item": "InvStorage4", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 65000, "kind": "Experience"},
           {"item": "COIN", "quantity": 3500, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 7,
@@ -11487,7 +11777,9 @@
         "rewards": [
           {"item": "Timecandy1", "quantity": 3, "kind": "Item"},
           {"item": "Experience0", "quantity": 70000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 12,
@@ -11506,7 +11798,9 @@
           {"item": "ExpBalloon1", "quantity": 5, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"},
           {"item": "Experience0", "quantity": 80000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 19,
@@ -11526,7 +11820,9 @@
           {"item": "StoneW2", "quantity": 2, "kind": "Item"},
           {"item": "StoneA2", "quantity": 3, "kind": "Item"},
           {"item": "Experience5", "quantity": 40, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 22,
@@ -11543,7 +11839,9 @@
         ],
         "rewards": [
           {"item": "Experience0", "quantity": 50000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 24,
@@ -11562,7 +11860,9 @@
           {"item": "PremiumGem", "quantity": 3, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 2, "kind": "Item"},
           {"item": "Experience0", "quantity": 90000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 27,
@@ -11580,7 +11880,9 @@
         "rewards": [
           {"item": "InvBag5", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 55000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 33,
@@ -11599,7 +11901,9 @@
         "rewards": [
           {"item": "EquipmentHats30", "quantity": 1, "kind": "Item"},
           {"item": "StoneHelm6", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 38,
@@ -11622,7 +11926,9 @@
         "rewards": [
           {"item": "InvBag6", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 100000, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 44,
@@ -11640,7 +11946,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 4, "kind": "Item"},
           {"item": "ExpBalloon1", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 47,
@@ -11658,7 +11966,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 6, "kind": "Item"},
           {"item": "ExpBalloon2", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 50,
@@ -11675,7 +11985,9 @@
         ],
         "rewards": [
           {"item": "InvBag8", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 54,
@@ -11695,7 +12007,9 @@
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"},
           {"item": "ObolSilverEXP", "quantity": 1, "kind": "Item"},
           {"item": "NPCtoken19", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 59,
@@ -11714,7 +12028,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy11", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -11811,7 +12127,9 @@
         "rewards": [
           {"item": "TixCol", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 100, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -12189,7 +12507,9 @@
         "rewards": [
           {"item": "TixCol", "quantity": 1, "kind": "Item"},
           {"item": "Experience0", "quantity": 100, "kind": "Experience"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -12208,7 +12528,9 @@
           {"item": "Timecandy1", "quantity": 2, "kind": "Item"},
           {"item": "TixCol", "quantity": 2, "kind": "Item"},
           {"item": "COIN", "quantity": 10000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -12231,7 +12553,9 @@
         "rewards": [
           {"item": "Timecandy2", "quantity": 2, "kind": "Item"},
           {"item": "COIN", "quantity": 20000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 15,
@@ -12256,7 +12580,9 @@
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy2", "quantity": 2, "kind": "Item"},
           {"item": "COIN", "quantity": 50000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 19,
@@ -12277,7 +12603,9 @@
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 30, "kind": "Item"},
           {"item": "COIN", "quantity": 100000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 25,
@@ -12295,7 +12623,9 @@
         "rewards": [
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"},
           {"item": "Pearl5", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 28,
@@ -12314,7 +12644,9 @@
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"},
           {"item": "Pearl5", "quantity": 6, "kind": "Item"},
           {"item": "Pearl6", "quantity": 8, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 31,
@@ -12331,7 +12663,9 @@
         ],
         "rewards": [
           {"item": "Trophy22", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -12524,7 +12858,9 @@
         "rewards": [
           {"item": "StampB4", "quantity": 1, "kind": "Item"},
           {"item": "StampB19", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -12554,7 +12890,9 @@
         "rewards": [
           {"item": "StampC2", "quantity": 1, "kind": "Item"},
           {"item": "StampB18", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -12574,7 +12912,9 @@
         "rewards": [
           {"item": "StampA28", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 20000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -12752,7 +13092,9 @@
           {"item": "Quest30", "quantity": 15, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy2", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -12771,7 +13113,9 @@
         "rewards": [
           {"item": "Quest30", "quantity": 15, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -12788,7 +13132,9 @@
         ],
         "rewards": [
           {"item": "Quest64", "quantity": 6, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": []
@@ -12894,7 +13240,9 @@
           {"item": "Timecandy2", "quantity": 2, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -13021,7 +13369,9 @@
         "rewards": [
           {"item": "Quest40", "quantity": 7, "kind": "Item"},
           {"item": "Timecandy1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -13044,7 +13394,9 @@
         "rewards": [
           {"item": "Quest40", "quantity": 8, "kind": "Item"},
           {"item": "Timecandy2", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": []
@@ -13180,7 +13532,9 @@
           {"item": "Quest42", "quantity": 5, "kind": "Item"},
           {"item": "Quest43", "quantity": 3, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -13199,7 +13553,9 @@
           {"item": "Quest42", "quantity": 7, "kind": "Item"},
           {"item": "Quest43", "quantity": 5, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": []
@@ -13285,7 +13641,9 @@
           {"item": "PremiumGem", "quantity": 25, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy1", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -13752,7 +14110,9 @@
         ],
         "rewards": [
           {"item": "PremiumGem", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 7,
@@ -13781,7 +14141,9 @@
         "rewards": [
           {"item": "Timecandy1", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 10,
@@ -13806,7 +14168,9 @@
         "rewards": [
           {"item": "TalentBook1", "quantity": 3635100, "kind": "Talent"},
           {"item": "PremiumGem", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 15,
@@ -13835,7 +14199,9 @@
         "rewards": [
           {"item": "Timecandy1", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 19,
@@ -13853,7 +14219,9 @@
         "rewards": [
           {"item": "TalentBook1", "quantity": 3639100, "kind": "Talent"},
           {"item": "PremiumGem", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 25,
@@ -13870,7 +14238,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy2", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 28,
@@ -13887,7 +14257,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 31,
@@ -13904,7 +14276,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 36,
@@ -13923,7 +14297,9 @@
           {"item": "NPCtoken32", "quantity": 1, "kind": "Item"},
           {"item": "ExpBalloon3", "quantity": 2, "kind": "Item"},
           {"item": "ExpBalloon2", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 39,
@@ -13942,7 +14318,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy15", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -14219,7 +14597,9 @@
         "rewards": [
           {"item": "ExpBalloon2", "quantity": 5, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 5,
@@ -14237,7 +14617,9 @@
         "rewards": [
           {"item": "GemP16", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 9,
@@ -14255,7 +14637,9 @@
         ],
         "rewards": [
           {"item": "Timecandy2", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 12,
@@ -14273,7 +14657,9 @@
         "rewards": [
           {"item": "Quest61", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 15,
@@ -14291,7 +14677,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy3", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 18,
@@ -14309,7 +14697,9 @@
         ],
         "rewards": [
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 21,
@@ -14327,7 +14717,9 @@
         "rewards": [
           {"item": "NPCtoken37", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -14498,7 +14890,9 @@
         ],
         "rewards": [
           {"item": "Key3", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 4,
@@ -14515,7 +14909,9 @@
         ],
         "rewards": [
           {"item": "Key3", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -14537,7 +14933,9 @@
         ],
         "rewards": [
           {"item": "Key3", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -14555,7 +14953,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "NPCtoken33", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -14744,7 +15144,9 @@
           {"item": "StampA22", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy2", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -14769,7 +15171,9 @@
           {"item": "NPCtoken38", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -14794,7 +15198,9 @@
           {"item": "StampA25", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -15080,7 +15486,9 @@
         ],
         "rewards": [
           {"item": "GemP16", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 6,
@@ -15097,7 +15505,9 @@
         ],
         "rewards": [
           {"item": "GemP16", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 9,
@@ -15114,7 +15524,9 @@
         ],
         "rewards": [
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 12,
@@ -15132,7 +15544,9 @@
         "rewards": [
           {"item": "Quest60", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 16,
@@ -15150,7 +15564,9 @@
         "rewards": [
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 19,
@@ -15168,7 +15584,9 @@
         "rewards": [
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 22,
@@ -15186,7 +15604,9 @@
         "rewards": [
           {"item": "NPCtoken36", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -15323,7 +15743,9 @@
         "rewards": [
           {"item": "CardPack4", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -15341,7 +15763,9 @@
         "rewards": [
           {"item": "CardPack4", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -15620,7 +16044,9 @@
         "rewards": [
           {"item": "Timecandy1", "quantity": 2, "kind": "Item"},
           {"item": "GemP16", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 6,
@@ -15639,7 +16065,9 @@
           {"item": "GemP16", "quantity": 2, "kind": "Item"},
           {"item": "Bug3", "quantity": 2000, "kind": "Item"},
           {"item": "Fish3", "quantity": 2000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 9,
@@ -15656,7 +16084,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 12,
@@ -15674,7 +16104,9 @@
         "rewards": [
           {"item": "Quest59", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 15,
@@ -15692,7 +16124,9 @@
         "rewards": [
           {"item": "Timecandy2", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 18,
@@ -15710,7 +16144,9 @@
         "rewards": [
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 21,
@@ -15729,7 +16165,9 @@
           {"item": "NPCtoken35", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"},
           {"item": "GemP16", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -15877,7 +16315,9 @@
         "rewards": [
           {"item": "PremiumGem", "quantity": 5, "kind": "Item"},
           {"item": "Timecandy1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -15900,7 +16340,9 @@
         "rewards": [
           {"item": "Timecandy1", "quantity": 1, "kind": "Item"},
           {"item": "TixCol", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -15920,7 +16362,9 @@
         "rewards": [
           {"item": "NPCtoken31", "quantity": 1, "kind": "Item"},
           {"item": "TixCol", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -15997,7 +16441,9 @@
         "rewards": [
           {"item": "Timecandy9", "quantity": 1, "kind": "Item"},
           {"item": "COIN", "quantity": 1500000000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -16416,7 +16862,9 @@
         "rewards": [
           {"item": "TrapBoxSet1", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy4", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -16435,7 +16883,9 @@
         "rewards": [
           {"item": "ExpBalloon2", "quantity": 5, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -16453,7 +16903,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 13,
@@ -16472,7 +16924,9 @@
         "rewards": [
           {"item": "ExpBalloon3", "quantity": 2, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 16,
@@ -16490,7 +16944,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 19,
@@ -16508,7 +16964,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 22,
@@ -16527,7 +16985,9 @@
         "rewards": [
           {"item": "Timecandy4", "quantity": 1, "kind": "Item"},
           {"item": "PremiumGem", "quantity": 10, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 25,
@@ -16545,7 +17005,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "ResetCompletedS", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 28,
@@ -16563,7 +17025,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "ResetCompleted", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 31,
@@ -16582,7 +17046,9 @@
         "rewards": [
           {"item": "ResetBox", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 35,
@@ -16601,7 +17067,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "Trophy10", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -16827,7 +17295,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "StampA21", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -16845,7 +17315,9 @@
         "rewards": [
           {"item": "StampA18", "quantity": 1, "kind": "Item"},
           {"item": "StampB26", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -16868,7 +17340,9 @@
         "rewards": [
           {"item": "StampC15", "quantity": 1, "kind": "Item"},
           {"item": "StampC20", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 16,
@@ -16886,7 +17360,9 @@
         "rewards": [
           {"item": "NPCtoken34", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy3", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -17008,7 +17484,9 @@
         "rewards": [
           {"item": "Quest49", "quantity": 1, "kind": "Item"},
           {"item": "Quest50", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -17037,7 +17515,9 @@
         "rewards": [
           {"item": "Quest49", "quantity": 1, "kind": "Item"},
           {"item": "Quest50", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": []
@@ -17203,7 +17683,9 @@
         "rewards": [
           {"item": "Timecandy4", "quantity": 2, "kind": "Item"},
           {"item": "Pearl4", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 4,
@@ -17223,7 +17705,9 @@
           {"item": "Timecandy5", "quantity": 2, "kind": "Item"},
           {"item": "TalentPoint6", "quantity": 4, "kind": "Item"},
           {"item": "TalentPoint3", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -17243,7 +17727,9 @@
           {"item": "StoneHelm6", "quantity": 6, "kind": "Item"},
           {"item": "Pearl4", "quantity": 8, "kind": "Item"},
           {"item": "TalentPoint2", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -17263,7 +17749,9 @@
           {"item": "Timecandy7", "quantity": 5, "kind": "Item"},
           {"item": "Quest44", "quantity": 12, "kind": "Item"},
           {"item": "CardPack1", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -17430,7 +17918,9 @@
         ],
         "rewards": [
           {"item": "DungCredits1", "quantity": 10, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -17448,7 +17938,9 @@
         "rewards": [
           {"item": "GemP16", "quantity": 2, "kind": "Item"},
           {"item": "DungCredits1", "quantity": 15, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -17471,7 +17963,9 @@
         "rewards": [
           {"item": "GemP16", "quantity": 2, "kind": "Item"},
           {"item": "DungCredits1", "quantity": 20, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -17640,7 +18134,9 @@
         "rewards": [
           {"item": "GemP16", "quantity": 2, "kind": "Item"},
           {"item": "DungCredits1", "quantity": 15, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -17663,7 +18159,9 @@
         "rewards": [
           {"item": "GemP16", "quantity": 3, "kind": "Item"},
           {"item": "DungCredits1", "quantity": 25, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -17686,7 +18184,9 @@
         "rewards": [
           {"item": "GemP16", "quantity": 3, "kind": "Item"},
           {"item": "DungCredits1", "quantity": 25, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -17904,7 +18404,9 @@
         "rewards": [
           {"item": "Quest79", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy8", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -17933,7 +18435,9 @@
         "rewards": [
           {"item": "Quest79", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy8", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -17951,7 +18455,9 @@
         "rewards": [
           {"item": "Quest79", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy8", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -17974,7 +18480,9 @@
         "rewards": [
           {"item": "Quest79", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy8", "quantity": 6, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 15,
@@ -17997,7 +18505,9 @@
         "rewards": [
           {"item": "Quest79", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy8", "quantity": 6, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": []
@@ -18142,7 +18652,9 @@
         "rewards": [
           {"item": "StampB42", "quantity": 1, "kind": "Item"},
           {"item": "Ladle", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -18160,7 +18672,9 @@
         "rewards": [
           {"item": "StampC21", "quantity": 1, "kind": "Item"},
           {"item": "Ladle", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -18178,7 +18692,9 @@
         "rewards": [
           {"item": "StampA30", "quantity": 1, "kind": "Item"},
           {"item": "Ladle", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -18327,7 +18843,9 @@
           {"item": "StampB37", "quantity": 1, "kind": "Item"},
           {"item": "Ladle", "quantity": 4, "kind": "Item"},
           {"item": "PetEgg", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -18358,7 +18876,9 @@
           {"item": "StampB40", "quantity": 1, "kind": "Item"},
           {"item": "Ladle", "quantity": 5, "kind": "Item"},
           {"item": "PetEgg", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -18382,7 +18902,9 @@
           {"item": "StampB39", "quantity": 1, "kind": "Item"},
           {"item": "Ladle", "quantity": 6, "kind": "Item"},
           {"item": "PetEgg", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -18614,7 +19136,9 @@
         "rewards": [
           {"item": "PetEgg", "quantity": 3, "kind": "Item"},
           {"item": "PetEgg", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 6,
@@ -18632,7 +19156,9 @@
         "rewards": [
           {"item": "PetEgg", "quantity": 3, "kind": "Item"},
           {"item": "PetEgg", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 9,
@@ -18652,7 +19178,9 @@
           {"item": "Ladle", "quantity": 4, "kind": "Item"},
           {"item": "Ladle", "quantity": 4, "kind": "Item"},
           {"item": "PetEgg", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 12,
@@ -18677,7 +19205,9 @@
         "rewards": [
           {"item": "Ladle", "quantity": 5, "kind": "Item"},
           {"item": "PetEgg", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 16,
@@ -18706,7 +19236,9 @@
         "rewards": [
           {"item": "Ladle", "quantity": 6, "kind": "Item"},
           {"item": "PetEgg", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -18813,7 +19345,9 @@
         "rewards": [
           {"item": "Ladle", "quantity": 48, "kind": "Item"},
           {"item": "PetEgg", "quantity": 10, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 4,
@@ -18833,7 +19367,9 @@
         "rewards": [
           {"item": "Ladle", "quantity": 48, "kind": "Item"},
           {"item": "PetEgg", "quantity": 15, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -18923,7 +19459,9 @@
           {"item": "Ladle", "quantity": 48, "kind": "Item"},
           {"item": "PetEgg", "quantity": 12, "kind": "Item"},
           {"item": "PureWater2", "quantity": 15, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -19044,7 +19582,9 @@
         ],
         "rewards": [
           {"item": "COIN", "quantity": 750000000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 4,
@@ -19066,7 +19606,9 @@
         ],
         "rewards": [
           {"item": "COIN", "quantity": 150964823, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -19187,7 +19729,9 @@
         ],
         "rewards": [
           {"item": "COIN", "quantity": 750000000, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 4,
@@ -19209,7 +19753,9 @@
         ],
         "rewards": [
           {"item": "COIN", "quantity": 150964823, "kind": "Coin"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -19410,7 +19956,9 @@
         ],
         "rewards": [
           {"item": "Quest72", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -19432,7 +19980,9 @@
         ],
         "rewards": [
           {"item": "Quest73", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -19455,7 +20005,9 @@
         "rewards": [
           {"item": "Quest73", "quantity": 2, "kind": "Item"},
           {"item": "Pearl6", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -19479,7 +20031,9 @@
           {"item": "Quest72", "quantity": 3, "kind": "Item"},
           {"item": "Quest73", "quantity": 3, "kind": "Item"},
           {"item": "Pearl6", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -19670,7 +20224,9 @@
         ],
         "rewards": [
           {"item": "StampB43", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -19692,7 +20248,9 @@
         ],
         "rewards": [
           {"item": "StampB45", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -19714,7 +20272,9 @@
         ],
         "rewards": [
           {"item": "StampA34", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -19736,7 +20296,9 @@
         ],
         "rewards": [
           {"item": "StampA36", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -19874,7 +20436,9 @@
           {"item": "StampB44", "quantity": 1, "kind": "Item"},
           {"item": "Quest72", "quantity": 3, "kind": "Item"},
           {"item": "Quest73", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 4,
@@ -19893,7 +20457,9 @@
           {"item": "StampB46", "quantity": 1, "kind": "Item"},
           {"item": "Quest72", "quantity": 4, "kind": "Item"},
           {"item": "Quest73", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -19912,7 +20478,9 @@
           {"item": "Pearl6", "quantity": 3, "kind": "Item"},
           {"item": "Quest72", "quantity": 6, "kind": "Item"},
           {"item": "Quest73", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -20084,7 +20652,9 @@
         "rewards": [
           {"item": "Quest72", "quantity": 4, "kind": "Item"},
           {"item": "Quest73", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 6,
@@ -20107,7 +20677,9 @@
         "rewards": [
           {"item": "Quest72", "quantity": 4, "kind": "Item"},
           {"item": "Quest73", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 10,
@@ -20130,7 +20702,9 @@
         "rewards": [
           {"item": "Quest72", "quantity": 5, "kind": "Item"},
           {"item": "Quest73", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -20219,7 +20793,9 @@
         "rewards": [
           {"item": "Quest72", "quantity": 4, "kind": "Item"},
           {"item": "Quest73", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -20308,7 +20884,9 @@
         "rewards": [
           {"item": "GemP30", "quantity": 2, "kind": "Item"},
           {"item": "Quest81", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -20397,7 +20975,9 @@
         "rewards": [
           {"item": "Quest108", "quantity": 2, "kind": "Item"},
           {"item": "Quest115", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -20517,7 +21097,9 @@
           {"item": "Quest70", "quantity": 50, "kind": "Item"},
           {"item": "Quest71", "quantity": 10, "kind": "Item"},
           {"item": "Timecandy9", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -20709,7 +21291,9 @@
         ],
         "rewards": [
           {"item": "Timecandy6", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -20732,7 +21316,9 @@
         "rewards": [
           {"item": "Quest71", "quantity": 15, "kind": "Item"},
           {"item": "CardPack5", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -20755,7 +21341,9 @@
         "rewards": [
           {"item": "CardPack6", "quantity": 1, "kind": "Item"},
           {"item": "Timecandy9", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -20777,7 +21365,9 @@
         ],
         "rewards": [
           {"item": "EquipmentNametag4", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -20869,7 +21459,9 @@
         "rewards": [
           {"item": "Quest71", "quantity": 30, "kind": "Item"},
           {"item": "CardPack6", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": []
@@ -21019,7 +21611,9 @@
         "rewards": [
           {"item": "Key5", "quantity": 10, "kind": "Item"},
           {"item": "Pearl6", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -21042,7 +21636,9 @@
         "rewards": [
           {"item": "Key5", "quantity": 25, "kind": "Item"},
           {"item": "Pearl5", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -21070,7 +21666,9 @@
         ],
         "rewards": [
           {"item": "Trophy17", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -21214,7 +21812,9 @@
         "rewards": [
           {"item": "Timecandy5", "quantity": 1, "kind": "Item"},
           {"item": "Pearl5", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 4,
@@ -21233,7 +21833,9 @@
           {"item": "SmithingHammerChisel3", "quantity": 1, "kind": "Item"},
           {"item": "Pearl6", "quantity": 2, "kind": "Item"},
           {"item": "Pearl5", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       },
       {
         "index": 7,
@@ -21257,7 +21859,9 @@
           {"item": "TalentBook1", "quantity": 3654150, "kind": "Talent"},
           {"item": "EquipmentStatues18", "quantity": 10000, "kind": "Item"},
           {"item": "EquipmentStatues6", "quantity": 10000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -21645,7 +22249,9 @@
           {"item": "TalentBook1", "quantity": 3617150, "kind": "Talent"},
           {"item": "EquipmentStatues6", "quantity": 100, "kind": "Item"},
           {"item": "Pearl5", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 7,
@@ -21668,7 +22274,9 @@
         "rewards": [
           {"item": "Bullet3", "quantity": 5000, "kind": "Item"},
           {"item": "Pearl5", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 10,
@@ -21691,7 +22299,9 @@
         "rewards": [
           {"item": "Ladle", "quantity": 40, "kind": "Item"},
           {"item": "Pearl5", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 13,
@@ -21715,7 +22325,9 @@
         "rewards": [
           {"item": "CatchingNet6", "quantity": 1, "kind": "Item"},
           {"item": "Pearl4", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 16,
@@ -21744,7 +22356,9 @@
         "rewards": [
           {"item": "EquipmentStatues17", "quantity": 2500, "kind": "Item"},
           {"item": "FoodWorship1", "quantity": 5000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 19,
@@ -21762,7 +22376,9 @@
         "rewards": [
           {"item": "Weight14", "quantity": 1, "kind": "Item"},
           {"item": "GalaxyC1b", "quantity": 30, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 22,
@@ -21785,7 +22401,9 @@
         "rewards": [
           {"item": "Timecandy9", "quantity": 1, "kind": "Item"},
           {"item": "Pearl6", "quantity": 5, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 28,
@@ -21803,7 +22421,9 @@
         "rewards": [
           {"item": "Timecandy6", "quantity": 1, "kind": "Item"},
           {"item": "Pearl5", "quantity": 6, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 32,
@@ -21822,7 +22442,9 @@
           {"item": "Trophy19", "quantity": 1, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 5000, "kind": "Item"},
           {"item": "Pearl6", "quantity": 7, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -22058,7 +22680,9 @@
         ],
         "rewards": [
           {"item": "Quest81", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 5,
@@ -22082,7 +22706,9 @@
         "rewards": [
           {"item": "Quest81", "quantity": 4, "kind": "Item"},
           {"item": "GemP30", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 8,
@@ -22112,7 +22738,9 @@
         "rewards": [
           {"item": "Quest81", "quantity": 2, "kind": "Item"},
           {"item": "GemP30", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 11,
@@ -22135,7 +22763,9 @@
         "rewards": [
           {"item": "Quest81", "quantity": 3, "kind": "Item"},
           {"item": "GemP30", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 14,
@@ -22158,7 +22788,9 @@
         ],
         "rewards": [
           {"item": "Quest82", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 17,
@@ -22183,7 +22815,9 @@
           {"item": "Quest81", "quantity": 2, "kind": "Item"},
           {"item": "GemP30", "quantity": 1, "kind": "Item"},
           {"item": "Quest82", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -22380,7 +23014,9 @@
         "rewards": [
           {"item": "StampB48", "quantity": 1, "kind": "Item"},
           {"item": "GemP30", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -22403,7 +23039,9 @@
         "rewards": [
           {"item": "StampA40", "quantity": 1, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 300, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -22421,7 +23059,9 @@
         "rewards": [
           {"item": "GemP30", "quantity": 1, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 1000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -22439,7 +23079,9 @@
         "rewards": [
           {"item": "InvStorageN", "quantity": 1, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 1500, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -22650,7 +23292,9 @@
         ],
         "rewards": [
           {"item": "Gfoodcoupon", "quantity": 800, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -22669,7 +23313,9 @@
           {"item": "ExpBalloon3", "quantity": 6, "kind": "Item"},
           {"item": "GemP30", "quantity": 3, "kind": "Item"},
           {"item": "Quest81", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -22686,7 +23332,9 @@
         ],
         "rewards": [
           {"item": "Gfoodcoupon", "quantity": 1500, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 11,
@@ -22703,7 +23351,9 @@
         ],
         "rewards": [
           {"item": "Gfoodcoupon", "quantity": 2500, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 14,
@@ -22720,7 +23370,9 @@
         ],
         "rewards": [
           {"item": "Gfoodcoupon", "quantity": 4000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -22947,7 +23599,9 @@
         "rewards": [
           {"item": "StampB53", "quantity": 1, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 1500, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -22967,7 +23621,9 @@
         "rewards": [
           {"item": "StampB51", "quantity": 1, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 2500, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -22988,7 +23644,9 @@
           {"item": "StampA41", "quantity": 1, "kind": "Item"},
           {"item": "SpiA2b", "quantity": 2500, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 3000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -23303,7 +23961,9 @@
         "rewards": [
           {"item": "EquipmentStatues26", "quantity": 2500, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 2000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 6,
@@ -23321,7 +23981,9 @@
         "rewards": [
           {"item": "EquipmentStatues27", "quantity": 2500, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 3000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 9,
@@ -23339,7 +24001,9 @@
         "rewards": [
           {"item": "EquipmentStatues28", "quantity": 2500, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 4000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 12,
@@ -23357,7 +24021,9 @@
         "rewards": [
           {"item": "EquipmentStatues26", "quantity": 2500, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 5000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 15,
@@ -23380,7 +24046,9 @@
         "rewards": [
           {"item": "EquipmentStatues27", "quantity": 2500, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 6000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 18,
@@ -23403,7 +24071,9 @@
         "rewards": [
           {"item": "EquipmentStatues28", "quantity": 2500, "kind": "Item"},
           {"item": "Gfoodcoupon", "quantity": 8000, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 21,
@@ -23425,7 +24095,9 @@
         ],
         "rewards": [
           {"item": "Trophy23", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": false,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -23593,7 +24265,9 @@
         ],
         "rewards": [
           {"item": "Quest106", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -23739,7 +24413,9 @@
         ],
         "rewards": [
           {"item": "StampB56", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 5,
@@ -23756,7 +24432,9 @@
         ],
         "rewards": [
           {"item": "StampB55", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 8,
@@ -23778,7 +24456,9 @@
         ],
         "rewards": [
           {"item": "StampA44", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -23889,7 +24569,9 @@
         ],
         "rewards": [
           {"item": "StampB57", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       },
       {
         "index": 4,
@@ -23911,7 +24593,9 @@
         ],
         "rewards": [
           {"item": "StampC27", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": false
       }
     ],
     "derivedMaps": [
@@ -24109,7 +24793,9 @@
         ],
         "rewards": [
           {"item": "Quest108", "quantity": 3, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 7,
@@ -24126,7 +24812,9 @@
         ],
         "rewards": [
           {"item": "Quest108", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 10,
@@ -24154,7 +24842,9 @@
         ],
         "rewards": [
           {"item": "Quest108", "quantity": 4, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       },
       {
         "index": 13,
@@ -24173,7 +24863,9 @@
         ],
         "rewards": [
           {"item": "Quest115", "quantity": 2, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -24349,7 +25041,9 @@
         "customRequirements": [],
         "rewards": [
           {"item": "SmithingHammerChisel4", "quantity": 1, "kind": "Item"}
-        ]
+        ],
+        "accountWide": true,
+        "mainStory": true
       }
     ],
     "derivedMaps": [
@@ -24730,6 +25424,27 @@
     "quests": [],
     "derivedMaps": [
       {"internalName": "uAquaB7", "name": "Trench Precipice", "evidence": "main"}
+    ]
+  },
+  {
+    "internalName": "Jelly",
+    "name": "Jelly",
+    "head": null,
+    "dialogue": [
+      {
+        "index": 0,
+        "kind": "None",
+        "text": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry.",
+        "nextIndex": 1,
+        "levelRequirement": null,
+        "levelType": null,
+        "questIndex": null,
+        "name": ""
+      }
+    ],
+    "quests": [],
+    "derivedMaps": [
+      {"internalName": "uAquaB5", "name": "Jellofish Fields", "evidence": "main"}
     ]
   }
 ]

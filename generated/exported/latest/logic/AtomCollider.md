@@ -38,7 +38,7 @@ if t == 0:
     cache.DNSM.AtomBonDN = min(
         90,
         cache.DNSM.AtomBonDN
-        * save.OptionsListAccount[134]
+        * save.OptionsListAccount[134 = Days since Hydrogen atom upgrade]
     )
 elif t == 5:
     cache.DNSM.AtomBonDN = 2 * cache.DNSM.AtomBonCalc1
@@ -124,12 +124,13 @@ round(
     11
     + min(1, Windwalker("CompassBonus", 47, 0))
     + min(1, Windwalker("CompassBonus", 58, 0))
+    + min(1, JellyOperation("RoG_BonusQTY", 17, 0))
     + min(1, Minehead("BonusQTY", 7, 0))
     + min(1, SushiStuff("RoG_BonusQTY", 22, 0))
 )
 ```
 
-**Uses:** `Minehead`, `SushiStuff`, `Windwalker`  
+**Uses:** `JellyOperation`, `Minehead`, `SushiStuff`, `Windwalker`  
 
 ### AtomsUnlocked
 

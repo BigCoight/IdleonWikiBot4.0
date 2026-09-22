@@ -3,9 +3,9 @@
 </div><div class="GenericChild">
 ==New==
 {{patchnote/head|changed=Main Quest}}
-{{patchnote/bold|Wavey Wayne|0}}
-{{patchnote|x1| |1) -6 · 2) 20|1}}
-{{patchnote|x2| |1) -7 · 2) -5|1}}
+{{patchnote/bold|Jelly|0}}
+{{patchnote|Marker| |1) 0 · 2) 0|1}}
+{{patchnote|Main story| |1) -7 · 2) -5|1}}
 {{patchnote|x3| |1) 99999|1}}
 |}
 

@@ -3778,7 +3778,7 @@ export const initMapRepo = () => {
                 125000000
             ],
             "maxOnScreen": 21,
-            "mainNpc": "",
+            "mainNpc": "Jelly",
             "afkTargetSide": "",
             "transitions": [
                 {

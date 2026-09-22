@@ -6,6 +6,6 @@ export interface WeeklyShopModel {
     cost: number,
     internalName: string,
     description: GameText,
-    x1: number,
+    grantsNamedItem: number,
     section?: WeeklyShopSectionEnum
 }

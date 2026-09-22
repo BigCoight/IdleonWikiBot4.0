@@ -1,0 +1,35 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Enemy}}
+{{patchnote/bold|{{MonsterDisplay|Bronze Champion Earl}}|0}}
+{{patchnote|Afk type| |FIGHTING|1}}
+{{patchnote|Respawn time| |45|1}}
+{{patchnote|Monster hp total| |{{Numdisplay|25000000000000000}}|1}}
+{{patchnote|Type| |Monster|1}}
+{{patchnote|Exp given| |{{Numdisplay|1300000000}}|1}}
+{{patchnote|Defence| |{{Numdisplay|2500000}}|1}}
+{{patchnote|Move speed| |5|1}}
+{{patchnote|Damages| |{{Numdisplay|600000}}|1}}
+{{patchnote/bold|{{MonsterDisplay|Silver Champion Earl}}|0}}
+{{patchnote|Afk type| |FIGHTING|1}}
+{{patchnote|Respawn time| |45|1}}
+{{patchnote|Monster hp total| |{{Numdisplay|25000000000000000}}|1}}
+{{patchnote|Type| |Monster|1}}
+{{patchnote|Exp given| |{{Numdisplay|1300000000}}|1}}
+{{patchnote|Defence| |{{Numdisplay|2500000}}|1}}
+{{patchnote|Move speed| |5|1}}
+{{patchnote|Damages| |{{Numdisplay|600000}}|1}}
+{{patchnote/bold|{{MonsterDisplay|Gold Champion Earl}}|0}}
+{{patchnote|Afk type| |FIGHTING|1}}
+{{patchnote|Respawn time| |45|1}}
+{{patchnote|Monster hp total| |{{Numdisplay|25000000000000000}}|1}}
+{{patchnote|Type| |Monster|1}}
+{{patchnote|Exp given| |{{Numdisplay|1300000000}}|1}}
+{{patchnote|Defence| |{{Numdisplay|2500000}}|1}}
+{{patchnote|Move speed| |5|1}}
+{{patchnote|Damages| |{{Numdisplay|600000}}|1}}
+|}
+
+</div></div>

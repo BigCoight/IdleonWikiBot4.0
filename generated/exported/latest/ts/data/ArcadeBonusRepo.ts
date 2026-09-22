@@ -727,6 +727,16 @@ export const initArcadeBonusRepo = () => {
             },
             "type": new GameText("%"),
             "lvlUpText": new GameText("+{%_Marble_DR")
+        }),
+        new ArcadeBonusBase(72, <ArcadeBonusModel>{
+            "effect": new GameText("+{%_Jelly_Bloodcells"),
+            "scaling": {
+                "func": "decay",
+                "x1": 5,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("+{%_Bloodcells")
         })    
 ]
 }

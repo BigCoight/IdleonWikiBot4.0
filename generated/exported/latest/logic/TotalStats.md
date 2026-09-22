@@ -259,7 +259,13 @@ return (
             + min(0.5, Companions(132 = Mama Troll))
             + 0.2 * CompLV2(132)
         )
-        * (1 + SushiStuff("RoG_BonusQTY", 48, 0) / 100)
+        * (
+            1
+            + (
+                SushiStuff("RoG_BonusQTY", 48, 0)
+                + JellyOperation("RoG_BonusQTY", 14, 0)
+            ) / 100
+        )
         * max(1, Minehead("GlimboDRmulti", 0, 0))
         * (1 + Summoning("TomeBonus", 7, 0) / 100)
         * (1 + EtcBonus("99" = % BONUS DROP RATE) / 100)
@@ -282,7 +288,7 @@ return (
 )
 ```
 
-**Uses:** `AchieveStatus`, `ArcadeBonus`, `ArcaneType`, `Breeding`, `CardBonus`, `CardSetBonuses`, `CompLV2`, `Companions`, `Dreamstuff`, `DungeonStat`, `Dungon`, `EtcBonus`, `FarmingStuffs`, `GetSetBonus`, `GoldFoodBonuses`, `GuildBonuses`, `Holes`, `Holes2`, `Labb`, `Minehead`, `Ninja`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `SushiStuff`, `Talent`, `Thingies`, `TotalStats`, `WorkbenchStuff`, `chipBonuses`, `indexOf`, `prayersReal`  
+**Uses:** `AchieveStatus`, `ArcadeBonus`, `ArcaneType`, `Breeding`, `CardBonus`, `CardSetBonuses`, `CompLV2`, `Companions`, `Dreamstuff`, `DungeonStat`, `Dungon`, `EtcBonus`, `FarmingStuffs`, `GetSetBonus`, `GoldFoodBonuses`, `GuildBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `Minehead`, `Ninja`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `SushiStuff`, `Talent`, `Thingies`, `TotalStats`, `WorkbenchStuff`, `chipBonuses`, `indexOf`, `prayersReal`  
 **Reads:** `BundlesReceived`, `CurrentMap`, `DNSM`, `Dream`, `GetPlayersUsernames`, `Holes`, `OptionsListAccount`, `UserInfo`  
 
 **Follows on to:** [DropRarity](DungeonStat.md#droprarity), [LUK](#luk)

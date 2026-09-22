@@ -276,13 +276,15 @@ floor(
         + SushiStuff("RoG_BonusQTY", 13, 0)
         + min(10, round(save.Sailing[3][37]))
         + save.Tasks[2][6][3]
+        + JellyOperation("RoG_BonusQTY", 4, 0)
+        + JellyOperation("RoG_BonusQTY", 57, 0)
     )
     + floor(save.Lv0[20] / 10) * round(1
       + (min(1, floor(save.Lv0[20] / 60)) + ResearchStuff("Grid_Bonus", 50, 1)))
 )
 ```
 
-**Uses:** `CompLV2`, `Companions`, `ResearchStuff`, `SushiStuff`  
+**Uses:** `CompLV2`, `Companions`, `JellyOperation`, `ResearchStuff`, `SushiStuff`  
 **Reads:** `Lv0`, `Sailing`, `Tasks`  
 
 ### Grid_PTSspent
@@ -310,10 +312,11 @@ return round(cache.DNSM.Grid_PTSspent)
     + ResearchStuff("Grid_Bonus", 52, 0)
     + ResearchStuff("Grid_Bonus", 72, 0)
     + 6 * Ninja("EmporiumBonus", 46, 0)
+    + JellyOperation("RoG_BonusQTY", 25, 0)
 ) / 100
 ```
 
-**Uses:** `Ninja`, `ResearchStuff`  
+**Uses:** `JellyOperation`, `Ninja`, `ResearchStuff`  
 
 ### Kalei_MultiTot
 
@@ -431,10 +434,11 @@ floor(
     100
     + ResearchStuff("Grid_Bonus", 51, 1)
     + SushiStuff("RoG_BonusQTY", 30, 0)
+    + JellyOperation("RoG_BonusQTY", 12, 0)
 )
 ```
 
-**Uses:** `ResearchStuff`, `SushiStuff`  
+**Uses:** `JellyOperation`, `ResearchStuff`, `SushiStuff`  
 
 ### MinRoll
 
@@ -483,11 +487,12 @@ cache.DNSM.ResearchInsightDN = 3
         ) / 100
     )
     * (1 + 35 * Ninja("EmporiumBonus", 46, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 7, 0) / 100)
     * ResearchStuff("Kalei_MultiTot", t, 0)
 return cache.DNSM.ResearchInsightDN
 ```
 
-**Uses:** `Ninja`, `ResearchStuff`  
+**Uses:** `JellyOperation`, `Ninja`, `ResearchStuff`  
 **Reads:** `DNSM`, `Research`  
 
 ### ObservationInsightExpREQ
@@ -606,10 +611,14 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
     * (1 + SushiStuff("RoG_BonusQTY", 0, 0) / 100)
     * (1 + Holes2("Cglunko_upgBon", 11, 0) / 100)
     * (1 + Holes2("Fountain_BonTOT", 2, 16) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 0, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 23, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 46, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 54, 0) / 100)
     * max(1, RoyalG("OutpostROGbon", 1, 0))
 ```
 
-**Uses:** `ArcadeBonus`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `Holes2`, `Minehead`, `RandomEvent`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `Holes2`, `JellyOperation`, `Minehead`, `RandomEvent`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `SushiStuff`, `Thingies`  
 **Reads:** `DNSM`, `Dream`  
 
 ### ResearchEXPrateObj

@@ -65,9 +65,10 @@
     )
     * (1 + ResearchStuff("Grid_Bonus", 167, 0) / 100)
     * (1 + 50 * save.Sailing[3][38] / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 9, 0) / 100)
 ```
 
-**Uses:** `Minehead`, `ResearchStuff`, `Thingies`  
+**Uses:** `JellyOperation`, `Minehead`, `ResearchStuff`, `Thingies`  
 **Reads:** `Sailing`  
 
 ### BlocksTotal
@@ -210,27 +211,27 @@ elif t == 2:
 elif t == 3:
     return TotalStats("LUK")
 elif t == 4:
-    return save.OptionsListAccount[330]
+    return save.OptionsListAccount[330 = Grimoire femur bones]
 elif t == 5:
-    return save.OptionsListAccount[358]
+    return save.OptionsListAccount[358 = Compass moondust]
 elif t == 6:
     return save.OptionsListAccount[390]
 elif t == 7:
     return save.OptionsListAccount[391]
 elif t == 8:
-    return save.StatueLevels[29][0]
+    return save.StatueLevels[29 = DRAGON][0]
 elif t == 9:
-    return save.StatueLevels[2][0]
+    return save.StatueLevels[2 = MINING][0]
 elif t == 10:
-    return save.StatueLevels[6][0]
+    return save.StatueLevels[6 = LUMBERBOB][0]
 elif t == 11:
-    return save.StatueLevels[8][0]
+    return save.StatueLevels[8 = OCEANMAN][0]
 elif t == 12:
-    return save.StatueLevels[9][0]
+    return save.StatueLevels[9 = OL RELIABLE][0]
 elif t == 13:
-    return save.StatueLevels[15][0]
+    return save.StatueLevels[15 = BOX][0]
 elif t == 14:
-    return save.StatueLevels[16][0]
+    return save.StatueLevels[16 = TWOSOUL][0]
 elif t == 15:
     return ExpMulti(0)
 elif t == 16:
@@ -312,7 +313,7 @@ elif t == 51:
 elif t == 52:
     return save.Money
 elif t == 53:
-    return save.OptionsListAccount[369] + 1
+    return save.OptionsListAccount[369 = Emperor kills] + 1
 elif t == 54:
     return save.Sushi[4][3]
 elif t == 55:
@@ -355,6 +356,8 @@ ResearchStuff("Grid_Bonus", 129, 0)
     * (1 + ResearchStuff("Grid_Bonus", 148, 0) / 100)
     * max(1, RoyalG("OutpostROGbon", 3, 0))
     * (1 + SushiStuff("RoG_BonusQTY", 12, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 8, 0) / 100)
+    * (1 + Thingies("Have_ban_j", 0, 0))
     * (1 + 10 * save.Tasks[2][6][4] / 100)
     * max(
         1,
@@ -384,7 +387,7 @@ ResearchStuff("Grid_Bonus", 129, 0)
     )
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `CompLV2`, `Companions`, `Minehead`, `ResearchStuff`, `RoyalG`, `Summoning`, `SushiStuff`, `Thingies`, `getLOG`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `CompLV2`, `Companions`, `JellyOperation`, `Minehead`, `ResearchStuff`, `RoyalG`, `Summoning`, `SushiStuff`, `Thingies`, `getLOG`  
 **Reads:** `DNSM`, `Research`, `Tasks`  
 
 ### CurrentOutgoingDMG
@@ -525,10 +528,13 @@ return round(cache.DNSM.GlimboTOT)
 ### GoldTilesTotal
 
 ```python
-Minehead("UpgradeQTY", 8, 0)
+round(
+    Minehead("UpgradeQTY", 8, 0)
+    + JellyOperation("RoG_BonusQTY", 45, 0)
+)
 ```
 
-**Uses:** `Minehead`  
+**Uses:** `JellyOperation`, `Minehead`  
 
 ### InstaRevealsTotal
 

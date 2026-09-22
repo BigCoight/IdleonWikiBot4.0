@@ -23814,6 +23814,39 @@
     "levelReqToCraft": 5,
     "craftCategory": null
   },
+  "EquipmentHats139": {
+    "internalName": "EquipmentHats139",
+    "displayName": "Sun Hat",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "ID": 146,
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 5,
+    "craftCategory": null
+  },
+  "EquipmentHats140": {
+    "internalName": "EquipmentHats140",
+    "displayName": "Legion Commander Bicorne",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "ID": 147,
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 5,
+    "craftCategory": null
+  },
+  "EquipmentHats141": {
+    "internalName": "EquipmentHats141",
+    "displayName": "Fudd Hat",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "ID": 148,
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 5,
+    "craftCategory": null
+  },
   "EquipmentHats136": {
     "internalName": "EquipmentHats136",
     "displayName": "Bronze Tournament Spike Hat",
@@ -23847,37 +23880,37 @@
     "levelReqToCraft": 69420,
     "craftCategory": null
   },
-  "EquipmentHats139": {
-    "internalName": "EquipmentHats139",
-    "displayName": "Sun Hat",
+  "EquipmentHats142": {
+    "internalName": "EquipmentHats142",
+    "displayName": "Bronze Tournament Wrapped Hat",
     "sellPrice": 1,
     "typeGen": "aHelmetMTX",
-    "ID": 146,
+    "ID": 149,
     "Type": "Premium Helmet",
     "kind": "Equip",
-    "levelReqToCraft": 5,
+    "levelReqToCraft": 69420,
     "craftCategory": null
   },
-  "EquipmentHats140": {
-    "internalName": "EquipmentHats140",
-    "displayName": "Legion Commander Bicorne",
+  "EquipmentHats143": {
+    "internalName": "EquipmentHats143",
+    "displayName": "Silver Tournament Wrapped Hat",
     "sellPrice": 1,
     "typeGen": "aHelmetMTX",
-    "ID": 147,
+    "ID": 150,
     "Type": "Premium Helmet",
     "kind": "Equip",
-    "levelReqToCraft": 5,
+    "levelReqToCraft": 69420,
     "craftCategory": null
   },
-  "EquipmentHats141": {
-    "internalName": "EquipmentHats141",
-    "displayName": "Fudd Hat",
+  "EquipmentHats144": {
+    "internalName": "EquipmentHats144",
+    "displayName": "Gold Tournament Wrapped Hat",
     "sellPrice": 1,
     "typeGen": "aHelmetMTX",
-    "ID": 148,
+    "ID": 151,
     "Type": "Premium Helmet",
     "kind": "Equip",
-    "levelReqToCraft": 5,
+    "levelReqToCraft": 69420,
     "craftCategory": null
   },
   "RGenh": {

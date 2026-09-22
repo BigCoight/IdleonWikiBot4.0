@@ -1,0 +1,14 @@
+{
+  "Amber": {"position": 1, "name": "Amber", "colour": "255,206,70", "x1": 2},
+  "Prisma Bubbles": {"position": 2, "name": "Prisma Bubbles", "colour": "241,179,187", "x1": 10},
+  "Exalted Stamp Frags": {"position": 3, "name": "Exalted Stamp Frags", "colour": "129,255,255", "x1": 2},
+  "Snail Mail": {"position": 4, "name": "Snail Mail", "colour": "255,163,73", "x1": 1},
+  "Blinding Lantern": {"position": 5, "name": "Blinding Lantern", "colour": "190,255,90", "x1": 2},
+  "Sigil Syrup": {"position": 6, "name": "Sigil Syrup", "colour": "235,115,7", "x1": 3},
+  "Spirit Offering": {"position": 7, "name": "Spirit Offering", "colour": "188,255,189", "x1": 1},
+  "Strange Gold Piece": {"position": 8, "name": "Strange Gold Piece", "colour": "214,145,255", "x1": 1},
+  "Rockenstone": {"position": 9, "name": "Rockenstone", "colour": "255,230,136", "x1": 4},
+  "Sheetmetal": {"position": 10, "name": "Sheetmetal", "colour": "249,241,179", "x1": 1},
+  "Popcorn": {"position": 11, "name": "Popcorn", "colour": "255,75,69", "x1": 1},
+  "Pillario": {"position": 12, "name": "Pillario", "colour": "255,116,239", "x1": 1}
+}

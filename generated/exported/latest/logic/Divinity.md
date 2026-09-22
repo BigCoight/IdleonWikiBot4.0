@@ -31,10 +31,12 @@ round(
     + Thingies("CoralKidUpgBonus", 1, 0)
     + Minehead("BonusQTY", 9, 0)
     + Summoning("VaultUpgBonus", 76, 0)
+    + JellyOperation("RoG_BonusQTY", 49, 0)
+    + JellyOperation("RoG_BonusQTY", 63, 0)
 )
 ```
 
-**Uses:** `Minehead`, `Summoning`, `Thingies`  
+**Uses:** `JellyOperation`, `Minehead`, `Summoning`, `Thingies`  
 
 ### BlesssBonus
 

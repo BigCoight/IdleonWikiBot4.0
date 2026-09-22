@@ -1,6 +1,6 @@
 # fontorealz
 
-11 rules, rewritten from the game bundle.
+13 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -9,11 +9,13 @@
 - [BubbaBonus](#bubbabonus)
 - [BubbaTraits](#bubbatraits)
 - [FriendBonusLV](#friendbonuslv)
+- [JellyName](#jellyname)
 - [PetRarityFonty](#petrarityfonty)
 - [PokerCardSuits](#pokercardsuits)
 - [RibbonTierz](#ribbontierz)
 - [SpelunkyAmber](#spelunkyamber)
 - [StatueFlairs](#statueflairs)
+- [SumCozt](#sumcozt)
 - [SushiLVs](#sushilvs)
 - [SushiTiers](#sushitiers)
 - [TournyRank](#tournyrank)
@@ -21,6 +23,8 @@
 ---
 
 ### BubbaBonus
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
 
 **Inputs:** `t`
 
@@ -34,6 +38,8 @@ if t >= 1000
 
 ### BubbaTraits
 
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
+
 **Inputs:** `t`
 
 ```python
@@ -46,6 +52,8 @@ if t >= 100
 
 ### FriendBonusLV
 
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
+
 **Inputs:** `t`
 
 ```python
@@ -57,7 +65,26 @@ if t > 8000
     else getFont(319)
 ```
 
+### JellyName
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
+
+**Inputs:** `t`
+
+```python
+if t == 0
+    then getFont(251) else if t == 1
+    then getFont(244) else if t == 2
+    then getFont(151) else if t == 3
+    then getFont(108) else if t == 4
+    then getFont(33) else if t == 5
+    then getFont(107)
+    else getFont(33)
+```
+
 ### PetRarityFonty
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
 
 **Inputs:** `t`
 
@@ -72,6 +99,8 @@ if t <= 0
 
 ### PokerCardSuits
 
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
+
 **Inputs:** `t`
 
 ```python
@@ -83,6 +112,8 @@ if t == 0
 ```
 
 ### RibbonTierz
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
 
 **Inputs:** `t`
 
@@ -96,6 +127,8 @@ if t <= 4
 ```
 
 ### SpelunkyAmber
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
 
 ```python
 if Spelunk("AmberDenominator", 0, 0) == 1000000000000000000000000000000000000
@@ -113,6 +146,8 @@ if Spelunk("AmberDenominator", 0, 0) == 1000000000000000000000000000000000000
 
 ### StatueFlairs
 
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
+
 **Inputs:** `t`
 
 ```python
@@ -126,7 +161,27 @@ if t == 1
     else getFont(33)
 ```
 
+### SumCozt
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
+
+**Inputs:** `t`
+
+```python
+if t == 0
+    then getFont(33) else if t == 1
+    then getFont(151) else if t == 2
+    then getFont(251) else if t == 3 or t == 7
+    then getFont(108) else if t == 4
+    then getFont(244) else if t == 5
+    then getFont(107) else if t == 6
+    then getFont(151)
+    else getFont(33)
+```
+
 ### SushiLVs
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
 
 **Inputs:** `t`
 
@@ -142,6 +197,8 @@ if t <= 4
 
 ### SushiTiers
 
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
+
 **Inputs:** `t`
 
 ```python
@@ -155,6 +212,8 @@ if t <= 9
 ```
 
 ### TournyRank
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
 
 **Inputs:** `t`
 

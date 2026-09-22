@@ -1,11 +1,10 @@
 import { GameText } from './gameText';
+import { ScalingModel } from './scalingModel';
 
 export interface ButtonTaskModel {
     index: number,
     description: GameText,
-    target: number,
-    scaling: GameText,
-    scalingRate: number,
-    x1: number,
+    scaling?: ScalingModel,
+    filler: number,
     cycles?: number[]
 }

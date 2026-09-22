@@ -3640,7 +3640,7 @@ export const initMapSceneRepo = () => {
         }),
         new MapSceneBase(319, <MapSceneModel>{
             "mapIndex": 319,
-            "mainNpc": "",
+            "mainNpc": "Jelly",
             "afkTargetSide": "",
             "transitions": [
                 {

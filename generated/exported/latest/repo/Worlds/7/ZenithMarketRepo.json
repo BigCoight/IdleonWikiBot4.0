@@ -5,7 +5,7 @@
     "costExponent": 1.14,
     "maxLevel": 250,
     "bonusPerLevel": 2,
-    "x1": 1,
+    "filler": 1,
     "description": "}x higher bonuses from Zenith Statues"
   },
   "KRUK BUBBLES": {
@@ -14,7 +14,7 @@
     "costExponent": 6,
     "maxLevel": 5,
     "bonusPerLevel": 1,
-    "x1": 1,
+    "filler": 1,
     "description": "Adds a new bubble for Kattlekruk to boost!"
   },
   "LAMP BOOST": {
@@ -23,7 +23,7 @@
     "costExponent": 1.09,
     "maxLevel": 200,
     "bonusPerLevel": 1,
-    "x1": 1,
+    "filler": 1,
     "description": "}x higher bonuses from The Lamp in Caverns"
   },
   "DOUBLE CLUSTER": {
@@ -32,7 +32,7 @@
     "costExponent": 1.17,
     "maxLevel": 100,
     "bonusPerLevel": 5,
-    "x1": 1,
+    "filler": 1,
     "description": "+{% chance for a Double Zenith Cluster drop"
   },
   "BUBBLE BOOST": {
@@ -41,7 +41,7 @@
     "costExponent": 1.5,
     "maxLevel": 25,
     "bonusPerLevel": 2,
-    "x1": 1,
+    "filler": 1,
     "description": "+{ daily LVs for all Kattlekruk bubbles"
   },
   "SUPER DUPERS": {
@@ -50,7 +50,7 @@
     "costExponent": 1.7,
     "maxLevel": 25,
     "bonusPerLevel": 1,
-    "x1": 1,
+    "filler": 1,
     "description": "Super Talents get +{ more LVs"
   },
   "MOST GRANDIOSE": {
@@ -59,7 +59,7 @@
     "costExponent": 1.25,
     "maxLevel": 50,
     "bonusPerLevel": 4,
-    "x1": 1,
+    "filler": 1,
     "description": "}x Grand Discovery Chance in Spelunking"
   },
   "GIGA SYMBOLS": {
@@ -68,7 +68,7 @@
     "costExponent": 1.15,
     "maxLevel": 100,
     "bonusPerLevel": 1,
-    "x1": 1,
+    "filler": 1,
     "description": "}x Sneaking Symbol success chance"
   },
   "WOOZLE WUZZLE": {
@@ -77,7 +77,7 @@
     "costExponent": 1.125,
     "maxLevel": 30,
     "bonusPerLevel": 1,
-    "x1": 1,
+    "filler": 1,
     "description": "+{% EXP Gain for the Research skill!"
   },
   "CLASSY GOGO": {
@@ -86,7 +86,7 @@
     "costExponent": 1.115,
     "maxLevel": 100,
     "bonusPerLevel": 1,
-    "x1": 1,
+    "filler": 1,
     "description": "}x Class EXP gain"
   },
   "KINGDOMERCIAL": {
@@ -95,7 +95,7 @@
     "costExponent": 1.41,
     "maxLevel": 100,
     "bonusPerLevel": 1,
-    "x1": 1,
+    "filler": 1,
     "description": "}x Resource gains for Royal Guardian"
   }
 }

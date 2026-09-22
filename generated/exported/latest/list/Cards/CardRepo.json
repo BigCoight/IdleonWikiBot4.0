@@ -305,7 +305,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Yum Yum Desert",
     "order": 15
   },
@@ -315,7 +315,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Yum Yum Desert",
     "order": 16
   },
@@ -455,7 +455,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Easy Resources",
     "order": 14
   },
@@ -465,7 +465,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Easy Resources",
     "order": 15
   },
@@ -475,7 +475,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Easy Resources",
     "order": 16
   },
@@ -795,7 +795,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Medium Resources",
     "order": 32
   },
@@ -1315,7 +1315,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Hard Resources",
     "order": 36
   },
@@ -1325,7 +1325,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Hard Resources",
     "order": 37
   },
@@ -1335,7 +1335,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Hard Resources",
     "order": 38
   },
@@ -1345,7 +1345,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Hard Resources",
     "order": 39
   },
@@ -1355,7 +1355,7 @@
     "tierRequirement": 10,
     "effect": "+{%",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Hard Resources",
     "order": 40
   },
@@ -1505,7 +1505,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Hyperion Nebula",
     "order": 15
   },
@@ -1515,7 +1515,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Hyperion Nebula",
     "order": 16
   },
@@ -1695,7 +1695,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Smolderin' Plateau",
     "order": 18
   },
@@ -1705,7 +1705,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Smolderin' Plateau",
     "order": 19
   },
@@ -1715,7 +1715,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Smolderin' Plateau",
     "order": 20
   },
@@ -1725,7 +1725,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Smolderin' Plateau",
     "order": 21
   },
@@ -1735,7 +1735,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Smolderin' Plateau",
     "order": 22
   },
@@ -1745,7 +1745,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Smolderin' Plateau",
     "order": 23
   },
@@ -1755,7 +1755,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Smolderin' Plateau",
     "order": 24
   },
@@ -1915,7 +1915,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Spirited Valley",
     "order": 16
   },
@@ -2175,7 +2175,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Shimmerfin Deep",
     "order": 26
   },
@@ -2185,7 +2185,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Shimmerfin Deep",
     "order": 27
   },
@@ -2195,7 +2195,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Shimmerfin Deep",
     "order": 28
   },
@@ -2205,7 +2205,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Shimmerfin Deep",
     "order": 29
   },
@@ -2215,7 +2215,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Shimmerfin Deep",
     "order": 30
   },
@@ -2225,7 +2225,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Shimmerfin Deep",
     "order": 31
   },
@@ -2235,7 +2235,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Shimmerfin Deep",
     "order": 32
   },
@@ -2475,7 +2475,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Dungeons",
     "order": 24
   },
@@ -2775,7 +2775,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Bosses",
     "order": 30
   },
@@ -2785,7 +2785,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Bosses",
     "order": 31
   },
@@ -2795,7 +2795,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Bosses",
     "order": 32
   },
@@ -2805,7 +2805,7 @@
     "tierRequirement": 2,
     "effect": "+{% Monster EXP While Active",
     "bonus": 3,
-    "displayName": "Ghost (Event) Card",
+    "displayName": "Ghost Card",
     "category": "Event",
     "order": 1
   },
@@ -3055,7 +3055,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Event",
     "order": 26
   },
@@ -3065,7 +3065,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Event",
     "order": 27
   },
@@ -3075,7 +3075,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Event",
     "order": 28
   },
@@ -3085,7 +3085,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Event",
     "order": 29
   },
@@ -3095,7 +3095,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Event",
     "order": 30
   },
@@ -3105,7 +3105,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Event",
     "order": 31
   },
@@ -3115,7 +3115,7 @@
     "tierRequirement": 10,
     "effect": "+{% Base HP",
     "bonus": 3,
-    "displayName": "FILLER",
+    "displayName": "Green Mushroom Card",
     "category": "Event",
     "order": 32
   }

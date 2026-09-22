@@ -6,11 +6,11 @@ export interface StampDataModel {
     scaling?: ScalingModel,
     upgradeInterval: number,
     material: ComponentModel,
-    startValue: number,
-    materialCostExponent: number,
-    startingCost: number,
-    coinCostExponent: number,
-    i10: number,
+    materialCostBase: number,
+    materialCostGrowth: number,
+    coinCostBase: number,
+    coinCostGrowth: number,
+    overlevelSkill: number,
     upgradeText: string,
-    i12: number
+    materialTextOffset: number
 }

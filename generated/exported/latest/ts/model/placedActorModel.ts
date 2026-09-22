@@ -18,5 +18,7 @@ export interface PlacedActorModel {
     frameFromCode?: number,
     orderFromCode?: string,
     removedFromCode?: string,
-    maybeRemovedFromCode?: string
+    maybeRemovedFromCode?: string,
+    tintedFromCode?: number,
+    besideFromCode?: number[]
 }

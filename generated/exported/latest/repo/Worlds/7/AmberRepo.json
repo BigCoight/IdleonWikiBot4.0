@@ -1,0 +1,27 @@
+{
+  "0": {"tier": 0, "denominator": 1, "colour": "", "unlockedBy": ""},
+  "1": {
+    "tier": 1,
+    "denominator": 1000,
+    "colour": "Blue",
+    "unlockedBy": "Blue Amber Exclusivity Agreement"
+  },
+  "2": {
+    "tier": 2,
+    "denominator": 1000000000,
+    "colour": "Green",
+    "unlockedBy": "The Green Amber Clause of the Contract"
+  },
+  "3": {
+    "tier": 3,
+    "denominator": 1000000000000000000000,
+    "colour": "Red",
+    "unlockedBy": "The Red Amber Fine Print of the Contract"
+  },
+  "4": {
+    "tier": 4,
+    "denominator": 1000000000000000000000000000000000000,
+    "colour": "Pink",
+    "unlockedBy": "The Pink Amber Purposefully-Misleading-Part of the Contract"
+  }
+}

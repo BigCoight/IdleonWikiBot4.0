@@ -1169,7 +1169,7 @@ export const initTomeRepo = () => {
         }),
         new TomeBase(116, <TomeModel>{
             "name": new GameText("Unique Sushi Created"),
-            "keyQuantity": 63,
+            "keyQuantity": 64,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
             "totalValue": 800,
@@ -1216,6 +1216,16 @@ export const initTomeRepo = () => {
             "decimalDisplay": undefined,
             "description": new GameText("Resource_Grade_refers_to_the_Royal_Guardian_resource_system,_where_you_increase_each_resource_node's_Grade_by_collecting_all_its_resources."),
             "uiPosition": 108
+        }),
+        new TomeBase(121, <TomeModel>{
+            "name": new GameText("Successful Jelly Operations"),
+            "keyQuantity": 72,
+            "scaling": new GameText("linearToMax"),
+            "scalingId": 2,
+            "totalValue": 800,
+            "decimalDisplay": undefined,
+            "description": new GameText("This_is_the_number_of_obstructions_you've_defeated_at_the_Jelly_Operator_research_game_in_World_7!"),
+            "uiPosition": 121
         })    
 ]
 }

@@ -1,8 +1,8 @@
 [
   {
     "npc": "Scripticus",
-    "x1": [0, 0],
-    "x2": [
+    "marker": [0, 0],
+    "mainStory": [
       6,
       9,
       13,
@@ -18,80 +18,80 @@
   },
   {
     "npc": "Glumlee",
-    "x1": [0, 0],
-    "x2": [3, 6],
+    "marker": [0, 0],
+    "mainStory": [3, 6],
     "x3": [99999]
   },
   {
     "npc": "Picnic_Stowaway",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [20]
   },
   {
     "npc": "Stiltzcho",
-    "x1": [9, -3],
-    "x2": [-7, -5],
+    "marker": [9, -3],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Town_Marble",
-    "x1": [-16, 0],
-    "x2": [-7, -5],
+    "marker": [-16, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Woodsman",
-    "x1": [18, 0],
-    "x2": [-7, -5],
+    "marker": [18, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "TP_Pete",
-    "x1": [-8, -4],
-    "x2": [-7, -5],
+    "marker": [-8, -4],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Promotheus",
-    "x1": [-10, 0],
-    "x2": [2, 10],
+    "marker": [-10, 0],
+    "mainStory": [2, 10],
     "x3": [99999]
   },
   {
     "npc": "Speccius",
-    "x1": [36, 27],
-    "x2": [1, 8],
+    "marker": [36, 27],
+    "mainStory": [1, 8],
     "x3": [99999]
   },
   {
     "npc": "Whattso",
-    "x1": [-17, -21],
-    "x2": [-7, -5],
+    "marker": [-17, -21],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Scubidew",
-    "x1": [-7, -7],
-    "x2": [-7, -5],
+    "marker": [-7, -7],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Fishpaste97",
-    "x1": [-7, -10],
-    "x2": [-7, -5],
+    "marker": [-7, -10],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Loveulyte",
-    "x1": [-15, 14],
-    "x2": [-7, -5],
+    "marker": [-15, 14],
+    "mainStory": [-7, -5],
     "x3": [1]
   },
   {
     "npc": "Cowbo_Jones",
-    "x1": [0, 0],
-    "x2": [
+    "marker": [0, 0],
+    "mainStory": [
       1,
       4,
       7,
@@ -111,14 +111,14 @@
   },
   {
     "npc": "Giftmas_Blobulyte",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [1]
   },
   {
     "npc": "Hoggindaz",
-    "x1": [-8, 15],
-    "x2": [
+    "marker": [-8, 15],
+    "mainStory": [
       3,
       7,
       10,
@@ -134,248 +134,254 @@
   },
   {
     "npc": "Carpetiem",
-    "x1": [0, 0],
-    "x2": [5, 9, 13, 17],
+    "marker": [0, 0],
+    "mainStory": [5, 9, 13, 17],
     "x3": [99999]
   },
   {
     "npc": "Coastiolyte",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [1]
   },
   {
     "npc": "Gangster_Gus",
-    "x1": [50, -15],
-    "x2": [-7, -5],
+    "marker": [50, -15],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Shuvelle",
-    "x1": [0, 0],
-    "x2": [3, 6, 9, 12],
+    "marker": [0, 0],
+    "mainStory": [3, 6, 9, 12],
     "x3": [99999]
   },
   {
     "npc": "Yondergreen",
-    "x1": [0, 0],
-    "x2": [3, 6, 9, 12],
+    "marker": [0, 0],
+    "mainStory": [3, 6, 9, 12],
     "x3": [99999]
   },
   {
     "npc": "Bill_Brr",
-    "x1": [0, 0],
-    "x2": [2, 5, 9, 12],
+    "marker": [0, 0],
+    "mainStory": [2, 5, 9, 12],
     "x3": [99999]
   },
   {
     "npc": "Gobo",
-    "x1": [65, -34],
-    "x2": [3, 6, 9, 12, 16],
+    "marker": [65, -34],
+    "mainStory": [3, 6, 9, 12, 16],
     "x3": [99999]
   },
   {
     "npc": "Nebula_Neddy",
-    "x1": [-7, -6],
-    "x2": [-7, -5],
+    "marker": [-7, -6],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Lava_Larry",
-    "x1": [-7, -6],
-    "x2": [-7, -5],
+    "marker": [-7, -6],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Eliteus",
-    "x1": [-7, 0],
-    "x2": [2, 4],
+    "marker": [-7, 0],
+    "mainStory": [2, 4],
     "x3": [99999]
   },
   {
     "npc": "Slargon",
-    "x1": [16, 7],
-    "x2": [-7, -5],
+    "marker": [16, 7],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Pirate_Porkchop",
-    "x1": [-10, 0],
-    "x2": [-7, -5],
+    "marker": [-10, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Poigu",
-    "x1": [-10, -3],
-    "x2": [-7, -5],
+    "marker": [-10, -3],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Muhmuguh",
-    "x1": [12, -45],
-    "x2": [2, 6, 10],
+    "marker": [12, -45],
+    "mainStory": [2, 6, 10],
     "x3": [99999]
   },
   {
     "npc": "Nebulyte",
-    "x1": [15, -28],
-    "x2": [-7, -5],
+    "marker": [15, -28],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Monolith",
-    "x1": [-25, -10],
-    "x2": [1, 4, 7],
+    "marker": [-25, -10],
+    "mainStory": [1, 4, 7],
     "x3": [99999]
   },
   {
     "npc": "Lafu_Shi",
-    "x1": [63, 0],
-    "x2": [2, 5, 8, 11, 14, 17],
+    "marker": [63, 0],
+    "mainStory": [2, 5, 8, 11, 14, 17],
     "x3": [99999]
   },
   {
     "npc": "Spirit_Sungmin",
-    "x1": [20, -6],
-    "x2": [-7, -5],
+    "marker": [20, -6],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Masterius",
-    "x1": [0, 0],
-    "x2": [2, 4],
+    "marker": [0, 0],
+    "mainStory": [2, 4],
     "x3": [99999]
   },
   {
     "npc": "Snootie",
-    "x1": [-20, -325],
-    "x2": [-7, -5],
+    "marker": [-20, -325],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Bloo_Radley",
-    "x1": [1000, 0],
-    "x2": [-7, -5],
+    "marker": [1000, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Toobus_Goobus",
-    "x1": [-9, -20],
-    "x2": [4, 7, 10, 13],
+    "marker": [-9, -20],
+    "mainStory": [4, 7, 10, 13],
     "x3": [99999]
   },
   {
     "npc": "Zenelith",
-    "x1": [-17, -8],
-    "x2": [1],
+    "marker": [-17, -8],
+    "mainStory": [1],
     "x3": [99999]
   },
   {
     "npc": "Wavey_Wayne",
-    "x1": [-6, 20],
-    "x2": [-7, -5],
+    "marker": [-6, 20],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Coral_Kid",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Musselini",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Forest_Soul",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Dune_Soul",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Root_Soul",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Frigid_Soul",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Squish_Soul",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Oozie_Soul",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Brezy_Soul",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Deeps_Soul",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Keymaster",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Pet_Dog",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Minehead",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "D._Coral",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Glimbo",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "Sushi_Station",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   },
   {
     "npc": "The_Button",
-    "x1": [0, 0],
-    "x2": [-7, -5],
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
+    "x3": [99999]
+  },
+  {
+    "npc": "Jelly",
+    "marker": [0, 0],
+    "mainStory": [-7, -5],
     "x3": [99999]
   }
 ]

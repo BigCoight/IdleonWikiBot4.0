@@ -430,5 +430,11 @@
     "scaling": {"func": "decay", "x1": 3, "x2": 100},
     "type": "%",
     "lvlUpText": "+{% Marble DR"
+  },
+  {
+    "effect": "+{% Jelly Bloodcells",
+    "scaling": {"func": "decay", "x1": 5, "x2": 100},
+    "type": "%",
+    "lvlUpText": "+{% Bloodcells"
   }
 ]

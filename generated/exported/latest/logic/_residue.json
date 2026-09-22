@@ -17,8 +17,51 @@
  "AFKcode.Pets": [
   "engine-behavior"
  ],
+ "AFKfoodsTimeRedux.AFKfoodsTimeRedux": [
+  "engine-behavior",
+  "post-increment",
+  "uncounted-loop"
+ ],
  "AFKgainrates.Fighting": [
   "index-search"
+ ],
+ "AFKgains.CATCHING": [
+  "engine-behavior",
+  "uncounted-loop"
+ ],
+ "AFKgains.CHOPPIN": [
+  "engine-behavior",
+  "uncounted-loop"
+ ],
+ "AFKgains.COOKING": [
+  "engine-behavior",
+  "uncounted-loop"
+ ],
+ "AFKgains.DIVINITY": [
+  "engine-behavior",
+  "index-search"
+ ],
+ "AFKgains.FIGHTING": [
+  "engine-behavior",
+  "uncounted-loop"
+ ],
+ "AFKgains.FISHING": [
+  "engine-behavior",
+  "uncounted-loop"
+ ],
+ "AFKgains.LABORATORY": [
+  "engine-behavior",
+  "index-search"
+ ],
+ "AFKgains.MINING": [
+  "engine-behavior",
+  "uncounted-loop"
+ ],
+ "AFKgains.Nothing": [
+  "engine-behavior"
+ ],
+ "AFKgains.Paying_Respect": [
+  "engine-behavior"
  ],
  "ActionBlock.AddDPSDummyDmg": [
   "engine-behavior"
@@ -58,6 +101,9 @@
   "post-increment",
   "uncounted-loop"
  ],
+ "ArbCode2Input.ArbCode2Input": [
+  "engine-behavior"
+ ],
  "ArbitraryCode.AddChatMessage": [
   "uncounted-loop"
  ],
@@ -82,6 +128,9 @@
  ],
  "AtomCollider.AtomsUnlocked": [
   "engine-behavior"
+ ],
+ "BinaryTXT.BinaryTXT": [
+  "engine-namespace"
  ],
  "Breeding.2ndMulti": [
   "engine-behavior"
@@ -114,6 +163,11 @@
  "Bubbastuff.TotalUpgTypesAvailable": [
   "engine-behavior"
  ],
+ "CastAttackofID1.CastAttackofID1": [
+  "engine-behavior",
+  "engine-namespace",
+  "uncounted-loop"
+ ],
  "CauldronStats.CauldronCosts": [
   "engine-behavior"
  ],
@@ -129,6 +183,10 @@
  "CauldronStats.VialBonus": [
   "engine-behavior"
  ],
+ "CommaNotation.CommaNotation": [
+  "post-increment",
+  "uncounted-loop"
+ ],
  "CookingR.CookingFireREQlv": [
   "post-increment",
   "uncounted-loop"
@@ -143,9 +201,17 @@
   "engine-behavior",
   "uncounted-loop"
  ],
+ "CreateDmgPixel.CreateDmgPixel": [
+  "engine-behavior",
+  "engine-namespace",
+  "index-search"
+ ],
  "DamageDealed.Max": [
   "engine-behavior",
   "index-search"
+ ],
+ "DealDmgToPlayer.DealDmgToPlayer": [
+  "engine-behavior"
  ],
  "Divinity.Bonus_MAJOR": [
   "engine-behavior"
@@ -201,6 +267,10 @@
  "DungeonStat.SPEED": [
   "engine-behavior"
  ],
+ "ExpMulti.ExpMulti": [
+  "engine-behavior",
+  "index-search"
+ ],
  "FarmingStuffs.BasketUpgQTY": [
   "engine-behavior"
  ],
@@ -228,6 +298,72 @@
  ],
  "GamingStatType.SproutValueTOTAL": [
   "engine-behavior"
+ ],
+ "GenerateMonsterDrops.GenerateMonsterDrops": [
+  "uncounted-loop"
+ ],
+ "GetBuffBonuses.GetBuffBonuses": [
+  "engine-behavior"
+ ],
+ "GetSetBonus.Bonus": [
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "GiveItem.GiveItem": [
+  "engine-behavior",
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginBotCenter": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginBotLeft": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginBotLowCenter": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginBotMidCenter": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginCenterLeft": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginCenterRight": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginCentered": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginCrops": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginLeftCenterBotCenter": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginLeftMidCenter": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginTopCentered": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.OriginTopCentered2": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.RepositionImgInst_BotCenter": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.RepositionImgInst_BotMidCenter": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.RepositionImgInst_BotRight": [
+  "engine-namespace"
+ ],
+ "GrowImgInstREAL.RepositionImgInst_Centered": [
+  "engine-namespace"
+ ],
+ "GuildSorting.GuildSorting": [
+  "engine-behavior",
+  "index-search"
  ],
  "Holes.Bravery_MaxDMG": [
   "engine-behavior"
@@ -277,6 +413,36 @@
  "Holes2.W_timePerMatch": [
   "engine-behavior"
  ],
+ "InputsTxtAndNUM.GuildGpREQ": [
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "InputsTxtAndNUM.GuildGpREQprev": [
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "IsPointInPolygon.IsPointInPolygon": [
+  "engine-namespace",
+  "uncounted-loop"
+ ],
+ "JellyOperation.FeverBonus": [
+  "engine-behavior"
+ ],
+ "JellyOperation.MainAtkDMG": [
+  "engine-behavior"
+ ],
+ "JellyOperation.ObstAdj": [
+  "engine-behavior"
+ ],
+ "JellyOperation.OrganelleSPD": [
+  "engine-behavior"
+ ],
+ "JellyOperation.UnitSumAtk": [
+  "engine-behavior"
+ ],
+ "JellyOperation.UnitSumAtkCD": [
+  "engine-behavior"
+ ],
  "Labb.BonusLineWidth": [
   "engine-behavior",
   "index-search"
@@ -293,6 +459,9 @@
  "Labb.ChipRepoJEWEL": [
   "engine-behavior"
  ],
+ "MainframeBonus.MainframeBonus": [
+  "engine-behavior"
+ ],
  "Minehead.Button_uHave": [
   "engine-behavior",
   "index-search"
@@ -301,6 +470,12 @@
   "engine-behavior"
  ],
  "Minehead.Glimbo_CanAfford": [
+  "engine-behavior"
+ ],
+ "MiningChance.MiningChance": [
+  "engine-behavior"
+ ],
+ "MovementBlocker.MovementBlocker": [
   "engine-behavior"
  ],
  "Ninja.ActionDisp": [
@@ -322,8 +497,14 @@
  "Ninja.coin": [
   "index-search"
  ],
+ "NotateNumber.Bits": [
+  "uncounted-loop"
+ ],
  "OfficeboxOrders.Change": [
   "post-increment",
+  "uncounted-loop"
+ ],
+ "Pathfinder.Pathfinder": [
   "uncounted-loop"
  ],
  "PetStuff.BasicAttackCDreq": [
@@ -380,6 +561,31 @@
  "PetStuff.Xoffset_PetDisplay": [
   "engine-behavior"
  ],
+ "PlayerAccTot.PlayerAccTot": [
+  "index-search"
+ ],
+ "PlayerHPmax.PlayerHPmax": [
+  "engine-behavior"
+ ],
+ "RNGitemdrop.EnhancerSoldRNG": [
+  "uncounted-loop"
+ ],
+ "RNGitemdrop.NPCshop": [
+  "uncounted-loop"
+ ],
+ "RNGitemdrop.Purple4": [
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "RNGitemdrop.RandomBlue": [
+  "uncounted-loop"
+ ],
+ "RNGitemdrop.RandomGreen": [
+  "uncounted-loop"
+ ],
+ "RNGitemdrop.RandomGrey": [
+  "uncounted-loop"
+ ],
  "RandomEvent.BossKilledNice": [
   "engine-behavior",
   "uncounted-loop"
@@ -390,6 +596,9 @@
  ],
  "Refinery.FuelCalc": [
   "engine-behavior"
+ ],
+ "RemoveQuestFromHelper.RemoveQuestFromHelper": [
+  "index-search"
  ],
  "ResearchStuff.SmallCogBonusTOTAL": [
   "index-search"
@@ -404,6 +613,12 @@
  ],
  "RiftStuff.gildedStampChance": [
   "engine-behavior"
+ ],
+ "RomanNumeralDisp.RomanNumeralDisp": [
+  "uncounted-loop"
+ ],
+ "RoyalG.ArmoryUpgCost": [
+  "index-search"
  ],
  "RoyalG.OutpostEXPrank": [
   "uncounted-loop"
@@ -456,10 +671,19 @@
  "Sailing.BuyCaptainCost": [
   "engine-behavior"
  ],
+ "SinTime.SinTime": [
+  "engine-behavior"
+ ],
  "SkillStats.AllSkillxpz": [
   "index-search"
  ],
  "SkillStats.CatchingEfficiency": [
+  "engine-behavior"
+ ],
+ "SkillStats.ChoppinEfficiency": [
+  "engine-behavior"
+ ],
+ "SkillStats.MiningEfficiency": [
   "engine-behavior"
  ],
  "Spelunk.AmberDropChance2nd": [
@@ -584,6 +808,12 @@
  "SushiStuff.KnowledgeBonusTOT": [
   "uncounted-loop"
  ],
+ "TalentCalc.TalentCalc": [
+  "engine-behavior",
+  "index-search",
+  "post-increment",
+  "uncounted-loop"
+ ],
  "TaskStuff.AvailableUnlocks": [
   "engine-behavior"
  ],
@@ -706,8 +936,32 @@
  "cauldronp2wbonuses.CauldronLvMAX": [
   "engine-behavior"
  ],
+ "cos.cos": [
+  "engine-behavior"
+ ],
  "createPolygon.MbsWireframe": [
   "engine-namespace",
+  "uncounted-loop"
+ ],
+ "givReward.arcade": [
+  "index-search"
+ ],
+ "keychainn.keychainn": [
+  "uncounted-loop"
+ ],
+ "linesofText.linesofText": [
+  "engine-namespace",
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "mapToList.keys": [
+  "engine-namespace",
+  "post-increment",
+  "uncounted-loop"
+ ],
+ "organizeCoinTXT.organizeCoinTXT": [
+  "index-search",
+  "post-increment",
   "uncounted-loop"
  ],
  "performETCaction.DisableAutoMove": [
@@ -723,6 +977,9 @@
  ],
  "skillstats2.LaboratoryEXPmulti_DispA": [
   "index-search"
+ ],
+ "skillstats2.TrappingEfficiency": [
+  "engine-behavior"
  ],
  "skillstats2.WorshipEfficiency": [
   "engine-behavior"

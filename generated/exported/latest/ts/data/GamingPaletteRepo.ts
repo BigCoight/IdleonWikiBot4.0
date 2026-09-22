@@ -17,7 +17,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 2100000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(1, <GamingPaletteModel>{
@@ -25,13 +25,13 @@ export const initGamingPaletteRepo = () => {
             "green": 200,
             "blue": 0,
             "name": new GameText("Mossy_Green"),
-            "bonusValue": 1,
-            "usesDecay": 0,
+            "bonusValue": 3,
+            "usesDecay": 1,
             "levelUpBase": 2000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 650000,
-            "x9": 9,
-            "bonus": new GameText("Nothing_yet...")
+            "filler": 9,
+            "bonus": new GameText("+{%_all_Cell_DMG_in_Jelly_Operator")
         }),
         new GamingPaletteBase(2, <GamingPaletteModel>{
             "red": 145,
@@ -43,7 +43,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 700,
             "levelUpExponent": 1.25,
             "unlockChanceBase": 110000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_New_Collectible_Chance_from_Jars_in_Cavern_11")
         }),
         new GamingPaletteBase(3, <GamingPaletteModel>{
@@ -56,7 +56,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 600,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 60000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_Palette_Luck")
         }),
         new GamingPaletteBase(4, <GamingPaletteModel>{
@@ -69,7 +69,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 2000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 600000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_Extra_Dust_for_Windwalkers")
         }),
         new GamingPaletteBase(5, <GamingPaletteModel>{
@@ -82,7 +82,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 1000000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_Artifact_Find_chance")
         }),
         new GamingPaletteBase(6, <GamingPaletteModel>{
@@ -95,7 +95,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 2500000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(7, <GamingPaletteModel>{
@@ -108,7 +108,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.2,
             "unlockChanceBase": 1100000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_extra_Bits_gained_from_all_Sprouts")
         }),
         new GamingPaletteBase(8, <GamingPaletteModel>{
@@ -121,7 +121,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 700,
             "levelUpExponent": 1.18,
             "unlockChanceBase": 100000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_Sprout_Growth_speed")
         }),
         new GamingPaletteBase(9, <GamingPaletteModel>{
@@ -134,7 +134,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 250,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 3500,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_higher_chance_for_a_Free_Log_Game")
         }),
         new GamingPaletteBase(10, <GamingPaletteModel>{
@@ -147,7 +147,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 50,
             "levelUpExponent": 1.25,
             "unlockChanceBase": 200,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_All_Skill_Efficiency")
         }),
         new GamingPaletteBase(11, <GamingPaletteModel>{
@@ -160,7 +160,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 30,
             "levelUpExponent": 1.15,
             "unlockChanceBase": 500,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_Sprout_Growth_speed")
         }),
         new GamingPaletteBase(12, <GamingPaletteModel>{
@@ -173,7 +173,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 120,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 6000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_Critters_when_collecting_from_Trapping_Drone")
         }),
         new GamingPaletteBase(13, <GamingPaletteModel>{
@@ -186,7 +186,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 600,
             "levelUpExponent": 1.32,
             "unlockChanceBase": 150000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_Total_Spelunking_POW")
         }),
         new GamingPaletteBase(14, <GamingPaletteModel>{
@@ -199,7 +199,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 800000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(15, <GamingPaletteModel>{
@@ -212,7 +212,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 900,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 400000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+#%_Gold_Ball_gain_from_Arcade")
         }),
         new GamingPaletteBase(16, <GamingPaletteModel>{
@@ -225,7 +225,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 500,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 35000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("Gold_Sprinkler_has_+#%_chance_to_not_use_up_charge")
         }),
         new GamingPaletteBase(17, <GamingPaletteModel>{
@@ -238,7 +238,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 40,
             "levelUpExponent": 1.23,
             "unlockChanceBase": 1,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_chance_for_Double_Snail_Mail")
         }),
         new GamingPaletteBase(18, <GamingPaletteModel>{
@@ -251,7 +251,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 30,
             "levelUpExponent": 1.15,
             "unlockChanceBase": 1,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_extra_Bits_gained_from_all_Sprouts")
         }),
         new GamingPaletteBase(19, <GamingPaletteModel>{
@@ -264,7 +264,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 40,
             "levelUpExponent": 1.25,
             "unlockChanceBase": 1,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+#%_chance_for_monsters_to_drop_double_Statues")
         }),
         new GamingPaletteBase(20, <GamingPaletteModel>{
@@ -277,7 +277,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 200,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 20000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_Sigil_EXP_gain")
         }),
         new GamingPaletteBase(21, <GamingPaletteModel>{
@@ -290,7 +290,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 2000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 500000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("Nothing_yet...")
         }),
         new GamingPaletteBase(22, <GamingPaletteModel>{
@@ -303,7 +303,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 900,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 300000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_extra_Bones_for_Deathbringers")
         }),
         new GamingPaletteBase(23, <GamingPaletteModel>{
@@ -316,7 +316,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 500,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 80000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+#%_higher_Exalted_Stamp_bonus")
         }),
         new GamingPaletteBase(24, <GamingPaletteModel>{
@@ -329,7 +329,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 175,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 15000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+#%_chance_for_monsters_to_drop_double_Gold_Food")
         }),
         new GamingPaletteBase(25, <GamingPaletteModel>{
@@ -342,7 +342,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 80,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 850,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_higher_Construction_Build_Rate")
         }),
         new GamingPaletteBase(26, <GamingPaletteModel>{
@@ -355,7 +355,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 100,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 1500,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_Mob_Damage_in_Breeding_fights")
         }),
         new GamingPaletteBase(27, <GamingPaletteModel>{
@@ -368,7 +368,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 140,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 10000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_Laboratory_EXP_gain")
         }),
         new GamingPaletteBase(28, <GamingPaletteModel>{
@@ -381,7 +381,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 2000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 420069,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+#%_higher_Prisma_Bubble_bonus")
         }),
         new GamingPaletteBase(29, <GamingPaletteModel>{
@@ -394,7 +394,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 1000000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_extra_Tachyons_for_Arcane_Cultists")
         }),
         new GamingPaletteBase(30, <GamingPaletteModel>{
@@ -407,7 +407,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 1500000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{_Max_Charm_LV_in_Sneaking")
         }),
         new GamingPaletteBase(31, <GamingPaletteModel>{
@@ -420,7 +420,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 2000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 750000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+#%_chance_for_a_Mega_Nut_from_Squirrel_worth_50x")
         }),
         new GamingPaletteBase(32, <GamingPaletteModel>{
@@ -433,7 +433,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 900,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 400000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+#%_Bonus_Ballot_multiplier")
         }),
         new GamingPaletteBase(33, <GamingPaletteModel>{
@@ -446,7 +446,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 1200000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("+{%_chance_to_get_an_extra_Ribbon_each_day")
         }),
         new GamingPaletteBase(34, <GamingPaletteModel>{
@@ -459,7 +459,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 900,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 300000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_total_Damage_for_all_players")
         }),
         new GamingPaletteBase(35, <GamingPaletteModel>{
@@ -472,7 +472,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.3,
             "unlockChanceBase": 900000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("{%_cheaper_Atom_costs_at_the_Atom_Collider")
         }),
         new GamingPaletteBase(36, <GamingPaletteModel>{
@@ -485,7 +485,7 @@ export const initGamingPaletteRepo = () => {
             "levelUpBase": 5000,
             "levelUpExponent": 1.35,
             "unlockChanceBase": 3500000,
-            "x9": 9,
+            "filler": 9,
             "bonus": new GameText("}x_extra_King_Tokens_per_hour")
         })    
 ]

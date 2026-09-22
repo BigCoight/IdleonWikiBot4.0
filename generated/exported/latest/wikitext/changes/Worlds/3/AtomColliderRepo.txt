@@ -1,0 +1,14 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Atom Collider}}
+{{patchnote/bold|Sulfur - Jelly Bloodcell Juicer|0}}
+{{patchnote|Growth factor| |500000|1}}
+{{patchnote|Base exponent| |1.5|1}}
+{{patchnote|Base cost| |1500000|1}}
+{{patchnote|Bonus per lv| |1|1}}
+{{patchnote|Desc| |Boosts your Jelly Operator Bloodcell gain by +{%! Can you guess whether this is a new multiplier? I'll give you a hint, it's always relevant...|1}}
+|}
+
+</div></div>

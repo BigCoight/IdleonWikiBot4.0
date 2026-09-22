@@ -268,17 +268,18 @@ if save.KillsLeft2Advance[250][0] <= 0
             + ArcadeBonus(59 = +{% Meritocracy Bonus)
             + 20 * Summoning("EventShopOwned", 23, 0)
             + SushiStuff("RoG_BonusQTY", 51, 0)
+            + JellyOperation("RoG_BonusQTY", 33, 0)
         ) / 100
     ) else 0
 ```
 
-**Uses:** `ArcadeBonus`, `Companions`, `Summoning`, `Summoning2`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `Companions`, `JellyOperation`, `Summoning`, `Summoning2`, `SushiStuff`, `Thingies`  
 **Reads:** `KillsLeft2Advance`  
 
 ### MeritocCanVote
 
 ```python
-if save.OptionsListAccount[472] == 1 then 1 else 0
+if save.OptionsListAccount[472 = Meritocracy vote available] == 1 then 1 else 0
 ```
 
 **Reads:** `OptionsListAccount`  
@@ -378,7 +379,7 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 9
     )
     * (
         1
-        + save.OptionsListAccount[264]
+        + save.OptionsListAccount[264 = Orion shiny feathers owned]
         * save.OptionsListAccount[260] / 100
     )
 ```
@@ -394,11 +395,12 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 9
 (
     save.OptionsListAccount[260] > 0 and randomFloat()
     * (
-        pow(1.1, save.OptionsListAccount[264])
+        pow(1.1, save.OptionsListAccount[264 = Orion shiny feathers owned])
         / max(1, Summoning("OwlFeatherRate", 0, 0) * t)
     ) < 0.000001
     and (
-        save.OptionsListAccount[264] = save.OptionsListAccount[264] + 1
+        save.OptionsListAccount[264 = Orion shiny feathers owned] = save.OptionsListAccount[264 = Orion shiny feathers owned]
+          + 1
     ), 0
 )
 ```
@@ -444,13 +446,14 @@ return max(
             1
             + 5 * Summoning("EventShopOwned", 54, 0)
             + 5 * Companions(87 = Rift Spooker)
+            + JellyOperation("RoG_BonusQTY", 13, 0)
         )
         - cache.DNSM.CookMastDN
     )
 )
 ```
 
-**Uses:** `Companions`, `Summoning`  
+**Uses:** `Companions`, `JellyOperation`, `Summoning`  
 **Reads:** `CookMaster`, `DNSM`  
 
 ### PtsLeftCook_Y
@@ -470,6 +473,7 @@ return max(
             1
             + 5 * Summoning("EventShopOwned", 54, 0)
             + 5 * Companions(87 = Rift Spooker)
+            + JellyOperation("RoG_BonusQTY", 5, 0)
         )
         + ResearchStuff(
             "Grid_Bonus", 190, 1
@@ -478,7 +482,7 @@ return max(
 )
 ```
 
-**Uses:** `Companions`, `ResearchStuff`, `Summoning`  
+**Uses:** `Companions`, `JellyOperation`, `ResearchStuff`, `Summoning`  
 **Reads:** `CookMaster`, `DNSM`  
 
 ### RankREQcook

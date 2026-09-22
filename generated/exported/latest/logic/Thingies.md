@@ -1,6 +1,6 @@
 # Thingies
 
-67 rules, rewritten from the game bundle.
+68 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -42,6 +42,7 @@
 - [GuaranteedCrystalMobs](#guaranteedcrystalmobs)
 - [hasClassTypeN](#hasclasstypen)
 - [Have_ban_i](#have_ban_i)
+- [Have_ban_j](#have_ban_j)
 - [Have_bon_f](#have_bon_f)
 - [HaveW6Trophy](#havew6trophy)
 - [HoopsUpgCost](#hoopsupgcost)
@@ -97,7 +98,7 @@ return cache.DNSM.StuffioDN
 ### Boss6HP
 
 ```python
-135000000000000 * pow(1.52, save.OptionsListAccount[369])
+135000000000000 * pow(1.52, save.OptionsListAccount[369 = Emperor kills])
 ```
 
 **Reads:** `OptionsListAccount`  
@@ -357,7 +358,7 @@ if cache.DNSM.EmperorBon is not set or t == -1:
     cache.DNSM.EmperorBon.push(0)
     cache.DNSM.EmperorBon.push(0)
     cache.DNSM.EmperorBon.push(0)
-    for r in range(floor(save.OptionsListAccount[369])):
+    for r in range(floor(save.OptionsListAccount[369 = Emperor kills])):
         cache.DNSM.Stuff6q = r - 48 * floor(r / 48)
         cache.DNSM.EmperorBon[floor(CustomLists.EmperorBon[2][floor(cache.DNSM.Stuff6q)])] += CustomLists.EmperorBon[1][floor(CustomLists.EmperorBon[2][floor(cache.DNSM.Stuff6q)])]
 return floor(
@@ -367,12 +368,13 @@ return floor(
         + (
             ArcaneType("ArcaneUpgBonus", 48, 0)
             + ArcadeBonus(51 = +{% Emperor Bonuses)
+            + JellyOperation("RoG_BonusQTY", 28, 0)
         ) / 100
     )
 )
 ```
 
-**Uses:** `ArcadeBonus`, `ArcaneType`, `push`  
+**Uses:** `ArcadeBonus`, `ArcaneType`, `JellyOperation`, `push`  
 **Reads:** `CustomLists`, `DNSM`, `OptionsListAccount`  
 
 ### EventTimeToNextFreeClaimio
@@ -565,6 +567,14 @@ return if cache.DNSM.Stuff6q == 1 then 1 else 0
 
 ```python
 if save.BundlesReceived.ban_i == 1 then 1 else 0
+```
+
+**Reads:** `BundlesReceived`  
+
+### Have_ban_j
+
+```python
+if save.BundlesReceived.ban_j == 1 then 1 else 0
 ```
 
 **Reads:** `BundlesReceived`  
@@ -904,14 +914,16 @@ if t < 24 then 0.03 * max(1, 2 - t % 2)
     * pow(0.15, save.Spelunk[14][floor(t)])
     * (1 + Ninja("NLbonuses", 17, 0) / 100)
     * (1 + Thingies("LegendPTS_bonus", 34, 0) / 100)
-    * (1 + Thingies("ZenithMarketBonus", 7, 0) / 100) else 0.25
+    * (1 + Thingies("ZenithMarketBonus", 7, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 53, 0) / 100) else 0.25
     * pow(0.3, save.Spelunk[14][floor(t)]) * pow(0.93, max(0, t - 24))
     * (1 + Ninja("NLbonuses", 17, 0) / 100)
     * (1 + Thingies("LegendPTS_bonus", 34, 0) / 100)
     * (1 + Thingies("ZenithMarketBonus", 7, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 53, 0) / 100)
 ```
 
-**Uses:** `Ninja`, `Thingies`  
+**Uses:** `JellyOperation`, `Ninja`, `Thingies`  
 **Reads:** `Spelunk`  
 
 ### SumStoneTrialz

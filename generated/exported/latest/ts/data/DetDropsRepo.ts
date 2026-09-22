@@ -1,7 +1,6 @@
 import { DropRouteEnum } from '../enum/dropRouteEnum';
 import { DetDropModel } from '../model/detDropModel';
 import { DetDropsModel } from '../model/detDropsModel';
-import { GameText } from '../model/gameText';
 
 export class DetDropsBase { constructor(public id: string, public data: DetDropsModel) { } }
 
@@ -5215,7 +5214,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 0
                 }
             ],
-            "displayName": new GameText("Coins")
+            "displayName": "Coins"
         }),
         new DetDropsBase("SmithingRecipes1", <DetDropsModel>{
             "item": "SmithingRecipes1",
@@ -5389,7 +5388,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 63
                 }
             ],
-            "displayName": new GameText("Beginner_Recipe")
+            "displayName": "Beginner Recipe"
         }),
         new DetDropsBase("EquipmentHats5", <DetDropsModel>{
             "item": "EquipmentHats5",
@@ -5449,7 +5448,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("White_Headband")
+            "displayName": "White Headband"
         }),
         new DetDropsBase("EquipmentPants10", <DetDropsModel>{
             "item": "EquipmentPants10",
@@ -5509,7 +5508,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Give_Up_On_Life|Pants")
+            "displayName": "Give Up On Life Pants"
         }),
         new DetDropsBase("StampB3", <DetDropsModel>{
             "item": "StampB3",
@@ -5569,7 +5568,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Anvil_Zoomer|Stamp")
+            "displayName": "Anvil Zoomer Stamp"
         }),
         new DetDropsBase("Quest24", <DetDropsModel>{
             "item": "Quest24",
@@ -6739,7 +6738,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 8
                 }
             ],
-            "displayName": new GameText("Cloudsound|Follower")
+            "displayName": "Cloudsound Follower"
         }),
         new DetDropsBase("ObolBronze0", <DetDropsModel>{
             "item": "ObolBronze0",
@@ -6799,7 +6798,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_STR_Obol")
+            "displayName": "Bronze STR Obol"
         }),
         new DetDropsBase("SuperDropTable1", <DetDropsModel>{
             "item": "SuperDropTable1",
@@ -7237,7 +7236,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Power_Statue")
+            "displayName": "Power Statue"
         }),
         new DetDropsBase("FoodPotOr2", <DetDropsModel>{
             "item": "FoodPotOr2",
@@ -7291,7 +7290,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 10
                 }
             ],
-            "displayName": new GameText("Average_Strength|Potion")
+            "displayName": "Average Strength Potion"
         }),
         new DetDropsBase("rtt0", <DetDropsModel>{
             "item": "rtt0",
@@ -7411,7 +7410,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bottled_Town|Teleport")
+            "displayName": "Bottled Town Teleport"
         }),
         new DetDropsBase("EquipmentShirts21", <DetDropsModel>{
             "item": "EquipmentShirts21",
@@ -7465,7 +7464,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Tattered_Cloth")
+            "displayName": "Tattered Cloth"
         }),
         new DetDropsBase("Quest21", <DetDropsModel>{
             "item": "Quest21",
@@ -7519,7 +7518,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Time_Thingy")
+            "displayName": "Time Thingy"
         }),
         new DetDropsBase("ObolBronze1", <DetDropsModel>{
             "item": "ObolBronze1",
@@ -7573,7 +7572,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_AGI_Obol")
+            "displayName": "Bronze AGI Obol"
         }),
         new DetDropsBase("EquipmentStatues5", <DetDropsModel>{
             "item": "EquipmentStatues5",
@@ -7657,7 +7656,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Health_Statue")
+            "displayName": "Health Statue"
         }),
         new DetDropsBase("StoneT2", <DetDropsModel>{
             "item": "StoneT2",
@@ -7753,7 +7752,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Tool_Upgrade|Stone_II")
+            "displayName": "Tool Upgrade Stone II"
         }),
         new DetDropsBase("ObolBronze2", <DetDropsModel>{
             "item": "ObolBronze2",
@@ -7825,7 +7824,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_WIS_Obol")
+            "displayName": "Bronze WIS Obol"
         }),
         new DetDropsBase("FoodPotRe1", <DetDropsModel>{
             "item": "FoodPotRe1",
@@ -7861,7 +7860,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 25
                 }
             ],
-            "displayName": new GameText("Small_Life|Potion")
+            "displayName": "Small Life Potion"
         }),
         new DetDropsBase("FoodPotMana1", <DetDropsModel>{
             "item": "FoodPotMana1",
@@ -7897,7 +7896,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 25
                 }
             ],
-            "displayName": new GameText("Small_Mana|Potion")
+            "displayName": "Small Mana Potion"
         }),
         new DetDropsBase("EquipmentStatues4", <DetDropsModel>{
             "item": "EquipmentStatues4",
@@ -7999,7 +7998,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Feasty_Statue")
+            "displayName": "Feasty Statue"
         }),
         new DetDropsBase("StoneA1", <DetDropsModel>{
             "item": "StoneA1",
@@ -8149,7 +8148,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_I")
+            "displayName": "Armor Upgrade Stone I"
         }),
         new DetDropsBase("StoneT1", <DetDropsModel>{
             "item": "StoneT1",
@@ -8371,7 +8370,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Tool_Upgrade|Stone_I")
+            "displayName": "Tool Upgrade Stone I"
         }),
         new DetDropsBase("StampB11", <DetDropsModel>{
             "item": "StampB11",
@@ -8515,7 +8514,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("High_IQ_Lumber|Stamp")
+            "displayName": "High IQ Lumber Stamp"
         }),
         new DetDropsBase("FoodPotGr1", <DetDropsModel>{
             "item": "FoodPotGr1",
@@ -8659,7 +8658,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 5
                 }
             ],
-            "displayName": new GameText("Small_Speed|Potion")
+            "displayName": "Small Speed Potion"
         }),
         new DetDropsBase("StampA13", <DetDropsModel>{
             "item": "StampA13",
@@ -8803,7 +8802,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Book_Stamp")
+            "displayName": "Book Stamp"
         }),
         new DetDropsBase("ObolBronze3", <DetDropsModel>{
             "item": "ObolBronze3",
@@ -8947,7 +8946,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_LUK_Obol")
+            "displayName": "Bronze LUK Obol"
         }),
         new DetDropsBase("Leaf1", <DetDropsModel>{
             "item": "Leaf1",
@@ -8995,7 +8994,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 5
                 }
             ],
-            "displayName": new GameText("Grass_Leaf")
+            "displayName": "Grass Leaf"
         }),
         new DetDropsBase("StoneW1", <DetDropsModel>{
             "item": "StoneW1",
@@ -9049,7 +9048,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Weapon_Upgrade|Stone_I")
+            "displayName": "Weapon Upgrade Stone I"
         }),
         new DetDropsBase("FoodPotOr1", <DetDropsModel>{
             "item": "FoodPotOr1",
@@ -9139,7 +9138,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Small_Strength|Potion")
+            "displayName": "Small Strength Potion"
         }),
         new DetDropsBase("StampB9", <DetDropsModel>{
             "item": "StampB9",
@@ -9187,7 +9186,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Smart_Dirt_Stamp")
+            "displayName": "Smart Dirt Stamp"
         }),
         new DetDropsBase("ObolSilver0", <DetDropsModel>{
             "item": "ObolSilver0",
@@ -9235,7 +9234,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Silver_STR_Obol")
+            "displayName": "Silver STR Obol"
         }),
         new DetDropsBase("Trophy2", <DetDropsModel>{
             "item": "Trophy2",
@@ -10729,7 +10728,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Lucky_Lad")
+            "displayName": "Lucky Lad"
         }),
         new DetDropsBase("SilverPen", <DetDropsModel>{
             "item": "SilverPen",
@@ -12223,7 +12222,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Silver_Pen")
+            "displayName": "Silver Pen"
         }),
         new DetDropsBase("TalentBook1", <DetDropsModel>{
             "item": "TalentBook1",
@@ -13039,7 +13038,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3615100
                 }
             ],
-            "displayName": new GameText("Special_Talent|Book")
+            "displayName": "Special Talent Book"
         }),
         new DetDropsBase("ResetFrag", <DetDropsModel>{
             "item": "ResetFrag",
@@ -14329,7 +14328,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Talent_Point|Reset_Fragment")
+            "displayName": "Talent Point Reset Fragment"
         }),
         new DetDropsBase("FoodG4", <DetDropsModel>{
             "item": "FoodG4",
@@ -14719,7 +14718,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Golden_Nomwich")
+            "displayName": "Golden Nomwich"
         }),
         new DetDropsBase("ObolSilverMoney", <DetDropsModel>{
             "item": "ObolSilverMoney",
@@ -15103,7 +15102,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Silver_Obol_of|Pocket_Change")
+            "displayName": "Silver Obol of Pocket Change"
         }),
         new DetDropsBase("ObolSilverDamage", <DetDropsModel>{
             "item": "ObolSilverDamage",
@@ -15487,7 +15486,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Silver_Obol_of|Little_Damage")
+            "displayName": "Silver Obol of Little Damage"
         }),
         new DetDropsBase("ObolBronzeEXP", <DetDropsModel>{
             "item": "ObolBronzeEXP",
@@ -15871,7 +15870,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_Obol_of|Experience")
+            "displayName": "Bronze Obol of Experience"
         }),
         new DetDropsBase("StoneZ1", <DetDropsModel>{
             "item": "StoneZ1",
@@ -16573,7 +16572,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mystery_Upgrade|Stone_I")
+            "displayName": "Mystery Upgrade Stone I"
         }),
         new DetDropsBase("EquipmentStatues2", <DetDropsModel>{
             "item": "EquipmentStatues2",
@@ -16639,7 +16638,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Speed_Statue")
+            "displayName": "Speed Statue"
         }),
         new DetDropsBase("EquipmentStatues14", <DetDropsModel>{
             "item": "EquipmentStatues14",
@@ -16663,7 +16662,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Beholder_Statue")
+            "displayName": "Beholder Statue"
         }),
         new DetDropsBase("EquipmentStatues3", <DetDropsModel>{
             "item": "EquipmentStatues3",
@@ -16687,7 +16686,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mining_Statue")
+            "displayName": "Mining Statue"
         }),
         new DetDropsBase("EquipmentStatues7", <DetDropsModel>{
             "item": "EquipmentStatues7",
@@ -16711,7 +16710,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Lumberbob_Statue")
+            "displayName": "Lumberbob Statue"
         }),
         new DetDropsBase("EquipmentStatues15", <DetDropsModel>{
             "item": "EquipmentStatues15",
@@ -16735,7 +16734,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bullseye_Statue")
+            "displayName": "Bullseye Statue"
         }),
         new DetDropsBase("EquipmentStatues8", <DetDropsModel>{
             "item": "EquipmentStatues8",
@@ -16747,7 +16746,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Thicc_Skin_Statue")
+            "displayName": "Thicc Skin Statue"
         }),
         new DetDropsBase("EquipmentStatues9", <DetDropsModel>{
             "item": "EquipmentStatues9",
@@ -16759,7 +16758,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Oceanman_Statue")
+            "displayName": "Oceanman Statue"
         }),
         new DetDropsBase("EquipmentStatues10", <DetDropsModel>{
             "item": "EquipmentStatues10",
@@ -16771,7 +16770,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Ol_Reliable|Statue")
+            "displayName": "Ol Reliable Statue"
         }),
         new DetDropsBase("InvBag7", <DetDropsModel>{
             "item": "InvBag7",
@@ -16819,7 +16818,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Inventory_Bag_G")
+            "displayName": "Inventory Bag G"
         }),
         new DetDropsBase("FoodHealth6", <DetDropsModel>{
             "item": "FoodHealth6",
@@ -16867,7 +16866,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 15
                 }
             ],
-            "displayName": new GameText("Kebab_Sticks")
+            "displayName": "Kebab Sticks"
         }),
         new DetDropsBase("FoodPotGr2", <DetDropsModel>{
             "item": "FoodPotGr2",
@@ -16915,7 +16914,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 25
                 }
             ],
-            "displayName": new GameText("Average_Speed|Potion")
+            "displayName": "Average Speed Potion"
         }),
         new DetDropsBase("StampB15", <DetDropsModel>{
             "item": "StampB15",
@@ -16963,7 +16962,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Drippy_Drop_Stamp")
+            "displayName": "Drippy Drop Stamp"
         }),
         new DetDropsBase("EquipmentStatues12", <DetDropsModel>{
             "item": "EquipmentStatues12",
@@ -17011,7 +17010,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Anvil_Statue")
+            "displayName": "Anvil Statue"
         }),
         new DetDropsBase("Quest32", <DetDropsModel>{
             "item": "Quest32",
@@ -17113,7 +17112,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Monster_Rating")
+            "displayName": "Monster Rating"
         }),
         new DetDropsBase("Quest23", <DetDropsModel>{
             "item": "Quest23",
@@ -17443,7 +17442,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Instablab|Follower")
+            "displayName": "Instablab Follower"
         }),
         new DetDropsBase("ObolSilver1", <DetDropsModel>{
             "item": "ObolSilver1",
@@ -17491,7 +17490,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Silver_AGI_Obol")
+            "displayName": "Silver AGI Obol"
         }),
         new DetDropsBase("SuperDropTable2", <DetDropsModel>{
             "item": "SuperDropTable2",
@@ -17857,7 +17856,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Storage_Chest_14")
+            "displayName": "Storage Chest 14"
         }),
         new DetDropsBase("StoneA2b", <DetDropsModel>{
             "item": "StoneA2b",
@@ -17917,7 +17916,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_B")
+            "displayName": "Armor Upgrade Stone B"
         }),
         new DetDropsBase("FoodHealth7", <DetDropsModel>{
             "item": "FoodHealth7",
@@ -17977,7 +17976,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 15
                 }
             ],
-            "displayName": new GameText("Meat_Pie")
+            "displayName": "Meat Pie"
         }),
         new DetDropsBase("StampB16", <DetDropsModel>{
             "item": "StampB16",
@@ -18037,7 +18036,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Droplots_Stamp")
+            "displayName": "Droplots Stamp"
         }),
         new DetDropsBase("EquipmentStatues11", <DetDropsModel>{
             "item": "EquipmentStatues11",
@@ -18097,7 +18096,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Exp_Book_Statue")
+            "displayName": "Exp Book Statue"
         }),
         new DetDropsBase("ObolSilver2", <DetDropsModel>{
             "item": "ObolSilver2",
@@ -18157,7 +18156,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Silver_WIS_Obol")
+            "displayName": "Silver WIS Obol"
         }),
         new DetDropsBase("MidnightCookie", <DetDropsModel>{
             "item": "MidnightCookie",
@@ -18241,7 +18240,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Midnight_Cookie")
+            "displayName": "Midnight Cookie"
         }),
         new DetDropsBase("StampA17", <DetDropsModel>{
             "item": "StampA17",
@@ -18301,7 +18300,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bullseye_Stamp")
+            "displayName": "Bullseye Stamp"
         }),
         new DetDropsBase("FoodPotRe3", <DetDropsModel>{
             "item": "FoodPotRe3",
@@ -18361,7 +18360,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 25
                 }
             ],
-            "displayName": new GameText("Decent_Life|Potion")
+            "displayName": "Decent Life Potion"
         }),
         new DetDropsBase("StampB24", <DetDropsModel>{
             "item": "StampB24",
@@ -18421,7 +18420,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Buzz_Buzz_Stamp")
+            "displayName": "Buzz Buzz Stamp"
         }),
         new DetDropsBase("EquipmentStatues13", <DetDropsModel>{
             "item": "EquipmentStatues13",
@@ -18481,7 +18480,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cauldron_Statue")
+            "displayName": "Cauldron Statue"
         }),
         new DetDropsBase("ObolSilver3", <DetDropsModel>{
             "item": "ObolSilver3",
@@ -18541,7 +18540,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Silver_LUK_Obol")
+            "displayName": "Silver LUK Obol"
         }),
         new DetDropsBase("StampB23", <DetDropsModel>{
             "item": "StampB23",
@@ -18661,7 +18660,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bugsack_Stamp")
+            "displayName": "Bugsack Stamp"
         }),
         new DetDropsBase("EquipmentHats27", <DetDropsModel>{
             "item": "EquipmentHats27",
@@ -18781,7 +18780,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Paper_Boat")
+            "displayName": "Paper Boat"
         }),
         new DetDropsBase("Leaf2", <DetDropsModel>{
             "item": "Leaf2",
@@ -18799,7 +18798,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 8
                 }
             ],
-            "displayName": new GameText("Twisty_Leaf")
+            "displayName": "Twisty Leaf"
         }),
         new DetDropsBase("StoneW2", <DetDropsModel>{
             "item": "StoneW2",
@@ -18835,7 +18834,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Weapon_Upgrade|Stone_II")
+            "displayName": "Weapon Upgrade Stone II"
         }),
         new DetDropsBase("StampB13", <DetDropsModel>{
             "item": "StampB13",
@@ -18853,7 +18852,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Alch_Go_Brrr|Stamp")
+            "displayName": "Alch Go Brrr Stamp"
         }),
         new DetDropsBase("StampA11", <DetDropsModel>{
             "item": "StampA11",
@@ -18883,7 +18882,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Agile_Stamp")
+            "displayName": "Agile Stamp"
         }),
         new DetDropsBase("StampB21", <DetDropsModel>{
             "item": "StampB21",
@@ -18913,7 +18912,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bag_o_Heads_Stamp")
+            "displayName": "Bag o Heads Stamp"
         }),
         new DetDropsBase("ExpBalloon1", <DetDropsModel>{
             "item": "ExpBalloon1",
@@ -18955,7 +18954,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Small_Experience|Balloon")
+            "displayName": "Small Experience Balloon"
         }),
         new DetDropsBase("PremiumGem", <DetDropsModel>{
             "item": "PremiumGem",
@@ -19165,7 +19164,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gem")
+            "displayName": "Gem"
         }),
         new DetDropsBase("Timecandy1", <DetDropsModel>{
             "item": "Timecandy1",
@@ -19225,7 +19224,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("1_HR_Time_Candy")
+            "displayName": "1 HR Time Candy"
         }),
         new DetDropsBase("Timecandy2", <DetDropsModel>{
             "item": "Timecandy2",
@@ -19279,7 +19278,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("2_HR_Time_Candy")
+            "displayName": "2 HR Time Candy"
         }),
         new DetDropsBase("Timecandy3", <DetDropsModel>{
             "item": "Timecandy3",
@@ -19321,7 +19320,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("4_HR_Time_Candy")
+            "displayName": "4 HR Time Candy"
         }),
         new DetDropsBase("Timecandy4", <DetDropsModel>{
             "item": "Timecandy4",
@@ -19369,7 +19368,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("12_HR_Time_Candy")
+            "displayName": "12 HR Time Candy"
         }),
         new DetDropsBase("Timecandy5", <DetDropsModel>{
             "item": "Timecandy5",
@@ -19411,7 +19410,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("24_HR_Time_Candy")
+            "displayName": "24 HR Time Candy"
         }),
         new DetDropsBase("Timecandy6", <DetDropsModel>{
             "item": "Timecandy6",
@@ -19453,7 +19452,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("72_HR_Time_Candy")
+            "displayName": "72 HR Time Candy"
         }),
         new DetDropsBase("FoodG3", <DetDropsModel>{
             "item": "FoodG3",
@@ -19765,7 +19764,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Golden_Meat_Pie")
+            "displayName": "Golden Meat Pie"
         }),
         new DetDropsBase("ObolGold3", <DetDropsModel>{
             "item": "ObolGold3",
@@ -20071,7 +20070,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gold_LUK_Obol")
+            "displayName": "Gold LUK Obol"
         }),
         new DetDropsBase("ObolSilverLuck", <DetDropsModel>{
             "item": "ObolSilverLuck",
@@ -20377,7 +20376,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Silver_Obol_of|Double_Sixes")
+            "displayName": "Silver Obol of Double Sixes"
         }),
         new DetDropsBase("ObolBronzeDef", <DetDropsModel>{
             "item": "ObolBronzeDef",
@@ -20683,7 +20682,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_Obol_of|Defence")
+            "displayName": "Bronze Obol of Defence"
         }),
         new DetDropsBase("StampB30", <DetDropsModel>{
             "item": "StampB30",
@@ -20731,7 +20730,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Stample_Stamp")
+            "displayName": "Stample Stamp"
         }),
         new DetDropsBase("PureWater", <DetDropsModel>{
             "item": "PureWater",
@@ -20899,7 +20898,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Distilled_Water")
+            "displayName": "Distilled Water"
         }),
         new DetDropsBase("StampB36", <DetDropsModel>{
             "item": "StampB36",
@@ -20947,7 +20946,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Banked_Pts_Stamp")
+            "displayName": "Banked Pts Stamp"
         }),
         new DetDropsBase("EquipmentStatues18", <DetDropsModel>{
             "item": "EquipmentStatues18",
@@ -21049,7 +21048,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("EhExPee_Statue")
+            "displayName": "EhExPee Statue"
         }),
         new DetDropsBase("FoodPotOr3", <DetDropsModel>{
             "item": "FoodPotOr3",
@@ -21097,7 +21096,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 25
                 }
             ],
-            "displayName": new GameText("Decent_Strength|Potion")
+            "displayName": "Decent Strength Potion"
         }),
         new DetDropsBase("Quest22", <DetDropsModel>{
             "item": "Quest22",
@@ -21937,7 +21936,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Corporatube_Sub")
+            "displayName": "Corporatube Sub"
         }),
         new DetDropsBase("ObolBronzeWorship", <DetDropsModel>{
             "item": "ObolBronzeWorship",
@@ -21985,7 +21984,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_Obol_of|Worship")
+            "displayName": "Bronze Obol of Worship"
         }),
         new DetDropsBase("SuperDropTable3", <DetDropsModel>{
             "item": "SuperDropTable3",
@@ -22249,7 +22248,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Multikill_Stamp")
+            "displayName": "Multikill Stamp"
         }),
         new DetDropsBase("StampA20", <DetDropsModel>{
             "item": "StampA20",
@@ -22309,7 +22308,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Violence_Stamp")
+            "displayName": "Violence Stamp"
         }),
         new DetDropsBase("FoodHealth10", <DetDropsModel>{
             "item": "FoodHealth10",
@@ -22375,7 +22374,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mountain_Bread")
+            "displayName": "Mountain Bread"
         }),
         new DetDropsBase("SmithingRecipes3", <DetDropsModel>{
             "item": "SmithingRecipes3",
@@ -22447,7 +22446,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 21
                 }
             ],
-            "displayName": new GameText("Apprentice_Recipe")
+            "displayName": "Apprentice Recipe"
         }),
         new DetDropsBase("ObolBronzeTrapping", <DetDropsModel>{
             "item": "ObolBronzeTrapping",
@@ -22507,7 +22506,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_Obol_of|Trapping")
+            "displayName": "Bronze Obol of Trapping"
         }),
         new DetDropsBase("StampB34", <DetDropsModel>{
             "item": "StampB34",
@@ -22579,7 +22578,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Flowin_Stamp")
+            "displayName": "Flowin Stamp"
         }),
         new DetDropsBase("StampA27", <DetDropsModel>{
             "item": "StampA27",
@@ -22651,7 +22650,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Blover_Stamp")
+            "displayName": "Blover Stamp"
         }),
         new DetDropsBase("FoodPotYe2", <DetDropsModel>{
             "item": "FoodPotYe2",
@@ -22723,7 +22722,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 25
                 }
             ],
-            "displayName": new GameText("Average_EXP|Potion")
+            "displayName": "Average EXP Potion"
         }),
         new DetDropsBase("ObolBronzeCons", <DetDropsModel>{
             "item": "ObolBronzeCons",
@@ -22795,7 +22794,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_Obol_of|Construction")
+            "displayName": "Bronze Obol of Construction"
         }),
         new DetDropsBase("Leaf3", <DetDropsModel>{
             "item": "Leaf3",
@@ -22819,7 +22818,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Arctic_Leaf")
+            "displayName": "Arctic Leaf"
         }),
         new DetDropsBase("StampB25", <DetDropsModel>{
             "item": "StampB25",
@@ -22843,7 +22842,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Hidey_Box_Stamp")
+            "displayName": "Hidey Box Stamp"
         }),
         new DetDropsBase("StampB27", <DetDropsModel>{
             "item": "StampB27",
@@ -22867,7 +22866,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Spikemouth_Stamp")
+            "displayName": "Spikemouth Stamp"
         }),
         new DetDropsBase("StampB31", <DetDropsModel>{
             "item": "StampB31",
@@ -23071,7 +23070,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Saw_Stamp")
+            "displayName": "Saw Stamp"
         }),
         new DetDropsBase("FoodG5", <DetDropsModel>{
             "item": "FoodG5",
@@ -23281,7 +23280,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Golden_Ham")
+            "displayName": "Golden Ham"
         }),
         new DetDropsBase("FoodG8", <DetDropsModel>{
             "item": "FoodG8",
@@ -23485,7 +23484,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Golden_Cheese")
+            "displayName": "Golden Cheese"
         }),
         new DetDropsBase("ObolBronzeKill", <DetDropsModel>{
             "item": "ObolBronzeKill",
@@ -23689,7 +23688,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_Obol_of|Multikill")
+            "displayName": "Bronze Obol of Multikill"
         }),
         new DetDropsBase("StoneZ2", <DetDropsModel>{
             "item": "StoneZ2",
@@ -24139,7 +24138,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mystery_Upgrade|Stone_II")
+            "displayName": "Mystery Upgrade Stone II"
         }),
         new DetDropsBase("EquipmentStatues20", <DetDropsModel>{
             "item": "EquipmentStatues20",
@@ -24199,7 +24198,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pecunia_Statue")
+            "displayName": "Pecunia Statue"
         }),
         new DetDropsBase("StampA31", <DetDropsModel>{
             "item": "StampA31",
@@ -24259,7 +24258,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Tripleshot_Stamp")
+            "displayName": "Tripleshot Stamp"
         }),
         new DetDropsBase("Weight7", <DetDropsModel>{
             "item": "Weight7",
@@ -24319,7 +24318,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Massless_Unit_for|Physics_Questions")
+            "displayName": "Massless Unit for Physics Questions"
         }),
         new DetDropsBase("SuperDropTable4", <DetDropsModel>{
             "item": "SuperDropTable4",
@@ -24625,7 +24624,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mutton_Statue")
+            "displayName": "Mutton Statue"
         }),
         new DetDropsBase("Line8", <DetDropsModel>{
             "item": "Line8",
@@ -24691,7 +24690,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Wiener_Links")
+            "displayName": "Wiener Links"
         }),
         new DetDropsBase("FoodPotMana4", <DetDropsModel>{
             "item": "FoodPotMana4",
@@ -24757,7 +24756,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Potent_Mana|Potion")
+            "displayName": "Potent Mana Potion"
         }),
         new DetDropsBase("EquipmentStatues22", <DetDropsModel>{
             "item": "EquipmentStatues22",
@@ -24817,7 +24816,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Egg_Statue")
+            "displayName": "Egg Statue"
         }),
         new DetDropsBase("StampA32", <DetDropsModel>{
             "item": "StampA32",
@@ -24877,7 +24876,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Blackheart_Stamp")
+            "displayName": "Blackheart Stamp"
         }),
         new DetDropsBase("Weight13", <DetDropsModel>{
             "item": "Weight13",
@@ -24937,7 +24936,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Crash_Box")
+            "displayName": "Crash Box"
         }),
         new DetDropsBase("Leaf4", <DetDropsModel>{
             "item": "Leaf4",
@@ -24961,7 +24960,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Galactic_Leaf")
+            "displayName": "Galactic Leaf"
         }),
         new DetDropsBase("Weight4", <DetDropsModel>{
             "item": "Weight4",
@@ -24985,7 +24984,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Dualhook_Prongs")
+            "displayName": "Dualhook Prongs"
         }),
         new DetDropsBase("Line13", <DetDropsModel>{
             "item": "Line13",
@@ -25039,7 +25038,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Its_a_Girl|Celebration")
+            "displayName": "Its a Girl Celebration"
         }),
         new DetDropsBase("FoodG7", <DetDropsModel>{
             "item": "FoodG7",
@@ -25291,7 +25290,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Golden_Ribs")
+            "displayName": "Golden Ribs"
         }),
         new DetDropsBase("EquipmentStatues23", <DetDropsModel>{
             "item": "EquipmentStatues23",
@@ -25357,7 +25356,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Battleaxe_Statue")
+            "displayName": "Battleaxe Statue"
         }),
         new DetDropsBase("StampA33", <DetDropsModel>{
             "item": "StampA33",
@@ -25423,7 +25422,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Maxo_Slappo_Stamp")
+            "displayName": "Maxo Slappo Stamp"
         }),
         new DetDropsBase("FoodG10", <DetDropsModel>{
             "item": "FoodG10",
@@ -25525,7 +25524,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Golden_Hampter|Gummy_Candy")
+            "displayName": "Golden Hampter Gummy Candy"
         }),
         new DetDropsBase("FoodPotYe5", <DetDropsModel>{
             "item": "FoodPotYe5",
@@ -25687,7 +25686,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 20
                 }
             ],
-            "displayName": new GameText("Quotient_EXP|Potion")
+            "displayName": "Quotient EXP Potion"
         }),
         new DetDropsBase("InvStorage24", <DetDropsModel>{
             "item": "InvStorage24",
@@ -25753,7 +25752,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Storage_Chest_24")
+            "displayName": "Storage Chest 24"
         }),
         new DetDropsBase("SuperDropTable5", <DetDropsModel>{
             "item": "SuperDropTable5",
@@ -25999,7 +25998,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Boat_Statue")
+            "displayName": "Boat Statue"
         }),
         new DetDropsBase("StampA35", <DetDropsModel>{
             "item": "StampA35",
@@ -26065,7 +26064,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Intellectostampo")
+            "displayName": "Intellectostampo"
         }),
         new DetDropsBase("FoodG9", <DetDropsModel>{
             "item": "FoodG9",
@@ -26347,7 +26346,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 15
                 }
             ],
-            "displayName": new GameText("Golden_Grilled|Cheese_Nomwich")
+            "displayName": "Golden Grilled Cheese Nomwich"
         }),
         new DetDropsBase("InvStorage25", <DetDropsModel>{
             "item": "InvStorage25",
@@ -26413,7 +26412,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Storage_Chest_25")
+            "displayName": "Storage Chest 25"
         }),
         new DetDropsBase("EquipmentStatues24", <DetDropsModel>{
             "item": "EquipmentStatues24",
@@ -26455,7 +26454,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Spiral_Statue")
+            "displayName": "Spiral Statue"
         }),
         new DetDropsBase("Weight9", <DetDropsModel>{
             "item": "Weight9",
@@ -26497,7 +26496,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Valve_Patented|Circle_Thingies")
+            "displayName": "Valve Patented Circle Thingies"
         }),
         new DetDropsBase("Leaf5", <DetDropsModel>{
             "item": "Leaf5",
@@ -26527,7 +26526,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Magma_Leaf")
+            "displayName": "Magma Leaf"
         }),
         new DetDropsBase("Line4", <DetDropsModel>{
             "item": "Line4",
@@ -26551,7 +26550,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Platinum_Twine")
+            "displayName": "Platinum Twine"
         }),
         new DetDropsBase("StoneZ3", <DetDropsModel>{
             "item": "StoneZ3",
@@ -26731,7 +26730,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mystery_Upgrade|Stone_III")
+            "displayName": "Mystery Upgrade Stone III"
         }),
         new DetDropsBase("FoodG12", <DetDropsModel>{
             "item": "FoodG12",
@@ -26833,7 +26832,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Golden_Dumpling")
+            "displayName": "Golden Dumpling"
         }),
         new DetDropsBase("StampB52", <DetDropsModel>{
             "item": "StampB52",
@@ -26893,7 +26892,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("White_Essence|Stamp")
+            "displayName": "White Essence Stamp"
         }),
         new DetDropsBase("EquipmentStatues26", <DetDropsModel>{
             "item": "EquipmentStatues26",
@@ -26953,7 +26952,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Compost_Statue")
+            "displayName": "Compost Statue"
         }),
         new DetDropsBase("StampB50", <DetDropsModel>{
             "item": "StampB50",
@@ -27013,7 +27012,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Jade_Mint|Stamp")
+            "displayName": "Jade Mint Stamp"
         }),
         new DetDropsBase("SuperDropTable6", <DetDropsModel>{
             "item": "SuperDropTable6",
@@ -27277,7 +27276,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Stealth_Statue")
+            "displayName": "Stealth Statue"
         }),
         new DetDropsBase("FoodG11", <DetDropsModel>{
             "item": "FoodG11",
@@ -27337,7 +27336,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 60
                 }
             ],
-            "displayName": new GameText("Golden_Nigiri")
+            "displayName": "Golden Nigiri"
         }),
         new DetDropsBase("StampB49", <DetDropsModel>{
             "item": "StampB49",
@@ -27391,7 +27390,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Sneaky_Peeky|Stamp")
+            "displayName": "Sneaky Peeky Stamp"
         }),
         new DetDropsBase("EquipmentStatues28", <DetDropsModel>{
             "item": "EquipmentStatues28",
@@ -27433,7 +27432,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Essence_Statue")
+            "displayName": "Essence Statue"
         }),
         new DetDropsBase("StampA42", <DetDropsModel>{
             "item": "StampA42",
@@ -27475,7 +27474,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Captalist_Stats|Stamp")
+            "displayName": "Captalist Stats Stamp"
         }),
         new DetDropsBase("StampB54", <DetDropsModel>{
             "item": "StampB54",
@@ -27523,7 +27522,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Dark_Triad|Essence_Stamp")
+            "displayName": "Dark Triad Essence Stamp"
         }),
         new DetDropsBase("Leaf6", <DetDropsModel>{
             "item": "Leaf6",
@@ -27553,7 +27552,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Spirit_Leaf")
+            "displayName": "Spirit Leaf"
         }),
         new DetDropsBase("StampC23", <DetDropsModel>{
             "item": "StampC23",
@@ -27763,7 +27762,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Atomic_Stamp")
+            "displayName": "Atomic Stamp"
         }),
         new DetDropsBase("StoneZ4", <DetDropsModel>{
             "item": "StoneZ4",
@@ -27973,7 +27972,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mystery_Upgrade|Stone_IV")
+            "displayName": "Mystery Upgrade Stone IV"
         }),
         new DetDropsBase("FoodG14", <DetDropsModel>{
             "item": "FoodG14",
@@ -28129,7 +28128,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Golden_Saltwater|Taffy")
+            "displayName": "Golden Saltwater Taffy"
         }),
         new DetDropsBase("EquipmentStatues31", <DetDropsModel>{
             "item": "EquipmentStatues31",
@@ -28285,7 +28284,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Spelunky|Statue")
+            "displayName": "Spelunky Statue"
         }),
         new DetDropsBase("SuperDropTable7", <DetDropsModel>{
             "item": "SuperDropTable7",
@@ -28597,7 +28596,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Reef_Coral|Statue")
+            "displayName": "Reef Coral Statue"
         }),
         new DetDropsBase("Trophy25", <DetDropsModel>{
             "item": "Trophy25",
@@ -28753,7 +28752,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Luckiest_Lad")
+            "displayName": "Luckiest Lad"
         }),
         new DetDropsBase("HoleGshape6", <DetDropsModel>{
             "item": "HoleGshape6",
@@ -28765,7 +28764,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Quartz_Prismagon")
+            "displayName": "Quartz Prismagon"
         }),
         new DetDropsBase("HoleGshape7", <DetDropsModel>{
             "item": "HoleGshape7",
@@ -28777,7 +28776,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Quartz_Cubigon")
+            "displayName": "Quartz Cubigon"
         }),
         new DetDropsBase("HoleGshape8", <DetDropsModel>{
             "item": "HoleGshape8",
@@ -28789,7 +28788,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Quartz_Pointagon")
+            "displayName": "Quartz Pointagon"
         }),
         new DetDropsBase("HoleGshape9", <DetDropsModel>{
             "item": "HoleGshape9",
@@ -28801,7 +28800,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Quartz_Octergon")
+            "displayName": "Quartz Octergon"
         }),
         new DetDropsBase("HoleGshape10", <DetDropsModel>{
             "item": "HoleGshape10",
@@ -28813,7 +28812,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Quartz_Nullagon")
+            "displayName": "Quartz Nullagon"
         }),
         new DetDropsBase("HoleGshape11", <DetDropsModel>{
             "item": "HoleGshape11",
@@ -28825,7 +28824,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Quartz_Brillagon")
+            "displayName": "Quartz Brillagon"
         }),
         new DetDropsBase("DungCredits1", <DetDropsModel>{
             "item": "DungCredits1",
@@ -28921,7 +28920,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Dungeon_Credits")
+            "displayName": "Dungeon Credits"
         }),
         new DetDropsBase("DungCredits2", <DetDropsModel>{
             "item": "DungCredits2",
@@ -28999,7 +28998,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Dungeon_Credits|Flurbo_Edition")
+            "displayName": "Dungeon Credits Flurbo Edition"
         }),
         new DetDropsBase("Sewers2", <DetDropsModel>{
             "item": "Sewers2",
@@ -29017,7 +29016,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Rats_Tail")
+            "displayName": "Rats Tail"
         }),
         new DetDropsBase("CardsZ27", <DetDropsModel>{
             "item": "CardsZ27",
@@ -29029,7 +29028,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Verminous Card"
         }),
         new DetDropsBase("CardsA14", <DetDropsModel>{
             "item": "CardsA14",
@@ -29041,7 +29040,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crystal Carrot Card"
         }),
         new DetDropsBase("StampC3", <DetDropsModel>{
             "item": "StampC3",
@@ -29089,7 +29088,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Crystallin")
+            "displayName": "Crystallin"
         }),
         new DetDropsBase("DropTable1", <DetDropsModel>{
             "item": "DropTable1",
@@ -29503,7 +29502,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crystal Crabal Card"
         }),
         new DetDropsBase("DropTable6", <DetDropsModel>{
             "item": "DropTable6",
@@ -29833,7 +29832,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crystal Cattle Card"
         }),
         new DetDropsBase("DropTable14", <DetDropsModel>{
             "item": "DropTable14",
@@ -30073,7 +30072,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crystal Custard Card"
         }),
         new DetDropsBase("DropTable19", <DetDropsModel>{
             "item": "DropTable19",
@@ -30295,7 +30294,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crystal Capybara Card"
         }),
         new DetDropsBase("DropTable25", <DetDropsModel>{
             "item": "DropTable25",
@@ -30505,7 +30504,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crystal Candalight Card"
         }),
         new DetDropsBase("DropTable29", <DetDropsModel>{
             "item": "DropTable29",
@@ -30751,7 +30750,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crystal Cuttlefish Card"
         }),
         new DetDropsBase("DropTable34", <DetDropsModel>{
             "item": "DropTable34",
@@ -30919,7 +30918,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Spore_Cap")
+            "displayName": "Spore Cap"
         }),
         new DetDropsBase("CardsA0", <DetDropsModel>{
             "item": "CardsA0",
@@ -30931,7 +30930,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("CardsA0")
+            "displayName": "Green Mushroom Card"
         }),
         new DetDropsBase("EquipmentShirts16", <DetDropsModel>{
             "item": "EquipmentShirts16",
@@ -30943,7 +30942,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Spore_Tee")
+            "displayName": "Spore Tee"
         }),
         new DetDropsBase("Cutter", <DetDropsModel>{
             "item": "Cutter",
@@ -30955,7 +30954,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bolt_Cutters")
+            "displayName": "Bolt Cutters"
         }),
         new DetDropsBase("Grasslands4", <DetDropsModel>{
             "item": "Grasslands4",
@@ -30967,7 +30966,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Red_Spore_Cap")
+            "displayName": "Red Spore Cap"
         }),
         new DetDropsBase("CardsA1", <DetDropsModel>{
             "item": "CardsA1",
@@ -30979,7 +30978,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("CardsA1")
+            "displayName": "Red Mushroom Card"
         }),
         new DetDropsBase("Quest15", <DetDropsModel>{
             "item": "Quest15",
@@ -30991,7 +30990,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Red_Frisbee")
+            "displayName": "Red Frisbee"
         }),
         new DetDropsBase("TreeInterior1b", <DetDropsModel>{
             "item": "TreeInterior1b",
@@ -31009,7 +31008,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Woodular_Circle")
+            "displayName": "Woodular Circle"
         }),
         new DetDropsBase("CardsA16", <DetDropsModel>{
             "item": "CardsA16",
@@ -31021,7 +31020,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Wood Mushroom Card"
         }),
         new DetDropsBase("DropTable3c", <DetDropsModel>{
             "item": "DropTable3c",
@@ -31147,7 +31146,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Frog_Leg")
+            "displayName": "Frog Leg"
         }),
         new DetDropsBase("CardsA2", <DetDropsModel>{
             "item": "CardsA2",
@@ -31159,7 +31158,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Frog Card"
         }),
         new DetDropsBase("Quest3", <DetDropsModel>{
             "item": "Quest3",
@@ -31171,7 +31170,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Ketchup_Bottle")
+            "displayName": "Ketchup Bottle"
         }),
         new DetDropsBase("Quest4", <DetDropsModel>{
             "item": "Quest4",
@@ -31183,7 +31182,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mustard_Bottle")
+            "displayName": "Mustard Bottle"
         }),
         new DetDropsBase("InvStorageF", <DetDropsModel>{
             "item": "InvStorageF",
@@ -31195,7 +31194,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Dank_Paypay_Chest")
+            "displayName": "Dank Paypay Chest"
         }),
         new DetDropsBase("EquipmentHats6", <DetDropsModel>{
             "item": "EquipmentHats6",
@@ -31207,7 +31206,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Green_Headband")
+            "displayName": "Green Headband"
         }),
         new DetDropsBase("Grasslands3", <DetDropsModel>{
             "item": "Grasslands3",
@@ -31219,7 +31218,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bean_Slices")
+            "displayName": "Bean Slices"
         }),
         new DetDropsBase("CardsA3", <DetDropsModel>{
             "item": "CardsA3",
@@ -31231,7 +31230,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Bored Bean Card"
         }),
         new DetDropsBase("StoneA2", <DetDropsModel>{
             "item": "StoneA2",
@@ -31255,7 +31254,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_II")
+            "displayName": "Armor Upgrade Stone II"
         }),
         new DetDropsBase("EquipmentHats25", <DetDropsModel>{
             "item": "EquipmentHats25",
@@ -31267,7 +31266,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bored_Beanie")
+            "displayName": "Bored Beanie"
         }),
         new DetDropsBase("Jungle1", <DetDropsModel>{
             "item": "Jungle1",
@@ -31285,7 +31284,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Slime_Sludge")
+            "displayName": "Slime Sludge"
         }),
         new DetDropsBase("CardsA4", <DetDropsModel>{
             "item": "CardsA4",
@@ -31297,7 +31296,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Slime Card"
         }),
         new DetDropsBase("OilBarrel2", <DetDropsModel>{
             "item": "OilBarrel2",
@@ -31309,7 +31308,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 10
                 }
             ],
-            "displayName": new GameText("Toxic_Sludge")
+            "displayName": "Toxic Sludge"
         }),
         new DetDropsBase("Jungle2", <DetDropsModel>{
             "item": "Jungle2",
@@ -31321,7 +31320,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Snake_Skin")
+            "displayName": "Snake Skin"
         }),
         new DetDropsBase("CardsA5", <DetDropsModel>{
             "item": "CardsA5",
@@ -31333,7 +31332,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Baby Boa Card"
         }),
         new DetDropsBase("FoodHealth2", <DetDropsModel>{
             "item": "FoodHealth2",
@@ -31345,7 +31344,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Cheezy_Pizza")
+            "displayName": "Cheezy Pizza"
         }),
         new DetDropsBase("Quest7", <DetDropsModel>{
             "item": "Quest7",
@@ -31357,7 +31356,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Strange_Rock")
+            "displayName": "Strange Rock"
         }),
         new DetDropsBase("StampA7", <DetDropsModel>{
             "item": "StampA7",
@@ -31369,7 +31368,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Longsword_Stamp")
+            "displayName": "Longsword Stamp"
         }),
         new DetDropsBase("InvBag100", <DetDropsModel>{
             "item": "InvBag100",
@@ -31381,7 +31380,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Snakeskinventory|Bag")
+            "displayName": "Snakeskinventory Bag"
         }),
         new DetDropsBase("Jungle3", <DetDropsModel>{
             "item": "Jungle3",
@@ -31393,7 +31392,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Carrot_Cube")
+            "displayName": "Carrot Cube"
         }),
         new DetDropsBase("CardsA6", <DetDropsModel>{
             "item": "CardsA6",
@@ -31405,7 +31404,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Carrotman Card"
         }),
         new DetDropsBase("EquipmentBows4", <DetDropsModel>{
             "item": "EquipmentBows4",
@@ -31417,7 +31416,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Carrot_Launcher")
+            "displayName": "Carrot Launcher"
         }),
         new DetDropsBase("Forest1", <DetDropsModel>{
             "item": "Forest1",
@@ -31429,7 +31428,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Glublin_Ear")
+            "displayName": "Glublin Ear"
         }),
         new DetDropsBase("CardsA7", <DetDropsModel>{
             "item": "CardsA7",
@@ -31441,7 +31440,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Glublin Card"
         }),
         new DetDropsBase("StoneHelm1", <DetDropsModel>{
             "item": "StoneHelm1",
@@ -31453,7 +31452,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Helmet_Upgrade|Stone_I")
+            "displayName": "Helmet Upgrade Stone I"
         }),
         new DetDropsBase("Forest2", <DetDropsModel>{
             "item": "Forest2",
@@ -31465,7 +31464,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Plank")
+            "displayName": "Plank"
         }),
         new DetDropsBase("CardsA8", <DetDropsModel>{
             "item": "CardsA8",
@@ -31477,7 +31476,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Wode Board Card"
         }),
         new DetDropsBase("Quest12", <DetDropsModel>{
             "item": "Quest12",
@@ -31489,7 +31488,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Wood_Board_Bone")
+            "displayName": "Wood Board Bone"
         }),
         new DetDropsBase("FoodHealth3", <DetDropsModel>{
             "item": "FoodHealth3",
@@ -31507,7 +31506,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Hot_Dog")
+            "displayName": "Hot Dog"
         }),
         new DetDropsBase("EquipmentShirts19", <DetDropsModel>{
             "item": "EquipmentShirts19",
@@ -31519,7 +31518,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Planktop")
+            "displayName": "Planktop"
         }),
         new DetDropsBase("Forest3", <DetDropsModel>{
             "item": "Forest3",
@@ -31531,7 +31530,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bullfrog_Horn")
+            "displayName": "Bullfrog Horn"
         }),
         new DetDropsBase("CardsA9", <DetDropsModel>{
             "item": "CardsA9",
@@ -31543,7 +31542,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Gigafrog Card"
         }),
         new DetDropsBase("StampA10", <DetDropsModel>{
             "item": "StampA10",
@@ -31555,7 +31554,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Battleaxe_Stamp")
+            "displayName": "Battleaxe Stamp"
         }),
         new DetDropsBase("FoodPotRe2", <DetDropsModel>{
             "item": "FoodPotRe2",
@@ -31567,7 +31566,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 5
                 }
             ],
-            "displayName": new GameText("Average_Life|Potion")
+            "displayName": "Average Life Potion"
         }),
         new DetDropsBase("StampA8", <DetDropsModel>{
             "item": "StampA8",
@@ -31579,7 +31578,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Kapow_Stamp")
+            "displayName": "Kapow Stamp"
         }),
         new DetDropsBase("ObolBronzePop", <DetDropsModel>{
             "item": "ObolBronzePop",
@@ -31591,7 +31590,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bronze_Obol_of|Pop")
+            "displayName": "Bronze Obol of Pop"
         }),
         new DetDropsBase("TreeInterior1", <DetDropsModel>{
             "item": "TreeInterior1",
@@ -31603,7 +31602,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Stick")
+            "displayName": "Stick"
         }),
         new DetDropsBase("CardsA12", <DetDropsModel>{
             "item": "CardsA12",
@@ -31615,7 +31614,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Walking Stick Card"
         }),
         new DetDropsBase("TreeInterior2", <DetDropsModel>{
             "item": "TreeInterior2",
@@ -31627,7 +31626,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Acorn")
+            "displayName": "Acorn"
         }),
         new DetDropsBase("CardsA13", <DetDropsModel>{
             "item": "CardsA13",
@@ -31639,7 +31638,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Nutto Card"
         }),
         new DetDropsBase("Sewers1", <DetDropsModel>{
             "item": "Sewers1",
@@ -31657,7 +31656,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 150
                 }
             ],
-            "displayName": new GameText("Corn_Kernels")
+            "displayName": "Corn Kernels"
         }),
         new DetDropsBase("CardsA10", <DetDropsModel>{
             "item": "CardsA10",
@@ -31669,7 +31668,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Poop Card"
         }),
         new DetDropsBase("Sewers1b", <DetDropsModel>{
             "item": "Sewers1b",
@@ -31687,7 +31686,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Golden_Plop")
+            "displayName": "Golden Plop"
         }),
         new DetDropsBase("DropTable3b", <DetDropsModel>{
             "item": "DropTable3b",
@@ -31717,7 +31716,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Rat Card"
         }),
         new DetDropsBase("Quest14", <DetDropsModel>{
             "item": "Quest14",
@@ -31729,7 +31728,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Employment|Statistics")
+            "displayName": "Employment Statistics"
         }),
         new DetDropsBase("Sewers3", <DetDropsModel>{
             "item": "Sewers3",
@@ -31741,7 +31740,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bonemeal")
+            "displayName": "Bonemeal"
         }),
         new DetDropsBase("CardsA15", <DetDropsModel>{
             "item": "CardsA15",
@@ -31753,7 +31752,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Boop Card"
         }),
         new DetDropsBase("CardsZ0", <DetDropsModel>{
             "item": "CardsZ0",
@@ -31765,7 +31764,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Baba Yaga Card"
         }),
         new DetDropsBase("BabaYagaETC", <DetDropsModel>{
             "item": "BabaYagaETC",
@@ -31777,7 +31776,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Baba_Yaga_Baby|Eggs")
+            "displayName": "Baba Yaga Baby Eggs"
         }),
         new DetDropsBase("Quest41", <DetDropsModel>{
             "item": "Quest41",
@@ -31789,7 +31788,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Flowies")
+            "displayName": "Flowies"
         }),
         new DetDropsBase("CardsZ1", <DetDropsModel>{
             "item": "CardsZ1",
@@ -31801,7 +31800,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dr Defecaus Card"
         }),
         new DetDropsBase("JobApplication", <DetDropsModel>{
             "item": "JobApplication",
@@ -31813,7 +31812,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Job_Application")
+            "displayName": "Job Application"
         }),
         new DetDropsBase("SmithingRecipes2", <DetDropsModel>{
             "item": "SmithingRecipes2",
@@ -31897,7 +31896,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 67
                 }
             ],
-            "displayName": new GameText("Novice_Recipe")
+            "displayName": "Novice Recipe"
         }),
         new DetDropsBase("EquipmentToolsHatchet2b", <DetDropsModel>{
             "item": "EquipmentToolsHatchet2b",
@@ -31909,7 +31908,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Stinky_Axe")
+            "displayName": "Stinky Axe"
         }),
         new DetDropsBase("EquipmentTools10", <DetDropsModel>{
             "item": "EquipmentTools10",
@@ -31921,7 +31920,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Poopy_Pickaxe")
+            "displayName": "Poopy Pickaxe"
         }),
         new DetDropsBase("CardsZ26", <DetDropsModel>{
             "item": "CardsZ26",
@@ -31933,7 +31932,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Glunko The Massive Card"
         }),
         new DetDropsBase("EquipmentPendant32", <DetDropsModel>{
             "item": "EquipmentPendant32",
@@ -31945,7 +31944,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Slimy_Necklace")
+            "displayName": "Slimy Necklace"
         }),
         new DetDropsBase("EquipmentShoes7", <DetDropsModel>{
             "item": "EquipmentShoes7",
@@ -31957,7 +31956,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Goo_Galoshes")
+            "displayName": "Goo Galoshes"
         }),
         new DetDropsBase("Crystal1", <DetDropsModel>{
             "item": "Crystal1",
@@ -31981,7 +31980,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Desert_Topaz")
+            "displayName": "Desert Topaz"
         }),
         new DetDropsBase("Meatloaf", <DetDropsModel>{
             "item": "Meatloaf",
@@ -32005,7 +32004,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 10
                 }
             ],
-            "displayName": new GameText("Magic_Meatloaf")
+            "displayName": "Magic Meatloaf"
         }),
         new DetDropsBase("CardsZ2", <DetDropsModel>{
             "item": "CardsZ2",
@@ -32017,7 +32016,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Amarok Card"
         }),
         new DetDropsBase("EquipmentHats39", <DetDropsModel>{
             "item": "EquipmentHats39",
@@ -32041,7 +32040,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Grandma_Disguise")
+            "displayName": "Grandma Disguise"
         }),
         new DetDropsBase("ObolAmarokA", <DetDropsModel>{
             "item": "ObolAmarokA",
@@ -32065,7 +32064,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Granite_Obol_of|Amarok's_Stare")
+            "displayName": "Granite Obol of Amarok's Stare"
         }),
         new DetDropsBase("Quest17", <DetDropsModel>{
             "item": "Quest17",
@@ -32089,7 +32088,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 6
                 }
             ],
-            "displayName": new GameText("Amarok_Slab")
+            "displayName": "Amarok Slab"
         }),
         new DetDropsBase("CardsZ4", <DetDropsModel>{
             "item": "CardsZ4",
@@ -32101,7 +32100,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Chaotic Amarok Card"
         }),
         new DetDropsBase("Quest29", <DetDropsModel>{
             "item": "Quest29",
@@ -32119,7 +32118,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Chaotic_Amarok|Slab")
+            "displayName": "Chaotic Amarok Slab"
         }),
         new DetDropsBase("CardsZ14", <DetDropsModel>{
             "item": "CardsZ14",
@@ -32131,7 +32130,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Radiant Amarok Card"
         }),
         new DetDropsBase("EquipmentCape3", <DetDropsModel>{
             "item": "EquipmentCape3",
@@ -32143,7 +32142,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Radiant_Amarok|Backstabber")
+            "displayName": "Radiant Amarok Backstabber"
         }),
         new DetDropsBase("DesertA1", <DetDropsModel>{
             "item": "DesertA1",
@@ -32155,7 +32154,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pocket_Sand")
+            "displayName": "Pocket Sand"
         }),
         new DetDropsBase("CardsB1", <DetDropsModel>{
             "item": "CardsB1",
@@ -32167,7 +32166,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sandy Pot Card"
         }),
         new DetDropsBase("EquipmentHats9", <DetDropsModel>{
             "item": "EquipmentHats9",
@@ -32179,7 +32178,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Yellow_Headband")
+            "displayName": "Yellow Headband"
         }),
         new DetDropsBase("DesertA1b", <DetDropsModel>{
             "item": "DesertA1b",
@@ -32191,7 +32190,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Glass_Shard")
+            "displayName": "Glass Shard"
         }),
         new DetDropsBase("DesertA2", <DetDropsModel>{
             "item": "DesertA2",
@@ -32203,7 +32202,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Megalodon_Tooth")
+            "displayName": "Megalodon Tooth"
         }),
         new DetDropsBase("GoldricP1", <DetDropsModel>{
             "item": "GoldricP1",
@@ -32215,7 +32214,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Casual_Confidante")
+            "displayName": "Casual Confidante"
         }),
         new DetDropsBase("CardsB2", <DetDropsModel>{
             "item": "CardsB2",
@@ -32227,7 +32226,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mimic Card"
         }),
         new DetDropsBase("InvBag101", <DetDropsModel>{
             "item": "InvBag101",
@@ -32239,7 +32238,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Totally_Normal|and_not_fake_Bag")
+            "displayName": "Totally Normal and not fake Bag"
         }),
         new DetDropsBase("DesertA3", <DetDropsModel>{
             "item": "DesertA3",
@@ -32251,7 +32250,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Crabby_Cakey")
+            "displayName": "Crabby Cakey"
         }),
         new DetDropsBase("CardsB3", <DetDropsModel>{
             "item": "CardsB3",
@@ -32263,7 +32262,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crabcake Card"
         }),
         new DetDropsBase("DesertA3b", <DetDropsModel>{
             "item": "DesertA3b",
@@ -32275,7 +32274,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Nuget_Cake")
+            "displayName": "Nuget Cake"
         }),
         new DetDropsBase("CardsB12", <DetDropsModel>{
             "item": "CardsB12",
@@ -32287,7 +32286,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dig Doug Card"
         }),
         new DetDropsBase("DesertB1", <DetDropsModel>{
             "item": "DesertB1",
@@ -32299,7 +32298,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Coconotnotto")
+            "displayName": "Coconotnotto"
         }),
         new DetDropsBase("GoldricP2", <DetDropsModel>{
             "item": "GoldricP2",
@@ -32311,7 +32310,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Triumphant_Treason")
+            "displayName": "Triumphant Treason"
         }),
         new DetDropsBase("CardsB4", <DetDropsModel>{
             "item": "CardsB4",
@@ -32323,7 +32322,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mafioso Card"
         }),
         new DetDropsBase("DesertB2", <DetDropsModel>{
             "item": "DesertB2",
@@ -32335,7 +32334,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Furled_Flag")
+            "displayName": "Furled Flag"
         }),
         new DetDropsBase("GoldricP3", <DetDropsModel>{
             "item": "GoldricP3",
@@ -32347,7 +32346,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Claiming_Cashe")
+            "displayName": "Claiming Cashe"
         }),
         new DetDropsBase("CardsB5", <DetDropsModel>{
             "item": "CardsB5",
@@ -32359,7 +32358,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sand Castle Card"
         }),
         new DetDropsBase("DesertB3", <DetDropsModel>{
             "item": "DesertB3",
@@ -32371,7 +32370,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pincer_Arm")
+            "displayName": "Pincer Arm"
         }),
         new DetDropsBase("CardsB6", <DetDropsModel>{
             "item": "CardsB6",
@@ -32383,7 +32382,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Pincermin Card"
         }),
         new DetDropsBase("SmithingRecipes4", <DetDropsModel>{
             "item": "SmithingRecipes4",
@@ -32413,7 +32412,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 55
                 }
             ],
-            "displayName": new GameText("Journeyman_Recipe")
+            "displayName": "Journeyman Recipe"
         }),
         new DetDropsBase("DesertB4", <DetDropsModel>{
             "item": "DesertB4",
@@ -32425,7 +32424,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Potato_Remains")
+            "displayName": "Potato Remains"
         }),
         new DetDropsBase("CardsB7", <DetDropsModel>{
             "item": "CardsB7",
@@ -32437,7 +32436,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mashed Potato Card"
         }),
         new DetDropsBase("DesertC1", <DetDropsModel>{
             "item": "DesertC1",
@@ -32449,7 +32448,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("High_Steaks")
+            "displayName": "High Steaks"
         }),
         new DetDropsBase("CardsB8", <DetDropsModel>{
             "item": "CardsB8",
@@ -32461,7 +32460,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Tyson Card"
         }),
         new DetDropsBase("DesertC2", <DetDropsModel>{
             "item": "DesertC2",
@@ -32473,7 +32472,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Wakka_Cherry")
+            "displayName": "Wakka Cherry"
         }),
         new DetDropsBase("DesertC2b", <DetDropsModel>{
             "item": "DesertC2b",
@@ -32485,7 +32484,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Ghost")
+            "displayName": "Ghost"
         }),
         new DetDropsBase("CardsB9", <DetDropsModel>{
             "item": "CardsB9",
@@ -32497,7 +32496,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Moonmoon Card"
         }),
         new DetDropsBase("Quest18", <DetDropsModel>{
             "item": "Quest18",
@@ -32509,7 +32508,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Loomi's_Room_Key")
+            "displayName": "Loomi's Room Key"
         }),
         new DetDropsBase("EquipmentHats14", <DetDropsModel>{
             "item": "EquipmentHats14",
@@ -32521,7 +32520,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Baseball_Hat")
+            "displayName": "Baseball Hat"
         }),
         new DetDropsBase("DesertC3", <DetDropsModel>{
             "item": "DesertC3",
@@ -32533,7 +32532,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Singlecle")
+            "displayName": "Singlecle"
         }),
         new DetDropsBase("CardsB10", <DetDropsModel>{
             "item": "CardsB10",
@@ -32545,7 +32544,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sand Giant Card"
         }),
         new DetDropsBase("DesertC4", <DetDropsModel>{
             "item": "DesertC4",
@@ -32557,7 +32556,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Shrapshell")
+            "displayName": "Shrapshell"
         }),
         new DetDropsBase("CardsB11", <DetDropsModel>{
             "item": "CardsB11",
@@ -32569,7 +32568,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Snelbie Card"
         }),
         new DetDropsBase("EquipmentPendant14", <DetDropsModel>{
             "item": "EquipmentPendant14",
@@ -32581,7 +32580,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Fuscismatia")
+            "displayName": "Fuscismatia"
         }),
         new DetDropsBase("Hgg", <DetDropsModel>{
             "item": "Hgg",
@@ -32593,7 +32592,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Minuteglass")
+            "displayName": "Minuteglass"
         }),
         new DetDropsBase("StoneA3b", <DetDropsModel>{
             "item": "StoneA3b",
@@ -32629,7 +32628,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_C")
+            "displayName": "Armor Upgrade Stone C"
         }),
         new DetDropsBase("CardsZ5", <DetDropsModel>{
             "item": "CardsZ5",
@@ -32641,7 +32640,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Biggie Hours Card"
         }),
         new DetDropsBase("DropTable13", <DetDropsModel>{
             "item": "DropTable13",
@@ -32695,7 +32694,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "King Doot Card"
         }),
         new DetDropsBase("Key2", <DetDropsModel>{
             "item": "Key2",
@@ -32725,7 +32724,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Efaunt's_Tomb_Key")
+            "displayName": "Efaunt's Tomb Key"
         }),
         new DetDropsBase("EquipmentPants19", <DetDropsModel>{
             "item": "EquipmentPants19",
@@ -32737,7 +32736,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Trimmed_Rune|Platelegs")
+            "displayName": "Trimmed Rune Platelegs"
         }),
         new DetDropsBase("Crystal2", <DetDropsModel>{
             "item": "Crystal2",
@@ -32761,7 +32760,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Glacier_Quartz")
+            "displayName": "Glacier Quartz"
         }),
         new DetDropsBase("CardsZ3", <DetDropsModel>{
             "item": "CardsZ3",
@@ -32779,7 +32778,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Efaunt Card"
         }),
         new DetDropsBase("ObolEfauntA", <DetDropsModel>{
             "item": "ObolEfauntA",
@@ -32803,7 +32802,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Skeletal_Obol_of|Efaunt's_Gaze")
+            "displayName": "Skeletal Obol of Efaunt's Gaze"
         }),
         new DetDropsBase("EquipmentHats2", <DetDropsModel>{
             "item": "EquipmentHats2",
@@ -32827,7 +32826,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Royal_Turban")
+            "displayName": "Royal Turban"
         }),
         new DetDropsBase("EfauntDrop1", <DetDropsModel>{
             "item": "EfauntDrop1",
@@ -32851,7 +32850,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 12
                 }
             ],
-            "displayName": new GameText("Ripped_Tunic")
+            "displayName": "Ripped Tunic"
         }),
         new DetDropsBase("CardsZ7", <DetDropsModel>{
             "item": "CardsZ7",
@@ -32863,7 +32862,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Chaotic Efaunt Card"
         }),
         new DetDropsBase("EfauntDrop2", <DetDropsModel>{
             "item": "EfauntDrop2",
@@ -32881,7 +32880,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 4
                 }
             ],
-            "displayName": new GameText("Ribbed_Tunic")
+            "displayName": "Ribbed Tunic"
         }),
         new DetDropsBase("CardsZ15", <DetDropsModel>{
             "item": "CardsZ15",
@@ -32893,7 +32892,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Gilded Efaunt Card"
         }),
         new DetDropsBase("EquipmentCape4", <DetDropsModel>{
             "item": "EquipmentCape4",
@@ -32905,7 +32904,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gilded_Efaunt|Dislodged_Tusks")
+            "displayName": "Gilded Efaunt Dislodged Tusks"
         }),
         new DetDropsBase("SnowA1", <DetDropsModel>{
             "item": "SnowA1",
@@ -32917,7 +32916,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Floof_Ploof")
+            "displayName": "Floof Ploof"
         }),
         new DetDropsBase("CardsE0", <DetDropsModel>{
             "item": "CardsE0",
@@ -32929,7 +32928,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sheepie Card"
         }),
         new DetDropsBase("EquipmentStatues16", <DetDropsModel>{
             "item": "EquipmentStatues16",
@@ -32947,7 +32946,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Box_Statue")
+            "displayName": "Box Statue"
         }),
         new DetDropsBase("StampB5", <DetDropsModel>{
             "item": "StampB5",
@@ -32959,7 +32958,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Twin_Ores_Stamp")
+            "displayName": "Twin Ores Stamp"
         }),
         new DetDropsBase("SnowA2", <DetDropsModel>{
             "item": "SnowA2",
@@ -32971,7 +32970,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Melty_Cube")
+            "displayName": "Melty Cube"
         }),
         new DetDropsBase("CardsE1", <DetDropsModel>{
             "item": "CardsE1",
@@ -32983,7 +32982,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Frost Flake Card"
         }),
         new DetDropsBase("StampB7", <DetDropsModel>{
             "item": "StampB7",
@@ -32995,7 +32994,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Duplogs_Stamp")
+            "displayName": "Duplogs Stamp"
         }),
         new DetDropsBase("SnowA2a", <DetDropsModel>{
             "item": "SnowA2a",
@@ -33013,7 +33012,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Yellow_Snowflake")
+            "displayName": "Yellow Snowflake"
         }),
         new DetDropsBase("SnowA3", <DetDropsModel>{
             "item": "SnowA3",
@@ -33025,7 +33024,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Moustache_Comb")
+            "displayName": "Moustache Comb"
         }),
         new DetDropsBase("CardsE2", <DetDropsModel>{
             "item": "CardsE2",
@@ -33037,7 +33036,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sir Stache Card"
         }),
         new DetDropsBase("FoodPotGr3", <DetDropsModel>{
             "item": "FoodPotGr3",
@@ -33049,7 +33048,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Decent_Speed|Potion")
+            "displayName": "Decent Speed Potion"
         }),
         new DetDropsBase("EquipmentStatues17", <DetDropsModel>{
             "item": "EquipmentStatues17",
@@ -33067,7 +33066,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Twosoul_Statue")
+            "displayName": "Twosoul Statue"
         }),
         new DetDropsBase("SnowA4", <DetDropsModel>{
             "item": "SnowA4",
@@ -33079,7 +33078,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Ram_Wool")
+            "displayName": "Ram Wool"
         }),
         new DetDropsBase("CardsE14", <DetDropsModel>{
             "item": "CardsE14",
@@ -33091,7 +33090,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dedotated Ram Card"
         }),
         new DetDropsBase("EquipmentRings23", <DetDropsModel>{
             "item": "EquipmentRings23",
@@ -33103,7 +33102,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Neutron_Ice_Ring")
+            "displayName": "Neutron Ice Ring"
         }),
         new DetDropsBase("EquipmentHats11", <DetDropsModel>{
             "item": "EquipmentHats11",
@@ -33115,7 +33114,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Grey_Beret")
+            "displayName": "Grey Beret"
         }),
         new DetDropsBase("SnowB1", <DetDropsModel>{
             "item": "SnowB1",
@@ -33127,7 +33126,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Sticky_Stick")
+            "displayName": "Sticky Stick"
         }),
         new DetDropsBase("CardsE3", <DetDropsModel>{
             "item": "CardsE3",
@@ -33139,7 +33138,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Bloque Card"
         }),
         new DetDropsBase("EquipmentStatues19", <DetDropsModel>{
             "item": "EquipmentStatues19",
@@ -33157,7 +33156,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Seesaw_Statue")
+            "displayName": "Seesaw Statue"
         }),
         new DetDropsBase("FoodPotMana3", <DetDropsModel>{
             "item": "FoodPotMana3",
@@ -33169,7 +33168,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Decent_Mana|Potion")
+            "displayName": "Decent Mana Potion"
         }),
         new DetDropsBase("SnowB2", <DetDropsModel>{
             "item": "SnowB2",
@@ -33181,7 +33180,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mamooth_Tusk")
+            "displayName": "Mamooth Tusk"
         }),
         new DetDropsBase("CardsE4", <DetDropsModel>{
             "item": "CardsE4",
@@ -33193,7 +33192,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mamooth Card"
         }),
         new DetDropsBase("SnowB2a", <DetDropsModel>{
             "item": "SnowB2a",
@@ -33205,7 +33204,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Ice_Age_3")
+            "displayName": "Ice Age 3"
         }),
         new DetDropsBase("InvBag110", <DetDropsModel>{
             "item": "InvBag110",
@@ -33217,7 +33216,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mamooth_Hide_Bag")
+            "displayName": "Mamooth Hide Bag"
         }),
         new DetDropsBase("Quest63", <DetDropsModel>{
             "item": "Quest63",
@@ -33241,7 +33240,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Shovel")
+            "displayName": "Shovel"
         }),
         new DetDropsBase("SnowB5", <DetDropsModel>{
             "item": "SnowB5",
@@ -33253,7 +33252,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Snow_Ball")
+            "displayName": "Snow Ball"
         }),
         new DetDropsBase("CardsE5", <DetDropsModel>{
             "item": "CardsE5",
@@ -33265,7 +33264,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Snowman Card"
         }),
         new DetDropsBase("StampB10", <DetDropsModel>{
             "item": "StampB10",
@@ -33277,7 +33276,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cool_Diggy_Tool|Stamp")
+            "displayName": "Cool Diggy Tool Stamp"
         }),
         new DetDropsBase("SnowB3", <DetDropsModel>{
             "item": "SnowB3",
@@ -33289,7 +33288,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pen")
+            "displayName": "Pen"
         }),
         new DetDropsBase("CardsE6", <DetDropsModel>{
             "item": "CardsE6",
@@ -33301,7 +33300,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Penguin Card"
         }),
         new DetDropsBase("SnowB4", <DetDropsModel>{
             "item": "SnowB4",
@@ -33313,7 +33312,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cracked_Glass")
+            "displayName": "Cracked Glass"
         }),
         new DetDropsBase("CardsE7", <DetDropsModel>{
             "item": "CardsE7",
@@ -33325,7 +33324,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Thermister Card"
         }),
         new DetDropsBase("StampB12", <DetDropsModel>{
             "item": "StampB12",
@@ -33337,7 +33336,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Swag_Swingy_Tool|Stamp")
+            "displayName": "Swag Swingy Tool Stamp"
         }),
         new DetDropsBase("SnowC1", <DetDropsModel>{
             "item": "SnowC1",
@@ -33349,7 +33348,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Sippy_Straw")
+            "displayName": "Sippy Straw"
         }),
         new DetDropsBase("CardsE8", <DetDropsModel>{
             "item": "CardsE8",
@@ -33361,7 +33360,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Quenchie Card"
         }),
         new DetDropsBase("SnowC2", <DetDropsModel>{
             "item": "SnowC2",
@@ -33373,7 +33372,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cryosnake_Skin")
+            "displayName": "Cryosnake Skin"
         }),
         new DetDropsBase("CardsE9", <DetDropsModel>{
             "item": "CardsE9",
@@ -33385,7 +33384,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Cryosnake Card"
         }),
         new DetDropsBase("SnowC3", <DetDropsModel>{
             "item": "SnowC3",
@@ -33397,7 +33396,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Audio_Cord")
+            "displayName": "Audio Cord"
         }),
         new DetDropsBase("CardsE10", <DetDropsModel>{
             "item": "CardsE10",
@@ -33409,7 +33408,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Bop Box Card"
         }),
         new DetDropsBase("FoodHealth9", <DetDropsModel>{
             "item": "FoodHealth9",
@@ -33421,7 +33420,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Yeti_Ham")
+            "displayName": "Yeti Ham"
         }),
         new DetDropsBase("SnowC4", <DetDropsModel>{
             "item": "SnowC4",
@@ -33433,7 +33432,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Contact_Lense")
+            "displayName": "Contact Lense"
         }),
         new DetDropsBase("CardsE11", <DetDropsModel>{
             "item": "CardsE11",
@@ -33445,7 +33444,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Neyeptune Card"
         }),
         new DetDropsBase("SnowC4a", <DetDropsModel>{
             "item": "SnowC4a",
@@ -33457,7 +33456,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Black_Lense")
+            "displayName": "Black Lense"
         }),
         new DetDropsBase("CardsE12", <DetDropsModel>{
             "item": "CardsE12",
@@ -33469,7 +33468,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Xylobone Card"
         }),
         new DetDropsBase("SnowC5", <DetDropsModel>{
             "item": "SnowC5",
@@ -33481,7 +33480,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Blood_Bone")
+            "displayName": "Blood Bone"
         }),
         new DetDropsBase("Quest78", <DetDropsModel>{
             "item": "Quest78",
@@ -33493,7 +33492,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Equinox_Mirror")
+            "displayName": "Equinox Mirror"
         }),
         new DetDropsBase("CardsE13", <DetDropsModel>{
             "item": "CardsE13",
@@ -33505,7 +33504,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Bloodbone Card"
         }),
         new DetDropsBase("CardsZ8", <DetDropsModel>{
             "item": "CardsZ8",
@@ -33517,7 +33516,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Chizoar Card"
         }),
         new DetDropsBase("ObolChizoarA", <DetDropsModel>{
             "item": "ObolChizoarA",
@@ -33541,7 +33540,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Frozen_Obol_of|Chizoar's_Rage")
+            "displayName": "Frozen Obol of Chizoar's Rage"
         }),
         new DetDropsBase("EquipmentPendant24", <DetDropsModel>{
             "item": "EquipmentPendant24",
@@ -33565,7 +33564,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chizoars_Blankie")
+            "displayName": "Chizoars Blankie"
         }),
         new DetDropsBase("Chiz0", <DetDropsModel>{
             "item": "Chiz0",
@@ -33589,7 +33588,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 7
                 }
             ],
-            "displayName": new GameText("Chizoar_Spike")
+            "displayName": "Chizoar Spike"
         }),
         new DetDropsBase("CardsZ9", <DetDropsModel>{
             "item": "CardsZ9",
@@ -33601,7 +33600,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Chaotic Chizoar Card"
         }),
         new DetDropsBase("Chiz1", <DetDropsModel>{
             "item": "Chiz1",
@@ -33619,7 +33618,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Chizoar_Stalagmite")
+            "displayName": "Chizoar Stalagmite"
         }),
         new DetDropsBase("CardsZ16", <DetDropsModel>{
             "item": "CardsZ16",
@@ -33631,7 +33630,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Blighted Chizoar Card"
         }),
         new DetDropsBase("EquipmentCape5", <DetDropsModel>{
             "item": "EquipmentCape5",
@@ -33643,7 +33642,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Blighted_Chizoar|Shard_Cape")
+            "displayName": "Blighted Chizoar Shard Cape"
         }),
         new DetDropsBase("CardsZ12", <DetDropsModel>{
             "item": "CardsZ12",
@@ -33655,7 +33654,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dilapidated Slush Card"
         }),
         new DetDropsBase("WorshipSkull8", <DetDropsModel>{
             "item": "WorshipSkull8",
@@ -33667,7 +33666,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Slush_Skull")
+            "displayName": "Slush Skull"
         }),
         new DetDropsBase("ObolSlush", <DetDropsModel>{
             "item": "ObolSlush",
@@ -33679,7 +33678,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Slushy_Obol_of|Much_Dilapidation")
+            "displayName": "Slushy Obol of Much Dilapidation"
         }),
         new DetDropsBase("Key3", <DetDropsModel>{
             "item": "Key3",
@@ -33709,7 +33708,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chizoar's_Cavern|Key")
+            "displayName": "Chizoar's Cavern Key"
         }),
         new DetDropsBase("CardsZ10", <DetDropsModel>{
             "item": "CardsZ10",
@@ -33721,7 +33720,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Massive Troll Card"
         }),
         new DetDropsBase("ObolTroll", <DetDropsModel>{
             "item": "ObolTroll",
@@ -33745,7 +33744,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Jagged_Obol_of|Massive_Trolling")
+            "displayName": "Jagged Obol of Massive Trolling"
         }),
         new DetDropsBase("TrollPart", <DetDropsModel>{
             "item": "TrollPart",
@@ -33769,7 +33768,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 4
                 }
             ],
-            "displayName": new GameText("Troll_Scales")
+            "displayName": "Troll Scales"
         }),
         new DetDropsBase("CardsZ11", <DetDropsModel>{
             "item": "CardsZ11",
@@ -33781,7 +33780,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Chaotic Troll Card"
         }),
         new DetDropsBase("CardsZ17", <DetDropsModel>{
             "item": "CardsZ17",
@@ -33793,7 +33792,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Blitzkrieg Troll Card"
         }),
         new DetDropsBase("EquipmentCape6", <DetDropsModel>{
             "item": "EquipmentCape6",
@@ -33805,7 +33804,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cascading_Scaled|Cape_of_Krieg")
+            "displayName": "Cascading Scaled Cape of Krieg"
         }),
         new DetDropsBase("CardsZ13", <DetDropsModel>{
             "item": "CardsZ13",
@@ -33817,7 +33816,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mutated Mush Card"
         }),
         new DetDropsBase("Key4", <DetDropsModel>{
             "item": "Key4",
@@ -33853,7 +33852,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Troll's_Enclave|Key")
+            "displayName": "Troll's Enclave Key"
         }),
         new DetDropsBase("PetEgg", <DetDropsModel>{
             "item": "PetEgg",
@@ -33865,7 +33864,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mob_Egg")
+            "displayName": "Mob Egg"
         }),
         new DetDropsBase("Ladle", <DetDropsModel>{
             "item": "Ladle",
@@ -33877,7 +33876,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Cooking_Ladle")
+            "displayName": "Cooking Ladle"
         }),
         new DetDropsBase("CardsZ24", <DetDropsModel>{
             "item": "CardsZ24",
@@ -33889,7 +33888,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Domeo Magmus Card"
         }),
         new DetDropsBase("SmithingRecipes5", <DetDropsModel>{
             "item": "SmithingRecipes5",
@@ -33979,7 +33978,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 22
                 }
             ],
-            "displayName": new GameText("Adept_Recipe")
+            "displayName": "Adept Recipe"
         }),
         new DetDropsBase("ObolLava", <DetDropsModel>{
             "item": "ObolLava",
@@ -33991,7 +33990,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Magma_Obol_of|Big_Time_Domeo")
+            "displayName": "Magma Obol of Big Time Domeo"
         }),
         new DetDropsBase("Key5", <DetDropsModel>{
             "item": "Key5",
@@ -34021,7 +34020,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Kruk's_Volcano|Key")
+            "displayName": "Kruk's Volcano Key"
         }),
         new DetDropsBase("FoodG13", <DetDropsModel>{
             "item": "FoodG13",
@@ -34039,7 +34038,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Golden_Cake")
+            "displayName": "Golden Cake"
         }),
         new DetDropsBase("CardsZ25", <DetDropsModel>{
             "item": "CardsZ25",
@@ -34051,7 +34050,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Demented Spiritlord Card"
         }),
         new DetDropsBase("SmithingRecipes6", <DetDropsModel>{
             "item": "SmithingRecipes6",
@@ -34141,7 +34140,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 24
                 }
             ],
-            "displayName": new GameText("Master_Recipe")
+            "displayName": "Master Recipe"
         }),
         new DetDropsBase("EquipmentKeychain29", <DetDropsModel>{
             "item": "EquipmentKeychain29",
@@ -34153,7 +34152,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Spiritlord_Horn|Chain")
+            "displayName": "Spiritlord Horn Chain"
         }),
         new DetDropsBase("GalaxyA1", <DetDropsModel>{
             "item": "GalaxyA1",
@@ -34165,7 +34164,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Purple_Mush_Cap")
+            "displayName": "Purple Mush Cap"
         }),
         new DetDropsBase("EquipmentShoes30", <DetDropsModel>{
             "item": "EquipmentShoes30",
@@ -34177,7 +34176,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cooking_Clogs")
+            "displayName": "Cooking Clogs"
         }),
         new DetDropsBase("CardsG1", <DetDropsModel>{
             "item": "CardsG1",
@@ -34189,7 +34188,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Purp Mushroom Card"
         }),
         new DetDropsBase("GalaxyA2", <DetDropsModel>{
             "item": "GalaxyA2",
@@ -34201,7 +34200,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("TV_Remote")
+            "displayName": "TV Remote"
         }),
         new DetDropsBase("GalaxyA2b", <DetDropsModel>{
             "item": "GalaxyA2b",
@@ -34219,7 +34218,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Lost_Batteries")
+            "displayName": "Lost Batteries"
         }),
         new DetDropsBase("Line12", <DetDropsModel>{
             "item": "Line12",
@@ -34231,7 +34230,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Its_a_Boy|Celebration")
+            "displayName": "Its a Boy Celebration"
         }),
         new DetDropsBase("InvStorage22", <DetDropsModel>{
             "item": "InvStorage22",
@@ -34243,7 +34242,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Storage_Chest_22")
+            "displayName": "Storage Chest 22"
         }),
         new DetDropsBase("CardsG2", <DetDropsModel>{
             "item": "CardsG2",
@@ -34255,7 +34254,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "TV Card"
         }),
         new DetDropsBase("GalaxyA3", <DetDropsModel>{
             "item": "GalaxyA3",
@@ -34267,7 +34266,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Half_Eaten_Donut")
+            "displayName": "Half Eaten Donut"
         }),
         new DetDropsBase("EquipmentShoes32", <DetDropsModel>{
             "item": "EquipmentShoes32",
@@ -34279,7 +34278,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Laboratory_Scrubs")
+            "displayName": "Laboratory Scrubs"
         }),
         new DetDropsBase("CardsG3", <DetDropsModel>{
             "item": "CardsG3",
@@ -34291,7 +34290,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Donut Card"
         }),
         new DetDropsBase("GalaxyA4", <DetDropsModel>{
             "item": "GalaxyA4",
@@ -34303,7 +34302,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Genie_Lamp")
+            "displayName": "Genie Lamp"
         }),
         new DetDropsBase("EquipmentRings24", <DetDropsModel>{
             "item": "EquipmentRings24",
@@ -34315,7 +34314,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Lab_Ring")
+            "displayName": "Lab Ring"
         }),
         new DetDropsBase("CardsG4", <DetDropsModel>{
             "item": "CardsG4",
@@ -34327,7 +34326,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Demon Genie Card"
         }),
         new DetDropsBase("GalaxyB1", <DetDropsModel>{
             "item": "GalaxyB1",
@@ -34339,7 +34338,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bottle_Cap")
+            "displayName": "Bottle Cap"
         }),
         new DetDropsBase("Weight3", <DetDropsModel>{
             "item": "Weight3",
@@ -34351,7 +34350,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Basic_Bobber")
+            "displayName": "Basic Bobber"
         }),
         new DetDropsBase("CardsG6", <DetDropsModel>{
             "item": "CardsG6",
@@ -34363,7 +34362,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Soda Can Card"
         }),
         new DetDropsBase("GalaxyB2", <DetDropsModel>{
             "item": "GalaxyB2",
@@ -34375,7 +34374,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Wurm_Tail")
+            "displayName": "Wurm Tail"
         }),
         new DetDropsBase("StampA29", <DetDropsModel>{
             "item": "StampA29",
@@ -34387,7 +34386,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gilded_Axe_Stamp")
+            "displayName": "Gilded Axe Stamp"
         }),
         new DetDropsBase("CardsG5", <DetDropsModel>{
             "item": "CardsG5",
@@ -34399,7 +34398,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Flying Worm Card"
         }),
         new DetDropsBase("GalaxyB3", <DetDropsModel>{
             "item": "GalaxyB3",
@@ -34411,7 +34410,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Tongue_Bone")
+            "displayName": "Tongue Bone"
         }),
         new DetDropsBase("InvStorageS", <DetDropsModel>{
             "item": "InvStorageS",
@@ -34423,7 +34422,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gelatinous_Chest")
+            "displayName": "Gelatinous Chest"
         }),
         new DetDropsBase("CardsG7", <DetDropsModel>{
             "item": "CardsG7",
@@ -34435,7 +34434,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Gelatinous Cuboid Card"
         }),
         new DetDropsBase("EquipmentHats13", <DetDropsModel>{
             "item": "EquipmentHats13",
@@ -34447,7 +34446,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Propeller_Cap")
+            "displayName": "Propeller Cap"
         }),
         new DetDropsBase("GalaxyB4", <DetDropsModel>{
             "item": "GalaxyB4",
@@ -34459,7 +34458,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Crumpled_Wrapper")
+            "displayName": "Crumpled Wrapper"
         }),
         new DetDropsBase("EquipmentRings25", <DetDropsModel>{
             "item": "EquipmentRings25",
@@ -34471,7 +34470,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chef_Ring")
+            "displayName": "Chef Ring"
         }),
         new DetDropsBase("CardsG8", <DetDropsModel>{
             "item": "CardsG8",
@@ -34483,7 +34482,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Choccie Card"
         }),
         new DetDropsBase("GalaxyB5", <DetDropsModel>{
             "item": "GalaxyB5",
@@ -34495,7 +34494,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Smol_Worm")
+            "displayName": "Smol Worm"
         }),
         new DetDropsBase("InvStorage23", <DetDropsModel>{
             "item": "InvStorage23",
@@ -34507,7 +34506,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Storage_Chest_23")
+            "displayName": "Storage Chest 23"
         }),
         new DetDropsBase("CardsG9", <DetDropsModel>{
             "item": "CardsG9",
@@ -34519,7 +34518,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Biggole Wurm Card"
         }),
         new DetDropsBase("GalaxyC1", <DetDropsModel>{
             "item": "GalaxyC1",
@@ -34531,7 +34530,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Empty_Oyster|Shell")
+            "displayName": "Empty Oyster Shell"
         }),
         new DetDropsBase("GalaxyC1b", <DetDropsModel>{
             "item": "GalaxyC1b",
@@ -34543,7 +34542,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pearler_Shell")
+            "displayName": "Pearler Shell"
         }),
         new DetDropsBase("CardsG10", <DetDropsModel>{
             "item": "CardsG10",
@@ -34555,7 +34554,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Clammie Card"
         }),
         new DetDropsBase("GalaxyC2", <DetDropsModel>{
             "item": "GalaxyC2",
@@ -34567,7 +34566,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Wriggly_Ball")
+            "displayName": "Wriggly Ball"
         }),
         new DetDropsBase("CardsG11", <DetDropsModel>{
             "item": "CardsG11",
@@ -34579,7 +34578,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Octodar Card"
         }),
         new DetDropsBase("GalaxyC3", <DetDropsModel>{
             "item": "GalaxyC3",
@@ -34591,7 +34590,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gel_Chunk")
+            "displayName": "Gel Chunk"
         }),
         new DetDropsBase("Line3", <DetDropsModel>{
             "item": "Line3",
@@ -34603,7 +34602,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gold_Twine")
+            "displayName": "Gold Twine"
         }),
         new DetDropsBase("CardsG12", <DetDropsModel>{
             "item": "CardsG12",
@@ -34615,7 +34614,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Flombeige Card"
         }),
         new DetDropsBase("GalaxyC4", <DetDropsModel>{
             "item": "GalaxyC4",
@@ -34627,7 +34626,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Condensed_Zap")
+            "displayName": "Condensed Zap"
         }),
         new DetDropsBase("CardsG13", <DetDropsModel>{
             "item": "CardsG13",
@@ -34639,7 +34638,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Stilted Seeker Card"
         }),
         new DetDropsBase("LavaA1", <DetDropsModel>{
             "item": "LavaA1",
@@ -34651,7 +34650,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Suggma_Ashes")
+            "displayName": "Suggma Ashes"
         }),
         new DetDropsBase("LavaA1b", <DetDropsModel>{
             "item": "LavaA1b",
@@ -34669,7 +34668,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Royal_Suggma_Urn")
+            "displayName": "Royal Suggma Urn"
         }),
         new DetDropsBase("CardsH1", <DetDropsModel>{
             "item": "CardsH1",
@@ -34681,7 +34680,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Suggma Card"
         }),
         new DetDropsBase("LavaA2", <DetDropsModel>{
             "item": "LavaA2",
@@ -34693,7 +34692,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Plated_Crumbs")
+            "displayName": "Plated Crumbs"
         }),
         new DetDropsBase("CardsH2", <DetDropsModel>{
             "item": "CardsH2",
@@ -34705,7 +34704,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Maccie Card"
         }),
         new DetDropsBase("StampC16", <DetDropsModel>{
             "item": "StampC16",
@@ -34717,7 +34716,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Talent_IV_Stamp")
+            "displayName": "Talent IV Stamp"
         }),
         new DetDropsBase("LavaA3", <DetDropsModel>{
             "item": "LavaA3",
@@ -34729,7 +34728,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Sundried_Glass")
+            "displayName": "Sundried Glass"
         }),
         new DetDropsBase("CardsH3", <DetDropsModel>{
             "item": "CardsH3",
@@ -34741,7 +34740,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mister Brightside Card"
         }),
         new DetDropsBase("LavaA4", <DetDropsModel>{
             "item": "LavaA4",
@@ -34753,7 +34752,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cheesy_Crumbs")
+            "displayName": "Cheesy Crumbs"
         }),
         new DetDropsBase("CardsH4", <DetDropsModel>{
             "item": "CardsH4",
@@ -34765,7 +34764,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Cheese Nub Card"
         }),
         new DetDropsBase("InvStorageC", <DetDropsModel>{
             "item": "InvStorageC",
@@ -34777,7 +34776,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cheesy_Chest")
+            "displayName": "Cheesy Chest"
         }),
         new DetDropsBase("LavaA5", <DetDropsModel>{
             "item": "LavaA5",
@@ -34789,7 +34788,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Stilt_Pole")
+            "displayName": "Stilt Pole"
         }),
         new DetDropsBase("LavaA5b", <DetDropsModel>{
             "item": "LavaA5b",
@@ -34801,7 +34800,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Hampter")
+            "displayName": "Hampter"
         }),
         new DetDropsBase("CardsH5", <DetDropsModel>{
             "item": "CardsH5",
@@ -34813,7 +34812,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Stiltmole Card"
         }),
         new DetDropsBase("LavaB1", <DetDropsModel>{
             "item": "LavaB1",
@@ -34825,7 +34824,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Meteorite")
+            "displayName": "Meteorite"
         }),
         new DetDropsBase("CardsH6", <DetDropsModel>{
             "item": "CardsH6",
@@ -34837,7 +34836,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Molti Card"
         }),
         new DetDropsBase("LavaB2", <DetDropsModel>{
             "item": "LavaB2",
@@ -34849,7 +34848,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Shattered_Skull")
+            "displayName": "Shattered Skull"
         }),
         new DetDropsBase("CardsH7", <DetDropsModel>{
             "item": "CardsH7",
@@ -34861,7 +34860,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Purgatory Stalker Card"
         }),
         new DetDropsBase("LavaB3", <DetDropsModel>{
             "item": "LavaB3",
@@ -34873,7 +34872,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Orange_Slice")
+            "displayName": "Orange Slice"
         }),
         new DetDropsBase("LavaB3b", <DetDropsModel>{
             "item": "LavaB3b",
@@ -34885,7 +34884,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("OJ_Juice")
+            "displayName": "OJ Juice"
         }),
         new DetDropsBase("CardsH8", <DetDropsModel>{
             "item": "CardsH8",
@@ -34897,7 +34896,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Citringe Card"
         }),
         new DetDropsBase("LavaB4", <DetDropsModel>{
             "item": "LavaB4",
@@ -34909,7 +34908,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Molten_Lamp")
+            "displayName": "Molten Lamp"
         }),
         new DetDropsBase("CardsH9", <DetDropsModel>{
             "item": "CardsH9",
@@ -34921,7 +34920,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Lampar Card"
         }),
         new DetDropsBase("EquipmentHats12", <DetDropsModel>{
             "item": "EquipmentHats12",
@@ -34933,7 +34932,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Traffic_Cone")
+            "displayName": "Traffic Cone"
         }),
         new DetDropsBase("LavaB5", <DetDropsModel>{
             "item": "LavaB5",
@@ -34945,7 +34944,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Spitfire")
+            "displayName": "Spitfire"
         }),
         new DetDropsBase("CardsH10", <DetDropsModel>{
             "item": "CardsH10",
@@ -34957,7 +34956,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Fire Spirit Card"
         }),
         new DetDropsBase("LavaB6", <DetDropsModel>{
             "item": "LavaB6",
@@ -34969,7 +34968,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Hard_Hat")
+            "displayName": "Hard Hat"
         }),
         new DetDropsBase("CardsH11", <DetDropsModel>{
             "item": "CardsH11",
@@ -34981,7 +34980,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Biggole Mole Card"
         }),
         new DetDropsBase("LavaC1", <DetDropsModel>{
             "item": "LavaC1",
@@ -34993,7 +34992,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Wormie_Slices")
+            "displayName": "Wormie Slices"
         }),
         new DetDropsBase("CardsH12", <DetDropsModel>{
             "item": "CardsH12",
@@ -35005,7 +35004,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crawler Card"
         }),
         new DetDropsBase("LavaC2", <DetDropsModel>{
             "item": "LavaC2",
@@ -35017,7 +35016,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mongo_Worm_Slices")
+            "displayName": "Mongo Worm Slices"
         }),
         new DetDropsBase("CardsH13", <DetDropsModel>{
             "item": "CardsH13",
@@ -35029,7 +35028,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Tremor Wurm Card"
         }),
         new DetDropsBase("StampA37", <DetDropsModel>{
             "item": "StampA37",
@@ -35041,7 +35040,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Dementia_Sword|Stamp")
+            "displayName": "Dementia Sword Stamp"
         }),
         new DetDropsBase("KrukPart", <DetDropsModel>{
             "item": "KrukPart",
@@ -35065,7 +35064,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Kruk_Tooth")
+            "displayName": "Kruk Tooth"
         }),
         new DetDropsBase("CardsZ18", <DetDropsModel>{
             "item": "CardsZ18",
@@ -35077,7 +35076,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Kattlekruk Card"
         }),
         new DetDropsBase("EquipmentPendant29", <DetDropsModel>{
             "item": "EquipmentPendant29",
@@ -35101,7 +35100,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Strung_Tooth|of_the_Divine")
+            "displayName": "Strung Tooth of the Divine"
         }),
         new DetDropsBase("ObolKruk", <DetDropsModel>{
             "item": "ObolKruk",
@@ -35125,7 +35124,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Molten_Obol_of|Dead_Divine")
+            "displayName": "Molten Obol of Dead Divine"
         }),
         new DetDropsBase("StoneA6", <DetDropsModel>{
             "item": "StoneA6",
@@ -35137,7 +35136,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_SK")
+            "displayName": "Armor Upgrade Stone SK"
         }),
         new DetDropsBase("KrukPart2", <DetDropsModel>{
             "item": "KrukPart2",
@@ -35155,7 +35154,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Kruk_Cavity_Tooth")
+            "displayName": "Kruk Cavity Tooth"
         }),
         new DetDropsBase("StoneT6", <DetDropsModel>{
             "item": "StoneT6",
@@ -35167,7 +35166,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Tool_Upgrade|Stone_SK")
+            "displayName": "Tool Upgrade Stone SK"
         }),
         new DetDropsBase("CardsZ19", <DetDropsModel>{
             "item": "CardsZ19",
@@ -35179,7 +35178,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Chaotic Kattlekruk Card"
         }),
         new DetDropsBase("StoneW7", <DetDropsModel>{
             "item": "StoneW7",
@@ -35191,7 +35190,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Weapon_Upgrade|Stone_SK")
+            "displayName": "Weapon Upgrade Stone SK"
         }),
         new DetDropsBase("StoneHelm7", <DetDropsModel>{
             "item": "StoneHelm7",
@@ -35203,7 +35202,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Helmet_Upgrade|Stone_SK")
+            "displayName": "Helmet Upgrade Stone SK"
         }),
         new DetDropsBase("CardsZ20", <DetDropsModel>{
             "item": "CardsZ20",
@@ -35215,7 +35214,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sacrilegious Kattlekruk Card"
         }),
         new DetDropsBase("EquipmentCape13", <DetDropsModel>{
             "item": "EquipmentCape13",
@@ -35227,7 +35226,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Eternal_Flames_of|The_Divine")
+            "displayName": "Eternal Flames of The Divine"
         }),
         new DetDropsBase("Quest74", <DetDropsModel>{
             "item": "Quest74",
@@ -35269,7 +35268,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Rift_Tear")
+            "displayName": "Rift Tear"
         }),
         new DetDropsBase("SpiA1", <DetDropsModel>{
             "item": "SpiA1",
@@ -35287,7 +35286,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Leafy_Droplet")
+            "displayName": "Leafy Droplet"
         }),
         new DetDropsBase("CardsI1", <DetDropsModel>{
             "item": "CardsI1",
@@ -35305,7 +35304,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sprout Spirit Card"
         }),
         new DetDropsBase("SpiA2", <DetDropsModel>{
             "item": "SpiA2",
@@ -35317,7 +35316,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Rice_Cake")
+            "displayName": "Rice Cake"
         }),
         new DetDropsBase("SpiA2b", <DetDropsModel>{
             "item": "SpiA2b",
@@ -35335,7 +35334,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Stacked_Rice_Cake")
+            "displayName": "Stacked Rice Cake"
         }),
         new DetDropsBase("CardsI2", <DetDropsModel>{
             "item": "CardsI2",
@@ -35347,7 +35346,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Ricecake Card"
         }),
         new DetDropsBase("SpiA3", <DetDropsModel>{
             "item": "SpiA3",
@@ -35359,7 +35358,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bamboo")
+            "displayName": "Bamboo"
         }),
         new DetDropsBase("CardsI3", <DetDropsModel>{
             "item": "CardsI3",
@@ -35371,7 +35370,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "River Spirit Card"
         }),
         new DetDropsBase("SpiA4", <DetDropsModel>{
             "item": "SpiA4",
@@ -35383,7 +35382,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Leafy_Horn")
+            "displayName": "Leafy Horn"
         }),
         new DetDropsBase("CardsI4", <DetDropsModel>{
             "item": "CardsI4",
@@ -35395,7 +35394,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Baby Troll Card"
         }),
         new DetDropsBase("SpiA5", <DetDropsModel>{
             "item": "SpiA5",
@@ -35407,7 +35406,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Wooden_Aortic|Mass")
+            "displayName": "Wooden Aortic Mass"
         }),
         new DetDropsBase("InvStorageD", <DetDropsModel>{
             "item": "InvStorageD",
@@ -35419,7 +35418,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Woodlin_Chest")
+            "displayName": "Woodlin Chest"
         }),
         new DetDropsBase("CardsI5", <DetDropsModel>{
             "item": "CardsI5",
@@ -35431,7 +35430,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Woodlin Spirit Card"
         }),
         new DetDropsBase("SpiB1", <DetDropsModel>{
             "item": "SpiB1",
@@ -35443,7 +35442,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Leafy_Branch")
+            "displayName": "Leafy Branch"
         }),
         new DetDropsBase("CardsI6", <DetDropsModel>{
             "item": "CardsI6",
@@ -35455,7 +35454,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Bamboo Spirit Card"
         }),
         new DetDropsBase("SpiB2", <DetDropsModel>{
             "item": "SpiB2",
@@ -35467,7 +35466,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Light_Lantern")
+            "displayName": "Light Lantern"
         }),
         new DetDropsBase("SpiB2b", <DetDropsModel>{
             "item": "SpiB2b",
@@ -35479,7 +35478,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Dark_Lantern")
+            "displayName": "Dark Lantern"
         }),
         new DetDropsBase("CardsI7", <DetDropsModel>{
             "item": "CardsI7",
@@ -35491,7 +35490,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Lantern Spirit Card"
         }),
         new DetDropsBase("SpiB3", <DetDropsModel>{
             "item": "SpiB3",
@@ -35503,7 +35502,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Troll_Flower")
+            "displayName": "Troll Flower"
         }),
         new DetDropsBase("CardsI8", <DetDropsModel>{
             "item": "CardsI8",
@@ -35515,7 +35514,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mama Troll Card"
         }),
         new DetDropsBase("SpiB4", <DetDropsModel>{
             "item": "SpiB4",
@@ -35527,7 +35526,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chopped_Leek")
+            "displayName": "Chopped Leek"
         }),
         new DetDropsBase("CardsI9", <DetDropsModel>{
             "item": "CardsI9",
@@ -35539,7 +35538,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Leek Spirit Card"
         }),
         new DetDropsBase("SpiC1", <DetDropsModel>{
             "item": "SpiC1",
@@ -35551,7 +35550,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Shattered_Ceramic")
+            "displayName": "Shattered Ceramic"
         }),
         new DetDropsBase("CardsI10", <DetDropsModel>{
             "item": "CardsI10",
@@ -35563,7 +35562,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Ceramic Spirit Card"
         }),
         new DetDropsBase("SpiC2", <DetDropsModel>{
             "item": "SpiC2",
@@ -35575,7 +35574,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Eviscerated_Chunk")
+            "displayName": "Eviscerated Chunk"
         }),
         new DetDropsBase("CardsI11", <DetDropsModel>{
             "item": "CardsI11",
@@ -35587,7 +35586,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Skydoggie Spirit Card"
         }),
         new DetDropsBase("Line9", <DetDropsModel>{
             "item": "Line9",
@@ -35599,7 +35598,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Zeus_Gon_Fishin")
+            "displayName": "Zeus Gon Fishin"
         }),
         new DetDropsBase("FoodPotGr4", <DetDropsModel>{
             "item": "FoodPotGr4",
@@ -35611,7 +35610,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Potent_Speed|Potion")
+            "displayName": "Potent Speed Potion"
         }),
         new DetDropsBase("FoodHealth17", <DetDropsModel>{
             "item": "FoodHealth17",
@@ -35623,7 +35622,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 5
                 }
             ],
-            "displayName": new GameText("Dumpling")
+            "displayName": "Dumpling"
         }),
         new DetDropsBase("SpiD1", <DetDropsModel>{
             "item": "SpiD1",
@@ -35635,7 +35634,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Royal_Yolk")
+            "displayName": "Royal Yolk"
         }),
         new DetDropsBase("CardsI12", <DetDropsModel>{
             "item": "CardsI12",
@@ -35647,7 +35646,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Royal Egg Card"
         }),
         new DetDropsBase("SpiD2", <DetDropsModel>{
             "item": "SpiD2",
@@ -35659,7 +35658,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Royal_Fabric")
+            "displayName": "Royal Fabric"
         }),
         new DetDropsBase("CardsI13", <DetDropsModel>{
             "item": "CardsI13",
@@ -35671,7 +35670,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Minichief Spirit Card"
         }),
         new DetDropsBase("SpiD3", <DetDropsModel>{
             "item": "SpiD3",
@@ -35695,7 +35694,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Royal_Headpiece")
+            "displayName": "Royal Headpiece"
         }),
         new DetDropsBase("CardsI14", <DetDropsModel>{
             "item": "CardsI14",
@@ -35707,7 +35706,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Samurai Guardian Card"
         }),
         new DetDropsBase("Line14", <DetDropsModel>{
             "item": "Line14",
@@ -35719,7 +35718,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Its_Alright|Celebration")
+            "displayName": "Its Alright Celebration"
         }),
         new DetDropsBase("Quest95", <DetDropsModel>{
             "item": "Quest95",
@@ -35731,7 +35730,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Winter_Candle")
+            "displayName": "Winter Candle"
         }),
         new DetDropsBase("EmpPart", <DetDropsModel>{
             "item": "EmpPart",
@@ -35755,7 +35754,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Emperor_Ribbon")
+            "displayName": "Emperor Ribbon"
         }),
         new DetDropsBase("CardsZ21", <DetDropsModel>{
             "item": "CardsZ21",
@@ -35779,7 +35778,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Emperor Card"
         }),
         new DetDropsBase("CardsZ22", <DetDropsModel>{
             "item": "CardsZ22",
@@ -35803,7 +35802,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Chaotic Emperor Card"
         }),
         new DetDropsBase("CardsZ23", <DetDropsModel>{
             "item": "CardsZ23",
@@ -35827,7 +35826,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sovereign Emperor Card"
         }),
         new DetDropsBase("EquipmentCape17", <DetDropsModel>{
             "item": "EquipmentCape17",
@@ -35851,7 +35850,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gilded_Emperor|Wings")
+            "displayName": "Gilded Emperor Wings"
         }),
         new DetDropsBase("ObolEmp", <DetDropsModel>{
             "item": "ObolEmp",
@@ -35875,7 +35874,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gilded_Obol_of|the_Emperor")
+            "displayName": "Gilded Obol of the Emperor"
         }),
         new DetDropsBase("CardsH15", <DetDropsModel>{
             "item": "CardsH15",
@@ -35887,7 +35886,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Gloomie Mushroom Card"
         }),
         new DetDropsBase("EquipmentStatues29", <DetDropsModel>{
             "item": "EquipmentStatues29",
@@ -35899,7 +35898,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Villager|Statue")
+            "displayName": "Villager Statue"
         }),
         new DetDropsBase("CardsH16", <DetDropsModel>{
             "item": "CardsH16",
@@ -35911,7 +35910,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Ancient Golem Card"
         }),
         new DetDropsBase("EquipmentStatues30", <DetDropsModel>{
             "item": "EquipmentStatues30",
@@ -35923,7 +35922,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Dragon_Warrior|Statue")
+            "displayName": "Dragon Warrior Statue"
         }),
         new DetDropsBase("StampC24", <DetDropsModel>{
             "item": "StampC24",
@@ -35935,7 +35934,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cavern_Resource|Stamp")
+            "displayName": "Cavern Resource Stamp"
         }),
         new DetDropsBase("Quest94", <DetDropsModel>{
             "item": "Quest94",
@@ -35947,7 +35946,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Temple_Torch")
+            "displayName": "Temple Torch"
         }),
         new DetDropsBase("StampC25", <DetDropsModel>{
             "item": "StampC25",
@@ -35959,7 +35958,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Study_Hall|Stamp")
+            "displayName": "Study Hall Stamp"
         }),
         new DetDropsBase("CardsH17", <DetDropsModel>{
             "item": "CardsH17",
@@ -35971,7 +35970,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Crystal Glunko Card"
         }),
         new DetDropsBase("HoleGshape0", <DetDropsModel>{
             "item": "HoleGshape0",
@@ -35983,7 +35982,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gooey_Triangle")
+            "displayName": "Gooey Triangle"
         }),
         new DetDropsBase("HoleGshape1", <DetDropsModel>{
             "item": "HoleGshape1",
@@ -35995,7 +35994,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gooey_Square")
+            "displayName": "Gooey Square"
         }),
         new DetDropsBase("HoleGshape2", <DetDropsModel>{
             "item": "HoleGshape2",
@@ -36007,7 +36006,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gooey_Pentagon")
+            "displayName": "Gooey Pentagon"
         }),
         new DetDropsBase("HoleGshape3", <DetDropsModel>{
             "item": "HoleGshape3",
@@ -36019,7 +36018,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gooey_Hexagon")
+            "displayName": "Gooey Hexagon"
         }),
         new DetDropsBase("HoleGshape4", <DetDropsModel>{
             "item": "HoleGshape4",
@@ -36031,7 +36030,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gooey_Heptagon")
+            "displayName": "Gooey Heptagon"
         }),
         new DetDropsBase("HoleGshape5", <DetDropsModel>{
             "item": "HoleGshape5",
@@ -36043,7 +36042,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gooey_Nonagon")
+            "displayName": "Gooey Nonagon"
         }),
         new DetDropsBase("DropTable39", <DetDropsModel>{
             "item": "DropTable39",
@@ -36067,7 +36066,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Equinox_Flesh")
+            "displayName": "Equinox Flesh"
         }),
         new DetDropsBase("CardsJ1", <DetDropsModel>{
             "item": "CardsJ1",
@@ -36079,7 +36078,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Equinox Broadbass Card"
         }),
         new DetDropsBase("SmithingRecipes7", <DetDropsModel>{
             "item": "SmithingRecipes7",
@@ -36205,7 +36204,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 0
                 }
             ],
-            "displayName": new GameText("Virtuoso_Recipe")
+            "displayName": "Virtuoso Recipe"
         }),
         new DetDropsBase("w7A2", <DetDropsModel>{
             "item": "w7A2",
@@ -36217,7 +36216,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Doodlefins")
+            "displayName": "Doodlefins"
         }),
         new DetDropsBase("CardsJ2", <DetDropsModel>{
             "item": "CardsJ2",
@@ -36229,7 +36228,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Doodlefish Card"
         }),
         new DetDropsBase("w7A3", <DetDropsModel>{
             "item": "w7A3",
@@ -36241,7 +36240,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Earl_Tail")
+            "displayName": "Earl Tail"
         }),
         new DetDropsBase("CardsJ3", <DetDropsModel>{
             "item": "CardsJ3",
@@ -36253,7 +36252,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Eamsy Earl Card"
         }),
         new DetDropsBase("w7A4", <DetDropsModel>{
             "item": "w7A4",
@@ -36265,7 +36264,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Cracked_Shell")
+            "displayName": "Cracked Shell"
         }),
         new DetDropsBase("CardsJ4", <DetDropsModel>{
             "item": "CardsJ4",
@@ -36277,7 +36276,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Shellslug Card"
         }),
         new DetDropsBase("Coral1", <DetDropsModel>{
             "item": "Coral1",
@@ -36289,7 +36288,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Vibrant_Coral")
+            "displayName": "Vibrant Coral"
         }),
         new DetDropsBase("w7A5", <DetDropsModel>{
             "item": "w7A5",
@@ -36301,7 +36300,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Scaled_Fragment")
+            "displayName": "Scaled Fragment"
         }),
         new DetDropsBase("CardsJ5", <DetDropsModel>{
             "item": "CardsJ5",
@@ -36313,7 +36312,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Balloonfish Card"
         }),
         new DetDropsBase("w7A6", <DetDropsModel>{
             "item": "w7A6",
@@ -36325,7 +36324,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Clammy_Chunk")
+            "displayName": "Clammy Chunk"
         }),
         new DetDropsBase("CardsJ6", <DetDropsModel>{
             "item": "CardsJ6",
@@ -36337,7 +36336,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Noble Clam Card"
         }),
         new DetDropsBase("ClamPearl0", <DetDropsModel>{
             "item": "ClamPearl0",
@@ -36349,7 +36348,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Clam_Pearl")
+            "displayName": "Clam Pearl"
         }),
         new DetDropsBase("w7A7", <DetDropsModel>{
             "item": "w7A7",
@@ -36361,7 +36360,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Plastic_Litter")
+            "displayName": "Plastic Litter"
         }),
         new DetDropsBase("CardsJ7", <DetDropsModel>{
             "item": "CardsJ7",
@@ -36373,7 +36372,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Litterfish Card"
         }),
         new DetDropsBase("Coral2", <DetDropsModel>{
             "item": "Coral2",
@@ -36385,7 +36384,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Glowing_Coral")
+            "displayName": "Glowing Coral"
         }),
         new DetDropsBase("w7A8", <DetDropsModel>{
             "item": "w7A8",
@@ -36397,7 +36396,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pufferflesh")
+            "displayName": "Pufferflesh"
         }),
         new DetDropsBase("CardsJ8", <DetDropsModel>{
             "item": "CardsJ8",
@@ -36409,7 +36408,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Pufferblob Card"
         }),
         new DetDropsBase("w7A9", <DetDropsModel>{
             "item": "w7A9",
@@ -36421,7 +36420,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Demonflesh")
+            "displayName": "Demonflesh"
         }),
         new DetDropsBase("CardsJ9", <DetDropsModel>{
             "item": "CardsJ9",
@@ -36433,7 +36432,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Demonblub Card"
         }),
         new DetDropsBase("w7A10", <DetDropsModel>{
             "item": "w7A10",
@@ -36445,7 +36444,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Fishfork")
+            "displayName": "Fishfork"
         }),
         new DetDropsBase("CardsJ10", <DetDropsModel>{
             "item": "CardsJ10",
@@ -36457,7 +36456,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Spearfish Card"
         }),
         new DetDropsBase("w7A11", <DetDropsModel>{
             "item": "w7A11",
@@ -36469,7 +36468,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Crabclaw")
+            "displayName": "Crabclaw"
         }),
         new DetDropsBase("CardsJ11", <DetDropsModel>{
             "item": "CardsJ11",
@@ -36481,7 +36480,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Coralcave Crab Card"
         }),
         new DetDropsBase("Coral3", <DetDropsModel>{
             "item": "Coral3",
@@ -36493,7 +36492,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Char_Coral")
+            "displayName": "Char Coral"
         }),
         new DetDropsBase("w7A12", <DetDropsModel>{
             "item": "w7A12",
@@ -36505,7 +36504,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Guardian_Mace")
+            "displayName": "Guardian Mace"
         }),
         new DetDropsBase("CardsJ12", <DetDropsModel>{
             "item": "CardsJ12",
@@ -36517,7 +36516,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Coralcave Guardian Card"
         }),
         new DetDropsBase("w7B1", <DetDropsModel>{
             "item": "w7B1",
@@ -36529,7 +36528,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Eye_of_Koi")
+            "displayName": "Eye of Koi"
         }),
         new DetDropsBase("w7B1b", <DetDropsModel>{
             "item": "w7B1b",
@@ -36541,7 +36540,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Immaculate_Eye")
+            "displayName": "Immaculate Eye"
         }),
         new DetDropsBase("CardsJ13", <DetDropsModel>{
             "item": "CardsJ13",
@@ -36553,7 +36552,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Trench Fish Card"
         }),
         new DetDropsBase("w7B2", <DetDropsModel>{
             "item": "w7B2",
@@ -36565,7 +36564,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bubble_N_Chains")
+            "displayName": "Bubble N Chains"
         }),
         new DetDropsBase("CardsJ14", <DetDropsModel>{
             "item": "CardsJ14",
@@ -36577,7 +36576,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Boomy Mine Card"
         }),
         new DetDropsBase("w7B3", <DetDropsModel>{
             "item": "w7B3",
@@ -36589,7 +36588,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pirate_Emblem_I")
+            "displayName": "Pirate Emblem I"
         }),
         new DetDropsBase("CardsJ15", <DetDropsModel>{
             "item": "CardsJ15",
@@ -36601,7 +36600,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Pirate Underling Card"
         }),
         new DetDropsBase("w7B4", <DetDropsModel>{
             "item": "w7B4",
@@ -36613,7 +36612,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Caviar")
+            "displayName": "Caviar"
         }),
         new DetDropsBase("CardsJ16", <DetDropsModel>{
             "item": "CardsJ16",
@@ -36625,7 +36624,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Eggroll Card"
         }),
         new DetDropsBase("Coral4", <DetDropsModel>{
             "item": "Coral4",
@@ -36637,7 +36636,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Neon_Coral")
+            "displayName": "Neon Coral"
         }),
         new DetDropsBase("w7B5", <DetDropsModel>{
             "item": "w7B5",
@@ -36649,7 +36648,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Jelly_Cube")
+            "displayName": "Jelly Cube"
         }),
         new DetDropsBase("CardsJ17", <DetDropsModel>{
             "item": "CardsJ17",
@@ -36661,7 +36660,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Jellofish Card"
         }),
         new DetDropsBase("w7B6", <DetDropsModel>{
             "item": "w7B6",
@@ -36673,7 +36672,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Tuft_of_Kelp")
+            "displayName": "Tuft of Kelp"
         }),
         new DetDropsBase("CardsJ18", <DetDropsModel>{
             "item": "CardsJ18",
@@ -36685,7 +36684,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Kelpfish Card"
         }),
         new DetDropsBase("w7B7", <DetDropsModel>{
             "item": "w7B7",
@@ -36697,7 +36696,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Mantacakes")
+            "displayName": "Mantacakes"
         }),
         new DetDropsBase("CardsJ19", <DetDropsModel>{
             "item": "CardsJ19",
@@ -36709,7 +36708,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mantaray Card"
         }),
         new DetDropsBase("w7B8", <DetDropsModel>{
             "item": "w7B8",
@@ -36721,7 +36720,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Glowfish_Tail")
+            "displayName": "Glowfish Tail"
         }),
         new DetDropsBase("CardsJ20", <DetDropsModel>{
             "item": "CardsJ20",
@@ -36733,7 +36732,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Glowfish Card"
         }),
         new DetDropsBase("w7B9", <DetDropsModel>{
             "item": "w7B9",
@@ -36745,7 +36744,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Ancient_Scales")
+            "displayName": "Ancient Scales"
         }),
         new DetDropsBase("CardsJ21", <DetDropsModel>{
             "item": "CardsJ21",
@@ -36757,7 +36756,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Ancientfish Card"
         }),
         new DetDropsBase("Coral5", <DetDropsModel>{
             "item": "Coral5",
@@ -36769,7 +36768,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Aegean_Coral")
+            "displayName": "Aegean Coral"
         }),
         new DetDropsBase("w7B10", <DetDropsModel>{
             "item": "w7B10",
@@ -36781,7 +36780,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Magmaspike")
+            "displayName": "Magmaspike"
         }),
         new DetDropsBase("CardsJ22", <DetDropsModel>{
             "item": "CardsJ22",
@@ -36793,7 +36792,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Magni Pufferfin Card"
         }),
         new DetDropsBase("w7B11", <DetDropsModel>{
             "item": "w7B11",
@@ -36805,7 +36804,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pirate_Mark_II")
+            "displayName": "Pirate Mark II"
         }),
         new DetDropsBase("w7B11b", <DetDropsModel>{
             "item": "w7B11b",
@@ -36817,7 +36816,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pirate_Anchor")
+            "displayName": "Pirate Anchor"
         }),
         new DetDropsBase("CardsJ23", <DetDropsModel>{
             "item": "CardsJ23",
@@ -36829,7 +36828,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Pirate Deckhand Card"
         }),
         new DetDropsBase("w7B12", <DetDropsModel>{
             "item": "w7B12",
@@ -36841,7 +36840,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pirate_Mark_III")
+            "displayName": "Pirate Mark III"
         }),
         new DetDropsBase("w7B12b", <DetDropsModel>{
             "item": "w7B12b",
@@ -36853,7 +36852,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pirate_Ship|Figurine")
+            "displayName": "Pirate Ship Figurine"
         }),
         new DetDropsBase("CardsJ24", <DetDropsModel>{
             "item": "CardsJ24",
@@ -36865,7 +36864,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dreadnaught Captain Card"
         }),
         new DetDropsBase("OakTree", <DetDropsModel>{
             "item": "OakTree",
@@ -36877,7 +36876,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 40
                 }
             ],
-            "displayName": new GameText("Oak_Logs")
+            "displayName": "Oak Logs"
         }),
         new DetDropsBase("Copper", <DetDropsModel>{
             "item": "Copper",
@@ -36889,7 +36888,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 30
                 }
             ],
-            "displayName": new GameText("Copper_Ore")
+            "displayName": "Copper Ore"
         }),
         new DetDropsBase("CopperBar", <DetDropsModel>{
             "item": "CopperBar",
@@ -36907,7 +36906,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Copper_Bar")
+            "displayName": "Copper Bar"
         }),
         new DetDropsBase("Key1", <DetDropsModel>{
             "item": "Key1",
@@ -36931,7 +36930,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Forest_Villa_Key")
+            "displayName": "Forest Villa Key"
         }),
         new DetDropsBase("EquipmentHats17", <DetDropsModel>{
             "item": "EquipmentHats17",
@@ -36943,7 +36942,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Copper_Helmet")
+            "displayName": "Copper Helmet"
         }),
         new DetDropsBase("Iron", <DetDropsModel>{
             "item": "Iron",
@@ -36955,7 +36954,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Iron_Ore")
+            "displayName": "Iron Ore"
         }),
         new DetDropsBase("JungleTree", <DetDropsModel>{
             "item": "JungleTree",
@@ -36967,7 +36966,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 15
                 }
             ],
-            "displayName": new GameText("Jungle_Logs")
+            "displayName": "Jungle Logs"
         }),
         new DetDropsBase("BirchTree", <DetDropsModel>{
             "item": "BirchTree",
@@ -36979,7 +36978,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 25
                 }
             ],
-            "displayName": new GameText("Bleach_Logs")
+            "displayName": "Bleach Logs"
         }),
         new DetDropsBase("FoodG1", <DetDropsModel>{
             "item": "FoodG1",
@@ -36997,7 +36996,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 320
                 }
             ],
-            "displayName": new GameText("Golden_Jam")
+            "displayName": "Golden Jam"
         }),
         new DetDropsBase("IronBar", <DetDropsModel>{
             "item": "IronBar",
@@ -37009,7 +37008,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 15
                 }
             ],
-            "displayName": new GameText("Iron_Bar")
+            "displayName": "Iron Bar"
         }),
         new DetDropsBase("Gold", <DetDropsModel>{
             "item": "Gold",
@@ -37027,7 +37026,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 75
                 }
             ],
-            "displayName": new GameText("Gold_Ore")
+            "displayName": "Gold Ore"
         }),
         new DetDropsBase("ToiletTree", <DetDropsModel>{
             "item": "ToiletTree",
@@ -37039,7 +37038,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Potty_Rolls")
+            "displayName": "Potty Rolls"
         }),
         new DetDropsBase("StumpTree", <DetDropsModel>{
             "item": "StumpTree",
@@ -37051,7 +37050,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Veiny_Logs")
+            "displayName": "Veiny Logs"
         }),
         new DetDropsBase("EquipmentShirts12", <DetDropsModel>{
             "item": "EquipmentShirts12",
@@ -37063,7 +37062,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Iron_Platebody")
+            "displayName": "Iron Platebody"
         }),
         new DetDropsBase("Fish1", <DetDropsModel>{
             "item": "Fish1",
@@ -37075,7 +37074,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Goldfish")
+            "displayName": "Goldfish"
         }),
         new DetDropsBase("Fish2", <DetDropsModel>{
             "item": "Fish2",
@@ -37087,7 +37086,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Hermit_Can")
+            "displayName": "Hermit Can"
         }),
         new DetDropsBase("Bug1", <DetDropsModel>{
             "item": "Bug1",
@@ -37099,7 +37098,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 65
                 }
             ],
-            "displayName": new GameText("Fly")
+            "displayName": "Fly"
         }),
         new DetDropsBase("GoldBar", <DetDropsModel>{
             "item": "GoldBar",
@@ -37117,7 +37116,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 60
                 }
             ],
-            "displayName": new GameText("Gold_Bar")
+            "displayName": "Gold Bar"
         }),
         new DetDropsBase("EquipmentHats18", <DetDropsModel>{
             "item": "EquipmentHats18",
@@ -37129,7 +37128,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Iron_Helmet")
+            "displayName": "Iron Helmet"
         }),
         new DetDropsBase("StoneW3", <DetDropsModel>{
             "item": "StoneW3",
@@ -37153,7 +37152,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Weapon_Upgrade|Stone_III")
+            "displayName": "Weapon Upgrade Stone III"
         }),
         new DetDropsBase("StoneA3", <DetDropsModel>{
             "item": "StoneA3",
@@ -37177,7 +37176,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_III")
+            "displayName": "Armor Upgrade Stone III"
         }),
         new DetDropsBase("Fish3", <DetDropsModel>{
             "item": "Fish3",
@@ -37189,7 +37188,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 100
                 }
             ],
-            "displayName": new GameText("Jellyfish")
+            "displayName": "Jellyfish"
         }),
         new DetDropsBase("Bug3", <DetDropsModel>{
             "item": "Bug3",
@@ -37201,7 +37200,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 125
                 }
             ],
-            "displayName": new GameText("Sentient_Cereal")
+            "displayName": "Sentient Cereal"
         }),
         new DetDropsBase("FoodG2", <DetDropsModel>{
             "item": "FoodG2",
@@ -37237,7 +37236,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 150
                 }
             ],
-            "displayName": new GameText("Golden_Kebabs")
+            "displayName": "Golden Kebabs"
         }),
         new DetDropsBase("Plat", <DetDropsModel>{
             "item": "Plat",
@@ -37249,7 +37248,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Platinum_Ore")
+            "displayName": "Platinum Ore"
         }),
         new DetDropsBase("PalmTree", <DetDropsModel>{
             "item": "PalmTree",
@@ -37261,7 +37260,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 100
                 }
             ],
-            "displayName": new GameText("Tropilogs")
+            "displayName": "Tropilogs"
         }),
         new DetDropsBase("PlatBar", <DetDropsModel>{
             "item": "PlatBar",
@@ -37285,7 +37284,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 20
                 }
             ],
-            "displayName": new GameText("Platinum_Bar")
+            "displayName": "Platinum Bar"
         }),
         new DetDropsBase("Dementia", <DetDropsModel>{
             "item": "Dementia",
@@ -37303,7 +37302,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 100
                 }
             ],
-            "displayName": new GameText("Dementia_Ore")
+            "displayName": "Dementia Ore"
         }),
         new DetDropsBase("Fish4", <DetDropsModel>{
             "item": "Fish4",
@@ -37315,7 +37314,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 150
                 }
             ],
-            "displayName": new GameText("Bloach")
+            "displayName": "Bloach"
         }),
         new DetDropsBase("Bug4", <DetDropsModel>{
             "item": "Bug4",
@@ -37327,7 +37326,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 169
                 }
             ],
-            "displayName": new GameText("Fruitfly")
+            "displayName": "Fruitfly"
         }),
         new DetDropsBase("EquipmentPants4", <DetDropsModel>{
             "item": "EquipmentPants4",
@@ -37339,7 +37338,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gold_Platelegs")
+            "displayName": "Gold Platelegs"
         }),
         new DetDropsBase("Soul1", <DetDropsModel>{
             "item": "Soul1",
@@ -37351,7 +37350,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 50
                 }
             ],
-            "displayName": new GameText("Forest_Soul")
+            "displayName": "Forest Soul"
         }),
         new DetDropsBase("Critter1", <DetDropsModel>{
             "item": "Critter1",
@@ -37363,7 +37362,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 65
                 }
             ],
-            "displayName": new GameText("Froge")
+            "displayName": "Froge"
         }),
         new DetDropsBase("EquipmentHats28", <DetDropsModel>{
             "item": "EquipmentHats28",
@@ -37375,7 +37374,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gold_Helmet")
+            "displayName": "Gold Helmet"
         }),
         new DetDropsBase("Critter2", <DetDropsModel>{
             "item": "Critter2",
@@ -37387,7 +37386,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 350
                 }
             ],
-            "displayName": new GameText("Crabbo")
+            "displayName": "Crabbo"
         }),
         new DetDropsBase("Bug5", <DetDropsModel>{
             "item": "Bug5",
@@ -37399,7 +37398,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 150
                 }
             ],
-            "displayName": new GameText("Mosquisnow")
+            "displayName": "Mosquisnow"
         }),
         new DetDropsBase("SaharanFoal", <DetDropsModel>{
             "item": "SaharanFoal",
@@ -37411,7 +37410,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 100
                 }
             ],
-            "displayName": new GameText("Tundra_Logs")
+            "displayName": "Tundra Logs"
         }),
         new DetDropsBase("DementiaBar", <DetDropsModel>{
             "item": "DementiaBar",
@@ -37423,7 +37422,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 80
                 }
             ],
-            "displayName": new GameText("Dementia_Bar")
+            "displayName": "Dementia Bar"
         }),
         new DetDropsBase("Soul2", <DetDropsModel>{
             "item": "Soul2",
@@ -37435,7 +37434,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 400
                 }
             ],
-            "displayName": new GameText("Dune_Soul")
+            "displayName": "Dune Soul"
         }),
         new DetDropsBase("Void", <DetDropsModel>{
             "item": "Void",
@@ -37447,7 +37446,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 120
                 }
             ],
-            "displayName": new GameText("Void_Ore")
+            "displayName": "Void Ore"
         }),
         new DetDropsBase("Bug6", <DetDropsModel>{
             "item": "Bug6",
@@ -37459,7 +37458,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 150
                 }
             ],
-            "displayName": new GameText("Flycicle")
+            "displayName": "Flycicle"
         }),
         new DetDropsBase("EquipmentPants5", <DetDropsModel>{
             "item": "EquipmentPants5",
@@ -37471,7 +37470,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Platinum_Shins")
+            "displayName": "Platinum Shins"
         }),
         new DetDropsBase("FoodG6", <DetDropsModel>{
             "item": "FoodG6",
@@ -37489,7 +37488,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 100
                 }
             ],
-            "displayName": new GameText("Golden_Bread")
+            "displayName": "Golden Bread"
         }),
         new DetDropsBase("StoneW4", <DetDropsModel>{
             "item": "StoneW4",
@@ -37507,7 +37506,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Weapon_Upgrade|Stone_IV")
+            "displayName": "Weapon Upgrade Stone IV"
         }),
         new DetDropsBase("StoneA4", <DetDropsModel>{
             "item": "StoneA4",
@@ -37525,7 +37524,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_IV")
+            "displayName": "Armor Upgrade Stone IV"
         }),
         new DetDropsBase("Soul3", <DetDropsModel>{
             "item": "Soul3",
@@ -37537,7 +37536,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 250
                 }
             ],
-            "displayName": new GameText("Rooted_Soul")
+            "displayName": "Rooted Soul"
         }),
         new DetDropsBase("Critter6", <DetDropsModel>{
             "item": "Critter6",
@@ -37549,7 +37548,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 200
                 }
             ],
-            "displayName": new GameText("Pingy")
+            "displayName": "Pingy"
         }),
         new DetDropsBase("VoidBar", <DetDropsModel>{
             "item": "VoidBar",
@@ -37561,7 +37560,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 100
                 }
             ],
-            "displayName": new GameText("Void_Bar")
+            "displayName": "Void Bar"
         }),
         new DetDropsBase("Critter8", <DetDropsModel>{
             "item": "Critter8",
@@ -37573,7 +37572,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 600
                 }
             ],
-            "displayName": new GameText("Dung_Beat")
+            "displayName": "Dung Beat"
         }),
         new DetDropsBase("Bug7", <DetDropsModel>{
             "item": "Bug7",
@@ -37585,7 +37584,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1500
                 }
             ],
-            "displayName": new GameText("Worker_Bee")
+            "displayName": "Worker Bee"
         }),
         new DetDropsBase("Lustre", <DetDropsModel>{
             "item": "Lustre",
@@ -37597,7 +37596,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1000
                 }
             ],
-            "displayName": new GameText("Lustre_Ore")
+            "displayName": "Lustre Ore"
         }),
         new DetDropsBase("AlienTree", <DetDropsModel>{
             "item": "AlienTree",
@@ -37609,7 +37608,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 750
                 }
             ],
-            "displayName": new GameText("Alien_Hive_Chunk")
+            "displayName": "Alien Hive Chunk"
         }),
         new DetDropsBase("LustreBar", <DetDropsModel>{
             "item": "LustreBar",
@@ -37621,7 +37620,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 150
                 }
             ],
-            "displayName": new GameText("Lustre_Bar")
+            "displayName": "Lustre Bar"
         }),
         new DetDropsBase("Starfire", <DetDropsModel>{
             "item": "Starfire",
@@ -37639,7 +37638,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 5000
                 }
             ],
-            "displayName": new GameText("Starfire_Ore")
+            "displayName": "Starfire Ore"
         }),
         new DetDropsBase("Bug8", <DetDropsModel>{
             "item": "Bug8",
@@ -37651,7 +37650,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1500
                 }
             ],
-            "displayName": new GameText("Fairy")
+            "displayName": "Fairy"
         }),
         new DetDropsBase("StoneW5", <DetDropsModel>{
             "item": "StoneW5",
@@ -37669,7 +37668,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Weapon_Upgrade|Stone_V")
+            "displayName": "Weapon Upgrade Stone V"
         }),
         new DetDropsBase("StoneA5", <DetDropsModel>{
             "item": "StoneA5",
@@ -37687,7 +37686,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_V")
+            "displayName": "Armor Upgrade Stone V"
         }),
         new DetDropsBase("Gfoodcoupon", <DetDropsModel>{
             "item": "Gfoodcoupon",
@@ -37735,7 +37734,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gold_Food_Coupon")
+            "displayName": "Gold Food Coupon"
         }),
         new DetDropsBase("Soul4", <DetDropsModel>{
             "item": "Soul4",
@@ -37747,7 +37746,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 450
                 }
             ],
-            "displayName": new GameText("Frigid_Soul")
+            "displayName": "Frigid Soul"
         }),
         new DetDropsBase("Bug9", <DetDropsModel>{
             "item": "Bug9",
@@ -37759,7 +37758,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1500
                 }
             ],
-            "displayName": new GameText("Scarab")
+            "displayName": "Scarab"
         }),
         new DetDropsBase("Tree9", <DetDropsModel>{
             "item": "Tree9",
@@ -37771,7 +37770,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2500
                 }
             ],
-            "displayName": new GameText("Maple_Logs")
+            "displayName": "Maple Logs"
         }),
         new DetDropsBase("DreadloBar", <DetDropsModel>{
             "item": "DreadloBar",
@@ -37783,7 +37782,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 300
                 }
             ],
-            "displayName": new GameText("Dreadlo_Bar")
+            "displayName": "Dreadlo Bar"
         }),
         new DetDropsBase("Dreadlo", <DetDropsModel>{
             "item": "Dreadlo",
@@ -37795,7 +37794,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3000
                 }
             ],
-            "displayName": new GameText("Dreadlo_Ore")
+            "displayName": "Dreadlo Ore"
         }),
         new DetDropsBase("Bug10", <DetDropsModel>{
             "item": "Bug10",
@@ -37807,7 +37806,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1500
                 }
             ],
-            "displayName": new GameText("Dust_Mote")
+            "displayName": "Dust Mote"
         }),
         new DetDropsBase("StoneW8", <DetDropsModel>{
             "item": "StoneW8",
@@ -37825,7 +37824,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Weapon_Upgrade|Stone_VI")
+            "displayName": "Weapon Upgrade Stone VI"
         }),
         new DetDropsBase("StoneA7", <DetDropsModel>{
             "item": "StoneA7",
@@ -37843,7 +37842,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Armor_Upgrade|Stone_VI")
+            "displayName": "Armor Upgrade Stone VI"
         }),
         new DetDropsBase("Soul5", <DetDropsModel>{
             "item": "Soul5",
@@ -37855,7 +37854,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1450
                 }
             ],
-            "displayName": new GameText("Squishy_Soul")
+            "displayName": "Squishy Soul"
         }),
         new DetDropsBase("Soul6", <DetDropsModel>{
             "item": "Soul6",
@@ -37867,7 +37866,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1450
                 }
             ],
-            "displayName": new GameText("Oozie_Soul")
+            "displayName": "Oozie Soul"
         }),
         new DetDropsBase("Bug12", <DetDropsModel>{
             "item": "Bug12",
@@ -37879,7 +37878,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1500
                 }
             ],
-            "displayName": new GameText("Ladybug")
+            "displayName": "Ladybug"
         }),
         new DetDropsBase("Tree12", <DetDropsModel>{
             "item": "Tree12",
@@ -37891,7 +37890,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 12500
                 }
             ],
-            "displayName": new GameText("Bamboo_Logs")
+            "displayName": "Bamboo Logs"
         }),
         new DetDropsBase("GodshardBar", <DetDropsModel>{
             "item": "GodshardBar",
@@ -37903,7 +37902,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1000
                 }
             ],
-            "displayName": new GameText("Godshard_Bar")
+            "displayName": "Godshard Bar"
         }),
         new DetDropsBase("Godshard", <DetDropsModel>{
             "item": "Godshard",
@@ -37915,7 +37914,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 30000
                 }
             ],
-            "displayName": new GameText("Godshard_Ore")
+            "displayName": "Godshard Ore"
         }),
         new DetDropsBase("Bug13", <DetDropsModel>{
             "item": "Bug13",
@@ -37927,7 +37926,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1500
                 }
             ],
-            "displayName": new GameText("Firefly")
+            "displayName": "Firefly"
         }),
         new DetDropsBase("CardsY0", <DetDropsModel>{
             "item": "CardsY0",
@@ -37945,7 +37944,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Ghost Card"
         }),
         new DetDropsBase("Quest30", <DetDropsModel>{
             "item": "Quest30",
@@ -37963,7 +37962,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Giftmas_Box")
+            "displayName": "Giftmas Box"
         }),
         new DetDropsBase("FoodEvent1", <DetDropsModel>{
             "item": "FoodEvent1",
@@ -37981,7 +37980,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Giftybread_Man")
+            "displayName": "Giftybread Man"
         }),
         new DetDropsBase("FoodEvent2", <DetDropsModel>{
             "item": "FoodEvent2",
@@ -37999,7 +37998,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Chogg_Nog")
+            "displayName": "Chogg Nog"
         }),
         new DetDropsBase("FoodEvent3", <DetDropsModel>{
             "item": "FoodEvent3",
@@ -38017,7 +38016,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Candy_Canes")
+            "displayName": "Candy Canes"
         }),
         new DetDropsBase("FoodEvent4", <DetDropsModel>{
             "item": "FoodEvent4",
@@ -38035,7 +38034,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Mistleberries")
+            "displayName": "Mistleberries"
         }),
         new DetDropsBase("CardsY21", <DetDropsModel>{
             "item": "CardsY21",
@@ -38047,7 +38046,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Big Ol Giftmas Box Card"
         }),
         new DetDropsBase("EquipmentNametag11", <DetDropsModel>{
             "item": "EquipmentNametag11",
@@ -38059,7 +38058,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Nightshade|Nametag")
+            "displayName": "Nightshade Nametag"
         }),
         new DetDropsBase("EquipmentNametag14", <DetDropsModel>{
             "item": "EquipmentNametag14",
@@ -38071,7 +38070,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Snowflake|Nametag")
+            "displayName": "Snowflake Nametag"
         }),
         new DetDropsBase("EquipmentHats125", <DetDropsModel>{
             "item": "EquipmentHats125",
@@ -38083,7 +38082,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Rudolph_Antlers")
+            "displayName": "Rudolph Antlers"
         }),
         new DetDropsBase("EquipmentHats126", <DetDropsModel>{
             "item": "EquipmentHats126",
@@ -38095,7 +38094,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Helper_Elf_Hat")
+            "displayName": "Helper Elf Hat"
         }),
         new DetDropsBase("EquipmentHats42", <DetDropsModel>{
             "item": "EquipmentHats42",
@@ -38107,7 +38106,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Santa_Hat")
+            "displayName": "Santa Hat"
         }),
         new DetDropsBase("EquipmentHats88", <DetDropsModel>{
             "item": "EquipmentHats88",
@@ -38125,7 +38124,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bloque_Mask")
+            "displayName": "Bloque Mask"
         }),
         new DetDropsBase("EquipmentHats85", <DetDropsModel>{
             "item": "EquipmentHats85",
@@ -38143,7 +38142,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bedsheet_with|Holes")
+            "displayName": "Bedsheet with Holes"
         }),
         new DetDropsBase("EquipmentHats111", <DetDropsModel>{
             "item": "EquipmentHats111",
@@ -38155,7 +38154,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Epic_Santa_Hat")
+            "displayName": "Epic Santa Hat"
         }),
         new DetDropsBase("CardsY3", <DetDropsModel>{
             "item": "CardsY3",
@@ -38185,7 +38184,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Valenslime Card"
         }),
         new DetDropsBase("FoodEvent5", <DetDropsModel>{
             "item": "FoodEvent5",
@@ -38203,7 +38202,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Cherry_Choco")
+            "displayName": "Cherry Choco"
         }),
         new DetDropsBase("FoodEvent6", <DetDropsModel>{
             "item": "FoodEvent6",
@@ -38221,7 +38220,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Lemony_Choco")
+            "displayName": "Lemony Choco"
         }),
         new DetDropsBase("FoodEvent7", <DetDropsModel>{
             "item": "FoodEvent7",
@@ -38239,7 +38238,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Minto_Choco")
+            "displayName": "Minto Choco"
         }),
         new DetDropsBase("FoodEvent8", <DetDropsModel>{
             "item": "FoodEvent8",
@@ -38257,7 +38256,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Milk_Choco")
+            "displayName": "Milk Choco"
         }),
         new DetDropsBase("Quest40", <DetDropsModel>{
             "item": "Quest40",
@@ -38269,7 +38268,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Choco_Box")
+            "displayName": "Choco Box"
         }),
         new DetDropsBase("EquipmentHats51", <DetDropsModel>{
             "item": "EquipmentHats51",
@@ -38281,7 +38280,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Big_Pretty_Bow")
+            "displayName": "Big Pretty Bow"
         }),
         new DetDropsBase("EquipmentHats128", <DetDropsModel>{
             "item": "EquipmentHats128",
@@ -38293,7 +38292,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Lovely_Top_Hat")
+            "displayName": "Lovely Top Hat"
         }),
         new DetDropsBase("EquipmentHats129", <DetDropsModel>{
             "item": "EquipmentHats129",
@@ -38305,7 +38304,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Polkadot_Beanie")
+            "displayName": "Polkadot Beanie"
         }),
         new DetDropsBase("EquipmentHats47", <DetDropsModel>{
             "item": "EquipmentHats47",
@@ -38323,7 +38322,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pop_Cat")
+            "displayName": "Pop Cat"
         }),
         new DetDropsBase("EquipmentHats48", <DetDropsModel>{
             "item": "EquipmentHats48",
@@ -38335,7 +38334,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Dairy_Dunk")
+            "displayName": "Dairy Dunk"
         }),
         new DetDropsBase("EquipmentCape8", <DetDropsModel>{
             "item": "EquipmentCape8",
@@ -38347,7 +38346,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Giant_Rose")
+            "displayName": "Giant Rose"
         }),
         new DetDropsBase("EquipmentCape9", <DetDropsModel>{
             "item": "EquipmentCape9",
@@ -38359,7 +38358,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Giant_Violet")
+            "displayName": "Giant Violet"
         }),
         new DetDropsBase("EquipmentCape10", <DetDropsModel>{
             "item": "EquipmentCape10",
@@ -38371,7 +38370,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Giant_Starflower")
+            "displayName": "Giant Starflower"
         }),
         new DetDropsBase("CardsY6", <DetDropsModel>{
             "item": "CardsY6",
@@ -38389,7 +38388,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Floofie Card"
         }),
         new DetDropsBase("StoneTe", <DetDropsModel>{
             "item": "StoneTe",
@@ -38413,7 +38412,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Easter_Tool|Upgrade_Stone")
+            "displayName": "Easter Tool Upgrade Stone"
         }),
         new DetDropsBase("StoneAe", <DetDropsModel>{
             "item": "StoneAe",
@@ -38437,7 +38436,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Easter_Armor|Stone")
+            "displayName": "Easter Armor Stone"
         }),
         new DetDropsBase("StoneWe", <DetDropsModel>{
             "item": "StoneWe",
@@ -38461,7 +38460,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Easter_Weapon|Stone")
+            "displayName": "Easter Weapon Stone"
         }),
         new DetDropsBase("CardsY7", <DetDropsModel>{
             "item": "CardsY7",
@@ -38473,7 +38472,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Shell Snake Card"
         }),
         new DetDropsBase("Quest42", <DetDropsModel>{
             "item": "Quest42",
@@ -38485,7 +38484,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Egg_Capsule")
+            "displayName": "Egg Capsule"
         }),
         new DetDropsBase("Quest44", <DetDropsModel>{
             "item": "Quest44",
@@ -38497,7 +38496,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Goldegg_Capsule")
+            "displayName": "Goldegg Capsule"
         }),
         new DetDropsBase("CardsY10", <DetDropsModel>{
             "item": "CardsY10",
@@ -38509,7 +38508,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mr Blueberry Card"
         }),
         new DetDropsBase("StoneT1eb", <DetDropsModel>{
             "item": "StoneT1eb",
@@ -38527,7 +38526,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Summer_Tool|Upgrade_Stone")
+            "displayName": "Summer Tool Upgrade Stone"
         }),
         new DetDropsBase("StoneAeB", <DetDropsModel>{
             "item": "StoneAeB",
@@ -38545,7 +38544,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 3
                 }
             ],
-            "displayName": new GameText("Summer_Armor|Stone")
+            "displayName": "Summer Armor Stone"
         }),
         new DetDropsBase("StoneWeb", <DetDropsModel>{
             "item": "StoneWeb",
@@ -38563,7 +38562,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 2
                 }
             ],
-            "displayName": new GameText("Summer_Weapon|Stone")
+            "displayName": "Summer Weapon Stone"
         }),
         new DetDropsBase("CardsY13", <DetDropsModel>{
             "item": "CardsY13",
@@ -38575,7 +38574,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Plasti Doug Card"
         }),
         new DetDropsBase("CardsY2", <DetDropsModel>{
             "item": "CardsY2",
@@ -38629,7 +38628,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Meaning of Giftmas Card"
         }),
         new DetDropsBase("Quest71", <DetDropsModel>{
             "item": "Quest71",
@@ -38641,7 +38640,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Gem_Envelope")
+            "displayName": "Gem Envelope"
         }),
         new DetDropsBase("CardPack6", <DetDropsModel>{
             "item": "CardPack6",
@@ -38653,7 +38652,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Smolderin|Card_Pack")
+            "displayName": "Smolderin Card Pack"
         }),
         new DetDropsBase("EquipmentHats38", <DetDropsModel>{
             "item": "EquipmentHats38",
@@ -38665,7 +38664,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Invisible_Hat")
+            "displayName": "Invisible Hat"
         }),
         new DetDropsBase("EquipmentHats32", <DetDropsModel>{
             "item": "EquipmentHats32",
@@ -38683,7 +38682,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bandit_Bob_Mask")
+            "displayName": "Bandit Bob Mask"
         }),
         new DetDropsBase("EquipmentHats56", <DetDropsModel>{
             "item": "EquipmentHats56",
@@ -38695,7 +38694,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bunny_Ears")
+            "displayName": "Bunny Ears"
         }),
         new DetDropsBase("ClassSwap", <DetDropsModel>{
             "item": "ClassSwap",
@@ -38707,7 +38706,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Sub_Class_Swap|Token")
+            "displayName": "Sub Class Swap Token"
         }),
         new DetDropsBase("ResetBox", <DetDropsModel>{
             "item": "ResetBox",
@@ -38719,7 +38718,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Post_Office_Box|Reseto_Magnifico")
+            "displayName": "Post Office Box Reseto Magnifico"
         }),
         new DetDropsBase("ResetCompletedS", <DetDropsModel>{
             "item": "ResetCompletedS",
@@ -38731,7 +38730,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Star_Talent|Reset_Potion")
+            "displayName": "Star Talent Reset Potion"
         }),
         new DetDropsBase("Timecandy8", <DetDropsModel>{
             "item": "Timecandy8",
@@ -38743,7 +38742,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Spooky_Time_Candy")
+            "displayName": "Spooky Time Candy"
         }),
         new DetDropsBase("EquipmentHats86", <DetDropsModel>{
             "item": "EquipmentHats86",
@@ -38755,7 +38754,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Carrotman_Mask")
+            "displayName": "Carrotman Mask"
         }),
         new DetDropsBase("EquipmentHats87", <DetDropsModel>{
             "item": "EquipmentHats87",
@@ -38773,7 +38772,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Glublin_Mask")
+            "displayName": "Glublin Mask"
         }),
         new DetDropsBase("EquipmentHats31", <DetDropsModel>{
             "item": "EquipmentHats31",
@@ -38785,7 +38784,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Smitty's_Bubble|Blowing_Hat")
+            "displayName": "Smitty's Bubble Blowing Hat"
         }),
         new DetDropsBase("EquipmentHats108", <DetDropsModel>{
             "item": "EquipmentHats108",
@@ -38797,7 +38796,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("3rd_Anniversary|Ice_Cream_Topper")
+            "displayName": "3rd Anniversary Ice Cream Topper"
         }),
         new DetDropsBase("EquipmentHats116", <DetDropsModel>{
             "item": "EquipmentHats116",
@@ -38809,7 +38808,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Goldberry")
+            "displayName": "Goldberry"
         }),
         new DetDropsBase("EquipmentHats115", <DetDropsModel>{
             "item": "EquipmentHats115",
@@ -38827,7 +38826,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Celebration_Mane")
+            "displayName": "Celebration Mane"
         }),
         new DetDropsBase("EquipmentHats24", <DetDropsModel>{
             "item": "EquipmentHats24",
@@ -38839,7 +38838,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Farmer_Brimest")
+            "displayName": "Farmer Brimest"
         }),
         new DetDropsBase("EquipmentHats117", <DetDropsModel>{
             "item": "EquipmentHats117",
@@ -38863,7 +38862,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Orange_Beanie")
+            "displayName": "Orange Beanie"
         }),
         new DetDropsBase("EquipmentHats141", <DetDropsModel>{
             "item": "EquipmentHats141",
@@ -38875,7 +38874,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Fudd_Hat")
+            "displayName": "Fudd Hat"
         }),
         new DetDropsBase("EquipmentNametag12", <DetDropsModel>{
             "item": "EquipmentNametag12",
@@ -38887,7 +38886,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Megafeather|Nametag")
+            "displayName": "Megafeather Nametag"
         }),
         new DetDropsBase("EquipmentHats46", <DetDropsModel>{
             "item": "EquipmentHats46",
@@ -38899,7 +38898,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Strawbiggy")
+            "displayName": "Strawbiggy"
         }),
         new DetDropsBase("EquipmentHats73", <DetDropsModel>{
             "item": "EquipmentHats73",
@@ -38911,7 +38910,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Real_Civil|Engineer_Helmet")
+            "displayName": "Real Civil Engineer Helmet"
         }),
         new DetDropsBase("EquipmentHats50", <DetDropsModel>{
             "item": "EquipmentHats50",
@@ -38923,7 +38922,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Green_Beanie")
+            "displayName": "Green Beanie"
         }),
         new DetDropsBase("EquipmentHats96", <DetDropsModel>{
             "item": "EquipmentHats96",
@@ -38935,7 +38934,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Bamboo_Hat")
+            "displayName": "Bamboo Hat"
         }),
         new DetDropsBase("EquipmentHats130", <DetDropsModel>{
             "item": "EquipmentHats130",
@@ -38947,7 +38946,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Leprechaun_Hat")
+            "displayName": "Leprechaun Hat"
         }),
         new DetDropsBase("EquipmentHats131", <DetDropsModel>{
             "item": "EquipmentHats131",
@@ -38959,7 +38958,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Lucky_Ducky_Brim")
+            "displayName": "Lucky Ducky Brim"
         }),
         new DetDropsBase("EquipmentNametag33", <DetDropsModel>{
             "item": "EquipmentNametag33",
@@ -38971,7 +38970,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Pot_of_Gold|Nametag")
+            "displayName": "Pot of Gold Nametag"
         }),
         new DetDropsBase("EquipmentNametag34", <DetDropsModel>{
             "item": "EquipmentNametag34",
@@ -38983,7 +38982,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Emerald|Nametag")
+            "displayName": "Emerald Nametag"
         }),
         new DetDropsBase("Quest89", <DetDropsModel>{
             "item": "Quest89",
@@ -38995,7 +38994,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Event_Point")
+            "displayName": "Event Point"
         }),
         new DetDropsBase("GfoodcouponS", <DetDropsModel>{
             "item": "GfoodcouponS",
@@ -39007,7 +39006,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Statue_Coupon")
+            "displayName": "Statue Coupon"
         }),
         new DetDropsBase("EquipmentHats135", <DetDropsModel>{
             "item": "EquipmentHats135",
@@ -39019,7 +39018,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Blonde_Hairpiece")
+            "displayName": "Blonde Hairpiece"
         }),
         new DetDropsBase("EquipmentHats133", <DetDropsModel>{
             "item": "EquipmentHats133",
@@ -39031,7 +39030,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Native_Headdress")
+            "displayName": "Native Headdress"
         }),
         new DetDropsBase("EquipmentHats134", <DetDropsModel>{
             "item": "EquipmentHats134",
@@ -39043,7 +39042,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Starry_Hairpins")
+            "displayName": "Starry Hairpins"
         }),
         new DetDropsBase("EquipmentHats109", <DetDropsModel>{
             "item": "EquipmentHats109",
@@ -39055,7 +39054,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Husky_Hat")
+            "displayName": "Husky Hat"
         }),
         new DetDropsBase("EquipmentHats80", <DetDropsModel>{
             "item": "EquipmentHats80",
@@ -39067,7 +39066,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Corgi_Topper")
+            "displayName": "Corgi Topper"
         }),
         new DetDropsBase("CardsC1", <DetDropsModel>{
             "item": "CardsC1",
@@ -39079,7 +39078,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Copper Ore Card"
         }),
         new DetDropsBase("CardsC2", <DetDropsModel>{
             "item": "CardsC2",
@@ -39091,7 +39090,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Iron Ore Card"
         }),
         new DetDropsBase("CardsC3", <DetDropsModel>{
             "item": "CardsC3",
@@ -39103,7 +39102,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Gold Ore Card"
         }),
         new DetDropsBase("CardsD2", <DetDropsModel>{
             "item": "CardsD2",
@@ -39115,7 +39114,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Platinum Ore Card"
         }),
         new DetDropsBase("CardsD1", <DetDropsModel>{
             "item": "CardsD1",
@@ -39127,7 +39126,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dementia Ore Card"
         }),
         new DetDropsBase("CardsD3", <DetDropsModel>{
             "item": "CardsD3",
@@ -39139,7 +39138,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Void Ore Card"
         }),
         new DetDropsBase("CardsD4", <DetDropsModel>{
             "item": "CardsD4",
@@ -39151,7 +39150,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Lustre Ore Card"
         }),
         new DetDropsBase("CardsF16", <DetDropsModel>{
             "item": "CardsF16",
@@ -39163,7 +39162,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Starfire Ore Card"
         }),
         new DetDropsBase("CardsF29", <DetDropsModel>{
             "item": "CardsF29",
@@ -39181,7 +39180,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dreadlo Ore Card"
         }),
         new DetDropsBase("CardsF39", <DetDropsModel>{
             "item": "CardsF39",
@@ -39217,7 +39216,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Godshard Ore Card"
         }),
         new DetDropsBase("CardsF44", <DetDropsModel>{
             "item": "CardsF44",
@@ -39229,7 +39228,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Prehistrium Ore Card"
         }),
         new DetDropsBase("CardsC4", <DetDropsModel>{
             "item": "CardsC4",
@@ -39241,7 +39240,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Oak Logs Card"
         }),
         new DetDropsBase("CardsC5", <DetDropsModel>{
             "item": "CardsC5",
@@ -39253,7 +39252,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Bleach Logs Card"
         }),
         new DetDropsBase("CardsC6", <DetDropsModel>{
             "item": "CardsC6",
@@ -39265,7 +39264,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Jungle Logs Card"
         }),
         new DetDropsBase("CardsC7", <DetDropsModel>{
             "item": "CardsC7",
@@ -39277,7 +39276,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Forest Fibres Card"
         }),
         new DetDropsBase("CardsD6", <DetDropsModel>{
             "item": "CardsD6",
@@ -39289,7 +39288,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Veiny Logs Card"
         }),
         new DetDropsBase("CardsD5", <DetDropsModel>{
             "item": "CardsD5",
@@ -39301,7 +39300,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Potty Rolls Card"
         }),
         new DetDropsBase("CardsD7", <DetDropsModel>{
             "item": "CardsD7",
@@ -39313,7 +39312,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Tropilogs Card"
         }),
         new DetDropsBase("CardsD8", <DetDropsModel>{
             "item": "CardsD8",
@@ -39325,7 +39324,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Tundra Logs Card"
         }),
         new DetDropsBase("CardsF2", <DetDropsModel>{
             "item": "CardsF2",
@@ -39337,7 +39336,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Wispy Lumber Card"
         }),
         new DetDropsBase("CardsF13", <DetDropsModel>{
             "item": "CardsF13",
@@ -39349,7 +39348,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Alien Hive Chunk Card"
         }),
         new DetDropsBase("CardsF12", <DetDropsModel>{
             "item": "CardsF12",
@@ -39361,7 +39360,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Cubed Logs Card"
         }),
         new DetDropsBase("CardsF24", <DetDropsModel>{
             "item": "CardsF24",
@@ -39373,7 +39372,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Maple Logs Card"
         }),
         new DetDropsBase("CardsF25", <DetDropsModel>{
             "item": "CardsF25",
@@ -39391,7 +39390,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dandielogs Card"
         }),
         new DetDropsBase("CardsF34", <DetDropsModel>{
             "item": "CardsF34",
@@ -39403,7 +39402,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Bamboo Logs Card"
         }),
         new DetDropsBase("CardsF35", <DetDropsModel>{
             "item": "CardsF35",
@@ -39415,7 +39414,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Effervescent Logs Card"
         }),
         new DetDropsBase("CardsF40", <DetDropsModel>{
             "item": "CardsF40",
@@ -39427,7 +39426,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Seaweed Logs Card"
         }),
         new DetDropsBase("CardsC11", <DetDropsModel>{
             "item": "CardsC11",
@@ -39439,7 +39438,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Fly Card"
         }),
         new DetDropsBase("DropTable12", <DetDropsModel>{
             "item": "DropTable12",
@@ -39481,7 +39480,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Butterfly Card"
         }),
         new DetDropsBase("ButterBar", <DetDropsModel>{
             "item": "ButterBar",
@@ -39493,7 +39492,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Butter_Bar")
+            "displayName": "Butter Bar"
         }),
         new DetDropsBase("CardsD10", <DetDropsModel>{
             "item": "CardsD10",
@@ -39553,7 +39552,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Sentient Cereal Card"
         }),
         new DetDropsBase("CardsD9", <DetDropsModel>{
             "item": "CardsD9",
@@ -39577,7 +39576,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Fruitfly Card"
         }),
         new DetDropsBase("CardsF8", <DetDropsModel>{
             "item": "CardsF8",
@@ -39589,7 +39588,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Mosquisnow Card"
         }),
         new DetDropsBase("CardsF9", <DetDropsModel>{
             "item": "CardsF9",
@@ -39601,7 +39600,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Flycicle Card"
         }),
         new DetDropsBase("CardsF14", <DetDropsModel>{
             "item": "CardsF14",
@@ -39613,7 +39612,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Worker Bee Card"
         }),
         new DetDropsBase("DropTable23", <DetDropsModel>{
             "item": "DropTable23",
@@ -39679,7 +39678,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Fairy Card"
         }),
         new DetDropsBase("CardsF26", <DetDropsModel>{
             "item": "CardsF26",
@@ -39691,7 +39690,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Scarab Card"
         }),
         new DetDropsBase("CardsF27", <DetDropsModel>{
             "item": "CardsF27",
@@ -39709,7 +39708,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Dust Mote Card"
         }),
         new DetDropsBase("CardsF37", <DetDropsModel>{
             "item": "CardsF37",
@@ -39721,7 +39720,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Ladybug Card"
         }),
         new DetDropsBase("CardsF38", <DetDropsModel>{
             "item": "CardsF38",
@@ -39733,7 +39732,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Firefly Card"
         }),
         new DetDropsBase("CardsF46", <DetDropsModel>{
             "item": "CardsF46",
@@ -39745,7 +39744,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Fractal Fly Card"
         }),
         new DetDropsBase("Soul7", <DetDropsModel>{
             "item": "Soul7",
@@ -39775,7 +39774,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Breezy_Soul")
+            "displayName": "Breezy Soul"
         }),
         new DetDropsBase("Soul8", <DetDropsModel>{
             "item": "Soul8",
@@ -39805,7 +39804,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Deepsea_Soul")
+            "displayName": "Deepsea Soul"
         }),
         new DetDropsBase("Critter10", <DetDropsModel>{
             "item": "Critter10",
@@ -39817,7 +39816,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Blobfish")
+            "displayName": "Blobfish"
         }),
         new DetDropsBase("Critter11", <DetDropsModel>{
             "item": "Critter11",
@@ -39829,7 +39828,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Tuttle")
+            "displayName": "Tuttle"
         }),
         new DetDropsBase("CardsF41", <DetDropsModel>{
             "item": "CardsF41",
@@ -39841,7 +39840,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Fearful Tunnel Card"
         }),
         new DetDropsBase("CardsF42", <DetDropsModel>{
             "item": "CardsF42",
@@ -39853,7 +39852,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Decaying Crevasse Card"
         }),
         new DetDropsBase("CardsF43", <DetDropsModel>{
             "item": "CardsF43",
@@ -39865,7 +39864,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Buried Church Card"
         }),
         new DetDropsBase("CardsF48", <DetDropsModel>{
             "item": "CardsF48",
@@ -39877,7 +39876,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "One Way Opening Card"
         }),
         new DetDropsBase("CardsF49", <DetDropsModel>{
             "item": "CardsF49",
@@ -39889,7 +39888,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Plunder Cranny Card"
         }),
         new DetDropsBase("CardsF50", <DetDropsModel>{
             "item": "CardsF50",
@@ -39901,7 +39900,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("DONTFILL")
+            "displayName": "Kelp Forest Card"
         }),
         new DetDropsBase("Spelunking0", <DetDropsModel>{
             "item": "Spelunking0",
@@ -39913,7 +39912,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chapter_One|'The_Fear_Within'")
+            "displayName": "Chapter One 'The Fear Within'"
         }),
         new DetDropsBase("Spelunking1", <DetDropsModel>{
             "item": "Spelunking1",
@@ -39925,7 +39924,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chapter_Two|'Decay_Surrounds'")
+            "displayName": "Chapter Two 'Decay Surrounds'"
         }),
         new DetDropsBase("Spelunking2", <DetDropsModel>{
             "item": "Spelunking2",
@@ -39937,7 +39936,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chapter_Three|'This_is_Gospel'")
+            "displayName": "Chapter Three 'This is Gospel'"
         }),
         new DetDropsBase("Spelunking3", <DetDropsModel>{
             "item": "Spelunking3",
@@ -39949,7 +39948,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chapter_Four|'No_Escape'")
+            "displayName": "Chapter Four 'No Escape'"
         }),
         new DetDropsBase("Spelunking4", <DetDropsModel>{
             "item": "Spelunking4",
@@ -39961,7 +39960,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chapter_Five|'Sunken_Plunder'")
+            "displayName": "Chapter Five 'Sunken Plunder'"
         }),
         new DetDropsBase("Spelunking5", <DetDropsModel>{
             "item": "Spelunking5",
@@ -39973,7 +39972,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": new GameText("Chapter_Six|'Kelp_Primeval'")
+            "displayName": "Chapter Six 'Kelp Primeval'"
         })    
 ]
 }

@@ -99,7 +99,7 @@ while e < floor(cache.DNSM.RandomEventqDNz):
                 s += 1
                 DropSomething("Island0", 1, 0, randomInt(1, 8), 10, 0, 0, i, t)
         if save.Dream[11] > 0:
-            save.OptionsListAccount[193] += 1
+            save.OptionsListAccount[193 = Bosses killed for Food Lust] += 1
 ```
 
 **Uses:** `DropSomething`, `GetBribeBonus`, `RandomEvent`, `push`  
@@ -177,29 +177,29 @@ round(
 
 ```python
 if t == 0:
-    return 1 + save.OptionsListAccount[228]
-        / (300 + save.OptionsListAccount[228])
+    return 1 + save.OptionsListAccount[228 = Killroy artifact-find podiums]
+        / (300 + save.OptionsListAccount[228 = Killroy artifact-find podiums])
 elif t == 1:
-    return 1 + save.OptionsListAccount[229]
-        / (300 + save.OptionsListAccount[229]) * 9
+    return 1 + save.OptionsListAccount[229 = Killroy farming-evolution podiums]
+        / (300 + save.OptionsListAccount[229 = Killroy farming-evolution podiums]) * 9
 elif t == 2:
     return 1 + save.OptionsListAccount[230]
         / (300 + save.OptionsListAccount[230]) * 2
 elif t == 3:
-    return save.OptionsListAccount[467]
-        / (200 + save.OptionsListAccount[467]) * 10
+    return save.OptionsListAccount[467 = Killroy podiums, tier 2]
+        / (200 + save.OptionsListAccount[467 = Killroy podiums, tier 2]) * 10
 elif t == 4:
-    return 1 + save.OptionsListAccount[468]
-        / (200 + save.OptionsListAccount[468]) * 1.3
+    return 1 + save.OptionsListAccount[468 = Killroy master-class podiums]
+        / (200 + save.OptionsListAccount[468 = Killroy master-class podiums]) * 1.3
 elif t == 5:
-    return 1 + save.OptionsListAccount[469]
-        / (150 + save.OptionsListAccount[469]) * 0.8
+    return 1 + save.OptionsListAccount[469 = Killroy spelunking-exp podiums]
+        / (150 + save.OptionsListAccount[469 = Killroy spelunking-exp podiums]) * 0.8
 elif t == 6:
-    return save.OptionsListAccount[470]
-        / (250 + save.OptionsListAccount[470]) * 25
+    return save.OptionsListAccount[470 = Killroy coral-reef podiums]
+        / (250 + save.OptionsListAccount[470 = Killroy coral-reef podiums]) * 25
 elif t == 7:
-    return 1 + save.OptionsListAccount[471]
-        / (200 + save.OptionsListAccount[471]) * 2
+    return 1 + save.OptionsListAccount[471 = Killroy next-update podiums]
+        / (200 + save.OptionsListAccount[471 = Killroy next-update podiums]) * 2
 else:
     return 1
 ```

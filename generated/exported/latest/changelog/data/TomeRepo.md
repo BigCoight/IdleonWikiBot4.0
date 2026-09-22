@@ -1,8 +1,15 @@
 # Tome — Misc
 
-1.20d → 1.21. *1 changed.*
+1.21 → 1.22. *1 added, 1 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-|  | **Average kills for a Crystal Spawn** | | |
-| | Description | …d at 1 in 100, you get BONUS Exp and Drops if your Crystal Spawn is … | …d at 1 in 10, you get BONUS Exp and Drops if your Crystal Spawn is b… |
+|  | **Unique Sushi Created** | | |
+| | Key quantity | 63 | 64 |
+| **new** | **Successful Jelly Operations** | | |
+| | Key quantity | -- | 72 |
+| | Scaling | -- | linearToMax |
+| | Scaling id | -- | 2 |
+| | Total value | -- | 800 |
+| | Description | -- | This is the number of obstructions you've defeated at the Jelly Opera… |
+| | *1 more, not shown* | | |

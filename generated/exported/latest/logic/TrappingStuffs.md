@@ -143,6 +143,8 @@ if skillstats2("TrappingEfficiency") >= CustomLists.TrappingInfo[floor(TrappingS
 **Uses:** `TrappingStuffs`, `skillstats2`  
 **Reads:** `CustomLists`  
 
+**Follows on to:** [TrappingEfficiency](skillstats2.md#trappingefficiency)
+
 ### MapNumToListNum
 
 **Inputs:** `t`
@@ -202,6 +204,8 @@ TotalFoodBonuses("TrappingSpeedBoosts")
 
 **Uses:** `TrappingStuffs`, `skillstats2`  
 **Reads:** `CurrentMap`, `CustomLists`  
+
+**Follows on to:** [TrappingEXPmulti](skillstats2.md#trappingexpmulti)
 
 ### TotalQTY
 

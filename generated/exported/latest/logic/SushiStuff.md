@@ -61,14 +61,14 @@ SushiStuff("UpgradeQTY", 7, 0) + SushiStuff("KnowledgeBonusTOT", 2, 0)
 **Inputs:** `t`
 
 ```python
-UpgCost_entry = floor(CustomLists.Research[32 = UpgCost][floor(t)])
+SushiUpgradeOrder_entry = floor(CustomLists.Research[32 = SushiUpgradeOrder][floor(t)])
 return if (
-    save.Sushi[2][floor(CustomLists.Research[32 = UpgCost][floor(max(0, round(t - 1)))])] >= 1 or t == 0
+    save.Sushi[2][floor(CustomLists.Research[32 = SushiUpgradeOrder][floor(max(0, round(t - 1)))])] >= 1 or t == 0
 )
     and save.Sushi[4][3] >= SushiStuff("UpgCost", t, 0)
     and (
-        save.Sushi[2][UpgCost_entry] < CustomLists.SushiUPG[UpgCost_entry][1]
-        or CustomLists.SushiUPG[UpgCost_entry][1] > 998
+        save.Sushi[2][SushiUpgradeOrder_entry] < CustomLists.SushiUPG[SushiUpgradeOrder_entry][1]
+        or CustomLists.SushiUPG[SushiUpgradeOrder_entry][1] > 998
     ) then 1 else 0
 ```
 
@@ -124,6 +124,7 @@ SushiStuff("CurrencyperHR", 0, 0)
     )
     * (1 + SushiStuff("KnowledgeBonusTOT", 0, 0) / 100)
     * (1 + Minehead("Button_Bonuses", 2, 0) / 100)
+    * (1 + Thingies("Have_ban_j", 0, 0))
     * (1 + ResearchStuff("Grid_Bonus", 189, 0) / 100)
     * (1 + SushiStuff("UpgradeQTY", 40, 0) / 100)
     * max(1, min(1.25, 1 + Minehead("BonusQTY", 11, 0) / 100))
@@ -139,7 +140,7 @@ SushiStuff("CurrencyperHR", 0, 0)
     * (1 + 100 * save.Sailing[3][39] / 100)
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `GamingStatType`, `Minehead`, `ResearchStuff`, `Summoning`, `SushiStuff`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `GamingStatType`, `Minehead`, `ResearchStuff`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `BundlesReceived`, `Sailing`  
 
 ### CurrencyperHR
@@ -419,7 +420,7 @@ round(SushiStuff("UpgradeQTY", 6, 0))
 ### MaxTier
 
 ```python
-62
+63
 ```
 
 ### MoneyHRdispUnlocked
@@ -554,10 +555,10 @@ return round(cache.DNSM.UNQ_sushi)
 **Inputs:** `t`
 
 ```python
-UpgCost_entry = floor(CustomLists.Research[32 = UpgCost][floor(t)])
+SushiUpgradeOrder_entry = floor(CustomLists.Research[32 = SushiUpgradeOrder][floor(t)])
 cache.DNSM.Sushi7zUpgCostDN = 1
-if CustomLists.SushiUPG[UpgCost_entry][4] != 0:
-    cache.DNSM.Sushi7zUpgCostDN = CustomLists.SushiUPG[UpgCost_entry][4]
+if CustomLists.SushiUPG[SushiUpgradeOrder_entry][4] != 0:
+    cache.DNSM.Sushi7zUpgCostDN = CustomLists.SushiUPG[SushiUpgradeOrder_entry][4]
 return max(0.1, cache.DNSM.Sushi7zUpgCostDN)
   * (5 + t + pow(max(0, t - 1), 2))
   * pow(1.5 + max(0, t - 3) / 16, max(0, t - 4))
@@ -571,13 +572,14 @@ return max(0.1, cache.DNSM.Sushi7zUpgCostDN)
         ) / 100
     )
     * (1 / (1 + SushiStuff("KnowledgeBonusTOT", 6, 0) / 100))
+    * (1 / (1 + JellyOperation("RoG_BonusQTY", 18, 0) / 100))
     * pow(
-        CustomLists.SushiUPG[UpgCost_entry][2],
-        save.Sushi[2][UpgCost_entry]
+        CustomLists.SushiUPG[SushiUpgradeOrder_entry][2],
+        save.Sushi[2][SushiUpgradeOrder_entry]
     )
 ```
 
-**Uses:** `SushiStuff`  
+**Uses:** `JellyOperation`, `SushiStuff`  
 **Reads:** `CustomLists`, `DNSM`, `Sushi`  
 
 ### UpgLvREQ

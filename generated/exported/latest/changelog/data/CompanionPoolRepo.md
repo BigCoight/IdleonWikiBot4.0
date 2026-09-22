@@ -1,8 +1,10 @@
 # Companion Pool — Misc
 
-1.20d → 1.21. *1 changed.*
+1.21 → 1.22. *2 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
 |  | **3** | | |
-| | Members 23 | -- | 126 |
+| | Members 23 | -- | 109 |
+|  | **4** | | |
+| | Members | -- | -- |

@@ -249,7 +249,7 @@
   },
   "CardsB14": {
     "item": "CardsB14",
-    "displayName": "DONTFILL",
+    "displayName": "Bandit Bob Card",
     "grants": [
       {
         "reference": "scripts.SceneEvents_45._event_OnActor",
@@ -262,7 +262,7 @@
   },
   "CardsX0": {
     "item": "CardsX0",
-    "displayName": "DONTFILL",
+    "displayName": "Poisonic Frog Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -282,7 +282,7 @@
   },
   "CardsX1": {
     "item": "CardsX1",
-    "displayName": "DONTFILL",
+    "displayName": "Globohopper Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -302,7 +302,7 @@
   },
   "CardsX10": {
     "item": "CardsX10",
-    "displayName": "DONTFILL",
+    "displayName": "Crescent Spud Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -322,7 +322,7 @@
   },
   "CardsX11": {
     "item": "CardsX11",
-    "displayName": "DONTFILL",
+    "displayName": "Snakenhotep Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -342,7 +342,7 @@
   },
   "CardsX12": {
     "item": "CardsX12",
-    "displayName": "DONTFILL",
+    "displayName": "Enraged Snakenhotep Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -362,7 +362,7 @@
   },
   "CardsX13": {
     "item": "CardsX13",
-    "displayName": "DONTFILL",
+    "displayName": "Inevitable Snakenhotep Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -382,7 +382,7 @@
   },
   "CardsX14": {
     "item": "CardsX14",
-    "displayName": "DONTFILL",
+    "displayName": "Lava Slimer Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -402,7 +402,7 @@
   },
   "CardsX15": {
     "item": "CardsX15",
-    "displayName": "DONTFILL",
+    "displayName": "Chromatium Frog Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -422,7 +422,7 @@
   },
   "CardsX16": {
     "item": "CardsX16",
-    "displayName": "DONTFILL",
+    "displayName": "Lazlo Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -442,7 +442,7 @@
   },
   "CardsX17": {
     "item": "CardsX17",
-    "displayName": "DONTFILL",
+    "displayName": "Ice Guard Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -462,7 +462,7 @@
   },
   "CardsX18": {
     "item": "CardsX18",
-    "displayName": "DONTFILL",
+    "displayName": "Glaciaxus Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -482,7 +482,7 @@
   },
   "CardsX19": {
     "item": "CardsX19",
-    "displayName": "DONTFILL",
+    "displayName": "Golden Glaciaxus Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -502,7 +502,7 @@
   },
   "CardsX2": {
     "item": "CardsX2",
-    "displayName": "DONTFILL",
+    "displayName": "King Frog Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -522,7 +522,7 @@
   },
   "CardsX20": {
     "item": "CardsX20",
-    "displayName": "DONTFILL",
+    "displayName": "Caustic Glaciaxus Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -542,7 +542,7 @@
   },
   "CardsX21": {
     "item": "CardsX21",
-    "displayName": "DONTFILL",
+    "displayName": "Vengeful Grandfrogger Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -569,7 +569,7 @@
   },
   "CardsX22": {
     "item": "CardsX22",
-    "displayName": "DONTFILL",
+    "displayName": "Eldritch Croaker Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -589,7 +589,7 @@
   },
   "CardsX3": {
     "item": "CardsX3",
-    "displayName": "DONTFILL",
+    "displayName": "Grandfrogger Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -609,7 +609,7 @@
   },
   "CardsX4": {
     "item": "CardsX4",
-    "displayName": "DONTFILL",
+    "displayName": "Rotting Grandfrogger Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -629,7 +629,7 @@
   },
   "CardsX5": {
     "item": "CardsX5",
-    "displayName": "DONTFILL",
+    "displayName": "Forlorn Grandfrogger Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -649,7 +649,7 @@
   },
   "CardsX6": {
     "item": "CardsX6",
-    "displayName": "DONTFILL",
+    "displayName": "Target Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -669,7 +669,7 @@
   },
   "CardsX7": {
     "item": "CardsX7",
-    "displayName": "DONTFILL",
+    "displayName": "Grumblo Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -689,7 +689,7 @@
   },
   "CardsX8": {
     "item": "CardsX8",
-    "displayName": "DONTFILL",
+    "displayName": "Cactopunk Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -709,7 +709,7 @@
   },
   "CardsX9": {
     "item": "CardsX9",
-    "displayName": "DONTFILL",
+    "displayName": "Beefie Card",
     "grants": [
       {
         "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -2037,6 +2037,66 @@
       }
     ]
   },
+  "EquipmentNametag15": {
+    "item": "EquipmentNametag15",
+    "displayName": "Frostyman Nametag",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametag16": {
+    "item": "EquipmentNametag16",
+    "displayName": "Lovely Day Nametag",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametag17": {
+    "item": "EquipmentNametag17",
+    "displayName": "Spectacular 4th Year Nametag",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
   "EquipmentNametag18": {
     "item": "EquipmentNametag18",
     "displayName": "4th Anniversary IdleOn Nametag",
@@ -2065,6 +2125,26 @@
         "reference": "bun_w",
         "call": "_customBlock_GiveItem",
         "bundle": "bun_w",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametag20": {
+    "item": "EquipmentNametag20",
+    "displayName": "Deadbones Nametag",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
         "quantity": 1,
         "runtime": false
       }
@@ -2102,6 +2182,26 @@
     "grants": [
       {
         "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  "EquipmentNametag31": {
+    "item": "EquipmentNametag31",
+    "displayName": "Gingerbread Nametag",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
         "call": "_customBlock_GiveItem",
         "bundle": "",
         "quantity": 1,

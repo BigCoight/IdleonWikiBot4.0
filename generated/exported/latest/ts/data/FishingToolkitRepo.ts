@@ -27,7 +27,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 5,
             "fishingSpeed": 0,
             "fishingPower": 0,
-            "displayName": new GameText("Wormie_Weight")
+            "displayName": "Wormie Weight"
         }),
         new FishingToolkitBase("Weight2", <FishingToolkitModel>{
             "name": new GameText("Iron_Hook"),
@@ -38,7 +38,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 3,
             "fishingPower": 1,
-            "displayName": new GameText("Iron_Hook")
+            "displayName": "Iron Hook"
         }),
         new FishingToolkitBase("Weight3", <FishingToolkitModel>{
             "name": new GameText("Basic_Bobber"),
@@ -49,7 +49,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 4,
             "fishingSpeed": 4,
             "fishingPower": 1,
-            "displayName": new GameText("Basic_Bobber")
+            "displayName": "Basic Bobber"
         }),
         new FishingToolkitBase("Weight4", <FishingToolkitModel>{
             "name": new GameText("Dualhook_Prongs"),
@@ -60,7 +60,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 8,
             "fishingPower": 3,
-            "displayName": new GameText("Dualhook_Prongs")
+            "displayName": "Dualhook Prongs"
         }),
         new FishingToolkitBase("Weight5", <FishingToolkitModel>{
             "name": new GameText("Pound_of_Steel"),
@@ -71,7 +71,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 2,
             "fishingSpeed": 2,
             "fishingPower": 0,
-            "displayName": new GameText("One_Pound_of|Steel")
+            "displayName": "One Pound of Steel"
         }),
         new FishingToolkitBase("Weight6", <FishingToolkitModel>{
             "name": new GameText("Pound_of_Feathers"),
@@ -82,7 +82,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 5,
             "fishingPower": 0,
-            "displayName": new GameText("One_Pound_of|Feathers")
+            "displayName": "One Pound of Feathers"
         }),
         new FishingToolkitBase("Weight7", <FishingToolkitModel>{
             "name": new GameText("Massless_Unit"),
@@ -93,7 +93,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 10,
             "fishingSpeed": 0,
             "fishingPower": 0,
-            "displayName": new GameText("Massless_Unit_for|Physics_Questions")
+            "displayName": "Massless Unit for Physics Questions"
         }),
         new FishingToolkitBase("Weight8", <FishingToolkitModel>{
             "name": new GameText("Literal_Elephant"),
@@ -104,7 +104,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 0,
             "fishingPower": 6,
-            "displayName": new GameText("Literal_Elephant")
+            "displayName": "Literal Elephant"
         }),
         new FishingToolkitBase("Weight9", <FishingToolkitModel>{
             "name": new GameText("Valve_Circles"),
@@ -115,7 +115,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 5,
             "fishingSpeed": 10,
             "fishingPower": 5,
-            "displayName": new GameText("Valve_Patented|Circle_Thingies")
+            "displayName": "Valve Patented Circle Thingies"
         }),
         new FishingToolkitBase("Weight10", <FishingToolkitModel>{
             "name": new GameText("Dynamite"),
@@ -126,7 +126,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 0,
             "fishingPower": 2,
-            "displayName": new GameText("Dynamite")
+            "displayName": "Dynamite"
         }),
         new FishingToolkitBase("Weight11", <FishingToolkitModel>{
             "name": new GameText("Not_Dynamite"),
@@ -137,7 +137,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 0,
             "fishingPower": 4,
-            "displayName": new GameText("Not_Dynamite")
+            "displayName": "Not Dynamite"
         }),
         new FishingToolkitBase("Weight12", <FishingToolkitModel>{
             "name": new GameText("Triple_Threat"),
@@ -148,7 +148,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 6,
             "fishingSpeed": 6,
             "fishingPower": 6,
-            "displayName": new GameText("Triple_Threat")
+            "displayName": "Triple Threat"
         }),
         new FishingToolkitBase("Weight13", <FishingToolkitModel>{
             "name": new GameText("Crash_Box"),
@@ -159,7 +159,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 12,
             "fishingPower": 5,
-            "displayName": new GameText("Crash_Box")
+            "displayName": "Crash Box"
         }),
         new FishingToolkitBase("Weight14", <FishingToolkitModel>{
             "name": new GameText("Fat_Albert"),
@@ -170,7 +170,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 10,
             "fishingSpeed": 0,
             "fishingPower": 19,
-            "displayName": new GameText("Fat_Albert")
+            "displayName": "Fat Albert"
         }),
         new FishingToolkitBase("Line0", <FishingToolkitModel>{
             "name": new GameText("Fishing_Twine"),
@@ -192,7 +192,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 3,
             "fishingPower": 0,
-            "displayName": new GameText("Copper_Twine")
+            "displayName": "Copper Twine"
         }),
         new FishingToolkitBase("Line2", <FishingToolkitModel>{
             "name": new GameText("Silver_Twine"),
@@ -203,7 +203,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 15,
             "fishingSpeed": 0,
             "fishingPower": 0,
-            "displayName": new GameText("Silver_Twine")
+            "displayName": "Silver Twine"
         }),
         new FishingToolkitBase("Line3", <FishingToolkitModel>{
             "name": new GameText("Gold_Twine"),
@@ -214,7 +214,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 22,
             "fishingSpeed": 6,
             "fishingPower": 2,
-            "displayName": new GameText("Gold_Twine")
+            "displayName": "Gold Twine"
         }),
         new FishingToolkitBase("Line4", <FishingToolkitModel>{
             "name": new GameText("Platinum_Twine"),
@@ -225,7 +225,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 35,
             "fishingSpeed": 12,
             "fishingPower": 5,
-            "displayName": new GameText("Platinum_Twine")
+            "displayName": "Platinum Twine"
         }),
         new FishingToolkitBase("Line5", <FishingToolkitModel>{
             "name": new GameText("Leafy_Vines"),
@@ -236,7 +236,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 0,
             "fishingPower": 2,
-            "displayName": new GameText("Leafy_Vines")
+            "displayName": "Leafy Vines"
         }),
         new FishingToolkitBase("Line6", <FishingToolkitModel>{
             "name": new GameText("Fun_Flags"),
@@ -247,7 +247,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 1,
             "fishingPower": 3,
-            "displayName": new GameText("Fun_Flags")
+            "displayName": "Fun Flags"
         }),
         new FishingToolkitBase("Line7", <FishingToolkitModel>{
             "name": new GameText("Electrical_Wire"),
@@ -258,7 +258,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 2,
             "fishingPower": 5,
-            "displayName": new GameText("Electrical_Wiring")
+            "displayName": "Electrical Wiring"
         }),
         new FishingToolkitBase("Line8", <FishingToolkitModel>{
             "name": new GameText("Wiener_Links"),
@@ -269,7 +269,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 3,
             "fishingPower": 10,
-            "displayName": new GameText("Wiener_Links")
+            "displayName": "Wiener Links"
         }),
         new FishingToolkitBase("Line9", <FishingToolkitModel>{
             "name": new GameText("Zeus_Gon_Fishin"),
@@ -280,7 +280,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 5,
             "fishingPower": 20,
-            "displayName": new GameText("Zeus_Gon_Fishin")
+            "displayName": "Zeus Gon Fishin"
         }),
         new FishingToolkitBase("Line10", <FishingToolkitModel>{
             "name": new GameText("Needledrop"),
@@ -291,7 +291,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 5,
             "fishingSpeed": 0,
             "fishingPower": 0,
-            "displayName": new GameText("Needledrop")
+            "displayName": "Needledrop"
         }),
         new FishingToolkitBase("Line11", <FishingToolkitModel>{
             "name": new GameText("Spoons_Lol"),
@@ -302,7 +302,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 9,
             "fishingSpeed": 2,
             "fishingPower": 1,
-            "displayName": new GameText("Scripticus|Spoons")
+            "displayName": "Scripticus Spoons"
         }),
         new FishingToolkitBase("Line12", <FishingToolkitModel>{
             "name": new GameText("Its_a_Boy"),
@@ -313,7 +313,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 0,
             "fishingSpeed": 15,
             "fishingPower": 5,
-            "displayName": new GameText("Its_a_Boy|Celebration")
+            "displayName": "Its a Boy Celebration"
         }),
         new FishingToolkitBase("Line13", <FishingToolkitModel>{
             "name": new GameText("Its_a_Girl"),
@@ -324,7 +324,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 15,
             "fishingSpeed": 5,
             "fishingPower": 0,
-            "displayName": new GameText("Its_a_Girl|Celebration")
+            "displayName": "Its a Girl Celebration"
         }),
         new FishingToolkitBase("Line14", <FishingToolkitModel>{
             "name": new GameText("Its_Alright"),
@@ -335,7 +335,7 @@ export const initFishingToolkitRepo = () => {
             "fishingExp": 8,
             "fishingSpeed": 8,
             "fishingPower": 8,
-            "displayName": new GameText("Its_Alright|Celebration")
+            "displayName": "Its Alright Celebration"
         })    
 ]
 }

@@ -1,6 +1,6 @@
 # HourlyKillRate
 
-6 rules, rewritten from the game bundle.
+7 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -8,6 +8,7 @@
 
 - [Catching](#catching)
 - [Choppin](#choppin)
+- [Fighting](#fighting)
 - [Fishing](#fishing)
 - [Mining](#mining)
 - [Spelunking](#spelunking)
@@ -43,6 +44,54 @@ round(
 
 **Follows on to:** [ChoppinSpeed](SkillStats.md#choppinspeed)
 
+### Fighting
+
+```python
+t.HourlyKillsMAP = i
+i = []
+t = i
+cache.DNSM.HourlyKillsMAPoutput = i
+cache.DNSM.HourlyKillsHealsHRdn = 0
+t = cache.DNSM.HourlyKillsMAP
+t.H = save.MapMonstersList[0].ActorEvents_1._MonsterHPtot
+t = cache.DNSM.HourlyKillsMAP
+t.D = DamageDealed("Max")
+    * (
+        DamageDealed("Mastery")
+        + (1 - DamageDealed("Mastery")) / 2
+    )
+    * (
+        1
+        + (CritDamage() - 1)
+        * (CritChance() / 100)
+    )
+    * (ArbitraryCode("HitChancePCT") / 100)
+    * max(afkAttackBonses("D", 0), 1)
+t = cache.DNSM.HourlyKillsMAP
+t.N = save.MonstersOnScreen[floor(save.CurrentMap)]
+t = cache.DNSM.HourlyKillsMAP
+t.d = CustomLists.MapDetails[floor(save.CurrentMap)][1][1]
+cache.DNSM.HourlyKillsMAP.R = save.MonsterDefinitionsGET[save.MapMonstersList[0].ActorEvents_1._MonsterType].RespawnTime
+t = cache.DNSM.HourlyKillsMAP
+t.K = min(max(afkAttackBonses("K", 0), 1), 2.2)
+t = cache.DNSM.HourlyKillsMAP
+t.m = PlayerSpeedBonus()
+t = cache.DNSM.HourlyKillsMAP
+t.r = ActionWaitTime("AFK")
+t = cache.DNSM.HourlyKillsMAP
+t.A = ArbitraryCode("HitChancePCT")
+t = cache.DNSM
+t.HourlyKillsMAPoutput = CalcAwayKills(
+    cache.DNSM.HourlyKillsMAP, "Killing"
+)
+return floor(3600 * cache.DNSM.HourlyKillsMAPoutput[0])
+```
+
+**Uses:** `ActionWaitTime`, `ArbitraryCode`, `CalcAwayKills`, `CritChance`, `CritDamage`, `DamageDealed`, `PlayerSpeedBonus`, `afkAttackBonses`  
+**Reads:** `CurrentMap`, `CustomLists`, `DNSM`, `DummyNumbersStatManager`, `MapMonstersList`, `MonsterDefinitionsGET`, `MonstersOnScreen`  
+
+**Follows on to:** [AFK](ActionWaitTime.md#afk), [HitChancePCT](ArbitraryCode.md#hitchancepct), [Mastery](DamageDealed.md#mastery), [Max](DamageDealed.md#max)
+
 ### Fishing
 
 ```python
@@ -76,6 +125,8 @@ else:
 
 **Uses:** `RunCodeOfTypeXforThingY`, `SkillStats`, `afkAttackBonses`  
 **Reads:** `CurrentMap`, `CustomLists`, `DummyNumbersStatManager`, `MapMonstersList`, `MonsterDefinitionsGET`  
+
+**Follows on to:** [MiningSpeed](SkillStats.md#miningspeed)
 
 ### Spelunking
 

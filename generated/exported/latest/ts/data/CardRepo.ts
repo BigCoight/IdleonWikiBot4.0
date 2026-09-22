@@ -313,7 +313,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Yum Yum Desert",
             "order": 15
         }),
@@ -323,7 +323,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Yum Yum Desert",
             "order": 16
         }),
@@ -463,7 +463,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Easy Resources",
             "order": 14
         }),
@@ -473,7 +473,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Easy Resources",
             "order": 15
         }),
@@ -483,7 +483,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Easy Resources",
             "order": 16
         }),
@@ -803,7 +803,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Medium Resources",
             "order": 32
         }),
@@ -1323,7 +1323,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Hard Resources",
             "order": 36
         }),
@@ -1333,7 +1333,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Hard Resources",
             "order": 37
         }),
@@ -1343,7 +1343,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Hard Resources",
             "order": 38
         }),
@@ -1353,7 +1353,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Hard Resources",
             "order": 39
         }),
@@ -1363,7 +1363,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Hard Resources",
             "order": 40
         }),
@@ -1513,7 +1513,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Hyperion Nebula",
             "order": 15
         }),
@@ -1523,7 +1523,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Hyperion Nebula",
             "order": 16
         }),
@@ -1703,7 +1703,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Smolderin' Plateau",
             "order": 18
         }),
@@ -1713,7 +1713,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Smolderin' Plateau",
             "order": 19
         }),
@@ -1723,7 +1723,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Smolderin' Plateau",
             "order": 20
         }),
@@ -1733,7 +1733,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Smolderin' Plateau",
             "order": 21
         }),
@@ -1743,7 +1743,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Smolderin' Plateau",
             "order": 22
         }),
@@ -1753,7 +1753,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Smolderin' Plateau",
             "order": 23
         }),
@@ -1763,7 +1763,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Smolderin' Plateau",
             "order": 24
         }),
@@ -1923,7 +1923,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Spirited Valley",
             "order": 16
         }),
@@ -2183,7 +2183,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Shimmerfin Deep",
             "order": 26
         }),
@@ -2193,7 +2193,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Shimmerfin Deep",
             "order": 27
         }),
@@ -2203,7 +2203,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Shimmerfin Deep",
             "order": 28
         }),
@@ -2213,7 +2213,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Shimmerfin Deep",
             "order": 29
         }),
@@ -2223,7 +2223,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Shimmerfin Deep",
             "order": 30
         }),
@@ -2233,7 +2233,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Shimmerfin Deep",
             "order": 31
         }),
@@ -2243,7 +2243,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Shimmerfin Deep",
             "order": 32
         }),
@@ -2483,7 +2483,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Dungeons",
             "order": 24
         }),
@@ -2783,7 +2783,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Bosses",
             "order": 30
         }),
@@ -2793,7 +2793,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Bosses",
             "order": 31
         }),
@@ -2803,7 +2803,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Bosses",
             "order": 32
         }),
@@ -2813,7 +2813,7 @@ export const initCardRepo = () => {
             "tierRequirement": 2,
             "effect": new GameText("+{%_Monster_EXP_While_Active"),
             "bonus": 3,
-            "displayName": "Ghost (Event) Card",
+            "displayName": "Ghost Card",
             "category": "Event",
             "order": 1
         }),
@@ -3063,7 +3063,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Event",
             "order": 26
         }),
@@ -3073,7 +3073,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Event",
             "order": 27
         }),
@@ -3083,7 +3083,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Event",
             "order": 28
         }),
@@ -3093,7 +3093,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Event",
             "order": 29
         }),
@@ -3103,7 +3103,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Event",
             "order": 30
         }),
@@ -3113,7 +3113,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Event",
             "order": 31
         }),
@@ -3123,7 +3123,7 @@ export const initCardRepo = () => {
             "tierRequirement": 10,
             "effect": new GameText("+{%_Base_HP"),
             "bonus": 3,
-            "displayName": "FILLER",
+            "displayName": "Green Mushroom Card",
             "category": "Event",
             "order": 32
         })    

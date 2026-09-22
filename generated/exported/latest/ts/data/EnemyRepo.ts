@@ -15,7 +15,7 @@ export const initEnemyRepo = () => {
     return [    
         new EnemyBase(0, <EnemyModel>{
             "internalName": "ForgeA",
-            "displayName": new GameText("Fire_Forge"),
+            "displayName": "Fire Forge",
             "details": {
                 "internalName": "ForgeA",
                 "name": new GameText("Fire_Forge"),
@@ -107,7 +107,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fire_Forge")
+                "displayName": "Fire Forge"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -115,7 +115,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(1, <EnemyModel>{
             "internalName": "ForgeB",
-            "displayName": new GameText("Cinder_Forge"),
+            "displayName": "Cinder Forge",
             "details": {
                 "internalName": "ForgeB",
                 "name": new GameText("Cinder_Forge"),
@@ -179,7 +179,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Cinder_Forge")
+                "displayName": "Cinder Forge"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -187,7 +187,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(2, <EnemyModel>{
             "internalName": "Bandit_Bob",
-            "displayName": new GameText("Bandit_Bob"),
+            "displayName": "Bandit Bob",
             "details": {
                 "internalName": "Bandit_Bob",
                 "name": new GameText("Bandit_Bob"),
@@ -265,7 +265,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bandit_Bob")
+                "displayName": "Bandit Bob"
             },
             "mapData": undefined,
             "navigation": {
@@ -275,13 +275,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Bandit_Bob")
+                "displayName": "Bandit Bob"
             },
             "boss": undefined
         }),
         new EnemyBase(3, <EnemyModel>{
             "internalName": "SoulCard1",
-            "displayName": new GameText("Forest_Soul"),
+            "displayName": "Forest Soul",
             "details": {
                 "internalName": "SoulCard1",
                 "name": new GameText("Forest_Soul"),
@@ -352,7 +352,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Forest_Soul")
+                "displayName": "Forest Soul"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -360,7 +360,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(4, <EnemyModel>{
             "internalName": "SoulCard2",
-            "displayName": new GameText("Dune_Soul"),
+            "displayName": "Dune Soul",
             "details": {
                 "internalName": "SoulCard2",
                 "name": new GameText("Dune_Soul"),
@@ -431,7 +431,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dune_Soul")
+                "displayName": "Dune Soul"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -439,7 +439,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(5, <EnemyModel>{
             "internalName": "SoulCard3",
-            "displayName": new GameText("Rooted_Soul"),
+            "displayName": "Rooted Soul",
             "details": {
                 "internalName": "SoulCard3",
                 "name": new GameText("Rooted_Soul"),
@@ -510,7 +510,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Rooted_Soul")
+                "displayName": "Rooted Soul"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -518,7 +518,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(6, <EnemyModel>{
             "internalName": "SoulCard4",
-            "displayName": new GameText("Frigid_Soul"),
+            "displayName": "Frigid Soul",
             "details": {
                 "internalName": "SoulCard4",
                 "name": new GameText("Frigid_Soul"),
@@ -589,7 +589,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Frigid_Soul")
+                "displayName": "Frigid Soul"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -597,7 +597,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(7, <EnemyModel>{
             "internalName": "SoulCard5",
-            "displayName": new GameText("Squishy_Soul"),
+            "displayName": "Squishy Soul",
             "details": {
                 "internalName": "SoulCard5",
                 "name": new GameText("Squishy_Soul"),
@@ -668,7 +668,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Squishy_Soul")
+                "displayName": "Squishy Soul"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -676,7 +676,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(8, <EnemyModel>{
             "internalName": "SoulCard6",
-            "displayName": new GameText("Oozie_Soul"),
+            "displayName": "Oozie Soul",
             "details": {
                 "internalName": "SoulCard6",
                 "name": new GameText("Oozie_Soul"),
@@ -747,7 +747,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Oozie_Soul")
+                "displayName": "Oozie Soul"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -755,7 +755,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(9, <EnemyModel>{
             "internalName": "SoulCard7",
-            "displayName": new GameText("Breezy_Soul"),
+            "displayName": "Breezy Soul",
             "details": {
                 "internalName": "SoulCard7",
                 "name": new GameText("Breezy_Soul"),
@@ -826,7 +826,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Breezy_Soul")
+                "displayName": "Breezy Soul"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -834,7 +834,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(10, <EnemyModel>{
             "internalName": "SoulCard8",
-            "displayName": new GameText("Deepsea_Soul"),
+            "displayName": "Deepsea Soul",
             "details": {
                 "internalName": "SoulCard8",
                 "name": new GameText("Deepsea_Soul"),
@@ -905,7 +905,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Deepsea_Soul")
+                "displayName": "Deepsea Soul"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -913,7 +913,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(11, <EnemyModel>{
             "internalName": "CritterCard1",
-            "displayName": new GameText("Froge"),
+            "displayName": "Froge",
             "details": {
                 "internalName": "CritterCard1",
                 "name": new GameText("Froge"),
@@ -963,7 +963,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Froge")
+                "displayName": "Froge"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -971,7 +971,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(12, <EnemyModel>{
             "internalName": "CritterCard2",
-            "displayName": new GameText("Crabbo"),
+            "displayName": "Crabbo",
             "details": {
                 "internalName": "CritterCard2",
                 "name": new GameText("Crabbo"),
@@ -1021,7 +1021,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crabbo")
+                "displayName": "Crabbo"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1029,7 +1029,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(13, <EnemyModel>{
             "internalName": "CritterCard3",
-            "displayName": new GameText("Scorpie"),
+            "displayName": "Scorpie",
             "details": {
                 "internalName": "CritterCard3",
                 "name": new GameText("Scorpie"),
@@ -1079,7 +1079,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Scorpie")
+                "displayName": "Scorpie"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1087,7 +1087,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(14, <EnemyModel>{
             "internalName": "CritterCard4",
-            "displayName": new GameText("Mousey"),
+            "displayName": "Mousey",
             "details": {
                 "internalName": "CritterCard4",
                 "name": new GameText("Mousey"),
@@ -1137,7 +1137,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mousey")
+                "displayName": "Mousey"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1145,7 +1145,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(15, <EnemyModel>{
             "internalName": "CritterCard5",
-            "displayName": new GameText("Owlio"),
+            "displayName": "Owlio",
             "details": {
                 "internalName": "CritterCard5",
                 "name": new GameText("Owlio"),
@@ -1195,7 +1195,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Owlio")
+                "displayName": "Owlio"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1203,7 +1203,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(16, <EnemyModel>{
             "internalName": "CritterCard6",
-            "displayName": new GameText("Pingy"),
+            "displayName": "Pingy",
             "details": {
                 "internalName": "CritterCard6",
                 "name": new GameText("Pingy"),
@@ -1253,7 +1253,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Pingy")
+                "displayName": "Pingy"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1261,7 +1261,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(17, <EnemyModel>{
             "internalName": "CritterCard7",
-            "displayName": new GameText("Bunny"),
+            "displayName": "Bunny",
             "details": {
                 "internalName": "CritterCard7",
                 "name": new GameText("Bunny"),
@@ -1311,7 +1311,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bunny")
+                "displayName": "Bunny"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1319,7 +1319,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(18, <EnemyModel>{
             "internalName": "CritterCard8",
-            "displayName": new GameText("Dung_Beat"),
+            "displayName": "Dung Beat",
             "details": {
                 "internalName": "CritterCard8",
                 "name": new GameText("Dung_Beat"),
@@ -1369,7 +1369,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dung_Beat")
+                "displayName": "Dung Beat"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1377,7 +1377,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(19, <EnemyModel>{
             "internalName": "CritterCard9",
-            "displayName": new GameText("Honker"),
+            "displayName": "Honker",
             "details": {
                 "internalName": "CritterCard9",
                 "name": new GameText("Honker"),
@@ -1427,7 +1427,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Honker")
+                "displayName": "Honker"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1435,7 +1435,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(20, <EnemyModel>{
             "internalName": "CritterCard10",
-            "displayName": new GameText("Blobfish"),
+            "displayName": "Blobfish",
             "details": {
                 "internalName": "CritterCard10",
                 "name": new GameText("Blobfish"),
@@ -1485,7 +1485,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Blobfish")
+                "displayName": "Blobfish"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1493,7 +1493,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(21, <EnemyModel>{
             "internalName": "CritterCard11",
-            "displayName": new GameText("Tuttle"),
+            "displayName": "Tuttle",
             "details": {
                 "internalName": "CritterCard11",
                 "name": new GameText("Tuttle"),
@@ -1543,7 +1543,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Tuttle")
+                "displayName": "Tuttle"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1551,7 +1551,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(22, <EnemyModel>{
             "internalName": "Cooking",
-            "displayName": new GameText("Cooking"),
+            "displayName": "Cooking",
             "details": {
                 "internalName": "Cooking",
                 "name": new GameText("Cooking"),
@@ -1583,7 +1583,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(23, <EnemyModel>{
             "internalName": "Laboratory",
-            "displayName": new GameText("Laboratory"),
+            "displayName": "Laboratory",
             "details": {
                 "internalName": "Laboratory",
                 "name": new GameText("Laboratory"),
@@ -1615,7 +1615,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(24, <EnemyModel>{
             "internalName": "Divinity",
-            "displayName": new GameText("Divinity"),
+            "displayName": "Divinity",
             "details": {
                 "internalName": "Divinity",
                 "name": new GameText("Divinity"),
@@ -1647,7 +1647,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(25, <EnemyModel>{
             "internalName": "riftAll",
-            "displayName": new GameText("The_Rift"),
+            "displayName": "The Rift",
             "details": {
                 "internalName": "riftAll",
                 "name": new GameText("The_Rift"),
@@ -1690,7 +1690,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("The_Rift")
+                "displayName": "The Rift"
             },
             "mapData": {
                 "enemy": "riftAll",
@@ -1703,14 +1703,14 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     100
                 ],
-                "displayName": new GameText("The_Rift")
+                "displayName": "The Rift"
             },
             "navigation": undefined,
             "boss": undefined
         }),
         new EnemyBase(26, <EnemyModel>{
             "internalName": "rift1",
-            "displayName": new GameText("Rift_Spooker"),
+            "displayName": "Rift Spooker",
             "details": {
                 "internalName": "rift1",
                 "name": new GameText("Rift_Spooker"),
@@ -1753,7 +1753,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Rift_Spooker")
+                "displayName": "Rift Spooker"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1761,7 +1761,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(27, <EnemyModel>{
             "internalName": "rift2",
-            "displayName": new GameText("Rift_Slug"),
+            "displayName": "Rift Slug",
             "details": {
                 "internalName": "rift2",
                 "name": new GameText("Rift_Slug"),
@@ -1804,7 +1804,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Rift_Slug")
+                "displayName": "Rift Slug"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1812,7 +1812,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(28, <EnemyModel>{
             "internalName": "rift3",
-            "displayName": new GameText("Rift_Jocund"),
+            "displayName": "Rift Jocund",
             "details": {
                 "internalName": "rift3",
                 "name": new GameText("Rift_Jocund"),
@@ -1855,7 +1855,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Rift_Jocund")
+                "displayName": "Rift Jocund"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1863,7 +1863,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(29, <EnemyModel>{
             "internalName": "rift4",
-            "displayName": new GameText("Rift_Hivemind"),
+            "displayName": "Rift Hivemind",
             "details": {
                 "internalName": "rift4",
                 "name": new GameText("Rift_Hivemind"),
@@ -1906,7 +1906,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Rift_Hivemind")
+                "displayName": "Rift Hivemind"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1914,7 +1914,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(30, <EnemyModel>{
             "internalName": "rift5",
-            "displayName": new GameText("Rift_Stalker"),
+            "displayName": "Rift Stalker",
             "details": {
                 "internalName": "rift5",
                 "name": new GameText("Rift_Stalker"),
@@ -1957,7 +1957,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Rift_Stalker")
+                "displayName": "Rift Stalker"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -1965,7 +1965,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(31, <EnemyModel>{
             "internalName": "frogP",
-            "displayName": new GameText("Poisonic_Frog"),
+            "displayName": "Poisonic Frog",
             "details": {
                 "internalName": "frogP",
                 "name": new GameText("Poisonic_Frog"),
@@ -2015,7 +2015,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Poisonic_Frog")
+                "displayName": "Poisonic Frog"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2023,7 +2023,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(32, <EnemyModel>{
             "internalName": "frogNest",
-            "displayName": new GameText("Frog_Nest"),
+            "displayName": "Frog Nest",
             "details": {
                 "internalName": "frogNest",
                 "name": new GameText("Frog_Nest"),
@@ -2059,7 +2059,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Frog_Nest")
+                "displayName": "Frog Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2067,7 +2067,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(33, <EnemyModel>{
             "internalName": "frogD",
-            "displayName": new GameText("Globohopper"),
+            "displayName": "Globohopper",
             "details": {
                 "internalName": "frogD",
                 "name": new GameText("Globohopper"),
@@ -2117,7 +2117,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Globohopper")
+                "displayName": "Globohopper"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2125,7 +2125,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(34, <EnemyModel>{
             "internalName": "frogY",
-            "displayName": new GameText("King_Frog"),
+            "displayName": "King Frog",
             "details": {
                 "internalName": "frogY",
                 "name": new GameText("King_Frog"),
@@ -2175,7 +2175,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("King_Frog")
+                "displayName": "King Frog"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2183,7 +2183,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(35, <EnemyModel>{
             "internalName": "frogR",
-            "displayName": new GameText("Lava_Slimer"),
+            "displayName": "Lava Slimer",
             "details": {
                 "internalName": "frogR",
                 "name": new GameText("Lava_Slimer"),
@@ -2233,7 +2233,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Lava_Slimer")
+                "displayName": "Lava Slimer"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2241,7 +2241,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(36, <EnemyModel>{
             "internalName": "frogW",
-            "displayName": new GameText("Chromatium_Frog"),
+            "displayName": "Chromatium Frog",
             "details": {
                 "internalName": "frogW",
                 "name": new GameText("Chromatium_Frog"),
@@ -2291,7 +2291,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chromatium_Frog")
+                "displayName": "Chromatium Frog"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2299,7 +2299,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(37, <EnemyModel>{
             "internalName": "frogGG",
-            "displayName": new GameText("Eldritch_Croaker"),
+            "displayName": "Eldritch Croaker",
             "details": {
                 "internalName": "frogGG",
                 "name": new GameText("Eldritch_Croaker"),
@@ -2349,7 +2349,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Eldritch_Croaker")
+                "displayName": "Eldritch Croaker"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2357,7 +2357,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(38, <EnemyModel>{
             "internalName": "frogGR",
-            "displayName": new GameText("Grandfrogger"),
+            "displayName": "Grandfrogger",
             "details": {
                 "internalName": "frogGR",
                 "name": new GameText("Grandfrogger"),
@@ -2407,7 +2407,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Grandfrogger")
+                "displayName": "Grandfrogger"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2415,7 +2415,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(39, <EnemyModel>{
             "internalName": "frogGR2",
-            "displayName": new GameText("Rotting_Grandfrogger"),
+            "displayName": "Rotting Grandfrogger",
             "details": {
                 "internalName": "frogGR2",
                 "name": new GameText("Rotting_Grandfrogger"),
@@ -2465,7 +2465,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Rotting_Grandfrogger")
+                "displayName": "Rotting Grandfrogger"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2473,7 +2473,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(40, <EnemyModel>{
             "internalName": "frogGR3",
-            "displayName": new GameText("Forlorn_Grandfrogger"),
+            "displayName": "Forlorn Grandfrogger",
             "details": {
                 "internalName": "frogGR3",
                 "name": new GameText("Forlorn_Grandfrogger"),
@@ -2523,7 +2523,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Forlorn_Grandfrogger")
+                "displayName": "Forlorn Grandfrogger"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2531,7 +2531,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(41, <EnemyModel>{
             "internalName": "frogGR4",
-            "displayName": new GameText("Vengeful_Grandfrogger"),
+            "displayName": "Vengeful Grandfrogger",
             "details": {
                 "internalName": "frogGR4",
                 "name": new GameText("Vengeful_Grandfrogger"),
@@ -2581,7 +2581,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Vengeful_Grandfrogger")
+                "displayName": "Vengeful Grandfrogger"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2589,7 +2589,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(42, <EnemyModel>{
             "internalName": "Meteor",
-            "displayName": new GameText("Fallen_Meteor"),
+            "displayName": "Fallen Meteor",
             "details": {
                 "internalName": "Meteor",
                 "name": new GameText("Fallen_Meteor"),
@@ -2625,7 +2625,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fallen_Meteor")
+                "displayName": "Fallen Meteor"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2633,7 +2633,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(43, <EnemyModel>{
             "internalName": "rocky",
-            "displayName": new GameText("Grumblo"),
+            "displayName": "Grumblo",
             "details": {
                 "internalName": "rocky",
                 "name": new GameText("Grumblo"),
@@ -2683,7 +2683,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Grumblo")
+                "displayName": "Grumblo"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2691,7 +2691,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(44, <EnemyModel>{
             "internalName": "cactus",
-            "displayName": new GameText("Cactopunk"),
+            "displayName": "Cactopunk",
             "details": {
                 "internalName": "cactus",
                 "name": new GameText("Cactopunk"),
@@ -2741,7 +2741,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Cactopunk")
+                "displayName": "Cactopunk"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2749,7 +2749,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(45, <EnemyModel>{
             "internalName": "totem",
-            "displayName": new GameText("Lazlo"),
+            "displayName": "Lazlo",
             "details": {
                 "internalName": "totem",
                 "name": new GameText("Lazlo"),
@@ -2799,7 +2799,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Lazlo")
+                "displayName": "Lazlo"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2807,7 +2807,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(46, <EnemyModel>{
             "internalName": "target",
-            "displayName": new GameText("Target"),
+            "displayName": "Target",
             "details": {
                 "internalName": "target",
                 "name": new GameText("Target"),
@@ -2857,7 +2857,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Target")
+                "displayName": "Target"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2865,7 +2865,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(47, <EnemyModel>{
             "internalName": "steakR",
-            "displayName": new GameText("Beefie"),
+            "displayName": "Beefie",
             "details": {
                 "internalName": "steakR",
                 "name": new GameText("Beefie"),
@@ -2915,7 +2915,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Beefie")
+                "displayName": "Beefie"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2923,7 +2923,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(48, <EnemyModel>{
             "internalName": "potatoB",
-            "displayName": new GameText("Crescent_Spud"),
+            "displayName": "Crescent Spud",
             "details": {
                 "internalName": "potatoB",
                 "name": new GameText("Crescent_Spud"),
@@ -2973,7 +2973,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crescent_Spud")
+                "displayName": "Crescent Spud"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -2981,7 +2981,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(49, <EnemyModel>{
             "internalName": "snakeZ",
-            "displayName": new GameText("Snakenhotep"),
+            "displayName": "Snakenhotep",
             "details": {
                 "internalName": "snakeZ",
                 "name": new GameText("Snakenhotep"),
@@ -3031,7 +3031,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Snakenhotep")
+                "displayName": "Snakenhotep"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -3039,7 +3039,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(50, <EnemyModel>{
             "internalName": "snakeZ2",
-            "displayName": new GameText("Enraged_Snakenhotep"),
+            "displayName": "Enraged Snakenhotep",
             "details": {
                 "internalName": "snakeZ2",
                 "name": new GameText("Enraged_Snakenhotep"),
@@ -3089,7 +3089,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Enraged_Snakenhotep")
+                "displayName": "Enraged Snakenhotep"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -3097,7 +3097,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(51, <EnemyModel>{
             "internalName": "snakeZ3",
-            "displayName": new GameText("Inevitable_Snakenhotep"),
+            "displayName": "Inevitable Snakenhotep",
             "details": {
                 "internalName": "snakeZ3",
                 "name": new GameText("Inevitable_Snakenhotep"),
@@ -3147,7 +3147,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Inevitable_Snakenhotep")
+                "displayName": "Inevitable Snakenhotep"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -3155,7 +3155,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(52, <EnemyModel>{
             "internalName": "iceknight",
-            "displayName": new GameText("Ice_Guard"),
+            "displayName": "Ice Guard",
             "details": {
                 "internalName": "iceknight",
                 "name": new GameText("Ice_Guard"),
@@ -3205,7 +3205,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ice_Guard")
+                "displayName": "Ice Guard"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -3213,7 +3213,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(53, <EnemyModel>{
             "internalName": "iceBossZ",
-            "displayName": new GameText("Glaciaxus"),
+            "displayName": "Glaciaxus",
             "details": {
                 "internalName": "iceBossZ",
                 "name": new GameText("Glaciaxus"),
@@ -3270,7 +3270,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Glaciaxus")
+                "displayName": "Glaciaxus"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -3278,7 +3278,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(54, <EnemyModel>{
             "internalName": "iceBossZ2",
-            "displayName": new GameText("Golden_Glaciaxus"),
+            "displayName": "Golden Glaciaxus",
             "details": {
                 "internalName": "iceBossZ2",
                 "name": new GameText("Golden_Glaciaxus"),
@@ -3335,7 +3335,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Golden_Glaciaxus")
+                "displayName": "Golden Glaciaxus"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -3343,7 +3343,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(55, <EnemyModel>{
             "internalName": "iceBossZ3",
-            "displayName": new GameText("Caustic_Glaciaxus"),
+            "displayName": "Caustic Glaciaxus",
             "details": {
                 "internalName": "iceBossZ3",
                 "name": new GameText("Caustic_Glaciaxus"),
@@ -3400,7 +3400,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Caustic_Glaciaxus")
+                "displayName": "Caustic Glaciaxus"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -3408,7 +3408,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(56, <EnemyModel>{
             "internalName": "Crystal0",
-            "displayName": new GameText("Crystal_Carrot"),
+            "displayName": "Crystal Carrot",
             "details": {
                 "internalName": "Crystal0",
                 "name": new GameText("Crystal_Carrot"),
@@ -3507,7 +3507,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crystal_Carrot")
+                "displayName": "Crystal Carrot"
             },
             "mapData": undefined,
             "navigation": {
@@ -3517,13 +3517,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": false,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Crystal_Carrot")
+                "displayName": "Crystal Carrot"
             },
             "boss": undefined
         }),
         new EnemyBase(57, <EnemyModel>{
             "internalName": "Crystal1",
-            "displayName": new GameText("Crystal_Crabal"),
+            "displayName": "Crystal Crabal",
             "details": {
                 "internalName": "Crystal1",
                 "name": new GameText("Crystal_Crabal"),
@@ -3622,7 +3622,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crystal_Crabal")
+                "displayName": "Crystal Crabal"
             },
             "mapData": undefined,
             "navigation": {
@@ -3632,13 +3632,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": false,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Crystal_Crabal")
+                "displayName": "Crystal Crabal"
             },
             "boss": undefined
         }),
         new EnemyBase(58, <EnemyModel>{
             "internalName": "Crystal2",
-            "displayName": new GameText("Crystal_Cattle"),
+            "displayName": "Crystal Cattle",
             "details": {
                 "internalName": "Crystal2",
                 "name": new GameText("Crystal_Cattle"),
@@ -3737,7 +3737,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crystal_Cattle")
+                "displayName": "Crystal Cattle"
             },
             "mapData": undefined,
             "navigation": {
@@ -3747,13 +3747,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": false,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Crystal_Cattle")
+                "displayName": "Crystal Cattle"
             },
             "boss": undefined
         }),
         new EnemyBase(59, <EnemyModel>{
             "internalName": "Crystal3",
-            "displayName": new GameText("Crystal_Custard"),
+            "displayName": "Crystal Custard",
             "details": {
                 "internalName": "Crystal3",
                 "name": new GameText("Crystal_Custard"),
@@ -3838,7 +3838,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crystal_Custard")
+                "displayName": "Crystal Custard"
             },
             "mapData": undefined,
             "navigation": {
@@ -3848,13 +3848,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": false,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Crystal_Custard")
+                "displayName": "Crystal Custard"
             },
             "boss": undefined
         }),
         new EnemyBase(60, <EnemyModel>{
             "internalName": "Crystal4",
-            "displayName": new GameText("Crystal_Capybara"),
+            "displayName": "Crystal Capybara",
             "details": {
                 "internalName": "Crystal4",
                 "name": new GameText("Crystal_Capybara"),
@@ -3932,7 +3932,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crystal_Capybara")
+                "displayName": "Crystal Capybara"
             },
             "mapData": undefined,
             "navigation": {
@@ -3942,13 +3942,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": false,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Crystal_Capybara")
+                "displayName": "Crystal Capybara"
             },
             "boss": undefined
         }),
         new EnemyBase(61, <EnemyModel>{
             "internalName": "Crystal5",
-            "displayName": new GameText("Crystal_Candalight"),
+            "displayName": "Crystal Candalight",
             "details": {
                 "internalName": "Crystal5",
                 "name": new GameText("Crystal_Candalight"),
@@ -4033,7 +4033,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crystal_Candalight")
+                "displayName": "Crystal Candalight"
             },
             "mapData": undefined,
             "navigation": {
@@ -4043,13 +4043,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": false,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Crystal_Candalight")
+                "displayName": "Crystal Candalight"
             },
             "boss": undefined
         }),
         new EnemyBase(62, <EnemyModel>{
             "internalName": "Crystal6",
-            "displayName": new GameText("Crystal_Cuttlefish"),
+            "displayName": "Crystal Cuttlefish",
             "details": {
                 "internalName": "Crystal6",
                 "name": new GameText("Crystal_Cuttlefish"),
@@ -4106,7 +4106,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crystal_Cuttlefish")
+                "displayName": "Crystal Cuttlefish"
             },
             "mapData": undefined,
             "navigation": {
@@ -4116,13 +4116,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": false,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Crystal_Cuttlefish")
+                "displayName": "Crystal Cuttlefish"
             },
             "boss": undefined
         }),
         new EnemyBase(63, <EnemyModel>{
             "internalName": "mushG",
-            "displayName": new GameText("Green_Mushroom"),
+            "displayName": "Green Mushroom",
             "details": {
                 "internalName": "mushG",
                 "name": new GameText("Green_Mushroom"),
@@ -4207,7 +4207,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Green_Mushroom")
+                "displayName": "Green Mushroom"
             },
             "mapData": {
                 "enemy": "mushG",
@@ -4220,7 +4220,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     21
                 ],
-                "displayName": new GameText("Green_Mushroom")
+                "displayName": "Green Mushroom"
             },
             "navigation": {
                 "internalName": "mushG",
@@ -4229,13 +4229,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Green_Mushroom")
+                "displayName": "Green Mushroom"
             },
             "boss": undefined
         }),
         new EnemyBase(64, <EnemyModel>{
             "internalName": "frogG",
-            "displayName": new GameText("Frog"),
+            "displayName": "Frog",
             "details": {
                 "internalName": "frogG",
                 "name": new GameText("Frog"),
@@ -4334,7 +4334,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Frog")
+                "displayName": "Frog"
             },
             "mapData": {
                 "enemy": "frogG",
@@ -4347,7 +4347,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     25
                 ],
-                "displayName": new GameText("Frog")
+                "displayName": "Frog"
             },
             "navigation": {
                 "internalName": "frogG",
@@ -4356,13 +4356,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Frog")
+                "displayName": "Frog"
             },
             "boss": undefined
         }),
         new EnemyBase(65, <EnemyModel>{
             "internalName": "beanG",
-            "displayName": new GameText("Bored_Bean"),
+            "displayName": "Bored Bean",
             "details": {
                 "internalName": "beanG",
                 "name": new GameText("Bored_Bean"),
@@ -4440,7 +4440,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bored_Bean")
+                "displayName": "Bored Bean"
             },
             "mapData": {
                 "enemy": "beanG",
@@ -4454,7 +4454,7 @@ export const initEnemyRepo = () => {
                     50,
                     2000
                 ],
-                "displayName": new GameText("Bored_Bean")
+                "displayName": "Bored Bean"
             },
             "navigation": {
                 "internalName": "beanG",
@@ -4463,13 +4463,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Bored_Bean")
+                "displayName": "Bored Bean"
             },
             "boss": undefined
         }),
         new EnemyBase(66, <EnemyModel>{
             "internalName": "slimeG",
-            "displayName": new GameText("Slime"),
+            "displayName": "Slime",
             "details": {
                 "internalName": "slimeG",
                 "name": new GameText("Slime"),
@@ -4554,7 +4554,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Slime")
+                "displayName": "Slime"
             },
             "mapData": {
                 "enemy": "slimeG",
@@ -4568,7 +4568,7 @@ export const initEnemyRepo = () => {
                     60,
                     3000
                 ],
-                "displayName": new GameText("Slime")
+                "displayName": "Slime"
             },
             "navigation": {
                 "internalName": "slimeG",
@@ -4577,13 +4577,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Slime")
+                "displayName": "Slime"
             },
             "boss": undefined
         }),
         new EnemyBase(67, <EnemyModel>{
             "internalName": "snakeG",
-            "displayName": new GameText("Baby_Boa"),
+            "displayName": "Baby Boa",
             "details": {
                 "internalName": "snakeG",
                 "name": new GameText("Baby_Boa"),
@@ -4682,7 +4682,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Baby_Boa")
+                "displayName": "Baby Boa"
             },
             "mapData": {
                 "enemy": "snakeG",
@@ -4695,7 +4695,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     90
                 ],
-                "displayName": new GameText("Baby_Boa")
+                "displayName": "Baby Boa"
             },
             "navigation": {
                 "internalName": "snakeG",
@@ -4704,13 +4704,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Baby_Boa")
+                "displayName": "Baby Boa"
             },
             "boss": undefined
         }),
         new EnemyBase(68, <EnemyModel>{
             "internalName": "carrotO",
-            "displayName": new GameText("Carrotman"),
+            "displayName": "Carrotman",
             "details": {
                 "internalName": "carrotO",
                 "name": new GameText("Carrotman"),
@@ -4774,7 +4774,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Carrotman")
+                "displayName": "Carrotman"
             },
             "mapData": {
                 "enemy": "carrotO",
@@ -4788,7 +4788,7 @@ export const initEnemyRepo = () => {
                     120,
                     2000
                 ],
-                "displayName": new GameText("Carrotman")
+                "displayName": "Carrotman"
             },
             "navigation": {
                 "internalName": "carrotO",
@@ -4797,13 +4797,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Carrotman")
+                "displayName": "Carrotman"
             },
             "boss": undefined
         }),
         new EnemyBase(69, <EnemyModel>{
             "internalName": "goblinG",
-            "displayName": new GameText("Glublin"),
+            "displayName": "Glublin",
             "details": {
                 "internalName": "goblinG",
                 "name": new GameText("Glublin"),
@@ -4874,7 +4874,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Glublin")
+                "displayName": "Glublin"
             },
             "mapData": {
                 "enemy": "goblinG",
@@ -4887,7 +4887,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     130
                 ],
-                "displayName": new GameText("Glublin")
+                "displayName": "Glublin"
             },
             "navigation": {
                 "internalName": "goblinG",
@@ -4896,13 +4896,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Glublin")
+                "displayName": "Glublin"
             },
             "boss": undefined
         }),
         new EnemyBase(70, <EnemyModel>{
             "internalName": "plank",
-            "displayName": new GameText("Wode_Board"),
+            "displayName": "Wode Board",
             "details": {
                 "internalName": "plank",
                 "name": new GameText("Wode_Board"),
@@ -4987,7 +4987,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Wode_Board")
+                "displayName": "Wode Board"
             },
             "mapData": {
                 "enemy": "plank",
@@ -5001,7 +5001,7 @@ export const initEnemyRepo = () => {
                     30,
                     4200
                 ],
-                "displayName": new GameText("Wode_Board")
+                "displayName": "Wode Board"
             },
             "navigation": {
                 "internalName": "plank",
@@ -5010,13 +5010,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Wode_Board")
+                "displayName": "Wode Board"
             },
             "boss": undefined
         }),
         new EnemyBase(71, <EnemyModel>{
             "internalName": "frogBIG",
-            "displayName": new GameText("Gigafrog"),
+            "displayName": "Gigafrog",
             "details": {
                 "internalName": "frogBIG",
                 "name": new GameText("Gigafrog"),
@@ -5108,7 +5108,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Gigafrog")
+                "displayName": "Gigafrog"
             },
             "mapData": {
                 "enemy": "frogBIG",
@@ -5121,7 +5121,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Gigafrog")
+                "displayName": "Gigafrog"
             },
             "navigation": {
                 "internalName": "frogBIG",
@@ -5130,13 +5130,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Gigafrog")
+                "displayName": "Gigafrog"
             },
             "boss": undefined
         }),
         new EnemyBase(72, <EnemyModel>{
             "internalName": "branch",
-            "displayName": new GameText("Walking_Stick"),
+            "displayName": "Walking Stick",
             "details": {
                 "internalName": "branch",
                 "name": new GameText("Walking_Stick"),
@@ -5207,7 +5207,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Walking_Stick")
+                "displayName": "Walking Stick"
             },
             "mapData": {
                 "enemy": "branch",
@@ -5221,7 +5221,7 @@ export const initEnemyRepo = () => {
                     2500,
                     50000
                 ],
-                "displayName": new GameText("Walking_Stick")
+                "displayName": "Walking Stick"
             },
             "navigation": {
                 "internalName": "branch",
@@ -5230,13 +5230,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Walking_Stick")
+                "displayName": "Walking Stick"
             },
             "boss": undefined
         }),
         new EnemyBase(73, <EnemyModel>{
             "internalName": "acorn",
-            "displayName": new GameText("Nutto"),
+            "displayName": "Nutto",
             "details": {
                 "internalName": "acorn",
                 "name": new GameText("Nutto"),
@@ -5293,7 +5293,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Nutto")
+                "displayName": "Nutto"
             },
             "mapData": {
                 "enemy": "acorn",
@@ -5306,7 +5306,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     5000
                 ],
-                "displayName": new GameText("Nutto")
+                "displayName": "Nutto"
             },
             "navigation": {
                 "internalName": "acorn",
@@ -5315,13 +5315,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Nutto")
+                "displayName": "Nutto"
             },
             "boss": undefined
         }),
         new EnemyBase(74, <EnemyModel>{
             "internalName": "mushW",
-            "displayName": new GameText("Wood_Mushroom"),
+            "displayName": "Wood Mushroom",
             "details": {
                 "internalName": "mushW",
                 "name": new GameText("Wood_Mushroom"),
@@ -5392,7 +5392,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Wood_Mushroom")
+                "displayName": "Wood Mushroom"
             },
             "mapData": {
                 "enemy": "mushW",
@@ -5405,7 +5405,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Wood_Mushroom")
+                "displayName": "Wood Mushroom"
             },
             "navigation": {
                 "internalName": "mushW",
@@ -5414,13 +5414,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Wood_Mushroom")
+                "displayName": "Wood Mushroom"
             },
             "boss": undefined
         }),
         new EnemyBase(75, <EnemyModel>{
             "internalName": "poopSmall",
-            "displayName": new GameText("Poop"),
+            "displayName": "Poop",
             "details": {
                 "internalName": "poopSmall",
                 "name": new GameText("Poop"),
@@ -5512,7 +5512,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Poop")
+                "displayName": "Poop"
             },
             "mapData": {
                 "enemy": "poopSmall",
@@ -5525,7 +5525,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     20000
                 ],
-                "displayName": new GameText("Poop")
+                "displayName": "Poop"
             },
             "navigation": {
                 "internalName": "poopSmall",
@@ -5534,13 +5534,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Poop")
+                "displayName": "Poop"
             },
             "boss": undefined
         }),
         new EnemyBase(76, <EnemyModel>{
             "internalName": "ratB",
-            "displayName": new GameText("Rat"),
+            "displayName": "Rat",
             "details": {
                 "internalName": "ratB",
                 "name": new GameText("Rat"),
@@ -5618,7 +5618,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Rat")
+                "displayName": "Rat"
             },
             "mapData": {
                 "enemy": "ratB",
@@ -5631,7 +5631,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     35000
                 ],
-                "displayName": new GameText("Rat")
+                "displayName": "Rat"
             },
             "navigation": {
                 "internalName": "ratB",
@@ -5640,13 +5640,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Rat")
+                "displayName": "Rat"
             },
             "boss": undefined
         }),
         new EnemyBase(77, <EnemyModel>{
             "internalName": "poopD",
-            "displayName": new GameText("Boop"),
+            "displayName": "Boop",
             "details": {
                 "internalName": "poopD",
                 "name": new GameText("Boop"),
@@ -5696,7 +5696,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Boop")
+                "displayName": "Boop"
             },
             "mapData": {
                 "enemy": "poopD",
@@ -5709,7 +5709,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Boop")
+                "displayName": "Boop"
             },
             "navigation": {
                 "internalName": "poopD",
@@ -5718,13 +5718,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Boop")
+                "displayName": "Boop"
             },
             "boss": undefined
         }),
         new EnemyBase(78, <EnemyModel>{
             "internalName": "rockG",
-            "displayName": new GameText("Healing_Rune"),
+            "displayName": "Healing Rune",
             "details": {
                 "internalName": "rockG",
                 "name": new GameText("Healing_Rune"),
@@ -5760,7 +5760,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Healing_Rune")
+                "displayName": "Healing Rune"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -5768,7 +5768,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(79, <EnemyModel>{
             "internalName": "rockB",
-            "displayName": new GameText("Shielding_Rune"),
+            "displayName": "Shielding Rune",
             "details": {
                 "internalName": "rockB",
                 "name": new GameText("Shielding_Rune"),
@@ -5804,7 +5804,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Shielding_Rune")
+                "displayName": "Shielding Rune"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -5812,7 +5812,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(80, <EnemyModel>{
             "internalName": "rockS",
-            "displayName": new GameText("Skeleton_Rune"),
+            "displayName": "Skeleton Rune",
             "details": {
                 "internalName": "rockS",
                 "name": new GameText("Skeleton_Rune"),
@@ -5848,7 +5848,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Skeleton_Rune")
+                "displayName": "Skeleton Rune"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -5856,7 +5856,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(81, <EnemyModel>{
             "internalName": "jarSand",
-            "displayName": new GameText("Sandy_Pot"),
+            "displayName": "Sandy Pot",
             "details": {
                 "internalName": "jarSand",
                 "name": new GameText("Sandy_Pot"),
@@ -5927,7 +5927,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sandy_Pot")
+                "displayName": "Sandy Pot"
             },
             "mapData": {
                 "enemy": "jarSand",
@@ -5940,7 +5940,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     100
                 ],
-                "displayName": new GameText("Sandy_Pot")
+                "displayName": "Sandy Pot"
             },
             "navigation": {
                 "internalName": "jarSand",
@@ -5949,13 +5949,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Sandy_Pot")
+                "displayName": "Sandy Pot"
             },
             "boss": undefined
         }),
         new EnemyBase(82, <EnemyModel>{
             "internalName": "mimicA",
-            "displayName": new GameText("Mimic"),
+            "displayName": "Mimic",
             "details": {
                 "internalName": "mimicA",
                 "name": new GameText("Mimic"),
@@ -6033,7 +6033,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mimic")
+                "displayName": "Mimic"
             },
             "mapData": {
                 "enemy": "mimicA",
@@ -6047,7 +6047,7 @@ export const initEnemyRepo = () => {
                     120,
                     1000
                 ],
-                "displayName": new GameText("Mimic")
+                "displayName": "Mimic"
             },
             "navigation": {
                 "internalName": "mimicA",
@@ -6056,13 +6056,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Mimic")
+                "displayName": "Mimic"
             },
             "boss": undefined
         }),
         new EnemyBase(83, <EnemyModel>{
             "internalName": "crabcake",
-            "displayName": new GameText("Crabcake"),
+            "displayName": "Crabcake",
             "details": {
                 "internalName": "crabcake",
                 "name": new GameText("Crabcake"),
@@ -6133,7 +6133,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crabcake")
+                "displayName": "Crabcake"
             },
             "mapData": {
                 "enemy": "crabcake",
@@ -6146,7 +6146,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     150
                 ],
-                "displayName": new GameText("Crabcake")
+                "displayName": "Crabcake"
             },
             "navigation": {
                 "internalName": "crabcake",
@@ -6155,13 +6155,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Crabcake")
+                "displayName": "Crabcake"
             },
             "boss": undefined
         }),
         new EnemyBase(84, <EnemyModel>{
             "internalName": "coconut",
-            "displayName": new GameText("Mafioso"),
+            "displayName": "Mafioso",
             "details": {
                 "internalName": "coconut",
                 "name": new GameText("Mafioso"),
@@ -6232,7 +6232,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mafioso")
+                "displayName": "Mafioso"
             },
             "mapData": {
                 "enemy": "coconut",
@@ -6245,7 +6245,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     200
                 ],
-                "displayName": new GameText("Mafioso")
+                "displayName": "Mafioso"
             },
             "navigation": {
                 "internalName": "coconut",
@@ -6254,13 +6254,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Mafioso")
+                "displayName": "Mafioso"
             },
             "boss": undefined
         }),
         new EnemyBase(85, <EnemyModel>{
             "internalName": "sandcastle",
-            "displayName": new GameText("Sand_Castle"),
+            "displayName": "Sand Castle",
             "details": {
                 "internalName": "sandcastle",
                 "name": new GameText("Sand_Castle"),
@@ -6331,7 +6331,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sand_Castle")
+                "displayName": "Sand Castle"
             },
             "mapData": {
                 "enemy": "sandcastle",
@@ -6344,7 +6344,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     250
                 ],
-                "displayName": new GameText("Sand_Castle")
+                "displayName": "Sand Castle"
             },
             "navigation": {
                 "internalName": "sandcastle",
@@ -6353,13 +6353,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Sand_Castle")
+                "displayName": "Sand Castle"
             },
             "boss": undefined
         }),
         new EnemyBase(86, <EnemyModel>{
             "internalName": "pincermin",
-            "displayName": new GameText("Pincermin"),
+            "displayName": "Pincermin",
             "details": {
                 "internalName": "pincermin",
                 "name": new GameText("Pincermin"),
@@ -6423,7 +6423,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Pincermin")
+                "displayName": "Pincermin"
             },
             "mapData": {
                 "enemy": "pincermin",
@@ -6436,7 +6436,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     300
                 ],
-                "displayName": new GameText("Pincermin")
+                "displayName": "Pincermin"
             },
             "navigation": {
                 "internalName": "pincermin",
@@ -6445,13 +6445,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Pincermin")
+                "displayName": "Pincermin"
             },
             "boss": undefined
         }),
         new EnemyBase(87, <EnemyModel>{
             "internalName": "potato",
-            "displayName": new GameText("Mashed_Potato"),
+            "displayName": "Mashed Potato",
             "details": {
                 "internalName": "potato",
                 "name": new GameText("Mashed_Potato"),
@@ -6508,7 +6508,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mashed_Potato")
+                "displayName": "Mashed Potato"
             },
             "mapData": {
                 "enemy": "potato",
@@ -6522,7 +6522,7 @@ export const initEnemyRepo = () => {
                     500,
                     0
                 ],
-                "displayName": new GameText("Mashed_Potato")
+                "displayName": "Mashed Potato"
             },
             "navigation": {
                 "internalName": "potato",
@@ -6531,13 +6531,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Mashed_Potato")
+                "displayName": "Mashed Potato"
             },
             "boss": undefined
         }),
         new EnemyBase(88, <EnemyModel>{
             "internalName": "steak",
-            "displayName": new GameText("Tyson"),
+            "displayName": "Tyson",
             "details": {
                 "internalName": "steak",
                 "name": new GameText("Tyson"),
@@ -6601,7 +6601,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Tyson")
+                "displayName": "Tyson"
             },
             "mapData": {
                 "enemy": "steak",
@@ -6614,7 +6614,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     1000
                 ],
-                "displayName": new GameText("Tyson")
+                "displayName": "Tyson"
             },
             "navigation": {
                 "internalName": "steak",
@@ -6623,13 +6623,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Tyson")
+                "displayName": "Tyson"
             },
             "boss": undefined
         }),
         new EnemyBase(89, <EnemyModel>{
             "internalName": "moonman",
-            "displayName": new GameText("Moonmoon"),
+            "displayName": "Moonmoon",
             "details": {
                 "internalName": "moonman",
                 "name": new GameText("Moonmoon"),
@@ -6707,7 +6707,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Moonmoon")
+                "displayName": "Moonmoon"
             },
             "mapData": {
                 "enemy": "moonman",
@@ -6720,7 +6720,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     2000
                 ],
-                "displayName": new GameText("Moonmoon")
+                "displayName": "Moonmoon"
             },
             "navigation": {
                 "internalName": "moonman",
@@ -6729,13 +6729,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Moonmoon")
+                "displayName": "Moonmoon"
             },
             "boss": undefined
         }),
         new EnemyBase(90, <EnemyModel>{
             "internalName": "sandgiant",
-            "displayName": new GameText("Sand_Giant"),
+            "displayName": "Sand Giant",
             "details": {
                 "internalName": "sandgiant",
                 "name": new GameText("Sand_Giant"),
@@ -6799,7 +6799,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sand_Giant")
+                "displayName": "Sand Giant"
             },
             "mapData": {
                 "enemy": "sandgiant",
@@ -6812,7 +6812,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     3000
                 ],
-                "displayName": new GameText("Sand_Giant")
+                "displayName": "Sand Giant"
             },
             "navigation": {
                 "internalName": "sandgiant",
@@ -6821,13 +6821,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Sand_Giant")
+                "displayName": "Sand Giant"
             },
             "boss": undefined
         }),
         new EnemyBase(91, <EnemyModel>{
             "internalName": "snailZ",
-            "displayName": new GameText("Snelbie"),
+            "displayName": "Snelbie",
             "details": {
                 "internalName": "snailZ",
                 "name": new GameText("Snelbie"),
@@ -6891,7 +6891,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Snelbie")
+                "displayName": "Snelbie"
             },
             "mapData": {
                 "enemy": "snailZ",
@@ -6904,7 +6904,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     1
                 ],
-                "displayName": new GameText("Snelbie")
+                "displayName": "Snelbie"
             },
             "navigation": {
                 "internalName": "snailZ",
@@ -6913,13 +6913,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Snelbie")
+                "displayName": "Snelbie"
             },
             "boss": undefined
         }),
         new EnemyBase(92, <EnemyModel>{
             "internalName": "sheep",
-            "displayName": new GameText("Sheepie"),
+            "displayName": "Sheepie",
             "details": {
                 "internalName": "sheep",
                 "name": new GameText("Sheepie"),
@@ -6990,7 +6990,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sheepie")
+                "displayName": "Sheepie"
             },
             "mapData": {
                 "enemy": "sheep",
@@ -7003,7 +7003,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     1000
                 ],
-                "displayName": new GameText("Sheepie")
+                "displayName": "Sheepie"
             },
             "navigation": {
                 "internalName": "sheep",
@@ -7012,13 +7012,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Sheepie")
+                "displayName": "Sheepie"
             },
             "boss": undefined
         }),
         new EnemyBase(93, <EnemyModel>{
             "internalName": "flake",
-            "displayName": new GameText("Frost_Flake"),
+            "displayName": "Frost Flake",
             "details": {
                 "internalName": "flake",
                 "name": new GameText("Frost_Flake"),
@@ -7089,7 +7089,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Frost_Flake")
+                "displayName": "Frost Flake"
             },
             "mapData": {
                 "enemy": "flake",
@@ -7102,7 +7102,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     2000
                 ],
-                "displayName": new GameText("Frost_Flake")
+                "displayName": "Frost Flake"
             },
             "navigation": {
                 "internalName": "flake",
@@ -7111,13 +7111,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Frost_Flake")
+                "displayName": "Frost Flake"
             },
             "boss": undefined
         }),
         new EnemyBase(94, <EnemyModel>{
             "internalName": "stache",
-            "displayName": new GameText("Sir_Stache"),
+            "displayName": "Sir Stache",
             "details": {
                 "internalName": "stache",
                 "name": new GameText("Sir_Stache"),
@@ -7188,7 +7188,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sir_Stache")
+                "displayName": "Sir Stache"
             },
             "mapData": {
                 "enemy": "stache",
@@ -7202,7 +7202,7 @@ export const initEnemyRepo = () => {
                     3000,
                     100000
                 ],
-                "displayName": new GameText("Sir_Stache")
+                "displayName": "Sir Stache"
             },
             "navigation": {
                 "internalName": "stache",
@@ -7211,13 +7211,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Sir_Stache")
+                "displayName": "Sir Stache"
             },
             "boss": undefined
         }),
         new EnemyBase(95, <EnemyModel>{
             "internalName": "ram",
-            "displayName": new GameText("Dedotated_Ram"),
+            "displayName": "Dedotated Ram",
             "details": {
                 "internalName": "ram",
                 "name": new GameText("Dedotated_Ram"),
@@ -7288,7 +7288,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dedotated_Ram")
+                "displayName": "Dedotated Ram"
             },
             "mapData": {
                 "enemy": "ram",
@@ -7301,7 +7301,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     250000
                 ],
-                "displayName": new GameText("Dedotated_Ram")
+                "displayName": "Dedotated Ram"
             },
             "navigation": {
                 "internalName": "ram",
@@ -7310,13 +7310,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Dedotated_Ram")
+                "displayName": "Dedotated Ram"
             },
             "boss": undefined
         }),
         new EnemyBase(96, <EnemyModel>{
             "internalName": "bloque",
-            "displayName": new GameText("Bloque"),
+            "displayName": "Bloque",
             "details": {
                 "internalName": "bloque",
                 "name": new GameText("Bloque"),
@@ -7387,7 +7387,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bloque")
+                "displayName": "Bloque"
             },
             "mapData": {
                 "enemy": "bloque",
@@ -7400,7 +7400,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     4000
                 ],
-                "displayName": new GameText("Bloque")
+                "displayName": "Bloque"
             },
             "navigation": {
                 "internalName": "bloque",
@@ -7409,13 +7409,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Bloque")
+                "displayName": "Bloque"
             },
             "boss": undefined
         }),
         new EnemyBase(97, <EnemyModel>{
             "internalName": "mamoth",
-            "displayName": new GameText("Mamooth"),
+            "displayName": "Mamooth",
             "details": {
                 "internalName": "mamoth",
                 "name": new GameText("Mamooth"),
@@ -7493,7 +7493,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mamooth")
+                "displayName": "Mamooth"
             },
             "mapData": {
                 "enemy": "mamoth",
@@ -7506,7 +7506,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     6000
                 ],
-                "displayName": new GameText("Mamooth")
+                "displayName": "Mamooth"
             },
             "navigation": {
                 "internalName": "mamoth",
@@ -7515,13 +7515,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Mamooth")
+                "displayName": "Mamooth"
             },
             "boss": undefined
         }),
         new EnemyBase(98, <EnemyModel>{
             "internalName": "snowball",
-            "displayName": new GameText("Snowman"),
+            "displayName": "Snowman",
             "details": {
                 "internalName": "snowball",
                 "name": new GameText("Snowman"),
@@ -7599,7 +7599,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Snowman")
+                "displayName": "Snowman"
             },
             "mapData": {
                 "enemy": "snowball",
@@ -7612,7 +7612,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     8000
                 ],
-                "displayName": new GameText("Snowman")
+                "displayName": "Snowman"
             },
             "navigation": {
                 "internalName": "snowball",
@@ -7621,13 +7621,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Snowman")
+                "displayName": "Snowman"
             },
             "boss": undefined
         }),
         new EnemyBase(99, <EnemyModel>{
             "internalName": "penguin",
-            "displayName": new GameText("Penguin"),
+            "displayName": "Penguin",
             "details": {
                 "internalName": "penguin",
                 "name": new GameText("Penguin"),
@@ -7691,7 +7691,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Penguin")
+                "displayName": "Penguin"
             },
             "mapData": {
                 "enemy": "penguin",
@@ -7704,7 +7704,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     11000
                 ],
-                "displayName": new GameText("Penguin")
+                "displayName": "Penguin"
             },
             "navigation": {
                 "internalName": "penguin",
@@ -7713,13 +7713,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Penguin")
+                "displayName": "Penguin"
             },
             "boss": undefined
         }),
         new EnemyBase(100, <EnemyModel>{
             "internalName": "thermostat",
-            "displayName": new GameText("Thermister"),
+            "displayName": "Thermister",
             "details": {
                 "internalName": "thermostat",
                 "name": new GameText("Thermister"),
@@ -7797,7 +7797,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Thermister")
+                "displayName": "Thermister"
             },
             "mapData": {
                 "enemy": "thermostat",
@@ -7810,7 +7810,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     15000
                 ],
-                "displayName": new GameText("Thermister")
+                "displayName": "Thermister"
             },
             "navigation": {
                 "internalName": "thermostat",
@@ -7819,13 +7819,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Thermister")
+                "displayName": "Thermister"
             },
             "boss": undefined
         }),
         new EnemyBase(101, <EnemyModel>{
             "internalName": "glass",
-            "displayName": new GameText("Quenchie"),
+            "displayName": "Quenchie",
             "details": {
                 "internalName": "glass",
                 "name": new GameText("Quenchie"),
@@ -7889,7 +7889,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Quenchie")
+                "displayName": "Quenchie"
             },
             "mapData": {
                 "enemy": "glass",
@@ -7902,7 +7902,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     18000
                 ],
-                "displayName": new GameText("Quenchie")
+                "displayName": "Quenchie"
             },
             "navigation": {
                 "internalName": "glass",
@@ -7911,13 +7911,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Quenchie")
+                "displayName": "Quenchie"
             },
             "boss": undefined
         }),
         new EnemyBase(102, <EnemyModel>{
             "internalName": "snakeB",
-            "displayName": new GameText("Cryosnake"),
+            "displayName": "Cryosnake",
             "details": {
                 "internalName": "snakeB",
                 "name": new GameText("Cryosnake"),
@@ -7981,7 +7981,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Cryosnake")
+                "displayName": "Cryosnake"
             },
             "mapData": {
                 "enemy": "snakeB",
@@ -7994,7 +7994,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     22000
                 ],
-                "displayName": new GameText("Cryosnake")
+                "displayName": "Cryosnake"
             },
             "navigation": {
                 "internalName": "snakeB",
@@ -8003,13 +8003,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Cryosnake")
+                "displayName": "Cryosnake"
             },
             "boss": undefined
         }),
         new EnemyBase(103, <EnemyModel>{
             "internalName": "speaker",
-            "displayName": new GameText("Bop_Box"),
+            "displayName": "Bop Box",
             "details": {
                 "internalName": "speaker",
                 "name": new GameText("Bop_Box"),
@@ -8073,7 +8073,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bop_Box")
+                "displayName": "Bop Box"
             },
             "mapData": {
                 "enemy": "speaker",
@@ -8086,7 +8086,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     35000
                 ],
-                "displayName": new GameText("Bop_Box")
+                "displayName": "Bop Box"
             },
             "navigation": {
                 "internalName": "speaker",
@@ -8095,13 +8095,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Bop_Box")
+                "displayName": "Bop Box"
             },
             "boss": undefined
         }),
         new EnemyBase(104, <EnemyModel>{
             "internalName": "eye",
-            "displayName": new GameText("Neyeptune"),
+            "displayName": "Neyeptune",
             "details": {
                 "internalName": "eye",
                 "name": new GameText("Neyeptune"),
@@ -8165,7 +8165,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Neyeptune")
+                "displayName": "Neyeptune"
             },
             "mapData": {
                 "enemy": "eye",
@@ -8178,7 +8178,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     120000
                 ],
-                "displayName": new GameText("Neyeptune")
+                "displayName": "Neyeptune"
             },
             "navigation": {
                 "internalName": "eye",
@@ -8187,13 +8187,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Neyeptune")
+                "displayName": "Neyeptune"
             },
             "boss": undefined
         }),
         new EnemyBase(105, <EnemyModel>{
             "internalName": "Iceball",
-            "displayName": new GameText("Ice_Ball"),
+            "displayName": "Ice Ball",
             "details": {
                 "internalName": "Iceball",
                 "name": new GameText("Ice_Ball"),
@@ -8229,7 +8229,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ice_Ball")
+                "displayName": "Ice Ball"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -8237,7 +8237,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(106, <EnemyModel>{
             "internalName": "mushP",
-            "displayName": new GameText("Purp_Mushroom"),
+            "displayName": "Purp Mushroom",
             "details": {
                 "internalName": "mushP",
                 "name": new GameText("Purp_Mushroom"),
@@ -8301,7 +8301,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Purp_Mushroom")
+                "displayName": "Purp Mushroom"
             },
             "mapData": {
                 "enemy": "mushP",
@@ -8314,7 +8314,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     5000
                 ],
-                "displayName": new GameText("Purp_Mushroom")
+                "displayName": "Purp Mushroom"
             },
             "navigation": {
                 "internalName": "mushP",
@@ -8323,13 +8323,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Purp_Mushroom")
+                "displayName": "Purp Mushroom"
             },
             "boss": undefined
         }),
         new EnemyBase(107, <EnemyModel>{
             "internalName": "w4a2",
-            "displayName": new GameText("TV"),
+            "displayName": "TV",
             "details": {
                 "internalName": "w4a2",
                 "name": new GameText("TV"),
@@ -8407,7 +8407,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("TV")
+                "displayName": "TV"
             },
             "mapData": {
                 "enemy": "w4a2",
@@ -8420,7 +8420,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     12000
                 ],
-                "displayName": new GameText("TV")
+                "displayName": "TV"
             },
             "navigation": {
                 "internalName": "w4a2",
@@ -8429,13 +8429,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("TV")
+                "displayName": "TV"
             },
             "boss": undefined
         }),
         new EnemyBase(108, <EnemyModel>{
             "internalName": "w4a3",
-            "displayName": new GameText("Donut"),
+            "displayName": "Donut",
             "details": {
                 "internalName": "w4a3",
                 "name": new GameText("Donut"),
@@ -8499,7 +8499,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Donut")
+                "displayName": "Donut"
             },
             "mapData": {
                 "enemy": "w4a3",
@@ -8512,7 +8512,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     18000
                 ],
-                "displayName": new GameText("Donut")
+                "displayName": "Donut"
             },
             "navigation": {
                 "internalName": "w4a3",
@@ -8521,13 +8521,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Donut")
+                "displayName": "Donut"
             },
             "boss": undefined
         }),
         new EnemyBase(109, <EnemyModel>{
             "internalName": "demonP",
-            "displayName": new GameText("Demon_Genie"),
+            "displayName": "Demon Genie",
             "details": {
                 "internalName": "demonP",
                 "name": new GameText("Demon_Genie"),
@@ -8591,7 +8591,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Demon_Genie")
+                "displayName": "Demon Genie"
             },
             "mapData": {
                 "enemy": "demonP",
@@ -8604,7 +8604,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     25000
                 ],
-                "displayName": new GameText("Demon_Genie")
+                "displayName": "Demon Genie"
             },
             "navigation": {
                 "internalName": "demonP",
@@ -8613,13 +8613,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Demon_Genie")
+                "displayName": "Demon Genie"
             },
             "boss": undefined
         }),
         new EnemyBase(110, <EnemyModel>{
             "internalName": "w4b2",
-            "displayName": new GameText("Soda_Can"),
+            "displayName": "Soda Can",
             "details": {
                 "internalName": "w4b2",
                 "name": new GameText("Soda_Can"),
@@ -8683,7 +8683,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Soda_Can")
+                "displayName": "Soda Can"
             },
             "mapData": {
                 "enemy": "w4b2",
@@ -8696,7 +8696,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     40000
                 ],
-                "displayName": new GameText("Soda_Can")
+                "displayName": "Soda Can"
             },
             "navigation": {
                 "internalName": "w4b2",
@@ -8705,13 +8705,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Soda_Can")
+                "displayName": "Soda Can"
             },
             "boss": undefined
         }),
         new EnemyBase(111, <EnemyModel>{
             "internalName": "w4b1",
-            "displayName": new GameText("Flying_Worm"),
+            "displayName": "Flying Worm",
             "details": {
                 "internalName": "w4b1",
                 "name": new GameText("Flying_Worm"),
@@ -8775,7 +8775,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Flying_Worm")
+                "displayName": "Flying Worm"
             },
             "mapData": {
                 "enemy": "w4b1",
@@ -8788,7 +8788,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     60000
                 ],
-                "displayName": new GameText("Flying_Worm")
+                "displayName": "Flying Worm"
             },
             "navigation": {
                 "internalName": "w4b1",
@@ -8797,13 +8797,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Flying_Worm")
+                "displayName": "Flying Worm"
             },
             "boss": undefined
         }),
         new EnemyBase(112, <EnemyModel>{
             "internalName": "w4b3",
-            "displayName": new GameText("Gelatinous_Cuboid"),
+            "displayName": "Gelatinous Cuboid",
             "details": {
                 "internalName": "w4b3",
                 "name": new GameText("Gelatinous_Cuboid"),
@@ -8874,7 +8874,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Gelatinous_Cuboid")
+                "displayName": "Gelatinous Cuboid"
             },
             "mapData": {
                 "enemy": "w4b3",
@@ -8887,7 +8887,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     90000
                 ],
-                "displayName": new GameText("Gelatinous_Cuboid")
+                "displayName": "Gelatinous Cuboid"
             },
             "navigation": {
                 "internalName": "w4b3",
@@ -8896,13 +8896,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Gelatinous_Cuboid")
+                "displayName": "Gelatinous Cuboid"
             },
             "boss": undefined
         }),
         new EnemyBase(113, <EnemyModel>{
             "internalName": "w4b4",
-            "displayName": new GameText("Choccie"),
+            "displayName": "Choccie",
             "details": {
                 "internalName": "w4b4",
                 "name": new GameText("Choccie"),
@@ -8966,7 +8966,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Choccie")
+                "displayName": "Choccie"
             },
             "mapData": {
                 "enemy": "w4b4",
@@ -8979,7 +8979,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     120000
                 ],
-                "displayName": new GameText("Choccie")
+                "displayName": "Choccie"
             },
             "navigation": {
                 "internalName": "w4b4",
@@ -8988,13 +8988,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Choccie")
+                "displayName": "Choccie"
             },
             "boss": undefined
         }),
         new EnemyBase(114, <EnemyModel>{
             "internalName": "w4b5",
-            "displayName": new GameText("Biggole_Wurm"),
+            "displayName": "Biggole Wurm",
             "details": {
                 "internalName": "w4b5",
                 "name": new GameText("Biggole_Wurm"),
@@ -9058,7 +9058,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Biggole_Wurm")
+                "displayName": "Biggole Wurm"
             },
             "mapData": {
                 "enemy": "w4b5",
@@ -9071,7 +9071,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     150000
                 ],
-                "displayName": new GameText("Biggole_Wurm")
+                "displayName": "Biggole Wurm"
             },
             "navigation": {
                 "internalName": "w4b5",
@@ -9080,13 +9080,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Biggole_Wurm")
+                "displayName": "Biggole Wurm"
             },
             "boss": undefined
         }),
         new EnemyBase(115, <EnemyModel>{
             "internalName": "w4c1",
-            "displayName": new GameText("Clammie"),
+            "displayName": "Clammie",
             "details": {
                 "internalName": "w4c1",
                 "name": new GameText("Clammie"),
@@ -9150,7 +9150,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Clammie")
+                "displayName": "Clammie"
             },
             "mapData": {
                 "enemy": "w4c1",
@@ -9163,7 +9163,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     190000
                 ],
-                "displayName": new GameText("Clammie")
+                "displayName": "Clammie"
             },
             "navigation": {
                 "internalName": "w4c1",
@@ -9172,13 +9172,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Clammie")
+                "displayName": "Clammie"
             },
             "boss": undefined
         }),
         new EnemyBase(116, <EnemyModel>{
             "internalName": "w4c2",
-            "displayName": new GameText("Octodar"),
+            "displayName": "Octodar",
             "details": {
                 "internalName": "w4c2",
                 "name": new GameText("Octodar"),
@@ -9242,7 +9242,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Octodar")
+                "displayName": "Octodar"
             },
             "mapData": {
                 "enemy": "w4c2",
@@ -9255,7 +9255,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     250000
                 ],
-                "displayName": new GameText("Octodar")
+                "displayName": "Octodar"
             },
             "navigation": {
                 "internalName": "w4c2",
@@ -9264,13 +9264,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Octodar")
+                "displayName": "Octodar"
             },
             "boss": undefined
         }),
         new EnemyBase(117, <EnemyModel>{
             "internalName": "w4c3",
-            "displayName": new GameText("Flombeige"),
+            "displayName": "Flombeige",
             "details": {
                 "internalName": "w4c3",
                 "name": new GameText("Flombeige"),
@@ -9334,7 +9334,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Flombeige")
+                "displayName": "Flombeige"
             },
             "mapData": {
                 "enemy": "w4c3",
@@ -9347,7 +9347,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     300000
                 ],
-                "displayName": new GameText("Flombeige")
+                "displayName": "Flombeige"
             },
             "navigation": {
                 "internalName": "w4c3",
@@ -9356,13 +9356,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Flombeige")
+                "displayName": "Flombeige"
             },
             "boss": undefined
         }),
         new EnemyBase(118, <EnemyModel>{
             "internalName": "w4c4",
-            "displayName": new GameText("Stilted_Seeker"),
+            "displayName": "Stilted Seeker",
             "details": {
                 "internalName": "w4c4",
                 "name": new GameText("Stilted_Seeker"),
@@ -9426,7 +9426,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Stilted_Seeker")
+                "displayName": "Stilted Seeker"
             },
             "mapData": {
                 "enemy": "w4c4",
@@ -9439,7 +9439,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     350000
                 ],
-                "displayName": new GameText("Stilted_Seeker")
+                "displayName": "Stilted Seeker"
             },
             "navigation": {
                 "internalName": "w4c4",
@@ -9448,13 +9448,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal3",
                 "hasCard": true,
-                "displayName": new GameText("Stilted_Seeker")
+                "displayName": "Stilted Seeker"
             },
             "boss": undefined
         }),
         new EnemyBase(119, <EnemyModel>{
             "internalName": "w5a1",
-            "displayName": new GameText("Suggma"),
+            "displayName": "Suggma",
             "details": {
                 "internalName": "w5a1",
                 "name": new GameText("Suggma"),
@@ -9525,7 +9525,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Suggma")
+                "displayName": "Suggma"
             },
             "mapData": {
                 "enemy": "w5a1",
@@ -9538,7 +9538,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     15000
                 ],
-                "displayName": new GameText("Suggma")
+                "displayName": "Suggma"
             },
             "navigation": {
                 "internalName": "w5a1",
@@ -9547,13 +9547,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Suggma")
+                "displayName": "Suggma"
             },
             "boss": undefined
         }),
         new EnemyBase(120, <EnemyModel>{
             "internalName": "w5a2",
-            "displayName": new GameText("Maccie"),
+            "displayName": "Maccie",
             "details": {
                 "internalName": "w5a2",
                 "name": new GameText("Maccie"),
@@ -9624,7 +9624,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Maccie")
+                "displayName": "Maccie"
             },
             "mapData": {
                 "enemy": "w5a2",
@@ -9637,7 +9637,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     25000
                 ],
-                "displayName": new GameText("Maccie")
+                "displayName": "Maccie"
             },
             "navigation": {
                 "internalName": "w5a2",
@@ -9646,13 +9646,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Maccie")
+                "displayName": "Maccie"
             },
             "boss": undefined
         }),
         new EnemyBase(121, <EnemyModel>{
             "internalName": "w5a3",
-            "displayName": new GameText("Mister_Brightside"),
+            "displayName": "Mister Brightside",
             "details": {
                 "internalName": "w5a3",
                 "name": new GameText("Mister_Brightside"),
@@ -9716,7 +9716,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mister_Brightside")
+                "displayName": "Mister Brightside"
             },
             "mapData": {
                 "enemy": "w5a3",
@@ -9729,7 +9729,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     40000
                 ],
-                "displayName": new GameText("Mister_Brightside")
+                "displayName": "Mister Brightside"
             },
             "navigation": {
                 "internalName": "w5a3",
@@ -9738,13 +9738,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Mister_Brightside")
+                "displayName": "Mister Brightside"
             },
             "boss": undefined
         }),
         new EnemyBase(122, <EnemyModel>{
             "internalName": "w5a4",
-            "displayName": new GameText("Cheese_Nub"),
+            "displayName": "Cheese Nub",
             "details": {
                 "internalName": "w5a4",
                 "name": new GameText("Cheese_Nub"),
@@ -9815,7 +9815,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Cheese_Nub")
+                "displayName": "Cheese Nub"
             },
             "mapData": {
                 "enemy": "w5a4",
@@ -9828,7 +9828,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     50000
                 ],
-                "displayName": new GameText("Cheese_Nub")
+                "displayName": "Cheese Nub"
             },
             "navigation": {
                 "internalName": "w5a4",
@@ -9837,13 +9837,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Cheese_Nub")
+                "displayName": "Cheese Nub"
             },
             "boss": undefined
         }),
         new EnemyBase(123, <EnemyModel>{
             "internalName": "w5a5",
-            "displayName": new GameText("Stiltmole"),
+            "displayName": "Stiltmole",
             "details": {
                 "internalName": "w5a5",
                 "name": new GameText("Stiltmole"),
@@ -9914,7 +9914,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Stiltmole")
+                "displayName": "Stiltmole"
             },
             "mapData": {
                 "enemy": "w5a5",
@@ -9927,7 +9927,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     75000
                 ],
-                "displayName": new GameText("Stiltmole")
+                "displayName": "Stiltmole"
             },
             "navigation": {
                 "internalName": "w5a5",
@@ -9936,13 +9936,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Stiltmole")
+                "displayName": "Stiltmole"
             },
             "boss": undefined
         }),
         new EnemyBase(124, <EnemyModel>{
             "internalName": "w5b1",
-            "displayName": new GameText("Molti"),
+            "displayName": "Molti",
             "details": {
                 "internalName": "w5b1",
                 "name": new GameText("Molti"),
@@ -10006,7 +10006,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Molti")
+                "displayName": "Molti"
             },
             "mapData": {
                 "enemy": "w5b1",
@@ -10019,7 +10019,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     100000
                 ],
-                "displayName": new GameText("Molti")
+                "displayName": "Molti"
             },
             "navigation": {
                 "internalName": "w5b1",
@@ -10028,13 +10028,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Molti")
+                "displayName": "Molti"
             },
             "boss": undefined
         }),
         new EnemyBase(125, <EnemyModel>{
             "internalName": "w5b2",
-            "displayName": new GameText("Purgatory_Stalker"),
+            "displayName": "Purgatory Stalker",
             "details": {
                 "internalName": "w5b2",
                 "name": new GameText("Purgatory_Stalker"),
@@ -10098,7 +10098,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Purgatory_Stalker")
+                "displayName": "Purgatory Stalker"
             },
             "mapData": {
                 "enemy": "w5b2",
@@ -10111,7 +10111,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     200000
                 ],
-                "displayName": new GameText("Purgatory_Stalker")
+                "displayName": "Purgatory Stalker"
             },
             "navigation": {
                 "internalName": "w5b2",
@@ -10120,13 +10120,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Purgatory_Stalker")
+                "displayName": "Purgatory Stalker"
             },
             "boss": undefined
         }),
         new EnemyBase(126, <EnemyModel>{
             "internalName": "w5b3",
-            "displayName": new GameText("Citringe"),
+            "displayName": "Citringe",
             "details": {
                 "internalName": "w5b3",
                 "name": new GameText("Citringe"),
@@ -10197,7 +10197,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Citringe")
+                "displayName": "Citringe"
             },
             "mapData": {
                 "enemy": "w5b3",
@@ -10210,7 +10210,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     300000
                 ],
-                "displayName": new GameText("Citringe")
+                "displayName": "Citringe"
             },
             "navigation": {
                 "internalName": "w5b3",
@@ -10219,13 +10219,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Citringe")
+                "displayName": "Citringe"
             },
             "boss": undefined
         }),
         new EnemyBase(127, <EnemyModel>{
             "internalName": "w5b4",
-            "displayName": new GameText("Lampar"),
+            "displayName": "Lampar",
             "details": {
                 "internalName": "w5b4",
                 "name": new GameText("Lampar"),
@@ -10296,7 +10296,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Lampar")
+                "displayName": "Lampar"
             },
             "mapData": {
                 "enemy": "w5b4",
@@ -10309,7 +10309,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     450000
                 ],
-                "displayName": new GameText("Lampar")
+                "displayName": "Lampar"
             },
             "navigation": {
                 "internalName": "w5b4",
@@ -10318,13 +10318,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Lampar")
+                "displayName": "Lampar"
             },
             "boss": undefined
         }),
         new EnemyBase(128, <EnemyModel>{
             "internalName": "w5b5",
-            "displayName": new GameText("Fire_Spirit"),
+            "displayName": "Fire Spirit",
             "details": {
                 "internalName": "w5b5",
                 "name": new GameText("Fire_Spirit"),
@@ -10388,7 +10388,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fire_Spirit")
+                "displayName": "Fire Spirit"
             },
             "mapData": {
                 "enemy": "w5b5",
@@ -10401,7 +10401,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     600000
                 ],
-                "displayName": new GameText("Fire_Spirit")
+                "displayName": "Fire Spirit"
             },
             "navigation": {
                 "internalName": "w5b5",
@@ -10410,13 +10410,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Fire_Spirit")
+                "displayName": "Fire Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(129, <EnemyModel>{
             "internalName": "w5b6",
-            "displayName": new GameText("Biggole_Mole"),
+            "displayName": "Biggole Mole",
             "details": {
                 "internalName": "w5b6",
                 "name": new GameText("Biggole_Mole"),
@@ -10487,7 +10487,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Biggole_Mole")
+                "displayName": "Biggole Mole"
             },
             "mapData": {
                 "enemy": "w5b6",
@@ -10500,7 +10500,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     1000000
                 ],
-                "displayName": new GameText("Biggole_Mole")
+                "displayName": "Biggole Mole"
             },
             "navigation": {
                 "internalName": "w5b6",
@@ -10509,13 +10509,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Biggole_Mole")
+                "displayName": "Biggole Mole"
             },
             "boss": undefined
         }),
         new EnemyBase(130, <EnemyModel>{
             "internalName": "w5c1",
-            "displayName": new GameText("Crawler"),
+            "displayName": "Crawler",
             "details": {
                 "internalName": "w5c1",
                 "name": new GameText("Crawler"),
@@ -10579,7 +10579,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crawler")
+                "displayName": "Crawler"
             },
             "mapData": {
                 "enemy": "w5c1",
@@ -10592,7 +10592,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     3000000
                 ],
-                "displayName": new GameText("Crawler")
+                "displayName": "Crawler"
             },
             "navigation": {
                 "internalName": "w5c1",
@@ -10601,13 +10601,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Crawler")
+                "displayName": "Crawler"
             },
             "boss": undefined
         }),
         new EnemyBase(131, <EnemyModel>{
             "internalName": "w5c2",
-            "displayName": new GameText("Tremor_Wurm"),
+            "displayName": "Tremor Wurm",
             "details": {
                 "internalName": "w5c2",
                 "name": new GameText("Tremor_Wurm"),
@@ -10678,7 +10678,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Tremor_Wurm")
+                "displayName": "Tremor Wurm"
             },
             "mapData": {
                 "enemy": "w5c2",
@@ -10691,7 +10691,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     60000
                 ],
-                "displayName": new GameText("Tremor_Wurm")
+                "displayName": "Tremor Wurm"
             },
             "navigation": {
                 "internalName": "w5c2",
@@ -10700,13 +10700,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Tremor_Wurm")
+                "displayName": "Tremor Wurm"
             },
             "boss": undefined
         }),
         new EnemyBase(132, <EnemyModel>{
             "internalName": "w6a1",
-            "displayName": new GameText("Sprout_Spirit"),
+            "displayName": "Sprout Spirit",
             "details": {
                 "internalName": "w6a1",
                 "name": new GameText("Sprout_Spirit"),
@@ -10770,7 +10770,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sprout_Spirit")
+                "displayName": "Sprout Spirit"
             },
             "mapData": {
                 "enemy": "w6a1",
@@ -10783,7 +10783,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     30000
                 ],
-                "displayName": new GameText("Sprout_Spirit")
+                "displayName": "Sprout Spirit"
             },
             "navigation": {
                 "internalName": "w6a1",
@@ -10792,13 +10792,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Sprout_Spirit")
+                "displayName": "Sprout Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(133, <EnemyModel>{
             "internalName": "w6a2",
-            "displayName": new GameText("Ricecake"),
+            "displayName": "Ricecake",
             "details": {
                 "internalName": "w6a2",
                 "name": new GameText("Ricecake"),
@@ -10869,7 +10869,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ricecake")
+                "displayName": "Ricecake"
             },
             "mapData": {
                 "enemy": "w6a2",
@@ -10882,7 +10882,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     50000
                 ],
-                "displayName": new GameText("Ricecake")
+                "displayName": "Ricecake"
             },
             "navigation": {
                 "internalName": "w6a2",
@@ -10891,13 +10891,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Ricecake")
+                "displayName": "Ricecake"
             },
             "boss": undefined
         }),
         new EnemyBase(134, <EnemyModel>{
             "internalName": "w6a3",
-            "displayName": new GameText("River_Spirit"),
+            "displayName": "River Spirit",
             "details": {
                 "internalName": "w6a3",
                 "name": new GameText("River_Spirit"),
@@ -10961,7 +10961,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("River_Spirit")
+                "displayName": "River Spirit"
             },
             "mapData": {
                 "enemy": "w6a3",
@@ -10974,7 +10974,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     100000
                 ],
-                "displayName": new GameText("River_Spirit")
+                "displayName": "River Spirit"
             },
             "navigation": {
                 "internalName": "w6a3",
@@ -10983,13 +10983,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("River_Spirit")
+                "displayName": "River Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(135, <EnemyModel>{
             "internalName": "w6a4",
-            "displayName": new GameText("Baby_Troll"),
+            "displayName": "Baby Troll",
             "details": {
                 "internalName": "w6a4",
                 "name": new GameText("Baby_Troll"),
@@ -11053,7 +11053,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Baby_Troll")
+                "displayName": "Baby Troll"
             },
             "mapData": {
                 "enemy": "w6a4",
@@ -11066,7 +11066,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     250000
                 ],
-                "displayName": new GameText("Baby_Troll")
+                "displayName": "Baby Troll"
             },
             "navigation": {
                 "internalName": "w6a4",
@@ -11075,13 +11075,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Baby_Troll")
+                "displayName": "Baby Troll"
             },
             "boss": undefined
         }),
         new EnemyBase(136, <EnemyModel>{
             "internalName": "w6a5",
-            "displayName": new GameText("Woodlin_Spirit"),
+            "displayName": "Woodlin Spirit",
             "details": {
                 "internalName": "w6a5",
                 "name": new GameText("Woodlin_Spirit"),
@@ -11145,7 +11145,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Woodlin_Spirit")
+                "displayName": "Woodlin Spirit"
             },
             "mapData": {
                 "enemy": "w6a5",
@@ -11158,7 +11158,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     400000
                 ],
-                "displayName": new GameText("Woodlin_Spirit")
+                "displayName": "Woodlin Spirit"
             },
             "navigation": {
                 "internalName": "w6a5",
@@ -11167,13 +11167,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Woodlin_Spirit")
+                "displayName": "Woodlin Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(137, <EnemyModel>{
             "internalName": "w6b1",
-            "displayName": new GameText("Bamboo_Spirit"),
+            "displayName": "Bamboo Spirit",
             "details": {
                 "internalName": "w6b1",
                 "name": new GameText("Bamboo_Spirit"),
@@ -11230,7 +11230,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bamboo_Spirit")
+                "displayName": "Bamboo Spirit"
             },
             "mapData": {
                 "enemy": "w6b1",
@@ -11243,7 +11243,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     1100000
                 ],
-                "displayName": new GameText("Bamboo_Spirit")
+                "displayName": "Bamboo Spirit"
             },
             "navigation": {
                 "internalName": "w6b1",
@@ -11252,13 +11252,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Bamboo_Spirit")
+                "displayName": "Bamboo Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(138, <EnemyModel>{
             "internalName": "w6b2",
-            "displayName": new GameText("Lantern_Spirit"),
+            "displayName": "Lantern Spirit",
             "details": {
                 "internalName": "w6b2",
                 "name": new GameText("Lantern_Spirit"),
@@ -11329,7 +11329,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Lantern_Spirit")
+                "displayName": "Lantern Spirit"
             },
             "mapData": {
                 "enemy": "w6b2",
@@ -11342,7 +11342,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     3200000
                 ],
-                "displayName": new GameText("Lantern_Spirit")
+                "displayName": "Lantern Spirit"
             },
             "navigation": {
                 "internalName": "w6b2",
@@ -11351,13 +11351,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Lantern_Spirit")
+                "displayName": "Lantern Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(139, <EnemyModel>{
             "internalName": "w6b3",
-            "displayName": new GameText("Mama_Troll"),
+            "displayName": "Mama Troll",
             "details": {
                 "internalName": "w6b3",
                 "name": new GameText("Mama_Troll"),
@@ -11421,7 +11421,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mama_Troll")
+                "displayName": "Mama Troll"
             },
             "mapData": {
                 "enemy": "w6b3",
@@ -11434,7 +11434,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     8000000
                 ],
-                "displayName": new GameText("Mama_Troll")
+                "displayName": "Mama Troll"
             },
             "navigation": {
                 "internalName": "w6b3",
@@ -11443,13 +11443,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Mama_Troll")
+                "displayName": "Mama Troll"
             },
             "boss": undefined
         }),
         new EnemyBase(140, <EnemyModel>{
             "internalName": "w6b4",
-            "displayName": new GameText("Leek_Spirit"),
+            "displayName": "Leek Spirit",
             "details": {
                 "internalName": "w6b4",
                 "name": new GameText("Leek_Spirit"),
@@ -11513,7 +11513,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Leek_Spirit")
+                "displayName": "Leek Spirit"
             },
             "mapData": {
                 "enemy": "w6b4",
@@ -11526,7 +11526,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     12000000
                 ],
-                "displayName": new GameText("Leek_Spirit")
+                "displayName": "Leek Spirit"
             },
             "navigation": {
                 "internalName": "w6b4",
@@ -11535,13 +11535,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Leek_Spirit")
+                "displayName": "Leek Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(141, <EnemyModel>{
             "internalName": "w6c1",
-            "displayName": new GameText("Ceramic_Spirit"),
+            "displayName": "Ceramic Spirit",
             "details": {
                 "internalName": "w6c1",
                 "name": new GameText("Ceramic_Spirit"),
@@ -11605,7 +11605,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ceramic_Spirit")
+                "displayName": "Ceramic Spirit"
             },
             "mapData": {
                 "enemy": "w6c1",
@@ -11618,7 +11618,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     25000000
                 ],
-                "displayName": new GameText("Ceramic_Spirit")
+                "displayName": "Ceramic Spirit"
             },
             "navigation": {
                 "internalName": "w6c1",
@@ -11627,13 +11627,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Ceramic_Spirit")
+                "displayName": "Ceramic Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(142, <EnemyModel>{
             "internalName": "w6c2",
-            "displayName": new GameText("Skydoggie_Spirit"),
+            "displayName": "Skydoggie Spirit",
             "details": {
                 "internalName": "w6c2",
                 "name": new GameText("Skydoggie_Spirit"),
@@ -11732,7 +11732,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Skydoggie_Spirit")
+                "displayName": "Skydoggie Spirit"
             },
             "mapData": {
                 "enemy": "w6c2",
@@ -11745,7 +11745,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     70000000
                 ],
-                "displayName": new GameText("Skydoggie_Spirit")
+                "displayName": "Skydoggie Spirit"
             },
             "navigation": {
                 "internalName": "w6c2",
@@ -11754,13 +11754,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Skydoggie_Spirit")
+                "displayName": "Skydoggie Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(143, <EnemyModel>{
             "internalName": "w6d1",
-            "displayName": new GameText("Royal_Egg"),
+            "displayName": "Royal Egg",
             "details": {
                 "internalName": "w6d1",
                 "name": new GameText("Royal_Egg"),
@@ -11817,7 +11817,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Royal_Egg")
+                "displayName": "Royal Egg"
             },
             "mapData": {
                 "enemy": "w6d1",
@@ -11830,7 +11830,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     100000000
                 ],
-                "displayName": new GameText("Royal_Egg")
+                "displayName": "Royal Egg"
             },
             "navigation": {
                 "internalName": "w6d1",
@@ -11839,13 +11839,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Royal_Egg")
+                "displayName": "Royal Egg"
             },
             "boss": undefined
         }),
         new EnemyBase(144, <EnemyModel>{
             "internalName": "w6d2",
-            "displayName": new GameText("Minichief_Spirit"),
+            "displayName": "Minichief Spirit",
             "details": {
                 "internalName": "w6d2",
                 "name": new GameText("Minichief_Spirit"),
@@ -11909,7 +11909,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Minichief_Spirit")
+                "displayName": "Minichief Spirit"
             },
             "mapData": {
                 "enemy": "w6d2",
@@ -11922,7 +11922,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     150000000
                 ],
-                "displayName": new GameText("Minichief_Spirit")
+                "displayName": "Minichief Spirit"
             },
             "navigation": {
                 "internalName": "w6d2",
@@ -11931,13 +11931,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Minichief_Spirit")
+                "displayName": "Minichief Spirit"
             },
             "boss": undefined
         }),
         new EnemyBase(145, <EnemyModel>{
             "internalName": "w6d3",
-            "displayName": new GameText("Samurai_Guardian"),
+            "displayName": "Samurai Guardian",
             "details": {
                 "internalName": "w6d3",
                 "name": new GameText("Samurai_Guardian"),
@@ -12008,7 +12008,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Samurai_Guardian")
+                "displayName": "Samurai Guardian"
             },
             "mapData": {
                 "enemy": "w6d3",
@@ -12021,7 +12021,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     100
                 ],
-                "displayName": new GameText("Samurai_Guardian")
+                "displayName": "Samurai Guardian"
             },
             "navigation": {
                 "internalName": "w6d3",
@@ -12030,13 +12030,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal5",
                 "hasCard": true,
-                "displayName": new GameText("Samurai_Guardian")
+                "displayName": "Samurai Guardian"
             },
             "boss": undefined
         }),
         new EnemyBase(146, <EnemyModel>{
             "internalName": "caveA",
-            "displayName": new GameText("Demon_Hound"),
+            "displayName": "Demon Hound",
             "details": {
                 "internalName": "caveA",
                 "name": new GameText("Demon_Hound"),
@@ -12079,7 +12079,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Demon_Hound")
+                "displayName": "Demon Hound"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -12087,7 +12087,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(147, <EnemyModel>{
             "internalName": "caveB",
-            "displayName": new GameText("Gloomie_Mushroom"),
+            "displayName": "Gloomie Mushroom",
             "details": {
                 "internalName": "caveB",
                 "name": new GameText("Gloomie_Mushroom"),
@@ -12137,7 +12137,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Gloomie_Mushroom")
+                "displayName": "Gloomie Mushroom"
             },
             "mapData": undefined,
             "navigation": {
@@ -12147,13 +12147,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Gloomie_Mushroom")
+                "displayName": "Gloomie Mushroom"
             },
             "boss": undefined
         }),
         new EnemyBase(148, <EnemyModel>{
             "internalName": "caveC",
-            "displayName": new GameText("Ancient_Golem"),
+            "displayName": "Ancient Golem",
             "details": {
                 "internalName": "caveC",
                 "name": new GameText("Ancient_Golem"),
@@ -12224,7 +12224,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ancient_Golem")
+                "displayName": "Ancient Golem"
             },
             "mapData": undefined,
             "navigation": {
@@ -12234,13 +12234,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Ancient_Golem")
+                "displayName": "Ancient Golem"
             },
             "boss": undefined
         }),
         new EnemyBase(149, <EnemyModel>{
             "internalName": "caveD",
-            "displayName": new GameText("Crystal_Glunko"),
+            "displayName": "Crystal Glunko",
             "details": {
                 "internalName": "caveD",
                 "name": new GameText("Crystal_Glunko"),
@@ -12332,7 +12332,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Crystal_Glunko")
+                "displayName": "Crystal Glunko"
             },
             "mapData": undefined,
             "navigation": {
@@ -12342,13 +12342,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal4",
                 "hasCard": true,
-                "displayName": new GameText("Crystal_Glunko")
+                "displayName": "Crystal Glunko"
             },
             "boss": undefined
         }),
         new EnemyBase(150, <EnemyModel>{
             "internalName": "reindeer",
-            "displayName": new GameText("Spirit_Reindeer"),
+            "displayName": "Spirit Reindeer",
             "details": {
                 "internalName": "reindeer",
                 "name": new GameText("Spirit_Reindeer"),
@@ -12391,7 +12391,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Spirit_Reindeer")
+                "displayName": "Spirit Reindeer"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -12399,7 +12399,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(151, <EnemyModel>{
             "internalName": "w7a1",
-            "displayName": new GameText("Equinox_Broadbass"),
+            "displayName": "Equinox Broadbass",
             "details": {
                 "internalName": "w7a1",
                 "name": new GameText("Equinox_Broadbass"),
@@ -12463,7 +12463,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Equinox_Broadbass")
+                "displayName": "Equinox Broadbass"
             },
             "mapData": {
                 "enemy": "w7a1",
@@ -12476,7 +12476,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     100000
                 ],
-                "displayName": new GameText("Equinox_Broadbass")
+                "displayName": "Equinox Broadbass"
             },
             "navigation": {
                 "internalName": "w7a1",
@@ -12485,13 +12485,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Equinox_Broadbass")
+                "displayName": "Equinox Broadbass"
             },
             "boss": undefined
         }),
         new EnemyBase(152, <EnemyModel>{
             "internalName": "w7a2",
-            "displayName": new GameText("Doodlefish"),
+            "displayName": "Doodlefish",
             "details": {
                 "internalName": "w7a2",
                 "name": new GameText("Doodlefish"),
@@ -12555,7 +12555,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Doodlefish")
+                "displayName": "Doodlefish"
             },
             "mapData": {
                 "enemy": "w7a2",
@@ -12568,7 +12568,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     250000
                 ],
-                "displayName": new GameText("Doodlefish")
+                "displayName": "Doodlefish"
             },
             "navigation": {
                 "internalName": "w7a2",
@@ -12577,13 +12577,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Doodlefish")
+                "displayName": "Doodlefish"
             },
             "boss": undefined
         }),
         new EnemyBase(153, <EnemyModel>{
             "internalName": "w7a3",
-            "displayName": new GameText("Eamsy_Earl"),
+            "displayName": "Eamsy Earl",
             "details": {
                 "internalName": "w7a3",
                 "name": new GameText("Eamsy_Earl"),
@@ -12647,7 +12647,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Eamsy_Earl")
+                "displayName": "Eamsy Earl"
             },
             "mapData": {
                 "enemy": "w7a3",
@@ -12661,7 +12661,7 @@ export const initEnemyRepo = () => {
                     10000000,
                     1500000
                 ],
-                "displayName": new GameText("Eamsy_Earl")
+                "displayName": "Eamsy Earl"
             },
             "navigation": {
                 "internalName": "w7a3",
@@ -12670,13 +12670,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Eamsy_Earl")
+                "displayName": "Eamsy Earl"
             },
             "boss": undefined
         }),
         new EnemyBase(154, <EnemyModel>{
             "internalName": "w7a4",
-            "displayName": new GameText("Shellslug"),
+            "displayName": "Shellslug",
             "details": {
                 "internalName": "w7a4",
                 "name": new GameText("Shellslug"),
@@ -12747,7 +12747,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Shellslug")
+                "displayName": "Shellslug"
             },
             "mapData": {
                 "enemy": "w7a4",
@@ -12760,7 +12760,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     5000000
                 ],
-                "displayName": new GameText("Shellslug")
+                "displayName": "Shellslug"
             },
             "navigation": {
                 "internalName": "w7a4",
@@ -12769,13 +12769,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Shellslug")
+                "displayName": "Shellslug"
             },
             "boss": undefined
         }),
         new EnemyBase(155, <EnemyModel>{
             "internalName": "w7a5",
-            "displayName": new GameText("Balloonfish"),
+            "displayName": "Balloonfish",
             "details": {
                 "internalName": "w7a5",
                 "name": new GameText("Balloonfish"),
@@ -12839,7 +12839,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Balloonfish")
+                "displayName": "Balloonfish"
             },
             "mapData": {
                 "enemy": "w7a5",
@@ -12853,7 +12853,7 @@ export const initEnemyRepo = () => {
                     20000000,
                     1000000
                 ],
-                "displayName": new GameText("Balloonfish")
+                "displayName": "Balloonfish"
             },
             "navigation": {
                 "internalName": "w7a5",
@@ -12862,13 +12862,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Balloonfish")
+                "displayName": "Balloonfish"
             },
             "boss": undefined
         }),
         new EnemyBase(156, <EnemyModel>{
             "internalName": "w7a6",
-            "displayName": new GameText("Noble_Clam"),
+            "displayName": "Noble Clam",
             "details": {
                 "internalName": "w7a6",
                 "name": new GameText("Noble_Clam"),
@@ -12925,7 +12925,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Noble_Clam")
+                "displayName": "Noble Clam"
             },
             "mapData": {
                 "enemy": "w7a6",
@@ -12938,7 +12938,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Noble_Clam")
+                "displayName": "Noble Clam"
             },
             "navigation": {
                 "internalName": "w7a6",
@@ -12947,13 +12947,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Noble_Clam")
+                "displayName": "Noble Clam"
             },
             "boss": undefined
         }),
         new EnemyBase(157, <EnemyModel>{
             "internalName": "w7a7",
-            "displayName": new GameText("Litterfish"),
+            "displayName": "Litterfish",
             "details": {
                 "internalName": "w7a7",
                 "name": new GameText("Litterfish"),
@@ -13024,7 +13024,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Litterfish")
+                "displayName": "Litterfish"
             },
             "mapData": {
                 "enemy": "w7a7",
@@ -13038,7 +13038,7 @@ export const initEnemyRepo = () => {
                     250000000,
                     20000000
                 ],
-                "displayName": new GameText("Litterfish")
+                "displayName": "Litterfish"
             },
             "navigation": {
                 "internalName": "w7a7",
@@ -13047,13 +13047,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Litterfish")
+                "displayName": "Litterfish"
             },
             "boss": undefined
         }),
         new EnemyBase(158, <EnemyModel>{
             "internalName": "w7a8",
-            "displayName": new GameText("Pufferblob"),
+            "displayName": "Pufferblob",
             "details": {
                 "internalName": "w7a8",
                 "name": new GameText("Pufferblob"),
@@ -13110,7 +13110,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Pufferblob")
+                "displayName": "Pufferblob"
             },
             "mapData": {
                 "enemy": "w7a8",
@@ -13123,7 +13123,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     60000000
                 ],
-                "displayName": new GameText("Pufferblob")
+                "displayName": "Pufferblob"
             },
             "navigation": {
                 "internalName": "w7a8",
@@ -13132,13 +13132,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Pufferblob")
+                "displayName": "Pufferblob"
             },
             "boss": undefined
         }),
         new EnemyBase(159, <EnemyModel>{
             "internalName": "w7a10",
-            "displayName": new GameText("Spearfish"),
+            "displayName": "Spearfish",
             "details": {
                 "internalName": "w7a10",
                 "name": new GameText("Spearfish"),
@@ -13195,7 +13195,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Spearfish")
+                "displayName": "Spearfish"
             },
             "mapData": {
                 "enemy": "w7a10",
@@ -13209,7 +13209,7 @@ export const initEnemyRepo = () => {
                     500000000,
                     75000000
                 ],
-                "displayName": new GameText("Spearfish")
+                "displayName": "Spearfish"
             },
             "navigation": {
                 "internalName": "w7a10",
@@ -13218,13 +13218,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Spearfish")
+                "displayName": "Spearfish"
             },
             "boss": undefined
         }),
         new EnemyBase(160, <EnemyModel>{
             "internalName": "w7a9",
-            "displayName": new GameText("Demonblub"),
+            "displayName": "Demonblub",
             "details": {
                 "internalName": "w7a9",
                 "name": new GameText("Demonblub"),
@@ -13281,7 +13281,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Demonblub")
+                "displayName": "Demonblub"
             },
             "mapData": {
                 "enemy": "w7a9",
@@ -13294,7 +13294,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Demonblub")
+                "displayName": "Demonblub"
             },
             "navigation": {
                 "internalName": "w7a9",
@@ -13303,13 +13303,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Demonblub")
+                "displayName": "Demonblub"
             },
             "boss": undefined
         }),
         new EnemyBase(161, <EnemyModel>{
             "internalName": "w7a11",
-            "displayName": new GameText("Coralcave_Crab"),
+            "displayName": "Coralcave Crab",
             "details": {
                 "internalName": "w7a11",
                 "name": new GameText("Coralcave_Crab"),
@@ -13380,7 +13380,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Coralcave_Crab")
+                "displayName": "Coralcave Crab"
             },
             "mapData": {
                 "enemy": "w7a11",
@@ -13393,7 +13393,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     1000000000
                 ],
-                "displayName": new GameText("Coralcave_Crab")
+                "displayName": "Coralcave Crab"
             },
             "navigation": {
                 "internalName": "w7a11",
@@ -13402,13 +13402,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Coralcave_Crab")
+                "displayName": "Coralcave Crab"
             },
             "boss": undefined
         }),
         new EnemyBase(162, <EnemyModel>{
             "internalName": "w7a12",
-            "displayName": new GameText("Coralcave_Guardian"),
+            "displayName": "Coralcave Guardian",
             "details": {
                 "internalName": "w7a12",
                 "name": new GameText("Coralcave_Guardian"),
@@ -13472,7 +13472,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Coralcave_Guardian")
+                "displayName": "Coralcave Guardian"
             },
             "mapData": {
                 "enemy": "w7a12",
@@ -13485,7 +13485,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Coralcave_Guardian")
+                "displayName": "Coralcave Guardian"
             },
             "navigation": {
                 "internalName": "w7a12",
@@ -13494,13 +13494,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Coralcave_Guardian")
+                "displayName": "Coralcave Guardian"
             },
             "boss": undefined
         }),
         new EnemyBase(163, <EnemyModel>{
             "internalName": "w7b1",
-            "displayName": new GameText("Trench_Fish"),
+            "displayName": "Trench Fish",
             "details": {
                 "internalName": "w7b1",
                 "name": new GameText("Trench_Fish"),
@@ -13571,7 +13571,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Trench_Fish")
+                "displayName": "Trench Fish"
             },
             "mapData": {
                 "enemy": "w7b1",
@@ -13584,7 +13584,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     2000000
                 ],
-                "displayName": new GameText("Trench_Fish")
+                "displayName": "Trench Fish"
             },
             "navigation": {
                 "internalName": "w7b1",
@@ -13593,13 +13593,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Trench_Fish")
+                "displayName": "Trench Fish"
             },
             "boss": undefined
         }),
         new EnemyBase(164, <EnemyModel>{
             "internalName": "w7b2",
-            "displayName": new GameText("Boomy_Mine"),
+            "displayName": "Boomy Mine",
             "details": {
                 "internalName": "w7b2",
                 "name": new GameText("Boomy_Mine"),
@@ -13663,7 +13663,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Boomy_Mine")
+                "displayName": "Boomy Mine"
             },
             "mapData": {
                 "enemy": "w7b2",
@@ -13676,7 +13676,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     6000000
                 ],
-                "displayName": new GameText("Boomy_Mine")
+                "displayName": "Boomy Mine"
             },
             "navigation": {
                 "internalName": "w7b2",
@@ -13685,13 +13685,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Boomy_Mine")
+                "displayName": "Boomy Mine"
             },
             "boss": undefined
         }),
         new EnemyBase(165, <EnemyModel>{
             "internalName": "w7b3",
-            "displayName": new GameText("Pirate_Underling"),
+            "displayName": "Pirate Underling",
             "details": {
                 "internalName": "w7b3",
                 "name": new GameText("Pirate_Underling"),
@@ -13755,7 +13755,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Pirate_Underling")
+                "displayName": "Pirate Underling"
             },
             "mapData": {
                 "enemy": "w7b3",
@@ -13769,7 +13769,7 @@ export const initEnemyRepo = () => {
                     1000000000,
                     40000000
                 ],
-                "displayName": new GameText("Pirate_Underling")
+                "displayName": "Pirate Underling"
             },
             "navigation": {
                 "internalName": "w7b3",
@@ -13778,13 +13778,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Pirate_Underling")
+                "displayName": "Pirate Underling"
             },
             "boss": undefined
         }),
         new EnemyBase(166, <EnemyModel>{
             "internalName": "w7b4",
-            "displayName": new GameText("Eggroll"),
+            "displayName": "Eggroll",
             "details": {
                 "internalName": "w7b4",
                 "name": new GameText("Eggroll"),
@@ -13855,7 +13855,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Eggroll")
+                "displayName": "Eggroll"
             },
             "mapData": {
                 "enemy": "w7b4",
@@ -13868,7 +13868,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     60000000
                 ],
-                "displayName": new GameText("Eggroll")
+                "displayName": "Eggroll"
             },
             "navigation": {
                 "internalName": "w7b4",
@@ -13877,13 +13877,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Eggroll")
+                "displayName": "Eggroll"
             },
             "boss": undefined
         }),
         new EnemyBase(167, <EnemyModel>{
             "internalName": "w7b5",
-            "displayName": new GameText("Jellofish"),
+            "displayName": "Jellofish",
             "details": {
                 "internalName": "w7b5",
                 "name": new GameText("Jellofish"),
@@ -13947,7 +13947,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Jellofish")
+                "displayName": "Jellofish"
             },
             "mapData": {
                 "enemy": "w7b5",
@@ -13960,7 +13960,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     125000000
                 ],
-                "displayName": new GameText("Jellofish")
+                "displayName": "Jellofish"
             },
             "navigation": {
                 "internalName": "w7b5",
@@ -13969,13 +13969,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Jellofish")
+                "displayName": "Jellofish"
             },
             "boss": undefined
         }),
         new EnemyBase(168, <EnemyModel>{
             "internalName": "w7b6",
-            "displayName": new GameText("Kelpfish"),
+            "displayName": "Kelpfish",
             "details": {
                 "internalName": "w7b6",
                 "name": new GameText("Kelpfish"),
@@ -14039,7 +14039,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Kelpfish")
+                "displayName": "Kelpfish"
             },
             "mapData": {
                 "enemy": "w7b6",
@@ -14052,7 +14052,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     250000000
                 ],
-                "displayName": new GameText("Kelpfish")
+                "displayName": "Kelpfish"
             },
             "navigation": {
                 "internalName": "w7b6",
@@ -14061,13 +14061,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Kelpfish")
+                "displayName": "Kelpfish"
             },
             "boss": undefined
         }),
         new EnemyBase(169, <EnemyModel>{
             "internalName": "w7b7",
-            "displayName": new GameText("Mantaray"),
+            "displayName": "Mantaray",
             "details": {
                 "internalName": "w7b7",
                 "name": new GameText("Mantaray"),
@@ -14131,7 +14131,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mantaray")
+                "displayName": "Mantaray"
             },
             "mapData": {
                 "enemy": "w7b7",
@@ -14144,7 +14144,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     350000000
                 ],
-                "displayName": new GameText("Mantaray")
+                "displayName": "Mantaray"
             },
             "navigation": {
                 "internalName": "w7b7",
@@ -14153,13 +14153,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Mantaray")
+                "displayName": "Mantaray"
             },
             "boss": undefined
         }),
         new EnemyBase(170, <EnemyModel>{
             "internalName": "w7b8",
-            "displayName": new GameText("Glowfish"),
+            "displayName": "Glowfish",
             "details": {
                 "internalName": "w7b8",
                 "name": new GameText("Glowfish"),
@@ -14223,7 +14223,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Glowfish")
+                "displayName": "Glowfish"
             },
             "mapData": {
                 "enemy": "w7b8",
@@ -14236,7 +14236,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     500000000
                 ],
-                "displayName": new GameText("Glowfish")
+                "displayName": "Glowfish"
             },
             "navigation": {
                 "internalName": "w7b8",
@@ -14245,13 +14245,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Glowfish")
+                "displayName": "Glowfish"
             },
             "boss": undefined
         }),
         new EnemyBase(171, <EnemyModel>{
             "internalName": "w7b9",
-            "displayName": new GameText("Ancientfish"),
+            "displayName": "Ancientfish",
             "details": {
                 "internalName": "w7b9",
                 "name": new GameText("Ancientfish"),
@@ -14322,7 +14322,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ancientfish")
+                "displayName": "Ancientfish"
             },
             "mapData": {
                 "enemy": "w7b9",
@@ -14335,7 +14335,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     750000000
                 ],
-                "displayName": new GameText("Ancientfish")
+                "displayName": "Ancientfish"
             },
             "navigation": {
                 "internalName": "w7b9",
@@ -14344,13 +14344,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Ancientfish")
+                "displayName": "Ancientfish"
             },
             "boss": undefined
         }),
         new EnemyBase(172, <EnemyModel>{
             "internalName": "w7b10",
-            "displayName": new GameText("Magni_Pufferfin"),
+            "displayName": "Magni Pufferfin",
             "details": {
                 "internalName": "w7b10",
                 "name": new GameText("Magni_Pufferfin"),
@@ -14414,7 +14414,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Magni_Pufferfin")
+                "displayName": "Magni Pufferfin"
             },
             "mapData": {
                 "enemy": "w7b10",
@@ -14427,7 +14427,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     1000000000
                 ],
-                "displayName": new GameText("Magni_Pufferfin")
+                "displayName": "Magni Pufferfin"
             },
             "navigation": {
                 "internalName": "w7b10",
@@ -14436,13 +14436,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Magni_Pufferfin")
+                "displayName": "Magni Pufferfin"
             },
             "boss": undefined
         }),
         new EnemyBase(173, <EnemyModel>{
             "internalName": "w7b11",
-            "displayName": new GameText("Pirate_Deckhand"),
+            "displayName": "Pirate Deckhand",
             "details": {
                 "internalName": "w7b11",
                 "name": new GameText("Pirate_Deckhand"),
@@ -14513,7 +14513,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Pirate_Deckhand")
+                "displayName": "Pirate Deckhand"
             },
             "mapData": {
                 "enemy": "w7b11",
@@ -14526,7 +14526,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     2000000000
                 ],
-                "displayName": new GameText("Pirate_Deckhand")
+                "displayName": "Pirate Deckhand"
             },
             "navigation": {
                 "internalName": "w7b11",
@@ -14535,13 +14535,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Pirate_Deckhand")
+                "displayName": "Pirate Deckhand"
             },
             "boss": undefined
         }),
         new EnemyBase(174, <EnemyModel>{
             "internalName": "w7b12",
-            "displayName": new GameText("Dreadnaught_Captain"),
+            "displayName": "Dreadnaught Captain",
             "details": {
                 "internalName": "w7b12",
                 "name": new GameText("Dreadnaught_Captain"),
@@ -14612,7 +14612,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dreadnaught_Captain")
+                "displayName": "Dreadnaught Captain"
             },
             "mapData": {
                 "enemy": "w7b12",
@@ -14625,7 +14625,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Dreadnaught_Captain")
+                "displayName": "Dreadnaught Captain"
             },
             "navigation": {
                 "internalName": "w7b12",
@@ -14634,13 +14634,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal6",
                 "hasCard": true,
-                "displayName": new GameText("Dreadnaught_Captain")
+                "displayName": "Dreadnaught Captain"
             },
             "boss": undefined
         }),
         new EnemyBase(175, <EnemyModel>{
             "internalName": "w7e1",
-            "displayName": new GameText("Whallamus"),
+            "displayName": "Whallamus",
             "details": {
                 "internalName": "w7e1",
                 "name": new GameText("Whallamus"),
@@ -14672,7 +14672,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(176, <EnemyModel>{
             "internalName": "w7d1",
-            "displayName": new GameText("RIP_Tide"),
+            "displayName": "RIP Tide",
             "details": {
                 "internalName": "w7d1",
                 "name": new GameText("RIP_Tide"),
@@ -14729,7 +14729,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("RIP_Tide")
+                "displayName": "RIP Tide"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -14737,7 +14737,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(177, <EnemyModel>{
             "internalName": "mushR",
-            "displayName": new GameText("Red_Mushroom"),
+            "displayName": "Red Mushroom",
             "details": {
                 "internalName": "mushR",
                 "name": new GameText("Red_Mushroom"),
@@ -14794,7 +14794,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Red_Mushroom")
+                "displayName": "Red Mushroom"
             },
             "mapData": {
                 "enemy": "mushR",
@@ -14807,7 +14807,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Red_Mushroom")
+                "displayName": "Red Mushroom"
             },
             "navigation": {
                 "internalName": "mushR",
@@ -14816,13 +14816,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal0",
                 "hasCard": true,
-                "displayName": new GameText("Red_Mushroom")
+                "displayName": "Red Mushroom"
             },
             "boss": undefined
         }),
         new EnemyBase(178, <EnemyModel>{
             "internalName": "shovelR",
-            "displayName": new GameText("Dig_Doug"),
+            "displayName": "Dig Doug",
             "details": {
                 "internalName": "shovelR",
                 "name": new GameText("Dig_Doug"),
@@ -14872,7 +14872,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dig_Doug")
+                "displayName": "Dig Doug"
             },
             "mapData": undefined,
             "navigation": {
@@ -14882,13 +14882,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal1",
                 "hasCard": true,
-                "displayName": new GameText("Dig_Doug")
+                "displayName": "Dig Doug"
             },
             "boss": undefined
         }),
         new EnemyBase(179, <EnemyModel>{
             "internalName": "skele",
-            "displayName": new GameText("Xylobone"),
+            "displayName": "Xylobone",
             "details": {
                 "internalName": "skele",
                 "name": new GameText("Xylobone"),
@@ -14938,7 +14938,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Xylobone")
+                "displayName": "Xylobone"
             },
             "mapData": undefined,
             "navigation": {
@@ -14948,13 +14948,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Xylobone")
+                "displayName": "Xylobone"
             },
             "boss": undefined
         }),
         new EnemyBase(180, <EnemyModel>{
             "internalName": "skele2",
-            "displayName": new GameText("Bloodbone"),
+            "displayName": "Bloodbone",
             "details": {
                 "internalName": "skele2",
                 "name": new GameText("Bloodbone"),
@@ -15018,7 +15018,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bloodbone")
+                "displayName": "Bloodbone"
             },
             "mapData": {
                 "enemy": "skele2",
@@ -15031,7 +15031,7 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Bloodbone")
+                "displayName": "Bloodbone"
             },
             "navigation": {
                 "internalName": "skele2",
@@ -15040,13 +15040,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": "Crystal2",
                 "hasCard": true,
-                "displayName": new GameText("Bloodbone")
+                "displayName": "Bloodbone"
             },
             "boss": undefined
         }),
         new EnemyBase(181, <EnemyModel>{
             "internalName": "wolfA",
-            "displayName": new GameText("Amarok"),
+            "displayName": "Amarok",
             "details": {
                 "internalName": "wolfA",
                 "name": new GameText("Amarok"),
@@ -15145,7 +15145,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Amarok")
+                "displayName": "Amarok"
             },
             "mapData": undefined,
             "navigation": {
@@ -15155,7 +15155,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Amarok")
+                "displayName": "Amarok"
             },
             "boss": {
                 "internalName": "wolfA",
@@ -15200,12 +15200,12 @@ export const initEnemyRepo = () => {
                         "name": "Rocketfist"
                     }
                 ],
-                "displayName": new GameText("Amarok")
+                "displayName": "Amarok"
             }
         }),
         new EnemyBase(182, <EnemyModel>{
             "internalName": "wolfB",
-            "displayName": new GameText("Chaotic_Amarok"),
+            "displayName": "Chaotic Amarok",
             "details": {
                 "internalName": "wolfB",
                 "name": new GameText("Chaotic_Amarok"),
@@ -15311,7 +15311,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Amarok")
+                "displayName": "Chaotic Amarok"
             },
             "mapData": undefined,
             "navigation": {
@@ -15321,7 +15321,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Chaotic_Amarok")
+                "displayName": "Chaotic Amarok"
             },
             "boss": {
                 "internalName": "wolfB",
@@ -15366,12 +15366,12 @@ export const initEnemyRepo = () => {
                         "name": "Rocketfist"
                     }
                 ],
-                "displayName": new GameText("Chaotic_Amarok")
+                "displayName": "Chaotic Amarok"
             }
         }),
         new EnemyBase(183, <EnemyModel>{
             "internalName": "wolfC",
-            "displayName": new GameText("Radiant_Amarok"),
+            "displayName": "Radiant Amarok",
             "details": {
                 "internalName": "wolfC",
                 "name": new GameText("Radiant_Amarok"),
@@ -15477,7 +15477,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Radiant_Amarok")
+                "displayName": "Radiant Amarok"
             },
             "mapData": undefined,
             "navigation": {
@@ -15487,7 +15487,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Radiant_Amarok")
+                "displayName": "Radiant Amarok"
             },
             "boss": {
                 "internalName": "wolfC",
@@ -15532,12 +15532,12 @@ export const initEnemyRepo = () => {
                         "name": "Rocketfist"
                     }
                 ],
-                "displayName": new GameText("Radiant_Amarok")
+                "displayName": "Radiant Amarok"
             }
         }),
         new EnemyBase(184, <EnemyModel>{
             "internalName": "Boss2A",
-            "displayName": new GameText("Efaunt"),
+            "displayName": "Efaunt",
             "details": {
                 "internalName": "Boss2A",
                 "name": new GameText("Efaunt"),
@@ -15643,7 +15643,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Efaunt")
+                "displayName": "Efaunt"
             },
             "mapData": undefined,
             "navigation": {
@@ -15653,7 +15653,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Efaunt")
+                "displayName": "Efaunt"
             },
             "boss": {
                 "internalName": "Boss2A",
@@ -15698,12 +15698,12 @@ export const initEnemyRepo = () => {
                         "name": "Blue Psionic Hoops"
                     }
                 ],
-                "displayName": new GameText("Efaunt")
+                "displayName": "Efaunt"
             }
         }),
         new EnemyBase(185, <EnemyModel>{
             "internalName": "Boss2B",
-            "displayName": new GameText("Chaotic_Efaunt"),
+            "displayName": "Chaotic Efaunt",
             "details": {
                 "internalName": "Boss2B",
                 "name": new GameText("Chaotic_Efaunt"),
@@ -15802,7 +15802,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Efaunt")
+                "displayName": "Chaotic Efaunt"
             },
             "mapData": undefined,
             "navigation": {
@@ -15812,7 +15812,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Chaotic_Efaunt")
+                "displayName": "Chaotic Efaunt"
             },
             "boss": {
                 "internalName": "Boss2B",
@@ -15857,12 +15857,12 @@ export const initEnemyRepo = () => {
                         "name": "Blue Psionic Hoops"
                     }
                 ],
-                "displayName": new GameText("Chaotic_Efaunt")
+                "displayName": "Chaotic Efaunt"
             }
         }),
         new EnemyBase(186, <EnemyModel>{
             "internalName": "Boss2C",
-            "displayName": new GameText("Gilded_Efaunt"),
+            "displayName": "Gilded Efaunt",
             "details": {
                 "internalName": "Boss2C",
                 "name": new GameText("Gilded_Efaunt"),
@@ -15961,7 +15961,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Gilded_Efaunt")
+                "displayName": "Gilded Efaunt"
             },
             "mapData": undefined,
             "navigation": {
@@ -15971,7 +15971,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Gilded_Efaunt")
+                "displayName": "Gilded Efaunt"
             },
             "boss": {
                 "internalName": "Boss2C",
@@ -16016,12 +16016,12 @@ export const initEnemyRepo = () => {
                         "name": "Blue Psionic Hoops"
                     }
                 ],
-                "displayName": new GameText("Gilded_Efaunt")
+                "displayName": "Gilded Efaunt"
             }
         }),
         new EnemyBase(187, <EnemyModel>{
             "internalName": "Boss3A",
-            "displayName": new GameText("Chizoar"),
+            "displayName": "Chizoar",
             "details": {
                 "internalName": "Boss3A",
                 "name": new GameText("Chizoar"),
@@ -16106,7 +16106,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chizoar")
+                "displayName": "Chizoar"
             },
             "mapData": undefined,
             "navigation": {
@@ -16116,7 +16116,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Chizoar")
+                "displayName": "Chizoar"
             },
             "boss": {
                 "internalName": "Boss3A",
@@ -16151,12 +16151,12 @@ export const initEnemyRepo = () => {
                         "name": "Tusk Swipe"
                     }
                 ],
-                "displayName": new GameText("Chizoar")
+                "displayName": "Chizoar"
             }
         }),
         new EnemyBase(188, <EnemyModel>{
             "internalName": "Boss3B",
-            "displayName": new GameText("Chaotic_Chizoar"),
+            "displayName": "Chaotic Chizoar",
             "details": {
                 "internalName": "Boss3B",
                 "name": new GameText("Chaotic_Chizoar"),
@@ -16241,7 +16241,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Chizoar")
+                "displayName": "Chaotic Chizoar"
             },
             "mapData": undefined,
             "navigation": {
@@ -16251,7 +16251,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Chaotic_Chizoar")
+                "displayName": "Chaotic Chizoar"
             },
             "boss": {
                 "internalName": "Boss3B",
@@ -16286,12 +16286,12 @@ export const initEnemyRepo = () => {
                         "name": "Tusk Swipe"
                     }
                 ],
-                "displayName": new GameText("Chaotic_Chizoar")
+                "displayName": "Chaotic Chizoar"
             }
         }),
         new EnemyBase(189, <EnemyModel>{
             "internalName": "Boss3C",
-            "displayName": new GameText("Blighted_Chizoar"),
+            "displayName": "Blighted Chizoar",
             "details": {
                 "internalName": "Boss3C",
                 "name": new GameText("Blighted_Chizoar"),
@@ -16383,7 +16383,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Blighted_Chizoar")
+                "displayName": "Blighted Chizoar"
             },
             "mapData": undefined,
             "navigation": {
@@ -16393,7 +16393,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Blighted_Chizoar")
+                "displayName": "Blighted Chizoar"
             },
             "boss": {
                 "internalName": "Boss3C",
@@ -16438,12 +16438,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Blighted_Chizoar")
+                "displayName": "Blighted Chizoar"
             }
         }),
         new EnemyBase(190, <EnemyModel>{
             "internalName": "Boss4A",
-            "displayName": new GameText("Massive_Troll"),
+            "displayName": "Massive Troll",
             "details": {
                 "internalName": "Boss4A",
                 "name": new GameText("Massive_Troll"),
@@ -16521,7 +16521,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Massive_Troll")
+                "displayName": "Massive Troll"
             },
             "mapData": undefined,
             "navigation": {
@@ -16531,7 +16531,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Massive_Troll")
+                "displayName": "Massive Troll"
             },
             "boss": {
                 "internalName": "Boss4A",
@@ -16576,12 +16576,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Massive_Troll")
+                "displayName": "Massive Troll"
             }
         }),
         new EnemyBase(191, <EnemyModel>{
             "internalName": "Boss4B",
-            "displayName": new GameText("Chaotic_Troll"),
+            "displayName": "Chaotic Troll",
             "details": {
                 "internalName": "Boss4B",
                 "name": new GameText("Chaotic_Troll"),
@@ -16659,7 +16659,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Troll")
+                "displayName": "Chaotic Troll"
             },
             "mapData": undefined,
             "navigation": {
@@ -16669,7 +16669,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Chaotic_Troll")
+                "displayName": "Chaotic Troll"
             },
             "boss": {
                 "internalName": "Boss4B",
@@ -16714,12 +16714,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Troll")
+                "displayName": "Chaotic Troll"
             }
         }),
         new EnemyBase(192, <EnemyModel>{
             "internalName": "Boss4C",
-            "displayName": new GameText("Blitzkrieg_Troll"),
+            "displayName": "Blitzkrieg Troll",
             "details": {
                 "internalName": "Boss4C",
                 "name": new GameText("Blitzkrieg_Troll"),
@@ -16811,7 +16811,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Blitzkrieg_Troll")
+                "displayName": "Blitzkrieg Troll"
             },
             "mapData": undefined,
             "navigation": {
@@ -16821,7 +16821,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Blitzkrieg_Troll")
+                "displayName": "Blitzkrieg Troll"
             },
             "boss": {
                 "internalName": "Boss4C",
@@ -16866,12 +16866,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Blitzkrieg_Troll")
+                "displayName": "Blitzkrieg Troll"
             }
         }),
         new EnemyBase(193, <EnemyModel>{
             "internalName": "Boss5A",
-            "displayName": new GameText("Kattlekruk"),
+            "displayName": "Kattlekruk",
             "details": {
                 "internalName": "Boss5A",
                 "name": new GameText("Kattlekruk"),
@@ -16963,7 +16963,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Kattlekruk")
+                "displayName": "Kattlekruk"
             },
             "mapData": undefined,
             "navigation": {
@@ -16973,7 +16973,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Kattlekruk")
+                "displayName": "Kattlekruk"
             },
             "boss": {
                 "internalName": "Boss5A",
@@ -17018,12 +17018,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Kattlekruk")
+                "displayName": "Kattlekruk"
             }
         }),
         new EnemyBase(194, <EnemyModel>{
             "internalName": "Boss5B",
-            "displayName": new GameText("Chaotic_Kattlekruk"),
+            "displayName": "Chaotic Kattlekruk",
             "details": {
                 "internalName": "Boss5B",
                 "name": new GameText("Chaotic_Kattlekruk"),
@@ -17122,7 +17122,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Kattlekruk")
+                "displayName": "Chaotic Kattlekruk"
             },
             "mapData": undefined,
             "navigation": {
@@ -17132,7 +17132,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Chaotic_Kattlekruk")
+                "displayName": "Chaotic Kattlekruk"
             },
             "boss": {
                 "internalName": "Boss5B",
@@ -17177,12 +17177,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Kattlekruk")
+                "displayName": "Chaotic Kattlekruk"
             }
         }),
         new EnemyBase(195, <EnemyModel>{
             "internalName": "Boss5C",
-            "displayName": new GameText("Sacrilegious_Kattlekruk"),
+            "displayName": "Sacrilegious Kattlekruk",
             "details": {
                 "internalName": "Boss5C",
                 "name": new GameText("Sacrilegious_Kattlekruk"),
@@ -17281,7 +17281,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sacrilegious_Kattlekruk")
+                "displayName": "Sacrilegious Kattlekruk"
             },
             "mapData": undefined,
             "navigation": {
@@ -17291,7 +17291,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Sacrilegious_Kattlekruk")
+                "displayName": "Sacrilegious Kattlekruk"
             },
             "boss": {
                 "internalName": "Boss5C",
@@ -17336,12 +17336,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Sacrilegious_Kattlekruk")
+                "displayName": "Sacrilegious Kattlekruk"
             }
         }),
         new EnemyBase(196, <EnemyModel>{
             "internalName": "Boss6A",
-            "displayName": new GameText("Emperor"),
+            "displayName": "Emperor",
             "details": {
                 "internalName": "Boss6A",
                 "name": new GameText("Emperor"),
@@ -17440,7 +17440,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Emperor")
+                "displayName": "Emperor"
             },
             "mapData": undefined,
             "navigation": {
@@ -17450,7 +17450,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Emperor")
+                "displayName": "Emperor"
             },
             "boss": {
                 "internalName": "Boss6A",
@@ -17495,12 +17495,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Emperor")
+                "displayName": "Emperor"
             }
         }),
         new EnemyBase(197, <EnemyModel>{
             "internalName": "Boss6B",
-            "displayName": new GameText("Chaotic_Emperor"),
+            "displayName": "Chaotic Emperor",
             "details": {
                 "internalName": "Boss6B",
                 "name": new GameText("Chaotic_Emperor"),
@@ -17599,7 +17599,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Emperor")
+                "displayName": "Chaotic Emperor"
             },
             "mapData": undefined,
             "navigation": {
@@ -17609,7 +17609,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Chaotic_Emperor")
+                "displayName": "Chaotic Emperor"
             },
             "boss": {
                 "internalName": "Boss6B",
@@ -17654,12 +17654,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Chaotic_Emperor")
+                "displayName": "Chaotic Emperor"
             }
         }),
         new EnemyBase(198, <EnemyModel>{
             "internalName": "Boss6C",
-            "displayName": new GameText("Sovereign_Emperor"),
+            "displayName": "Sovereign Emperor",
             "details": {
                 "internalName": "Boss6C",
                 "name": new GameText("Sovereign_Emperor"),
@@ -17758,7 +17758,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sovereign_Emperor")
+                "displayName": "Sovereign Emperor"
             },
             "mapData": undefined,
             "navigation": {
@@ -17768,7 +17768,7 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Sovereign_Emperor")
+                "displayName": "Sovereign Emperor"
             },
             "boss": {
                 "internalName": "Boss6C",
@@ -17813,12 +17813,12 @@ export const initEnemyRepo = () => {
                         "name": undefined
                     }
                 ],
-                "displayName": new GameText("Sovereign_Emperor")
+                "displayName": "Sovereign Emperor"
             }
         }),
         new EnemyBase(199, <EnemyModel>{
             "internalName": "poopBig",
-            "displayName": new GameText("Dr_Defecaus"),
+            "displayName": "Dr Defecaus",
             "details": {
                 "internalName": "poopBig",
                 "name": new GameText("Dr_Defecaus"),
@@ -17910,7 +17910,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dr_Defecaus")
+                "displayName": "Dr Defecaus"
             },
             "mapData": undefined,
             "navigation": {
@@ -17920,13 +17920,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Dr_Defecaus")
+                "displayName": "Dr Defecaus"
             },
             "boss": undefined
         }),
         new EnemyBase(200, <EnemyModel>{
             "internalName": "babayaga",
-            "displayName": new GameText("Baba_Yaga"),
+            "displayName": "Baba Yaga",
             "details": {
                 "internalName": "babayaga",
                 "name": new GameText("Baba_Yaga"),
@@ -18011,7 +18011,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Baba_Yaga")
+                "displayName": "Baba Yaga"
             },
             "mapData": undefined,
             "navigation": {
@@ -18021,13 +18021,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Baba_Yaga")
+                "displayName": "Baba Yaga"
             },
             "boss": undefined
         }),
         new EnemyBase(201, <EnemyModel>{
             "internalName": "slimeB",
-            "displayName": new GameText("Glunko_The_Massive"),
+            "displayName": "Glunko The Massive",
             "details": {
                 "internalName": "slimeB",
                 "name": new GameText("Glunko_The_Massive"),
@@ -18098,7 +18098,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Glunko_The_Massive")
+                "displayName": "Glunko The Massive"
             },
             "mapData": undefined,
             "navigation": {
@@ -18108,13 +18108,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Glunko_The_Massive")
+                "displayName": "Glunko The Massive"
             },
             "boss": undefined
         }),
         new EnemyBase(202, <EnemyModel>{
             "internalName": "slimeBz",
-            "displayName": new GameText("Glunko_Supreme"),
+            "displayName": "Glunko Supreme",
             "details": {
                 "internalName": "slimeBz",
                 "name": new GameText("Glunko_Supreme"),
@@ -18146,7 +18146,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(203, <EnemyModel>{
             "internalName": "babaHour",
-            "displayName": new GameText("Biggie_Hours"),
+            "displayName": "Biggie Hours",
             "details": {
                 "internalName": "babaHour",
                 "name": new GameText("Biggie_Hours"),
@@ -18238,7 +18238,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Biggie_Hours")
+                "displayName": "Biggie Hours"
             },
             "mapData": undefined,
             "navigation": {
@@ -18248,13 +18248,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Biggie_Hours")
+                "displayName": "Biggie Hours"
             },
             "boss": undefined
         }),
         new EnemyBase(204, <EnemyModel>{
             "internalName": "babaMummy",
-            "displayName": new GameText("King_Doot"),
+            "displayName": "King Doot",
             "details": {
                 "internalName": "babaMummy",
                 "name": new GameText("King_Doot"),
@@ -18353,7 +18353,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("King_Doot")
+                "displayName": "King Doot"
             },
             "mapData": undefined,
             "navigation": {
@@ -18363,13 +18363,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("King_Doot")
+                "displayName": "King Doot"
             },
             "boss": undefined
         }),
         new EnemyBase(205, <EnemyModel>{
             "internalName": "mini3a",
-            "displayName": new GameText("Dilapidated_Slush"),
+            "displayName": "Dilapidated Slush",
             "details": {
                 "internalName": "mini3a",
                 "name": new GameText("Dilapidated_Slush"),
@@ -18461,7 +18461,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dilapidated_Slush")
+                "displayName": "Dilapidated Slush"
             },
             "mapData": undefined,
             "navigation": {
@@ -18471,13 +18471,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Dilapidated_Slush")
+                "displayName": "Dilapidated Slush"
             },
             "boss": undefined
         }),
         new EnemyBase(206, <EnemyModel>{
             "internalName": "mini4a",
-            "displayName": new GameText("Mutated_Mush"),
+            "displayName": "Mutated Mush",
             "details": {
                 "internalName": "mini4a",
                 "name": new GameText("Mutated_Mush"),
@@ -18569,7 +18569,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mutated_Mush")
+                "displayName": "Mutated Mush"
             },
             "mapData": undefined,
             "navigation": {
@@ -18579,13 +18579,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Mutated_Mush")
+                "displayName": "Mutated Mush"
             },
             "boss": undefined
         }),
         new EnemyBase(207, <EnemyModel>{
             "internalName": "mini5a",
-            "displayName": new GameText("Domeo_Magmus"),
+            "displayName": "Domeo Magmus",
             "details": {
                 "internalName": "mini5a",
                 "name": new GameText("Domeo_Magmus"),
@@ -18677,7 +18677,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Domeo_Magmus")
+                "displayName": "Domeo Magmus"
             },
             "mapData": undefined,
             "navigation": {
@@ -18687,13 +18687,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Domeo_Magmus")
+                "displayName": "Domeo Magmus"
             },
             "boss": undefined
         }),
         new EnemyBase(208, <EnemyModel>{
             "internalName": "mini6a",
-            "displayName": new GameText("Demented_Spiritlord"),
+            "displayName": "Demented Spiritlord",
             "details": {
                 "internalName": "mini6a",
                 "name": new GameText("Demented_Spiritlord"),
@@ -18771,7 +18771,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Demented_Spiritlord")
+                "displayName": "Demented Spiritlord"
             },
             "mapData": undefined,
             "navigation": {
@@ -18781,13 +18781,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Demented_Spiritlord")
+                "displayName": "Demented Spiritlord"
             },
             "boss": undefined
         }),
         new EnemyBase(209, <EnemyModel>{
             "internalName": "xmasEvent",
-            "displayName": new GameText("Giftmas_Blobulyte"),
+            "displayName": "Giftmas Blobulyte",
             "details": {
                 "internalName": "xmasEvent",
                 "name": new GameText("Giftmas_Blobulyte"),
@@ -18865,7 +18865,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Giftmas_Blobulyte")
+                "displayName": "Giftmas Blobulyte"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -18873,7 +18873,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(210, <EnemyModel>{
             "internalName": "xmasEvent2",
-            "displayName": new GameText("Meaning_of_Giftmas"),
+            "displayName": "Meaning of Giftmas",
             "details": {
                 "internalName": "xmasEvent2",
                 "name": new GameText("Meaning_of_Giftmas"),
@@ -18951,7 +18951,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Meaning_of_Giftmas")
+                "displayName": "Meaning of Giftmas"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -18959,7 +18959,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(211, <EnemyModel>{
             "internalName": "xmasEvent3",
-            "displayName": new GameText("Golden_Giftmas_Box"),
+            "displayName": "Golden Giftmas Box",
             "details": {
                 "internalName": "xmasEvent3",
                 "name": new GameText("Golden_Giftmas_Box"),
@@ -19037,7 +19037,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Golden_Giftmas_Box")
+                "displayName": "Golden Giftmas Box"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19045,7 +19045,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(212, <EnemyModel>{
             "internalName": "xmasEvent4",
-            "displayName": new GameText("Big_Ol_Giftmas_Box"),
+            "displayName": "Big Ol Giftmas Box",
             "details": {
                 "internalName": "xmasEvent4",
                 "name": new GameText("Big_Ol_Giftmas_Box"),
@@ -19144,7 +19144,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Big_Ol_Giftmas_Box")
+                "displayName": "Big Ol Giftmas Box"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19152,7 +19152,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(213, <EnemyModel>{
             "internalName": "loveEvent",
-            "displayName": new GameText("Loveulyte"),
+            "displayName": "Loveulyte",
             "details": {
                 "internalName": "loveEvent",
                 "name": new GameText("Loveulyte"),
@@ -19230,7 +19230,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Loveulyte")
+                "displayName": "Loveulyte"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19238,7 +19238,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(214, <EnemyModel>{
             "internalName": "loveEvent2",
-            "displayName": new GameText("Chocco_Box"),
+            "displayName": "Chocco Box",
             "details": {
                 "internalName": "loveEvent2",
                 "name": new GameText("Chocco_Box"),
@@ -19323,7 +19323,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Chocco_Box")
+                "displayName": "Chocco Box"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19331,7 +19331,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(215, <EnemyModel>{
             "internalName": "loveEvent3",
-            "displayName": new GameText("Giant_Rose"),
+            "displayName": "Giant Rose",
             "details": {
                 "internalName": "loveEvent3",
                 "name": new GameText("Giant_Rose"),
@@ -19395,7 +19395,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Giant_Rose")
+                "displayName": "Giant Rose"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19403,7 +19403,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(216, <EnemyModel>{
             "internalName": "EasterEvent1",
-            "displayName": new GameText("Egggulyte"),
+            "displayName": "Egggulyte",
             "details": {
                 "internalName": "EasterEvent1",
                 "name": new GameText("Egggulyte"),
@@ -19481,7 +19481,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Egggulyte")
+                "displayName": "Egggulyte"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19489,7 +19489,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(217, <EnemyModel>{
             "internalName": "EasterEvent2",
-            "displayName": new GameText("Egg_Capsule"),
+            "displayName": "Egg Capsule",
             "details": {
                 "internalName": "EasterEvent2",
                 "name": new GameText("Egg_Capsule"),
@@ -19574,7 +19574,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Egg_Capsule")
+                "displayName": "Egg Capsule"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19582,7 +19582,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(218, <EnemyModel>{
             "internalName": "SummerEvent1",
-            "displayName": new GameText("Coastiolyte"),
+            "displayName": "Coastiolyte",
             "details": {
                 "internalName": "SummerEvent1",
                 "name": new GameText("Coastiolyte"),
@@ -19639,7 +19639,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Coastiolyte")
+                "displayName": "Coastiolyte"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19647,7 +19647,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(219, <EnemyModel>{
             "internalName": "SummerEvent2",
-            "displayName": new GameText("Summer_Spirit"),
+            "displayName": "Summer Spirit",
             "details": {
                 "internalName": "SummerEvent2",
                 "name": new GameText("Summer_Spirit"),
@@ -19739,7 +19739,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Summer_Spirit")
+                "displayName": "Summer Spirit"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19747,7 +19747,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(220, <EnemyModel>{
             "internalName": "springEvent1",
-            "displayName": new GameText("Bubbulyte"),
+            "displayName": "Bubbulyte",
             "details": {
                 "internalName": "springEvent1",
                 "name": new GameText("Bubbulyte"),
@@ -19804,7 +19804,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bubbulyte")
+                "displayName": "Bubbulyte"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19812,7 +19812,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(221, <EnemyModel>{
             "internalName": "springEvent2",
-            "displayName": new GameText("Spring_Splendor"),
+            "displayName": "Spring Splendor",
             "details": {
                 "internalName": "springEvent2",
                 "name": new GameText("Spring_Splendor"),
@@ -19911,7 +19911,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Spring_Splendor")
+                "displayName": "Spring Splendor"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -19919,7 +19919,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(222, <EnemyModel>{
             "internalName": "fallEvent1",
-            "displayName": new GameText("Falloween_Pumpkin"),
+            "displayName": "Falloween Pumpkin",
             "details": {
                 "internalName": "fallEvent1",
                 "name": new GameText("Falloween_Pumpkin"),
@@ -20018,7 +20018,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Falloween_Pumpkin")
+                "displayName": "Falloween Pumpkin"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20026,7 +20026,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(223, <EnemyModel>{
             "internalName": "anni4Event1",
-            "displayName": new GameText("IdleOn_4th_Anniversary"),
+            "displayName": "IdleOn 4th Anniversary",
             "details": {
                 "internalName": "anni4Event1",
                 "name": new GameText("IdleOn_4th_Anniversary"),
@@ -20118,7 +20118,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("IdleOn_4th_Anniversary")
+                "displayName": "IdleOn 4th Anniversary"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20126,7 +20126,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(224, <EnemyModel>{
             "internalName": "cropfallEvent1",
-            "displayName": new GameText("Bort_The_Cornhusk"),
+            "displayName": "Bort The Cornhusk",
             "details": {
                 "internalName": "cropfallEvent1",
                 "name": new GameText("Bort_The_Cornhusk"),
@@ -20218,7 +20218,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bort_The_Cornhusk")
+                "displayName": "Bort The Cornhusk"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20226,7 +20226,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(225, <EnemyModel>{
             "internalName": "luckEvent1",
-            "displayName": new GameText("Luckulyte"),
+            "displayName": "Luckulyte",
             "details": {
                 "internalName": "luckEvent1",
                 "name": new GameText("Luckulyte"),
@@ -20311,7 +20311,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Luckulyte")
+                "displayName": "Luckulyte"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20319,7 +20319,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(226, <EnemyModel>{
             "internalName": "luckEvent2",
-            "displayName": new GameText("Potluck"),
+            "displayName": "Potluck",
             "details": {
                 "internalName": "luckEvent2",
                 "name": new GameText("Potluck"),
@@ -20390,7 +20390,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Potluck")
+                "displayName": "Potluck"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20398,7 +20398,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(227, <EnemyModel>{
             "internalName": "anni5Event1",
-            "displayName": new GameText("IdleOn_5th_Anniversary"),
+            "displayName": "IdleOn 5th Anniversary",
             "details": {
                 "internalName": "anni5Event1",
                 "name": new GameText("IdleOn_5th_Anniversary"),
@@ -20497,7 +20497,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("IdleOn_5th_Anniversary")
+                "displayName": "IdleOn 5th Anniversary"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20505,7 +20505,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(228, <EnemyModel>{
             "internalName": "Blank0ramaFiller",
-            "displayName": new GameText("Nightmare_Amarok"),
+            "displayName": "Nightmare Amarok",
             "details": {
                 "internalName": "Blank0ramaFiller",
                 "name": new GameText("Nightmare_Amarok"),
@@ -20537,7 +20537,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(229, <EnemyModel>{
             "internalName": "ghost",
-            "displayName": new GameText("Ghost"),
+            "displayName": "Ghost",
             "details": {
                 "internalName": "ghost",
                 "name": new GameText("Ghost"),
@@ -20615,7 +20615,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ghost")
+                "displayName": "Ghost"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20623,7 +20623,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(230, <EnemyModel>{
             "internalName": "slimeR",
-            "displayName": new GameText("Valenslime"),
+            "displayName": "Valenslime",
             "details": {
                 "internalName": "slimeR",
                 "name": new GameText("Valenslime"),
@@ -20694,7 +20694,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Valenslime")
+                "displayName": "Valenslime"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20702,7 +20702,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(231, <EnemyModel>{
             "internalName": "sheepB",
-            "displayName": new GameText("Floofie"),
+            "displayName": "Floofie",
             "details": {
                 "internalName": "sheepB",
                 "name": new GameText("Floofie"),
@@ -20787,7 +20787,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Floofie")
+                "displayName": "Floofie"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20795,7 +20795,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(232, <EnemyModel>{
             "internalName": "snakeY",
-            "displayName": new GameText("Shell_Snake"),
+            "displayName": "Shell Snake",
             "details": {
                 "internalName": "snakeY",
                 "name": new GameText("Shell_Snake"),
@@ -20873,7 +20873,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Shell_Snake")
+                "displayName": "Shell Snake"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -20881,7 +20881,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(233, <EnemyModel>{
             "internalName": "snakeR",
-            "displayName": new GameText("Santa_Snake"),
+            "displayName": "Santa Snake",
             "details": {
                 "internalName": "snakeR",
                 "name": new GameText("Santa_Snake"),
@@ -20913,7 +20913,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(234, <EnemyModel>{
             "internalName": "w6c2b",
-            "displayName": new GameText("Santas_Little_Helper"),
+            "displayName": "Santas Little Helper",
             "details": {
                 "internalName": "w6c2b",
                 "name": new GameText("Santas_Little_Helper"),
@@ -20945,7 +20945,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(235, <EnemyModel>{
             "internalName": "w4b4b",
-            "displayName": new GameText("Vanillie"),
+            "displayName": "Vanillie",
             "details": {
                 "internalName": "w4b4b",
                 "name": new GameText("Vanillie"),
@@ -20977,7 +20977,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(236, <EnemyModel>{
             "internalName": "w6b2b",
-            "displayName": new GameText("Wickerlight_Spirit"),
+            "displayName": "Wickerlight Spirit",
             "details": {
                 "internalName": "w6b2b",
                 "name": new GameText("Wickerlight_Spirit"),
@@ -21009,7 +21009,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(237, <EnemyModel>{
             "internalName": "w5b5b",
-            "displayName": new GameText("Smoke_Devil"),
+            "displayName": "Smoke Devil",
             "details": {
                 "internalName": "w5b5b",
                 "name": new GameText("Smoke_Devil"),
@@ -21041,7 +21041,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(238, <EnemyModel>{
             "internalName": "w7b1b",
-            "displayName": new GameText("Koi_Fish"),
+            "displayName": "Koi Fish",
             "details": {
                 "internalName": "w7b1b",
                 "name": new GameText("Koi_Fish"),
@@ -21073,7 +21073,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(239, <EnemyModel>{
             "internalName": "w7b6b",
-            "displayName": new GameText("Neonscale"),
+            "displayName": "Neonscale",
             "details": {
                 "internalName": "w7b6b",
                 "name": new GameText("Neonscale"),
@@ -21105,7 +21105,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(240, <EnemyModel>{
             "internalName": "w7b3b",
-            "displayName": new GameText("Glimbo"),
+            "displayName": "Glimbo",
             "details": {
                 "internalName": "w7b3b",
                 "name": new GameText("Glimbo"),
@@ -21137,7 +21137,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(241, <EnemyModel>{
             "internalName": "slugG",
-            "displayName": new GameText("Lucky_Slug"),
+            "displayName": "Lucky Slug",
             "details": {
                 "internalName": "slugG",
                 "name": new GameText("Lucky_Slug"),
@@ -21169,7 +21169,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(242, <EnemyModel>{
             "internalName": "PotG",
-            "displayName": new GameText("Potluck"),
+            "displayName": "Potluck",
             "details": {
                 "internalName": "PotG",
                 "name": new GameText("Potluck"),
@@ -21201,7 +21201,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(243, <EnemyModel>{
             "internalName": "crabcakeB",
-            "displayName": new GameText("Mr_Blueberry"),
+            "displayName": "Mr Blueberry",
             "details": {
                 "internalName": "crabcakeB",
                 "name": new GameText("Mr_Blueberry"),
@@ -21265,7 +21265,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mr_Blueberry")
+                "displayName": "Mr Blueberry"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -21273,7 +21273,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(244, <EnemyModel>{
             "internalName": "shovelY",
-            "displayName": new GameText("Plasti_Doug"),
+            "displayName": "Plasti Doug",
             "details": {
                 "internalName": "shovelY",
                 "name": new GameText("Plasti_Doug"),
@@ -21337,7 +21337,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Plasti_Doug")
+                "displayName": "Plasti Doug"
             },
             "mapData": undefined,
             "navigation": undefined,
@@ -21345,7 +21345,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(245, <EnemyModel>{
             "internalName": "pghost",
-            "displayName": new GameText("Ghost"),
+            "displayName": "Ghost",
             "details": {
                 "internalName": "pghost",
                 "name": new GameText("Ghost"),
@@ -21377,7 +21377,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(246, <EnemyModel>{
             "internalName": "Pet0",
-            "displayName": new GameText("Squirrel"),
+            "displayName": "Squirrel",
             "details": {
                 "internalName": "Pet0",
                 "name": new GameText("Squirrel"),
@@ -21409,7 +21409,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(247, <EnemyModel>{
             "internalName": "Pet1",
-            "displayName": new GameText("Mr_Pig"),
+            "displayName": "Mr Pig",
             "details": {
                 "internalName": "Pet1",
                 "name": new GameText("Mr_Pig"),
@@ -21441,7 +21441,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(248, <EnemyModel>{
             "internalName": "Pet2",
-            "displayName": new GameText("Wild_Boar"),
+            "displayName": "Wild Boar",
             "details": {
                 "internalName": "Pet2",
                 "name": new GameText("Wild_Boar"),
@@ -21473,7 +21473,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(249, <EnemyModel>{
             "internalName": "Pet3",
-            "displayName": new GameText("Mallay"),
+            "displayName": "Mallay",
             "details": {
                 "internalName": "Pet3",
                 "name": new GameText("Mallay"),
@@ -21505,7 +21505,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(250, <EnemyModel>{
             "internalName": "Pet4",
-            "displayName": new GameText("Whale"),
+            "displayName": "Whale",
             "details": {
                 "internalName": "Pet4",
                 "name": new GameText("Whale"),
@@ -21537,7 +21537,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(251, <EnemyModel>{
             "internalName": "Pet5",
-            "displayName": new GameText("Chippy"),
+            "displayName": "Chippy",
             "details": {
                 "internalName": "Pet5",
                 "name": new GameText("Chippy"),
@@ -21569,7 +21569,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(252, <EnemyModel>{
             "internalName": "Pet6",
-            "displayName": new GameText("Bunny"),
+            "displayName": "Bunny",
             "details": {
                 "internalName": "Pet6",
                 "name": new GameText("Bunny"),
@@ -21601,7 +21601,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(253, <EnemyModel>{
             "internalName": "Pet7",
-            "displayName": new GameText("Mechanical_Mouse"),
+            "displayName": "Mechanical Mouse",
             "details": {
                 "internalName": "Pet7",
                 "name": new GameText("Mechanical_Mouse"),
@@ -21633,7 +21633,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(254, <EnemyModel>{
             "internalName": "Pet8",
-            "displayName": new GameText("Panda"),
+            "displayName": "Panda",
             "details": {
                 "internalName": "Pet8",
                 "name": new GameText("Panda"),
@@ -21665,7 +21665,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(255, <EnemyModel>{
             "internalName": "Pet9",
-            "displayName": new GameText("Dog"),
+            "displayName": "Dog",
             "details": {
                 "internalName": "Pet9",
                 "name": new GameText("Dog"),
@@ -21697,7 +21697,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(256, <EnemyModel>{
             "internalName": "Pet10",
-            "displayName": new GameText("Cool_Bird"),
+            "displayName": "Cool Bird",
             "details": {
                 "internalName": "Pet10",
                 "name": new GameText("Cool_Bird"),
@@ -21729,7 +21729,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(257, <EnemyModel>{
             "internalName": "Pet11",
-            "displayName": new GameText("Hedgehog"),
+            "displayName": "Hedgehog",
             "details": {
                 "internalName": "Pet11",
                 "name": new GameText("Hedgehog"),
@@ -21761,7 +21761,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(258, <EnemyModel>{
             "internalName": "Pet12",
-            "displayName": new GameText("Axolotl"),
+            "displayName": "Axolotl",
             "details": {
                 "internalName": "Pet12",
                 "name": new GameText("Axolotl"),
@@ -21793,7 +21793,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(259, <EnemyModel>{
             "internalName": "bubba",
-            "displayName": new GameText("Bubba_the_Seal"),
+            "displayName": "Bubba the Seal",
             "details": {
                 "internalName": "bubba",
                 "name": new GameText("Bubba_the_Seal"),
@@ -21825,7 +21825,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(260, <EnemyModel>{
             "internalName": "bubbab",
-            "displayName": new GameText("Bubba_Supreme"),
+            "displayName": "Bubba Supreme",
             "details": {
                 "internalName": "bubbab",
                 "name": new GameText("Bubba_Supreme"),
@@ -21857,7 +21857,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(261, <EnemyModel>{
             "internalName": "poppy",
-            "displayName": new GameText("Poppy"),
+            "displayName": "Poppy",
             "details": {
                 "internalName": "poppy",
                 "name": new GameText("Poppy"),
@@ -21889,7 +21889,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(262, <EnemyModel>{
             "internalName": "fm_frog",
-            "displayName": new GameText("Abacus_Frog"),
+            "displayName": "Abacus Frog",
             "details": {
                 "internalName": "fm_frog",
                 "name": new GameText("Abacus_Frog"),
@@ -21921,7 +21921,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(263, <EnemyModel>{
             "internalName": "fm_goose",
-            "displayName": new GameText("Bin_Goosey"),
+            "displayName": "Bin Goosey",
             "details": {
                 "internalName": "fm_goose",
                 "name": new GameText("Bin_Goosey"),
@@ -21953,7 +21953,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(264, <EnemyModel>{
             "internalName": "fm_rat",
-            "displayName": new GameText("Verminous"),
+            "displayName": "Verminous",
             "details": {
                 "internalName": "fm_rat",
                 "name": new GameText("Verminous"),
@@ -22003,7 +22003,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Verminous")
+                "displayName": "Verminous"
             },
             "mapData": undefined,
             "navigation": {
@@ -22013,13 +22013,13 @@ export const initEnemyRepo = () => {
                 "hasCrystal": true,
                 "crystalName": undefined,
                 "hasCard": true,
-                "displayName": new GameText("Verminous")
+                "displayName": "Verminous"
             },
             "boss": undefined
         }),
         new EnemyBase(265, <EnemyModel>{
             "internalName": "T1a",
-            "displayName": new GameText("Bronze_Champion_Ram"),
+            "displayName": "Bronze Champion Ram",
             "details": {
                 "internalName": "T1a",
                 "name": new GameText("Bronze_Champion_Ram"),
@@ -22051,7 +22051,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(266, <EnemyModel>{
             "internalName": "T1b",
-            "displayName": new GameText("Silver_Champion_Ram"),
+            "displayName": "Silver Champion Ram",
             "details": {
                 "internalName": "T1b",
                 "name": new GameText("Silver_Champion_Ram"),
@@ -22083,7 +22083,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(267, <EnemyModel>{
             "internalName": "T1c",
-            "displayName": new GameText("Gold_Champion_Ram"),
+            "displayName": "Gold Champion Ram",
             "details": {
                 "internalName": "T1c",
                 "name": new GameText("Gold_Champion_Ram"),
@@ -22115,7 +22115,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(268, <EnemyModel>{
             "internalName": "T2a",
-            "displayName": new GameText("Bronze_Champion_Troll"),
+            "displayName": "Bronze Champion Troll",
             "details": {
                 "internalName": "T2a",
                 "name": new GameText("Bronze_Champion_Troll"),
@@ -22147,7 +22147,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(269, <EnemyModel>{
             "internalName": "T2b",
-            "displayName": new GameText("Silver_Champion_Troll"),
+            "displayName": "Silver Champion Troll",
             "details": {
                 "internalName": "T2b",
                 "name": new GameText("Silver_Champion_Troll"),
@@ -22179,7 +22179,7 @@ export const initEnemyRepo = () => {
         }),
         new EnemyBase(270, <EnemyModel>{
             "internalName": "T2c",
-            "displayName": new GameText("Gold_Champion_Troll"),
+            "displayName": "Gold Champion Troll",
             "details": {
                 "internalName": "T2c",
                 "name": new GameText("Gold_Champion_Troll"),
@@ -22210,8 +22210,104 @@ export const initEnemyRepo = () => {
             "boss": undefined
         }),
         new EnemyBase(271, <EnemyModel>{
+            "internalName": "T3a",
+            "displayName": "Bronze Champion Earl",
+            "details": {
+                "internalName": "T3a",
+                "name": new GameText("Bronze_Champion_Earl"),
+                "afkType": "FIGHTING",
+                "monsterFace": 94,
+                "monsterOffsetX": 34,
+                "monsterOffsetY": 49,
+                "heightOfMonster": 60,
+                "monsterMoving": 1,
+                "movingFrame": 8,
+                "deathFrame": 18,
+                "respawnTime": 45,
+                "monsterHpTotal": 25000000000000000,
+                "type": "Monster",
+                "specialType": "_",
+                "expGiven": 1300000000,
+                "expType": 0,
+                "defence": 2500000,
+                "moveSpeed": 5,
+                "damages": [
+                    600000,
+                    1
+                ]
+            },
+            "drops": undefined,
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(272, <EnemyModel>{
+            "internalName": "T3b",
+            "displayName": "Silver Champion Earl",
+            "details": {
+                "internalName": "T3b",
+                "name": new GameText("Silver_Champion_Earl"),
+                "afkType": "FIGHTING",
+                "monsterFace": 94,
+                "monsterOffsetX": 34,
+                "monsterOffsetY": 49,
+                "heightOfMonster": 60,
+                "monsterMoving": 1,
+                "movingFrame": 8,
+                "deathFrame": 18,
+                "respawnTime": 45,
+                "monsterHpTotal": 25000000000000000,
+                "type": "Monster",
+                "specialType": "_",
+                "expGiven": 1300000000,
+                "expType": 0,
+                "defence": 2500000,
+                "moveSpeed": 5,
+                "damages": [
+                    600000,
+                    1
+                ]
+            },
+            "drops": undefined,
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(273, <EnemyModel>{
+            "internalName": "T3c",
+            "displayName": "Gold Champion Earl",
+            "details": {
+                "internalName": "T3c",
+                "name": new GameText("Gold_Champion_Earl"),
+                "afkType": "FIGHTING",
+                "monsterFace": 94,
+                "monsterOffsetX": 34,
+                "monsterOffsetY": 49,
+                "heightOfMonster": 60,
+                "monsterMoving": 1,
+                "movingFrame": 8,
+                "deathFrame": 18,
+                "respawnTime": 45,
+                "monsterHpTotal": 25000000000000000,
+                "type": "Monster",
+                "specialType": "_",
+                "expGiven": 1300000000,
+                "expType": 0,
+                "defence": 2500000,
+                "moveSpeed": 5,
+                "damages": [
+                    600000,
+                    1
+                ]
+            },
+            "drops": undefined,
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(274, <EnemyModel>{
             "internalName": "r0a",
-            "displayName": new GameText("Magician_Grub"),
+            "displayName": "Magician Grub",
             "details": {
                 "internalName": "r0a",
                 "name": new GameText("Magician_Grub"),
@@ -22241,9 +22337,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(272, <EnemyModel>{
+        new EnemyBase(275, <EnemyModel>{
             "internalName": "r0b",
-            "displayName": new GameText("Armadillo"),
+            "displayName": "Armadillo",
             "details": {
                 "internalName": "r0b",
                 "name": new GameText("Armadillo"),
@@ -22273,9 +22369,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(273, <EnemyModel>{
+        new EnemyBase(276, <EnemyModel>{
             "internalName": "r0c",
-            "displayName": new GameText("Imperial_Ogre"),
+            "displayName": "Imperial Ogre",
             "details": {
                 "internalName": "r0c",
                 "name": new GameText("Imperial_Ogre"),
@@ -22305,9 +22401,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(274, <EnemyModel>{
+        new EnemyBase(277, <EnemyModel>{
             "internalName": "r0d",
-            "displayName": new GameText("Pipsqueak"),
+            "displayName": "Pipsqueak",
             "details": {
                 "internalName": "r0d",
                 "name": new GameText("Pipsqueak"),
@@ -22337,9 +22433,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(275, <EnemyModel>{
+        new EnemyBase(278, <EnemyModel>{
             "internalName": "Copper",
-            "displayName": new GameText("Copper"),
+            "displayName": "Copper",
             "details": {
                 "internalName": "Copper",
                 "name": new GameText("Copper"),
@@ -22389,7 +22485,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Copper")
+                "displayName": "Copper"
             },
             "mapData": {
                 "enemy": "Copper",
@@ -22402,14 +22498,14 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     10
                 ],
-                "displayName": new GameText("Copper")
+                "displayName": "Copper"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(276, <EnemyModel>{
+        new EnemyBase(279, <EnemyModel>{
             "internalName": "Iron",
-            "displayName": new GameText("Iron"),
+            "displayName": "Iron",
             "details": {
                 "internalName": "Iron",
                 "name": new GameText("Iron"),
@@ -22459,7 +22555,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Iron")
+                "displayName": "Iron"
             },
             "mapData": {
                 "enemy": "Iron",
@@ -22473,14 +22569,14 @@ export const initEnemyRepo = () => {
                     25,
                     81
                 ],
-                "displayName": new GameText("Iron")
+                "displayName": "Iron"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(277, <EnemyModel>{
+        new EnemyBase(280, <EnemyModel>{
             "internalName": "Gold",
-            "displayName": new GameText("Gold"),
+            "displayName": "Gold",
             "details": {
                 "internalName": "Gold",
                 "name": new GameText("Gold"),
@@ -22537,15 +22633,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Gold")
+                "displayName": "Gold"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(278, <EnemyModel>{
+        new EnemyBase(281, <EnemyModel>{
             "internalName": "Plat",
-            "displayName": new GameText("Plat"),
+            "displayName": "Plat",
             "details": {
                 "internalName": "Plat",
                 "name": new GameText("Plat"),
@@ -22595,7 +22691,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Plat")
+                "displayName": "Plat"
             },
             "mapData": {
                 "enemy": "Plat",
@@ -22608,14 +22704,14 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     40
                 ],
-                "displayName": new GameText("Plat")
+                "displayName": "Plat"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(279, <EnemyModel>{
+        new EnemyBase(282, <EnemyModel>{
             "internalName": "Dementia",
-            "displayName": new GameText("Dementia"),
+            "displayName": "Dementia",
             "details": {
                 "internalName": "Dementia",
                 "name": new GameText("Dementia"),
@@ -22665,15 +22761,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dementia")
+                "displayName": "Dementia"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(280, <EnemyModel>{
+        new EnemyBase(283, <EnemyModel>{
             "internalName": "Void",
-            "displayName": new GameText("Void"),
+            "displayName": "Void",
             "details": {
                 "internalName": "Void",
                 "name": new GameText("Void"),
@@ -22723,7 +22819,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Void")
+                "displayName": "Void"
             },
             "mapData": {
                 "enemy": "Void",
@@ -22737,14 +22833,14 @@ export const initEnemyRepo = () => {
                     50,
                     60
                 ],
-                "displayName": new GameText("Void")
+                "displayName": "Void"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(281, <EnemyModel>{
+        new EnemyBase(284, <EnemyModel>{
             "internalName": "Lustre",
-            "displayName": new GameText("Lustre"),
+            "displayName": "Lustre",
             "details": {
                 "internalName": "Lustre",
                 "name": new GameText("Lustre"),
@@ -22794,15 +22890,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Lustre")
+                "displayName": "Lustre"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(282, <EnemyModel>{
+        new EnemyBase(285, <EnemyModel>{
             "internalName": "Starfire",
-            "displayName": new GameText("Starfire"),
+            "displayName": "Starfire",
             "details": {
                 "internalName": "Starfire",
                 "name": new GameText("Starfire"),
@@ -22852,7 +22948,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Starfire")
+                "displayName": "Starfire"
             },
             "mapData": {
                 "enemy": "Starfire",
@@ -22865,14 +22961,14 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     60
                 ],
-                "displayName": new GameText("Starfire")
+                "displayName": "Starfire"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(283, <EnemyModel>{
+        new EnemyBase(286, <EnemyModel>{
             "internalName": "Dreadlo",
-            "displayName": new GameText("Dreadlo"),
+            "displayName": "Dreadlo",
             "details": {
                 "internalName": "Dreadlo",
                 "name": new GameText("Dreadlo"),
@@ -22922,15 +23018,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dreadlo")
+                "displayName": "Dreadlo"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(284, <EnemyModel>{
+        new EnemyBase(287, <EnemyModel>{
             "internalName": "Godshard",
-            "displayName": new GameText("Godshard"),
+            "displayName": "Godshard",
             "details": {
                 "internalName": "Godshard",
                 "name": new GameText("Godshard"),
@@ -22980,7 +23076,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Godshard")
+                "displayName": "Godshard"
             },
             "mapData": {
                 "enemy": "Godshard",
@@ -22993,14 +23089,14 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Godshard")
+                "displayName": "Godshard"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(285, <EnemyModel>{
+        new EnemyBase(288, <EnemyModel>{
             "internalName": "Prehistrium",
-            "displayName": new GameText("Prehistrium"),
+            "displayName": "Prehistrium",
             "details": {
                 "internalName": "Prehistrium",
                 "name": new GameText("Prehistrium"),
@@ -23050,15 +23146,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Prehistrium")
+                "displayName": "Prehistrium"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(286, <EnemyModel>{
+        new EnemyBase(289, <EnemyModel>{
             "internalName": "Marble",
-            "displayName": new GameText("Marble"),
+            "displayName": "Marble",
             "details": {
                 "internalName": "Marble",
                 "name": new GameText("Marble"),
@@ -23108,15 +23204,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Marble")
+                "displayName": "Marble"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(287, <EnemyModel>{
+        new EnemyBase(290, <EnemyModel>{
             "internalName": "Motherlode",
-            "displayName": new GameText("Motherlode"),
+            "displayName": "Motherlode",
             "details": {
                 "internalName": "Motherlode",
                 "name": new GameText("Motherlode"),
@@ -23166,15 +23262,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Motherlode")
+                "displayName": "Motherlode"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(288, <EnemyModel>{
+        new EnemyBase(291, <EnemyModel>{
             "internalName": "OakTree",
-            "displayName": new GameText("Oak_Tree"),
+            "displayName": "Oak Tree",
             "details": {
                 "internalName": "OakTree",
                 "name": new GameText("Oak_Tree"),
@@ -23224,15 +23320,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Oak_Tree")
+                "displayName": "Oak Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(289, <EnemyModel>{
+        new EnemyBase(292, <EnemyModel>{
             "internalName": "BirchTree",
-            "displayName": new GameText("Birch_Tree"),
+            "displayName": "Birch Tree",
             "details": {
                 "internalName": "BirchTree",
                 "name": new GameText("Birch_Tree"),
@@ -23282,15 +23378,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Birch_Tree")
+                "displayName": "Birch Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(290, <EnemyModel>{
+        new EnemyBase(293, <EnemyModel>{
             "internalName": "JungleTree",
-            "displayName": new GameText("Jungle_Tree"),
+            "displayName": "Jungle Tree",
             "details": {
                 "internalName": "JungleTree",
                 "name": new GameText("Jungle_Tree"),
@@ -23340,15 +23436,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Jungle_Tree")
+                "displayName": "Jungle Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(291, <EnemyModel>{
+        new EnemyBase(294, <EnemyModel>{
             "internalName": "ForestTree",
-            "displayName": new GameText("Forest_Tree"),
+            "displayName": "Forest Tree",
             "details": {
                 "internalName": "ForestTree",
                 "name": new GameText("Forest_Tree"),
@@ -23398,15 +23494,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Forest_Tree")
+                "displayName": "Forest Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(292, <EnemyModel>{
+        new EnemyBase(295, <EnemyModel>{
             "internalName": "PalmTree",
-            "displayName": new GameText("Palm_Tree"),
+            "displayName": "Palm Tree",
             "details": {
                 "internalName": "PalmTree",
                 "name": new GameText("Palm_Tree"),
@@ -23456,15 +23552,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Palm_Tree")
+                "displayName": "Palm Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(293, <EnemyModel>{
+        new EnemyBase(296, <EnemyModel>{
             "internalName": "ToiletTree",
-            "displayName": new GameText("Toilet_Tree"),
+            "displayName": "Toilet Tree",
             "details": {
                 "internalName": "ToiletTree",
                 "name": new GameText("Toilet_Tree"),
@@ -23514,15 +23610,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Toilet_Tree")
+                "displayName": "Toilet Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(294, <EnemyModel>{
+        new EnemyBase(297, <EnemyModel>{
             "internalName": "StumpTree",
-            "displayName": new GameText("Stump_Tree"),
+            "displayName": "Stump Tree",
             "details": {
                 "internalName": "StumpTree",
                 "name": new GameText("Stump_Tree"),
@@ -23572,15 +23668,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Stump_Tree")
+                "displayName": "Stump Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(295, <EnemyModel>{
+        new EnemyBase(298, <EnemyModel>{
             "internalName": "SaharanFoal",
-            "displayName": new GameText("Saharan_Foal"),
+            "displayName": "Saharan Foal",
             "details": {
                 "internalName": "SaharanFoal",
                 "name": new GameText("Saharan_Foal"),
@@ -23630,15 +23726,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Saharan_Foal")
+                "displayName": "Saharan Foal"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(296, <EnemyModel>{
+        new EnemyBase(299, <EnemyModel>{
             "internalName": "Tree7",
-            "displayName": new GameText("Wispy_Tree"),
+            "displayName": "Wispy Tree",
             "details": {
                 "internalName": "Tree7",
                 "name": new GameText("Wispy_Tree"),
@@ -23688,15 +23784,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Wispy_Tree")
+                "displayName": "Wispy Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(297, <EnemyModel>{
+        new EnemyBase(300, <EnemyModel>{
             "internalName": "AlienTree",
-            "displayName": new GameText("Alien_Tree"),
+            "displayName": "Alien Tree",
             "details": {
                 "internalName": "AlienTree",
                 "name": new GameText("Alien_Tree"),
@@ -23746,15 +23842,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Alien_Tree")
+                "displayName": "Alien Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(298, <EnemyModel>{
+        new EnemyBase(301, <EnemyModel>{
             "internalName": "Tree8",
-            "displayName": new GameText("Cubed_Tree"),
+            "displayName": "Cubed Tree",
             "details": {
                 "internalName": "Tree8",
                 "name": new GameText("Cubed_Tree"),
@@ -23804,15 +23900,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Cubed_Tree")
+                "displayName": "Cubed Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(299, <EnemyModel>{
+        new EnemyBase(302, <EnemyModel>{
             "internalName": "Tree9",
-            "displayName": new GameText("Maple_Tree"),
+            "displayName": "Maple Tree",
             "details": {
                 "internalName": "Tree9",
                 "name": new GameText("Maple_Tree"),
@@ -23862,15 +23958,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Maple_Tree")
+                "displayName": "Maple Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(300, <EnemyModel>{
+        new EnemyBase(303, <EnemyModel>{
             "internalName": "Tree10",
-            "displayName": new GameText("Dandelioli_Tree"),
+            "displayName": "Dandelioli Tree",
             "details": {
                 "internalName": "Tree10",
                 "name": new GameText("Dandelioli_Tree"),
@@ -23920,15 +24016,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dandelioli_Tree")
+                "displayName": "Dandelioli Tree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(301, <EnemyModel>{
+        new EnemyBase(304, <EnemyModel>{
             "internalName": "Tree11",
-            "displayName": new GameText("Equinox_Willow"),
+            "displayName": "Equinox Willow",
             "details": {
                 "internalName": "Tree11",
                 "name": new GameText("Equinox_Willow"),
@@ -23978,15 +24074,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Equinox_Willow")
+                "displayName": "Equinox Willow"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(302, <EnemyModel>{
+        new EnemyBase(305, <EnemyModel>{
             "internalName": "Tree12",
-            "displayName": new GameText("Bamboo"),
+            "displayName": "Bamboo",
             "details": {
                 "internalName": "Tree12",
                 "name": new GameText("Bamboo"),
@@ -24036,15 +24132,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bamboo")
+                "displayName": "Bamboo"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(303, <EnemyModel>{
+        new EnemyBase(306, <EnemyModel>{
             "internalName": "Tree13",
-            "displayName": new GameText("Effervescent_Eucalyptus"),
+            "displayName": "Effervescent Eucalyptus",
             "details": {
                 "internalName": "Tree13",
                 "name": new GameText("Effervescent_Eucalyptus"),
@@ -24094,15 +24190,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Effervescent_Eucalyptus")
+                "displayName": "Effervescent Eucalyptus"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(304, <EnemyModel>{
+        new EnemyBase(307, <EnemyModel>{
             "internalName": "Tree14",
-            "displayName": new GameText("Ancient_Seaweed"),
+            "displayName": "Ancient Seaweed",
             "details": {
                 "internalName": "Tree14",
                 "name": new GameText("Ancient_Seaweed"),
@@ -24152,15 +24248,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ancient_Seaweed")
+                "displayName": "Ancient Seaweed"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(305, <EnemyModel>{
+        new EnemyBase(308, <EnemyModel>{
             "internalName": "MotherlodeTREE",
-            "displayName": new GameText("Evertree"),
+            "displayName": "Evertree",
             "details": {
                 "internalName": "MotherlodeTREE",
                 "name": new GameText("Evertree"),
@@ -24210,15 +24306,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Evertree")
+                "displayName": "Evertree"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(306, <EnemyModel>{
+        new EnemyBase(309, <EnemyModel>{
             "internalName": "FishSmall",
-            "displayName": new GameText("Small_Fish"),
+            "displayName": "Small Fish",
             "details": {
                 "internalName": "FishSmall",
                 "name": new GameText("Small_Fish"),
@@ -24261,7 +24357,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Small_Fish")
+                "displayName": "Small Fish"
             },
             "mapData": {
                 "enemy": "FishSmall",
@@ -24274,14 +24370,14 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     15
                 ],
-                "displayName": new GameText("Small_Fish")
+                "displayName": "Small Fish"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(307, <EnemyModel>{
+        new EnemyBase(310, <EnemyModel>{
             "internalName": "FishMed",
-            "displayName": new GameText("Medium_Fish"),
+            "displayName": "Medium Fish",
             "details": {
                 "internalName": "FishMed",
                 "name": new GameText("Medium_Fish"),
@@ -24324,7 +24420,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Medium_Fish")
+                "displayName": "Medium Fish"
             },
             "mapData": {
                 "enemy": "FishMed",
@@ -24337,14 +24433,14 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     30
                 ],
-                "displayName": new GameText("Medium_Fish")
+                "displayName": "Medium Fish"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(308, <EnemyModel>{
+        new EnemyBase(311, <EnemyModel>{
             "internalName": "FishBig",
-            "displayName": new GameText("Large_Fish"),
+            "displayName": "Large Fish",
             "details": {
                 "internalName": "FishBig",
                 "name": new GameText("Large_Fish"),
@@ -24387,15 +24483,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Large_Fish")
+                "displayName": "Large Fish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(309, <EnemyModel>{
+        new EnemyBase(312, <EnemyModel>{
             "internalName": "FishEquinox",
-            "displayName": new GameText("Equinox_Fish"),
+            "displayName": "Equinox Fish",
             "details": {
                 "internalName": "FishEquinox",
                 "name": new GameText("Equinox_Fish"),
@@ -24438,15 +24534,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Equinox_Fish")
+                "displayName": "Equinox Fish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(310, <EnemyModel>{
+        new EnemyBase(313, <EnemyModel>{
             "internalName": "MotherlodeFISH",
-            "displayName": new GameText("Trench_Fish"),
+            "displayName": "Trench Fish",
             "details": {
                 "internalName": "MotherlodeFISH",
                 "name": new GameText("Trench_Fish"),
@@ -24496,15 +24592,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Trench_Fish")
+                "displayName": "Trench Fish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(311, <EnemyModel>{
+        new EnemyBase(314, <EnemyModel>{
             "internalName": "Fish1",
-            "displayName": new GameText("Goldfish"),
+            "displayName": "Goldfish",
             "details": {
                 "internalName": "Fish1",
                 "name": new GameText("Goldfish"),
@@ -24547,15 +24643,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Goldfish")
+                "displayName": "Goldfish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(312, <EnemyModel>{
+        new EnemyBase(315, <EnemyModel>{
             "internalName": "Fish2",
-            "displayName": new GameText("Hermit_Can"),
+            "displayName": "Hermit Can",
             "details": {
                 "internalName": "Fish2",
                 "name": new GameText("Hermit_Can"),
@@ -24598,15 +24694,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Hermit_Can")
+                "displayName": "Hermit Can"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(313, <EnemyModel>{
+        new EnemyBase(316, <EnemyModel>{
             "internalName": "Fish3",
-            "displayName": new GameText("Jellyfish"),
+            "displayName": "Jellyfish",
             "details": {
                 "internalName": "Fish3",
                 "name": new GameText("Jellyfish"),
@@ -24649,15 +24745,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Jellyfish")
+                "displayName": "Jellyfish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(314, <EnemyModel>{
+        new EnemyBase(317, <EnemyModel>{
             "internalName": "Fish4",
-            "displayName": new GameText("Bloach"),
+            "displayName": "Bloach",
             "details": {
                 "internalName": "Fish4",
                 "name": new GameText("Bloach"),
@@ -24700,15 +24796,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bloach")
+                "displayName": "Bloach"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(315, <EnemyModel>{
+        new EnemyBase(318, <EnemyModel>{
             "internalName": "Fish5",
-            "displayName": new GameText("Skelefish"),
+            "displayName": "Skelefish",
             "details": {
                 "internalName": "Fish5",
                 "name": new GameText("Skelefish"),
@@ -24751,15 +24847,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Skelefish")
+                "displayName": "Skelefish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(316, <EnemyModel>{
+        new EnemyBase(319, <EnemyModel>{
             "internalName": "Fish6",
-            "displayName": new GameText("Shark"),
+            "displayName": "Shark",
             "details": {
                 "internalName": "Fish6",
                 "name": new GameText("Shark"),
@@ -24802,15 +24898,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Shark")
+                "displayName": "Shark"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(317, <EnemyModel>{
+        new EnemyBase(320, <EnemyModel>{
             "internalName": "Fish7",
-            "displayName": new GameText("Manta_Ray"),
+            "displayName": "Manta Ray",
             "details": {
                 "internalName": "Fish7",
                 "name": new GameText("Manta_Ray"),
@@ -24853,15 +24949,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Manta_Ray")
+                "displayName": "Manta Ray"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(318, <EnemyModel>{
+        new EnemyBase(321, <EnemyModel>{
             "internalName": "Fish8",
-            "displayName": new GameText("Kraken"),
+            "displayName": "Kraken",
             "details": {
                 "internalName": "Fish8",
                 "name": new GameText("Kraken"),
@@ -24904,15 +25000,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Kraken")
+                "displayName": "Kraken"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(319, <EnemyModel>{
+        new EnemyBase(322, <EnemyModel>{
             "internalName": "Fish9",
-            "displayName": new GameText("Icefish"),
+            "displayName": "Icefish",
             "details": {
                 "internalName": "Fish9",
                 "name": new GameText("Icefish"),
@@ -24955,15 +25051,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Icefish")
+                "displayName": "Icefish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(320, <EnemyModel>{
+        new EnemyBase(323, <EnemyModel>{
             "internalName": "Fish10",
-            "displayName": new GameText("Shellfish"),
+            "displayName": "Shellfish",
             "details": {
                 "internalName": "Fish10",
                 "name": new GameText("Shellfish"),
@@ -25006,15 +25102,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Shellfish")
+                "displayName": "Shellfish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(321, <EnemyModel>{
+        new EnemyBase(324, <EnemyModel>{
             "internalName": "Fish11",
-            "displayName": new GameText("Jumbo_Shrimp"),
+            "displayName": "Jumbo Shrimp",
             "details": {
                 "internalName": "Fish11",
                 "name": new GameText("Jumbo_Shrimp"),
@@ -25057,15 +25153,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Jumbo_Shrimp")
+                "displayName": "Jumbo Shrimp"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(322, <EnemyModel>{
+        new EnemyBase(325, <EnemyModel>{
             "internalName": "Fish12",
-            "displayName": new GameText("Caulifish"),
+            "displayName": "Caulifish",
             "details": {
                 "internalName": "Fish12",
                 "name": new GameText("Caulifish"),
@@ -25108,15 +25204,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Caulifish")
+                "displayName": "Caulifish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(323, <EnemyModel>{
+        new EnemyBase(326, <EnemyModel>{
             "internalName": "Fish13",
-            "displayName": new GameText("Equinox_Fish"),
+            "displayName": "Equinox Fish",
             "details": {
                 "internalName": "Fish13",
                 "name": new GameText("Equinox_Fish"),
@@ -25159,15 +25255,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Equinox_Fish")
+                "displayName": "Equinox Fish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(324, <EnemyModel>{
+        new EnemyBase(327, <EnemyModel>{
             "internalName": "Fish14",
-            "displayName": new GameText("Trench_Fish"),
+            "displayName": "Trench Fish",
             "details": {
                 "internalName": "Fish14",
                 "name": new GameText("Trench_Fish"),
@@ -25210,15 +25306,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Trench_Fish")
+                "displayName": "Trench Fish"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(325, <EnemyModel>{
+        new EnemyBase(328, <EnemyModel>{
             "internalName": "BugNest1",
-            "displayName": new GameText("Fly_Nest"),
+            "displayName": "Fly Nest",
             "details": {
                 "internalName": "BugNest1",
                 "name": new GameText("Fly_Nest"),
@@ -25261,15 +25357,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fly_Nest")
+                "displayName": "Fly Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(326, <EnemyModel>{
+        new EnemyBase(329, <EnemyModel>{
             "internalName": "BugNest2",
-            "displayName": new GameText("Butterfly_Bar"),
+            "displayName": "Butterfly Bar",
             "details": {
                 "internalName": "BugNest2",
                 "name": new GameText("Butterfly_Bar"),
@@ -25312,15 +25408,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Butterfly_Bar")
+                "displayName": "Butterfly Bar"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(327, <EnemyModel>{
+        new EnemyBase(330, <EnemyModel>{
             "internalName": "BugNest3",
-            "displayName": new GameText("Sentient_Bowl"),
+            "displayName": "Sentient Bowl",
             "details": {
                 "internalName": "BugNest3",
                 "name": new GameText("Sentient_Bowl"),
@@ -25363,15 +25459,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sentient_Bowl")
+                "displayName": "Sentient Bowl"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(328, <EnemyModel>{
+        new EnemyBase(331, <EnemyModel>{
             "internalName": "BugNest4",
-            "displayName": new GameText("Grocery_Bag"),
+            "displayName": "Grocery Bag",
             "details": {
                 "internalName": "BugNest4",
                 "name": new GameText("Grocery_Bag"),
@@ -25414,15 +25510,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Grocery_Bag")
+                "displayName": "Grocery Bag"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(329, <EnemyModel>{
+        new EnemyBase(332, <EnemyModel>{
             "internalName": "BugNest5",
-            "displayName": new GameText("Snowden"),
+            "displayName": "Snowden",
             "details": {
                 "internalName": "BugNest5",
                 "name": new GameText("Snowden"),
@@ -25465,15 +25561,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Snowden")
+                "displayName": "Snowden"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(330, <EnemyModel>{
+        new EnemyBase(333, <EnemyModel>{
             "internalName": "BugNest6",
-            "displayName": new GameText("Icicle_Nest"),
+            "displayName": "Icicle Nest",
             "details": {
                 "internalName": "BugNest6",
                 "name": new GameText("Icicle_Nest"),
@@ -25516,15 +25612,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Icicle_Nest")
+                "displayName": "Icicle Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(331, <EnemyModel>{
+        new EnemyBase(334, <EnemyModel>{
             "internalName": "BugNest7",
-            "displayName": new GameText("Bee_Hive"),
+            "displayName": "Bee Hive",
             "details": {
                 "internalName": "BugNest7",
                 "name": new GameText("Bee_Hive"),
@@ -25567,15 +25663,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bee_Hive")
+                "displayName": "Bee Hive"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(332, <EnemyModel>{
+        new EnemyBase(335, <EnemyModel>{
             "internalName": "BugNest8",
-            "displayName": new GameText("Fairy_Hovel"),
+            "displayName": "Fairy Hovel",
             "details": {
                 "internalName": "BugNest8",
                 "name": new GameText("Fairy_Hovel"),
@@ -25618,15 +25714,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fairy_Hovel")
+                "displayName": "Fairy Hovel"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(333, <EnemyModel>{
+        new EnemyBase(336, <EnemyModel>{
             "internalName": "BugNest9",
-            "displayName": new GameText("Scarab_Nest"),
+            "displayName": "Scarab Nest",
             "details": {
                 "internalName": "BugNest9",
                 "name": new GameText("Scarab_Nest"),
@@ -25669,15 +25765,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Scarab_Nest")
+                "displayName": "Scarab Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(334, <EnemyModel>{
+        new EnemyBase(337, <EnemyModel>{
             "internalName": "BugNest10",
-            "displayName": new GameText("Mote_Hovel"),
+            "displayName": "Mote Hovel",
             "details": {
                 "internalName": "BugNest10",
                 "name": new GameText("Mote_Hovel"),
@@ -25720,15 +25816,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mote_Hovel")
+                "displayName": "Mote Hovel"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(335, <EnemyModel>{
+        new EnemyBase(338, <EnemyModel>{
             "internalName": "BugNest11",
-            "displayName": new GameText("Equinox_Nest"),
+            "displayName": "Equinox Nest",
             "details": {
                 "internalName": "BugNest11",
                 "name": new GameText("Equinox_Nest"),
@@ -25771,15 +25867,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Equinox_Nest")
+                "displayName": "Equinox Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(336, <EnemyModel>{
+        new EnemyBase(339, <EnemyModel>{
             "internalName": "BugNest12",
-            "displayName": new GameText("Ladybug_Nest"),
+            "displayName": "Ladybug Nest",
             "details": {
                 "internalName": "BugNest12",
                 "name": new GameText("Ladybug_Nest"),
@@ -25822,15 +25918,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ladybug_Nest")
+                "displayName": "Ladybug Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(337, <EnemyModel>{
+        new EnemyBase(340, <EnemyModel>{
             "internalName": "BugNest13",
-            "displayName": new GameText("Firefly_Nest"),
+            "displayName": "Firefly Nest",
             "details": {
                 "internalName": "BugNest13",
                 "name": new GameText("Firefly_Nest"),
@@ -25873,15 +25969,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Firefly_Nest")
+                "displayName": "Firefly Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(338, <EnemyModel>{
+        new EnemyBase(341, <EnemyModel>{
             "internalName": "BugNest14",
-            "displayName": new GameText("Fractal_Nest"),
+            "displayName": "Fractal Nest",
             "details": {
                 "internalName": "BugNest14",
                 "name": new GameText("Fractal_Nest"),
@@ -25924,15 +26020,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fractal_Nest")
+                "displayName": "Fractal Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(339, <EnemyModel>{
+        new EnemyBase(342, <EnemyModel>{
             "internalName": "BugNest15",
-            "displayName": new GameText("Litter_Nest"),
+            "displayName": "Litter Nest",
             "details": {
                 "internalName": "BugNest15",
                 "name": new GameText("Litter_Nest"),
@@ -25975,15 +26071,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Litter_Nest")
+                "displayName": "Litter Nest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(340, <EnemyModel>{
+        new EnemyBase(343, <EnemyModel>{
             "internalName": "Bug1",
-            "displayName": new GameText("Flies"),
+            "displayName": "Flies",
             "details": {
                 "internalName": "Bug1",
                 "name": new GameText("Flies"),
@@ -26033,15 +26129,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Flies")
+                "displayName": "Flies"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(341, <EnemyModel>{
+        new EnemyBase(344, <EnemyModel>{
             "internalName": "Bug2",
-            "displayName": new GameText("Butterflies"),
+            "displayName": "Butterflies",
             "details": {
                 "internalName": "Bug2",
                 "name": new GameText("Butterflies"),
@@ -26105,7 +26201,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Butterflies")
+                "displayName": "Butterflies"
             },
             "mapData": {
                 "enemy": "Bug2",
@@ -26118,14 +26214,14 @@ export const initEnemyRepo = () => {
                 "portalRequirements": [
                     0
                 ],
-                "displayName": new GameText("Butterflies")
+                "displayName": "Butterflies"
             },
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(342, <EnemyModel>{
+        new EnemyBase(345, <EnemyModel>{
             "internalName": "Bug3",
-            "displayName": new GameText("Sentient_Cereal"),
+            "displayName": "Sentient Cereal",
             "details": {
                 "internalName": "Bug3",
                 "name": new GameText("Sentient_Cereal"),
@@ -26175,15 +26271,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Sentient_Cereal")
+                "displayName": "Sentient Cereal"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(343, <EnemyModel>{
+        new EnemyBase(346, <EnemyModel>{
             "internalName": "Bug4",
-            "displayName": new GameText("Fruitflies"),
+            "displayName": "Fruitflies",
             "details": {
                 "internalName": "Bug4",
                 "name": new GameText("Fruitflies"),
@@ -26233,15 +26329,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fruitflies")
+                "displayName": "Fruitflies"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(344, <EnemyModel>{
+        new EnemyBase(347, <EnemyModel>{
             "internalName": "Bug5",
-            "displayName": new GameText("Mosquisnow"),
+            "displayName": "Mosquisnow",
             "details": {
                 "internalName": "Bug5",
                 "name": new GameText("Mosquisnow"),
@@ -26291,15 +26387,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Mosquisnow")
+                "displayName": "Mosquisnow"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(345, <EnemyModel>{
+        new EnemyBase(348, <EnemyModel>{
             "internalName": "Bug6",
-            "displayName": new GameText("Flycicle"),
+            "displayName": "Flycicle",
             "details": {
                 "internalName": "Bug6",
                 "name": new GameText("Flycicle"),
@@ -26349,15 +26445,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Flycicle")
+                "displayName": "Flycicle"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(346, <EnemyModel>{
+        new EnemyBase(349, <EnemyModel>{
             "internalName": "Bug7",
-            "displayName": new GameText("Bumble_Bee"),
+            "displayName": "Bumble Bee",
             "details": {
                 "internalName": "Bug7",
                 "name": new GameText("Bumble_Bee"),
@@ -26407,15 +26503,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bumble_Bee")
+                "displayName": "Bumble Bee"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(347, <EnemyModel>{
+        new EnemyBase(350, <EnemyModel>{
             "internalName": "Bug8",
-            "displayName": new GameText("Fairy"),
+            "displayName": "Fairy",
             "details": {
                 "internalName": "Bug8",
                 "name": new GameText("Fairy"),
@@ -26465,15 +26561,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fairy")
+                "displayName": "Fairy"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(348, <EnemyModel>{
+        new EnemyBase(351, <EnemyModel>{
             "internalName": "Bug9",
-            "displayName": new GameText("Scarab"),
+            "displayName": "Scarab",
             "details": {
                 "internalName": "Bug9",
                 "name": new GameText("Scarab"),
@@ -26523,15 +26619,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Scarab")
+                "displayName": "Scarab"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(349, <EnemyModel>{
+        new EnemyBase(352, <EnemyModel>{
             "internalName": "Bug10",
-            "displayName": new GameText("Dust_Mote"),
+            "displayName": "Dust Mote",
             "details": {
                 "internalName": "Bug10",
                 "name": new GameText("Dust_Mote"),
@@ -26581,15 +26677,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dust_Mote")
+                "displayName": "Dust Mote"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(350, <EnemyModel>{
+        new EnemyBase(353, <EnemyModel>{
             "internalName": "Bug11",
-            "displayName": new GameText("Dream_Particulate"),
+            "displayName": "Dream Particulate",
             "details": {
                 "internalName": "Bug11",
                 "name": new GameText("Dream_Particulate"),
@@ -26639,15 +26735,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Dream_Particulate")
+                "displayName": "Dream Particulate"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(351, <EnemyModel>{
+        new EnemyBase(354, <EnemyModel>{
             "internalName": "Bug12",
-            "displayName": new GameText("Ladybug"),
+            "displayName": "Ladybug",
             "details": {
                 "internalName": "Bug12",
                 "name": new GameText("Ladybug"),
@@ -26697,15 +26793,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Ladybug")
+                "displayName": "Ladybug"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(352, <EnemyModel>{
+        new EnemyBase(355, <EnemyModel>{
             "internalName": "Bug13",
-            "displayName": new GameText("Firefly"),
+            "displayName": "Firefly",
             "details": {
                 "internalName": "Bug13",
                 "name": new GameText("Firefly"),
@@ -26755,15 +26851,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Firefly")
+                "displayName": "Firefly"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(353, <EnemyModel>{
+        new EnemyBase(356, <EnemyModel>{
             "internalName": "Bug15",
-            "displayName": new GameText("Litterbug"),
+            "displayName": "Litterbug",
             "details": {
                 "internalName": "Bug15",
                 "name": new GameText("Litterbug"),
@@ -26813,15 +26909,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Litterbug")
+                "displayName": "Litterbug"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(354, <EnemyModel>{
+        new EnemyBase(357, <EnemyModel>{
             "internalName": "Bug14",
-            "displayName": new GameText("Fractalfly"),
+            "displayName": "Fractalfly",
             "details": {
                 "internalName": "Bug14",
                 "name": new GameText("Fractalfly"),
@@ -26871,15 +26967,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fractalfly")
+                "displayName": "Fractalfly"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(355, <EnemyModel>{
+        new EnemyBase(358, <EnemyModel>{
             "internalName": "BossPart",
-            "displayName": new GameText("Error"),
+            "displayName": "Error",
             "details": {
                 "internalName": "BossPart",
                 "name": new GameText("Error"),
@@ -26915,15 +27011,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Error")
+                "displayName": "Error"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(356, <EnemyModel>{
+        new EnemyBase(359, <EnemyModel>{
             "internalName": "EfauntArm",
-            "displayName": new GameText("Error"),
+            "displayName": "Error",
             "details": {
                 "internalName": "EfauntArm",
                 "name": new GameText("Error"),
@@ -26966,15 +27062,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Error")
+                "displayName": "Error"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(357, <EnemyModel>{
+        new EnemyBase(360, <EnemyModel>{
             "internalName": "Spelunking0",
-            "displayName": new GameText("Fearful_Tunnel"),
+            "displayName": "Fearful Tunnel",
             "details": {
                 "internalName": "Spelunking0",
                 "name": new GameText("Fearful_Tunnel"),
@@ -27024,15 +27120,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fearful_Tunnel")
+                "displayName": "Fearful Tunnel"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(358, <EnemyModel>{
+        new EnemyBase(361, <EnemyModel>{
             "internalName": "Spelunking1",
-            "displayName": new GameText("Decaying_Crevasse"),
+            "displayName": "Decaying Crevasse",
             "details": {
                 "internalName": "Spelunking1",
                 "name": new GameText("Decaying_Crevasse"),
@@ -27082,15 +27178,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Decaying_Crevasse")
+                "displayName": "Decaying Crevasse"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(359, <EnemyModel>{
+        new EnemyBase(362, <EnemyModel>{
             "internalName": "Spelunking2",
-            "displayName": new GameText("Buried_Church"),
+            "displayName": "Buried Church",
             "details": {
                 "internalName": "Spelunking2",
                 "name": new GameText("Buried_Church"),
@@ -27140,15 +27236,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Buried_Church")
+                "displayName": "Buried Church"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(360, <EnemyModel>{
+        new EnemyBase(363, <EnemyModel>{
             "internalName": "Spelunking3",
-            "displayName": new GameText("One_Way_Opening"),
+            "displayName": "One Way Opening",
             "details": {
                 "internalName": "Spelunking3",
                 "name": new GameText("One_Way_Opening"),
@@ -27198,15 +27294,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("One_Way_Opening")
+                "displayName": "One Way Opening"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(361, <EnemyModel>{
+        new EnemyBase(364, <EnemyModel>{
             "internalName": "Spelunking4",
-            "displayName": new GameText("Plunder_Cranny"),
+            "displayName": "Plunder Cranny",
             "details": {
                 "internalName": "Spelunking4",
                 "name": new GameText("Plunder_Cranny"),
@@ -27256,15 +27352,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Plunder_Cranny")
+                "displayName": "Plunder Cranny"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(362, <EnemyModel>{
+        new EnemyBase(365, <EnemyModel>{
             "internalName": "Spelunking5",
-            "displayName": new GameText("Kelp_Forest"),
+            "displayName": "Kelp Forest",
             "details": {
                 "internalName": "Spelunking5",
                 "name": new GameText("Kelp_Forest"),
@@ -27314,15 +27410,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Kelp_Forest")
+                "displayName": "Kelp Forest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(363, <EnemyModel>{
+        new EnemyBase(366, <EnemyModel>{
             "internalName": "SpelunkingCard0",
-            "displayName": new GameText("Fearful_Tunnel"),
+            "displayName": "Fearful Tunnel",
             "details": {
                 "internalName": "SpelunkingCard0",
                 "name": new GameText("Fearful_Tunnel"),
@@ -27372,15 +27468,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Fearful_Tunnel")
+                "displayName": "Fearful Tunnel"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(364, <EnemyModel>{
+        new EnemyBase(367, <EnemyModel>{
             "internalName": "SpelunkingCard1",
-            "displayName": new GameText("Decaying_Crevasse"),
+            "displayName": "Decaying Crevasse",
             "details": {
                 "internalName": "SpelunkingCard1",
                 "name": new GameText("Decaying_Crevasse"),
@@ -27430,15 +27526,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Decaying_Crevasse")
+                "displayName": "Decaying Crevasse"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(365, <EnemyModel>{
+        new EnemyBase(368, <EnemyModel>{
             "internalName": "SpelunkingCard2",
-            "displayName": new GameText("Buried_Church"),
+            "displayName": "Buried Church",
             "details": {
                 "internalName": "SpelunkingCard2",
                 "name": new GameText("Buried_Church"),
@@ -27488,15 +27584,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Buried_Church")
+                "displayName": "Buried Church"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(366, <EnemyModel>{
+        new EnemyBase(369, <EnemyModel>{
             "internalName": "SpelunkingCard3",
-            "displayName": new GameText("One_Way_Opening"),
+            "displayName": "One Way Opening",
             "details": {
                 "internalName": "SpelunkingCard3",
                 "name": new GameText("One_Way_Opening"),
@@ -27546,15 +27642,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("One_Way_Opening")
+                "displayName": "One Way Opening"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(367, <EnemyModel>{
+        new EnemyBase(370, <EnemyModel>{
             "internalName": "SpelunkingCard4",
-            "displayName": new GameText("Plunder_Cranny"),
+            "displayName": "Plunder Cranny",
             "details": {
                 "internalName": "SpelunkingCard4",
                 "name": new GameText("Plunder_Cranny"),
@@ -27604,15 +27700,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Plunder_Cranny")
+                "displayName": "Plunder Cranny"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(368, <EnemyModel>{
+        new EnemyBase(371, <EnemyModel>{
             "internalName": "SpelunkingCard5",
-            "displayName": new GameText("Kelp_Forest"),
+            "displayName": "Kelp Forest",
             "details": {
                 "internalName": "SpelunkingCard5",
                 "name": new GameText("Kelp_Forest"),
@@ -27662,15 +27758,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Kelp_Forest")
+                "displayName": "Kelp Forest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(369, <EnemyModel>{
+        new EnemyBase(372, <EnemyModel>{
             "internalName": "ChestA1",
-            "displayName": new GameText("Bronze_Chest(W1)"),
+            "displayName": "Bronze Chest(W1)",
             "details": {
                 "internalName": "ChestA1",
                 "name": new GameText("Bronze_Chest(W1)"),
@@ -27762,15 +27858,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bronze_Chest(W1)")
+                "displayName": "Bronze Chest(W1)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(370, <EnemyModel>{
+        new EnemyBase(373, <EnemyModel>{
             "internalName": "ChestB1",
-            "displayName": new GameText("Silver_Chest(W1)"),
+            "displayName": "Silver Chest(W1)",
             "details": {
                 "internalName": "ChestB1",
                 "name": new GameText("Silver_Chest(W1)"),
@@ -27883,15 +27979,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Silver_Chest(W1)")
+                "displayName": "Silver Chest(W1)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(371, <EnemyModel>{
+        new EnemyBase(374, <EnemyModel>{
             "internalName": "ChestC1",
-            "displayName": new GameText("Golden_Chest(W1)"),
+            "displayName": "Golden Chest(W1)",
             "details": {
                 "internalName": "ChestC1",
                 "name": new GameText("Golden_Chest(W1)"),
@@ -27997,15 +28093,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Golden_Chest(W1)")
+                "displayName": "Golden Chest(W1)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(372, <EnemyModel>{
+        new EnemyBase(375, <EnemyModel>{
             "internalName": "ChestD1",
-            "displayName": new GameText("Legendary_Chest"),
+            "displayName": "Legendary Chest",
             "details": {
                 "internalName": "ChestD1",
                 "name": new GameText("Legendary_Chest"),
@@ -28041,15 +28137,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Legendary_Chest")
+                "displayName": "Legendary Chest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(373, <EnemyModel>{
+        new EnemyBase(376, <EnemyModel>{
             "internalName": "ChestA2",
-            "displayName": new GameText("Bronze_Chest(W2)"),
+            "displayName": "Bronze Chest(W2)",
             "details": {
                 "internalName": "ChestA2",
                 "name": new GameText("Bronze_Chest(W2)"),
@@ -28155,15 +28251,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bronze_Chest(W2)")
+                "displayName": "Bronze Chest(W2)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(374, <EnemyModel>{
+        new EnemyBase(377, <EnemyModel>{
             "internalName": "ChestB2",
-            "displayName": new GameText("Silver_Chest(W2)"),
+            "displayName": "Silver Chest(W2)",
             "details": {
                 "internalName": "ChestB2",
                 "name": new GameText("Silver_Chest(W2)"),
@@ -28283,15 +28379,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Silver_Chest(W2)")
+                "displayName": "Silver Chest(W2)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(375, <EnemyModel>{
+        new EnemyBase(378, <EnemyModel>{
             "internalName": "ChestC2",
-            "displayName": new GameText("Golden_Chest(W2)"),
+            "displayName": "Golden Chest(W2)",
             "details": {
                 "internalName": "ChestC2",
                 "name": new GameText("Golden_Chest(W2)"),
@@ -28390,15 +28486,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Golden_Chest(W2)")
+                "displayName": "Golden Chest(W2)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(376, <EnemyModel>{
+        new EnemyBase(379, <EnemyModel>{
             "internalName": "ChestD2",
-            "displayName": new GameText("Legendary_Chest"),
+            "displayName": "Legendary Chest",
             "details": {
                 "internalName": "ChestD2",
                 "name": new GameText("Legendary_Chest"),
@@ -28434,15 +28530,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Legendary_Chest")
+                "displayName": "Legendary Chest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(377, <EnemyModel>{
+        new EnemyBase(380, <EnemyModel>{
             "internalName": "ChestA3",
-            "displayName": new GameText("Bronze_Chest(W3)"),
+            "displayName": "Bronze Chest(W3)",
             "details": {
                 "internalName": "ChestA3",
                 "name": new GameText("Bronze_Chest(W3)"),
@@ -28548,15 +28644,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bronze_Chest(W3)")
+                "displayName": "Bronze Chest(W3)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(378, <EnemyModel>{
+        new EnemyBase(381, <EnemyModel>{
             "internalName": "ChestB3",
-            "displayName": new GameText("Silver_Chest(W3)"),
+            "displayName": "Silver Chest(W3)",
             "details": {
                 "internalName": "ChestB3",
                 "name": new GameText("Silver_Chest(W3)"),
@@ -28669,15 +28765,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Silver_Chest(W3)")
+                "displayName": "Silver Chest(W3)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(379, <EnemyModel>{
+        new EnemyBase(382, <EnemyModel>{
             "internalName": "ChestC3",
-            "displayName": new GameText("Golden_Chest(W3)"),
+            "displayName": "Golden Chest(W3)",
             "details": {
                 "internalName": "ChestC3",
                 "name": new GameText("Golden_Chest(W3)"),
@@ -28776,15 +28872,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Golden_Chest(W3)")
+                "displayName": "Golden Chest(W3)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(380, <EnemyModel>{
+        new EnemyBase(383, <EnemyModel>{
             "internalName": "ChestD3",
-            "displayName": new GameText("Legendary_Chest"),
+            "displayName": "Legendary Chest",
             "details": {
                 "internalName": "ChestD3",
                 "name": new GameText("Legendary_Chest"),
@@ -28820,15 +28916,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Legendary_Chest")
+                "displayName": "Legendary Chest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(381, <EnemyModel>{
+        new EnemyBase(384, <EnemyModel>{
             "internalName": "ChestA4",
-            "displayName": new GameText("Bronze_Chest(W4)"),
+            "displayName": "Bronze Chest(W4)",
             "details": {
                 "internalName": "ChestA4",
                 "name": new GameText("Bronze_Chest(W4)"),
@@ -28927,15 +29023,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bronze_Chest(W4)")
+                "displayName": "Bronze Chest(W4)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(382, <EnemyModel>{
+        new EnemyBase(385, <EnemyModel>{
             "internalName": "ChestB4",
-            "displayName": new GameText("Silver_Chest(W4)"),
+            "displayName": "Silver Chest(W4)",
             "details": {
                 "internalName": "ChestB4",
                 "name": new GameText("Silver_Chest(W4)"),
@@ -29041,15 +29137,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Silver_Chest(W4)")
+                "displayName": "Silver Chest(W4)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(383, <EnemyModel>{
+        new EnemyBase(386, <EnemyModel>{
             "internalName": "ChestC4",
-            "displayName": new GameText("Golden_Chest(W4)"),
+            "displayName": "Golden Chest(W4)",
             "details": {
                 "internalName": "ChestC4",
                 "name": new GameText("Golden_Chest(W4)"),
@@ -29134,15 +29230,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Golden_Chest(W4)")
+                "displayName": "Golden Chest(W4)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(384, <EnemyModel>{
+        new EnemyBase(387, <EnemyModel>{
             "internalName": "ChestD4",
-            "displayName": new GameText("Legendary_Chest"),
+            "displayName": "Legendary Chest",
             "details": {
                 "internalName": "ChestD4",
                 "name": new GameText("Legendary_Chest"),
@@ -29178,15 +29274,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Legendary_Chest")
+                "displayName": "Legendary Chest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(385, <EnemyModel>{
+        new EnemyBase(388, <EnemyModel>{
             "internalName": "ChestA5",
-            "displayName": new GameText("Bronze_Chest(W5)"),
+            "displayName": "Bronze Chest(W5)",
             "details": {
                 "internalName": "ChestA5",
                 "name": new GameText("Bronze_Chest(W5)"),
@@ -29278,15 +29374,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bronze_Chest(W5)")
+                "displayName": "Bronze Chest(W5)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(386, <EnemyModel>{
+        new EnemyBase(389, <EnemyModel>{
             "internalName": "ChestB5",
-            "displayName": new GameText("Silver_Chest(W5)"),
+            "displayName": "Silver Chest(W5)",
             "details": {
                 "internalName": "ChestB5",
                 "name": new GameText("Silver_Chest(W5)"),
@@ -29385,15 +29481,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Silver_Chest(W5)")
+                "displayName": "Silver Chest(W5)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(387, <EnemyModel>{
+        new EnemyBase(390, <EnemyModel>{
             "internalName": "ChestC5",
-            "displayName": new GameText("Golden_Chest(W5)"),
+            "displayName": "Golden Chest(W5)",
             "details": {
                 "internalName": "ChestC5",
                 "name": new GameText("Golden_Chest(W5)"),
@@ -29485,15 +29581,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Golden_Chest(W5)")
+                "displayName": "Golden Chest(W5)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(388, <EnemyModel>{
+        new EnemyBase(391, <EnemyModel>{
             "internalName": "ChestD5",
-            "displayName": new GameText("Legendary_Chest"),
+            "displayName": "Legendary Chest",
             "details": {
                 "internalName": "ChestD5",
                 "name": new GameText("Legendary_Chest"),
@@ -29529,15 +29625,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Legendary_Chest")
+                "displayName": "Legendary Chest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(389, <EnemyModel>{
+        new EnemyBase(392, <EnemyModel>{
             "internalName": "ChestA6",
-            "displayName": new GameText("Bronze_Chest(W6)"),
+            "displayName": "Bronze Chest(W6)",
             "details": {
                 "internalName": "ChestA6",
                 "name": new GameText("Bronze_Chest(W6)"),
@@ -29636,15 +29732,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Bronze_Chest(W6)")
+                "displayName": "Bronze Chest(W6)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(390, <EnemyModel>{
+        new EnemyBase(393, <EnemyModel>{
             "internalName": "ChestB6",
-            "displayName": new GameText("Silver_Chest(W6)"),
+            "displayName": "Silver Chest(W6)",
             "details": {
                 "internalName": "ChestB6",
                 "name": new GameText("Silver_Chest(W6)"),
@@ -29736,15 +29832,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Silver_Chest(W6)")
+                "displayName": "Silver Chest(W6)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(391, <EnemyModel>{
+        new EnemyBase(394, <EnemyModel>{
             "internalName": "ChestC6",
-            "displayName": new GameText("Golden_Chest(W6)"),
+            "displayName": "Golden Chest(W6)",
             "details": {
                 "internalName": "ChestC6",
                 "name": new GameText("Golden_Chest(W6)"),
@@ -29836,15 +29932,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Golden_Chest(W6)")
+                "displayName": "Golden Chest(W6)"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(392, <EnemyModel>{
+        new EnemyBase(395, <EnemyModel>{
             "internalName": "ChestD6",
-            "displayName": new GameText("Legendary_Chest"),
+            "displayName": "Legendary Chest",
             "details": {
                 "internalName": "ChestD6",
                 "name": new GameText("Legendary_Chest"),
@@ -29880,15 +29976,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Legendary_Chest")
+                "displayName": "Legendary Chest"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(393, <EnemyModel>{
+        new EnemyBase(396, <EnemyModel>{
             "internalName": "ChestA7",
-            "displayName": new GameText("Bronze_Chest(W7)"),
+            "displayName": "Bronze Chest(W7)",
             "details": {
                 "internalName": "ChestA7",
                 "name": new GameText("Bronze_Chest(W7)"),
@@ -29918,9 +30014,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(394, <EnemyModel>{
+        new EnemyBase(397, <EnemyModel>{
             "internalName": "ChestB7",
-            "displayName": new GameText("Silver_Chest(W7)"),
+            "displayName": "Silver Chest(W7)",
             "details": {
                 "internalName": "ChestB7",
                 "name": new GameText("Silver_Chest(W7)"),
@@ -29950,9 +30046,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(395, <EnemyModel>{
+        new EnemyBase(398, <EnemyModel>{
             "internalName": "ChestC7",
-            "displayName": new GameText("Golden_Chest(W7)"),
+            "displayName": "Golden Chest(W7)",
             "details": {
                 "internalName": "ChestC7",
                 "name": new GameText("Golden_Chest(W7)"),
@@ -29982,9 +30078,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(396, <EnemyModel>{
+        new EnemyBase(399, <EnemyModel>{
             "internalName": "ChestD7",
-            "displayName": new GameText("Legendary_Chest"),
+            "displayName": "Legendary Chest",
             "details": {
                 "internalName": "ChestD7",
                 "name": new GameText("Legendary_Chest"),
@@ -30014,9 +30110,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(397, <EnemyModel>{
+        new EnemyBase(400, <EnemyModel>{
             "internalName": "ChestA8",
-            "displayName": new GameText("Bronze_Chest(W8)"),
+            "displayName": "Bronze Chest(W8)",
             "details": {
                 "internalName": "ChestA8",
                 "name": new GameText("Bronze_Chest(W8)"),
@@ -30046,9 +30142,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(398, <EnemyModel>{
+        new EnemyBase(401, <EnemyModel>{
             "internalName": "ChestB8",
-            "displayName": new GameText("Silver_Chest(W8)"),
+            "displayName": "Silver Chest(W8)",
             "details": {
                 "internalName": "ChestB8",
                 "name": new GameText("Silver_Chest(W8)"),
@@ -30078,9 +30174,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(399, <EnemyModel>{
+        new EnemyBase(402, <EnemyModel>{
             "internalName": "ChestC8",
-            "displayName": new GameText("Golden_Chest(W8)"),
+            "displayName": "Golden Chest(W8)",
             "details": {
                 "internalName": "ChestC8",
                 "name": new GameText("Golden_Chest(W8)"),
@@ -30110,9 +30206,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(400, <EnemyModel>{
+        new EnemyBase(403, <EnemyModel>{
             "internalName": "ChestD8",
-            "displayName": new GameText("Legendary_Chest"),
+            "displayName": "Legendary Chest",
             "details": {
                 "internalName": "ChestD8",
                 "name": new GameText("Legendary_Chest"),
@@ -30142,9 +30238,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(401, <EnemyModel>{
+        new EnemyBase(404, <EnemyModel>{
             "internalName": "mushPtutorial",
-            "displayName": new GameText("Error"),
+            "displayName": "Error",
             "details": {
                 "internalName": "mushPtutorial",
                 "name": new GameText("Error"),
@@ -30180,15 +30276,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Error")
+                "displayName": "Error"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(402, <EnemyModel>{
+        new EnemyBase(405, <EnemyModel>{
             "internalName": "demonPtutorial",
-            "displayName": new GameText("Error"),
+            "displayName": "Error",
             "details": {
                 "internalName": "demonPtutorial",
                 "name": new GameText("Error"),
@@ -30224,15 +30320,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Error")
+                "displayName": "Error"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(403, <EnemyModel>{
+        new EnemyBase(406, <EnemyModel>{
             "internalName": "AlienTreetutorial",
-            "displayName": new GameText("Error"),
+            "displayName": "Error",
             "details": {
                 "internalName": "AlienTreetutorial",
                 "name": new GameText("Error"),
@@ -30268,15 +30364,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Error")
+                "displayName": "Error"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(404, <EnemyModel>{
+        new EnemyBase(407, <EnemyModel>{
             "internalName": "Starlight",
-            "displayName": new GameText("Error"),
+            "displayName": "Error",
             "details": {
                 "internalName": "Starlight",
                 "name": new GameText("Error"),
@@ -30312,15 +30408,15 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Error")
+                "displayName": "Error"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(405, <EnemyModel>{
+        new EnemyBase(408, <EnemyModel>{
             "internalName": "behemoth",
-            "displayName": new GameText("Error"),
+            "displayName": "Error",
             "details": {
                 "internalName": "behemoth",
                 "name": new GameText("Error"),
@@ -30356,13 +30452,13 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     }
                 ],
-                "displayName": new GameText("Error")
+                "displayName": "Error"
             },
             "mapData": undefined,
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(406, <EnemyModel>{
+        new EnemyBase(409, <EnemyModel>{
             "internalName": "Nothing",
             "displayName": undefined,
             "details": {
@@ -30394,9 +30490,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(407, <EnemyModel>{
+        new EnemyBase(410, <EnemyModel>{
             "internalName": "Bravery_Monument",
-            "displayName": new GameText("Bravery"),
+            "displayName": "Bravery",
             "details": {
                 "internalName": "Bravery_Monument",
                 "name": new GameText("Bravery"),
@@ -30426,9 +30522,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(408, <EnemyModel>{
+        new EnemyBase(411, <EnemyModel>{
             "internalName": "Justice_Monument",
-            "displayName": new GameText("Justice"),
+            "displayName": "Justice",
             "details": {
                 "internalName": "Justice_Monument",
                 "name": new GameText("Justice"),
@@ -30458,9 +30554,9 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(409, <EnemyModel>{
+        new EnemyBase(412, <EnemyModel>{
             "internalName": "Wisdom_Monument",
-            "displayName": new GameText("Wisdom"),
+            "displayName": "Wisdom",
             "details": {
                 "internalName": "Wisdom_Monument",
                 "name": new GameText("Wisdom"),

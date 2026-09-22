@@ -76,12 +76,12 @@ for index in range(100):
     save.Breeding[3][8] += Breeding("GeneticsPerTrashPet", "0", 0, 0)
     steamachieve(59, 1)
     ActionBlock("GiveBreedEXP", "0", 0, 0)
-    I = 0
-    while I < len(save.Breeding[0]):
-        if F = I++ + 1 == len(save.Breeding[0]):
-            save.Breeding[0][F] = 0
+    F = 0
+    while F < len(save.Breeding[0]):
+        if f = F++ + 1 == len(save.Breeding[0]):
+            save.Breeding[0][f] = 0
         else:
-            save.Breeding[0][F] = save.Breeding[0][F + 1]
+            save.Breeding[0][f] = save.Breeding[0][f + 1]
 ```
 
 **Uses:** `ActionBlock`, `Breeding`, `steamachieve`  
@@ -120,7 +120,7 @@ for index in range(len(save.ChestOrder)): # walks save.ChestQuantity[0..len(save
 ### GiveAllEZaccessFR
 
 ```python
-if save.AchieveReg[34] == -1:
+if save.AchieveReg[34 = Platinum 200G] == -1:
     Engine.engine.gameAttributes.DummyNumber = 0
     d = len(g = keys(save.PlayerDATABASE))
     b = 0
@@ -133,7 +133,7 @@ if save.AchieveReg[34] == -1:
         for index in range(floor(min(save.OptionsListAccount[16], 3))):
             save.CurrenciesOwned.KeysAll[0] += save.DummyNumber
         save.OptionsListAccount[16] = 0
-if save.AchieveReg[118] == -1:
+if save.AchieveReg[118 = Skill Master] == -1:
     Engine.engine.gameAttributes.DummyNumber = 0
     d = len(g = keys(save.PlayerDATABASE))
     b = 0
@@ -146,7 +146,7 @@ if save.AchieveReg[118] == -1:
         for index2 in range(floor(min(save.OptionsListAccount[31], 3))):
             save.CurrenciesOwned.KeysAll[1] += save.DummyNumber
         save.OptionsListAccount[31] = 0
-if save.AchieveReg[173] == -1:
+if save.AchieveReg[173 = Top Cogs] == -1:
     Engine.engine.gameAttributes.DummyNumber = 0
     d = len(g = keys(save.PlayerDATABASE))
     b = 0
@@ -159,15 +159,15 @@ if save.AchieveReg[173] == -1:
         for index3 in range(floor(min(save.OptionsListAccount[80], 3))):
             save.CurrenciesOwned.KeysAll[0] += save.DummyNumber
         save.OptionsListAccount[80] = 0
-if save.AchieveReg[42] == -1 and save.OptionsListAccount[15] > 0:
+if save.AchieveReg[42 = Half a Mill-log] == -1 and save.OptionsListAccount[15] > 0:
     for index4 in range(floor(min(save.OptionsListAccount[15], 3))):
         save.CurrenciesOwned.ColosseumTickets += 1
     save.OptionsListAccount[15] = 0
-if save.AchieveReg[102] == -1 and save.OptionsListAccount[35] > 0:
+if save.AchieveReg[102 = Super Cereal] == -1 and save.OptionsListAccount[35] > 0:
     for index5 in range(floor(min(save.OptionsListAccount[35], 3))):
         save.CurrenciesOwned.ColosseumTickets += 1
     save.OptionsListAccount[35] = 0
-if save.AchieveReg[183] == -1 and save.OptionsListAccount[56] > 0:
+if save.AchieveReg[183 = Cool Score!] == -1 and save.OptionsListAccount[56] > 0:
     for index6 in range(floor(min(save.OptionsListAccount[56], 3))):
         save.CurrenciesOwned.ColosseumTickets += 1
     save.OptionsListAccount[56] = 0
@@ -284,7 +284,7 @@ for index in range(len(save.GetPlayersUsernames)):
                         for index4 in range(10):
                             DropSomething(
                                 "PremiumGem", 30, 0, index4, 10, H[y].ActorEvents_20._PlayerNode, 0,
-                                (J[S].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
+                                (J[v].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
                             )
                     elif index3 == 1:
                         DropSomething(
@@ -563,15 +563,15 @@ save.Exp0[floor(save.DummyNumber5)] = save.DummyNumber4
 ```python
 if RiftStuff("RiftCompleted", 0) == 0 and i == RiftStuff("Task", 0):
     if "add" == t:
-        save.Rift[1] += s
+        save.Rift[1 = Rift task progress] += s
     elif "total" == t:
-        if s > save.Rift[1]:
-            save.Rift[1] = s
+        if s > save.Rift[1 = Rift task progress]:
+            save.Rift[1 = Rift task progress] = s
     elif "reset" == t:
-        save.Rift[1] = 0
+        save.Rift[1 = Rift task progress] = 0
     elif not ("name" != t or save.UserInfo[0] in str(save.Rift[2]).split(",")):
         save.Rift[2] += (save.UserInfo[0] + ",")
-        save.Rift[1] += 1
+        save.Rift[1 = Rift task progress] += 1
 ```
 
 **Uses:** `RiftStuff`, `split`  

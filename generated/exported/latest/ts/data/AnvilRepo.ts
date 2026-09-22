@@ -1,5 +1,4 @@
 import { AnvilProduceModel } from '../model/anvilProduceModel';
-import { GameText } from '../model/gameText';
 
 export class AnvilProduceBase { constructor(public index: number, public data: AnvilProduceModel) { } }
 
@@ -13,7 +12,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 1,
             "exp": 6,
             "slot": 1,
-            "displayName": new GameText("Thread")
+            "displayName": "Thread"
         }),
         new AnvilProduceBase(1, <AnvilProduceModel>{
             "item": "CraftMat5",
@@ -21,7 +20,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 5,
             "exp": 10,
             "slot": 2,
-            "displayName": new GameText("Trusty_Nails")
+            "displayName": "Trusty Nails"
         }),
         new AnvilProduceBase(2, <AnvilProduceModel>{
             "item": "CraftMat6",
@@ -29,7 +28,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 12,
             "exp": 16,
             "slot": 3,
-            "displayName": new GameText("Boring_Brick")
+            "displayName": "Boring Brick"
         }),
         new AnvilProduceBase(3, <AnvilProduceModel>{
             "item": "CraftMat7",
@@ -37,7 +36,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 17,
             "exp": 25,
             "slot": 4,
-            "displayName": new GameText("Chain_Link")
+            "displayName": "Chain Link"
         }),
         new AnvilProduceBase(4, <AnvilProduceModel>{
             "item": "CraftMat9",
@@ -45,7 +44,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 25,
             "exp": 35,
             "slot": 5,
-            "displayName": new GameText("Leather_Hide")
+            "displayName": "Leather Hide"
         }),
         new AnvilProduceBase(5, <AnvilProduceModel>{
             "item": "CraftMat8",
@@ -53,7 +52,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 30,
             "exp": 50,
             "slot": 6,
-            "displayName": new GameText("Pinion_Spur")
+            "displayName": "Pinion Spur"
         }),
         new AnvilProduceBase(6, <AnvilProduceModel>{
             "item": "CraftMat10",
@@ -61,7 +60,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 35,
             "exp": 65,
             "slot": 7,
-            "displayName": new GameText("Lugi_Bracket")
+            "displayName": "Lugi Bracket"
         }),
         new AnvilProduceBase(7, <AnvilProduceModel>{
             "item": "CraftMat11",
@@ -69,7 +68,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 43,
             "exp": 75,
             "slot": 8,
-            "displayName": new GameText("Purple_Screw")
+            "displayName": "Purple Screw"
         }),
         new AnvilProduceBase(8, <AnvilProduceModel>{
             "item": "CraftMat12",
@@ -77,7 +76,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 50,
             "exp": 90,
             "slot": 9,
-            "displayName": new GameText("Thingymabob")
+            "displayName": "Thingymabob"
         }),
         new AnvilProduceBase(9, <AnvilProduceModel>{
             "item": "CraftMat13",
@@ -85,7 +84,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 60,
             "exp": 110,
             "slot": 10,
-            "displayName": new GameText("Tangled_Cords")
+            "displayName": "Tangled Cords"
         }),
         new AnvilProduceBase(10, <AnvilProduceModel>{
             "item": "CraftMat14",
@@ -93,7 +92,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 70,
             "exp": 140,
             "slot": 11,
-            "displayName": new GameText("PVC_Pipe")
+            "displayName": "PVC Pipe"
         }),
         new AnvilProduceBase(11, <AnvilProduceModel>{
             "item": "CraftMat15",
@@ -101,7 +100,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 999,
             "exp": 1000,
             "slot": 12,
-            "displayName": new GameText("Filler")
+            "displayName": "Filler"
         }),
         new AnvilProduceBase(12, <AnvilProduceModel>{
             "item": "CraftMat16",
@@ -109,7 +108,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 999,
             "exp": 1300,
             "slot": 13,
-            "displayName": new GameText("Filler")
+            "displayName": "Filler"
         }),
         new AnvilProduceBase(13, <AnvilProduceModel>{
             "item": "CraftMat17",
@@ -117,7 +116,7 @@ export const initAnvilRepo = () => {
             "levelRequirement": 999,
             "exp": 2000,
             "slot": 14,
-            "displayName": new GameText("Filler")
+            "displayName": "Filler"
         })    
 ]
 }

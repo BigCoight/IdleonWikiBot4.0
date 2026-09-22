@@ -9494,13 +9494,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Grasslands1", "quantity": -1, "kind": "Item"},
-      "startValue": 3,
-      "materialCostExponent": 5,
-      "startingCost": 10,
-      "coinCostExponent": 1.2,
-      "i10": 0,
+      "materialCostBase": 3,
+      "materialCostGrowth": 5,
+      "coinCostBase": 10,
+      "coinCostGrowth": 1.2,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Damage",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampA2": {
@@ -9519,13 +9519,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "OakTree", "quantity": -1, "kind": "Item"},
-      "startValue": 5,
-      "materialCostExponent": 6,
-      "startingCost": 15,
-      "coinCostExponent": 1.2,
-      "i10": 0,
+      "materialCostBase": 5,
+      "materialCostGrowth": 6,
+      "coinCostBase": 15,
+      "coinCostGrowth": 1.2,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base HP",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampA3": {
@@ -9544,13 +9544,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Copper", "quantity": -1, "kind": "Item"},
-      "startValue": 6,
-      "materialCostExponent": 6,
-      "startingCost": 30,
-      "coinCostExponent": 1.2,
-      "i10": 0,
+      "materialCostBase": 6,
+      "materialCostGrowth": 6,
+      "coinCostBase": 30,
+      "coinCostGrowth": 1.2,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base MP",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA4": {
@@ -9569,13 +9569,13 @@
       "scaling": {"func": "decay", "x1": 6, "x2": 40},
       "upgradeInterval": 4,
       "material": {"item": "CopperBar", "quantity": -1, "kind": "Item"},
-      "startValue": 5,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 5,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Total Damage",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampA5": {
@@ -9594,13 +9594,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "CraftMat1", "quantity": -1, "kind": "Item"},
-      "startValue": 5,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 5,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Accuracy",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampA6": {
@@ -9619,13 +9619,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Iron", "quantity": -1, "kind": "Item"},
-      "startValue": 5,
-      "materialCostExponent": 7,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 5,
+      "materialCostGrowth": 7,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Defence",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampA7": {
@@ -9644,13 +9644,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 4,
       "material": {"item": "Grasslands3", "quantity": -1, "kind": "Item"},
-      "startValue": 10,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 10,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Damage",
-      "i12": 6
+      "materialTextOffset": 6
     }
   },
   "StampA8": {
@@ -9669,13 +9669,13 @@
       "scaling": {"func": "decay", "x1": 8, "x2": 40},
       "upgradeInterval": 3,
       "material": {"item": "CraftMat5", "quantity": -1, "kind": "Item"},
-      "startValue": 20,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 20,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Critical Damage",
-      "i12": 6
+      "materialTextOffset": 6
     }
   },
   "StampA9": {
@@ -9694,13 +9694,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "BirchTree", "quantity": -1, "kind": "Item"},
-      "startValue": 20,
-      "materialCostExponent": 7,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 20,
+      "materialCostGrowth": 7,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} STR",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampA10": {
@@ -9719,13 +9719,13 @@
       "scaling": {"func": "decay", "x1": 10, "x2": 40},
       "upgradeInterval": 4,
       "material": {"item": "Leaf1", "quantity": -1, "kind": "Item"},
-      "startValue": 15,
-      "materialCostExponent": 4,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 15,
+      "materialCostGrowth": 4,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Total Damage",
-      "i12": 5
+      "materialTextOffset": 5
     }
   },
   "StampA11": {
@@ -9744,13 +9744,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "EquipmentToolsHatchet3", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 4,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 1,
+      "materialCostGrowth": 4,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} AGI",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA12": {
@@ -9769,13 +9769,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 4,
       "material": {"item": "Jungle2", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base HP",
-      "i12": 6
+      "materialTextOffset": 6
     }
   },
   "StampA13": {
@@ -9794,13 +9794,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "IronBar", "quantity": -1, "kind": "Item"},
-      "startValue": 20,
-      "materialCostExponent": 5,
-      "startingCost": 50,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 20,
+      "materialCostGrowth": 5,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{} WIS",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampA14": {
@@ -9819,13 +9819,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "Forest1", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 75,
-      "coinCostExponent": 1.32,
-      "i10": 0,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 75,
+      "coinCostGrowth": 1.32,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base MP",
-      "i12": 2
+      "materialTextOffset": 2
     }
   },
   "StampA15": {
@@ -9844,13 +9844,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "EquipmentShirts12", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 2,
-      "startingCost": 300,
-      "coinCostExponent": 1.38,
-      "i10": 0,
+      "materialCostBase": 1,
+      "materialCostGrowth": 2,
+      "coinCostBase": 300,
+      "coinCostGrowth": 1.38,
+      "overlevelSkill": 0,
       "upgradeText": "{} LUK",
-      "i12": 6
+      "materialTextOffset": 6
     }
   },
   "StampA16": {
@@ -9869,13 +9869,13 @@
       "scaling": {"func": "add", "x1": 3, "x2": 0},
       "upgradeInterval": 4,
       "material": {"item": "Fish1", "quantity": -1, "kind": "Item"},
-      "startValue": 75,
-      "materialCostExponent": 7,
-      "startingCost": 2000,
-      "coinCostExponent": 1.33,
-      "i10": 0,
+      "materialCostBase": 75,
+      "materialCostGrowth": 7,
+      "coinCostBase": 2000,
+      "coinCostGrowth": 1.33,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA17": {
@@ -9894,13 +9894,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Bug3", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 10,
-      "startingCost": 5000,
-      "coinCostExponent": 1.36,
-      "i10": 0,
+      "materialCostBase": 100,
+      "materialCostGrowth": 10,
+      "coinCostBase": 5000,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Accuracy",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA18": {
@@ -9919,13 +9919,13 @@
       "scaling": {"func": "decay", "x1": 5, "x2": 50},
       "upgradeInterval": 5,
       "material": {"item": "DesertB1", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 2500,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 2500,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Move Speed",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA19": {
@@ -9944,13 +9944,13 @@
       "scaling": {"func": "decay", "x1": 16, "x2": 40},
       "upgradeInterval": 6,
       "material": {"item": "TestObj7", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 2,
-      "startingCost": 3000,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 1,
+      "materialCostGrowth": 2,
+      "coinCostBase": 3000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Total Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA20": {
@@ -9969,13 +9969,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "Dementia", "quantity": -1, "kind": "Item"},
-      "startValue": 10,
-      "materialCostExponent": 7,
-      "startingCost": 10000,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 10,
+      "materialCostGrowth": 7,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} STR",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA21": {
@@ -9994,13 +9994,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 7,
       "material": {"item": "PlatBar", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 2200,
-      "coinCostExponent": 1.305,
-      "i10": 0,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 2200,
+      "coinCostGrowth": 1.305,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Defence",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA22": {
@@ -10019,13 +10019,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "Soul3", "quantity": -1, "kind": "Item"},
-      "startValue": 30,
-      "materialCostExponent": 7,
-      "startingCost": 10000,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 30,
+      "materialCostGrowth": 7,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} STR",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA23": {
@@ -10044,13 +10044,13 @@
       "scaling": {"func": "decay", "x1": 20, "x2": 60},
       "upgradeInterval": 10,
       "material": {"item": "Quest17", "quantity": -1, "kind": "Item"},
-      "startValue": 3,
-      "materialCostExponent": 5,
-      "startingCost": 10000,
-      "coinCostExponent": 1.34,
-      "i10": 0,
+      "materialCostBase": 3,
+      "materialCostGrowth": 5,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.34,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Boss Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA24": {
@@ -10069,13 +10069,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "GoldBar", "quantity": -1, "kind": "Item"},
-      "startValue": 50,
-      "materialCostExponent": 7,
-      "startingCost": 1550,
-      "coinCostExponent": 1.36,
-      "i10": 0,
+      "materialCostBase": 50,
+      "materialCostGrowth": 7,
+      "coinCostBase": 1550,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base WIS",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA25": {
@@ -10094,13 +10094,13 @@
       "scaling": {"func": "add", "x1": 6, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Critter7", "quantity": -1, "kind": "Item"},
-      "startValue": 75,
-      "materialCostExponent": 7,
-      "startingCost": 15000,
-      "coinCostExponent": 1.33,
-      "i10": 0,
+      "materialCostBase": 75,
+      "materialCostGrowth": 7,
+      "coinCostBase": 15000,
+      "coinCostGrowth": 1.33,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA26": {
@@ -10119,13 +10119,13 @@
       "scaling": {"func": "decay", "x1": 20, "x2": 60},
       "upgradeInterval": 10,
       "material": {"item": "Bug4", "quantity": -1, "kind": "Item"},
-      "startValue": 150,
-      "materialCostExponent": 5,
-      "startingCost": 10000,
-      "coinCostExponent": 1.32,
-      "i10": 0,
+      "materialCostBase": 150,
+      "materialCostGrowth": 5,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.32,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Total Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA27": {
@@ -10144,13 +10144,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 4,
       "material": {"item": "Fish3", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 7,
-      "startingCost": 25000,
-      "coinCostExponent": 1.39,
-      "i10": 0,
+      "materialCostBase": 100,
+      "materialCostGrowth": 7,
+      "coinCostBase": 25000,
+      "coinCostGrowth": 1.39,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base LUK",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA28": {
@@ -10169,13 +10169,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "StoneZ1", "quantity": -1, "kind": "Item"},
-      "startValue": 2,
-      "materialCostExponent": 2,
-      "startingCost": 2000,
-      "coinCostExponent": 1.36,
-      "i10": 0,
+      "materialCostBase": 2,
+      "materialCostGrowth": 2,
+      "coinCostBase": 2000,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 0,
       "upgradeText": "{} All Stats",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA29": {
@@ -10194,13 +10194,13 @@
       "scaling": {"func": "add", "x1": 8, "x2": 0},
       "upgradeInterval": 6,
       "material": {"item": "CraftMat12", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 6,
-      "startingCost": 2000000,
-      "coinCostExponent": 1.43,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 6,
+      "coinCostBase": 2000000,
+      "coinCostGrowth": 1.43,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA30": {
@@ -10219,13 +10219,13 @@
       "scaling": {"func": "decay", "x1": 20, "x2": 60},
       "upgradeInterval": 10,
       "material": {"item": "CraftMat14", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 6,
-      "startingCost": 3000000,
-      "coinCostExponent": 1.47,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 6,
+      "coinCostBase": 3000000,
+      "coinCostGrowth": 1.47,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Total Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA31": {
@@ -10244,13 +10244,13 @@
       "scaling": {"func": "add", "x1": 3, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "CraftMat13", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 6,
-      "startingCost": 1500000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1500000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Accuracy",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA32": {
@@ -10269,13 +10269,13 @@
       "scaling": {"func": "add", "x1": 10, "x2": 0},
       "upgradeInterval": 15,
       "material": {"item": "CraftMat11", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 6,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base HP",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA33": {
@@ -10294,13 +10294,13 @@
       "scaling": {"func": "add", "x1": 4, "x2": 0},
       "upgradeInterval": 7,
       "material": {"item": "Tree9", "quantity": -1, "kind": "Item"},
-      "startValue": 1000,
-      "materialCostExponent": 10,
-      "startingCost": 100000000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 1000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 100000000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base STR",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA34": {
@@ -10319,13 +10319,13 @@
       "scaling": {"func": "add", "x1": 4, "x2": 0},
       "upgradeInterval": 7,
       "material": {"item": "Bug9", "quantity": -1, "kind": "Item"},
-      "startValue": 1000,
-      "materialCostExponent": 10,
-      "startingCost": 100000000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 1000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 100000000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base AGI",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA35": {
@@ -10344,13 +10344,13 @@
       "scaling": {"func": "add", "x1": 4, "x2": 0},
       "upgradeInterval": 7,
       "material": {"item": "Soul6", "quantity": -1, "kind": "Item"},
-      "startValue": 150,
-      "materialCostExponent": 7,
-      "startingCost": 100000000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 150,
+      "materialCostGrowth": 7,
+      "coinCostBase": 100000000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base WIS",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA36": {
@@ -10369,13 +10369,13 @@
       "scaling": {"func": "add", "x1": 4, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "LavaA1", "quantity": -1, "kind": "Item"},
-      "startValue": 1000,
-      "materialCostExponent": 10,
-      "startingCost": 100000000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 1000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 100000000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base LUK",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA37": {
@@ -10394,13 +10394,13 @@
       "scaling": {"func": "decay", "x1": 25, "x2": 80},
       "upgradeInterval": 10,
       "material": {"item": "Dreadlo", "quantity": -1, "kind": "Item"},
-      "startValue": 1000,
-      "materialCostExponent": 10,
-      "startingCost": 200000000,
-      "coinCostExponent": 1.43,
-      "i10": 0,
+      "materialCostBase": 1000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 200000000,
+      "coinCostGrowth": 1.43,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Total Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA38": {
@@ -10419,13 +10419,13 @@
       "scaling": {"func": "decay", "x1": 20, "x2": 80},
       "upgradeInterval": 10,
       "material": {"item": "Fish8", "quantity": -1, "kind": "Item"},
-      "startValue": 250,
-      "materialCostExponent": 10,
-      "startingCost": 10000000,
-      "coinCostExponent": 1.43,
-      "i10": 0,
+      "materialCostBase": 250,
+      "materialCostGrowth": 10,
+      "coinCostBase": 10000000,
+      "coinCostGrowth": 1.43,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Drop Rate",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA39": {
@@ -10444,13 +10444,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "StoneZ2", "quantity": -1, "kind": "Item"},
-      "startValue": 5,
-      "materialCostExponent": 2,
-      "startingCost": 25000000,
-      "coinCostExponent": 1.36,
-      "i10": 0,
+      "materialCostBase": 5,
+      "materialCostGrowth": 2,
+      "coinCostBase": 25000000,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 0,
       "upgradeText": "{} All Stats",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA40": {
@@ -10469,13 +10469,13 @@
       "scaling": {"func": "add", "x1": 12, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "SpiA2", "quantity": -1, "kind": "Item"},
-      "startValue": 20000,
-      "materialCostExponent": 10,
-      "startingCost": 2500000000,
-      "coinCostExponent": 1.36,
-      "i10": 0,
+      "materialCostBase": 20000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 2500000000,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 0,
       "upgradeText": "{} Base Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA41": {
@@ -10494,13 +10494,13 @@
       "scaling": {"func": "decay", "x1": 35, "x2": 200},
       "upgradeInterval": 15,
       "material": {"item": "Tree12", "quantity": -1, "kind": "Item"},
-      "startValue": 25000,
-      "materialCostExponent": 10,
-      "startingCost": 66000000000,
-      "coinCostExponent": 1.36,
-      "i10": 0,
+      "materialCostBase": 25000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 66000000000,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Total Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA42": {
@@ -10519,13 +10519,13 @@
       "scaling": {"func": "decay", "x1": 5, "x2": 100},
       "upgradeInterval": 10,
       "material": {"item": "Bug13", "quantity": -1, "kind": "Item"},
-      "startValue": 40000,
-      "materialCostExponent": 10,
-      "startingCost": 2200000000000,
-      "coinCostExponent": 1.36,
-      "i10": 0,
+      "materialCostBase": 40000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 2200000000000,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 0,
       "upgradeText": "{}% All Stats",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA43": {
@@ -10544,13 +10544,13 @@
       "scaling": {"func": "decay", "x1": 50, "x2": 200},
       "upgradeInterval": 15,
       "material": {"item": "w7A3", "quantity": -1, "kind": "Item"},
-      "startValue": 50000,
-      "materialCostExponent": 7,
-      "startingCost": 660000000000000,
-      "coinCostExponent": 1.36,
-      "i10": 0,
+      "materialCostBase": 50000,
+      "materialCostGrowth": 7,
+      "coinCostBase": 660000000000000,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Total Damage",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampA44": {
@@ -10569,13 +10569,13 @@
       "scaling": {"func": "decay", "x1": 4, "x2": 200},
       "upgradeInterval": 15,
       "material": {"item": "w7A11", "quantity": -1, "kind": "Item"},
-      "startValue": 250000,
-      "materialCostExponent": 12,
-      "startingCost": 6.6e+16,
-      "coinCostExponent": 1.45,
-      "i10": 0,
+      "materialCostBase": 250000,
+      "materialCostGrowth": 12,
+      "coinCostBase": 6.6e+16,
+      "coinCostGrowth": 1.45,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Class EXP Multi",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB1": {
@@ -10594,13 +10594,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "OakTree", "quantity": -1, "kind": "Item"},
-      "startValue": 5,
-      "materialCostExponent": 4,
-      "startingCost": 10,
-      "coinCostExponent": 1.2,
-      "i10": 1,
+      "materialCostBase": 5,
+      "materialCostGrowth": 4,
+      "coinCostBase": 10,
+      "coinCostGrowth": 1.2,
+      "overlevelSkill": 1,
       "upgradeText": "{} Mining Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB2": {
@@ -10619,13 +10619,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "CraftMat1", "quantity": -1, "kind": "Item"},
-      "startValue": 10,
-      "materialCostExponent": 4,
-      "startingCost": 10,
-      "coinCostExponent": 1.2,
-      "i10": 3,
+      "materialCostBase": 10,
+      "materialCostGrowth": 4,
+      "coinCostBase": 10,
+      "coinCostGrowth": 1.2,
+      "overlevelSkill": 3,
       "upgradeText": "{} Choppin Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB3": {
@@ -10644,13 +10644,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Copper", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 2,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 2,
       "upgradeText": "{}% Anvil Production Spd",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB4": {
@@ -10669,13 +10669,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "JungleTree", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 1,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 1,
       "upgradeText": "{} Mining Carry Cap",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB5": {
@@ -10694,13 +10694,13 @@
       "scaling": {"func": "decay", "x1": 15, "x2": 40},
       "upgradeInterval": 5,
       "material": {"item": "EquipmentHats3", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 3,
-      "startingCost": 10000,
-      "coinCostExponent": 1.3,
-      "i10": 1,
+      "materialCostBase": 1,
+      "materialCostGrowth": 3,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 1,
       "upgradeText": "{}% Multi Ore Chance",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB6": {
@@ -10719,13 +10719,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "Jungle3", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 3,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 3,
       "upgradeText": "{} Choppin Carry Cap",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB7": {
@@ -10744,13 +10744,13 @@
       "scaling": {"func": "decay", "x1": 15, "x2": 40},
       "upgradeInterval": 5,
       "material": {"item": "EquipmentHats20", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 3,
-      "startingCost": 20000,
-      "coinCostExponent": 1.3,
-      "i10": 3,
+      "materialCostBase": 1,
+      "materialCostGrowth": 3,
+      "coinCostBase": 20000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 3,
       "upgradeText": "{}% Multi Log Chance",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB8": {
@@ -10769,13 +10769,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "MaxCapBagM2", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 2,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 2,
+      "materialCostBase": 1,
+      "materialCostGrowth": 2,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 2,
       "upgradeText": "{} Material Carry Cap",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB9": {
@@ -10794,13 +10794,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Forest2", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 80,
-      "coinCostExponent": 1.35,
-      "i10": 1,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 80,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 1,
       "upgradeText": "{}% Mining Exp",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB10": {
@@ -10819,13 +10819,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "EquipmentToolsHatchet1", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 2,
-      "startingCost": 35000,
-      "coinCostExponent": 1.4,
-      "i10": 1,
+      "materialCostBase": 1,
+      "materialCostGrowth": 2,
+      "coinCostBase": 35000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 1,
       "upgradeText": "{} Mining Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB11": {
@@ -10844,13 +10844,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Forest3", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 80,
-      "coinCostExponent": 1.35,
-      "i10": 3,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 80,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 3,
       "upgradeText": "{}% Choppin Exp",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB12": {
@@ -10869,13 +10869,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "EquipmentTools2", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 2,
-      "startingCost": 50000,
-      "coinCostExponent": 1.36,
-      "i10": 3,
+      "materialCostBase": 1,
+      "materialCostGrowth": 2,
+      "coinCostBase": 50000,
+      "coinCostGrowth": 1.36,
+      "overlevelSkill": 3,
       "upgradeText": "{} Choppin Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB13": {
@@ -10894,13 +10894,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 4,
       "material": {"item": "ForestTree", "quantity": -1, "kind": "Item"},
-      "startValue": 40,
-      "materialCostExponent": 6,
-      "startingCost": 800,
-      "coinCostExponent": 1.29,
-      "i10": -1,
+      "materialCostBase": 40,
+      "materialCostGrowth": 6,
+      "coinCostBase": 800,
+      "coinCostGrowth": 1.29,
+      "overlevelSkill": -1,
       "upgradeText": "{}% Alch Speed",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB14": {
@@ -10919,13 +10919,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Gold", "quantity": -1, "kind": "Item"},
-      "startValue": 40,
-      "materialCostExponent": 6,
-      "startingCost": 1250,
-      "coinCostExponent": 1.28,
-      "i10": 5,
+      "materialCostBase": 40,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1250,
+      "coinCostGrowth": 1.28,
+      "overlevelSkill": 5,
       "upgradeText": "{}% Alch Exp",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB15": {
@@ -10944,13 +10944,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "DesertA1", "quantity": -1, "kind": "Item"},
-      "startValue": 60,
-      "materialCostExponent": 6,
-      "startingCost": 1000,
-      "coinCostExponent": 1.3,
-      "i10": -1,
+      "materialCostBase": 60,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": -1,
       "upgradeText": "{}% Liquid Spd",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB16": {
@@ -10969,13 +10969,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "Fish4", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 4,
-      "startingCost": 2500,
-      "coinCostExponent": 1.3,
-      "i10": -1,
+      "materialCostBase": 25,
+      "materialCostGrowth": 4,
+      "coinCostBase": 2500,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": -1,
       "upgradeText": "{} Liquid Cap",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB17": {
@@ -10994,13 +10994,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Bug1", "quantity": -1, "kind": "Item"},
-      "startValue": 50,
-      "materialCostExponent": 6,
-      "startingCost": 1000,
-      "coinCostExponent": 1.32,
-      "i10": 4,
+      "materialCostBase": 50,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1000,
+      "coinCostGrowth": 1.32,
+      "overlevelSkill": 4,
       "upgradeText": "{} Fishing Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB18": {
@@ -11019,13 +11019,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "DesertA2", "quantity": -1, "kind": "Item"},
-      "startValue": 55,
-      "materialCostExponent": 9,
-      "startingCost": 1500,
-      "coinCostExponent": 1.33,
-      "i10": 4,
+      "materialCostBase": 55,
+      "materialCostGrowth": 9,
+      "coinCostBase": 1500,
+      "coinCostGrowth": 1.33,
+      "overlevelSkill": 4,
       "upgradeText": "{}% Fishing Exp",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB19": {
@@ -11044,13 +11044,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Fish1", "quantity": -1, "kind": "Item"},
-      "startValue": 50,
-      "materialCostExponent": 6,
-      "startingCost": 1000,
-      "coinCostExponent": 1.3,
-      "i10": 6,
+      "materialCostBase": 50,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 6,
       "upgradeText": "{} Catching Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB20": {
@@ -11069,13 +11069,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "DesertA3", "quantity": -1, "kind": "Item"},
-      "startValue": 40,
-      "materialCostExponent": 10,
-      "startingCost": 1500,
-      "coinCostExponent": 1.33,
-      "i10": 6,
+      "materialCostBase": 40,
+      "materialCostGrowth": 10,
+      "coinCostBase": 1500,
+      "coinCostGrowth": 1.33,
+      "overlevelSkill": 6,
       "upgradeText": "{}% Catching Exp",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB21": {
@@ -11094,13 +11094,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
       "material": {"item": "Bug2", "quantity": -1, "kind": "Item"},
-      "startValue": 35,
-      "materialCostExponent": 7,
-      "startingCost": 1000,
-      "coinCostExponent": 1.3,
-      "i10": 4,
+      "materialCostBase": 35,
+      "materialCostGrowth": 7,
+      "coinCostBase": 1000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 4,
       "upgradeText": "{}% Fish Carry Cap",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB22": {
@@ -11119,13 +11119,13 @@
       "scaling": {"func": "decay", "x1": 20, "x2": 40},
       "upgradeInterval": 5,
       "material": {"item": "Plat", "quantity": -1, "kind": "Item"},
-      "startValue": 30,
-      "materialCostExponent": 6,
-      "startingCost": 1500,
-      "coinCostExponent": 1.3,
-      "i10": 4,
+      "materialCostBase": 30,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1500,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 4,
       "upgradeText": "{}% Multifish Chance",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB23": {
@@ -11144,13 +11144,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
       "material": {"item": "Fish2", "quantity": -1, "kind": "Item"},
-      "startValue": 35,
-      "materialCostExponent": 7,
-      "startingCost": 1000,
-      "coinCostExponent": 1.3,
-      "i10": 6,
+      "materialCostBase": 35,
+      "materialCostGrowth": 7,
+      "coinCostBase": 1000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 6,
       "upgradeText": "{}% Bug Carry Cap",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB24": {
@@ -11169,13 +11169,13 @@
       "scaling": {"func": "decay", "x1": 20, "x2": 40},
       "upgradeInterval": 5,
       "material": {"item": "ToiletTree", "quantity": -1, "kind": "Item"},
-      "startValue": 45,
-      "materialCostExponent": 6,
-      "startingCost": 1500,
-      "coinCostExponent": 1.3,
-      "i10": 6,
+      "materialCostBase": 45,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1500,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 6,
       "upgradeText": "{}% Multibug Chance",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB25": {
@@ -11194,13 +11194,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "Critter2", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 5,
-      "startingCost": 7500,
-      "coinCostExponent": 1.3,
-      "i10": 7,
+      "materialCostBase": 100,
+      "materialCostGrowth": 5,
+      "coinCostBase": 7500,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 7,
       "upgradeText": "{} Trapping Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB26": {
@@ -11219,13 +11219,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Critter3", "quantity": -1, "kind": "Item"},
-      "startValue": 125,
-      "materialCostExponent": 6,
-      "startingCost": 10000,
-      "coinCostExponent": 1.3,
-      "i10": 7,
+      "materialCostBase": 125,
+      "materialCostGrowth": 6,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 7,
       "upgradeText": "{}% Shiny Chance",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB27": {
@@ -11244,13 +11244,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "Critter4", "quantity": -1, "kind": "Item"},
-      "startValue": 150,
-      "materialCostExponent": 6,
-      "startingCost": 12500,
-      "coinCostExponent": 1.3,
-      "i10": 7,
+      "materialCostBase": 150,
+      "materialCostGrowth": 6,
+      "coinCostBase": 12500,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 7,
       "upgradeText": "{}% Trapping Exp",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB28": {
@@ -11269,13 +11269,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "Critter5", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 7,
-      "startingCost": 15000,
-      "coinCostExponent": 1.3,
-      "i10": 7,
+      "materialCostBase": 200,
+      "materialCostGrowth": 7,
+      "coinCostBase": 15000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 7,
       "upgradeText": "{}% Shiny Chance",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB29": {
@@ -11294,13 +11294,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "SnowB1", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 5,
-      "startingCost": 10000,
-      "coinCostExponent": 1.3,
-      "i10": 8,
+      "materialCostBase": 100,
+      "materialCostGrowth": 5,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 8,
       "upgradeText": "{}% Building Spd",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB30": {
@@ -11319,13 +11319,13 @@
       "scaling": {"func": "decay", "x1": 4, "x2": 30},
       "upgradeInterval": 4,
       "material": {"item": "SnowA1", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 6,
-      "startingCost": 10000,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 100,
+      "materialCostGrowth": 6,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Sample Size",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB31": {
@@ -11344,13 +11344,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "DementiaBar", "quantity": -1, "kind": "Item"},
-      "startValue": 20,
-      "materialCostExponent": 5,
-      "startingCost": 15000,
-      "coinCostExponent": 1.3,
-      "i10": 8,
+      "materialCostBase": 20,
+      "materialCostGrowth": 5,
+      "coinCostBase": 15000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 8,
       "upgradeText": "{}% Construction Exp",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB32": {
@@ -11369,13 +11369,13 @@
       "scaling": {"func": "decay", "x1": 5, "x2": 30},
       "upgradeInterval": 4,
       "material": {"item": "Bug5", "quantity": -1, "kind": "Item"},
-      "startValue": 2500,
-      "materialCostExponent": 12,
-      "startingCost": 50000,
-      "coinCostExponent": 1.5,
-      "i10": 0,
+      "materialCostBase": 2500,
+      "materialCostGrowth": 12,
+      "coinCostBase": 50000,
+      "coinCostGrowth": 1.5,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Sample Size",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB33": {
@@ -11394,13 +11394,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "Soul1", "quantity": -1, "kind": "Item"},
-      "startValue": 45,
-      "materialCostExponent": 6,
-      "startingCost": 7500,
-      "coinCostExponent": 1.3,
-      "i10": 9,
+      "materialCostBase": 45,
+      "materialCostGrowth": 6,
+      "coinCostBase": 7500,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 9,
       "upgradeText": "{} Worship Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB34": {
@@ -11419,13 +11419,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "Refinery1", "quantity": -1, "kind": "Item"},
-      "startValue": 2,
-      "materialCostExponent": 5,
-      "startingCost": 15000,
-      "coinCostExponent": 1.3,
-      "i10": 9,
+      "materialCostBase": 2,
+      "materialCostGrowth": 5,
+      "coinCostBase": 15000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 9,
       "upgradeText": "{}% Charging Speed",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB35": {
@@ -11444,13 +11444,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "SnowB4", "quantity": -1, "kind": "Item"},
-      "startValue": 150,
-      "materialCostExponent": 6,
-      "startingCost": 10000,
-      "coinCostExponent": 1.3,
-      "i10": 9,
+      "materialCostBase": 150,
+      "materialCostGrowth": 6,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 9,
       "upgradeText": "{}% Max Charge",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB36": {
@@ -11469,13 +11469,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 6,
       "material": {"item": "Soul2", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 3,
-      "startingCost": 6000,
-      "coinCostExponent": 1.3,
-      "i10": 9,
+      "materialCostBase": 100,
+      "materialCostGrowth": 3,
+      "coinCostBase": 6000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 9,
       "upgradeText": "{} Starting TD Pts",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB37": {
@@ -11494,13 +11494,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 15,
       "material": {"item": "Fish5", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 5,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 5,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Meal Cooking Spd",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB38": {
@@ -11519,13 +11519,13 @@
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 15,
       "material": {"item": "GalaxyA1", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 5,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 5,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{}% New Recipe Spd",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB39": {
@@ -11544,13 +11544,13 @@
       "scaling": {"func": "add", "x1": 25, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "Fish6", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 5,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 5,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{} Cooking Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB40": {
@@ -11569,13 +11569,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "AlienTree", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 5,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 5,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Breeding EXP",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB41": {
@@ -11594,13 +11594,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 15,
       "material": {"item": "GalaxyA3", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 5,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 5,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{}% New Mob Chance",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB42": {
@@ -11619,13 +11619,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "GalaxyB1", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 5,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 5,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Lab EXP",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB43": {
@@ -11644,13 +11644,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "LavaA5", "quantity": -1, "kind": "Item"},
-      "startValue": 1000,
-      "materialCostExponent": 5,
-      "startingCost": 500000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 1000,
+      "materialCostGrowth": 5,
+      "coinCostBase": 500000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Sailing Speed",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB44": {
@@ -11669,13 +11669,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Tree10", "quantity": -1, "kind": "Item"},
-      "startValue": 500,
-      "materialCostExponent": 8,
-      "startingCost": 500000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 500,
+      "materialCostGrowth": 8,
+      "coinCostBase": 500000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Gaming EXP",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB45": {
@@ -11694,13 +11694,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
       "material": {"item": "LavaB3", "quantity": -1, "kind": "Item"},
-      "startValue": 1000,
-      "materialCostExponent": 10,
-      "startingCost": 500000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 1000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 500000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Divinity EXP",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB46": {
@@ -11719,13 +11719,13 @@
       "scaling": {"func": "add", "x1": 10, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "Bug10", "quantity": -1, "kind": "Item"},
-      "startValue": 500,
-      "materialCostExponent": 8,
-      "startingCost": 800000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 500,
+      "materialCostGrowth": 8,
+      "coinCostBase": 800000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{} All Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB47": {
@@ -11744,13 +11744,13 @@
       "scaling": {"func": "decay", "x1": 0.2, "x2": 20},
       "upgradeInterval": 2,
       "material": {"item": "Fish5", "quantity": -1, "kind": "Item"},
-      "startValue": 250,
-      "materialCostExponent": 10,
-      "startingCost": 800000000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 250,
+      "materialCostGrowth": 10,
+      "coinCostBase": 800000000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Fishing Eff Per Fishing Lv",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB48": {
@@ -11769,13 +11769,13 @@
       "scaling": {"func": "add", "x1": 5, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "Fish9", "quantity": -1, "kind": "Item"},
-      "startValue": 12000,
-      "materialCostExponent": 10,
-      "startingCost": 100000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 12000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 100000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Crop Evolution Chance",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB49": {
@@ -11794,13 +11794,13 @@
       "scaling": {"func": "decay", "x1": 50, "x2": 150},
       "upgradeInterval": 8,
       "material": {"item": "SpiA4", "quantity": -1, "kind": "Item"},
-      "startValue": 20000,
-      "materialCostExponent": 10,
-      "startingCost": 50000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 20000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 50000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Sneaking EXP gain",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB50": {
@@ -11819,13 +11819,13 @@
       "scaling": {"func": "add", "x1": 0.5, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "SpiA2b", "quantity": -1, "kind": "Item"},
-      "startValue": 15,
-      "materialCostExponent": 7,
-      "startingCost": 20000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 15,
+      "materialCostGrowth": 7,
+      "coinCostBase": 20000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Jade Coin gain",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB51": {
@@ -11844,13 +11844,13 @@
       "scaling": {"func": "decay", "x1": 50, "x2": 150},
       "upgradeInterval": 8,
       "material": {"item": "Soul7", "quantity": -1, "kind": "Item"},
-      "startValue": 8000,
-      "materialCostExponent": 10,
-      "startingCost": 50000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 8000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 50000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Summoning EXP gain",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB52": {
@@ -11869,13 +11869,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
       "material": {"item": "Bug12", "quantity": -1, "kind": "Item"},
-      "startValue": 15000,
-      "materialCostExponent": 10,
-      "startingCost": 60000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 15000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 60000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% White Essence Gain gain",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB53": {
@@ -11894,13 +11894,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
       "material": {"item": "Fish12", "quantity": -1, "kind": "Item"},
-      "startValue": 8000,
-      "materialCostExponent": 10,
-      "startingCost": 800000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 8000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 800000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% G Y and B Essence gain",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB54": {
@@ -11919,13 +11919,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
       "material": {"item": "Tree13", "quantity": -1, "kind": "Item"},
-      "startValue": 45000,
-      "materialCostExponent": 10,
-      "startingCost": 12000000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 45000,
+      "materialCostGrowth": 10,
+      "coinCostBase": 12000000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% P R and C Essence gain",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB55": {
@@ -11944,13 +11944,13 @@
       "scaling": {"func": "decay", "x1": 30, "x2": 150},
       "upgradeInterval": 8,
       "material": {"item": "Spelunking1", "quantity": -1, "kind": "Item"},
-      "startValue": 500,
-      "materialCostExponent": 10,
-      "startingCost": 1200000000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 500,
+      "materialCostGrowth": 10,
+      "coinCostBase": 1200000000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Amber Gain",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB56": {
@@ -11969,13 +11969,13 @@
       "scaling": {"func": "decay", "x1": 200, "x2": 220},
       "upgradeInterval": 8,
       "material": {"item": "Spelunking0", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 10,
-      "startingCost": 1200000000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 100,
+      "materialCostGrowth": 10,
+      "coinCostBase": 1200000000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Spelunking Efficiency",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampB57": {
@@ -11994,13 +11994,13 @@
       "scaling": {"func": "decay", "x1": 50, "x2": 150},
       "upgradeInterval": 8,
       "material": {"item": "Spelunking2", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 10,
-      "startingCost": 1200000000000000,
-      "coinCostExponent": 1.37,
-      "i10": 0,
+      "materialCostBase": 100,
+      "materialCostGrowth": 10,
+      "coinCostBase": 1200000000000000,
+      "coinCostGrowth": 1.37,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Spelunking EXP gain",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC1": {
@@ -12019,13 +12019,13 @@
       "scaling": {"func": "decay", "x1": 70, "x2": 50},
       "upgradeInterval": 10,
       "material": {"item": "Jungle1", "quantity": -1, "kind": "Item"},
-      "startValue": 30,
-      "materialCostExponent": 6,
-      "startingCost": 500,
-      "coinCostExponent": 1.32,
-      "i10": 0,
+      "materialCostBase": 30,
+      "materialCostGrowth": 6,
+      "coinCostBase": 500,
+      "coinCostGrowth": 1.32,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Quest EXP",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC2": {
@@ -12044,13 +12044,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 4,
       "material": {"item": "DesertA1b", "quantity": -1, "kind": "Item"},
-      "startValue": 1,
-      "materialCostExponent": 3,
-      "startingCost": 4000,
-      "coinCostExponent": 1.28,
-      "i10": 0,
+      "materialCostBase": 1,
+      "materialCostGrowth": 3,
+      "coinCostBase": 4000,
+      "coinCostGrowth": 1.28,
+      "overlevelSkill": 0,
       "upgradeText": "{}% All Carry Cap",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC3": {
@@ -12069,13 +12069,13 @@
       "scaling": {"func": "decay", "x1": 110, "x2": 50},
       "upgradeInterval": 10,
       "material": {"item": "CraftMat6", "quantity": -1, "kind": "Item"},
-      "startValue": 35,
-      "materialCostExponent": 8,
-      "startingCost": 800,
-      "coinCostExponent": 1.31,
-      "i10": 0,
+      "materialCostBase": 35,
+      "materialCostGrowth": 8,
+      "coinCostBase": 800,
+      "coinCostGrowth": 1.31,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Spawn Chance",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC4": {
@@ -12094,13 +12094,13 @@
       "scaling": {"func": "decay", "x1": 50, "x2": 100},
       "upgradeInterval": 10,
       "material": {"item": "Copper", "quantity": -1, "kind": "Item"},
-      "startValue": 30,
-      "materialCostExponent": 6,
-      "startingCost": 1500,
-      "coinCostExponent": 1.33,
-      "i10": 0,
+      "materialCostBase": 30,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1500,
+      "coinCostGrowth": 1.33,
+      "overlevelSkill": 0,
       "upgradeText": "{}% ball gain rate",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC5": {
@@ -12119,13 +12119,13 @@
       "scaling": {"func": "decay", "x1": 40, "x2": 100},
       "upgradeInterval": 10,
       "material": {"item": "Fish1", "quantity": -1, "kind": "Item"},
-      "startValue": 50,
-      "materialCostExponent": 6.5,
-      "startingCost": 1000,
-      "coinCostExponent": 1.33,
-      "i10": 0,
+      "materialCostBase": 50,
+      "materialCostGrowth": 6.5,
+      "coinCostBase": 1000,
+      "coinCostGrowth": 1.33,
+      "overlevelSkill": 0,
       "upgradeText": "{}% HP Food Effect",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC6": {
@@ -12144,13 +12144,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "FoodMining1", "quantity": -1, "kind": "Item"},
-      "startValue": 50,
-      "materialCostExponent": 8,
-      "startingCost": 1500,
-      "coinCostExponent": 1.305,
-      "i10": 0,
+      "materialCostBase": 50,
+      "materialCostGrowth": 8,
+      "coinCostBase": 1500,
+      "coinCostGrowth": 1.305,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Boost Food Effect",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC7": {
@@ -12169,13 +12169,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 4,
       "material": {"item": "FoodG4", "quantity": -1, "kind": "Item"},
-      "startValue": 2,
-      "materialCostExponent": 4,
-      "startingCost": 3000,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 2,
+      "materialCostGrowth": 4,
+      "coinCostBase": 3000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Gold Food Effect",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC8": {
@@ -12194,13 +12194,13 @@
       "scaling": {"func": "decay", "x1": 12, "x2": 30},
       "upgradeInterval": 5,
       "material": {"item": "OakTree", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 15,
-      "startingCost": 1000,
-      "coinCostExponent": 1.32,
-      "i10": 0,
+      "materialCostBase": 100,
+      "materialCostGrowth": 15,
+      "coinCostBase": 1000,
+      "coinCostGrowth": 1.32,
+      "overlevelSkill": 0,
       "upgradeText": "{}hr Max Claim Time",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC9": {
@@ -12219,13 +12219,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
       "material": {"item": "DesertB2", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 1200,
-      "coinCostExponent": 1.31,
-      "i10": 0,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1200,
+      "coinCostGrowth": 1.31,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Card Drop Rate",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC10": {
@@ -12244,13 +12244,13 @@
       "scaling": {"func": "decay", "x1": 120, "x2": 250},
       "upgradeInterval": 10,
       "material": {"item": "Godshard", "quantity": -1, "kind": "Item"},
-      "startValue": 250,
-      "materialCostExponent": 8,
-      "startingCost": 5000000000000,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 250,
+      "materialCostGrowth": 8,
+      "coinCostBase": 5000000000000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Forge Capacity",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC11": {
@@ -12269,13 +12269,13 @@
       "scaling": {"func": "decay", "x1": 35, "x2": 100},
       "upgradeInterval": 10,
       "material": {"item": "CraftMat3", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 10,
-      "startingCost": 30000,
-      "coinCostExponent": 1.5,
-      "i10": 0,
+      "materialCostBase": 100,
+      "materialCostGrowth": 10,
+      "coinCostBase": 30000,
+      "coinCostGrowth": 1.5,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Higher Shop QTY",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC12": {
@@ -12294,13 +12294,13 @@
       "scaling": {"func": "decay", "x1": 40, "x2": 150},
       "upgradeInterval": 12,
       "material": {"item": "SnowA4", "quantity": -1, "kind": "Item"},
-      "startValue": 2000,
-      "materialCostExponent": 6,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.32,
-      "i10": 0,
+      "materialCostBase": 2000,
+      "materialCostGrowth": 6,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.32,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Sigil Charge rate",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC13": {
@@ -12319,13 +12319,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "Grasslands2", "quantity": -1, "kind": "Item"},
-      "startValue": 50,
-      "materialCostExponent": 10,
-      "startingCost": 2000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 50,
+      "materialCostGrowth": 10,
+      "coinCostBase": 2000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{} Talent 1 Pts",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC14": {
@@ -12344,13 +12344,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "DesertB3", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 8,
-      "startingCost": 4000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 8,
+      "coinCostBase": 4000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{} Talent 2 Pts",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC15": {
@@ -12369,13 +12369,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "Leaf3", "quantity": -1, "kind": "Item"},
-      "startValue": 20,
-      "materialCostExponent": 4,
-      "startingCost": 40000,
-      "coinCostExponent": 1.35,
-      "i10": 0,
+      "materialCostBase": 20,
+      "materialCostGrowth": 4,
+      "coinCostBase": 40000,
+      "coinCostGrowth": 1.35,
+      "overlevelSkill": 0,
       "upgradeText": "{} Talent 3 Pts",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC16": {
@@ -12394,13 +12394,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "LavaA1b", "quantity": -1, "kind": "Item"},
-      "startValue": 2,
-      "materialCostExponent": 3,
-      "startingCost": 300000000,
-      "coinCostExponent": 1.4,
-      "i10": 0,
+      "materialCostBase": 2,
+      "materialCostGrowth": 3,
+      "coinCostBase": 300000000,
+      "coinCostGrowth": 1.4,
+      "overlevelSkill": 0,
       "upgradeText": "{} Talent 4 Pts",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC17": {
@@ -12419,13 +12419,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "Copper", "quantity": -1, "kind": "Item"},
-      "startValue": 25,
-      "materialCostExponent": 6,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 25,
+      "materialCostGrowth": 6,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} Talent 5 Pts",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC18": {
@@ -12444,13 +12444,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "Leaf2", "quantity": -1, "kind": "Item"},
-      "startValue": 20,
-      "materialCostExponent": 4,
-      "startingCost": 50,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 20,
+      "materialCostGrowth": 4,
+      "coinCostBase": 50,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{} Star Talent Pts",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC19": {
@@ -12469,13 +12469,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "Grasslands1", "quantity": -1, "kind": "Item"},
-      "startValue": 100,
-      "materialCostExponent": 3,
-      "startingCost": 10000,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 100,
+      "materialCostGrowth": 3,
+      "coinCostBase": 10000,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Base Overkill",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC20": {
@@ -12494,13 +12494,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
       "material": {"item": "SaharanFoal", "quantity": -1, "kind": "Item"},
-      "startValue": 125,
-      "materialCostExponent": 5,
-      "startingCost": 12500,
-      "coinCostExponent": 1.3,
-      "i10": 0,
+      "materialCostBase": 125,
+      "materialCostGrowth": 5,
+      "coinCostBase": 12500,
+      "coinCostGrowth": 1.3,
+      "overlevelSkill": 0,
       "upgradeText": "{}% Faster Books",
-      "i12": 3
+      "materialTextOffset": 3
     }
   },
   "StampC21": {
@@ -12519,13 +12519,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
       "material": {"item": "Bug7", "quantity": -1, "kind": "Item"},
-      "startValue": 200,
-      "materialCostExponent": 5,
-      "startingCost": 1000000,
-      "coinCostExponent": 1.6,
-      "i10": 0,
+      "materialCostBase": 200,
+      "materialCostGrowth": 5,
+      "coinCostBase": 1000000,
+      "coinCostGrowth": 1.6,
+      "overlevelSkill": 0,
       "upgradeText": "{}% more DNA",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC22": {
@@ -12544,13 +12544,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
       "material": {"item": "LavaA4", "quantity": -1, "kind": "Item"},
-      "startValue": 250,
-      "materialCostExponent": 5,
-      "startingCost": 25000000,
-      "coinCostExponent": 1.52,
-      "i10": 0,
+      "materialCostBase": 250,
+      "materialCostGrowth": 5,
+      "coinCostBase": 25000000,
+      "coinCostGrowth": 1.52,
+      "overlevelSkill": 0,
       "upgradeText": "{}% faster refinery",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC23": {
@@ -12569,13 +12569,13 @@
       "scaling": {"func": "decay", "x1": 20, "x2": 80},
       "upgradeInterval": 8,
       "material": {"item": "SpiA3", "quantity": -1, "kind": "Item"},
-      "startValue": 2500,
-      "materialCostExponent": 5,
-      "startingCost": 25000000,
-      "coinCostExponent": 1.52,
-      "i10": 0,
+      "materialCostBase": 2500,
+      "materialCostGrowth": 5,
+      "coinCostBase": 25000000,
+      "coinCostGrowth": 1.52,
+      "overlevelSkill": 0,
       "upgradeText": "{}% lower Atom upgrade costs",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC24": {
@@ -12594,13 +12594,13 @@
       "scaling": {"func": "decay", "x1": 100, "x2": 250},
       "upgradeInterval": 20,
       "material": {"item": "Ladle", "quantity": -1, "kind": "Item"},
-      "startValue": 10,
-      "materialCostExponent": 20,
-      "startingCost": 2000000000,
-      "coinCostExponent": 1.72,
-      "i10": 0,
+      "materialCostBase": 10,
+      "materialCostGrowth": 20,
+      "coinCostBase": 2000000000,
+      "coinCostGrowth": 1.72,
+      "overlevelSkill": 0,
       "upgradeText": "{}% more resources from caverns",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC25": {
@@ -12619,13 +12619,13 @@
       "scaling": {"func": "decay", "x1": 30, "x2": 160},
       "upgradeInterval": 15,
       "material": {"item": "EquipmentStatues29", "quantity": -1, "kind": "Item"},
-      "startValue": 30,
-      "materialCostExponent": 20,
-      "startingCost": 2000000000,
-      "coinCostExponent": 1.72,
-      "i10": 0,
+      "materialCostBase": 30,
+      "materialCostGrowth": 20,
+      "coinCostBase": 2000000000,
+      "coinCostGrowth": 1.72,
+      "overlevelSkill": 0,
       "upgradeText": "{}% faster Study Rate for Bolaia",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC26": {
@@ -12644,13 +12644,13 @@
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 1,
       "material": {"item": "w7A1", "quantity": -1, "kind": "Item"},
-      "startValue": 20000,
-      "materialCostExponent": 100,
-      "startingCost": 2e+18,
-      "coinCostExponent": 4.5,
-      "i10": 0,
+      "materialCostBase": 20000,
+      "materialCostGrowth": 100,
+      "coinCostBase": 2e+18,
+      "coinCostGrowth": 4.5,
+      "overlevelSkill": 0,
       "upgradeText": "{} daily Kattlekruk bubble LVs",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StampC27": {
@@ -12669,13 +12669,13 @@
       "scaling": {"func": "decay", "x1": 10, "x2": 150},
       "upgradeInterval": 15,
       "material": {"item": "w7A9", "quantity": -1, "kind": "Item"},
-      "startValue": 2500,
-      "materialCostExponent": 10,
-      "startingCost": 20000000000000,
-      "coinCostExponent": 1.72,
-      "i10": 0,
+      "materialCostBase": 2500,
+      "materialCostGrowth": 10,
+      "coinCostBase": 20000000000000,
+      "coinCostGrowth": 1.72,
+      "overlevelSkill": 0,
       "upgradeText": "{}% extra daily Reef Coral",
-      "i12": 0
+      "materialTextOffset": 0
     }
   },
   "StoneWe": {
@@ -37060,6 +37060,75 @@
     "skill": "",
     "skillPower": 0
   },
+  "EquipmentHats139": {
+    "internalName": "EquipmentHats139",
+    "displayName": "Sun Hat",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "craftCategory": null,
+    "levelReqToCraft": 5,
+    "levelReqToEquip": 1,
+    "itemClass": "All",
+    "weaponPower": 0,
+    "strength": 0,
+    "agility": 0,
+    "wisdom": 0,
+    "luck": 0,
+    "defence": 0,
+    "misc1": "1% Class Exp Multi",
+    "misc2": "",
+    "upgradeSlotsLeft": 5,
+    "skill": "",
+    "skillPower": 0
+  },
+  "EquipmentHats140": {
+    "internalName": "EquipmentHats140",
+    "displayName": "Legion Commander Bicorne",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "craftCategory": null,
+    "levelReqToCraft": 5,
+    "levelReqToEquip": 1,
+    "itemClass": "All",
+    "weaponPower": 0,
+    "strength": 1,
+    "agility": 1,
+    "wisdom": 1,
+    "luck": 0,
+    "defence": 0,
+    "misc1": "3% Marble Drop",
+    "misc2": "",
+    "upgradeSlotsLeft": 5,
+    "skill": "",
+    "skillPower": 0
+  },
+  "EquipmentHats141": {
+    "internalName": "EquipmentHats141",
+    "displayName": "Fudd Hat",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "craftCategory": null,
+    "levelReqToCraft": 5,
+    "levelReqToEquip": 1,
+    "itemClass": "All",
+    "weaponPower": 0,
+    "strength": 0,
+    "agility": 0,
+    "wisdom": 0,
+    "luck": 1,
+    "defence": 0,
+    "misc1": "1% Damage Multi",
+    "misc2": "",
+    "upgradeSlotsLeft": 5,
+    "skill": "",
+    "skillPower": 0
+  },
   "EquipmentHats136": {
     "internalName": "EquipmentHats136",
     "displayName": "Bronze Tournament Spike Hat",
@@ -37129,61 +37198,15 @@
     "skill": "",
     "skillPower": 0
   },
-  "EquipmentHats139": {
-    "internalName": "EquipmentHats139",
-    "displayName": "Sun Hat",
+  "EquipmentHats142": {
+    "internalName": "EquipmentHats142",
+    "displayName": "Bronze Tournament Wrapped Hat",
     "sellPrice": 1,
     "typeGen": "aHelmetMTX",
     "Type": "Premium Helmet",
     "kind": "Equip",
     "craftCategory": null,
-    "levelReqToCraft": 5,
-    "levelReqToEquip": 1,
-    "itemClass": "All",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 0,
-    "misc1": "1% Class Exp Multi",
-    "misc2": "",
-    "upgradeSlotsLeft": 5,
-    "skill": "",
-    "skillPower": 0
-  },
-  "EquipmentHats140": {
-    "internalName": "EquipmentHats140",
-    "displayName": "Legion Commander Bicorne",
-    "sellPrice": 1,
-    "typeGen": "aHelmetMTX",
-    "Type": "Premium Helmet",
-    "kind": "Equip",
-    "craftCategory": null,
-    "levelReqToCraft": 5,
-    "levelReqToEquip": 1,
-    "itemClass": "All",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "misc1": "3% Marble Drop",
-    "misc2": "",
-    "upgradeSlotsLeft": 5,
-    "skill": "",
-    "skillPower": 0
-  },
-  "EquipmentHats141": {
-    "internalName": "EquipmentHats141",
-    "displayName": "Fudd Hat",
-    "sellPrice": 1,
-    "typeGen": "aHelmetMTX",
-    "Type": "Premium Helmet",
-    "kind": "Equip",
-    "craftCategory": null,
-    "levelReqToCraft": 5,
+    "levelReqToCraft": 69420,
     "levelReqToEquip": 1,
     "itemClass": "All",
     "weaponPower": 0,
@@ -37192,7 +37215,53 @@
     "wisdom": 0,
     "luck": 1,
     "defence": 0,
-    "misc1": "1% Damage Multi",
+    "misc1": "",
+    "misc2": "",
+    "upgradeSlotsLeft": 5,
+    "skill": "",
+    "skillPower": 0
+  },
+  "EquipmentHats143": {
+    "internalName": "EquipmentHats143",
+    "displayName": "Silver Tournament Wrapped Hat",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "craftCategory": null,
+    "levelReqToCraft": 69420,
+    "levelReqToEquip": 1,
+    "itemClass": "All",
+    "weaponPower": 0,
+    "strength": 0,
+    "agility": 0,
+    "wisdom": 0,
+    "luck": 1,
+    "defence": 0,
+    "misc1": "",
+    "misc2": "",
+    "upgradeSlotsLeft": 5,
+    "skill": "",
+    "skillPower": 0
+  },
+  "EquipmentHats144": {
+    "internalName": "EquipmentHats144",
+    "displayName": "Gold Tournament Wrapped Hat",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "craftCategory": null,
+    "levelReqToCraft": 69420,
+    "levelReqToEquip": 1,
+    "itemClass": "All",
+    "weaponPower": 0,
+    "strength": 0,
+    "agility": 0,
+    "wisdom": 0,
+    "luck": 1,
+    "defence": 0,
+    "misc1": "",
     "misc2": "",
     "upgradeSlotsLeft": 5,
     "skill": "",
@@ -38160,7 +38229,7 @@
   },
   "CardsC13": {
     "internalName": "CardsC13",
-    "displayName": "FILLER",
+    "displayName": null,
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
@@ -38171,7 +38240,7 @@
   },
   "CardsC14": {
     "internalName": "CardsC14",
-    "displayName": "FILLER",
+    "displayName": null,
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
@@ -38182,7 +38251,7 @@
   },
   "CardsC15": {
     "internalName": "CardsC15",
-    "displayName": "FILLER",
+    "displayName": null,
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
@@ -38433,7 +38502,7 @@
   },
   "CardsD12": {
     "internalName": "CardsD12",
-    "displayName": "FILLER",
+    "displayName": null,
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
@@ -38444,7 +38513,7 @@
   },
   "CardsD13": {
     "internalName": "CardsD13",
-    "displayName": "FILLER",
+    "displayName": null,
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
@@ -38895,7 +38964,7 @@
   },
   "CardsF1": {
     "internalName": "CardsF1",
-    "displayName": "FILLER",
+    "displayName": null,
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
@@ -39886,7 +39955,7 @@
   },
   "CardsF51": {
     "internalName": "CardsF51",
-    "displayName": "FILLER",
+    "displayName": null,
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
@@ -41777,7 +41846,7 @@
   },
   "CardsY0": {
     "internalName": "CardsY0",
-    "displayName": "Ghost (Event) Card",
+    "displayName": "Ghost Card",
     "sellPrice": 1,
     "typeGen": "dCard",
     "Type": "Card",
@@ -41789,7 +41858,7 @@
       "tierRequirement": 2,
       "effect": "+{% Monster EXP While Active",
       "bonus": 3,
-      "displayName": "Ghost (Event) Card",
+      "displayName": "Ghost Card",
       "category": "Event",
       "order": 1
     },

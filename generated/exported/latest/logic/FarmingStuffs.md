@@ -363,10 +363,11 @@ round(
     + 8 * Summoning("EventShopOwned", 43, 0)
     + SushiStuff("RoG_BonusQTY", 33, 0)
     + 3 * Dreamstuff("CloudBonus", 66)
+    + JellyOperation("RoG_BonusQTY", 34, 0)
 )
 ```
 
-**Uses:** `Dreamstuff`, `Minehead`, `Summoning`, `SushiStuff`  
+**Uses:** `Dreamstuff`, `JellyOperation`, `Minehead`, `Summoning`, `SushiStuff`  
 
 ### FarmingEXP
 
@@ -942,9 +943,10 @@ max(
         * max(0, save.Lv0[16] - 300)
     )
     * (1 + SushiStuff("RoG_BonusQTY", 55, 0) / 100)
+    * (1 + Companions(109 = Gelatinous Cuboid))
 ```
 
-**Uses:** `ArcadeBonus`, `FarmingStuffs`, `GamingStatType`, `ResearchStuff`, `SushiStuff`  
+**Uses:** `ArcadeBonus`, `Companions`, `FarmingStuffs`, `GamingStatType`, `ResearchStuff`, `SushiStuff`  
 **Reads:** `Lv0`, `OptionsListAccount`  
 
 ### StickersPerRow

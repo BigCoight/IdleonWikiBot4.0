@@ -18,7 +18,8 @@
 
 ```python
 save.OptionsListAccount[71] = round(save.OptionsListAccount[71] + t)
-save.OptionsListAccount[72] = round(save.OptionsListAccount[72] + t)
+save.OptionsListAccount[72 = Dungeon credits] = round(save.OptionsListAccount[72 = Dungeon credits]
+  + t)
 ```
 
 **Reads:** `OptionsListAccount`  

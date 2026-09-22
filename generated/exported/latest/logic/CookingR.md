@@ -162,7 +162,7 @@ return max(0.001, 1 / max(1, 5 * Companions(162 = Wickerlight Spirit)))
   * pow(10, 22 * floor((Meals_entry + 1000) / 1111))
     * (1 / min(5, max(1, 1 + 10 * AchieveStatus(233 = Best Plate) / 100)))
     * max(0.001, pow(max(0.58, 0.8
-      - 0.22 * Dreamstuff("CloudBonus", 33)), min(save.OptionsListAccount[193], save.Dream[11])))
+      - 0.22 * Dreamstuff("CloudBonus", 33)), min(save.OptionsListAccount[193 = Bosses killed for Food Lust], save.Dream[11])))
       * (10 + (Meals_entry + pow(Meals_entry, 2)))
       * pow(1.2 + 0.05 * Meals_entry, Meals_entry)
       * pow(1 + 0.4 * floor((Meals_entry

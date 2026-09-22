@@ -13,7 +13,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.14,
             "maxLevel": 250,
             "bonusPerLevel": 2,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("}x_higher_bonuses_from_Zenith_Statues")
         }),
         new ZenithMarketBase(1, <ZenithMarketModel>{
@@ -22,7 +22,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 6,
             "maxLevel": 5,
             "bonusPerLevel": 1,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("Adds_a_new_bubble_for_Kattlekruk_to_boost!")
         }),
         new ZenithMarketBase(2, <ZenithMarketModel>{
@@ -31,7 +31,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.09,
             "maxLevel": 200,
             "bonusPerLevel": 1,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("}x_higher_bonuses_from_The_Lamp_in_Caverns")
         }),
         new ZenithMarketBase(3, <ZenithMarketModel>{
@@ -40,7 +40,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.17,
             "maxLevel": 100,
             "bonusPerLevel": 5,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("+{%_chance_for_a_Double_Zenith_Cluster_drop")
         }),
         new ZenithMarketBase(4, <ZenithMarketModel>{
@@ -49,7 +49,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.5,
             "maxLevel": 25,
             "bonusPerLevel": 2,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("+{_daily_LVs_for_all_Kattlekruk_bubbles")
         }),
         new ZenithMarketBase(5, <ZenithMarketModel>{
@@ -58,7 +58,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.7,
             "maxLevel": 25,
             "bonusPerLevel": 1,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("Super_Talents_get_+{_more_LVs")
         }),
         new ZenithMarketBase(6, <ZenithMarketModel>{
@@ -67,7 +67,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.25,
             "maxLevel": 50,
             "bonusPerLevel": 4,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("}x_Grand_Discovery_Chance_in_Spelunking")
         }),
         new ZenithMarketBase(7, <ZenithMarketModel>{
@@ -76,7 +76,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.15,
             "maxLevel": 100,
             "bonusPerLevel": 1,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("}x_Sneaking_Symbol_success_chance")
         }),
         new ZenithMarketBase(8, <ZenithMarketModel>{
@@ -85,7 +85,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.125,
             "maxLevel": 30,
             "bonusPerLevel": 1,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("+{%_EXP_Gain_for_the_Research_skill!")
         }),
         new ZenithMarketBase(9, <ZenithMarketModel>{
@@ -94,7 +94,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.115,
             "maxLevel": 100,
             "bonusPerLevel": 1,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("}x_Class_EXP_gain")
         }),
         new ZenithMarketBase(10, <ZenithMarketModel>{
@@ -103,7 +103,7 @@ export const initZenithMarketRepo = () => {
             "costExponent": 1.41,
             "maxLevel": 100,
             "bonusPerLevel": 1,
-            "x1": 1,
+            "filler": 1,
             "description": new GameText("}x_Resource_gains_for_Royal_Guardian")
         })    
 ]

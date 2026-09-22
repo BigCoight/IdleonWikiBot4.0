@@ -638,15 +638,16 @@ max(
             cache.DNSM.BoxRewards.CrystalSpawn
             + Shrine(6 = Crescent Shrine)
             + Companions(171 = Armadillo)
-            + CardBonus(14 = +{% Crystal Mob Spawn Chance)
+            + JellyOperation("RoG_BonusQTY", 8, 0)
         ) / 100
     )
     * (1 + Talent(1, 619 = CRYSTALS 4 DAYYS) / 100)
     * (1 + StampBonus("CrySpawn") / 100)
+    * (1 + CardBonus(14 = +{% Crystal Mob Spawn Chance) / 100)
 ) / 2000
 ```
 
-**Uses:** `CardBonus`, `Companions`, `Shrine`, `StampBonus`, `Summoning`, `Talent`  
+**Uses:** `CardBonus`, `Companions`, `JellyOperation`, `Shrine`, `StampBonus`, `Summoning`, `Talent`  
 **Reads:** `DNSM`  
 
 ### CrystalSpawnCAP

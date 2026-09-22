@@ -1161,7 +1161,7 @@
   },
   {
     "name": "Unique Sushi Created",
-    "keyQuantity": 63,
+    "keyQuantity": 64,
     "scaling": "linearToMax",
     "scalingId": 2,
     "totalValue": 800,
@@ -1208,5 +1208,15 @@
     "decimalDisplay": null,
     "description": "Resource Grade refers to the Royal Guardian resource system, where you increase each resource node's Grade by collecting all its resources.",
     "uiPosition": 108
+  },
+  {
+    "name": "Successful Jelly Operations",
+    "keyQuantity": 72,
+    "scaling": "linearToMax",
+    "scalingId": 2,
+    "totalValue": 800,
+    "decimalDisplay": null,
+    "description": "This is the number of obstructions you've defeated at the Jelly Operator research game in World 7!",
+    "uiPosition": 121
   }
 ]

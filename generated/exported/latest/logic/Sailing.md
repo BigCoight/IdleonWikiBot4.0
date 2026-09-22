@@ -320,6 +320,7 @@ max(
     * max(1, pow(1.5, Stuff2("PurpleChestSlugsOwned", 0, 0)))
     * (1 + SushiStuff("RoG_BonusQTY", 7, 0) / 100)
     * (1 + Summoning("WinBonus", 3, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 19, 0) / 100)
     * Sailing("DaveyJonesBonus", t, 0)
     * (1 + MainframeBonus(14) / 100)
     * (1 + Thingies("LoreEpiBon", 3, 0) / 100)
@@ -337,7 +338,7 @@ max(
 )
 ```
 
-**Uses:** `ArcadeBonus`, `Breeding`, `CaptBonusCalc`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetBribeBonus`, `Holes`, `MainframeBonus`, `Minehead`, `Ninja`, `RandomEvent`, `ResearchStuff`, `Sailing`, `Stuff2`, `Summoning`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `Breeding`, `CaptBonusCalc`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetBribeBonus`, `Holes`, `JellyOperation`, `MainframeBonus`, `Minehead`, `Ninja`, `RandomEvent`, `ResearchStuff`, `Sailing`, `Stuff2`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `Boats`, `DNSM`, `NONdummies`, `Spelunk`  
 
 ### BoatFrame
@@ -368,7 +369,7 @@ else:
 ### BoatSlotsUnlocked
 
 ```python
-round(1 + save.Sailing[2][1])
+round(1 + save.Sailing[2][1 = Highest boat slot unlocked])
 ```
 
 **Reads:** `Sailing`  
@@ -659,7 +660,7 @@ return cache.DNSM.SailzDN4
 ### CaptainSlotsUnlocked
 
 ```python
-round(1 + save.Sailing[2][0])
+round(1 + save.Sailing[2][0 = Highest captain slot unlocked])
 ```
 
 **Reads:** `Sailing`  

@@ -1,6 +1,6 @@
 # skillstats2
 
-16 rules, rewritten from the game bundle.
+23 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -14,6 +14,13 @@
 - [LaboratoryEXPmulti](#laboratoryexpmulti)
 - [LaboratoryEXPmulti_DispA](#laboratoryexpmulti_dispa)
 - [LaboratoryEXPmulti_DispB](#laboratoryexpmulti_dispb)
+- [TrappingEfficiency](#trappingefficiency)
+- [TrappingEXPmulti](#trappingexpmulti)
+- [TrappingMaxOre](#trappingmaxore)
+- [TrappingMinigame](#trappingminigame)
+- [TrappingMultiOre](#trappingmultiore)
+- [TrappingOreValue](#trappingorevalue)
+- [TrappingSpeed](#trappingspeed)
 - [WorshipChargeMax](#worshipchargemax)
 - [WorshipEfficiency](#worshipefficiency)
 - [WorshipEXPmulti](#worshipexpmulti)
@@ -350,6 +357,153 @@ if pow(
 
 **Uses:** `ArbitraryCode`, `SkillStats`  
 **Reads:** `MonsterDefinitionsGET`  
+
+### TrappingEfficiency
+
+```python
+cache.DNSM.SkillStatsDN = 0
+cache.DNSM.SkillageDN = 0
+return (
+    i = (
+        10
+        + (
+            pow(cache.DNSM.SkillStatsDN, 1.3)
+            + pow(TotalStats("AGI") + 1, 0.6)
+              * (1 + Talent(1, 367 = SKILL AMBIDEXTERITY) / 100)
+            + StampBonus("TrappingEff")
+            + SkillStats("AllBaseSkillEff")
+        )
+        * (1 + save.Lv0[7] / 100)
+        * (1 + cache.DNSM.CalcTalentMAP[43][6] / 100)
+        * SkillStats("AllEfficiencies")
+    )
+    * (
+        1
+        + (
+            cache.DNSM.AlchBubbles.TrapACTIVE + 10
+            * RiftStuff("RiftSkillBonus,6", 1)
+        ) / 100
+    )
+    * (
+        1
+        + Talent(1, 311 = INVASIVE SPECIES)
+        * (
+            AtomCollider("AtomBonuses", 1, 0)
+            + getLOG(save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED.Critter1)
+        ) / 100
+    )
+    * (
+        1
+        + (
+            Talent(1, 263 = ELUSIVE EFFICIENCY)
+            + CardBonus(57 = +{% Trapping Efficiency)
+            + cache.DNSM.StarSigns.TrapEff
+            + cache.DNSM.BoxRewards["16a"]
+            + TrappingStuffs("TrapMGbonus", 1)
+            + TrappingStuffs("TrapMGbonus", 6)
+        ) / 100
+    ),
+    cache.DNSM.TotStatSkMAP[e] = i,
+    cache.DNSM.TotStatSkMAP[e]
+)
+```
+
+**Uses:** `AtomCollider`, `CardBonus`, `RiftStuff`, `SkillStats`, `StampBonus`, `Talent`, `TotalStats`, `TrappingStuffs`, `getLOG`  
+**Reads:** `DNSM`, `DummyNumbersStatManager`, `Lv0`, `PixelHelperActor`  
+
+**Follows on to:** [AGI](TotalStats.md#agi), [AllBaseSkillEff](SkillStats.md#allbaseskilleff), [AllEfficiencies](SkillStats.md#allefficiencies)
+
+**Engine residue:** `engine-behavior`
+
+### TrappingEXPmulti
+
+```python
+cache.DNSM.SkillStatsDN = 0
+cache.DNSM.SkillageDN = 0
+return max(
+    0.1,
+    SkillStats("AllSkillxpMULTI")
+    * (
+        1
+        + (
+            Talent(1, 312 = SHROOM BAIT)
+            + StampBonus("TrappingExp")
+            + Talent(1, 265 = FOCUSED SOUL)
+            + CardBonus(58 = +{% Trapping EXP)
+            + Talent(1, 75 = HAPPY DUDE)
+            + cache.DNSM.BoxRewards["16b"]
+            + TrappingStuffs("TrapMGbonus", 0)
+            + TrappingStuffs("TrapMGbonus", 3)
+            + ArcadeBonus(14 = +{% Trapping EXP)
+            + 25 * RiftStuff("RiftSkillBonus,6", 0)
+            + Summoning("VotingBonusz", 30, 0)
+        ) / 100
+        + (
+            SkillStats("AllSkillxpz")
+            + cache.DNSM.CalcTalentMAP[42][6]
+        ) / 100
+    )
+)
+```
+
+**Uses:** `ArcadeBonus`, `CardBonus`, `RiftStuff`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`, `TrappingStuffs`  
+**Reads:** `DNSM`, `DummyNumbersStatManager`  
+
+**Follows on to:** [AllSkillxpMULTI](SkillStats.md#allskillxpmulti), [AllSkillxpz](SkillStats.md#allskillxpz)
+
+### TrappingMaxOre
+
+```python
+cache.DNSM.SkillStatsDN = 0
+cache.DNSM.SkillageDN = 0
+return 5
+```
+
+**Reads:** `DNSM`, `DummyNumbersStatManager`  
+
+### TrappingMinigame
+
+```python
+cache.DNSM.SkillStatsDN = 0
+cache.DNSM.SkillageDN = 0
+return 1 + (
+    cache.DNSM.StarSigns.Minigame
+    + prayersReal(10, 0)
+) / 100
+```
+
+**Uses:** `prayersReal`  
+**Reads:** `DNSM`, `DummyNumbersStatManager`  
+
+### TrappingMultiOre
+
+```python
+cache.DNSM.SkillStatsDN = 0
+cache.DNSM.SkillageDN = 0
+return 1
+```
+
+**Reads:** `DNSM`, `DummyNumbersStatManager`  
+
+### TrappingOreValue
+
+```python
+cache.DNSM.SkillStatsDN = 0
+cache.DNSM.SkillageDN = 0
+return 1
+```
+
+**Reads:** `DNSM`, `DummyNumbersStatManager`  
+
+### TrappingSpeed
+
+```python
+cache.DNSM.SkillStatsDN = 0
+cache.DNSM.SkillageDN = 0
+return 1
+```
+
+**Reads:** `DNSM`, `DummyNumbersStatManager`  
 
 ### WorshipChargeMax
 

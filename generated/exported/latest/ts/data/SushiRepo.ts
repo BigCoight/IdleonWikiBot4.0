@@ -361,7 +361,7 @@ export const initSushiRepo = () => {
         new SushiBase(39, <SushiModel>{
             "index": 39,
             "name": new GameText("Bubba_Grand_Salmon"),
-            "unlockDescription": new GameText("Bubba_now_produced_}x_more_Meat_Slice._Business_is_BOOMING!"),
+            "unlockDescription": new GameText("Bubba_now_produces_}x_more_Meat_Slices._Business_is_BOOMING!"),
             "unlockBonus": 100,
             "knowledgeCategory": 3,
             "knowledgeLabel": new GameText("}x_higher_Fuel_Capacity"),
@@ -534,9 +534,9 @@ export const initSushiRepo = () => {
             "name": new GameText("Golthulu_Roll"),
             "unlockDescription": new GameText("+{_Max_Build_LVs_for_all_Shrines_in_Construction"),
             "unlockBonus": 10,
-            "knowledgeCategory": undefined,
-            "knowledgeLabel": new GameText(""),
-            "knowledgeBase": 0
+            "knowledgeCategory": 5,
+            "knowledgeLabel": new GameText("+^%_chance_for_free_shaker_usage"),
+            "knowledgeBase": 0.05
         }),
         new SushiBase(59, <SushiModel>{
             "index": 59,
@@ -569,6 +569,15 @@ export const initSushiRepo = () => {
             "index": 62,
             "name": new GameText("Octolingo"),
             "unlockDescription": new GameText("+{%_drop_chance_for_Marble_for_your_Royal_Guardian"),
+            "unlockBonus": 10,
+            "knowledgeCategory": undefined,
+            "knowledgeLabel": new GameText(""),
+            "knowledgeBase": 0
+        }),
+        new SushiBase(63, <SushiModel>{
+            "index": 63,
+            "name": new GameText("Chromatic_Nigiri"),
+            "unlockDescription": new GameText("Organelle_cell_in_Jelly_Operator_boosts_adjacent_cell_SPD_by_+0.{x_more_than_before"),
             "unlockBonus": 10,
             "knowledgeCategory": undefined,
             "knowledgeLabel": new GameText(""),

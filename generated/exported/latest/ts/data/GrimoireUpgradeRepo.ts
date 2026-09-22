@@ -1,726 +1,726 @@
 import { GameText } from '../model/gameText';
-import { TieredUpgradeModel } from '../model/tieredUpgradeModel';
+import { GrimoireUpgradeModel } from '../model/grimoireUpgradeModel';
 
-export class TieredUpgradeBase { constructor(public index: number, public data: TieredUpgradeModel) { } }
+export class GrimoireUpgradeBase { constructor(public index: number, public data: GrimoireUpgradeModel) { } }
 
 
 
 export const initGrimoireUpgradeRepo = () => {
     return [    
-        new TieredUpgradeBase(0, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(0, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage"),
             "baseCost": 8,
             "costScaling": 1.1,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 0,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(1, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(1, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy"),
             "baseCost": 8,
             "costScaling": 1.04,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 1,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(2, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(2, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence"),
             "baseCost": 9,
             "costScaling": 1.1,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 5,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(3, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(3, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Health"),
             "baseCost": 10,
             "costScaling": 1.07,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 10,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_HP_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(4, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(4, <GrimoireUpgradeModel>{
             "name": new GameText("Ribbon_Shelf"),
             "baseCost": 1000,
             "costScaling": 1.3,
-            "x1": 0,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 25,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Unlocks_Ribbons_for_Meals,_found_at_Le_Menu_in_W4"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(5, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(5, <GrimoireUpgradeModel>{
             "name": new GameText("Ribbon_Winning"),
             "baseCost": 50,
             "costScaling": 1.6,
-            "x1": 0,
             "maxLevel": 50,
             "value": 1,
             "unlockRequirement": 26,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Get_+1_Daily_Ribbon,_+{%_chance_for_rare_quality"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(6, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(6, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage_II"),
             "baseCost": 25,
             "costScaling": 1.11,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 80,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(7, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(7, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_of_all_Trades"),
             "baseCost": 50,
             "costScaling": 1.18,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 125,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Accuracy,_Defence,_and_HP_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(8, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(8, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Destruction"),
             "baseCost": 70,
             "costScaling": 1.15,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 155,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(9, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(9, <GrimoireUpgradeModel>{
             "name": new GameText("Land_Rank_Database_Maxim"),
             "baseCost": 100,
             "costScaling": 10,
-            "x1": 0,
             "maxLevel": 10,
             "value": 1,
             "unlockRequirement": 190,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Max_LV_for_5th_column_Land_Rank_upgrades"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(10, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(10, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Crits"),
             "baseCost": 150,
             "costScaling": 1.25,
-            "x1": 0,
             "maxLevel": 40,
             "value": 1,
             "unlockRequirement": 220,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Crit_Chance_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(11, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(11, <GrimoireUpgradeModel>{
             "name": new GameText("Pure_Opals"),
             "baseCost": 1500,
             "costScaling": 1.8,
-            "x1": 1,
             "maxLevel": 25,
             "value": 1,
             "unlockRequirement": 255,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Opals_to_give_to_your_Villagers_in_World_5"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(12, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(12, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy_II"),
             "baseCost": 200,
             "costScaling": 1.06,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 290,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(13, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(13, <GrimoireUpgradeModel>{
             "name": new GameText("Knockout!_(#)"),
             "baseCost": 450,
             "costScaling": 1.45,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 330,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Wraith_DMG_per_KO!_Target:$"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(14, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(14, <GrimoireUpgradeModel>{
             "name": new GameText("Sacrifice_of_Harvest"),
             "baseCost": 300,
             "costScaling": 1.04,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 380,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_higher_Crop_Evo_chance"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(15, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(15, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence_II"),
             "baseCost": 500,
             "costScaling": 1.12,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 425,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(16, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(16, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage_III"),
             "baseCost": 750,
             "costScaling": 1.12,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 15,
             "unlockRequirement": 470,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(17, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(17, <GrimoireUpgradeModel>{
             "name": new GameText("Grey_Tome_Book"),
             "baseCost": 2000,
             "costScaling": 1.25,
-            "x1": 1,
             "maxLevel": 150,
             "value": 1,
             "unlockRequirement": 500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_higher_bonuses_from_the_Tome"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(18, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(18, <GrimoireUpgradeModel>{
             "name": new GameText("Femur_Hoarding"),
             "baseCost": 3500,
             "costScaling": 1.15,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 550,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Wraith_DMG_per_POW_10_Femurs_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(19, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(19, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Health_II"),
             "baseCost": 4000,
             "costScaling": 1.07,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 650,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_HP_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(20, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(20, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Strikeforce"),
             "baseCost": 5800,
             "costScaling": 1.15,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 770,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Crit_DMG_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(21, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(21, <GrimoireUpgradeModel>{
             "name": new GameText("Elimination!_(#)"),
             "baseCost": 6250,
             "costScaling": 1.45,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 900,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Wraith_DMG_per_elim!_Target:$"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(22, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(22, <GrimoireUpgradeModel>{
             "name": new GameText("Superior_Crop_Research"),
             "baseCost": 7500,
             "costScaling": 1.25,
-            "x1": 0,
             "maxLevel": 200,
             "value": 1,
             "unlockRequirement": 1050,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_higher_bonuses_from_the_Crop_Scientist"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(23, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(23, <GrimoireUpgradeModel>{
             "name": new GameText("Bones_o'_Plenty"),
             "baseCost": 8000,
             "costScaling": 1.2,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 1250,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Extra_Bones"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(24, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(24, <GrimoireUpgradeModel>{
             "name": new GameText("Skull_of_Major_Experience"),
             "baseCost": 8500,
             "costScaling": 1.03,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 8,
             "unlockRequirement": 1475,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Class_EXP_bonus_for_all_characters,_always!"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(25, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(25, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy_III"),
             "baseCost": 10500,
             "costScaling": 1.07,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 1700,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(26, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(26, <GrimoireUpgradeModel>{
             "name": new GameText("Supreme_Head_Chef_Status"),
             "baseCost": 11000,
             "costScaling": 1.4,
-            "x1": 1,
             "maxLevel": 20,
             "value": 1,
             "unlockRequirement": 1900,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Max_LV_for_all_Meals._Go_max_them!"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(27, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(27, <GrimoireUpgradeModel>{
             "name": new GameText("Ribcage_Hoarding"),
             "baseCost": 12000,
             "costScaling": 1.2,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 2150,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Wraith_DEF_per_POW_10_Ribcages_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(28, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(28, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Destruction_II"),
             "baseCost": 13900,
             "costScaling": 1.17,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 2300,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(29, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(29, <GrimoireUpgradeModel>{
             "name": new GameText("Villager_Extraciricular"),
             "baseCost": 15000,
             "costScaling": 1.15,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 2500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_Villager_EXP_gain_in_World_5"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(30, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(30, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence_III"),
             "baseCost": 14500,
             "costScaling": 1.11,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 2800,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(31, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(31, <GrimoireUpgradeModel>{
             "name": new GameText("Annihilation!_(#)"),
             "baseCost": 16500,
             "costScaling": 1.55,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 2900,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Wraith_DMG_per_stack!_Target:$"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(32, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(32, <GrimoireUpgradeModel>{
             "name": new GameText("Talents_for_Me,_not_for_Thee"),
             "baseCost": 18000,
             "costScaling": 1.1,
-            "x1": 2,
             "maxLevel": 200,
             "value": 1,
             "unlockRequirement": 3150,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Talent_PTS_for_the_Death_Bringer_class_only"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(33, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(33, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage_IV"),
             "baseCost": 19750,
             "costScaling": 1.13,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 50,
             "unlockRequirement": 3300,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(34, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(34, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Health_III"),
             "baseCost": 21500,
             "costScaling": 1.07,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 3500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_HP_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(35, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(35, <GrimoireUpgradeModel>{
             "name": new GameText("Skull_of_Major_Damage"),
             "baseCost": 23000,
             "costScaling": 1.04,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 3750,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_DMG_bonus_for_all_characters,_always!"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(36, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(36, <GrimoireUpgradeModel>{
             "name": new GameText("Writhing_Grimoire"),
             "baseCost": 27000,
             "costScaling": 1.2,
-            "x1": 1,
             "maxLevel": 50,
             "value": 1,
             "unlockRequirement": 4100,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_higher_bonuses_from_most_Grimoire_upgrades"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(37, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(37, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy_IV"),
             "baseCost": 34000,
             "costScaling": 1.08,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 4200,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(38, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(38, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_of_all_Trades_II"),
             "baseCost": 42000,
             "costScaling": 1.06,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 4500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Accuracy,_Defence,_and_HP_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(39, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(39, <GrimoireUpgradeModel>{
             "name": new GameText("Skull_of_Major_Talent"),
             "baseCost": 50000,
             "costScaling": 1.65,
-            "x1": 3,
             "maxLevel": 30,
             "value": 1,
             "unlockRequirement": 4600,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Talent_LVs_for_all_characters,_always!"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(40, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(40, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence_IV"),
             "baseCost": 57000,
             "costScaling": 1.13,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 4800,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(41, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(41, <GrimoireUpgradeModel>{
             "name": new GameText("Cranium_Hoarding"),
             "baseCost": 63000,
             "costScaling": 1.07,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 5000,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Wraith_Accuracy_per_POW_10_Craniums_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(42, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(42, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Health_IV"),
             "baseCost": 75000,
             "costScaling": 1.09,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 5200,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_HP_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(43, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(43, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Destruction_III"),
             "baseCost": 85000,
             "costScaling": 1.17,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 5400,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Wraith_form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(44, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(44, <GrimoireUpgradeModel>{
             "name": new GameText("Skull_of_Major_Droprate"),
             "baseCost": 100000,
             "costScaling": 1.08,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 5600,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Drop_Rate_bonus_for_all_characters,_always!"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(45, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(45, <GrimoireUpgradeModel>{
             "name": new GameText("Ok_fine,_Talents_for_Thee_too"),
             "baseCost": 120000,
             "costScaling": 1.15,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 5850,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Talent_PTS_for_all_other_Master_Classes"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(46, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(46, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Damage_V"),
             "baseCost": 150000,
             "costScaling": 1.15,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 80,
             "unlockRequirement": 6200,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(47, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(47, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Accuracy_V"),
             "baseCost": 200000,
             "costScaling": 1.1,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 8,
             "unlockRequirement": 6500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(48, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(48, <GrimoireUpgradeModel>{
             "name": new GameText("Bovinae_Hoarding"),
             "baseCost": 300000,
             "costScaling": 1.35,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 6800,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Extra_Bones_per_POW_10_Bovinae_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 2,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(49, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(49, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Defence_V"),
             "baseCost": 500000,
             "costScaling": 1.15,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 7100,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(50, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(50, <GrimoireUpgradeModel>{
             "name": new GameText("Wraith_Destruction_IV"),
             "baseCost": 600000,
             "costScaling": 1.18,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 8,
             "unlockRequirement": 7200,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Wraith_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(51, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(51, <GrimoireUpgradeModel>{
             "name": new GameText("Death_of_the_Atom_Price"),
             "baseCost": 750000,
             "costScaling": 1.15,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 7500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("All_Atoms_are_+{%_cheaper_to_upgrade"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 3,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(52, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(52, <GrimoireUpgradeModel>{
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,
-            "x1": 1,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 7600,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("These_pages_are_missing..."),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(53, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(53, <GrimoireUpgradeModel>{
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,
-            "x1": 1,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 7700,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("These_pages_are_missing..."),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         }),
-        new TieredUpgradeBase(54, <TieredUpgradeModel>{
+        new GrimoireUpgradeBase(54, <GrimoireUpgradeModel>{
             "name": new GameText("Ripped_Page"),
             "baseCost": 1999999999,
             "costScaling": 99999,
-            "x1": 1,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 7800,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("These_pages_are_missing..."),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
         })    
 ]
 }

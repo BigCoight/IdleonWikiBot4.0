@@ -1,0 +1,13 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+</div><div class="GenericChild">
+==New==
+{{patchnote/head|changed=Arcade Bonus}}
+{{patchnote/bold|Bonus 72|0}}
+{{patchnote|Effect| |+{% Jelly Bloodcells|1}}
+{{patchnote|Scaling| |approaches 5, half of it at level 100 (decay)|1}}
+{{patchnote|Type| |%|1}}
+{{patchnote|Lvl up text| |+{% Bloodcells|1}}
+|}
+
+</div></div>

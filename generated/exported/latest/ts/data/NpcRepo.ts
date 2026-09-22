@@ -228,7 +228,9 @@ export const initNpcRepo = () => {
                             "quantity": 13000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -258,7 +260,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -288,7 +292,9 @@ export const initNpcRepo = () => {
                             "quantity": 30000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -401,7 +407,9 @@ export const initNpcRepo = () => {
                             "quantity": 1337,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -762,7 +770,9 @@ export const initNpcRepo = () => {
                             "quantity": 25000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -798,7 +808,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -838,7 +850,9 @@ export const initNpcRepo = () => {
                             "quantity": 1200,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -873,7 +887,9 @@ export const initNpcRepo = () => {
                             "quantity": 5000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -966,7 +982,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -1044,7 +1062,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -1252,7 +1272,9 @@ export const initNpcRepo = () => {
                             "quantity": 100,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -1282,7 +1304,9 @@ export const initNpcRepo = () => {
                             "quantity": 200,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -1312,7 +1336,9 @@ export const initNpcRepo = () => {
                             "quantity": 500,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -1342,7 +1368,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -1961,7 +1989,9 @@ export const initNpcRepo = () => {
                             "quantity": 37,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 9,
@@ -1998,7 +2028,9 @@ export const initNpcRepo = () => {
                             "quantity": 20,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 13,
@@ -2041,7 +2073,9 @@ export const initNpcRepo = () => {
                             "quantity": 125,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 17,
@@ -2072,7 +2106,9 @@ export const initNpcRepo = () => {
                             "quantity": 50,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 20,
@@ -2107,7 +2143,9 @@ export const initNpcRepo = () => {
                             "quantity": 200,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 23,
@@ -2149,7 +2187,9 @@ export const initNpcRepo = () => {
                             "quantity": 200,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 25,
@@ -2197,7 +2237,9 @@ export const initNpcRepo = () => {
                             "quantity": 100,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 33,
@@ -2227,7 +2269,9 @@ export const initNpcRepo = () => {
                             "quantity": 1250,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 39,
@@ -2269,7 +2313,9 @@ export const initNpcRepo = () => {
                             "quantity": 2500,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 42,
@@ -2311,7 +2357,9 @@ export const initNpcRepo = () => {
                             "quantity": 4000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 47,
@@ -2346,7 +2394,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 52,
@@ -2388,7 +2438,9 @@ export const initNpcRepo = () => {
                             "quantity": 150,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -2611,7 +2663,9 @@ export const initNpcRepo = () => {
                             "quantity": 400,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 4,
@@ -2656,7 +2710,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -2696,7 +2752,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -3019,7 +3077,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 6,
@@ -3049,7 +3109,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 9,
@@ -3085,7 +3147,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 17,
@@ -3115,7 +3179,9 @@ export const initNpcRepo = () => {
                             "quantity": 250,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 24,
@@ -3145,7 +3211,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -3703,7 +3771,9 @@ export const initNpcRepo = () => {
                             "quantity": 750,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -3738,7 +3808,9 @@ export const initNpcRepo = () => {
                             "quantity": 600,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -3769,7 +3841,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 21,
@@ -3804,7 +3878,9 @@ export const initNpcRepo = () => {
                             "quantity": 25,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 24,
@@ -3849,7 +3925,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 27,
@@ -3894,7 +3972,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 30,
@@ -3942,7 +4022,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 33,
@@ -3977,7 +4059,9 @@ export const initNpcRepo = () => {
                             "quantity": 20,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 37,
@@ -4012,7 +4096,9 @@ export const initNpcRepo = () => {
                             "quantity": 3619100,
                             "kind": ComponentKindEnum.Talent
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 40,
@@ -4047,7 +4133,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 44,
@@ -4077,7 +4165,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 47,
@@ -4102,7 +4192,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -4295,7 +4387,9 @@ export const initNpcRepo = () => {
                             "quantity": 100,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -4330,7 +4424,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -4360,7 +4456,9 @@ export const initNpcRepo = () => {
                             "quantity": 150,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -4611,7 +4709,9 @@ export const initNpcRepo = () => {
                             "quantity": 150,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -4915,7 +5015,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 10,
@@ -4951,7 +5053,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 17,
@@ -4987,7 +5091,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 20,
@@ -5018,7 +5124,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -5221,7 +5329,9 @@ export const initNpcRepo = () => {
                             "quantity": 777,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 4,
@@ -5251,7 +5361,9 @@ export const initNpcRepo = () => {
                             "quantity": 1500,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -5286,7 +5398,9 @@ export const initNpcRepo = () => {
                             "quantity": 2500,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -5449,7 +5563,9 @@ export const initNpcRepo = () => {
                             "quantity": 5000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -5479,7 +5595,9 @@ export const initNpcRepo = () => {
                             "quantity": 5000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -5510,7 +5628,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -5756,7 +5876,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -5794,7 +5916,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -5829,7 +5953,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 15,
@@ -5855,7 +5981,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -6280,7 +6408,9 @@ export const initNpcRepo = () => {
                             "quantity": 3000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -6315,7 +6445,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 16,
@@ -6355,7 +6487,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 23,
@@ -6386,7 +6520,9 @@ export const initNpcRepo = () => {
                             "quantity": 4000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 26,
@@ -6417,7 +6553,9 @@ export const initNpcRepo = () => {
                             "quantity": 4000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 29,
@@ -6453,7 +6591,9 @@ export const initNpcRepo = () => {
                             "quantity": 4000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -6691,7 +6831,9 @@ export const initNpcRepo = () => {
                             "quantity": 6000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -6727,7 +6869,9 @@ export const initNpcRepo = () => {
                             "quantity": 5000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -6757,7 +6901,9 @@ export const initNpcRepo = () => {
                             "quantity": 1500,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -6799,7 +6945,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 14,
@@ -6829,7 +6977,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -7067,7 +7217,9 @@ export const initNpcRepo = () => {
                             "quantity": 30,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -7110,7 +7262,9 @@ export const initNpcRepo = () => {
                             "quantity": 7500,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -7147,7 +7301,9 @@ export const initNpcRepo = () => {
                             "quantity": 25000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 14,
@@ -7189,7 +7345,9 @@ export const initNpcRepo = () => {
                             "quantity": 5000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -7422,7 +7580,9 @@ export const initNpcRepo = () => {
                             "quantity": 6,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 14,
@@ -7452,7 +7612,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -7540,7 +7702,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -7633,7 +7797,9 @@ export const initNpcRepo = () => {
                             "quantity": 250000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -7846,7 +8012,9 @@ export const initNpcRepo = () => {
                             "quantity": 2500,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -7881,7 +8049,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -7926,7 +8096,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 13,
@@ -7962,7 +8134,9 @@ export const initNpcRepo = () => {
                             "quantity": 8,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -8100,7 +8274,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -8328,7 +8504,9 @@ export const initNpcRepo = () => {
                             "quantity": 2500,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -8358,7 +8536,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -8393,7 +8573,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -8433,7 +8615,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -8676,7 +8860,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 8,
@@ -8702,7 +8888,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -8875,7 +9063,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -8911,7 +9101,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -9129,7 +9321,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -9166,7 +9360,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -9196,7 +9392,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -9384,7 +9582,9 @@ export const initNpcRepo = () => {
                             "quantity": 2000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 4,
@@ -9420,7 +9620,9 @@ export const initNpcRepo = () => {
                             "quantity": 2000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -9456,7 +9658,9 @@ export const initNpcRepo = () => {
                             "quantity": 8000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -9492,7 +9696,9 @@ export const initNpcRepo = () => {
                             "quantity": 17500,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -9630,7 +9836,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -9928,7 +10136,9 @@ export const initNpcRepo = () => {
                             "quantity": 2500,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -9958,7 +10168,9 @@ export const initNpcRepo = () => {
                             "quantity": 20000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 14,
@@ -9989,7 +10201,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 19,
@@ -10014,7 +10228,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -10273,7 +10489,9 @@ export const initNpcRepo = () => {
                             "quantity": 80000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 9,
@@ -10315,7 +10533,9 @@ export const initNpcRepo = () => {
                             "quantity": 6000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 13,
@@ -10346,7 +10566,9 @@ export const initNpcRepo = () => {
                             "quantity": 120000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 17,
@@ -10382,7 +10604,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -10620,7 +10844,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -10652,7 +10878,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 13,
@@ -10692,7 +10920,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -11016,7 +11246,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -11058,7 +11290,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -11098,7 +11332,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 14,
@@ -11128,7 +11364,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 17,
@@ -11164,7 +11402,9 @@ export const initNpcRepo = () => {
                             "quantity": 25000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 24,
@@ -11201,7 +11441,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -11454,7 +11696,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -11494,7 +11738,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -11529,7 +11775,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -11564,7 +11812,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 14,
@@ -11609,7 +11859,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 17,
@@ -11639,7 +11891,9 @@ export const initNpcRepo = () => {
                             "quantity": 6,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -11778,7 +12032,9 @@ export const initNpcRepo = () => {
                             "quantity": 25,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -11808,7 +12064,9 @@ export const initNpcRepo = () => {
                             "quantity": 6,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -12113,7 +12371,9 @@ export const initNpcRepo = () => {
                             "quantity": 6,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -12143,7 +12403,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -12185,7 +12447,9 @@ export const initNpcRepo = () => {
                             "quantity": 20,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 16,
@@ -12221,7 +12485,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -12459,7 +12725,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -12495,7 +12763,9 @@ export const initNpcRepo = () => {
                             "quantity": 15,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -12531,7 +12801,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 15,
@@ -12567,7 +12839,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -12813,7 +13087,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -12858,7 +13134,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -12889,7 +13167,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 15,
@@ -12925,7 +13205,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -13098,7 +13380,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -13138,7 +13422,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -13812,7 +14098,9 @@ export const initNpcRepo = () => {
                             "quantity": 50000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 4,
@@ -13848,7 +14136,9 @@ export const initNpcRepo = () => {
                             "quantity": 3500,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 7,
@@ -13879,7 +14169,9 @@ export const initNpcRepo = () => {
                             "quantity": 70000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 12,
@@ -13914,7 +14206,9 @@ export const initNpcRepo = () => {
                             "quantity": 80000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 19,
@@ -13956,7 +14250,9 @@ export const initNpcRepo = () => {
                             "quantity": 40,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 22,
@@ -13982,7 +14278,9 @@ export const initNpcRepo = () => {
                             "quantity": 50000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 24,
@@ -14018,7 +14316,9 @@ export const initNpcRepo = () => {
                             "quantity": 90000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 27,
@@ -14048,7 +14348,9 @@ export const initNpcRepo = () => {
                             "quantity": 55000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 33,
@@ -14083,7 +14385,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 38,
@@ -14114,7 +14418,9 @@ export const initNpcRepo = () => {
                             "quantity": 100000,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 44,
@@ -14145,7 +14451,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 47,
@@ -14176,7 +14484,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 50,
@@ -14202,7 +14512,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 54,
@@ -14244,7 +14556,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 59,
@@ -14279,7 +14593,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -14393,7 +14709,9 @@ export const initNpcRepo = () => {
                             "quantity": 100,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -14793,7 +15111,9 @@ export const initNpcRepo = () => {
                             "quantity": 100,
                             "kind": ComponentKindEnum.Experience
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -14828,7 +15148,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -14859,7 +15181,9 @@ export const initNpcRepo = () => {
                             "quantity": 20000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 15,
@@ -14901,7 +15225,9 @@ export const initNpcRepo = () => {
                             "quantity": 50000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 19,
@@ -14949,7 +15275,9 @@ export const initNpcRepo = () => {
                             "quantity": 100000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 25,
@@ -14980,7 +15308,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 28,
@@ -15016,7 +15346,9 @@ export const initNpcRepo = () => {
                             "quantity": 8,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 31,
@@ -15042,7 +15374,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -15252,7 +15586,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -15295,7 +15631,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -15335,7 +15673,9 @@ export const initNpcRepo = () => {
                             "quantity": 20000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -15534,7 +15874,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -15569,7 +15911,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -15595,7 +15939,9 @@ export const initNpcRepo = () => {
                             "quantity": 6,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": []
@@ -15718,7 +16064,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -15861,7 +16209,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -15892,7 +16242,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": []
@@ -16045,7 +16397,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -16081,7 +16435,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": []
@@ -16183,7 +16539,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -16658,7 +17016,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 7,
@@ -16695,7 +17055,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 10,
@@ -16738,7 +17100,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 15,
@@ -16775,7 +17139,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 19,
@@ -16806,7 +17172,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 25,
@@ -16831,7 +17199,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 28,
@@ -16856,7 +17226,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 31,
@@ -16881,7 +17253,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 36,
@@ -16917,7 +17291,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 39,
@@ -16952,7 +17328,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -17246,7 +17624,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 5,
@@ -17277,7 +17657,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 9,
@@ -17309,7 +17691,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 12,
@@ -17340,7 +17724,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 15,
@@ -17370,7 +17756,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 18,
@@ -17402,7 +17790,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 21,
@@ -17433,7 +17823,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -17612,7 +18004,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 4,
@@ -17638,7 +18032,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -17664,7 +18060,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -17694,7 +18092,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -17909,7 +18309,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -17951,7 +18353,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -17993,7 +18397,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -18292,7 +18698,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 6,
@@ -18318,7 +18726,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 9,
@@ -18344,7 +18754,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 12,
@@ -18374,7 +18786,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 16,
@@ -18405,7 +18819,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 19,
@@ -18436,7 +18852,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 22,
@@ -18467,7 +18885,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -18621,7 +19041,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -18652,7 +19074,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -18957,7 +19381,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 6,
@@ -18992,7 +19418,9 @@ export const initNpcRepo = () => {
                             "quantity": 2000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 9,
@@ -19017,7 +19445,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 12,
@@ -19047,7 +19477,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 15,
@@ -19078,7 +19510,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 18,
@@ -19109,7 +19543,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 21,
@@ -19145,7 +19581,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -19313,7 +19751,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -19344,7 +19784,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -19387,7 +19829,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -19480,7 +19924,9 @@ export const initNpcRepo = () => {
                             "quantity": 1500000000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -19923,7 +20369,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -19958,7 +20406,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -19988,7 +20438,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 13,
@@ -20023,7 +20475,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 16,
@@ -20053,7 +20507,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 19,
@@ -20083,7 +20539,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 22,
@@ -20118,7 +20576,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 25,
@@ -20148,7 +20608,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 28,
@@ -20178,7 +20640,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 31,
@@ -20213,7 +20677,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 35,
@@ -20248,7 +20714,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -20486,7 +20954,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -20516,7 +20986,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -20547,7 +21019,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 16,
@@ -20577,7 +21051,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -20711,7 +21187,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -20748,7 +21226,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": []
@@ -20932,7 +21412,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 4,
@@ -20974,7 +21456,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -21016,7 +21500,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -21058,7 +21544,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -21243,7 +21731,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -21274,7 +21764,9 @@ export const initNpcRepo = () => {
                             "quantity": 15,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -21305,7 +21797,9 @@ export const initNpcRepo = () => {
                             "quantity": 20,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -21499,7 +21993,9 @@ export const initNpcRepo = () => {
                             "quantity": 15,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -21530,7 +22026,9 @@ export const initNpcRepo = () => {
                             "quantity": 25,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -21561,7 +22059,9 @@ export const initNpcRepo = () => {
                             "quantity": 25,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -21800,7 +22300,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -21837,7 +22339,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -21868,7 +22372,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -21899,7 +22405,9 @@ export const initNpcRepo = () => {
                             "quantity": 6,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 15,
@@ -21930,7 +22438,9 @@ export const initNpcRepo = () => {
                             "quantity": 6,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": []
@@ -22088,7 +22598,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -22119,7 +22631,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -22150,7 +22664,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -22324,7 +22840,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -22372,7 +22890,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -22408,7 +22928,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -22652,7 +23174,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 6,
@@ -22683,7 +23207,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 9,
@@ -22725,7 +23251,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 12,
@@ -22768,7 +23296,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 16,
@@ -22805,7 +23335,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -22928,7 +23460,9 @@ export const initNpcRepo = () => {
                             "quantity": 10,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 4,
@@ -22968,7 +23502,9 @@ export const initNpcRepo = () => {
                             "quantity": 15,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -23086,7 +23622,9 @@ export const initNpcRepo = () => {
                             "quantity": 15,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -23215,7 +23753,9 @@ export const initNpcRepo = () => {
                             "quantity": 750000000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 4,
@@ -23241,7 +23781,9 @@ export const initNpcRepo = () => {
                             "quantity": 150964823,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -23370,7 +23912,9 @@ export const initNpcRepo = () => {
                             "quantity": 750000000,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 4,
@@ -23396,7 +23940,9 @@ export const initNpcRepo = () => {
                             "quantity": 150964823,
                             "kind": ComponentKindEnum.Coin
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -23605,7 +24151,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -23631,7 +24179,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -23662,7 +24212,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -23698,7 +24250,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -23897,7 +24451,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -23923,7 +24479,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -23949,7 +24507,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -23975,7 +24535,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -24134,7 +24696,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 4,
@@ -24170,7 +24734,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -24206,7 +24772,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -24390,7 +24958,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 6,
@@ -24421,7 +24991,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 10,
@@ -24452,7 +25024,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -24565,7 +25139,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -24678,7 +25254,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -24791,7 +25369,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -24939,7 +25519,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -25144,7 +25726,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -25175,7 +25759,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -25206,7 +25792,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -25232,7 +25820,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -25336,7 +25926,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": []
@@ -25494,7 +26086,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -25525,7 +26119,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -25557,7 +26153,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -25722,7 +26320,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 4,
@@ -25757,7 +26357,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 },
                 {
                     "index": 7,
@@ -25793,7 +26395,9 @@ export const initNpcRepo = () => {
                             "quantity": 10000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -26202,7 +26806,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 7,
@@ -26233,7 +26839,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 10,
@@ -26264,7 +26872,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 13,
@@ -26301,7 +26911,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 16,
@@ -26338,7 +26950,9 @@ export const initNpcRepo = () => {
                             "quantity": 5000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 19,
@@ -26368,7 +26982,9 @@ export const initNpcRepo = () => {
                             "quantity": 30,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 22,
@@ -26399,7 +27015,9 @@ export const initNpcRepo = () => {
                             "quantity": 5,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 28,
@@ -26430,7 +27048,9 @@ export const initNpcRepo = () => {
                             "quantity": 6,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 32,
@@ -26466,7 +27086,9 @@ export const initNpcRepo = () => {
                             "quantity": 7,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -26715,7 +27337,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 5,
@@ -26752,7 +27376,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 8,
@@ -26795,7 +27421,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 11,
@@ -26826,7 +27454,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 14,
@@ -26858,7 +27488,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 17,
@@ -26900,7 +27532,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -27114,7 +27748,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -27145,7 +27781,9 @@ export const initNpcRepo = () => {
                             "quantity": 300,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -27176,7 +27814,9 @@ export const initNpcRepo = () => {
                             "quantity": 1000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -27207,7 +27847,9 @@ export const initNpcRepo = () => {
                             "quantity": 1500,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -27426,7 +28068,9 @@ export const initNpcRepo = () => {
                             "quantity": 800,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -27462,7 +28106,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -27488,7 +28134,9 @@ export const initNpcRepo = () => {
                             "quantity": 1500,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 11,
@@ -27514,7 +28162,9 @@ export const initNpcRepo = () => {
                             "quantity": 2500,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 14,
@@ -27540,7 +28190,9 @@ export const initNpcRepo = () => {
                             "quantity": 4000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -27798,7 +28450,9 @@ export const initNpcRepo = () => {
                             "quantity": 1500,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -27841,7 +28495,9 @@ export const initNpcRepo = () => {
                             "quantity": 2500,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -27889,7 +28545,9 @@ export const initNpcRepo = () => {
                             "quantity": 3000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -28225,7 +28883,9 @@ export const initNpcRepo = () => {
                             "quantity": 2000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 6,
@@ -28256,7 +28916,9 @@ export const initNpcRepo = () => {
                             "quantity": 3000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 9,
@@ -28287,7 +28949,9 @@ export const initNpcRepo = () => {
                             "quantity": 4000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 12,
@@ -28318,7 +28982,9 @@ export const initNpcRepo = () => {
                             "quantity": 5000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 15,
@@ -28349,7 +29015,9 @@ export const initNpcRepo = () => {
                             "quantity": 6000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 18,
@@ -28380,7 +29048,9 @@ export const initNpcRepo = () => {
                             "quantity": 8000,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 21,
@@ -28406,7 +29076,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": false,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -28595,7 +29267,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -28754,7 +29428,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 5,
@@ -28780,7 +29456,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 8,
@@ -28806,7 +29484,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -28925,7 +29605,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 },
                 {
                     "index": 4,
@@ -28951,7 +29633,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": false
                 }
             ],
             "derivedMaps": [
@@ -29171,7 +29855,9 @@ export const initNpcRepo = () => {
                             "quantity": 3,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 7,
@@ -29197,7 +29883,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 10,
@@ -29229,7 +29917,9 @@ export const initNpcRepo = () => {
                             "quantity": 4,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 },
                 {
                     "index": 13,
@@ -29267,7 +29957,9 @@ export const initNpcRepo = () => {
                             "quantity": 2,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -29459,7 +30151,9 @@ export const initNpcRepo = () => {
                             "quantity": 1,
                             "kind": ComponentKindEnum.Item
                         }
-                    ]
+                    ],
+                    "accountWide": true,
+                    "mainStory": true
                 }
             ],
             "derivedMaps": [
@@ -29910,6 +30604,31 @@ export const initNpcRepo = () => {
                 {
                     "internalName": "uAquaB7",
                     "name": "Trench Precipice",
+                    "evidence": PlacementEvidenceEnum.Main
+                }
+            ]
+        }),
+        new NpcBase(123, <NpcModel>{
+            "internalName": "Jelly",
+            "name": "Jelly",
+            "head": undefined,
+            "dialogue": [
+                {
+                    "index": 0,
+                    "kind": "None",
+                    "text": new GameText("Hows_it_flowin'_'n_goin'_my_guy?_This_pipin'_hot_heat_out_here_making_you_and_I_very_dry."),
+                    "nextIndex": 1,
+                    "levelRequirement": undefined,
+                    "levelType": undefined,
+                    "questIndex": undefined,
+                    "name": new GameText("")
+                }
+            ],
+            "quests": [],
+            "derivedMaps": [
+                {
+                    "internalName": "uAquaB5",
+                    "name": "Jellofish Fields",
                     "evidence": PlacementEvidenceEnum.Main
                 }
             ]

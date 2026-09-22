@@ -1,6 +1,5 @@
 import { CodeGrantModel } from '../model/codeGrantModel';
 import { CodeGrantsModel } from '../model/codeGrantsModel';
-import { GameText } from '../model/gameText';
 
 export class CodeGrantsBase { constructor(public id: string, public data: CodeGrantsModel) { } }
 
@@ -10,7 +9,7 @@ export const initCodeGrantRepo = () => {
     return [    
         new CodeGrantsBase("Bone0", <CodeGrantsModel>{
             "item": "Bone0",
-            "displayName": new GameText("Femur"),
+            "displayName": "Femur",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -23,7 +22,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Bone1", <CodeGrantsModel>{
             "item": "Bone1",
-            "displayName": new GameText("Ribcage"),
+            "displayName": "Ribcage",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -36,7 +35,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Bone2", <CodeGrantsModel>{
             "item": "Bone2",
-            "displayName": new GameText("Cranium"),
+            "displayName": "Cranium",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -49,7 +48,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Bone3", <CodeGrantsModel>{
             "item": "Bone3",
-            "displayName": new GameText("Bovinae"),
+            "displayName": "Bovinae",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -62,7 +61,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("COIN", <CodeGrantsModel>{
             "item": "COIN",
-            "displayName": new GameText("Coins"),
+            "displayName": "Coins",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
@@ -82,7 +81,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardPack1", <CodeGrantsModel>{
             "item": "CardPack1",
-            "displayName": new GameText("Newbie_Card_Pack"),
+            "displayName": "Newbie Card Pack",
             "grants": [
                 {
                     "reference": "bun_c",
@@ -116,7 +115,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardPack3", <CodeGrantsModel>{
             "item": "CardPack3",
-            "displayName": new GameText("Eternal_Card_Pack"),
+            "displayName": "Eternal Card Pack",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
@@ -150,7 +149,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardPack4", <CodeGrantsModel>{
             "item": "CardPack4",
-            "displayName": new GameText("Dungeon_Card_Pack"),
+            "displayName": "Dungeon Card Pack",
             "grants": [
                 {
                     "reference": "bun_g",
@@ -170,7 +169,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardPack5", <CodeGrantsModel>{
             "item": "CardPack5",
-            "displayName": new GameText("Galaxy_Card_Pack"),
+            "displayName": "Galaxy Card Pack",
             "grants": [
                 {
                     "reference": "bun_n",
@@ -204,7 +203,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardPack6", <CodeGrantsModel>{
             "item": "CardPack6",
-            "displayName": new GameText("Smolderin|Card_Pack"),
+            "displayName": "Smolderin Card Pack",
             "grants": [
                 {
                     "reference": "bun_n",
@@ -238,7 +237,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardPack7", <CodeGrantsModel>{
             "item": "CardPack7",
-            "displayName": new GameText("Spirit_Card_Pack"),
+            "displayName": "Spirit Card Pack",
             "grants": [
                 {
                     "reference": "bun_r",
@@ -258,7 +257,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsB14", <CodeGrantsModel>{
             "item": "CardsB14",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Bandit Bob Card",
             "grants": [
                 {
                     "reference": "scripts.SceneEvents_45._event_OnActor",
@@ -271,7 +270,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX0", <CodeGrantsModel>{
             "item": "CardsX0",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Poisonic Frog Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -291,7 +290,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX1", <CodeGrantsModel>{
             "item": "CardsX1",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Globohopper Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -311,7 +310,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX10", <CodeGrantsModel>{
             "item": "CardsX10",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Crescent Spud Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -331,7 +330,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX11", <CodeGrantsModel>{
             "item": "CardsX11",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Snakenhotep Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -351,7 +350,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX12", <CodeGrantsModel>{
             "item": "CardsX12",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Enraged Snakenhotep Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -371,7 +370,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX13", <CodeGrantsModel>{
             "item": "CardsX13",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Inevitable Snakenhotep Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -391,7 +390,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX14", <CodeGrantsModel>{
             "item": "CardsX14",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Lava Slimer Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -411,7 +410,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX15", <CodeGrantsModel>{
             "item": "CardsX15",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Chromatium Frog Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -431,7 +430,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX16", <CodeGrantsModel>{
             "item": "CardsX16",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Lazlo Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -451,7 +450,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX17", <CodeGrantsModel>{
             "item": "CardsX17",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Ice Guard Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -471,7 +470,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX18", <CodeGrantsModel>{
             "item": "CardsX18",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Glaciaxus Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -491,7 +490,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX19", <CodeGrantsModel>{
             "item": "CardsX19",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Golden Glaciaxus Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -511,7 +510,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX2", <CodeGrantsModel>{
             "item": "CardsX2",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "King Frog Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -531,7 +530,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX20", <CodeGrantsModel>{
             "item": "CardsX20",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Caustic Glaciaxus Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -551,7 +550,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX21", <CodeGrantsModel>{
             "item": "CardsX21",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Vengeful Grandfrogger Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -578,7 +577,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX22", <CodeGrantsModel>{
             "item": "CardsX22",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Eldritch Croaker Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -598,7 +597,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX3", <CodeGrantsModel>{
             "item": "CardsX3",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Grandfrogger Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -618,7 +617,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX4", <CodeGrantsModel>{
             "item": "CardsX4",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Rotting Grandfrogger Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -638,7 +637,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX5", <CodeGrantsModel>{
             "item": "CardsX5",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Forlorn Grandfrogger Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -658,7 +657,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX6", <CodeGrantsModel>{
             "item": "CardsX6",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Target Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -678,7 +677,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX7", <CodeGrantsModel>{
             "item": "CardsX7",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Grumblo Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -698,7 +697,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX8", <CodeGrantsModel>{
             "item": "CardsX8",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Cactopunk Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -718,7 +717,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CardsX9", <CodeGrantsModel>{
             "item": "CardsX9",
-            "displayName": new GameText("DONTFILL"),
+            "displayName": "Beefie Card",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -738,7 +737,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Cash", <CodeGrantsModel>{
             "item": "Cash",
-            "displayName": new GameText("Cash"),
+            "displayName": "Cash",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_498.init",
@@ -751,7 +750,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Cashb", <CodeGrantsModel>{
             "item": "Cashb",
-            "displayName": new GameText("Ice_Dollar"),
+            "displayName": "Ice Dollar",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_498._customEvent_Dungeon3EventsA",
@@ -778,7 +777,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("CaveGoldPiece", <CodeGrantsModel>{
             "item": "CaveGoldPiece",
-            "displayName": new GameText("Strange_Gold_Piece"),
+            "displayName": "Strange Gold Piece",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_713._customEvent_SpelunkStuff",
@@ -791,7 +790,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("ClassSwap", <CodeGrantsModel>{
             "item": "ClassSwap",
-            "displayName": new GameText("Sub_Class_Swap|Token"),
+            "displayName": "Sub Class Swap Token",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene.init",
@@ -804,7 +803,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Dung3Ice", <CodeGrantsModel>{
             "item": "Dung3Ice",
-            "displayName": new GameText("Basement_Cube"),
+            "displayName": "Basement Cube",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -817,7 +816,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungCredits1", <CodeGrantsModel>{
             "item": "DungCredits1",
-            "displayName": new GameText("Dungeon_Credits"),
+            "displayName": "Dungeon Credits",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -858,7 +857,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungCredits2", <CodeGrantsModel>{
             "item": "DungCredits2",
-            "displayName": new GameText("Dungeon_Credits|Flurbo_Edition"),
+            "displayName": "Dungeon Credits Flurbo Edition",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -899,7 +898,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungEnhancer0", <CodeGrantsModel>{
             "item": "DungEnhancer0",
-            "displayName": new GameText("Weapon_Enhancer"),
+            "displayName": "Weapon Enhancer",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_498._customEvent_DungeonStuffs2",
@@ -912,7 +911,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungEnhancer1", <CodeGrantsModel>{
             "item": "DungEnhancer1",
-            "displayName": new GameText("Armor_Enhancer"),
+            "displayName": "Armor Enhancer",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_498._customEvent_DungeonStuffs2",
@@ -925,7 +924,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungEnhancer2", <CodeGrantsModel>{
             "item": "DungEnhancer2",
-            "displayName": new GameText("Jewelry_Enhancer"),
+            "displayName": "Jewelry Enhancer",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_498._customEvent_DungeonStuffs2",
@@ -938,7 +937,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungRNG0", <CodeGrantsModel>{
             "item": "DungRNG0",
-            "displayName": new GameText("Common_RNG|Item"),
+            "displayName": "Common RNG Item",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_498._customEvent_Dungeon2Event",
@@ -1147,7 +1146,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungeonA1", <CodeGrantsModel>{
             "item": "DungeonA1",
-            "displayName": new GameText("Poisoned_Leg"),
+            "displayName": "Poisoned Leg",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -1160,7 +1159,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungeonA2", <CodeGrantsModel>{
             "item": "DungeonA2",
-            "displayName": new GameText("Minced_Bluebeef"),
+            "displayName": "Minced Bluebeef",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -1173,7 +1172,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungeonA3", <CodeGrantsModel>{
             "item": "DungeonA3",
-            "displayName": new GameText("Bloated_Cyst"),
+            "displayName": "Bloated Cyst",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -1186,7 +1185,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungeonA4", <CodeGrantsModel>{
             "item": "DungeonA4",
-            "displayName": new GameText("Floppy_Gizard"),
+            "displayName": "Floppy Gizard",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -1199,7 +1198,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungeonA5", <CodeGrantsModel>{
             "item": "DungeonA5",
-            "displayName": new GameText("Molted_Tail"),
+            "displayName": "Molted Tail",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -1212,7 +1211,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungeonA6", <CodeGrantsModel>{
             "item": "DungeonA6",
-            "displayName": new GameText("Decomposing_Skull"),
+            "displayName": "Decomposing Skull",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -1225,7 +1224,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungeonA7", <CodeGrantsModel>{
             "item": "DungeonA7",
-            "displayName": new GameText("Giant_Frog_Eye"),
+            "displayName": "Giant Frog Eye",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -1238,7 +1237,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("DungeonA8", <CodeGrantsModel>{
             "item": "DungeonA8",
-            "displayName": new GameText("Eldritch_Ripcage"),
+            "displayName": "Eldritch Ripcage",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -1251,7 +1250,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Dust0", <CodeGrantsModel>{
             "item": "Dust0",
-            "displayName": new GameText("Stardust"),
+            "displayName": "Stardust",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -1264,7 +1263,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Dust1", <CodeGrantsModel>{
             "item": "Dust1",
-            "displayName": new GameText("Moondust"),
+            "displayName": "Moondust",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -1277,7 +1276,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Dust2", <CodeGrantsModel>{
             "item": "Dust2",
-            "displayName": new GameText("Solardust"),
+            "displayName": "Solardust",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -1290,7 +1289,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Dust3", <CodeGrantsModel>{
             "item": "Dust3",
-            "displayName": new GameText("Cooldust"),
+            "displayName": "Cooldust",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -1303,7 +1302,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Dust4", <CodeGrantsModel>{
             "item": "Dust4",
-            "displayName": new GameText("Novadust"),
+            "displayName": "Novadust",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -1323,7 +1322,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape0", <CodeGrantsModel>{
             "item": "EquipmentCape0",
-            "displayName": new GameText("Angel_Wings"),
+            "displayName": "Angel Wings",
             "grants": [
                 {
                     "reference": "bun_j",
@@ -1343,7 +1342,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape11", <CodeGrantsModel>{
             "item": "EquipmentCape11",
-            "displayName": new GameText("Riftwalker_Wings"),
+            "displayName": "Riftwalker Wings",
             "grants": [
                 {
                     "reference": "bun_n",
@@ -1363,7 +1362,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape12", <CodeGrantsModel>{
             "item": "EquipmentCape12",
-            "displayName": new GameText("Blooming_Vine"),
+            "displayName": "Blooming Vine",
             "grants": [
                 {
                     "reference": "bun_o",
@@ -1383,7 +1382,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape14", <CodeGrantsModel>{
             "item": "EquipmentCape14",
-            "displayName": new GameText("Phoenix_Wings"),
+            "displayName": "Phoenix Wings",
             "grants": [
                 {
                     "reference": "bun_r",
@@ -1403,7 +1402,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape15", <CodeGrantsModel>{
             "item": "EquipmentCape15",
-            "displayName": new GameText("Giant_Nightshade"),
+            "displayName": "Giant Nightshade",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_Press",
@@ -1416,7 +1415,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape16", <CodeGrantsModel>{
             "item": "EquipmentCape16",
-            "displayName": new GameText("Timeless|Watch"),
+            "displayName": "Timeless Watch",
             "grants": [
                 {
                     "reference": "bun_t",
@@ -1436,7 +1435,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape18", <CodeGrantsModel>{
             "item": "EquipmentCape18",
-            "displayName": new GameText("Chains_of_the|Gilded_Vaultguard"),
+            "displayName": "Chains of the Gilded Vaultguard",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1456,7 +1455,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape19", <CodeGrantsModel>{
             "item": "EquipmentCape19",
-            "displayName": new GameText("Dragonroll|Mantlepiece"),
+            "displayName": "Dragonroll Mantlepiece",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1476,7 +1475,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape2", <CodeGrantsModel>{
             "item": "EquipmentCape2",
-            "displayName": new GameText("Easter_Egg|Backpack"),
+            "displayName": "Easter Egg Backpack",
             "grants": [
                 {
                     "reference": "bun_k",
@@ -1496,7 +1495,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape20", <CodeGrantsModel>{
             "item": "EquipmentCape20",
-            "displayName": new GameText("Beeg_Egg"),
+            "displayName": "Beeg Egg",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1516,7 +1515,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape21", <CodeGrantsModel>{
             "item": "EquipmentCape21",
-            "displayName": new GameText("Crystal_Crescent"),
+            "displayName": "Crystal Crescent",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1536,7 +1535,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape22", <CodeGrantsModel>{
             "item": "EquipmentCape22",
-            "displayName": new GameText("Bladed_Rucksack"),
+            "displayName": "Bladed Rucksack",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1556,7 +1555,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentCape7", <CodeGrantsModel>{
             "item": "EquipmentCape7",
-            "displayName": new GameText("Molten_Cloak"),
+            "displayName": "Molten Cloak",
             "grants": [
                 {
                     "reference": "bun_l",
@@ -1576,7 +1575,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentGown1", <CodeGrantsModel>{
             "item": "EquipmentGown1",
-            "displayName": new GameText("Cobalt_Robe"),
+            "displayName": "Cobalt Robe",
             "grants": [
                 {
                     "reference": "bun_u",
@@ -1596,7 +1595,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentGown2", <CodeGrantsModel>{
             "item": "EquipmentGown2",
-            "displayName": new GameText("Abyssal_Robe"),
+            "displayName": "Abyssal Robe",
             "grants": [
                 {
                     "reference": "bun_v",
@@ -1616,7 +1615,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentGown3", <CodeGrantsModel>{
             "item": "EquipmentGown3",
-            "displayName": new GameText("Evergreen_Robe"),
+            "displayName": "Evergreen Robe",
             "grants": [
                 {
                     "reference": "bun_w",
@@ -1636,7 +1635,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentGown4", <CodeGrantsModel>{
             "item": "EquipmentGown4",
-            "displayName": new GameText("Silkshard_Robe"),
+            "displayName": "Silkshard Robe",
             "grants": [
                 {
                     "reference": "bun_x",
@@ -1656,7 +1655,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentGown5", <CodeGrantsModel>{
             "item": "EquipmentGown5",
-            "displayName": new GameText("Corsair_Uniform"),
+            "displayName": "Corsair Uniform",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1676,7 +1675,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentGown6", <CodeGrantsModel>{
             "item": "EquipmentGown6",
-            "displayName": new GameText("Bulwark_Armor"),
+            "displayName": "Bulwark Armor",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1696,7 +1695,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentGown7", <CodeGrantsModel>{
             "item": "EquipmentGown7",
-            "displayName": new GameText("Time_Traveler|Outfit"),
+            "displayName": "Time Traveler Outfit",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1716,7 +1715,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentGown8", <CodeGrantsModel>{
             "item": "EquipmentGown8",
-            "displayName": new GameText("Arctic_Furcoat"),
+            "displayName": "Arctic Furcoat",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1736,7 +1735,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats109", <CodeGrantsModel>{
             "item": "EquipmentHats109",
-            "displayName": new GameText("Husky_Hat"),
+            "displayName": "Husky Hat",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_Press",
@@ -1749,7 +1748,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats114", <CodeGrantsModel>{
             "item": "EquipmentHats114",
-            "displayName": new GameText("True_Crown"),
+            "displayName": "True Crown",
             "grants": [
                 {
                     "reference": "bun_z",
@@ -1769,7 +1768,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats127", <CodeGrantsModel>{
             "item": "EquipmentHats127",
-            "displayName": new GameText("Seal_Team|Skipper_Hat"),
+            "displayName": "Seal Team Skipper Hat",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1789,7 +1788,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats132", <CodeGrantsModel>{
             "item": "EquipmentHats132",
-            "displayName": new GameText("Time_Traveler|Top_Hat"),
+            "displayName": "Time Traveler Top Hat",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -1809,7 +1808,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats45", <CodeGrantsModel>{
             "item": "EquipmentHats45",
-            "displayName": new GameText("Giftmas_Tree"),
+            "displayName": "Giftmas Tree",
             "grants": [
                 {
                     "reference": "bun_b",
@@ -1829,7 +1828,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats55", <CodeGrantsModel>{
             "item": "EquipmentHats55",
-            "displayName": new GameText("Steam_Cap"),
+            "displayName": "Steam Cap",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -1842,7 +1841,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats57", <CodeGrantsModel>{
             "item": "EquipmentHats57",
-            "displayName": new GameText("Big_Bunny"),
+            "displayName": "Big Bunny",
             "grants": [
                 {
                     "reference": "bun_d",
@@ -1862,7 +1861,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats62", <CodeGrantsModel>{
             "item": "EquipmentHats62",
-            "displayName": new GameText("Fluffy_Ramsy"),
+            "displayName": "Fluffy Ramsy",
             "grants": [
                 {
                     "reference": "bun_e",
@@ -1882,7 +1881,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats69", <CodeGrantsModel>{
             "item": "EquipmentHats69",
-            "displayName": new GameText("Giftmas_Snoozy|Cap"),
+            "displayName": "Giftmas Snoozy Cap",
             "grants": [
                 {
                     "reference": "bun_h",
@@ -1930,7 +1929,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats73", <CodeGrantsModel>{
             "item": "EquipmentHats73",
-            "displayName": new GameText("Real_Civil|Engineer_Helmet"),
+            "displayName": "Real Civil Engineer Helmet",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -1943,7 +1942,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats76", <CodeGrantsModel>{
             "item": "EquipmentHats76",
-            "displayName": new GameText("Funny_Hat"),
+            "displayName": "Funny Hat",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
@@ -1956,7 +1955,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats80", <CodeGrantsModel>{
             "item": "EquipmentHats80",
-            "displayName": new GameText("Corgi_Topper"),
+            "displayName": "Corgi Topper",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_Press",
@@ -1969,7 +1968,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentHats89", <CodeGrantsModel>{
             "item": "EquipmentHats89",
-            "displayName": new GameText("Borzoi_Topper"),
+            "displayName": "Borzoi Topper",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_Press",
@@ -1982,7 +1981,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag1", <CodeGrantsModel>{
             "item": "EquipmentNametag1",
-            "displayName": new GameText("Riftwalker|Nametag"),
+            "displayName": "Riftwalker Nametag",
             "grants": [
                 {
                     "reference": "bun_n",
@@ -2002,7 +2001,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag10", <CodeGrantsModel>{
             "item": "EquipmentNametag10",
-            "displayName": new GameText("3rd_Anniversary|IdleOn_Nametag"),
+            "displayName": "3rd Anniversary IdleOn Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_Events",
@@ -2015,7 +2014,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag11", <CodeGrantsModel>{
             "item": "EquipmentNametag11",
-            "displayName": new GameText("Nightshade|Nametag"),
+            "displayName": "Nightshade Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_Press",
@@ -2028,7 +2027,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag13", <CodeGrantsModel>{
             "item": "EquipmentNametag13",
-            "displayName": new GameText("Timeless|Nametag"),
+            "displayName": "Timeless Nametag",
             "grants": [
                 {
                     "reference": "bun_t",
@@ -2046,9 +2045,69 @@ export const initCodeGrantRepo = () => {
                 }
             ]
         }),
+        new CodeGrantsBase("EquipmentNametag15", <CodeGrantsModel>{
+            "item": "EquipmentNametag15",
+            "displayName": "Frostyman Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
+        new CodeGrantsBase("EquipmentNametag16", <CodeGrantsModel>{
+            "item": "EquipmentNametag16",
+            "displayName": "Lovely Day Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
+        new CodeGrantsBase("EquipmentNametag17", <CodeGrantsModel>{
+            "item": "EquipmentNametag17",
+            "displayName": "Spectacular 4th Year Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new CodeGrantsBase("EquipmentNametag18", <CodeGrantsModel>{
             "item": "EquipmentNametag18",
-            "displayName": new GameText("4th_Anniversary|IdleOn_Nametag"),
+            "displayName": "4th Anniversary IdleOn Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_Events",
@@ -2061,7 +2120,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag19", <CodeGrantsModel>{
             "item": "EquipmentNametag19",
-            "displayName": new GameText("Aethermoon|Nametag"),
+            "displayName": "Aethermoon Nametag",
             "grants": [
                 {
                     "reference": "bun_w",
@@ -2079,9 +2138,29 @@ export const initCodeGrantRepo = () => {
                 }
             ]
         }),
+        new CodeGrantsBase("EquipmentNametag20", <CodeGrantsModel>{
+            "item": "EquipmentNametag20",
+            "displayName": "Deadbones Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new CodeGrantsBase("EquipmentNametag21", <CodeGrantsModel>{
             "item": "EquipmentNametag21",
-            "displayName": new GameText("Treasure|Nametag"),
+            "displayName": "Treasure Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
@@ -2094,7 +2173,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag29", <CodeGrantsModel>{
             "item": "EquipmentNametag29",
-            "displayName": new GameText("Reliquarium|Nametag"),
+            "displayName": "Reliquarium Nametag",
             "grants": [
                 {
                     "reference": "scripts.SceneEvents_149._event_clicknotice",
@@ -2107,7 +2186,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag30", <CodeGrantsModel>{
             "item": "EquipmentNametag30",
-            "displayName": new GameText("Cropfall|Nametag"),
+            "displayName": "Cropfall Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_Events",
@@ -2118,9 +2197,29 @@ export const initCodeGrantRepo = () => {
                 }
             ]
         }),
+        new CodeGrantsBase("EquipmentNametag31", <CodeGrantsModel>{
+            "item": "EquipmentNametag31",
+            "displayName": "Gingerbread Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new CodeGrantsBase("EquipmentNametag33", <CodeGrantsModel>{
             "item": "EquipmentNametag33",
-            "displayName": new GameText("Pot_of_Gold|Nametag"),
+            "displayName": "Pot of Gold Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_7",
@@ -2133,7 +2232,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag34", <CodeGrantsModel>{
             "item": "EquipmentNametag34",
-            "displayName": new GameText("Emerald|Nametag"),
+            "displayName": "Emerald Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_7",
@@ -2146,7 +2245,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag35", <CodeGrantsModel>{
             "item": "EquipmentNametag35",
-            "displayName": new GameText("5th_Anniversary|IdleOn_Nametag"),
+            "displayName": "5th Anniversary IdleOn Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_Events",
@@ -2159,7 +2258,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag36", <CodeGrantsModel>{
             "item": "EquipmentNametag36",
-            "displayName": new GameText("Wonderful_5th|Year_Nametag"),
+            "displayName": "Wonderful 5th Year Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_Events",
@@ -2172,7 +2271,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag37", <CodeGrantsModel>{
             "item": "EquipmentNametag37",
-            "displayName": new GameText("Grand_Egg|Nametag"),
+            "displayName": "Grand Egg Nametag",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -2192,7 +2291,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag41", <CodeGrantsModel>{
             "item": "EquipmentNametag41",
-            "displayName": new GameText("All_That_Glitters|Nametag"),
+            "displayName": "All That Glitters Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
@@ -2205,7 +2304,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag42", <CodeGrantsModel>{
             "item": "EquipmentNametag42",
-            "displayName": new GameText("Singed|Nametag"),
+            "displayName": "Singed Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
@@ -2218,7 +2317,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag6b", <CodeGrantsModel>{
             "item": "EquipmentNametag6b",
-            "displayName": new GameText("Trash_Tuna|Nametag"),
+            "displayName": "Trash Tuna Nametag",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_Released",
@@ -2231,7 +2330,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentNametag7", <CodeGrantsModel>{
             "item": "EquipmentNametag7",
-            "displayName": new GameText("Island_Adventurer|Nametag"),
+            "displayName": "Island Adventurer Nametag",
             "grants": [
                 {
                     "reference": "bun_p",
@@ -2251,7 +2350,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentPendant18", <CodeGrantsModel>{
             "item": "EquipmentPendant18",
-            "displayName": new GameText("Strung_Steamy"),
+            "displayName": "Strung Steamy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -2271,7 +2370,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentRings15", <CodeGrantsModel>{
             "item": "EquipmentRings15",
-            "displayName": new GameText("Sanic_Ring"),
+            "displayName": "Sanic Ring",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -2284,7 +2383,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentRings33", <CodeGrantsModel>{
             "item": "EquipmentRings33",
-            "displayName": new GameText("Dune_Killer|Ring"),
+            "displayName": "Dune Killer Ring",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_Press",
@@ -2297,7 +2396,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentRingsChat11", <CodeGrantsModel>{
             "item": "EquipmentRingsChat11",
-            "displayName": new GameText("Equinox_Ring"),
+            "displayName": "Equinox Ring",
             "grants": [
                 {
                     "reference": "bun_q",
@@ -2317,7 +2416,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues1", <CodeGrantsModel>{
             "item": "EquipmentStatues1",
-            "displayName": new GameText("Power_Statue"),
+            "displayName": "Power Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2330,7 +2429,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues10", <CodeGrantsModel>{
             "item": "EquipmentStatues10",
-            "displayName": new GameText("Ol_Reliable|Statue"),
+            "displayName": "Ol Reliable Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2343,7 +2442,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues11", <CodeGrantsModel>{
             "item": "EquipmentStatues11",
-            "displayName": new GameText("Exp_Book_Statue"),
+            "displayName": "Exp Book Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2356,7 +2455,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues12", <CodeGrantsModel>{
             "item": "EquipmentStatues12",
-            "displayName": new GameText("Anvil_Statue"),
+            "displayName": "Anvil Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2369,7 +2468,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues13", <CodeGrantsModel>{
             "item": "EquipmentStatues13",
-            "displayName": new GameText("Cauldron_Statue"),
+            "displayName": "Cauldron Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2382,7 +2481,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues14", <CodeGrantsModel>{
             "item": "EquipmentStatues14",
-            "displayName": new GameText("Beholder_Statue"),
+            "displayName": "Beholder Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2395,7 +2494,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues15", <CodeGrantsModel>{
             "item": "EquipmentStatues15",
-            "displayName": new GameText("Bullseye_Statue"),
+            "displayName": "Bullseye Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2408,7 +2507,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues16", <CodeGrantsModel>{
             "item": "EquipmentStatues16",
-            "displayName": new GameText("Box_Statue"),
+            "displayName": "Box Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2421,7 +2520,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues17", <CodeGrantsModel>{
             "item": "EquipmentStatues17",
-            "displayName": new GameText("Twosoul_Statue"),
+            "displayName": "Twosoul Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2434,7 +2533,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues18", <CodeGrantsModel>{
             "item": "EquipmentStatues18",
-            "displayName": new GameText("EhExPee_Statue"),
+            "displayName": "EhExPee Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2447,7 +2546,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues19", <CodeGrantsModel>{
             "item": "EquipmentStatues19",
-            "displayName": new GameText("Seesaw_Statue"),
+            "displayName": "Seesaw Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2460,7 +2559,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues2", <CodeGrantsModel>{
             "item": "EquipmentStatues2",
-            "displayName": new GameText("Speed_Statue"),
+            "displayName": "Speed Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2473,7 +2572,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues20", <CodeGrantsModel>{
             "item": "EquipmentStatues20",
-            "displayName": new GameText("Pecunia_Statue"),
+            "displayName": "Pecunia Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2486,7 +2585,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues21", <CodeGrantsModel>{
             "item": "EquipmentStatues21",
-            "displayName": new GameText("Mutton_Statue"),
+            "displayName": "Mutton Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2499,7 +2598,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues22", <CodeGrantsModel>{
             "item": "EquipmentStatues22",
-            "displayName": new GameText("Egg_Statue"),
+            "displayName": "Egg Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2512,7 +2611,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues23", <CodeGrantsModel>{
             "item": "EquipmentStatues23",
-            "displayName": new GameText("Battleaxe_Statue"),
+            "displayName": "Battleaxe Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2525,7 +2624,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues24", <CodeGrantsModel>{
             "item": "EquipmentStatues24",
-            "displayName": new GameText("Spiral_Statue"),
+            "displayName": "Spiral Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2538,7 +2637,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues25", <CodeGrantsModel>{
             "item": "EquipmentStatues25",
-            "displayName": new GameText("Boat_Statue"),
+            "displayName": "Boat Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2551,7 +2650,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues26", <CodeGrantsModel>{
             "item": "EquipmentStatues26",
-            "displayName": new GameText("Compost_Statue"),
+            "displayName": "Compost Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2564,7 +2663,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues27", <CodeGrantsModel>{
             "item": "EquipmentStatues27",
-            "displayName": new GameText("Stealth_Statue"),
+            "displayName": "Stealth Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2577,7 +2676,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues28", <CodeGrantsModel>{
             "item": "EquipmentStatues28",
-            "displayName": new GameText("Essence_Statue"),
+            "displayName": "Essence Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2590,7 +2689,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues29", <CodeGrantsModel>{
             "item": "EquipmentStatues29",
-            "displayName": new GameText("Villager|Statue"),
+            "displayName": "Villager Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2603,7 +2702,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues3", <CodeGrantsModel>{
             "item": "EquipmentStatues3",
-            "displayName": new GameText("Mining_Statue"),
+            "displayName": "Mining Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2616,7 +2715,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues30", <CodeGrantsModel>{
             "item": "EquipmentStatues30",
-            "displayName": new GameText("Dragon_Warrior|Statue"),
+            "displayName": "Dragon Warrior Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2629,7 +2728,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues31", <CodeGrantsModel>{
             "item": "EquipmentStatues31",
-            "displayName": new GameText("Spelunky|Statue"),
+            "displayName": "Spelunky Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2642,7 +2741,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues32", <CodeGrantsModel>{
             "item": "EquipmentStatues32",
-            "displayName": new GameText("Reef_Coral|Statue"),
+            "displayName": "Reef Coral Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2655,7 +2754,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues4", <CodeGrantsModel>{
             "item": "EquipmentStatues4",
-            "displayName": new GameText("Feasty_Statue"),
+            "displayName": "Feasty Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2668,7 +2767,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues5", <CodeGrantsModel>{
             "item": "EquipmentStatues5",
-            "displayName": new GameText("Health_Statue"),
+            "displayName": "Health Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2681,7 +2780,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues6", <CodeGrantsModel>{
             "item": "EquipmentStatues6",
-            "displayName": new GameText("Kachow_Statue"),
+            "displayName": "Kachow Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2694,7 +2793,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues7", <CodeGrantsModel>{
             "item": "EquipmentStatues7",
-            "displayName": new GameText("Lumberbob_Statue"),
+            "displayName": "Lumberbob Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2707,7 +2806,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues8", <CodeGrantsModel>{
             "item": "EquipmentStatues8",
-            "displayName": new GameText("Thicc_Skin_Statue"),
+            "displayName": "Thicc Skin Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2720,7 +2819,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("EquipmentStatues9", <CodeGrantsModel>{
             "item": "EquipmentStatues9",
-            "displayName": new GameText("Oceanman_Statue"),
+            "displayName": "Oceanman Statue",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2733,7 +2832,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("ExpBalloon1", <CodeGrantsModel>{
             "item": "ExpBalloon1",
-            "displayName": new GameText("Small_Experience|Balloon"),
+            "displayName": "Small Experience Balloon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
@@ -2746,7 +2845,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Fish1D", <CodeGrantsModel>{
             "item": "Fish1D",
-            "displayName": new GameText("Goldfish"),
+            "displayName": "Goldfish",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_40.init",
@@ -2759,7 +2858,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Fish3D", <CodeGrantsModel>{
             "item": "Fish3D",
-            "displayName": new GameText("Jellyfish"),
+            "displayName": "Jellyfish",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_40.init",
@@ -2772,7 +2871,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG1", <CodeGrantsModel>{
             "item": "FoodG1",
-            "displayName": new GameText("Golden_Jam"),
+            "displayName": "Golden Jam",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2785,7 +2884,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG10", <CodeGrantsModel>{
             "item": "FoodG10",
-            "displayName": new GameText("Golden_Hampter|Gummy_Candy"),
+            "displayName": "Golden Hampter Gummy Candy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2798,7 +2897,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG11", <CodeGrantsModel>{
             "item": "FoodG11",
-            "displayName": new GameText("Golden_Nigiri"),
+            "displayName": "Golden Nigiri",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2811,7 +2910,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG12", <CodeGrantsModel>{
             "item": "FoodG12",
-            "displayName": new GameText("Golden_Dumpling"),
+            "displayName": "Golden Dumpling",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2824,7 +2923,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG13", <CodeGrantsModel>{
             "item": "FoodG13",
-            "displayName": new GameText("Golden_Cake"),
+            "displayName": "Golden Cake",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2837,7 +2936,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG14", <CodeGrantsModel>{
             "item": "FoodG14",
-            "displayName": new GameText("Golden_Saltwater|Taffy"),
+            "displayName": "Golden Saltwater Taffy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2850,7 +2949,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG15", <CodeGrantsModel>{
             "item": "FoodG15",
-            "displayName": new GameText("Golden_Sugar|Cookie"),
+            "displayName": "Golden Sugar Cookie",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2863,7 +2962,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG2", <CodeGrantsModel>{
             "item": "FoodG2",
-            "displayName": new GameText("Golden_Kebabs"),
+            "displayName": "Golden Kebabs",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2876,7 +2975,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG3", <CodeGrantsModel>{
             "item": "FoodG3",
-            "displayName": new GameText("Golden_Meat_Pie"),
+            "displayName": "Golden Meat Pie",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2889,7 +2988,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG4", <CodeGrantsModel>{
             "item": "FoodG4",
-            "displayName": new GameText("Golden_Nomwich"),
+            "displayName": "Golden Nomwich",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2902,7 +3001,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG5", <CodeGrantsModel>{
             "item": "FoodG5",
-            "displayName": new GameText("Golden_Ham"),
+            "displayName": "Golden Ham",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2915,7 +3014,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG6", <CodeGrantsModel>{
             "item": "FoodG6",
-            "displayName": new GameText("Golden_Bread"),
+            "displayName": "Golden Bread",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2928,7 +3027,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG7", <CodeGrantsModel>{
             "item": "FoodG7",
-            "displayName": new GameText("Golden_Ribs"),
+            "displayName": "Golden Ribs",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2941,7 +3040,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG8", <CodeGrantsModel>{
             "item": "FoodG8",
-            "displayName": new GameText("Golden_Cheese"),
+            "displayName": "Golden Cheese",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2954,7 +3053,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodG9", <CodeGrantsModel>{
             "item": "FoodG9",
-            "displayName": new GameText("Golden_Grilled|Cheese_Nomwich"),
+            "displayName": "Golden Grilled Cheese Nomwich",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_2",
@@ -2967,7 +3066,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("FoodHealth1d", <CodeGrantsModel>{
             "item": "FoodHealth1d",
-            "displayName": new GameText("Nomwich"),
+            "displayName": "Nomwich",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -2987,7 +3086,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("GemP10", <CodeGrantsModel>{
             "item": "GemP10",
-            "displayName": new GameText("Marvelous_Obol|Stack"),
+            "displayName": "Marvelous Obol Stack",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
@@ -3000,7 +3099,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("GemP16", <CodeGrantsModel>{
             "item": "GemP16",
-            "displayName": new GameText("Dungeon_Loot_Dice"),
+            "displayName": "Dungeon Loot Dice",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
@@ -3013,7 +3112,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("GemP30", <CodeGrantsModel>{
             "item": "GemP30",
-            "displayName": new GameText("Sand_of_Time"),
+            "displayName": "Sand of Time",
             "grants": [
                 {
                     "reference": "bun_r",
@@ -3033,7 +3132,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("GemP37", <CodeGrantsModel>{
             "item": "GemP37",
-            "displayName": new GameText("Funny_2hr_Feather"),
+            "displayName": "Funny 2hr Feather",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_Events",
@@ -3053,7 +3152,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("GemP9", <CodeGrantsModel>{
             "item": "GemP9",
-            "displayName": new GameText("Quality_Obol|Stack"),
+            "displayName": "Quality Obol Stack",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
@@ -3080,7 +3179,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("GfoodcouponS", <CodeGrantsModel>{
             "item": "GfoodcouponS",
-            "displayName": new GameText("Statue_Coupon"),
+            "displayName": "Statue Coupon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
@@ -3114,7 +3213,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Grasslands1", <CodeGrantsModel>{
             "item": "Grasslands1",
-            "displayName": new GameText("Spore_Cap"),
+            "displayName": "Spore Cap",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_38._event_InvItem6custom",
@@ -3127,7 +3226,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("InvStorage5", <CodeGrantsModel>{
             "item": "InvStorage5",
-            "displayName": new GameText("Storage_Chest_5"),
+            "displayName": "Storage Chest 5",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene.init",
@@ -3140,7 +3239,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Island0", <CodeGrantsModel>{
             "item": "Island0",
-            "displayName": new GameText("Garbage"),
+            "displayName": "Garbage",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_579._customBlock_RandomEvent",
@@ -3160,7 +3259,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Island1", <CodeGrantsModel>{
             "item": "Island1",
-            "displayName": new GameText("Bottle"),
+            "displayName": "Bottle",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_358._event_press",
@@ -3173,7 +3272,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Key1", <CodeGrantsModel>{
             "item": "Key1",
-            "displayName": new GameText("Forest_Villa_Key"),
+            "displayName": "Forest Villa Key",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_EZAccessClick",
@@ -3193,7 +3292,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Key2", <CodeGrantsModel>{
             "item": "Key2",
-            "displayName": new GameText("Efaunt's_Tomb_Key"),
+            "displayName": "Efaunt's Tomb Key",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_EZAccessClick",
@@ -3213,7 +3312,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Key3", <CodeGrantsModel>{
             "item": "Key3",
-            "displayName": new GameText("Chizoar's_Cavern|Key"),
+            "displayName": "Chizoar's Cavern Key",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_EZAccessClick",
@@ -3233,7 +3332,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("KeyFrag", <CodeGrantsModel>{
             "item": "KeyFrag",
-            "displayName": new GameText("Keychain_Fragment"),
+            "displayName": "Keychain Fragment",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_209._event_Click",
@@ -3246,7 +3345,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("LootDice", <CodeGrantsModel>{
             "item": "LootDice",
-            "displayName": new GameText("Loot_Dice"),
+            "displayName": "Loot Dice",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -3273,7 +3372,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Mayo", <CodeGrantsModel>{
             "item": "Mayo",
-            "displayName": new GameText("Mayonnaise_Bottle"),
+            "displayName": "Mayonnaise Bottle",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -3286,7 +3385,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("NPCtoken10", <CodeGrantsModel>{
             "item": "NPCtoken10",
-            "displayName": new GameText("Krunk_Token"),
+            "displayName": "Krunk Token",
             "grants": [
                 {
                     "reference": "scripts.SceneEvents_5._event_OnActor",
@@ -3299,7 +3398,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("NPCtoken15", <CodeGrantsModel>{
             "item": "NPCtoken15",
-            "displayName": new GameText("TP_Pete_Token"),
+            "displayName": "TP Pete Token",
             "grants": [
                 {
                     "reference": "scripts.SceneEvents_15._event_OnActor",
@@ -3312,7 +3411,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("OilBarrel2", <CodeGrantsModel>{
             "item": "OilBarrel2",
-            "displayName": new GameText("Toxic_Sludge"),
+            "displayName": "Toxic Sludge",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -3325,7 +3424,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Orblet", <CodeGrantsModel>{
             "item": "Orblet",
-            "displayName": new GameText("Orblet"),
+            "displayName": "Orblet",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_575.init",
@@ -3338,7 +3437,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("PalmTreeD", <CodeGrantsModel>{
             "item": "PalmTreeD",
-            "displayName": new GameText("Palm_Tree_Log"),
+            "displayName": "Palm Tree Log",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_DungAction",
@@ -3351,7 +3450,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Pearl4", <CodeGrantsModel>{
             "item": "Pearl4",
-            "displayName": new GameText("Black_Pearl"),
+            "displayName": "Black Pearl",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3371,7 +3470,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Pearl5", <CodeGrantsModel>{
             "item": "Pearl5",
-            "displayName": new GameText("Holy_Pearl"),
+            "displayName": "Holy Pearl",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3384,7 +3483,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Pearl6", <CodeGrantsModel>{
             "item": "Pearl6",
-            "displayName": new GameText("Divinity_Pearl"),
+            "displayName": "Divinity Pearl",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3404,7 +3503,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("PetEgg", <CodeGrantsModel>{
             "item": "PetEgg",
-            "displayName": new GameText("Mob_Egg"),
+            "displayName": "Mob Egg",
             "grants": [
                 {
                     "reference": "scripts.SceneEvents_78.init",
@@ -3417,7 +3516,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("PlatD", <CodeGrantsModel>{
             "item": "PlatD",
-            "displayName": new GameText("Platinum_Ore"),
+            "displayName": "Platinum Ore",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_DungAction",
@@ -3430,7 +3529,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("PremiumGem", <CodeGrantsModel>{
             "item": "PremiumGem",
-            "displayName": new GameText("Gem"),
+            "displayName": "Gem",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -3548,7 +3647,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("PureWater", <CodeGrantsModel>{
             "item": "PureWater",
-            "displayName": new GameText("Distilled_Water"),
+            "displayName": "Distilled Water",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
@@ -3561,7 +3660,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("PureWater2", <CodeGrantsModel>{
             "item": "PureWater2",
-            "displayName": new GameText("Dense_Water"),
+            "displayName": "Dense Water",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_232._customEvent_AlchShopPurchase",
@@ -3574,7 +3673,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest100", <CodeGrantsModel>{
             "item": "Quest100",
-            "displayName": new GameText("Aether_Fragment"),
+            "displayName": "Aether Fragment",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3587,7 +3686,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest102", <CodeGrantsModel>{
             "item": "Quest102",
-            "displayName": new GameText("Spirit_Offering"),
+            "displayName": "Spirit Offering",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_713._customEvent_SpelunkStuff",
@@ -3600,7 +3699,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest107", <CodeGrantsModel>{
             "item": "Quest107",
-            "displayName": new GameText("Arcane_Fragment"),
+            "displayName": "Arcane Fragment",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3613,7 +3712,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest11", <CodeGrantsModel>{
             "item": "Quest11",
-            "displayName": new GameText("Forest_Villas|Flyer_Thingy"),
+            "displayName": "Forest Villas Flyer Thingy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
@@ -3626,7 +3725,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest110", <CodeGrantsModel>{
             "item": "Quest110",
-            "displayName": new GameText("Zenith_Cluster"),
+            "displayName": "Zenith Cluster",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_713.init",
@@ -3646,7 +3745,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest111", <CodeGrantsModel>{
             "item": "Quest111",
-            "displayName": new GameText("Lucky_Candle"),
+            "displayName": "Lucky Candle",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3659,7 +3758,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest112", <CodeGrantsModel>{
             "item": "Quest112",
-            "displayName": new GameText("Funny_2hr_Slice"),
+            "displayName": "Funny 2hr Slice",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
@@ -3672,7 +3771,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest114", <CodeGrantsModel>{
             "item": "Quest114",
-            "displayName": new GameText("Glimmerwick|Candle"),
+            "displayName": "Glimmerwick Candle",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3685,7 +3784,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest119", <CodeGrantsModel>{
             "item": "Quest119",
-            "displayName": new GameText("Pet_Bonus_Token"),
+            "displayName": "Pet Bonus Token",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3698,7 +3797,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest120", <CodeGrantsModel>{
             "item": "Quest120",
-            "displayName": new GameText("Skeleton_Key"),
+            "displayName": "Skeleton Key",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._customEvent_OwlStuffz",
@@ -3732,7 +3831,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest16", <CodeGrantsModel>{
             "item": "Quest16",
-            "displayName": new GameText("Broken_Mic"),
+            "displayName": "Broken Mic",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
@@ -3752,7 +3851,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest26", <CodeGrantsModel>{
             "item": "Quest26",
-            "displayName": new GameText("Pre_Crime_Box"),
+            "displayName": "Pre Crime Box",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_29._event_LevelUps",
@@ -3765,7 +3864,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest33", <CodeGrantsModel>{
             "item": "Quest33",
-            "displayName": new GameText("Player_Rating|With_Letter_P"),
+            "displayName": "Player Rating With Letter P",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -3778,7 +3877,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest34", <CodeGrantsModel>{
             "item": "Quest34",
-            "displayName": new GameText("Player_Rating|With_Letter_S"),
+            "displayName": "Player Rating With Letter S",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -3791,7 +3890,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest38", <CodeGrantsModel>{
             "item": "Quest38",
-            "displayName": new GameText("Guild_Giftbox"),
+            "displayName": "Guild Giftbox",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_Every5secs",
@@ -3804,7 +3903,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest42", <CodeGrantsModel>{
             "item": "Quest42",
-            "displayName": new GameText("Egg_Capsule"),
+            "displayName": "Egg Capsule",
             "grants": [
                 {
                     "reference": "bun_k",
@@ -3824,7 +3923,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest44", <CodeGrantsModel>{
             "item": "Quest44",
-            "displayName": new GameText("Goldegg_Capsule"),
+            "displayName": "Goldegg Capsule",
             "grants": [
                 {
                     "reference": "bun_k",
@@ -3844,7 +3943,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest45", <CodeGrantsModel>{
             "item": "Quest45",
-            "displayName": new GameText("Sesame_Seed"),
+            "displayName": "Sesame Seed",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -3857,7 +3956,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest47", <CodeGrantsModel>{
             "item": "Quest47",
-            "displayName": new GameText("Elderly_Peanut"),
+            "displayName": "Elderly Peanut",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
@@ -3870,7 +3969,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest51", <CodeGrantsModel>{
             "item": "Quest51",
-            "displayName": new GameText("Skull_Coin"),
+            "displayName": "Skull Coin",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3904,7 +4003,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest52", <CodeGrantsModel>{
             "item": "Quest52",
-            "displayName": new GameText("Coin"),
+            "displayName": "Coin",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -3917,7 +4016,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest53", <CodeGrantsModel>{
             "item": "Quest53",
-            "displayName": new GameText("Meat_Cube"),
+            "displayName": "Meat Cube",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -3930,7 +4029,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest54", <CodeGrantsModel>{
             "item": "Quest54",
-            "displayName": new GameText("Sand_Pile"),
+            "displayName": "Sand Pile",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -3943,7 +4042,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest55", <CodeGrantsModel>{
             "item": "Quest55",
-            "displayName": new GameText("Buried_Treasure"),
+            "displayName": "Buried Treasure",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",
@@ -3956,7 +4055,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest56", <CodeGrantsModel>{
             "item": "Quest56",
-            "displayName": new GameText("Dootophone"),
+            "displayName": "Dootophone",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -3969,7 +4068,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest62", <CodeGrantsModel>{
             "item": "Quest62",
-            "displayName": new GameText("Signed_Contract"),
+            "displayName": "Signed Contract",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -3982,7 +4081,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest64", <CodeGrantsModel>{
             "item": "Quest64",
-            "displayName": new GameText("2021_Giftmas_Box"),
+            "displayName": "2021 Giftmas Box",
             "grants": [
                 {
                     "reference": "bun_h",
@@ -4002,7 +4101,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest69", <CodeGrantsModel>{
             "item": "Quest69",
-            "displayName": new GameText("Skull"),
+            "displayName": "Skull",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -4022,7 +4121,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest71", <CodeGrantsModel>{
             "item": "Quest71",
-            "displayName": new GameText("Gem_Envelope"),
+            "displayName": "Gem Envelope",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -4098,7 +4197,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest72", <CodeGrantsModel>{
             "item": "Quest72",
-            "displayName": new GameText("Bottled_Wind"),
+            "displayName": "Bottled Wind",
             "grants": [
                 {
                     "reference": "bun_l",
@@ -4118,7 +4217,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest73", <CodeGrantsModel>{
             "item": "Quest73",
-            "displayName": new GameText("Gaming_Fertilizer"),
+            "displayName": "Gaming Fertilizer",
             "grants": [
                 {
                     "reference": "bun_l",
@@ -4138,7 +4237,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest74", <CodeGrantsModel>{
             "item": "Quest74",
-            "displayName": new GameText("Rift_Tear"),
+            "displayName": "Rift Tear",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4151,7 +4250,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest77", <CodeGrantsModel>{
             "item": "Quest77",
-            "displayName": new GameText("Gold|Pocketwatch"),
+            "displayName": "Gold Pocketwatch",
             "grants": [
                 {
                     "reference": "bun_s",
@@ -4171,7 +4270,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest81", <CodeGrantsModel>{
             "item": "Quest81",
-            "displayName": new GameText("Compost_Bag"),
+            "displayName": "Compost Bag",
             "grants": [
                 {
                     "reference": "bun_r",
@@ -4191,7 +4290,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest82", <CodeGrantsModel>{
             "item": "Quest82",
-            "displayName": new GameText("Summoner_Stone"),
+            "displayName": "Summoner Stone",
             "grants": [
                 {
                     "reference": "bun_r",
@@ -4211,7 +4310,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest89", <CodeGrantsModel>{
             "item": "Quest89",
-            "displayName": new GameText("Event_Point"),
+            "displayName": "Event Point",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -4231,7 +4330,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest90", <CodeGrantsModel>{
             "item": "Quest90",
-            "displayName": new GameText("Blinding_Lantern"),
+            "displayName": "Blinding Lantern",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._customEvent_CavernStuffz3",
@@ -4328,7 +4427,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest93", <CodeGrantsModel>{
             "item": "Quest93",
-            "displayName": new GameText("Worship_Floppy|Disc"),
+            "displayName": "Worship Floppy Disc",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -4341,7 +4440,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest98", <CodeGrantsModel>{
             "item": "Quest98",
-            "displayName": new GameText("Charred_Fragment"),
+            "displayName": "Charred Fragment",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -4354,7 +4453,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Quest99", <CodeGrantsModel>{
             "item": "Quest99",
-            "displayName": new GameText("Prisma_Bubble"),
+            "displayName": "Prisma Bubble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4367,7 +4466,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGenh", <CodeGrantsModel>{
             "item": "RGenh",
-            "displayName": new GameText("Parchment_of|Enchantment"),
+            "displayName": "Parchment of Enchantment",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4380,7 +4479,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGenhB", <CodeGrantsModel>{
             "item": "RGenhB",
-            "displayName": new GameText("Parchment_of|Cease_and_Desist"),
+            "displayName": "Parchment of Cease and Desist",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4393,7 +4492,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGshard0", <CodeGrantsModel>{
             "item": "RGshard0",
-            "displayName": new GameText("Leafy_Marble"),
+            "displayName": "Leafy Marble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4406,7 +4505,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGshard1", <CodeGrantsModel>{
             "item": "RGshard1",
-            "displayName": new GameText("Sandy_Marble"),
+            "displayName": "Sandy Marble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4419,7 +4518,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGshard2", <CodeGrantsModel>{
             "item": "RGshard2",
-            "displayName": new GameText("Frosty_Marble"),
+            "displayName": "Frosty Marble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4432,7 +4531,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGshard3", <CodeGrantsModel>{
             "item": "RGshard3",
-            "displayName": new GameText("Sparkly_Marble"),
+            "displayName": "Sparkly Marble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4445,7 +4544,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGshard4", <CodeGrantsModel>{
             "item": "RGshard4",
-            "displayName": new GameText("Toasty_Marble"),
+            "displayName": "Toasty Marble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4458,7 +4557,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGshard5", <CodeGrantsModel>{
             "item": "RGshard5",
-            "displayName": new GameText("Wispy_Marble"),
+            "displayName": "Wispy Marble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4471,7 +4570,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGshard6", <CodeGrantsModel>{
             "item": "RGshard6",
-            "displayName": new GameText("Briny_Marble"),
+            "displayName": "Briny Marble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4484,7 +4583,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("RGshard7", <CodeGrantsModel>{
             "item": "RGshard7",
-            "displayName": new GameText("NoNotYety_Marble"),
+            "displayName": "NoNotYety Marble",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4497,7 +4596,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("ResetBox", <CodeGrantsModel>{
             "item": "ResetBox",
-            "displayName": new GameText("Post_Office_Box|Reseto_Magnifico"),
+            "displayName": "Post Office Box Reseto Magnifico",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene.init",
@@ -4510,7 +4609,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("SmithingRecipes1", <CodeGrantsModel>{
             "item": "SmithingRecipes1",
-            "displayName": new GameText("Beginner_Recipe"),
+            "displayName": "Beginner Recipe",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
@@ -4551,7 +4650,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("SmithingRecipes2", <CodeGrantsModel>{
             "item": "SmithingRecipes2",
-            "displayName": new GameText("Novice_Recipe"),
+            "displayName": "Novice Recipe",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
@@ -4564,7 +4663,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("SmithingRecipes3", <CodeGrantsModel>{
             "item": "SmithingRecipes3",
-            "displayName": new GameText("Apprentice_Recipe"),
+            "displayName": "Apprentice Recipe",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_189._customBlock_QuestStarted",
@@ -4577,7 +4676,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Soul1", <CodeGrantsModel>{
             "item": "Soul1",
-            "displayName": new GameText("Forest_Soul"),
+            "displayName": "Forest Soul",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
@@ -4625,7 +4724,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Soul2", <CodeGrantsModel>{
             "item": "Soul2",
-            "displayName": new GameText("Dune_Soul"),
+            "displayName": "Dune Soul",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
@@ -4673,7 +4772,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Soul3", <CodeGrantsModel>{
             "item": "Soul3",
-            "displayName": new GameText("Rooted_Soul"),
+            "displayName": "Rooted Soul",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
@@ -4721,7 +4820,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Soul4", <CodeGrantsModel>{
             "item": "Soul4",
-            "displayName": new GameText("Frigid_Soul"),
+            "displayName": "Frigid Soul",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
@@ -4769,7 +4868,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Soul5", <CodeGrantsModel>{
             "item": "Soul5",
-            "displayName": new GameText("Squishy_Soul"),
+            "displayName": "Squishy Soul",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
@@ -4817,7 +4916,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Soul6", <CodeGrantsModel>{
             "item": "Soul6",
-            "displayName": new GameText("Oozie_Soul"),
+            "displayName": "Oozie Soul",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
@@ -4865,7 +4964,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Soul7", <CodeGrantsModel>{
             "item": "Soul7",
-            "displayName": new GameText("Breezy_Soul"),
+            "displayName": "Breezy Soul",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
@@ -4913,7 +5012,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Soul8", <CodeGrantsModel>{
             "item": "Soul8",
-            "displayName": new GameText("Deepsea_Soul"),
+            "displayName": "Deepsea Soul",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_340._customEvent_TrapStuff",
@@ -4961,7 +5060,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("StampA38", <CodeGrantsModel>{
             "item": "StampA38",
-            "displayName": new GameText("Golden_Sixes|Stamp"),
+            "displayName": "Golden Sixes Stamp",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_Released",
@@ -4974,7 +5073,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("StampA39", <CodeGrantsModel>{
             "item": "StampA39",
-            "displayName": new GameText("Stat_Wallstreet|Stamp"),
+            "displayName": "Stat Wallstreet Stamp",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_Released",
@@ -4987,7 +5086,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("StampB32", <CodeGrantsModel>{
             "item": "StampB32",
-            "displayName": new GameText("Amplestample_Stamp"),
+            "displayName": "Amplestample Stamp",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_Released",
@@ -5000,7 +5099,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("StampB47", <CodeGrantsModel>{
             "item": "StampB47",
-            "displayName": new GameText("Skelefish_Stamp"),
+            "displayName": "Skelefish Stamp",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_623._event_Released",
@@ -5013,7 +5112,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Tach0", <CodeGrantsModel>{
             "item": "Tach0",
-            "displayName": new GameText("Singulon"),
+            "displayName": "Singulon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5026,7 +5125,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Tach1", <CodeGrantsModel>{
             "item": "Tach1",
-            "displayName": new GameText("Doubulon"),
+            "displayName": "Doubulon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5039,7 +5138,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Tach2", <CodeGrantsModel>{
             "item": "Tach2",
-            "displayName": new GameText("Verdon"),
+            "displayName": "Verdon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5052,7 +5151,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Tach3", <CodeGrantsModel>{
             "item": "Tach3",
-            "displayName": new GameText("Bludon"),
+            "displayName": "Bludon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5065,7 +5164,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Tach4", <CodeGrantsModel>{
             "item": "Tach4",
-            "displayName": new GameText("Massivon"),
+            "displayName": "Massivon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5078,7 +5177,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Tach5", <CodeGrantsModel>{
             "item": "Tach5",
-            "displayName": new GameText("Aurion"),
+            "displayName": "Aurion",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5091,7 +5190,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("TalentBook1", <CodeGrantsModel>{
             "item": "TalentBook1",
-            "displayName": new GameText("Special_Talent|Book"),
+            "displayName": "Special Talent Book",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5209,7 +5308,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("TalentPoint1", <CodeGrantsModel>{
             "item": "TalentPoint1",
-            "displayName": new GameText("Talent_Point|Tab_1"),
+            "displayName": "Talent Point Tab 1",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5222,7 +5321,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("TalentPoint2", <CodeGrantsModel>{
             "item": "TalentPoint2",
-            "displayName": new GameText("Talent_Point|Tab_2"),
+            "displayName": "Talent Point Tab 2",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5242,7 +5341,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("TalentPoint3", <CodeGrantsModel>{
             "item": "TalentPoint3",
-            "displayName": new GameText("Talent_Point|Tab_3"),
+            "displayName": "Talent Point Tab 3",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5262,7 +5361,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("TalentPoint4", <CodeGrantsModel>{
             "item": "TalentPoint4",
-            "displayName": new GameText("Talent_Point|Tab_4"),
+            "displayName": "Talent Point Tab 4",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5275,7 +5374,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("TalentPoint6", <CodeGrantsModel>{
             "item": "TalentPoint6",
-            "displayName": new GameText("Talent_Point|Special_Tab"),
+            "displayName": "Talent Point Special Tab",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_1._event_KILL",
@@ -5288,7 +5387,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Timecandy2", <CodeGrantsModel>{
             "item": "Timecandy2",
-            "displayName": new GameText("2_HR_Time_Candy"),
+            "displayName": "2 HR Time Candy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -5336,7 +5435,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Timecandy3", <CodeGrantsModel>{
             "item": "Timecandy3",
-            "displayName": new GameText("4_HR_Time_Candy"),
+            "displayName": "4 HR Time Candy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -5384,7 +5483,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Timecandy4", <CodeGrantsModel>{
             "item": "Timecandy4",
-            "displayName": new GameText("12_HR_Time_Candy"),
+            "displayName": "12 HR Time Candy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -5418,7 +5517,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Timecandy5", <CodeGrantsModel>{
             "item": "Timecandy5",
-            "displayName": new GameText("24_HR_Time_Candy"),
+            "displayName": "24 HR Time Candy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -5466,7 +5565,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Timecandy6", <CodeGrantsModel>{
             "item": "Timecandy6",
-            "displayName": new GameText("72_HR_Time_Candy"),
+            "displayName": "72 HR Time Candy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -5486,7 +5585,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Timecandy7", <CodeGrantsModel>{
             "item": "Timecandy7",
-            "displayName": new GameText("Steamy_Time_Candy"),
+            "displayName": "Steamy Time Candy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_12._customBlock_ArbitraryCode",
@@ -5513,7 +5612,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Timecandy9", <CodeGrantsModel>{
             "item": "Timecandy9",
-            "displayName": new GameText("Cosmic_Time_Candy"),
+            "displayName": "Cosmic Time Candy",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
@@ -5526,7 +5625,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("TixCol", <CodeGrantsModel>{
             "item": "TixCol",
-            "displayName": new GameText("Colosseum_Ticket"),
+            "displayName": "Colosseum Ticket",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_EZAccessClick",
@@ -5574,7 +5673,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trash", <CodeGrantsModel>{
             "item": "Trash",
-            "displayName": new GameText("Broken_Weapon"),
+            "displayName": "Broken Weapon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -5587,7 +5686,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trash2", <CodeGrantsModel>{
             "item": "Trash2",
-            "displayName": new GameText("Dried_Paint_Blob"),
+            "displayName": "Dried Paint Blob",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -5600,7 +5699,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trash3", <CodeGrantsModel>{
             "item": "Trash3",
-            "displayName": new GameText("Engraved_Bullet"),
+            "displayName": "Engraved Bullet",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_91._event_Updating2",
@@ -5613,7 +5712,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Tree7D", <CodeGrantsModel>{
             "item": "Tree7D",
-            "displayName": new GameText("Wispy_Tree_Log"),
+            "displayName": "Wispy Tree Log",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_DungAction",
@@ -5626,7 +5725,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trophy12", <CodeGrantsModel>{
             "item": "Trophy12",
-            "displayName": new GameText("Megalodon"),
+            "displayName": "Megalodon",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_229._event_Minigames1",
@@ -5639,7 +5738,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trophy14", <CodeGrantsModel>{
             "item": "Trophy14",
-            "displayName": new GameText("Beach_Bro"),
+            "displayName": "Beach Bro",
             "grants": [
                 {
                     "reference": "bun_f",
@@ -5659,7 +5758,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trophy16", <CodeGrantsModel>{
             "item": "Trophy16",
-            "displayName": new GameText("Idle_Skiller"),
+            "displayName": "Idle Skiller",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_345._customBlock_ActionBlock",
@@ -5672,7 +5771,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trophy24", <CodeGrantsModel>{
             "item": "Trophy24",
-            "displayName": new GameText("Nine_Dart_Finish"),
+            "displayName": "Nine Dart Finish",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_510._event_Darts",
@@ -5692,7 +5791,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trophy3", <CodeGrantsModel>{
             "item": "Trophy3",
-            "displayName": new GameText("Club_Member"),
+            "displayName": "Club Member",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_116._event_Quests2",
@@ -5705,7 +5804,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trophy5", <CodeGrantsModel>{
             "item": "Trophy5",
-            "displayName": new GameText("Dice_Dynamo"),
+            "displayName": "Dice Dynamo",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_209.init",
@@ -5718,7 +5817,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trophy7", <CodeGrantsModel>{
             "item": "Trophy7",
-            "displayName": new GameText("Original_Gamer"),
+            "displayName": "Original Gamer",
             "grants": [
                 {
                     "reference": "scripts.SceneEvents_4._event_OGgamer",
@@ -5731,7 +5830,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("Trophy8", <CodeGrantsModel>{
             "item": "Trophy8",
-            "displayName": new GameText("Trailblazer"),
+            "displayName": "Trailblazer",
             "grants": [
                 {
                     "reference": "bun_a",
@@ -5751,7 +5850,7 @@ export const initCodeGrantRepo = () => {
         }),
         new CodeGrantsBase("XP", <CodeGrantsModel>{
             "item": "XP",
-            "displayName": new GameText("Experience"),
+            "displayName": "Experience",
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_124._customBlock_dungeonKill",

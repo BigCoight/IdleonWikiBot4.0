@@ -6069,14 +6069,14 @@
     "sources": [
       {"source": "fm_rat", "route": "Direct", "chance": 1e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Verminous Card"
   },
   {
     "item": "CardsA14",
     "sources": [
       {"source": "Crystal0", "route": "Direct", "chance": 0.01, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crystal Carrot Card"
   },
   {
     "item": "StampC3",
@@ -6193,7 +6193,7 @@
     "sources": [
       {"source": "Crystal1", "route": "Direct", "chance": 0.008, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crystal Crabal Card"
   },
   {
     "item": "DropTable6",
@@ -6283,7 +6283,7 @@
     "sources": [
       {"source": "Crystal2", "route": "Direct", "chance": 0.008, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crystal Cattle Card"
   },
   {
     "item": "DropTable14",
@@ -6353,7 +6353,7 @@
     "sources": [
       {"source": "Crystal3", "route": "Direct", "chance": 0.008, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crystal Custard Card"
   },
   {
     "item": "DropTable19",
@@ -6415,7 +6415,7 @@
     "sources": [
       {"source": "Crystal4", "route": "Direct", "chance": 0.006, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crystal Capybara Card"
   },
   {
     "item": "DropTable25",
@@ -6475,7 +6475,7 @@
     "sources": [
       {"source": "Crystal5", "route": "Direct", "chance": 0.002, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crystal Candalight Card"
   },
   {
     "item": "DropTable29",
@@ -6546,7 +6546,7 @@
     "sources": [
       {"source": "Crystal6", "route": "Direct", "chance": 1e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crystal Cuttlefish Card"
   },
   {
     "item": "DropTable34",
@@ -6591,7 +6591,7 @@
     "sources": [
       {"source": "mushG", "route": "Direct", "chance": 0.002, "quantity": 1}
     ],
-    "displayName": "CardsA0"
+    "displayName": "Green Mushroom Card"
   },
   {
     "item": "EquipmentShirts16",
@@ -6619,7 +6619,7 @@
     "sources": [
       {"source": "mushR", "route": "Direct", "chance": 0.1, "quantity": 1}
     ],
-    "displayName": "CardsA1"
+    "displayName": "Red Mushroom Card"
   },
   {
     "item": "Quest15",
@@ -6641,7 +6641,7 @@
     "sources": [
       {"source": "mushW", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Wood Mushroom Card"
   },
   {
     "item": "DropTable3c",
@@ -6679,7 +6679,7 @@
     "sources": [
       {"source": "frogG", "route": "Direct", "chance": 0.003, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Frog Card"
   },
   {
     "item": "Quest3",
@@ -6721,7 +6721,7 @@
     "sources": [
       {"source": "beanG", "route": "Direct", "chance": 0.004, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Bored Bean Card"
   },
   {
     "item": "StoneA2",
@@ -6752,7 +6752,7 @@
     "sources": [
       {"source": "slimeG", "route": "Direct", "chance": 0.05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Slime Card"
   },
   {
     "item": "OilBarrel2",
@@ -6773,7 +6773,7 @@
     "sources": [
       {"source": "snakeG", "route": "Direct", "chance": 0.023, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Baby Boa Card"
   },
   {
     "item": "FoodHealth2",
@@ -6815,7 +6815,7 @@
     "sources": [
       {"source": "carrotO", "route": "Direct", "chance": 0.02, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Carrotman Card"
   },
   {
     "item": "EquipmentBows4",
@@ -6836,7 +6836,7 @@
     "sources": [
       {"source": "goblinG", "route": "Direct", "chance": 0.018, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Glublin Card"
   },
   {
     "item": "StoneHelm1",
@@ -6857,7 +6857,7 @@
     "sources": [
       {"source": "plank", "route": "Direct", "chance": 0.02, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Wode Board Card"
   },
   {
     "item": "Quest12",
@@ -6893,7 +6893,7 @@
     "sources": [
       {"source": "frogBIG", "route": "Direct", "chance": 0.01, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Gigafrog Card"
   },
   {
     "item": "StampA10",
@@ -6935,7 +6935,7 @@
     "sources": [
       {"source": "branch", "route": "Direct", "chance": 6e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Walking Stick Card"
   },
   {
     "item": "TreeInterior2",
@@ -6949,7 +6949,7 @@
     "sources": [
       {"source": "acorn", "route": "Direct", "chance": 5e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Nutto Card"
   },
   {
     "item": "Sewers1",
@@ -6964,7 +6964,7 @@
     "sources": [
       {"source": "poopSmall", "route": "Direct", "chance": 6e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Poop Card"
   },
   {
     "item": "Sewers1b",
@@ -6987,7 +6987,7 @@
     "sources": [
       {"source": "ratB", "route": "Direct", "chance": 5e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Rat Card"
   },
   {
     "item": "Quest14",
@@ -7008,14 +7008,14 @@
     "sources": [
       {"source": "poopD", "route": "Direct", "chance": 0.0015, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Boop Card"
   },
   {
     "item": "CardsZ0",
     "sources": [
       {"source": "babayaga", "route": "Direct", "chance": 0.03, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Baba Yaga Card"
   },
   {
     "item": "BabaYagaETC",
@@ -7036,7 +7036,7 @@
     "sources": [
       {"source": "poopBig", "route": "Direct", "chance": 0.03, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dr Defecaus Card"
   },
   {
     "item": "JobApplication",
@@ -7083,7 +7083,7 @@
     "sources": [
       {"source": "slimeB", "route": "Direct", "chance": 0.99, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Glunko The Massive Card"
   },
   {
     "item": "EquipmentPendant32",
@@ -7122,7 +7122,7 @@
     "sources": [
       {"source": "wolfA", "route": "Direct", "chance": 0.04, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Amarok Card"
   },
   {
     "item": "EquipmentHats39",
@@ -7156,7 +7156,7 @@
     "sources": [
       {"source": "wolfB", "route": "Direct", "chance": 0.02, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Chaotic Amarok Card"
   },
   {
     "item": "Quest29",
@@ -7171,7 +7171,7 @@
     "sources": [
       {"source": "wolfC", "route": "Direct", "chance": 0.02, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Radiant Amarok Card"
   },
   {
     "item": "EquipmentCape3",
@@ -7192,7 +7192,7 @@
     "sources": [
       {"source": "jarSand", "route": "Direct", "chance": 0.01, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sandy Pot Card"
   },
   {
     "item": "EquipmentHats9",
@@ -7227,7 +7227,7 @@
     "sources": [
       {"source": "mimicA", "route": "Direct", "chance": 0.009, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mimic Card"
   },
   {
     "item": "InvBag101",
@@ -7248,7 +7248,7 @@
     "sources": [
       {"source": "crabcake", "route": "Direct", "chance": 0.008, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crabcake Card"
   },
   {
     "item": "DesertA3b",
@@ -7262,7 +7262,7 @@
     "sources": [
       {"source": "shovelR", "route": "Direct", "chance": 0.04, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dig Doug Card"
   },
   {
     "item": "DesertB1",
@@ -7283,7 +7283,7 @@
     "sources": [
       {"source": "coconut", "route": "Direct", "chance": 0.007, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mafioso Card"
   },
   {
     "item": "DesertB2",
@@ -7304,7 +7304,7 @@
     "sources": [
       {"source": "sandcastle", "route": "Direct", "chance": 0.006, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sand Castle Card"
   },
   {
     "item": "DesertB3",
@@ -7318,7 +7318,7 @@
     "sources": [
       {"source": "pincermin", "route": "Direct", "chance": 0.005, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Pincermin Card"
   },
   {
     "item": "SmithingRecipes4",
@@ -7342,7 +7342,7 @@
     "sources": [
       {"source": "potato", "route": "Direct", "chance": 0.004, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mashed Potato Card"
   },
   {
     "item": "DesertC1",
@@ -7356,7 +7356,7 @@
     "sources": [
       {"source": "steak", "route": "Direct", "chance": 0.002, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Tyson Card"
   },
   {
     "item": "DesertC2",
@@ -7377,7 +7377,7 @@
     "sources": [
       {"source": "moonman", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Moonmoon Card"
   },
   {
     "item": "Quest18",
@@ -7405,7 +7405,7 @@
     "sources": [
       {"source": "sandgiant", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sand Giant Card"
   },
   {
     "item": "DesertC4",
@@ -7419,7 +7419,7 @@
     "sources": [
       {"source": "snailZ", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Snelbie Card"
   },
   {
     "item": "EquipmentPendant14",
@@ -7451,7 +7451,7 @@
     "sources": [
       {"source": "babaHour", "route": "Direct", "chance": 0.024, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Biggie Hours Card"
   },
   {
     "item": "DropTable13",
@@ -7470,7 +7470,7 @@
     "sources": [
       {"source": "babaMummy", "route": "Direct", "chance": 0.04, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "King Doot Card"
   },
   {
     "item": "Key2",
@@ -7504,7 +7504,7 @@
       {"source": "Boss2A", "route": "Direct", "chance": 0.025, "quantity": 1},
       {"source": "EfauntArm", "route": "Direct", "chance": 5e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Efaunt Card"
   },
   {
     "item": "ObolEfauntA",
@@ -7538,7 +7538,7 @@
     "sources": [
       {"source": "Boss2B", "route": "Direct", "chance": 0.016, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Chaotic Efaunt Card"
   },
   {
     "item": "EfauntDrop2",
@@ -7553,7 +7553,7 @@
     "sources": [
       {"source": "Boss2C", "route": "Direct", "chance": 0.02, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Gilded Efaunt Card"
   },
   {
     "item": "EquipmentCape4",
@@ -7574,7 +7574,7 @@
     "sources": [
       {"source": "sheep", "route": "Direct", "chance": 0.01, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sheepie Card"
   },
   {
     "item": "EquipmentStatues16",
@@ -7603,7 +7603,7 @@
     "sources": [
       {"source": "flake", "route": "Direct", "chance": 0.008, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Frost Flake Card"
   },
   {
     "item": "StampB7",
@@ -7632,7 +7632,7 @@
     "sources": [
       {"source": "stache", "route": "Direct", "chance": 0.004, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sir Stache Card"
   },
   {
     "item": "FoodPotGr3",
@@ -7661,7 +7661,7 @@
     "sources": [
       {"source": "ram", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dedotated Ram Card"
   },
   {
     "item": "EquipmentRings23",
@@ -7689,7 +7689,7 @@
     "sources": [
       {"source": "bloque", "route": "Direct", "chance": 0.002, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Bloque Card"
   },
   {
     "item": "EquipmentStatues19",
@@ -7718,7 +7718,7 @@
     "sources": [
       {"source": "mamoth", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mamooth Card"
   },
   {
     "item": "SnowB2a",
@@ -7755,7 +7755,7 @@
     "sources": [
       {"source": "snowball", "route": "Direct", "chance": 0.0005, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Snowman Card"
   },
   {
     "item": "StampB10",
@@ -7776,7 +7776,7 @@
     "sources": [
       {"source": "penguin", "route": "Direct", "chance": 0.0003, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Penguin Card"
   },
   {
     "item": "SnowB4",
@@ -7790,7 +7790,7 @@
     "sources": [
       {"source": "thermostat", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Thermister Card"
   },
   {
     "item": "StampB12",
@@ -7811,7 +7811,7 @@
     "sources": [
       {"source": "glass", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Quenchie Card"
   },
   {
     "item": "SnowC2",
@@ -7825,7 +7825,7 @@
     "sources": [
       {"source": "snakeB", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Cryosnake Card"
   },
   {
     "item": "SnowC3",
@@ -7839,7 +7839,7 @@
     "sources": [
       {"source": "speaker", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Bop Box Card"
   },
   {
     "item": "FoodHealth9",
@@ -7860,7 +7860,7 @@
     "sources": [
       {"source": "eye", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Neyeptune Card"
   },
   {
     "item": "SnowC4a",
@@ -7874,7 +7874,7 @@
     "sources": [
       {"source": "skele", "route": "Direct", "chance": 0.01, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Xylobone Card"
   },
   {
     "item": "SnowC5",
@@ -7895,14 +7895,14 @@
     "sources": [
       {"source": "skele2", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Bloodbone Card"
   },
   {
     "item": "CardsZ8",
     "sources": [
       {"source": "Boss3A", "route": "Direct", "chance": 0.007, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Chizoar Card"
   },
   {
     "item": "ObolChizoarA",
@@ -7936,7 +7936,7 @@
     "sources": [
       {"source": "Boss3B", "route": "Direct", "chance": 0.004, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Chaotic Chizoar Card"
   },
   {
     "item": "Chiz1",
@@ -7951,7 +7951,7 @@
     "sources": [
       {"source": "Boss3C", "route": "Direct", "chance": 0.002, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Blighted Chizoar Card"
   },
   {
     "item": "EquipmentCape5",
@@ -7965,7 +7965,7 @@
     "sources": [
       {"source": "mini3a", "route": "Direct", "chance": 0.2, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dilapidated Slush Card"
   },
   {
     "item": "WorshipSkull8",
@@ -7996,7 +7996,7 @@
     "sources": [
       {"source": "Boss4A", "route": "Direct", "chance": 0.004, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Massive Troll Card"
   },
   {
     "item": "ObolTroll",
@@ -8021,14 +8021,14 @@
     "sources": [
       {"source": "Boss4B", "route": "Direct", "chance": 0.002, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Chaotic Troll Card"
   },
   {
     "item": "CardsZ17",
     "sources": [
       {"source": "Boss4C", "route": "Direct", "chance": 0.003, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Blitzkrieg Troll Card"
   },
   {
     "item": "EquipmentCape6",
@@ -8042,7 +8042,7 @@
     "sources": [
       {"source": "mini4a", "route": "Direct", "chance": 0.2, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mutated Mush Card"
   },
   {
     "item": "Key4",
@@ -8074,7 +8074,7 @@
     "sources": [
       {"source": "mini5a", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Domeo Magmus Card"
   },
   {
     "item": "SmithingRecipes5",
@@ -8126,7 +8126,7 @@
     "sources": [
       {"source": "mini6a", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Demented Spiritlord Card"
   },
   {
     "item": "SmithingRecipes6",
@@ -8174,7 +8174,7 @@
     "sources": [
       {"source": "mushP", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Purp Mushroom Card"
   },
   {
     "item": "GalaxyA2",
@@ -8210,7 +8210,7 @@
     "sources": [
       {"source": "w4a2", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "TV Card"
   },
   {
     "item": "GalaxyA3",
@@ -8231,7 +8231,7 @@
     "sources": [
       {"source": "w4a3", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Donut Card"
   },
   {
     "item": "GalaxyA4",
@@ -8252,7 +8252,7 @@
     "sources": [
       {"source": "demonP", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Demon Genie Card"
   },
   {
     "item": "GalaxyB1",
@@ -8273,7 +8273,7 @@
     "sources": [
       {"source": "w4b2", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Soda Can Card"
   },
   {
     "item": "GalaxyB2",
@@ -8294,7 +8294,7 @@
     "sources": [
       {"source": "w4b1", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Flying Worm Card"
   },
   {
     "item": "GalaxyB3",
@@ -8315,7 +8315,7 @@
     "sources": [
       {"source": "w4b3", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Gelatinous Cuboid Card"
   },
   {
     "item": "EquipmentHats13",
@@ -8343,7 +8343,7 @@
     "sources": [
       {"source": "w4b4", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Choccie Card"
   },
   {
     "item": "GalaxyB5",
@@ -8364,7 +8364,7 @@
     "sources": [
       {"source": "w4b5", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Biggole Wurm Card"
   },
   {
     "item": "GalaxyC1",
@@ -8385,7 +8385,7 @@
     "sources": [
       {"source": "w4c1", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Clammie Card"
   },
   {
     "item": "GalaxyC2",
@@ -8399,7 +8399,7 @@
     "sources": [
       {"source": "w4c2", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Octodar Card"
   },
   {
     "item": "GalaxyC3",
@@ -8420,7 +8420,7 @@
     "sources": [
       {"source": "w4c3", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Flombeige Card"
   },
   {
     "item": "GalaxyC4",
@@ -8434,7 +8434,7 @@
     "sources": [
       {"source": "w4c4", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Stilted Seeker Card"
   },
   {
     "item": "LavaA1",
@@ -8456,7 +8456,7 @@
     "sources": [
       {"source": "w5a1", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Suggma Card"
   },
   {
     "item": "LavaA2",
@@ -8470,7 +8470,7 @@
     "sources": [
       {"source": "w5a2", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Maccie Card"
   },
   {
     "item": "StampC16",
@@ -8491,7 +8491,7 @@
     "sources": [
       {"source": "w5a3", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mister Brightside Card"
   },
   {
     "item": "LavaA4",
@@ -8505,7 +8505,7 @@
     "sources": [
       {"source": "w5a4", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Cheese Nub Card"
   },
   {
     "item": "InvStorageC",
@@ -8533,7 +8533,7 @@
     "sources": [
       {"source": "w5a5", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Stiltmole Card"
   },
   {
     "item": "LavaB1",
@@ -8547,7 +8547,7 @@
     "sources": [
       {"source": "w5b1", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Molti Card"
   },
   {
     "item": "LavaB2",
@@ -8561,7 +8561,7 @@
     "sources": [
       {"source": "w5b2", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Purgatory Stalker Card"
   },
   {
     "item": "LavaB3",
@@ -8582,7 +8582,7 @@
     "sources": [
       {"source": "w5b3", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Citringe Card"
   },
   {
     "item": "LavaB4",
@@ -8596,7 +8596,7 @@
     "sources": [
       {"source": "w5b4", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Lampar Card"
   },
   {
     "item": "EquipmentHats12",
@@ -8617,7 +8617,7 @@
     "sources": [
       {"source": "w5b5", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Fire Spirit Card"
   },
   {
     "item": "LavaB6",
@@ -8631,7 +8631,7 @@
     "sources": [
       {"source": "w5b6", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Biggole Mole Card"
   },
   {
     "item": "LavaC1",
@@ -8645,7 +8645,7 @@
     "sources": [
       {"source": "w5c1", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crawler Card"
   },
   {
     "item": "LavaC2",
@@ -8659,7 +8659,7 @@
     "sources": [
       {"source": "w5c2", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Tremor Wurm Card"
   },
   {
     "item": "StampA37",
@@ -8682,7 +8682,7 @@
     "sources": [
       {"source": "Boss5A", "route": "Direct", "chance": 0.0008, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Kattlekruk Card"
   },
   {
     "item": "EquipmentPendant29",
@@ -8729,7 +8729,7 @@
     "sources": [
       {"source": "Boss5B", "route": "Direct", "chance": 0.0008, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Chaotic Kattlekruk Card"
   },
   {
     "item": "StoneW7",
@@ -8750,7 +8750,7 @@
     "sources": [
       {"source": "Boss5C", "route": "Direct", "chance": 0.0008, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sacrilegious Kattlekruk Card"
   },
   {
     "item": "EquipmentCape13",
@@ -8785,7 +8785,7 @@
       {"source": "w6a1", "route": "Direct", "chance": 2.5e-05, "quantity": 1},
       {"source": "w7d1", "route": "Direct", "chance": 2.5e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sprout Spirit Card"
   },
   {
     "item": "SpiA2",
@@ -8807,7 +8807,7 @@
     "sources": [
       {"source": "w6a2", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Ricecake Card"
   },
   {
     "item": "SpiA3",
@@ -8821,7 +8821,7 @@
     "sources": [
       {"source": "w6a3", "route": "Direct", "chance": 1.5e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "River Spirit Card"
   },
   {
     "item": "SpiA4",
@@ -8835,7 +8835,7 @@
     "sources": [
       {"source": "w6a4", "route": "Direct", "chance": 1e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Baby Troll Card"
   },
   {
     "item": "SpiA5",
@@ -8856,7 +8856,7 @@
     "sources": [
       {"source": "w6a5", "route": "Direct", "chance": 8e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Woodlin Spirit Card"
   },
   {
     "item": "SpiB1",
@@ -8870,7 +8870,7 @@
     "sources": [
       {"source": "w6b1", "route": "Direct", "chance": 6e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Bamboo Spirit Card"
   },
   {
     "item": "SpiB2",
@@ -8891,7 +8891,7 @@
     "sources": [
       {"source": "w6b2", "route": "Direct", "chance": 5e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Lantern Spirit Card"
   },
   {
     "item": "SpiB3",
@@ -8905,7 +8905,7 @@
     "sources": [
       {"source": "w6b3", "route": "Direct", "chance": 3e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mama Troll Card"
   },
   {
     "item": "SpiB4",
@@ -8919,7 +8919,7 @@
     "sources": [
       {"source": "w6b4", "route": "Direct", "chance": 2e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Leek Spirit Card"
   },
   {
     "item": "SpiC1",
@@ -8933,7 +8933,7 @@
     "sources": [
       {"source": "w6c1", "route": "Direct", "chance": 1e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Ceramic Spirit Card"
   },
   {
     "item": "SpiC2",
@@ -8947,7 +8947,7 @@
     "sources": [
       {"source": "w6c2", "route": "Direct", "chance": 8e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Skydoggie Spirit Card"
   },
   {
     "item": "Line9",
@@ -8982,7 +8982,7 @@
     "sources": [
       {"source": "w6d1", "route": "Direct", "chance": 6e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Royal Egg Card"
   },
   {
     "item": "SpiD2",
@@ -8996,7 +8996,7 @@
     "sources": [
       {"source": "w6d2", "route": "Direct", "chance": 5e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Minichief Spirit Card"
   },
   {
     "item": "SpiD3",
@@ -9012,7 +9012,7 @@
     "sources": [
       {"source": "w6d3", "route": "Direct", "chance": 4e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Samurai Guardian Card"
   },
   {
     "item": "Line14",
@@ -9044,7 +9044,7 @@
       {"source": "Boss6B", "route": "Direct", "chance": 0.001, "quantity": 1},
       {"source": "Boss6C", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Emperor Card"
   },
   {
     "item": "CardsZ22",
@@ -9053,7 +9053,7 @@
       {"source": "Boss6B", "route": "Direct", "chance": 0.001, "quantity": 1},
       {"source": "Boss6C", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Chaotic Emperor Card"
   },
   {
     "item": "CardsZ23",
@@ -9062,7 +9062,7 @@
       {"source": "Boss6B", "route": "Direct", "chance": 0.001, "quantity": 1},
       {"source": "Boss6C", "route": "Direct", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sovereign Emperor Card"
   },
   {
     "item": "EquipmentCape17",
@@ -9087,7 +9087,7 @@
     "sources": [
       {"source": "caveB", "route": "Direct", "chance": 5e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Gloomie Mushroom Card"
   },
   {
     "item": "EquipmentStatues29",
@@ -9101,7 +9101,7 @@
     "sources": [
       {"source": "caveC", "route": "Direct", "chance": 5e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Ancient Golem Card"
   },
   {
     "item": "EquipmentStatues30",
@@ -9136,7 +9136,7 @@
     "sources": [
       {"source": "caveD", "route": "Direct", "chance": 0.05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Crystal Glunko Card"
   },
   {
     "item": "HoleGshape0",
@@ -9199,7 +9199,7 @@
     "sources": [
       {"source": "w7a1", "route": "Direct", "chance": 1e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Equinox Broadbass Card"
   },
   {
     "item": "SmithingRecipes7",
@@ -9239,7 +9239,7 @@
     "sources": [
       {"source": "w7a2", "route": "Direct", "chance": 6e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Doodlefish Card"
   },
   {
     "item": "w7A3",
@@ -9253,7 +9253,7 @@
     "sources": [
       {"source": "w7a3", "route": "Direct", "chance": 2.5e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Eamsy Earl Card"
   },
   {
     "item": "w7A4",
@@ -9267,7 +9267,7 @@
     "sources": [
       {"source": "w7a4", "route": "Direct", "chance": 1.5e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Shellslug Card"
   },
   {
     "item": "Coral1",
@@ -9288,7 +9288,7 @@
     "sources": [
       {"source": "w7a5", "route": "Direct", "chance": 1e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Balloonfish Card"
   },
   {
     "item": "w7A6",
@@ -9302,7 +9302,7 @@
     "sources": [
       {"source": "w7a6", "route": "Direct", "chance": 1e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Noble Clam Card"
   },
   {
     "item": "ClamPearl0",
@@ -9323,7 +9323,7 @@
     "sources": [
       {"source": "w7a7", "route": "Direct", "chance": 5e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Litterfish Card"
   },
   {
     "item": "Coral2",
@@ -9344,7 +9344,7 @@
     "sources": [
       {"source": "w7a8", "route": "Direct", "chance": 4e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Pufferblob Card"
   },
   {
     "item": "w7A9",
@@ -9358,7 +9358,7 @@
     "sources": [
       {"source": "w7a9", "route": "Direct", "chance": 3e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Demonblub Card"
   },
   {
     "item": "w7A10",
@@ -9372,7 +9372,7 @@
     "sources": [
       {"source": "w7a10", "route": "Direct", "chance": 2e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Spearfish Card"
   },
   {
     "item": "w7A11",
@@ -9386,7 +9386,7 @@
     "sources": [
       {"source": "w7a11", "route": "Direct", "chance": 1.5e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Coralcave Crab Card"
   },
   {
     "item": "Coral3",
@@ -9407,7 +9407,7 @@
     "sources": [
       {"source": "w7a12", "route": "Direct", "chance": 1e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Coralcave Guardian Card"
   },
   {
     "item": "w7B1",
@@ -9428,7 +9428,7 @@
     "sources": [
       {"source": "w7b1", "route": "Direct", "chance": 1e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Trench Fish Card"
   },
   {
     "item": "w7B2",
@@ -9442,7 +9442,7 @@
     "sources": [
       {"source": "w7b2", "route": "Direct", "chance": 7e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Boomy Mine Card"
   },
   {
     "item": "w7B3",
@@ -9456,7 +9456,7 @@
     "sources": [
       {"source": "w7b3", "route": "Direct", "chance": 5e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Pirate Underling Card"
   },
   {
     "item": "w7B4",
@@ -9470,7 +9470,7 @@
     "sources": [
       {"source": "w7b4", "route": "Direct", "chance": 3e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Eggroll Card"
   },
   {
     "item": "Coral4",
@@ -9491,7 +9491,7 @@
     "sources": [
       {"source": "w7b5", "route": "Direct", "chance": 1.5e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Jellofish Card"
   },
   {
     "item": "w7B6",
@@ -9505,7 +9505,7 @@
     "sources": [
       {"source": "w7b6", "route": "Direct", "chance": 7e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Kelpfish Card"
   },
   {
     "item": "w7B7",
@@ -9519,7 +9519,7 @@
     "sources": [
       {"source": "w7b7", "route": "Direct", "chance": 5e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mantaray Card"
   },
   {
     "item": "w7B8",
@@ -9533,7 +9533,7 @@
     "sources": [
       {"source": "w7b8", "route": "Direct", "chance": 2e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Glowfish Card"
   },
   {
     "item": "w7B9",
@@ -9547,7 +9547,7 @@
     "sources": [
       {"source": "w7b9", "route": "Direct", "chance": 1.5e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Ancientfish Card"
   },
   {
     "item": "Coral5",
@@ -9568,7 +9568,7 @@
     "sources": [
       {"source": "w7b10", "route": "Direct", "chance": 1e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Magni Pufferfin Card"
   },
   {
     "item": "w7B11",
@@ -9589,7 +9589,7 @@
     "sources": [
       {"source": "w7b11", "route": "Direct", "chance": 1e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Pirate Deckhand Card"
   },
   {
     "item": "w7B12",
@@ -9610,7 +9610,7 @@
     "sources": [
       {"source": "w7b12", "route": "Direct", "chance": 3e-08, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dreadnaught Captain Card"
   },
   {
     "item": "OakTree",
@@ -10160,7 +10160,7 @@
       {"source": "ghost", "route": "Direct", "chance": 0.05, "quantity": 1},
       {"source": "xmasEvent", "route": "Direct", "chance": 0.05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Ghost Card"
   },
   {
     "item": "Quest30",
@@ -10207,7 +10207,7 @@
     "sources": [
       {"source": "xmasEvent4", "route": "Direct", "chance": 0, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Big Ol Giftmas Box Card"
   },
   {
     "item": "EquipmentNametag11",
@@ -10275,7 +10275,7 @@
       {"source": "loveEvent2", "route": "Direct", "chance": 0.05, "quantity": 1},
       {"source": "loveEvent3", "route": "Direct", "chance": 0.05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Valenslime Card"
   },
   {
     "item": "FoodEvent5",
@@ -10379,7 +10379,7 @@
       {"source": "sheepB", "route": "Direct", "chance": 0.05, "quantity": 1},
       {"source": "EasterEvent2", "route": "Direct", "chance": 0.05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Floofie Card"
   },
   {
     "item": "StoneTe",
@@ -10413,7 +10413,7 @@
     "sources": [
       {"source": "snakeY", "route": "Direct", "chance": 0.05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Shell Snake Card"
   },
   {
     "item": "Quest42",
@@ -10434,7 +10434,7 @@
     "sources": [
       {"source": "crabcakeB", "route": "Direct", "chance": 0.03, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mr Blueberry Card"
   },
   {
     "item": "StoneT1eb",
@@ -10465,7 +10465,7 @@
     "sources": [
       {"source": "shovelY", "route": "Direct", "chance": 0.03, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Plasti Doug Card"
   },
   {
     "item": "CardsY2",
@@ -10479,7 +10479,7 @@
       {"source": "luckEvent2", "route": "Direct", "chance": 0, "quantity": 1},
       {"source": "anni5Event1", "route": "Direct", "chance": 0, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Meaning of Giftmas Card"
   },
   {
     "item": "Quest71",
@@ -10729,56 +10729,56 @@
     "sources": [
       {"source": "Copper", "route": "Direct", "chance": 0.0002, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Copper Ore Card"
   },
   {
     "item": "CardsC2",
     "sources": [
       {"source": "Iron", "route": "Direct", "chance": 0.00013, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Iron Ore Card"
   },
   {
     "item": "CardsC3",
     "sources": [
       {"source": "Gold", "route": "Direct", "chance": 0.00011, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Gold Ore Card"
   },
   {
     "item": "CardsD2",
     "sources": [
       {"source": "Plat", "route": "Direct", "chance": 8e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Platinum Ore Card"
   },
   {
     "item": "CardsD1",
     "sources": [
       {"source": "Dementia", "route": "Direct", "chance": 6e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dementia Ore Card"
   },
   {
     "item": "CardsD3",
     "sources": [
       {"source": "Void", "route": "Direct", "chance": 6e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Void Ore Card"
   },
   {
     "item": "CardsD4",
     "sources": [
       {"source": "Lustre", "route": "Direct", "chance": 6e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Lustre Ore Card"
   },
   {
     "item": "CardsF16",
     "sources": [
       {"source": "Starfire", "route": "Direct", "chance": 3e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Starfire Ore Card"
   },
   {
     "item": "CardsF29",
@@ -10786,7 +10786,7 @@
       {"source": "Dreadlo", "route": "Direct", "chance": 3e-05, "quantity": 1},
       {"source": "Marble", "route": "Direct", "chance": 0, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dreadlo Ore Card"
   },
   {
     "item": "CardsF39",
@@ -10797,98 +10797,98 @@
       {"source": "MotherlodeTREE", "route": "Direct", "chance": 0, "quantity": 1},
       {"source": "MotherlodeFISH", "route": "Direct", "chance": 0, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Godshard Ore Card"
   },
   {
     "item": "CardsF44",
     "sources": [
       {"source": "Prehistrium", "route": "Direct", "chance": 1e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Prehistrium Ore Card"
   },
   {
     "item": "CardsC4",
     "sources": [
       {"source": "OakTree", "route": "Direct", "chance": 0.0004, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Oak Logs Card"
   },
   {
     "item": "CardsC5",
     "sources": [
       {"source": "BirchTree", "route": "Direct", "chance": 0.00029, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Bleach Logs Card"
   },
   {
     "item": "CardsC6",
     "sources": [
       {"source": "JungleTree", "route": "Direct", "chance": 0.00021, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Jungle Logs Card"
   },
   {
     "item": "CardsC7",
     "sources": [
       {"source": "ForestTree", "route": "Direct", "chance": 0.00017, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Forest Fibres Card"
   },
   {
     "item": "CardsD6",
     "sources": [
       {"source": "StumpTree", "route": "Direct", "chance": 0.00013, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Veiny Logs Card"
   },
   {
     "item": "CardsD5",
     "sources": [
       {"source": "ToiletTree", "route": "Direct", "chance": 0.00012, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Potty Rolls Card"
   },
   {
     "item": "CardsD7",
     "sources": [
       {"source": "PalmTree", "route": "Direct", "chance": 0.00011, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Tropilogs Card"
   },
   {
     "item": "CardsD8",
     "sources": [
       {"source": "SaharanFoal", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Tundra Logs Card"
   },
   {
     "item": "CardsF2",
     "sources": [
       {"source": "Tree7", "route": "Direct", "chance": 0.0001, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Wispy Lumber Card"
   },
   {
     "item": "CardsF13",
     "sources": [
       {"source": "AlienTree", "route": "Direct", "chance": 1e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Alien Hive Chunk Card"
   },
   {
     "item": "CardsF12",
     "sources": [
       {"source": "Tree8", "route": "Direct", "chance": 4e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Cubed Logs Card"
   },
   {
     "item": "CardsF24",
     "sources": [
       {"source": "Tree9", "route": "Direct", "chance": 1e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Maple Logs Card"
   },
   {
     "item": "CardsF25",
@@ -10896,35 +10896,35 @@
       {"source": "Tree10", "route": "Direct", "chance": 5e-06, "quantity": 1},
       {"source": "Tree11", "route": "Direct", "chance": 1e-08, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dandielogs Card"
   },
   {
     "item": "CardsF34",
     "sources": [
       {"source": "Tree12", "route": "Direct", "chance": 4e-08, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Bamboo Logs Card"
   },
   {
     "item": "CardsF35",
     "sources": [
       {"source": "Tree13", "route": "Direct", "chance": 4e-08, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Effervescent Logs Card"
   },
   {
     "item": "CardsF40",
     "sources": [
       {"source": "Tree14", "route": "Direct", "chance": 1e-08, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Seaweed Logs Card"
   },
   {
     "item": "CardsC11",
     "sources": [
       {"source": "Bug1", "route": "Direct", "chance": 0.00042, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Fly Card"
   },
   {
     "item": "DropTable12",
@@ -10941,7 +10941,7 @@
     "sources": [
       {"source": "Bug2", "route": "Direct", "chance": 0.0003, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Butterfly Card"
   },
   {
     "item": "ButterBar",
@@ -10963,7 +10963,7 @@
       {"source": "SpelunkingCard4", "route": "Direct", "chance": 0, "quantity": 1},
       {"source": "SpelunkingCard5", "route": "Direct", "chance": 0, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Sentient Cereal Card"
   },
   {
     "item": "CardsD9",
@@ -10972,28 +10972,28 @@
       {"source": "SoulCard7", "route": "Direct", "chance": 0.00014, "quantity": 1},
       {"source": "SoulCard8", "route": "Direct", "chance": 0.00014, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Fruitfly Card"
   },
   {
     "item": "CardsF8",
     "sources": [
       {"source": "Bug5", "route": "Direct", "chance": 0.00025, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Mosquisnow Card"
   },
   {
     "item": "CardsF9",
     "sources": [
       {"source": "Bug6", "route": "Direct", "chance": 0.00025, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Flycicle Card"
   },
   {
     "item": "CardsF14",
     "sources": [
       {"source": "Bug7", "route": "Direct", "chance": 5e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Worker Bee Card"
   },
   {
     "item": "DropTable23",
@@ -11014,14 +11014,14 @@
     "sources": [
       {"source": "Bug8", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Fairy Card"
   },
   {
     "item": "CardsF26",
     "sources": [
       {"source": "Bug9", "route": "Direct", "chance": 2e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Scarab Card"
   },
   {
     "item": "CardsF27",
@@ -11029,28 +11029,28 @@
       {"source": "Bug10", "route": "Direct", "chance": 2e-05, "quantity": 1},
       {"source": "Bug11", "route": "Direct", "chance": 1e-08, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Dust Mote Card"
   },
   {
     "item": "CardsF37",
     "sources": [
       {"source": "Bug12", "route": "Direct", "chance": 5e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Ladybug Card"
   },
   {
     "item": "CardsF38",
     "sources": [
       {"source": "Bug13", "route": "Direct", "chance": 1e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Firefly Card"
   },
   {
     "item": "CardsF46",
     "sources": [
       {"source": "Bug15", "route": "Direct", "chance": 1e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Fractal Fly Card"
   },
   {
     "item": "Soul7",
@@ -11091,42 +11091,42 @@
     "sources": [
       {"source": "Spelunking0", "route": "Direct", "chance": 0.0002, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Fearful Tunnel Card"
   },
   {
     "item": "CardsF42",
     "sources": [
       {"source": "Spelunking1", "route": "Direct", "chance": 8e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Decaying Crevasse Card"
   },
   {
     "item": "CardsF43",
     "sources": [
       {"source": "Spelunking2", "route": "Direct", "chance": 3e-05, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Buried Church Card"
   },
   {
     "item": "CardsF48",
     "sources": [
       {"source": "Spelunking3", "route": "Direct", "chance": 5e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "One Way Opening Card"
   },
   {
     "item": "CardsF49",
     "sources": [
       {"source": "Spelunking4", "route": "Direct", "chance": 1e-06, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Plunder Cranny Card"
   },
   {
     "item": "CardsF50",
     "sources": [
       {"source": "Spelunking5", "route": "Direct", "chance": 3e-07, "quantity": 1}
     ],
-    "displayName": "DONTFILL"
+    "displayName": "Kelp Forest Card"
   },
   {
     "item": "Spelunking0",

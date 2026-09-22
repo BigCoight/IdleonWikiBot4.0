@@ -205,7 +205,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
     * (
         1
         + Summoning("GrimoireUpgBonus", 41, 0)
-        * getLOG(save.OptionsListAccount[332]) / 100
+        * getLOG(save.OptionsListAccount[332 = Grimoire cranium bones]) / 100
     )
     * (
         1
@@ -229,6 +229,8 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 **Uses:** `SkillStats`, `Summoning`, `Talent`, `getLOG`  
 
+**Follows on to:** [FishingEfficiency](SkillStats.md#fishingefficiency)
+
 ### Grimoire_CRITPCT
 
 ```python
@@ -240,6 +242,8 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 ```
 
 **Uses:** `SkillStats`, `Summoning`, `Talent`, `getLOG`  
+
+**Follows on to:** [FishingEfficiency](SkillStats.md#fishingefficiency)
 
 ### Grimoire_DEF
 
@@ -261,7 +265,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
     * (
         1
         + Summoning("GrimoireUpgBonus", 27, 0)
-        * getLOG(save.OptionsListAccount[331]) / 100
+        * getLOG(save.OptionsListAccount[331 = Grimoire ribcage bones]) / 100
     )
     * (
         1
@@ -297,15 +301,18 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
     * (
         1
         + (
-            save.OptionsListAccount[334] * Summoning("GrimoireUpgBonus", 13, 0)
-            + save.OptionsListAccount[335] * Summoning("GrimoireUpgBonus", 21, 0)
-            + save.OptionsListAccount[336] * Summoning("GrimoireUpgBonus", 31, 0)
+            save.OptionsListAccount[334 = Grimoire KO target count]
+              * Summoning("GrimoireUpgBonus", 13, 0)
+            + save.OptionsListAccount[335 = Grimoire elimination target count]
+              * Summoning("GrimoireUpgBonus", 21, 0)
+            + save.OptionsListAccount[336 = Grimoire annihilation target count]
+              * Summoning("GrimoireUpgBonus", 31, 0)
         ) / 100
     )
     * (
         1
         + Summoning("GrimoireUpgBonus", 18, 0)
-        * getLOG(save.OptionsListAccount[330]) / 100
+        * getLOG(save.OptionsListAccount[330 = Grimoire femur bones]) / 100
     )
     * (
         1
@@ -388,7 +395,7 @@ else:
         + (
             Summoning("GrimoireUpgBonus", 23, 0)
             + Summoning("GrimoireUpgBonus", 48, 0)
-              * getLOG(save.OptionsListAccount[333])
+              * getLOG(save.OptionsListAccount[333 = Grimoire bovinae bones])
             + ArcadeBonus(40 = +{% Deathbringer Bones)
             + MainframeBonus(121)
             + GamingStatType("PaletteBonus", 22, 0)
@@ -669,10 +676,11 @@ floor(
     floor(5 * t + floor(t / 2) * (4 + 6.5 * floor(t / 5)))
     + floor(t / 4) * (GetSetBonus("EMPEROR_SET", "Bonus", 0, 0) / 4)
     + floor(t / 10) * Dreamstuff("CloudBonus", 73)
+    + floor(t / 20) * JellyOperation("RoG_BonusQTY", 60, 0)
 ) / 100
 ```
 
-**Uses:** `Dreamstuff`, `GetSetBonus`  
+**Uses:** `Dreamstuff`, `GetSetBonus`, `JellyOperation`  
 
 ### RibbonShelfUnlocked
 
@@ -756,6 +764,7 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
     * Summoning("RooRESETbon", 0, 0)
     * (1 + Summoning("VaultUpgBonus", 45, 0) / 100)
     * (1 + Holes("GambitBonuses", 8, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 20, 0) / 100)
     * (1 + Holes2("Fountain_BonTOT", 1, 18) / 100)
     * (1 + Summoning2("MeritocBonusz", 12, 0) / 100)
     * (1 + 4 * Summoning("EventShopOwned", 52, 0))
@@ -773,7 +782,7 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
     * (1 + 8 * save.OptionsListAccount[299] / 100)
 ```
 
-**Uses:** `Holes`, `Holes2`, `Summoning`, `Summoning2`  
+**Uses:** `Holes`, `Holes2`, `JellyOperation`, `Summoning`, `Summoning2`  
 **Reads:** `OptionsListAccount`  
 
 ### RooCatchRate
@@ -829,12 +838,19 @@ Summoning("RooRESETbon", 1, 0)
 ```python
 1
     / (1 + 0.05 * save.OptionsListAccount[301]) * 1800
-    * (1 / max(1, Summoning("RooRESETbon", 4, 0)))
+    * (
+        1
+        / max(
+            1,
+            Summoning("RooRESETbon", 4, 0)
+            * (1 + JellyOperation("RoG_BonusQTY", 39, 0) / 100)
+        )
+    )
     * (1 / (1 + 2 * Summoning("RooMegafeather", 4, 0)))
     * (1 / (1 + 2 * Summoning("RooMegafeather", 7, 0)))
 ```
 
-**Uses:** `Summoning`  
+**Uses:** `JellyOperation`, `Summoning`  
 **Reads:** `OptionsListAccount`  
 
 ### RooCost
@@ -1452,6 +1468,7 @@ CustomLists.SummonUnits[floor(t)][1]
         * max(0, floor(cache.DNSM.CalcTalentMAP[595] / 100)) / 100
     )
     * (1 / (1 + Summoning("SummUpgBonus", 49, 0) / 100))
+    * (1 / (1 + JellyOperation("RoG_BonusQTY", 27, 0) / 100))
     * max(
         0.1, 1
         - max(
@@ -1484,7 +1501,7 @@ CustomLists.SummonUnits[floor(t)][1]
     )
 ```
 
-**Uses:** `ArcaneType`, `Summoning`, `SushiStuff`, `getbonus2`  
+**Uses:** `ArcaneType`, `JellyOperation`, `Summoning`, `SushiStuff`, `getbonus2`  
 **Reads:** `CustomLists`, `DNSM`, `OptionsListAccount`, `PixelHelperActor`, `Summon`  
 
 **Engine residue:** `engine-behavior`

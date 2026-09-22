@@ -2,7 +2,7 @@
   "Pebble Cove": {
     "index": 0,
     "name": "Pebble Cove",
-    "bossDepth": 6,
+    "bossDepth": 7,
     "loreBonus": "World's End island & Omnipotent Artifact tier unlocked in Sailing!",
     "discoveries": [
       "Smol Pebbles",
@@ -17,7 +17,7 @@
   "Sedimeadow": {
     "index": 1,
     "name": "Sedimeadow",
-    "bossDepth": 10,
+    "bossDepth": 11,
     "loreBonus": "Superbits in Gaming now has a 2nd page full of new upgrades!",
     "discoveries": [
       "Stubby Coral",
@@ -33,7 +33,7 @@
   "Rustbelt 03": {
     "index": 2,
     "name": "Rustbelt 03",
-    "bossDepth": 19,
+    "bossDepth": 20,
     "loreBonus": "Cards can now be upgraded to 6-Star Majestic quality!",
     "discoveries": [
       "Sheet Metal",
@@ -50,7 +50,7 @@
   "Blushpit": {
     "index": 3,
     "name": "Blushpit",
-    "bossDepth": 29,
+    "bossDepth": 30,
     "loreBonus": "Unlocks the Exotic Market tab & Medal seed type in Farming!",
     "discoveries": [
       "Lil Shroomie",
@@ -68,7 +68,7 @@
   "Chucklemire": {
     "index": 4,
     "name": "Chucklemire",
-    "bossDepth": 39,
+    "bossDepth": 40,
     "loreBonus": "Teal Summoning is now available, with new upgrades and opponents!",
     "discoveries": [
       "Cotton Candy",
@@ -87,7 +87,7 @@
   "Lunarheim": {
     "index": 5,
     "name": "Lunarheim",
-    "bossDepth": 49,
+    "bossDepth": 50,
     "loreBonus": "+30 Max LV for Cooking Meals! @ +1 Super Talent PTS! @ +2 Gallery Slots!",
     "discoveries": [
       "Skull Pile",
@@ -107,7 +107,7 @@
   "Bizarrio": {
     "index": 6,
     "name": "Bizarrio",
-    "bossDepth": 69,
+    "bossDepth": 70,
     "loreBonus": "Sigils can be upgraded a 4th time to Ethereal! @ Each one also gives +0.2% Prisma Bubble Multi!",
     "discoveries": [
       "Lil Peeper",
@@ -128,7 +128,7 @@
   "Glitter End": {
     "index": 7,
     "name": "Glitter End",
-    "bossDepth": 99,
+    "bossDepth": 100,
     "loreBonus": "Get a brand new Shape for your Research Grid!",
     "discoveries": [
       "Opie",
@@ -150,7 +150,7 @@
   "Scoutpost": {
     "index": 8,
     "name": "Scoutpost",
-    "bossDepth": 114,
+    "bossDepth": 115,
     "loreBonus": "Palette Colours now give 1.50x bonuses, and Palette Luck is +4% higher per Gaming LV",
     "discoveries": [
       "Snow",
@@ -173,7 +173,7 @@
   "Exiled Throne": {
     "index": 9,
     "name": "Exiled Throne",
-    "bossDepth": 129,
+    "bossDepth": 130,
     "loreBonus": "1.50x chance for Marble Drops on Royal Guardians, and +50 Royal Guardian Talent PTS!",
     "discoveries": [
       "Candles",
@@ -197,35 +197,35 @@
   "Name11": {
     "index": 10,
     "name": "Name11",
-    "bossDepth": 64,
+    "bossDepth": 65,
     "loreBonus": "10",
     "discoveries": []
   },
   "Name12": {
     "index": 11,
     "name": "Name12",
-    "bossDepth": 69,
+    "bossDepth": 70,
     "loreBonus": "11",
     "discoveries": []
   },
   "Name13": {
     "index": 12,
     "name": "Name13",
-    "bossDepth": 79,
+    "bossDepth": 80,
     "loreBonus": "12",
     "discoveries": []
   },
   "Name14": {
     "index": 13,
     "name": "Name14",
-    "bossDepth": 100,
+    "bossDepth": 101,
     "loreBonus": "13",
     "discoveries": []
   },
   "Name15": {
     "index": 14,
     "name": "Name15",
-    "bossDepth": 120,
+    "bossDepth": 121,
     "loreBonus": "14",
     "discoveries": []
   }

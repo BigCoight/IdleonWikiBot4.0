@@ -4,13 +4,13 @@ export interface VaultUpgradeModel {
     name: GameText,
     baseCost: number,
     costScaling: number,
-    x1: number,
     maxLevel: number,
     value: number,
     unlockRequirement: number,
-    x2: number,
-    x3: number,
     description: GameText,
     hasTooltip?: boolean,
+    filler1: number,
+    filler2: number,
+    filler3: number,
     description2: GameText
 }

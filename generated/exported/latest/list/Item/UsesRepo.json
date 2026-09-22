@@ -125,12 +125,6 @@
     "item": "BallJoePickle",
     "displayName": "BallJoePickle",
     "uses": [
-      {
-        "kind": "Bubble",
-        "repository": "BubbleRepo",
-        "key": "Vials: BALL PICKLE JAR",
-        "quantity": null
-      },
       {"kind": "Vial", "repository": "VialRepo", "key": "BALL PICKLE JAR", "quantity": null}
     ]
   },
@@ -202,7 +196,6 @@
     "item": "BobJoePickle",
     "displayName": "BobJoePickle",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: PICKLE JAR", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "PICKLE JAR", "quantity": null},
       {
         "kind": "Quest",
@@ -247,12 +240,6 @@
         "key": "Power Cauldron: WYOMING BLOOD",
         "quantity": 10
       },
-      {
-        "kind": "Bubble",
-        "repository": "BubbleRepo",
-        "key": "Vials: FLY IN MY DRINK",
-        "quantity": null
-      },
       {"kind": "Vial", "repository": "VialRepo", "key": "FLY IN MY DRINK", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Potato Chip", "quantity": 20000},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery3", "quantity": 40},
@@ -277,7 +264,6 @@
         "key": "Kazam Cauldron: GIFTS ABOUND",
         "quantity": 200
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: DUSTED DRINK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "DUSTED DRINK", "quantity": null}
     ]
   },
@@ -293,7 +279,6 @@
       },
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "CatchingNet11", "quantity": 2000000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagB10", "quantity": 2000000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: DREAMY DRINK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "DREAMY DRINK", "quantity": null}
     ]
   },
@@ -310,7 +295,6 @@
         "key": "Kazam Cauldron: ESSENCE BOOST",
         "quantity": 1500
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: LADYBUG SERUM", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "LADYBUG SERUM", "quantity": null}
     ]
   },
@@ -333,7 +317,6 @@
         "key": "Quicc Cauldron: TOME AGILITY",
         "quantity": 750
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: FIREFLY GROG", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "FIREFLY GROG", "quantity": null}
     ]
   },
@@ -350,7 +333,6 @@
         "key": "Power Cauldron: BONE BUBBLE",
         "quantity": 1000
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: TRASH DRANK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "TRASH DRANK", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery8", "quantity": 5}
     ]
@@ -440,7 +422,6 @@
         "key": "High-IQ Cauldron: GOSPEL LEADER",
         "quantity": 150
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: EW GROSS GROSS", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "EW GROSS GROSS", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Conductive Processor", "quantity": 100000},
       {"kind": "Quest", "repository": "NpcRepo", "key": "Shuvelle: Mayoral Skill", "quantity": 200}
@@ -644,7 +625,6 @@
         "key": "Power Cauldron: ROID RAGIN",
         "quantity": 1
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: COPPER CORONA", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "COPPER CORONA", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Grounded Nanochip", "quantity": 20000},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery1", "quantity": 5},
@@ -662,7 +642,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentRings2", "quantity": 100},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentPendant34", "quantity": 25},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "FishingRod2", "quantity": 200},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: BARIUM MIXTURE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "BARIUM MIXTURE", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 50},
       {"kind": "Quest", "repository": "NpcRepo", "key": "Glumlee: Learning to Smelt", "quantity": 1}
@@ -684,7 +663,6 @@
         "key": "Kazam Cauldron: LOTTO SKILLS",
         "quantity": 1
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SPOOL SPRITE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SPOOL SPRITE", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 100},
       {"kind": "Quest", "repository": "NpcRepo", "key": "Krunk: King of the Cavern", "quantity": 600},
@@ -777,7 +755,6 @@
         "key": "High-IQ Cauldron: HOCUS CHOPPUS",
         "quantity": 5
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: THUMB POW", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "THUMB POW", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 40},
       {"kind": "Quest", "repository": "NpcRepo", "key": "Krunk: King of the Cavern", "quantity": 300},
@@ -899,7 +876,6 @@
         "key": "Kazam Cauldron: PETTING THE RIFT",
         "quantity": 100
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: BLOAT DRAFT", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "BLOAT DRAFT", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Silkrode Processor", "quantity": 2000000}
     ]
@@ -924,7 +900,6 @@
     "displayName": "Tuttle",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagTr11", "quantity": 1500000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: TURTLE TISANE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "TURTLE TISANE", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery7", "quantity": 1}
     ]
@@ -942,12 +917,6 @@
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "TrapBoxSet2", "quantity": 1},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentShoes5", "quantity": 3},
-      {
-        "kind": "Bubble",
-        "repository": "BubbleRepo",
-        "key": "Vials: POISON TINCTURE",
-        "quantity": null
-      },
       {"kind": "Vial", "repository": "VialRepo", "key": "POISON TINCTURE", "quantity": null},
       {
         "kind": "Quest",
@@ -969,7 +938,6 @@
         "key": "High-IQ Cauldron: CALL ME POPE",
         "quantity": 25
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: CRAB JUICE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "CRAB JUICE", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Conductive Software", "quantity": 10000},
       {
@@ -1044,7 +1012,6 @@
         "key": "Power Cauldron: BUFF BOI TALENT",
         "quantity": 50
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: BUBONIC BURP", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "BUBONIC BURP", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery5", "quantity": 5},
       {
@@ -1143,7 +1110,6 @@
     "displayName": "Bunny",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentWands8", "quantity": 50000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: BUNNY BREW", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "BUNNY BREW", "quantity": null},
       {
         "kind": "Quest",
@@ -1205,7 +1171,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentHats66", "quantity": 1000000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagTr6", "quantity": 100000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagTr9", "quantity": 1500000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: GOOSEY GLUG", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "GOOSEY GLUG", "quantity": null},
       {
         "kind": "Quest",
@@ -1385,7 +1350,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentTools5", "quantity": 2500},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "Quest13", "quantity": 400},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentShirts5", "quantity": 2000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: MIMICRAUGHT", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "MIMICRAUGHT", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Dudes Next Door", "quantity": 95},
       {
@@ -1600,7 +1564,6 @@
         "key": "EquipmentSmithingTabs6",
         "quantity": 8500
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: DREADNOG", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "DREADNOG", "quantity": null}
     ]
   },
@@ -3073,7 +3036,6 @@
         "key": "Kazam Cauldron: DROPPIN LOADS",
         "quantity": 3
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SEAWATER", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SEAWATER", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Grounded Software", "quantity": 20000},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery3", "quantity": 30},
@@ -3117,7 +3079,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentHats106", "quantity": 10000000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagFi11", "quantity": 5000000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "FishingRod13", "quantity": 100000000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: FLAVORGIL", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "FLAVORGIL", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery8", "quantity": 5}
     ]
@@ -3126,7 +3087,6 @@
     "item": "Fish13",
     "displayName": "Equinox Fish",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SHINYFIN STEW", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SHINYFIN STEW", "quantity": null}
     ]
   },
@@ -3147,7 +3107,6 @@
         "key": "Power Cauldron: SPLOOSH SPLOOSH",
         "quantity": 100
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SLUG SLURP", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SLUG SLURP", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 100},
       {
@@ -3227,12 +3186,6 @@
     "displayName": "Sand Shark",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "InvBag111", "quantity": 10000},
-      {
-        "kind": "Bubble",
-        "repository": "BubbleRepo",
-        "key": "Vials: LONG ISLAND TEA",
-        "quantity": null
-      },
       {"kind": "Vial", "repository": "VialRepo", "key": "LONG ISLAND TEA", "quantity": null},
       {
         "kind": "Quest",
@@ -3264,7 +3217,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentSword5", "quantity": 200000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "FishingRod10", "quantity": 250000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagFi9", "quantity": 900000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: KRAKENADE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "KRAKENADE", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Omega Motherboard", "quantity": 10000000},
       {
@@ -3582,7 +3534,6 @@
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentHats18", "quantity": 50},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentShirts10", "quantity": 500},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: ANEARFUL", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "ANEARFUL", "quantity": null},
       {
         "kind": "PostOffice",
@@ -3612,7 +3563,6 @@
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentSmithingTabs2", "quantity": 100},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentPants17", "quantity": 500},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: RAMIFICOCTION", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "RAMIFICOCTION", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery2", "quantity": 10},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Dudes Next Door", "quantity": 90}
@@ -3656,7 +3606,6 @@
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentShirts32", "quantity": 100000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentRings30", "quantity": 100000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: CAPACHINO", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "CAPACHINO", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Cosmic Carrier", "quantity": 500},
       {
@@ -3713,7 +3662,6 @@
         "key": "Power Cauldron: MULTORANGE",
         "quantity": 250
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: DONUT DRINK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "DONUT DRINK", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Cosmic Carrier", "quantity": 500},
       {
@@ -3766,12 +3714,6 @@
     "item": "GalaxyB3",
     "displayName": "Tongue Bone",
     "uses": [
-      {
-        "kind": "Bubble",
-        "repository": "BubbleRepo",
-        "key": "Vials: CALCIUM CARBONATE",
-        "quantity": null
-      },
       {"kind": "Vial", "repository": "VialRepo", "key": "CALCIUM CARBONATE", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Cosmic Carrier", "quantity": 300}
     ]
@@ -3780,12 +3722,6 @@
     "item": "GalaxyB4",
     "displayName": "Crumpled Wrapper",
     "uses": [
-      {
-        "kind": "Bubble",
-        "repository": "BubbleRepo",
-        "key": "Vials: CHOCO MILKSHAKE",
-        "quantity": null
-      },
       {"kind": "Vial", "repository": "VialRepo", "key": "CHOCO MILKSHAKE", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Cosmic Carrier", "quantity": 300}
     ]
@@ -3811,7 +3747,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagM9", "quantity": 5},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentShirts34", "quantity": 5},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "FoodG13", "quantity": 1},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: PEARL SELTZER", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "PEARL SELTZER", "quantity": null},
       {"kind": "Jewel", "repository": "JewelRepo", "key": "Black Diamond Rhinestone", "quantity": 300},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Cosmic Carrier", "quantity": 1}
@@ -3829,7 +3764,6 @@
         "key": "Power Cauldron: BITE BUT NOT CHEW",
         "quantity": 200
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: ELECTROLYTE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "ELECTROLYTE", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Cosmic Carrier", "quantity": 300}
     ]
@@ -3875,7 +3809,6 @@
         "key": "EquipmentSmithingTabs7",
         "quantity": 100000
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: DABAR SPECIAL", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "DABAR SPECIAL", "quantity": null}
     ]
   },
@@ -3892,7 +3825,6 @@
         "key": "High-IQ Cauldron: NAME I GUESS",
         "quantity": 40
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: GOLD GUZZLE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "GOLD GUZZLE", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Conductive Motherboard", "quantity": 100000},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 100},
@@ -3981,7 +3913,6 @@
         "key": "High-IQ Cauldron: MAGE IS BEST",
         "quantity": 3
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: MUSHROOM SOUP", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "MUSHROOM SOUP", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery1", "quantity": 10},
       {
@@ -4022,7 +3953,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentWands1", "quantity": 1},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentShoes9", "quantity": 12},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentHats17", "quantity": 40},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: DIETER DRINK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "DIETER DRINK", "quantity": null},
       {
         "kind": "PostOffice",
@@ -4132,7 +4062,6 @@
         "key": "High-IQ Cauldron: MOLTO LOGGO",
         "quantity": 10
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: BARLEY BREW", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "BARLEY BREW", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 50},
       {
@@ -4190,7 +4119,6 @@
     "item": "Jungle2",
     "displayName": "Snake Skin",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SKINNY 0 CAL", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SKINNY 0 CAL", "quantity": null},
       {
         "kind": "PostOffice",
@@ -4242,7 +4170,6 @@
         "key": "Power Cauldron: HEARTY DIGGY",
         "quantity": 5
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: JUNGLE JUICE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "JUNGLE JUICE", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 80}
     ]
@@ -4281,7 +4208,6 @@
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagM10", "quantity": 2000000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentHats107", "quantity": 1000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: ASH AGUA", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "ASH AGUA", "quantity": null},
       {
         "kind": "Quest",
@@ -4339,7 +4265,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentBows11", "quantity": 100},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentWands10", "quantity": 100},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagM10", "quantity": 200},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: HAMPTER DRIPPY", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "HAMPTER DRIPPY", "quantity": null}
     ]
   },
@@ -4355,7 +4280,6 @@
     "displayName": "Orange Slice",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentShoes35", "quantity": 1200000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: OJ JOOCE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "OJ JOOCE", "quantity": null}
     ]
   },
@@ -4428,7 +4352,6 @@
         "key": "Kazam Cauldron: ATOM SPLIT",
         "quantity": 250
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: VENISON MALT", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "VENISON MALT", "quantity": null}
     ]
   },
@@ -4495,7 +4418,6 @@
     "displayName": "Marble Ore",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagMi10", "quantity": 2000000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: MARBLE MOCHA", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "MARBLE MOCHA", "quantity": null}
     ]
   },
@@ -4832,12 +4754,6 @@
         "key": "High-IQ Cauldron: STABLE JENIUS",
         "quantity": 1
       },
-      {
-        "kind": "Bubble",
-        "repository": "BubbleRepo",
-        "key": "Vials: SIPPY SPLINTERS",
-        "quantity": null
-      },
       {"kind": "Vial", "repository": "VialRepo", "key": "SIPPY SPLINTERS", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Grounded Motherboard", "quantity": 30000},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 200},
@@ -4953,7 +4869,6 @@
         "key": "Power Cauldron: STRONK TOOLS",
         "quantity": 60
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: BLUE FLAV", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "BLUE FLAV", "quantity": null}
     ]
   },
@@ -4986,7 +4901,6 @@
         "key": "High-IQ Cauldron: DEEP DEPTH",
         "quantity": 1000
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: ROCKY BOBA", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "ROCKY BOBA", "quantity": null}
     ]
   },
@@ -5474,7 +5388,6 @@
         "key": "High-IQ Cauldron: MATTY STAFFORD",
         "quantity": 3
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: RED MALT", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "RED MALT", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery2", "quantity": 2},
       {
@@ -5510,7 +5423,6 @@
         "key": "Power Cauldron: CARPENTER",
         "quantity": 3
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: ORANGE MALT", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "ORANGE MALT", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery3", "quantity": 2},
       {
@@ -5648,7 +5560,6 @@
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagT8", "quantity": 300},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "TrapBoxSet11", "quantity": 10000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "MaxCapBagTr11", "quantity": 10000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SHAVED ICE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SHAVED ICE", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery6", "quantity": 2},
       {
@@ -5746,12 +5657,6 @@
         "key": "Quicc Cauldron: CALL ME ASH",
         "quantity": 100
       },
-      {
-        "kind": "Bubble",
-        "repository": "BubbleRepo",
-        "key": "Vials: THE SPANISH SAHARA",
-        "quantity": null
-      },
       {"kind": "Vial", "repository": "VialRepo", "key": "THE SPANISH SAHARA", "quantity": null}
     ]
   },
@@ -5804,7 +5709,6 @@
     "item": "Sewers2",
     "displayName": "Rats Tail",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: TAIL TIME", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "TAIL TIME", "quantity": null},
       {
         "kind": "PostOffice",
@@ -5849,7 +5753,6 @@
     "displayName": "Floof Ploof",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentPants6", "quantity": 8000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: FUR REFRESHER", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "FUR REFRESHER", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery4", "quantity": 10},
       {
@@ -5958,7 +5861,6 @@
     "item": "SnowB2",
     "displayName": "Mamooth Tusk",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: ETRUSCAN LAGER", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "ETRUSCAN LAGER", "quantity": null},
       {
         "kind": "PostOffice",
@@ -6001,7 +5903,6 @@
     "item": "SnowB3",
     "displayName": "Pen",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: VISIBLE INK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "VISIBLE INK", "quantity": null},
       {
         "kind": "PostOffice",
@@ -6029,7 +5930,6 @@
     "displayName": "Snow Ball",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "Quest68", "quantity": 20},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SNOW SLURRY", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SNOW SLURRY", "quantity": null},
       {
         "kind": "PostOffice",
@@ -6049,7 +5949,6 @@
         "key": "High-IQ Cauldron: SMART BOI TALENT",
         "quantity": 150
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SIPPY CUP", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SIPPY CUP", "quantity": null},
       {"kind": "Chip", "repository": "ChipRepo", "key": "Galvanic Nanochip", "quantity": 100000},
       {
@@ -6091,7 +5990,6 @@
     "item": "SnowC4",
     "displayName": "Contact Lense",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: 40-40 PURITY", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "40-40 PURITY", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery6", "quantity": 50},
       {
@@ -6151,8 +6049,18 @@
         "key": "High-IQ Cauldron: PURPLE BARGAIN",
         "quantity": 500
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SIPPY SOUL", "quantity": null},
-      {"kind": "Vial", "repository": "VialRepo", "key": "SIPPY SOUL", "quantity": null}
+      {"kind": "Vial", "repository": "VialRepo", "key": "SIPPY SOUL", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Big Brain Time", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Skilled Dimwit", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Unending Energy", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Shiny Snitch", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Zerg Rushogen", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Some Prayer Name0", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Some Prayer Name0", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Some Prayer Name0", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Some Prayer Name0", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Some Prayer Name0", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Some Prayer Name0", "quantity": null}
     ]
   },
   {
@@ -6168,9 +6076,12 @@
         "key": "Kazam Cauldron: SAMPLE IT",
         "quantity": 15
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: CHONKER CHUG", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "CHONKER CHUG", "quantity": null},
-      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery4", "quantity": 2}
+      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery4", "quantity": 2},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Tachion of the Titans", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Balance of Precision", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Midas Minded", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Jawbreaker", "quantity": null}
     ]
   },
   {
@@ -6185,7 +6096,11 @@
         "repository": "BubbleRepo",
         "key": "Quicc Cauldron: CUZ I CATCH EM ALL",
         "quantity": 25
-      }
+      },
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "The Royal Sampler", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Antifun Spirit", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Circular Criticals", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Ruck Sack", "quantity": null}
     ]
   },
   {
@@ -6209,9 +6124,11 @@
         "key": "Power Cauldron: ORANGE BARGAIN",
         "quantity": 30
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SLOWERGY DRINK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SLOWERGY DRINK", "quantity": null},
-      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery6", "quantity": 5}
+      {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery6", "quantity": 5},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Fibers of Absence", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Vacuous Tissue", "quantity": null},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Beefy For Real", "quantity": null}
     ]
   },
   {
@@ -6228,9 +6145,16 @@
         "key": "High-IQ Cauldron: TREE SLEEPER",
         "quantity": 60
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SPOOK PINT", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SPOOK PINT", "quantity": null},
-      {"kind": "Chip", "repository": "ChipRepo", "key": "Silkrode Motherboard", "quantity": 2000000}
+      {"kind": "Chip", "repository": "ChipRepo", "key": "Silkrode Motherboard", "quantity": 2000000},
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Balance of Pain", "quantity": null},
+      {
+        "kind": "Prayer",
+        "repository": "PrayerRepo",
+        "key": "Balance of Proficiency",
+        "quantity": null
+      },
+      {"kind": "Prayer", "repository": "PrayerRepo", "key": "Glitterbug", "quantity": null}
     ]
   },
   {
@@ -6247,7 +6171,6 @@
         "key": "Power Cauldron: SLABI OREFISH",
         "quantity": 150
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: OOZIE OOBLEK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "OOZIE OOBLEK", "quantity": null}
     ]
   },
@@ -6264,7 +6187,6 @@
         "key": "High-IQ Cauldron: ESSENCE BOOST",
         "quantity": 250
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: REFRESHMENT", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "REFRESHMENT", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery7", "quantity": 2}
     ]
@@ -6284,7 +6206,6 @@
         "key": "Quicc Cauldron: DUST BUBBLE",
         "quantity": 300
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: OCTOSODA", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "OCTOSODA", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery9", "quantity": 5}
     ]
@@ -6294,7 +6215,6 @@
     "displayName": "Chapter One 'The Fear Within'",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentShoes41", "quantity": 100000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: CHAPTER CHUG", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "CHAPTER CHUG", "quantity": null}
     ]
   },
@@ -6314,7 +6234,6 @@
     "item": "Spelunking2",
     "displayName": "Chapter Three 'This is Gospel'",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: PAPER PINT", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "PAPER PINT", "quantity": null}
     ]
   },
@@ -6322,7 +6241,6 @@
     "item": "Spelunking5",
     "displayName": "Chapter Six 'Kelp Primeval'",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: CANTEEN READ", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "CANTEEN READ", "quantity": null}
     ]
   },
@@ -6345,7 +6263,6 @@
     "item": "SpiA2",
     "displayName": "Rice Cake",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: RICECAKORADE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "RICECAKORADE", "quantity": null},
       {
         "kind": "Quest",
@@ -6407,7 +6324,6 @@
     "item": "SpiB1",
     "displayName": "Leafy Branch",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: GREENLEAF TEA", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "GREENLEAF TEA", "quantity": null}
     ]
   },
@@ -6457,7 +6373,6 @@
     "item": "SpiC2",
     "displayName": "Eviscerated Chunk",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: GIBBED DRINK", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "GIBBED DRINK", "quantity": null}
     ]
   },
@@ -6507,7 +6422,6 @@
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentRings36", "quantity": 10000000},
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentRings36", "quantity": 10000000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: ROYALE COLA", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "ROYALE COLA", "quantity": null}
     ]
   },
@@ -6713,7 +6627,6 @@
         "key": "Kazam Cauldron: PROWESESSARY",
         "quantity": 20
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: TEA WITH PEA", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "TEA WITH PEA", "quantity": null},
       {"kind": "PostOffice", "repository": "PostOfficeRepo", "key": "Simple Shippin", "quantity": 125},
       {
@@ -6825,7 +6738,6 @@
         "key": "EquipmentToolsHatchet12",
         "quantity": 3000000
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: WILLOW SIPPY", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "WILLOW SIPPY", "quantity": null}
     ]
   },
@@ -6870,7 +6782,6 @@
         "key": "Power Cauldron: ESSENCE BOOST",
         "quantity": 200
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: DED SAP", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "DED SAP", "quantity": null}
     ]
   },
@@ -6892,7 +6803,6 @@
         "key": "Kazam Cauldron: FASTER NRG",
         "quantity": 1000
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SIPPY SEAWEED", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SIPPY SEAWEED", "quantity": null}
     ]
   },
@@ -6962,7 +6872,6 @@
         "key": "Quicc Cauldron: SLABO CRITTERBUG",
         "quantity": 500
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: MAPLE SYRUP", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "MAPLE SYRUP", "quantity": null}
     ]
   },
@@ -7031,7 +6940,6 @@
         "key": "High-IQ Cauldron: SEVERAPURPLE",
         "quantity": 175
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: VOID VIAL", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "VOID VIAL", "quantity": null}
     ]
   },
@@ -7183,7 +7091,6 @@
         "key": "EquipmentPunching12",
         "quantity": 500000000
       },
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: CRABOMAYSE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "CRABOMAYSE", "quantity": null}
     ]
   },
@@ -7204,7 +7111,6 @@
     "displayName": "Earl Tail",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentSword10", "quantity": 100000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: WRIGGLE WATER", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "WRIGGLE WATER", "quantity": null},
       {"kind": "Quest", "repository": "NpcRepo", "key": "Wavey Wayne: Briny Tasks", "quantity": 100}
     ]
@@ -7227,7 +7133,6 @@
     "displayName": "Scaled Fragment",
     "uses": [
       {"kind": "Recipe", "repository": "RecipeRepo", "key": "EquipmentWands14", "quantity": 100000},
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SCALE ON ICE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SCALE ON ICE", "quantity": null},
       {"kind": "Quest", "repository": "NpcRepo", "key": "Wavey Wayne: Briny Tasks", "quantity": 100}
     ]
@@ -7269,7 +7174,6 @@
     "item": "w7B12b",
     "displayName": "Pirate Ship Figurine",
     "uses": [
-      {"kind": "Bubble", "repository": "BubbleRepo", "key": "Vials: SHIPINABOTTLE", "quantity": null},
       {"kind": "Vial", "repository": "VialRepo", "key": "SHIPINABOTTLE", "quantity": null}
     ]
   },

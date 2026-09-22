@@ -1,5 +1,4 @@
 import { UseKindEnum } from '../enum/useKindEnum';
-import { GameText } from '../model/gameText';
 import { ItemUsesModel } from '../model/itemUsesModel';
 import { UseModel } from '../model/useModel';
 
@@ -11,7 +10,7 @@ export const initUsesRepo = () => {
     return [    
         new ItemUsesBase(0, <ItemUsesModel>{
             "item": "AlienTree",
-            "displayName": new GameText("Alien_Hive_Chunk"),
+            "displayName": "Alien Hive Chunk",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -53,7 +52,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(1, <ItemUsesModel>{
             "item": "BabaYagaETC",
-            "displayName": new GameText("Baba_Yaga_Baby|Eggs"),
+            "displayName": "Baba Yaga Baby Eggs",
             "uses": [
                 {
                     "kind": UseKindEnum.Jewel,
@@ -65,7 +64,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(2, <ItemUsesModel>{
             "item": "BadgeD1",
-            "displayName": new GameText("Yumyum_Desert_NPC|Completion_Token"),
+            "displayName": "Yumyum Desert NPC Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -77,7 +76,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(3, <ItemUsesModel>{
             "item": "BadgeD2",
-            "displayName": new GameText("Yumyum_Skills|Completion_Token"),
+            "displayName": "Yumyum Skills Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -89,7 +88,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(4, <ItemUsesModel>{
             "item": "BadgeD3",
-            "displayName": new GameText("Yumyum_Misc|Completion_Token"),
+            "displayName": "Yumyum Misc Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -101,7 +100,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(5, <ItemUsesModel>{
             "item": "BadgeG1",
-            "displayName": new GameText("Blunderhills_NPC|Completion_Token"),
+            "displayName": "Blunderhills NPC Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -113,7 +112,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(6, <ItemUsesModel>{
             "item": "BadgeG2",
-            "displayName": new GameText("Blunder_Skills|Completion_Token"),
+            "displayName": "Blunder Skills Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -125,7 +124,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(7, <ItemUsesModel>{
             "item": "BadgeG3",
-            "displayName": new GameText("Blunderhills_Misc|Completion_Token"),
+            "displayName": "Blunderhills Misc Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -137,7 +136,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(8, <ItemUsesModel>{
             "item": "BadgeI1",
-            "displayName": new GameText("Tundra_NPC|Completion_Token"),
+            "displayName": "Tundra NPC Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -149,7 +148,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(9, <ItemUsesModel>{
             "item": "BadgeI2",
-            "displayName": new GameText("Tundra_Skills|Completion_Token"),
+            "displayName": "Tundra Skills Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -161,7 +160,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(10, <ItemUsesModel>{
             "item": "BadgeI3",
-            "displayName": new GameText("Tundra_Misc|Completion_Token"),
+            "displayName": "Tundra Misc Completion Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -173,14 +172,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(11, <ItemUsesModel>{
             "item": "BallJoePickle",
-            "displayName": new GameText("BallJoePickle"),
+            "displayName": "BallJoePickle",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: BALL PICKLE JAR",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -191,7 +184,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(12, <ItemUsesModel>{
             "item": "BirchTree",
-            "displayName": new GameText("Bleach_Logs"),
+            "displayName": "Bleach Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -275,7 +268,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(13, <ItemUsesModel>{
             "item": "Bits",
-            "displayName": new GameText("Bits"),
+            "displayName": "Bits",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -305,14 +298,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(14, <ItemUsesModel>{
             "item": "BobJoePickle",
-            "displayName": new GameText("BobJoePickle"),
+            "displayName": "BobJoePickle",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: PICKLE JAR",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -347,7 +334,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(15, <ItemUsesModel>{
             "item": "Bug1",
-            "displayName": new GameText("Fly"),
+            "displayName": "Fly",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -398,12 +385,6 @@ export const initUsesRepo = () => {
                     "quantity": 10
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: FLY IN MY DRINK",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "FLY IN MY DRINK",
@@ -431,7 +412,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(16, <ItemUsesModel>{
             "item": "Bug10",
-            "displayName": new GameText("Dust_Mote"),
+            "displayName": "Dust Mote",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -458,12 +439,6 @@ export const initUsesRepo = () => {
                     "quantity": 200
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: DUSTED DRINK",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "DUSTED DRINK",
@@ -473,7 +448,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(17, <ItemUsesModel>{
             "item": "Bug11",
-            "displayName": new GameText("Dream_Particulate"),
+            "displayName": "Dream Particulate",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -494,12 +469,6 @@ export const initUsesRepo = () => {
                     "quantity": 2000000
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: DREAMY DRINK",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "DREAMY DRINK",
@@ -509,7 +478,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(18, <ItemUsesModel>{
             "item": "Bug12",
-            "displayName": new GameText("Ladybug"),
+            "displayName": "Ladybug",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -536,12 +505,6 @@ export const initUsesRepo = () => {
                     "quantity": 1500
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: LADYBUG SERUM",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "LADYBUG SERUM",
@@ -551,7 +514,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(19, <ItemUsesModel>{
             "item": "Bug13",
-            "displayName": new GameText("Firefly"),
+            "displayName": "Firefly",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -584,12 +547,6 @@ export const initUsesRepo = () => {
                     "quantity": 750
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: FIREFLY GROG",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "FIREFLY GROG",
@@ -599,7 +556,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(20, <ItemUsesModel>{
             "item": "Bug15",
-            "displayName": new GameText("Litterbug"),
+            "displayName": "Litterbug",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -626,12 +583,6 @@ export const initUsesRepo = () => {
                     "quantity": 1000
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: TRASH DRANK",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "TRASH DRANK",
@@ -647,7 +598,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(21, <ItemUsesModel>{
             "item": "Bug2",
-            "displayName": new GameText("Butterfly"),
+            "displayName": "Butterfly",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -713,7 +664,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(22, <ItemUsesModel>{
             "item": "Bug3",
-            "displayName": new GameText("Sentient_Cereal"),
+            "displayName": "Sentient Cereal",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -749,7 +700,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(23, <ItemUsesModel>{
             "item": "Bug4",
-            "displayName": new GameText("Fruitfly"),
+            "displayName": "Fruitfly",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -809,7 +760,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(24, <ItemUsesModel>{
             "item": "Bug5",
-            "displayName": new GameText("Mosquisnow"),
+            "displayName": "Mosquisnow",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -836,12 +787,6 @@ export const initUsesRepo = () => {
                     "quantity": 150
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: EW GROSS GROSS",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "EW GROSS GROSS",
@@ -863,7 +808,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(25, <ItemUsesModel>{
             "item": "Bug6",
-            "displayName": new GameText("Flycicle"),
+            "displayName": "Flycicle",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -899,7 +844,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(26, <ItemUsesModel>{
             "item": "Bug7",
-            "displayName": new GameText("Worker_Bee"),
+            "displayName": "Worker Bee",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -941,7 +886,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(27, <ItemUsesModel>{
             "item": "Bug8",
-            "displayName": new GameText("Fairy"),
+            "displayName": "Fairy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -995,7 +940,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(28, <ItemUsesModel>{
             "item": "Bug9",
-            "displayName": new GameText("Scarab"),
+            "displayName": "Scarab",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1019,7 +964,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(29, <ItemUsesModel>{
             "item": "Bullet",
-            "displayName": new GameText("Bullet"),
+            "displayName": "Bullet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1037,7 +982,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(30, <ItemUsesModel>{
             "item": "CatchingNet10",
-            "displayName": new GameText("Dreadlo_Matted|Netting"),
+            "displayName": "Dreadlo Matted Netting",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1049,7 +994,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(31, <ItemUsesModel>{
             "item": "CatchingNet11",
-            "displayName": new GameText("Marbiglass|Netting"),
+            "displayName": "Marbiglass Netting",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1061,7 +1006,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(32, <ItemUsesModel>{
             "item": "CatchingNet12",
-            "displayName": new GameText("Wrangler_of_the|Qoxzul"),
+            "displayName": "Wrangler of the Qoxzul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1073,7 +1018,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(33, <ItemUsesModel>{
             "item": "CatchingNet3",
-            "displayName": new GameText("Reinforced_Net"),
+            "displayName": "Reinforced Net",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1085,7 +1030,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(34, <ItemUsesModel>{
             "item": "CatchingNet4",
-            "displayName": new GameText("Golden_Net"),
+            "displayName": "Golden Net",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1103,7 +1048,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(35, <ItemUsesModel>{
             "item": "CatchingNet5",
-            "displayName": new GameText("Platinet"),
+            "displayName": "Platinet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1115,7 +1060,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(36, <ItemUsesModel>{
             "item": "CatchingNet6",
-            "displayName": new GameText("Dementia_Net"),
+            "displayName": "Dementia Net",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1127,7 +1072,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(37, <ItemUsesModel>{
             "item": "CatchingNet7",
-            "displayName": new GameText("Void_Imperium_Net"),
+            "displayName": "Void Imperium Net",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1139,7 +1084,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(38, <ItemUsesModel>{
             "item": "CatchingNet8",
-            "displayName": new GameText("Lustre_Netting"),
+            "displayName": "Lustre Netting",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1151,7 +1096,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(39, <ItemUsesModel>{
             "item": "CatchingNet9",
-            "displayName": new GameText("Starfire_Trim|Netting"),
+            "displayName": "Starfire Trim Netting",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1163,7 +1108,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(40, <ItemUsesModel>{
             "item": "Chiz0",
-            "displayName": new GameText("Chizoar_Spike"),
+            "displayName": "Chizoar Spike",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1199,7 +1144,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(41, <ItemUsesModel>{
             "item": "Chiz1",
-            "displayName": new GameText("Chizoar_Stalagmite"),
+            "displayName": "Chizoar Stalagmite",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1211,7 +1156,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(42, <ItemUsesModel>{
             "item": "Copper",
-            "displayName": new GameText("Copper_Ore"),
+            "displayName": "Copper Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1280,12 +1225,6 @@ export const initUsesRepo = () => {
                     "quantity": 1
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: COPPER CORONA",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "COPPER CORONA",
@@ -1319,7 +1258,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(43, <ItemUsesModel>{
             "item": "CopperBar",
-            "displayName": new GameText("Copper_Bar"),
+            "displayName": "Copper Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1358,12 +1297,6 @@ export const initUsesRepo = () => {
                     "quantity": 200
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: BARIUM MIXTURE",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "BARIUM MIXTURE",
@@ -1385,7 +1318,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(44, <ItemUsesModel>{
             "item": "CraftMat1",
-            "displayName": new GameText("Thread"),
+            "displayName": "Thread",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1430,12 +1363,6 @@ export const initUsesRepo = () => {
                     "quantity": 1
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SPOOL SPRITE",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "SPOOL SPRITE",
@@ -1463,7 +1390,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(45, <ItemUsesModel>{
             "item": "CraftMat10",
-            "displayName": new GameText("Lugi_Bracket"),
+            "displayName": "Lugi Bracket",
             "uses": [
                 {
                     "kind": UseKindEnum.Chip,
@@ -1475,7 +1402,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(46, <ItemUsesModel>{
             "item": "CraftMat11",
-            "displayName": new GameText("Purple_Screw"),
+            "displayName": "Purple Screw",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1493,7 +1420,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(47, <ItemUsesModel>{
             "item": "CraftMat12",
-            "displayName": new GameText("Thingymabob"),
+            "displayName": "Thingymabob",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1505,7 +1432,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(48, <ItemUsesModel>{
             "item": "CraftMat13",
-            "displayName": new GameText("Tangled_Cords"),
+            "displayName": "Tangled Cords",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -1517,7 +1444,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(49, <ItemUsesModel>{
             "item": "CraftMat14",
-            "displayName": new GameText("PVC_Pipe"),
+            "displayName": "PVC Pipe",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -1535,7 +1462,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(50, <ItemUsesModel>{
             "item": "CraftMat2",
-            "displayName": new GameText("Crimson_String"),
+            "displayName": "Crimson String",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1547,7 +1474,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(51, <ItemUsesModel>{
             "item": "CraftMat3",
-            "displayName": new GameText("Cue_Tape"),
+            "displayName": "Cue Tape",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1565,7 +1492,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(52, <ItemUsesModel>{
             "item": "CraftMat5",
-            "displayName": new GameText("Trusty_Nails"),
+            "displayName": "Trusty Nails",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1596,12 +1523,6 @@ export const initUsesRepo = () => {
                     "repository": "BubbleRepo",
                     "key": "High-IQ Cauldron: HOCUS CHOPPUS",
                     "quantity": 5
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: THUMB POW",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -1637,7 +1558,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(53, <ItemUsesModel>{
             "item": "CraftMat6",
-            "displayName": new GameText("Boring_Brick"),
+            "displayName": "Boring Brick",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1661,7 +1582,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(54, <ItemUsesModel>{
             "item": "CraftMat7",
-            "displayName": new GameText("Chain_Link"),
+            "displayName": "Chain Link",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1703,7 +1624,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(55, <ItemUsesModel>{
             "item": "CraftMat8",
-            "displayName": new GameText("Pinion_Spur"),
+            "displayName": "Pinion Spur",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -1721,7 +1642,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(56, <ItemUsesModel>{
             "item": "CraftMat9",
-            "displayName": new GameText("Leather_Hide"),
+            "displayName": "Leather Hide",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1757,7 +1678,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(57, <ItemUsesModel>{
             "item": "Critter1",
-            "displayName": new GameText("Froge"),
+            "displayName": "Froge",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1787,7 +1708,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(58, <ItemUsesModel>{
             "item": "Critter10",
-            "displayName": new GameText("Blobfish"),
+            "displayName": "Blobfish",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1820,12 +1741,6 @@ export const initUsesRepo = () => {
                     "quantity": 100
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: BLOAT DRAFT",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "BLOAT DRAFT",
@@ -1841,7 +1756,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(59, <ItemUsesModel>{
             "item": "Critter10A",
-            "displayName": new GameText("Voodofish"),
+            "displayName": "Voodofish",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1871,19 +1786,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(60, <ItemUsesModel>{
             "item": "Critter11",
-            "displayName": new GameText("Tuttle"),
+            "displayName": "Tuttle",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "MaxCapBagTr11",
                     "quantity": 1500000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: TURTLE TISANE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -1901,7 +1810,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(61, <ItemUsesModel>{
             "item": "Critter11A",
-            "displayName": new GameText("Tottoise"),
+            "displayName": "Tottoise",
             "uses": [
                 {
                     "kind": UseKindEnum.Jewel,
@@ -1913,7 +1822,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(62, <ItemUsesModel>{
             "item": "Critter1A",
-            "displayName": new GameText("Poison_Froge"),
+            "displayName": "Poison Froge",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1926,12 +1835,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "EquipmentShoes5",
                     "quantity": 3
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: POISON TINCTURE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -1949,7 +1852,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(63, <ItemUsesModel>{
             "item": "Critter2",
-            "displayName": new GameText("Crabbo"),
+            "displayName": "Crabbo",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -1968,12 +1871,6 @@ export const initUsesRepo = () => {
                     "repository": "BubbleRepo",
                     "key": "High-IQ Cauldron: CALL ME POPE",
                     "quantity": 25
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: CRAB JUICE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -1997,7 +1894,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(64, <ItemUsesModel>{
             "item": "Critter2A",
-            "displayName": new GameText("Mutant_Crabbo"),
+            "displayName": "Mutant Crabbo",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2021,7 +1918,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(65, <ItemUsesModel>{
             "item": "Critter3",
-            "displayName": new GameText("Scorpie"),
+            "displayName": "Scorpie",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -2045,7 +1942,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(66, <ItemUsesModel>{
             "item": "Critter3A",
-            "displayName": new GameText("Crescent_Scorpie"),
+            "displayName": "Crescent Scorpie",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2075,7 +1972,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(67, <ItemUsesModel>{
             "item": "Critter4",
-            "displayName": new GameText("Mousey"),
+            "displayName": "Mousey",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2088,12 +1985,6 @@ export const initUsesRepo = () => {
                     "repository": "BubbleRepo",
                     "key": "Power Cauldron: BUFF BOI TALENT",
                     "quantity": 50
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: BUBONIC BURP",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -2117,7 +2008,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(68, <ItemUsesModel>{
             "item": "Critter4A",
-            "displayName": new GameText("Nakeo_Moleo"),
+            "displayName": "Nakeo Moleo",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2135,7 +2026,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(69, <ItemUsesModel>{
             "item": "Critter5",
-            "displayName": new GameText("Owlio"),
+            "displayName": "Owlio",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2159,7 +2050,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(70, <ItemUsesModel>{
             "item": "Critter5A",
-            "displayName": new GameText("Minervowl"),
+            "displayName": "Minervowl",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2189,7 +2080,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(71, <ItemUsesModel>{
             "item": "Critter6",
-            "displayName": new GameText("Pingy"),
+            "displayName": "Pingy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2213,7 +2104,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(72, <ItemUsesModel>{
             "item": "Critter6A",
-            "displayName": new GameText("Eternal_Lord_of|The_Undying_Ember"),
+            "displayName": "Eternal Lord of The Undying Ember",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2255,19 +2146,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(73, <ItemUsesModel>{
             "item": "Critter7",
-            "displayName": new GameText("Bunny"),
+            "displayName": "Bunny",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "EquipmentWands8",
                     "quantity": 50000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: BUNNY BREW",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -2285,7 +2170,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(74, <ItemUsesModel>{
             "item": "Critter7A",
-            "displayName": new GameText("Purbunni"),
+            "displayName": "Purbunni",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -2297,7 +2182,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(75, <ItemUsesModel>{
             "item": "Critter8",
-            "displayName": new GameText("Dung_Beat"),
+            "displayName": "Dung Beat",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -2315,7 +2200,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(76, <ItemUsesModel>{
             "item": "Critter8A",
-            "displayName": new GameText("Jade_Scarab"),
+            "displayName": "Jade Scarab",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2345,7 +2230,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(77, <ItemUsesModel>{
             "item": "Critter9",
-            "displayName": new GameText("Honker"),
+            "displayName": "Honker",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2364,12 +2249,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "MaxCapBagTr9",
                     "quantity": 1500000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: GOOSEY GLUG",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -2393,7 +2272,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(78, <ItemUsesModel>{
             "item": "Critter9A",
-            "displayName": new GameText("Diamond_Duck"),
+            "displayName": "Diamond Duck",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2417,7 +2296,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(79, <ItemUsesModel>{
             "item": "Crystal1",
-            "displayName": new GameText("Desert_Topaz"),
+            "displayName": "Desert Topaz",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -2429,7 +2308,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(80, <ItemUsesModel>{
             "item": "Crystal2",
-            "displayName": new GameText("Glacier_Quartz"),
+            "displayName": "Glacier Quartz",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -2441,7 +2320,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(81, <ItemUsesModel>{
             "item": "Crystal3",
-            "displayName": new GameText("Galaxial_Amethyst"),
+            "displayName": "Galaxial Amethyst",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -2453,7 +2332,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(82, <ItemUsesModel>{
             "item": "Crystal5",
-            "displayName": new GameText("Spirit_Diamond"),
+            "displayName": "Spirit Diamond",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2465,7 +2344,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(83, <ItemUsesModel>{
             "item": "Cutter",
-            "displayName": new GameText("Bolt_Cutters"),
+            "displayName": "Bolt Cutters",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2477,7 +2356,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(84, <ItemUsesModel>{
             "item": "DNAgun0",
-            "displayName": new GameText("Sappy_DNA_Splicer"),
+            "displayName": "Sappy DNA Splicer",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2489,7 +2368,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(85, <ItemUsesModel>{
             "item": "DNAgun1",
-            "displayName": new GameText("Bolstered_DNA|Splicer"),
+            "displayName": "Bolstered DNA Splicer",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2501,7 +2380,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(86, <ItemUsesModel>{
             "item": "DNAgun2",
-            "displayName": new GameText("Double_Barreled|DNA_Splicer"),
+            "displayName": "Double Barreled DNA Splicer",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2513,7 +2392,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(87, <ItemUsesModel>{
             "item": "Dementia",
-            "displayName": new GameText("Dementia_Ore"),
+            "displayName": "Dementia Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2537,7 +2416,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(88, <ItemUsesModel>{
             "item": "DementiaBar",
-            "displayName": new GameText("Dementia_Bar"),
+            "displayName": "Dementia Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2579,7 +2458,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(89, <ItemUsesModel>{
             "item": "DesertA1",
-            "displayName": new GameText("Pocket_Sand"),
+            "displayName": "Pocket Sand",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2621,7 +2500,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(90, <ItemUsesModel>{
             "item": "DesertA1b",
-            "displayName": new GameText("Glass_Shard"),
+            "displayName": "Glass Shard",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2675,7 +2554,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(91, <ItemUsesModel>{
             "item": "DesertA2",
-            "displayName": new GameText("Megalodon_Tooth"),
+            "displayName": "Megalodon Tooth",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2694,12 +2573,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "EquipmentShirts5",
                     "quantity": 2000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: MIMICRAUGHT",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -2723,7 +2596,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(92, <ItemUsesModel>{
             "item": "DesertA3",
-            "displayName": new GameText("Crabby_Cakey"),
+            "displayName": "Crabby Cakey",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2753,7 +2626,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(93, <ItemUsesModel>{
             "item": "DesertA3b",
-            "displayName": new GameText("Nuget_Cake"),
+            "displayName": "Nuget Cake",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2825,7 +2698,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(94, <ItemUsesModel>{
             "item": "DesertB1",
-            "displayName": new GameText("Coconotnotto"),
+            "displayName": "Coconotnotto",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2855,7 +2728,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(95, <ItemUsesModel>{
             "item": "DesertB2",
-            "displayName": new GameText("Furled_Flag"),
+            "displayName": "Furled Flag",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -2873,7 +2746,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(96, <ItemUsesModel>{
             "item": "DesertB3",
-            "displayName": new GameText("Pincer_Arm"),
+            "displayName": "Pincer Arm",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2891,7 +2764,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(97, <ItemUsesModel>{
             "item": "DesertB4",
-            "displayName": new GameText("Potato_Remains"),
+            "displayName": "Potato Remains",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2909,7 +2782,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(98, <ItemUsesModel>{
             "item": "DesertC1",
-            "displayName": new GameText("High_Steaks"),
+            "displayName": "High Steaks",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2939,7 +2812,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(99, <ItemUsesModel>{
             "item": "DesertC2",
-            "displayName": new GameText("Wakka_Cherry"),
+            "displayName": "Wakka Cherry",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -2963,7 +2836,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(100, <ItemUsesModel>{
             "item": "DesertC2b",
-            "displayName": new GameText("Ghost"),
+            "displayName": "Ghost",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3005,7 +2878,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(101, <ItemUsesModel>{
             "item": "DesertC3",
-            "displayName": new GameText("Singlecle"),
+            "displayName": "Singlecle",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -3023,7 +2896,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(102, <ItemUsesModel>{
             "item": "DesertC4",
-            "displayName": new GameText("Shrapshell"),
+            "displayName": "Shrapshell",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -3047,7 +2920,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(103, <ItemUsesModel>{
             "item": "DreadloBar",
-            "displayName": new GameText("Dreadlo_Bar"),
+            "displayName": "Dreadlo Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3086,12 +2959,6 @@ export const initUsesRepo = () => {
                     "quantity": 8500
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: DREADNOG",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "DREADNOG",
@@ -3101,7 +2968,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(104, <ItemUsesModel>{
             "item": "EfauntDrop1",
-            "displayName": new GameText("Ripped_Tunic"),
+            "displayName": "Ripped Tunic",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3143,7 +3010,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(105, <ItemUsesModel>{
             "item": "EfauntDrop2",
-            "displayName": new GameText("Ribbed_Tunic"),
+            "displayName": "Ribbed Tunic",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3155,7 +3022,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(106, <ItemUsesModel>{
             "item": "EmpPart",
-            "displayName": new GameText("Emperor_Ribbon"),
+            "displayName": "Emperor Ribbon",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3191,7 +3058,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(107, <ItemUsesModel>{
             "item": "EquipmentBows1",
-            "displayName": new GameText("Wooden_Bow"),
+            "displayName": "Wooden Bow",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3203,7 +3070,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(108, <ItemUsesModel>{
             "item": "EquipmentBows10",
-            "displayName": new GameText("Diabolical|Continuit"),
+            "displayName": "Diabolical Continuit",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3215,7 +3082,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(109, <ItemUsesModel>{
             "item": "EquipmentBows11",
-            "displayName": new GameText("Sediment_Core|Grunkler"),
+            "displayName": "Sediment Core Grunkler",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3227,7 +3094,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(110, <ItemUsesModel>{
             "item": "EquipmentBows12",
-            "displayName": new GameText("Spine_Tingler|Sniper"),
+            "displayName": "Spine Tingler Sniper",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3239,7 +3106,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(111, <ItemUsesModel>{
             "item": "EquipmentBows13",
-            "displayName": new GameText("Pristine_Longbow"),
+            "displayName": "Pristine Longbow",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3251,7 +3118,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(112, <ItemUsesModel>{
             "item": "EquipmentBows14",
-            "displayName": new GameText("Doublestring|Godshooter"),
+            "displayName": "Doublestring Godshooter",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3263,7 +3130,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(113, <ItemUsesModel>{
             "item": "EquipmentBows3",
-            "displayName": new GameText("Birch_Longbow"),
+            "displayName": "Birch Longbow",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3287,7 +3154,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(114, <ItemUsesModel>{
             "item": "EquipmentBows4",
-            "displayName": new GameText("Carrot_Launcher"),
+            "displayName": "Carrot Launcher",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3305,7 +3172,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(115, <ItemUsesModel>{
             "item": "EquipmentBows5",
-            "displayName": new GameText("Spiked_Menace"),
+            "displayName": "Spiked Menace",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3323,7 +3190,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(116, <ItemUsesModel>{
             "item": "EquipmentBows6",
-            "displayName": new GameText("Pharaoh_Bow"),
+            "displayName": "Pharaoh Bow",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3347,7 +3214,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(117, <ItemUsesModel>{
             "item": "EquipmentBows7",
-            "displayName": new GameText("Blizzard_Bow"),
+            "displayName": "Blizzard Bow",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3359,7 +3226,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(118, <ItemUsesModel>{
             "item": "EquipmentBows8",
-            "displayName": new GameText("Blackhole_Bow"),
+            "displayName": "Blackhole Bow",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3371,7 +3238,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(119, <ItemUsesModel>{
             "item": "EquipmentBows9",
-            "displayName": new GameText("Shardsure_Leif"),
+            "displayName": "Shardsure Leif",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3383,7 +3250,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(120, <ItemUsesModel>{
             "item": "EquipmentHats1",
-            "displayName": new GameText("Farmer_Brim"),
+            "displayName": "Farmer Brim",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -3395,7 +3262,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(121, <ItemUsesModel>{
             "item": "EquipmentHats105",
-            "displayName": new GameText("Marbiglass|Headdress"),
+            "displayName": "Marbiglass Headdress",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3407,7 +3274,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(122, <ItemUsesModel>{
             "item": "EquipmentHats106",
-            "displayName": new GameText("Crown_of_the_Gods"),
+            "displayName": "Crown of the Gods",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3419,7 +3286,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(123, <ItemUsesModel>{
             "item": "EquipmentHats119",
-            "displayName": new GameText("Emperor_Kabuto"),
+            "displayName": "Emperor Kabuto",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3431,7 +3298,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(124, <ItemUsesModel>{
             "item": "EquipmentHats15",
-            "displayName": new GameText("Leather_Cap"),
+            "displayName": "Leather Cap",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -3443,7 +3310,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(125, <ItemUsesModel>{
             "item": "EquipmentHats16",
-            "displayName": new GameText("Top_Hat"),
+            "displayName": "Top Hat",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3461,7 +3328,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(126, <ItemUsesModel>{
             "item": "EquipmentHats17",
-            "displayName": new GameText("Copper_Helmet"),
+            "displayName": "Copper Helmet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3497,7 +3364,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(127, <ItemUsesModel>{
             "item": "EquipmentHats18",
-            "displayName": new GameText("Iron_Helmet"),
+            "displayName": "Iron Helmet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3521,7 +3388,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(128, <ItemUsesModel>{
             "item": "EquipmentHats20",
-            "displayName": new GameText("Militia_Helm"),
+            "displayName": "Militia Helm",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3533,7 +3400,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(129, <ItemUsesModel>{
             "item": "EquipmentHats22",
-            "displayName": new GameText("Amarok_Helmet"),
+            "displayName": "Amarok Helmet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3545,7 +3412,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(130, <ItemUsesModel>{
             "item": "EquipmentHats25",
-            "displayName": new GameText("Bored_Beanie"),
+            "displayName": "Bored Beanie",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3557,7 +3424,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(131, <ItemUsesModel>{
             "item": "EquipmentHats28",
-            "displayName": new GameText("Gold_Helmet"),
+            "displayName": "Gold Helmet",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -3569,7 +3436,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(132, <ItemUsesModel>{
             "item": "EquipmentHats3",
-            "displayName": new GameText("Thief_Hood"),
+            "displayName": "Thief Hood",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3581,7 +3448,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(133, <ItemUsesModel>{
             "item": "EquipmentHats39",
-            "displayName": new GameText("Grandma_Disguise"),
+            "displayName": "Grandma Disguise",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3593,7 +3460,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(134, <ItemUsesModel>{
             "item": "EquipmentHats5",
-            "displayName": new GameText("White_Headband"),
+            "displayName": "White Headband",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -3605,7 +3472,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(135, <ItemUsesModel>{
             "item": "EquipmentHats52",
-            "displayName": new GameText("Efaunt_Helmet"),
+            "displayName": "Efaunt Helmet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3617,7 +3484,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(136, <ItemUsesModel>{
             "item": "EquipmentHats53",
-            "displayName": new GameText("Dementia_Helmet"),
+            "displayName": "Dementia Helmet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3629,7 +3496,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(137, <ItemUsesModel>{
             "item": "EquipmentHats54",
-            "displayName": new GameText("Void_Imperium|Helmet"),
+            "displayName": "Void Imperium Helmet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3671,7 +3538,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(138, <ItemUsesModel>{
             "item": "EquipmentHats6",
-            "displayName": new GameText("Green_Headband"),
+            "displayName": "Green Headband",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3683,7 +3550,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(139, <ItemUsesModel>{
             "item": "EquipmentHats68",
-            "displayName": new GameText("Chizoar_Helmet"),
+            "displayName": "Chizoar Helmet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3695,7 +3562,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(140, <ItemUsesModel>{
             "item": "EquipmentHats70",
-            "displayName": new GameText("Lustre_Veil"),
+            "displayName": "Lustre Veil",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3707,7 +3574,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(141, <ItemUsesModel>{
             "item": "EquipmentHats74",
-            "displayName": new GameText("Thin_Veil_of|The_Troll"),
+            "displayName": "Thin Veil of The Troll",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3719,7 +3586,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(142, <ItemUsesModel>{
             "item": "EquipmentHats77",
-            "displayName": new GameText("Magma_Core|Headdress"),
+            "displayName": "Magma Core Headdress",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3731,7 +3598,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(143, <ItemUsesModel>{
             "item": "EquipmentHats8",
-            "displayName": new GameText("Purple_Tupacband"),
+            "displayName": "Purple Tupacband",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -3743,7 +3610,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(144, <ItemUsesModel>{
             "item": "EquipmentHats83",
-            "displayName": new GameText("Skulled_Helmet|of_the_Divine"),
+            "displayName": "Skulled Helmet of the Divine",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3755,7 +3622,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(145, <ItemUsesModel>{
             "item": "EquipmentHats9",
-            "displayName": new GameText("Yellow_Headband"),
+            "displayName": "Yellow Headband",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -3767,7 +3634,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(146, <ItemUsesModel>{
             "item": "EquipmentKeychain24",
-            "displayName": new GameText("BobGoldPickle|Chain"),
+            "displayName": "BobGoldPickle Chain",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3779,7 +3646,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(147, <ItemUsesModel>{
             "item": "EquipmentKeychain29",
-            "displayName": new GameText("Spiritlord_Horn|Chain"),
+            "displayName": "Spiritlord Horn Chain",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3797,7 +3664,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(148, <ItemUsesModel>{
             "item": "EquipmentPants1",
-            "displayName": new GameText("Torn_Jeans"),
+            "displayName": "Torn Jeans",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3815,7 +3682,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(149, <ItemUsesModel>{
             "item": "EquipmentPants10",
-            "displayName": new GameText("Give_Up_On_Life|Pants"),
+            "displayName": "Give Up On Life Pants",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -3827,7 +3694,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(150, <ItemUsesModel>{
             "item": "EquipmentPants15",
-            "displayName": new GameText("Bleached_Designer|Wode_Patch_Pants"),
+            "displayName": "Bleached Designer Wode Patch Pants",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3839,7 +3706,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(151, <ItemUsesModel>{
             "item": "EquipmentPants18",
-            "displayName": new GameText("Dirty_Coal_Miner|Baggy_Soot_Pants"),
+            "displayName": "Dirty Coal Miner Baggy Soot Pants",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3851,7 +3718,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(152, <ItemUsesModel>{
             "item": "EquipmentPants19",
-            "displayName": new GameText("Trimmed_Rune|Platelegs"),
+            "displayName": "Trimmed Rune Platelegs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3875,7 +3742,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(153, <ItemUsesModel>{
             "item": "EquipmentPants2",
-            "displayName": new GameText("Copper_Platelegs"),
+            "displayName": "Copper Platelegs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3887,7 +3754,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(154, <ItemUsesModel>{
             "item": "EquipmentPants21",
-            "displayName": new GameText("Void_Imperium|Shardshins"),
+            "displayName": "Void Imperium Shardshins",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3905,7 +3772,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(155, <ItemUsesModel>{
             "item": "EquipmentPants24",
-            "displayName": new GameText("Lustre_Scales"),
+            "displayName": "Lustre Scales",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3917,7 +3784,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(156, <ItemUsesModel>{
             "item": "EquipmentPants26",
-            "displayName": new GameText("Magma_Core|Battleskirt"),
+            "displayName": "Magma Core Battleskirt",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3929,7 +3796,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(157, <ItemUsesModel>{
             "item": "EquipmentPants27",
-            "displayName": new GameText("Spiked_Leggings|of_the_Divine"),
+            "displayName": "Spiked Leggings of the Divine",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3941,7 +3808,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(158, <ItemUsesModel>{
             "item": "EquipmentPants29",
-            "displayName": new GameText("Marbiglass_Legplates"),
+            "displayName": "Marbiglass Legplates",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3953,7 +3820,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(159, <ItemUsesModel>{
             "item": "EquipmentPants3",
-            "displayName": new GameText("Iron_Platelegs"),
+            "displayName": "Iron Platelegs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3965,7 +3832,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(160, <ItemUsesModel>{
             "item": "EquipmentPants30",
-            "displayName": new GameText("Tatters_of_the_Gods"),
+            "displayName": "Tatters of the Gods",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3977,7 +3844,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(161, <ItemUsesModel>{
             "item": "EquipmentPants31",
-            "displayName": new GameText("Emperor_Zubon"),
+            "displayName": "Emperor Zubon",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -3989,7 +3856,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(162, <ItemUsesModel>{
             "item": "EquipmentPants5",
-            "displayName": new GameText("Platinum_Shins"),
+            "displayName": "Platinum Shins",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -4001,7 +3868,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(163, <ItemUsesModel>{
             "item": "EquipmentPants6",
-            "displayName": new GameText("Dementia_Shins"),
+            "displayName": "Dementia Shins",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4013,7 +3880,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(164, <ItemUsesModel>{
             "item": "EquipmentPants8",
-            "displayName": new GameText("Twisted_Scales"),
+            "displayName": "Twisted Scales",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4025,7 +3892,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(165, <ItemUsesModel>{
             "item": "EquipmentPendant10",
-            "displayName": new GameText("Sleek_Shank"),
+            "displayName": "Sleek Shank",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4037,7 +3904,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(166, <ItemUsesModel>{
             "item": "EquipmentPendant14",
-            "displayName": new GameText("Fuscismatia"),
+            "displayName": "Fuscismatia",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4049,7 +3916,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(167, <ItemUsesModel>{
             "item": "EquipmentPendant16",
-            "displayName": new GameText("Strung_Bludgeon"),
+            "displayName": "Strung Bludgeon",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4061,7 +3928,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(168, <ItemUsesModel>{
             "item": "EquipmentPendant19",
-            "displayName": new GameText("Cedar_Pendant"),
+            "displayName": "Cedar Pendant",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4073,7 +3940,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(169, <ItemUsesModel>{
             "item": "EquipmentPendant20",
-            "displayName": new GameText("Fishhead_Pendant"),
+            "displayName": "Fishhead Pendant",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4085,7 +3952,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(170, <ItemUsesModel>{
             "item": "EquipmentPendant23",
-            "displayName": new GameText("Persephones|Bouquet"),
+            "displayName": "Persephones Bouquet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4103,7 +3970,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(171, <ItemUsesModel>{
             "item": "EquipmentPendant24",
-            "displayName": new GameText("Chizoars_Blankie"),
+            "displayName": "Chizoars Blankie",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4115,7 +3982,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(172, <ItemUsesModel>{
             "item": "EquipmentPendant25",
-            "displayName": new GameText("Chizoars_Caustic|Scarf"),
+            "displayName": "Chizoars Caustic Scarf",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4127,7 +3994,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(173, <ItemUsesModel>{
             "item": "EquipmentPendant29",
-            "displayName": new GameText("Strung_Tooth|of_the_Divine"),
+            "displayName": "Strung Tooth of the Divine",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4139,7 +4006,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(174, <ItemUsesModel>{
             "item": "EquipmentPunching10",
-            "displayName": new GameText("Pentastud_Slapper"),
+            "displayName": "Pentastud Slapper",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4151,7 +4018,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(175, <ItemUsesModel>{
             "item": "EquipmentPunching11",
-            "displayName": new GameText("Mittens_of_the|Gods"),
+            "displayName": "Mittens of the Gods",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4163,7 +4030,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(176, <ItemUsesModel>{
             "item": "EquipmentPunching2",
-            "displayName": new GameText("The_Stingers"),
+            "displayName": "The Stingers",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4175,7 +4042,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(177, <ItemUsesModel>{
             "item": "EquipmentPunching3",
-            "displayName": new GameText("Bandage_Wraps"),
+            "displayName": "Bandage Wraps",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4199,7 +4066,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(178, <ItemUsesModel>{
             "item": "EquipmentPunching4",
-            "displayName": new GameText("Uninflated_Glove"),
+            "displayName": "Uninflated Glove",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4211,7 +4078,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(179, <ItemUsesModel>{
             "item": "EquipmentPunching5",
-            "displayName": new GameText("Eclectic_Ordeal"),
+            "displayName": "Eclectic Ordeal",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4223,7 +4090,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(180, <ItemUsesModel>{
             "item": "EquipmentPunching6",
-            "displayName": new GameText("Knuckle_Sabers"),
+            "displayName": "Knuckle Sabers",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4235,7 +4102,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(181, <ItemUsesModel>{
             "item": "EquipmentPunching7",
-            "displayName": new GameText("Diabolical|Gauntlet"),
+            "displayName": "Diabolical Gauntlet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4247,7 +4114,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(182, <ItemUsesModel>{
             "item": "EquipmentPunching8",
-            "displayName": new GameText("Molten_Core|Knucklers"),
+            "displayName": "Molten Core Knucklers",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4259,7 +4126,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(183, <ItemUsesModel>{
             "item": "EquipmentPunching9",
-            "displayName": new GameText("Crackled_Skull|Destroyer"),
+            "displayName": "Crackled Skull Destroyer",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4271,7 +4138,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(184, <ItemUsesModel>{
             "item": "EquipmentRings11",
-            "displayName": new GameText("Defenders_Dignity"),
+            "displayName": "Defenders Dignity",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4283,7 +4150,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(185, <ItemUsesModel>{
             "item": "EquipmentRings13",
-            "displayName": new GameText("Silver_Stopwatch"),
+            "displayName": "Silver Stopwatch",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4301,7 +4168,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(186, <ItemUsesModel>{
             "item": "EquipmentRings18",
-            "displayName": new GameText("The_Emperor's_Opal"),
+            "displayName": "The Emperor's Opal",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4319,7 +4186,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(187, <ItemUsesModel>{
             "item": "EquipmentRings19",
-            "displayName": new GameText("Bejeweled_Ring"),
+            "displayName": "Bejeweled Ring",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4331,7 +4198,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(188, <ItemUsesModel>{
             "item": "EquipmentRings2",
-            "displayName": new GameText("Copper_Band"),
+            "displayName": "Copper Band",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4349,7 +4216,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(189, <ItemUsesModel>{
             "item": "EquipmentRings20",
-            "displayName": new GameText("Rex_Ring"),
+            "displayName": "Rex Ring",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4361,7 +4228,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(190, <ItemUsesModel>{
             "item": "EquipmentRings23",
-            "displayName": new GameText("Neutron_Ice_Ring"),
+            "displayName": "Neutron Ice Ring",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4373,7 +4240,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(191, <ItemUsesModel>{
             "item": "EquipmentRings24",
-            "displayName": new GameText("Lab_Ring"),
+            "displayName": "Lab Ring",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4385,7 +4252,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(192, <ItemUsesModel>{
             "item": "EquipmentRings25",
-            "displayName": new GameText("Chef_Ring"),
+            "displayName": "Chef Ring",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4397,7 +4264,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(193, <ItemUsesModel>{
             "item": "EquipmentRings28",
-            "displayName": new GameText("Midnight|Stopwatch"),
+            "displayName": "Midnight Stopwatch",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4409,7 +4276,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(194, <ItemUsesModel>{
             "item": "EquipmentRings29",
-            "displayName": new GameText("Dawn_Stopwatch"),
+            "displayName": "Dawn Stopwatch",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4421,7 +4288,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(195, <ItemUsesModel>{
             "item": "EquipmentRings3",
-            "displayName": new GameText("Steel_Band"),
+            "displayName": "Steel Band",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4433,7 +4300,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(196, <ItemUsesModel>{
             "item": "EquipmentShirts1",
-            "displayName": new GameText("Orange_Tee"),
+            "displayName": "Orange Tee",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4475,7 +4342,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(197, <ItemUsesModel>{
             "item": "EquipmentShirts10",
-            "displayName": new GameText("Fur_Shirt"),
+            "displayName": "Fur Shirt",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4487,7 +4354,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(198, <ItemUsesModel>{
             "item": "EquipmentShirts11",
-            "displayName": new GameText("Copper_Platebody"),
+            "displayName": "Copper Platebody",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4511,7 +4378,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(199, <ItemUsesModel>{
             "item": "EquipmentShirts12",
-            "displayName": new GameText("Iron_Platebody"),
+            "displayName": "Iron Platebody",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4523,7 +4390,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(200, <ItemUsesModel>{
             "item": "EquipmentShirts15",
-            "displayName": new GameText("Dementia_Body"),
+            "displayName": "Dementia Body",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4535,7 +4402,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(201, <ItemUsesModel>{
             "item": "EquipmentShirts16",
-            "displayName": new GameText("Spore_Tee"),
+            "displayName": "Spore Tee",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4553,7 +4420,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(202, <ItemUsesModel>{
             "item": "EquipmentShirts2",
-            "displayName": new GameText("Blue_Tee"),
+            "displayName": "Blue Tee",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4571,7 +4438,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(203, <ItemUsesModel>{
             "item": "EquipmentShirts20",
-            "displayName": new GameText("Hide_Shirt"),
+            "displayName": "Hide Shirt",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4583,7 +4450,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(204, <ItemUsesModel>{
             "item": "EquipmentShirts21",
-            "displayName": new GameText("Tattered_Cloth"),
+            "displayName": "Tattered Cloth",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4595,7 +4462,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(205, <ItemUsesModel>{
             "item": "EquipmentShirts24",
-            "displayName": new GameText("Green_Tee"),
+            "displayName": "Green Tee",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4613,7 +4480,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(206, <ItemUsesModel>{
             "item": "EquipmentShirts25",
-            "displayName": new GameText("Purple_Tee"),
+            "displayName": "Purple Tee",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4625,7 +4492,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(207, <ItemUsesModel>{
             "item": "EquipmentShirts27",
-            "displayName": new GameText("Void_Imperium|Platebody"),
+            "displayName": "Void Imperium Platebody",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4667,7 +4534,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(208, <ItemUsesModel>{
             "item": "EquipmentShirts3",
-            "displayName": new GameText("Black_Tee"),
+            "displayName": "Black Tee",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -4679,7 +4546,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(209, <ItemUsesModel>{
             "item": "EquipmentShirts32",
-            "displayName": new GameText("Lustre_Chestplate"),
+            "displayName": "Lustre Chestplate",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4691,7 +4558,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(210, <ItemUsesModel>{
             "item": "EquipmentShirts34",
-            "displayName": new GameText("Trollish_Garb"),
+            "displayName": "Trollish Garb",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4703,7 +4570,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(211, <ItemUsesModel>{
             "item": "EquipmentShirts35",
-            "displayName": new GameText("Magma_Core|Wavemaille"),
+            "displayName": "Magma Core Wavemaille",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4715,7 +4582,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(212, <ItemUsesModel>{
             "item": "EquipmentShirts36",
-            "displayName": new GameText("Serrated_Chest|of_the_Divine"),
+            "displayName": "Serrated Chest of the Divine",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4727,7 +4594,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(213, <ItemUsesModel>{
             "item": "EquipmentShirts37",
-            "displayName": new GameText("Marbiglass_Tunic"),
+            "displayName": "Marbiglass Tunic",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4739,7 +4606,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(214, <ItemUsesModel>{
             "item": "EquipmentShirts38",
-            "displayName": new GameText("Robe_of_the_Gods"),
+            "displayName": "Robe of the Gods",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4751,7 +4618,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(215, <ItemUsesModel>{
             "item": "EquipmentShirts39",
-            "displayName": new GameText("Emperor|Sokutai_Ho"),
+            "displayName": "Emperor Sokutai Ho",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4763,7 +4630,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(216, <ItemUsesModel>{
             "item": "EquipmentShoes1",
-            "displayName": new GameText("Copper_Boots"),
+            "displayName": "Copper Boots",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4787,7 +4654,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(217, <ItemUsesModel>{
             "item": "EquipmentShoes15",
-            "displayName": new GameText("Iron_Boots"),
+            "displayName": "Iron Boots",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4817,7 +4684,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(218, <ItemUsesModel>{
             "item": "EquipmentShoes16",
-            "displayName": new GameText("Cavern_Trekkers"),
+            "displayName": "Cavern Trekkers",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4829,7 +4696,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(219, <ItemUsesModel>{
             "item": "EquipmentShoes17",
-            "displayName": new GameText("Logger_Heels"),
+            "displayName": "Logger Heels",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4841,7 +4708,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(220, <ItemUsesModel>{
             "item": "EquipmentShoes18",
-            "displayName": new GameText("Angler_Boots"),
+            "displayName": "Angler Boots",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4853,7 +4720,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(221, <ItemUsesModel>{
             "item": "EquipmentShoes19",
-            "displayName": new GameText("Bandito_Boots"),
+            "displayName": "Bandito Boots",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4865,7 +4732,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(222, <ItemUsesModel>{
             "item": "EquipmentShoes22",
-            "displayName": new GameText("Void_Imperium|Kicks"),
+            "displayName": "Void Imperium Kicks",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4883,7 +4750,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(223, <ItemUsesModel>{
             "item": "EquipmentShoes24",
-            "displayName": new GameText("Lustre_Shieldshoe"),
+            "displayName": "Lustre Shieldshoe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4931,7 +4798,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(224, <ItemUsesModel>{
             "item": "EquipmentShoes3",
-            "displayName": new GameText("Gold_Boots"),
+            "displayName": "Gold Boots",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4973,7 +4840,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(225, <ItemUsesModel>{
             "item": "EquipmentShoes30",
-            "displayName": new GameText("Cooking_Clogs"),
+            "displayName": "Cooking Clogs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -4991,7 +4858,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(226, <ItemUsesModel>{
             "item": "EquipmentShoes31",
-            "displayName": new GameText("Chef_Hat|Shoes"),
+            "displayName": "Chef Hat Shoes",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5003,7 +4870,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(227, <ItemUsesModel>{
             "item": "EquipmentShoes32",
-            "displayName": new GameText("Laboratory_Scrubs"),
+            "displayName": "Laboratory Scrubs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5015,7 +4882,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(228, <ItemUsesModel>{
             "item": "EquipmentShoes33",
-            "displayName": new GameText("Sheek_Scrubs"),
+            "displayName": "Sheek Scrubs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5027,7 +4894,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(229, <ItemUsesModel>{
             "item": "EquipmentShoes34",
-            "displayName": new GameText("Soles_of|the_Troll"),
+            "displayName": "Soles of the Troll",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5039,7 +4906,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(230, <ItemUsesModel>{
             "item": "EquipmentShoes35",
-            "displayName": new GameText("Magma_Core|Lavarunners"),
+            "displayName": "Magma Core Lavarunners",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5051,7 +4918,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(231, <ItemUsesModel>{
             "item": "EquipmentShoes36",
-            "displayName": new GameText("Devious_Slippers|of_the_Divine"),
+            "displayName": "Devious Slippers of the Divine",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5063,7 +4930,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(232, <ItemUsesModel>{
             "item": "EquipmentShoes37",
-            "displayName": new GameText("Marbiglass_Soles"),
+            "displayName": "Marbiglass Soles",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5075,7 +4942,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(233, <ItemUsesModel>{
             "item": "EquipmentShoes38",
-            "displayName": new GameText("Drip_of_the_Gods"),
+            "displayName": "Drip of the Gods",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5087,7 +4954,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(234, <ItemUsesModel>{
             "item": "EquipmentShoes4",
-            "displayName": new GameText("Platinum_Boots"),
+            "displayName": "Platinum Boots",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5105,7 +4972,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(235, <ItemUsesModel>{
             "item": "EquipmentShoes40",
-            "displayName": new GameText("Emperor_Geta"),
+            "displayName": "Emperor Geta",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5117,7 +4984,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(236, <ItemUsesModel>{
             "item": "EquipmentShoes5",
-            "displayName": new GameText("Dementia_Boots"),
+            "displayName": "Dementia Boots",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5129,7 +4996,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(237, <ItemUsesModel>{
             "item": "EquipmentShoes7",
-            "displayName": new GameText("Goo_Galoshes"),
+            "displayName": "Goo Galoshes",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5147,7 +5014,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(238, <ItemUsesModel>{
             "item": "EquipmentShoes9",
-            "displayName": new GameText("Flip_Flops"),
+            "displayName": "Flip Flops",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -5171,7 +5038,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(239, <ItemUsesModel>{
             "item": "EquipmentStatues1",
-            "displayName": new GameText("Power_Statue"),
+            "displayName": "Power Statue",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -5195,7 +5062,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(240, <ItemUsesModel>{
             "item": "EquipmentSword1",
-            "displayName": new GameText("Enforced_Slasher"),
+            "displayName": "Enforced Slasher",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5207,7 +5074,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(241, <ItemUsesModel>{
             "item": "EquipmentSword2",
-            "displayName": new GameText("The_Ice_Breaker"),
+            "displayName": "The Ice Breaker",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5219,7 +5086,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(242, <ItemUsesModel>{
             "item": "EquipmentSword3",
-            "displayName": new GameText("Deuscythe"),
+            "displayName": "Deuscythe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5231,7 +5098,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(243, <ItemUsesModel>{
             "item": "EquipmentSword4",
-            "displayName": new GameText("Slimsharp_Fin"),
+            "displayName": "Slimsharp Fin",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5243,7 +5110,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(244, <ItemUsesModel>{
             "item": "EquipmentSword5",
-            "displayName": new GameText("Diabolical|Flesh_Ripper"),
+            "displayName": "Diabolical Flesh Ripper",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5255,7 +5122,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(245, <ItemUsesModel>{
             "item": "EquipmentSword6",
-            "displayName": new GameText("Magma_Maul"),
+            "displayName": "Magma Maul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5267,7 +5134,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(246, <ItemUsesModel>{
             "item": "EquipmentSword7",
-            "displayName": new GameText("Skull_Lance"),
+            "displayName": "Skull Lance",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5279,7 +5146,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(247, <ItemUsesModel>{
             "item": "EquipmentSword8",
-            "displayName": new GameText("Elegant_Spear"),
+            "displayName": "Elegant Spear",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5291,7 +5158,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(248, <ItemUsesModel>{
             "item": "EquipmentSword9",
-            "displayName": new GameText("Massive|Godbreaker"),
+            "displayName": "Massive Godbreaker",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5303,7 +5170,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(249, <ItemUsesModel>{
             "item": "EquipmentTools11",
-            "displayName": new GameText("Void_Imperium_Pik"),
+            "displayName": "Void Imperium Pik",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5315,7 +5182,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(250, <ItemUsesModel>{
             "item": "EquipmentTools12",
-            "displayName": new GameText("Starfire_Pickaxe"),
+            "displayName": "Starfire Pickaxe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5327,7 +5194,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(251, <ItemUsesModel>{
             "item": "EquipmentTools14",
-            "displayName": new GameText("Marbiglass|Pickaxe"),
+            "displayName": "Marbiglass Pickaxe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5339,7 +5206,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(252, <ItemUsesModel>{
             "item": "EquipmentTools15",
-            "displayName": new GameText("Destroyer_of_the|Mollo_Gomme"),
+            "displayName": "Destroyer of the Mollo Gomme",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5351,7 +5218,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(253, <ItemUsesModel>{
             "item": "EquipmentTools3",
-            "displayName": new GameText("Iron_Pickaxe"),
+            "displayName": "Iron Pickaxe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5369,7 +5236,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(254, <ItemUsesModel>{
             "item": "EquipmentTools5",
-            "displayName": new GameText("Gold_Pickaxe"),
+            "displayName": "Gold Pickaxe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5381,7 +5248,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(255, <ItemUsesModel>{
             "item": "EquipmentTools6",
-            "displayName": new GameText("Platinum_Pickaxe"),
+            "displayName": "Platinum Pickaxe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5399,7 +5266,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(256, <ItemUsesModel>{
             "item": "EquipmentTools7",
-            "displayName": new GameText("Dementia_Pickaxe"),
+            "displayName": "Dementia Pickaxe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5411,7 +5278,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(257, <ItemUsesModel>{
             "item": "EquipmentTools8",
-            "displayName": new GameText("Lustre_Pickaxe"),
+            "displayName": "Lustre Pickaxe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5423,7 +5290,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(258, <ItemUsesModel>{
             "item": "EquipmentTools9",
-            "displayName": new GameText("Dreadlo_Pickolo"),
+            "displayName": "Dreadlo Pickolo",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5435,7 +5302,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(259, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet1",
-            "displayName": new GameText("Iron_Hatchet"),
+            "displayName": "Iron Hatchet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5453,7 +5320,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(260, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet10",
-            "displayName": new GameText("Annihilator_of|the_Yggdrasil"),
+            "displayName": "Annihilator of the Yggdrasil",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5465,7 +5332,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(261, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet12",
-            "displayName": new GameText("Marbiglass|Hatchet"),
+            "displayName": "Marbiglass Hatchet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5477,7 +5344,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(262, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet2",
-            "displayName": new GameText("Golden_Axe"),
+            "displayName": "Golden Axe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5489,7 +5356,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(263, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet3",
-            "displayName": new GameText("Copper_Chopper"),
+            "displayName": "Copper Chopper",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -5501,7 +5368,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(264, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet4",
-            "displayName": new GameText("Plat_Hatchet"),
+            "displayName": "Plat Hatchet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5519,7 +5386,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(265, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet5",
-            "displayName": new GameText("Dementia_Dicer"),
+            "displayName": "Dementia Dicer",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5531,7 +5398,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(266, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet6",
-            "displayName": new GameText("Lustre_Logger"),
+            "displayName": "Lustre Logger",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5543,7 +5410,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(267, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet7",
-            "displayName": new GameText("Void_Imperium_Axe"),
+            "displayName": "Void Imperium Axe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5555,7 +5422,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(268, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet8",
-            "displayName": new GameText("Starfire_Hatchet"),
+            "displayName": "Starfire Hatchet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5567,7 +5434,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(269, <ItemUsesModel>{
             "item": "EquipmentToolsHatchet9",
-            "displayName": new GameText("Dreadlo_Hatchet"),
+            "displayName": "Dreadlo Hatchet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5579,7 +5446,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(270, <ItemUsesModel>{
             "item": "EquipmentWands1",
-            "displayName": new GameText("Gnarled_Wand"),
+            "displayName": "Gnarled Wand",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5591,7 +5458,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(271, <ItemUsesModel>{
             "item": "EquipmentWands10",
-            "displayName": new GameText("Cattle_Core|Soothsayer_Staff"),
+            "displayName": "Cattle Core Soothsayer Staff",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5603,7 +5470,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(272, <ItemUsesModel>{
             "item": "EquipmentWands11",
-            "displayName": new GameText("Staff_of_the|Undead_Plague"),
+            "displayName": "Staff of the Undead Plague",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5615,7 +5482,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(273, <ItemUsesModel>{
             "item": "EquipmentWands12",
-            "displayName": new GameText("Sparky_Marble|Staff"),
+            "displayName": "Sparky Marble Staff",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5627,7 +5494,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(274, <ItemUsesModel>{
             "item": "EquipmentWands13",
-            "displayName": new GameText("Magnifique|Godcaster"),
+            "displayName": "Magnifique Godcaster",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5639,7 +5506,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(275, <ItemUsesModel>{
             "item": "EquipmentWands2",
-            "displayName": new GameText("Quarterstaff"),
+            "displayName": "Quarterstaff",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5657,7 +5524,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(276, <ItemUsesModel>{
             "item": "EquipmentWands3",
-            "displayName": new GameText("Spriggly_Storm"),
+            "displayName": "Spriggly Storm",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5669,7 +5536,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(277, <ItemUsesModel>{
             "item": "EquipmentWands5",
-            "displayName": new GameText("Starlight"),
+            "displayName": "Starlight",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5687,7 +5554,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(278, <ItemUsesModel>{
             "item": "EquipmentWands6",
-            "displayName": new GameText("Crows_Nest"),
+            "displayName": "Crows Nest",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5699,7 +5566,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(279, <ItemUsesModel>{
             "item": "EquipmentWands7",
-            "displayName": new GameText("Grey_Gatsby"),
+            "displayName": "Grey Gatsby",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5711,7 +5578,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(280, <ItemUsesModel>{
             "item": "EquipmentWands8",
-            "displayName": new GameText("Skullslip_Hallow"),
+            "displayName": "Skullslip Hallow",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5723,7 +5590,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(281, <ItemUsesModel>{
             "item": "EquipmentWands9",
-            "displayName": new GameText("Diabolical|Opticule"),
+            "displayName": "Diabolical Opticule",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5735,7 +5602,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(282, <ItemUsesModel>{
             "item": "FillerMaterial",
-            "displayName": new GameText("Not_Yet"),
+            "displayName": "Not Yet",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -5801,7 +5668,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(283, <ItemUsesModel>{
             "item": "Fish1",
-            "displayName": new GameText("Goldfish"),
+            "displayName": "Goldfish",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5864,12 +5731,6 @@ export const initUsesRepo = () => {
                     "quantity": 3
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SEAWATER",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "SEAWATER",
@@ -5915,7 +5776,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(284, <ItemUsesModel>{
             "item": "Fish10",
-            "displayName": new GameText("Shellfish"),
+            "displayName": "Shellfish",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5939,7 +5800,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(285, <ItemUsesModel>{
             "item": "Fish11",
-            "displayName": new GameText("Jumbo_Shrimp"),
+            "displayName": "Jumbo Shrimp",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5957,7 +5818,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(286, <ItemUsesModel>{
             "item": "Fish12",
-            "displayName": new GameText("Caulifish"),
+            "displayName": "Caulifish",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -5978,12 +5839,6 @@ export const initUsesRepo = () => {
                     "quantity": 100000000
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: FLAVORGIL",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "FLAVORGIL",
@@ -5999,14 +5854,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(287, <ItemUsesModel>{
             "item": "Fish13",
-            "displayName": new GameText("Equinox_Fish"),
+            "displayName": "Equinox Fish",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SHINYFIN STEW",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -6017,7 +5866,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(288, <ItemUsesModel>{
             "item": "Fish2",
-            "displayName": new GameText("Hermit_Can"),
+            "displayName": "Hermit Can",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6068,12 +5917,6 @@ export const initUsesRepo = () => {
                     "quantity": 100
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SLUG SLURP",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "SLUG SLURP",
@@ -6095,7 +5938,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(289, <ItemUsesModel>{
             "item": "Fish3",
-            "displayName": new GameText("Jellyfish"),
+            "displayName": "Jellyfish",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6131,7 +5974,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(290, <ItemUsesModel>{
             "item": "Fish4",
-            "displayName": new GameText("Bloach"),
+            "displayName": "Bloach",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6191,7 +6034,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(291, <ItemUsesModel>{
             "item": "Fish5",
-            "displayName": new GameText("Skelefish"),
+            "displayName": "Skelefish",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6239,19 +6082,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(292, <ItemUsesModel>{
             "item": "Fish6",
-            "displayName": new GameText("Sand_Shark"),
+            "displayName": "Sand Shark",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "InvBag111",
                     "quantity": 10000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: LONG ISLAND TEA",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -6269,7 +6106,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(293, <ItemUsesModel>{
             "item": "Fish7",
-            "displayName": new GameText("Manta_Ray"),
+            "displayName": "Manta Ray",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6299,7 +6136,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(294, <ItemUsesModel>{
             "item": "Fish8",
-            "displayName": new GameText("Kraken"),
+            "displayName": "Kraken",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6318,12 +6155,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "MaxCapBagFi9",
                     "quantity": 900000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: KRAKENADE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -6347,7 +6178,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(295, <ItemUsesModel>{
             "item": "Fish9",
-            "displayName": new GameText("Icefish"),
+            "displayName": "Icefish",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6359,7 +6190,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(296, <ItemUsesModel>{
             "item": "FishingRod10",
-            "displayName": new GameText("Dreadlo_Rod"),
+            "displayName": "Dreadlo Rod",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6371,7 +6202,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(297, <ItemUsesModel>{
             "item": "FishingRod11",
-            "displayName": new GameText("Marbiglass_Rod"),
+            "displayName": "Marbiglass Rod",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6383,7 +6214,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(298, <ItemUsesModel>{
             "item": "FishingRod12",
-            "displayName": new GameText("Angler_of_the|Iliunne"),
+            "displayName": "Angler of the Iliunne",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6395,7 +6226,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(299, <ItemUsesModel>{
             "item": "FishingRod3",
-            "displayName": new GameText("Iron_Fishing_Rod"),
+            "displayName": "Iron Fishing Rod",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6407,7 +6238,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(300, <ItemUsesModel>{
             "item": "FishingRod4",
-            "displayName": new GameText("Gold_Fishing_Rod"),
+            "displayName": "Gold Fishing Rod",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6425,7 +6256,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(301, <ItemUsesModel>{
             "item": "FishingRod5",
-            "displayName": new GameText("Plat_Fishing_Rod"),
+            "displayName": "Plat Fishing Rod",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6443,7 +6274,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(302, <ItemUsesModel>{
             "item": "FishingRod6",
-            "displayName": new GameText("Dementia_Rod|for_Fishing"),
+            "displayName": "Dementia Rod for Fishing",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6455,7 +6286,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(303, <ItemUsesModel>{
             "item": "FishingRod7",
-            "displayName": new GameText("Void_Imperium_Rod"),
+            "displayName": "Void Imperium Rod",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6467,7 +6298,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(304, <ItemUsesModel>{
             "item": "FishingRod8",
-            "displayName": new GameText("Lustre_Rod"),
+            "displayName": "Lustre Rod",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6479,7 +6310,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(305, <ItemUsesModel>{
             "item": "FishingRod9",
-            "displayName": new GameText("Starfire_Rod"),
+            "displayName": "Starfire Rod",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6491,7 +6322,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(306, <ItemUsesModel>{
             "item": "FoodCatch1",
-            "displayName": new GameText("Buttered_Toasted|Butter"),
+            "displayName": "Buttered Toasted Butter",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6503,7 +6334,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(307, <ItemUsesModel>{
             "item": "FoodChoppin1",
-            "displayName": new GameText("Saucy_Logfries"),
+            "displayName": "Saucy Logfries",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6515,7 +6346,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(308, <ItemUsesModel>{
             "item": "FoodFish1",
-            "displayName": new GameText("Slurpin_Herm"),
+            "displayName": "Slurpin Herm",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6527,7 +6358,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(309, <ItemUsesModel>{
             "item": "FoodG10",
-            "displayName": new GameText("Golden_Hampter|Gummy_Candy"),
+            "displayName": "Golden Hampter Gummy Candy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6551,7 +6382,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(310, <ItemUsesModel>{
             "item": "FoodG11",
-            "displayName": new GameText("Golden_Nigiri"),
+            "displayName": "Golden Nigiri",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6563,7 +6394,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(311, <ItemUsesModel>{
             "item": "FoodG12",
-            "displayName": new GameText("Golden_Dumpling"),
+            "displayName": "Golden Dumpling",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6575,7 +6406,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(312, <ItemUsesModel>{
             "item": "FoodG14",
-            "displayName": new GameText("Golden_Saltwater|Taffy"),
+            "displayName": "Golden Saltwater Taffy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6587,7 +6418,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(313, <ItemUsesModel>{
             "item": "FoodG3",
-            "displayName": new GameText("Golden_Meat_Pie"),
+            "displayName": "Golden Meat Pie",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6599,7 +6430,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(314, <ItemUsesModel>{
             "item": "FoodG4",
-            "displayName": new GameText("Golden_Nomwich"),
+            "displayName": "Golden Nomwich",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6611,7 +6442,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(315, <ItemUsesModel>{
             "item": "FoodG5",
-            "displayName": new GameText("Golden_Ham"),
+            "displayName": "Golden Ham",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6623,7 +6454,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(316, <ItemUsesModel>{
             "item": "FoodG9",
-            "displayName": new GameText("Golden_Grilled|Cheese_Nomwich"),
+            "displayName": "Golden Grilled Cheese Nomwich",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6635,7 +6466,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(317, <ItemUsesModel>{
             "item": "FoodHealth1",
-            "displayName": new GameText("Nomwich"),
+            "displayName": "Nomwich",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6647,7 +6478,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(318, <ItemUsesModel>{
             "item": "FoodHealth11",
-            "displayName": new GameText("Sheepie_Dairy"),
+            "displayName": "Sheepie Dairy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6659,7 +6490,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(319, <ItemUsesModel>{
             "item": "FoodHealth12",
-            "displayName": new GameText("Spicy_Space_Ribs"),
+            "displayName": "Spicy Space Ribs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6671,7 +6502,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(320, <ItemUsesModel>{
             "item": "FoodHealth15",
-            "displayName": new GameText("Grilled_Cheese|Nomwich"),
+            "displayName": "Grilled Cheese Nomwich",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6683,7 +6514,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(321, <ItemUsesModel>{
             "item": "FoodHealth16",
-            "displayName": new GameText("Raw_Nigiri"),
+            "displayName": "Raw Nigiri",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6695,7 +6526,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(322, <ItemUsesModel>{
             "item": "FoodHealth17",
-            "displayName": new GameText("Dumpling"),
+            "displayName": "Dumpling",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6707,7 +6538,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(323, <ItemUsesModel>{
             "item": "FoodHealth19",
-            "displayName": new GameText("Sugar_Cookie"),
+            "displayName": "Sugar Cookie",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6719,7 +6550,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(324, <ItemUsesModel>{
             "item": "FoodHealth3",
-            "displayName": new GameText("Hot_Dog"),
+            "displayName": "Hot Dog",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6737,7 +6568,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(325, <ItemUsesModel>{
             "item": "FoodHealth6",
-            "displayName": new GameText("Kebab_Sticks"),
+            "displayName": "Kebab Sticks",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6767,7 +6598,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(326, <ItemUsesModel>{
             "item": "FoodHealth7",
-            "displayName": new GameText("Meat_Pie"),
+            "displayName": "Meat Pie",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6785,7 +6616,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(327, <ItemUsesModel>{
             "item": "FoodHealth9",
-            "displayName": new GameText("Yeti_Ham"),
+            "displayName": "Yeti Ham",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6797,7 +6628,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(328, <ItemUsesModel>{
             "item": "FoodMining1",
-            "displayName": new GameText("Icing_Ironbite"),
+            "displayName": "Icing Ironbite",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6809,7 +6640,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(329, <ItemUsesModel>{
             "item": "FoodPotMana1",
-            "displayName": new GameText("Small_Mana|Potion"),
+            "displayName": "Small Mana Potion",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6827,7 +6658,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(330, <ItemUsesModel>{
             "item": "FoodPotMana3",
-            "displayName": new GameText("Decent_Mana|Potion"),
+            "displayName": "Decent Mana Potion",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -6839,7 +6670,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(331, <ItemUsesModel>{
             "item": "FoodPotOr2",
-            "displayName": new GameText("Average_Strength|Potion"),
+            "displayName": "Average Strength Potion",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6851,7 +6682,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(332, <ItemUsesModel>{
             "item": "FoodPotRe1",
-            "displayName": new GameText("Small_Life|Potion"),
+            "displayName": "Small Life Potion",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6869,7 +6700,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(333, <ItemUsesModel>{
             "item": "FoodTrapping1",
-            "displayName": new GameText("Critter_Numnums"),
+            "displayName": "Critter Numnums",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6881,7 +6712,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(334, <ItemUsesModel>{
             "item": "FoodWorship1",
-            "displayName": new GameText("Soulble_Gum"),
+            "displayName": "Soulble Gum",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6893,7 +6724,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(335, <ItemUsesModel>{
             "item": "Forest1",
-            "displayName": new GameText("Glublin_Ear"),
+            "displayName": "Glublin Ear",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6906,12 +6737,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "EquipmentShirts10",
                     "quantity": 500
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: ANEARFUL",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -6929,7 +6754,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(336, <ItemUsesModel>{
             "item": "Forest2",
-            "displayName": new GameText("Plank"),
+            "displayName": "Plank",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6953,7 +6778,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(337, <ItemUsesModel>{
             "item": "Forest3",
-            "displayName": new GameText("Bullfrog_Horn"),
+            "displayName": "Bullfrog Horn",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -6966,12 +6791,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "EquipmentPants17",
                     "quantity": 500
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: RAMIFICOCTION",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -6995,7 +6814,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(338, <ItemUsesModel>{
             "item": "ForestTree",
-            "displayName": new GameText("Forest_Fibres"),
+            "displayName": "Forest Fibres",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7067,7 +6886,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(339, <ItemUsesModel>{
             "item": "GalaxyA1",
-            "displayName": new GameText("Purple_Mush_Cap"),
+            "displayName": "Purple Mush Cap",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7080,12 +6899,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "EquipmentRings30",
                     "quantity": 100000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: CAPACHINO",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -7115,7 +6928,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(340, <ItemUsesModel>{
             "item": "GalaxyA2",
-            "displayName": new GameText("TV_Remote"),
+            "displayName": "TV Remote",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7133,7 +6946,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(341, <ItemUsesModel>{
             "item": "GalaxyA2b",
-            "displayName": new GameText("Lost_Batteries"),
+            "displayName": "Lost Batteries",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7175,19 +6988,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(342, <ItemUsesModel>{
             "item": "GalaxyA3",
-            "displayName": new GameText("Half_Eaten_Donut"),
+            "displayName": "Half Eaten Donut",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
                     "repository": "BubbleRepo",
                     "key": "Power Cauldron: MULTORANGE",
                     "quantity": 250
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: DONUT DRINK",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -7211,7 +7018,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(343, <ItemUsesModel>{
             "item": "GalaxyA4",
-            "displayName": new GameText("Genie_Lamp"),
+            "displayName": "Genie Lamp",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7223,7 +7030,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(344, <ItemUsesModel>{
             "item": "GalaxyB1",
-            "displayName": new GameText("Bottle_Cap"),
+            "displayName": "Bottle Cap",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -7235,7 +7042,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(345, <ItemUsesModel>{
             "item": "GalaxyB2",
-            "displayName": new GameText("Wurm_Tail"),
+            "displayName": "Wurm Tail",
             "uses": [
                 {
                     "kind": UseKindEnum.Chip,
@@ -7259,14 +7066,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(346, <ItemUsesModel>{
             "item": "GalaxyB3",
-            "displayName": new GameText("Tongue_Bone"),
+            "displayName": "Tongue Bone",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: CALCIUM CARBONATE",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -7283,14 +7084,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(347, <ItemUsesModel>{
             "item": "GalaxyB4",
-            "displayName": new GameText("Crumpled_Wrapper"),
+            "displayName": "Crumpled Wrapper",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: CHOCO MILKSHAKE",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -7307,7 +7102,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(348, <ItemUsesModel>{
             "item": "GalaxyC1",
-            "displayName": new GameText("Empty_Oyster|Shell"),
+            "displayName": "Empty Oyster Shell",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -7319,7 +7114,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(349, <ItemUsesModel>{
             "item": "GalaxyC1b",
-            "displayName": new GameText("Pearler_Shell"),
+            "displayName": "Pearler Shell",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7382,12 +7177,6 @@ export const initUsesRepo = () => {
                     "quantity": 1
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: PEARL SELTZER",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "PEARL SELTZER",
@@ -7409,7 +7198,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(350, <ItemUsesModel>{
             "item": "GalaxyC4",
-            "displayName": new GameText("Condensed_Zap"),
+            "displayName": "Condensed Zap",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7430,12 +7219,6 @@ export const initUsesRepo = () => {
                     "quantity": 200
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: ELECTROLYTE",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "ELECTROLYTE",
@@ -7451,7 +7234,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(351, <ItemUsesModel>{
             "item": "Godshard",
-            "displayName": new GameText("Godshard_Ore"),
+            "displayName": "Godshard Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7463,7 +7246,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(352, <ItemUsesModel>{
             "item": "GodshardBar",
-            "displayName": new GameText("Godshard_Bar"),
+            "displayName": "Godshard Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7556,12 +7339,6 @@ export const initUsesRepo = () => {
                     "quantity": 100000
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: DABAR SPECIAL",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "DABAR SPECIAL",
@@ -7571,7 +7348,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(353, <ItemUsesModel>{
             "item": "Gold",
-            "displayName": new GameText("Gold_Ore"),
+            "displayName": "Gold Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7596,12 +7373,6 @@ export const initUsesRepo = () => {
                     "repository": "BubbleRepo",
                     "key": "High-IQ Cauldron: NAME I GUESS",
                     "quantity": 40
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: GOLD GUZZLE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -7631,7 +7402,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(354, <ItemUsesModel>{
             "item": "GoldBar",
-            "displayName": new GameText("Gold_Bar"),
+            "displayName": "Gold Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7697,7 +7468,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(355, <ItemUsesModel>{
             "item": "GoldricP1",
-            "displayName": new GameText("Casual_Confidante"),
+            "displayName": "Casual Confidante",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -7709,7 +7480,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(356, <ItemUsesModel>{
             "item": "GoldricP2",
-            "displayName": new GameText("Triumphant_Treason"),
+            "displayName": "Triumphant Treason",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -7721,7 +7492,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(357, <ItemUsesModel>{
             "item": "GoldricP3",
-            "displayName": new GameText("Claiming_Cashe"),
+            "displayName": "Claiming Cashe",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -7733,7 +7504,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(358, <ItemUsesModel>{
             "item": "Grasslands1",
-            "displayName": new GameText("Spore_Cap"),
+            "displayName": "Spore Cap",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7772,12 +7543,6 @@ export const initUsesRepo = () => {
                     "quantity": 3
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: MUSHROOM SOUP",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "MUSHROOM SOUP",
@@ -7799,7 +7564,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(359, <ItemUsesModel>{
             "item": "Grasslands2",
-            "displayName": new GameText("Frog_Leg"),
+            "displayName": "Frog Leg",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7835,7 +7600,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(360, <ItemUsesModel>{
             "item": "Grasslands3",
-            "displayName": new GameText("Bean_Slices"),
+            "displayName": "Bean Slices",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7868,12 +7633,6 @@ export const initUsesRepo = () => {
                     "quantity": 40
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: DIETER DRINK",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "DIETER DRINK",
@@ -7901,7 +7660,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(361, <ItemUsesModel>{
             "item": "Grasslands4",
-            "displayName": new GameText("Red_Spore_Cap"),
+            "displayName": "Red Spore Cap",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7913,7 +7672,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(362, <ItemUsesModel>{
             "item": "Hgg",
-            "displayName": new GameText("Minuteglass"),
+            "displayName": "Minuteglass",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7931,7 +7690,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(363, <ItemUsesModel>{
             "item": "InvBag100",
-            "displayName": new GameText("Snakeskinventory|Bag"),
+            "displayName": "Snakeskinventory Bag",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7943,7 +7702,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(364, <ItemUsesModel>{
             "item": "InvBag105",
-            "displayName": new GameText("Capitalist_Case"),
+            "displayName": "Capitalist Case",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7955,7 +7714,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(365, <ItemUsesModel>{
             "item": "InvBag110",
-            "displayName": new GameText("Mamooth_Hide_Bag"),
+            "displayName": "Mamooth Hide Bag",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -7967,7 +7726,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(366, <ItemUsesModel>{
             "item": "Iron",
-            "displayName": new GameText("Iron_Ore"),
+            "displayName": "Iron Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8033,7 +7792,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(367, <ItemUsesModel>{
             "item": "IronBar",
-            "displayName": new GameText("Iron_Bar"),
+            "displayName": "Iron Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8138,12 +7897,6 @@ export const initUsesRepo = () => {
                     "quantity": 10
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: BARLEY BREW",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "BARLEY BREW",
@@ -8171,7 +7924,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(368, <ItemUsesModel>{
             "item": "JobApplication",
-            "displayName": new GameText("Job_Application"),
+            "displayName": "Job Application",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -8183,7 +7936,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(369, <ItemUsesModel>{
             "item": "Jungle1",
-            "displayName": new GameText("Slime_Sludge"),
+            "displayName": "Slime Sludge",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8243,14 +7996,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(370, <ItemUsesModel>{
             "item": "Jungle2",
-            "displayName": new GameText("Snake_Skin"),
+            "displayName": "Snake Skin",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SKINNY 0 CAL",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -8279,7 +8026,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(371, <ItemUsesModel>{
             "item": "Jungle3",
-            "displayName": new GameText("Carrot_Cube"),
+            "displayName": "Carrot Cube",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -8297,7 +8044,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(372, <ItemUsesModel>{
             "item": "JungleTree",
-            "displayName": new GameText("Jungle_Logs"),
+            "displayName": "Jungle Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8348,12 +8095,6 @@ export const initUsesRepo = () => {
                     "quantity": 5
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: JUNGLE JUICE",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "JUNGLE JUICE",
@@ -8369,7 +8110,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(373, <ItemUsesModel>{
             "item": "KrukPart",
-            "displayName": new GameText("Kruk_Tooth"),
+            "displayName": "Kruk Tooth",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8423,7 +8164,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(374, <ItemUsesModel>{
             "item": "KrukPart2",
-            "displayName": new GameText("Kruk_Cavity_Tooth"),
+            "displayName": "Kruk Cavity Tooth",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8477,7 +8218,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(375, <ItemUsesModel>{
             "item": "LavaA1",
-            "displayName": new GameText("Suggma_Ashes"),
+            "displayName": "Suggma Ashes",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8490,12 +8231,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "EquipmentHats107",
                     "quantity": 1000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: ASH AGUA",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -8513,7 +8248,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(376, <ItemUsesModel>{
             "item": "LavaA1b",
-            "displayName": new GameText("Royal_Suggma_Urn"),
+            "displayName": "Royal Suggma Urn",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8525,7 +8260,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(377, <ItemUsesModel>{
             "item": "LavaA2",
-            "displayName": new GameText("Plated_Crumbs"),
+            "displayName": "Plated Crumbs",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -8537,7 +8272,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(378, <ItemUsesModel>{
             "item": "LavaA3",
-            "displayName": new GameText("Sundried_Glass"),
+            "displayName": "Sundried Glass",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8555,7 +8290,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(379, <ItemUsesModel>{
             "item": "LavaA4",
-            "displayName": new GameText("Cheesy_Crumbs"),
+            "displayName": "Cheesy Crumbs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8567,7 +8302,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(380, <ItemUsesModel>{
             "item": "LavaA5b",
-            "displayName": new GameText("Hampter"),
+            "displayName": "Hampter",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8600,12 +8335,6 @@ export const initUsesRepo = () => {
                     "quantity": 200
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: HAMPTER DRIPPY",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "HAMPTER DRIPPY",
@@ -8615,7 +8344,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(381, <ItemUsesModel>{
             "item": "LavaB1",
-            "displayName": new GameText("Meteorite"),
+            "displayName": "Meteorite",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8627,19 +8356,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(382, <ItemUsesModel>{
             "item": "LavaB3",
-            "displayName": new GameText("Orange_Slice"),
+            "displayName": "Orange Slice",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "EquipmentShoes35",
                     "quantity": 1200000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: OJ JOOCE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -8651,7 +8374,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(383, <ItemUsesModel>{
             "item": "LavaB3b",
-            "displayName": new GameText("OJ_Juice"),
+            "displayName": "OJ Juice",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -8663,7 +8386,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(384, <ItemUsesModel>{
             "item": "LavaB4",
-            "displayName": new GameText("Molten_Lamp"),
+            "displayName": "Molten Lamp",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8681,7 +8404,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(385, <ItemUsesModel>{
             "item": "LavaB5",
-            "displayName": new GameText("Spitfire"),
+            "displayName": "Spitfire",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8693,7 +8416,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(386, <ItemUsesModel>{
             "item": "LavaB6",
-            "displayName": new GameText("Hard_Hat"),
+            "displayName": "Hard Hat",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8711,7 +8434,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(387, <ItemUsesModel>{
             "item": "LavaC1",
-            "displayName": new GameText("Wormie_Slices"),
+            "displayName": "Wormie Slices",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8729,7 +8452,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(388, <ItemUsesModel>{
             "item": "LavaC2",
-            "displayName": new GameText("Mongo_Worm_Slices"),
+            "displayName": "Mongo Worm Slices",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8744,12 +8467,6 @@ export const initUsesRepo = () => {
                     "quantity": 250
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: VENISON MALT",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "VENISON MALT",
@@ -8759,7 +8476,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(389, <ItemUsesModel>{
             "item": "Leaf1",
-            "displayName": new GameText("Grass_Leaf"),
+            "displayName": "Grass Leaf",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8789,7 +8506,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(390, <ItemUsesModel>{
             "item": "Leaf2",
-            "displayName": new GameText("Twisty_Leaf"),
+            "displayName": "Twisty Leaf",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -8801,7 +8518,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(391, <ItemUsesModel>{
             "item": "Line3",
-            "displayName": new GameText("Gold_Twine"),
+            "displayName": "Gold Twine",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8813,7 +8530,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(392, <ItemUsesModel>{
             "item": "Lustre",
-            "displayName": new GameText("Lustre_Ore"),
+            "displayName": "Lustre Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8831,7 +8548,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(393, <ItemUsesModel>{
             "item": "LustreBar",
-            "displayName": new GameText("Lustre_Bar"),
+            "displayName": "Lustre Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8867,19 +8584,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(394, <ItemUsesModel>{
             "item": "Marble",
-            "displayName": new GameText("Marble_Ore"),
+            "displayName": "Marble Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "MaxCapBagMi10",
                     "quantity": 2000000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: MARBLE MOCHA",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -8891,7 +8602,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(395, <ItemUsesModel>{
             "item": "MarbleBar",
-            "displayName": new GameText("Marble_Bar"),
+            "displayName": "Marble Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8927,7 +8638,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(396, <ItemUsesModel>{
             "item": "Meatloaf",
-            "displayName": new GameText("Magic_Meatloaf"),
+            "displayName": "Magic Meatloaf",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8945,7 +8656,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(397, <ItemUsesModel>{
             "item": "MidnightCookie",
-            "displayName": new GameText("Midnight_Cookie"),
+            "displayName": "Midnight Cookie",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8969,7 +8680,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(398, <ItemUsesModel>{
             "item": "NPCtoken1",
-            "displayName": new GameText("Easy_Blunderhills|NPC_Token"),
+            "displayName": "Easy Blunderhills NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8981,7 +8692,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(399, <ItemUsesModel>{
             "item": "NPCtoken10",
-            "displayName": new GameText("Krunk_Token"),
+            "displayName": "Krunk Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -8993,7 +8704,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(400, <ItemUsesModel>{
             "item": "NPCtoken11",
-            "displayName": new GameText("Tiki_Chief_Token"),
+            "displayName": "Tiki Chief Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9005,7 +8716,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(401, <ItemUsesModel>{
             "item": "NPCtoken12",
-            "displayName": new GameText("Sproutinald_Token"),
+            "displayName": "Sproutinald Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9017,7 +8728,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(402, <ItemUsesModel>{
             "item": "NPCtoken13",
-            "displayName": new GameText("Dog_Bone_Token"),
+            "displayName": "Dog Bone Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9029,7 +8740,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(403, <ItemUsesModel>{
             "item": "NPCtoken14",
-            "displayName": new GameText("Dazey_Token"),
+            "displayName": "Dazey Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9041,7 +8752,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(404, <ItemUsesModel>{
             "item": "NPCtoken15",
-            "displayName": new GameText("TP_Pete_Token"),
+            "displayName": "TP Pete Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9053,7 +8764,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(405, <ItemUsesModel>{
             "item": "NPCtoken16",
-            "displayName": new GameText("Bandit_Bob_Token"),
+            "displayName": "Bandit Bob Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9065,7 +8776,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(406, <ItemUsesModel>{
             "item": "NPCtoken17",
-            "displayName": new GameText("Snake_Jar_Token"),
+            "displayName": "Snake Jar Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9077,7 +8788,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(407, <ItemUsesModel>{
             "item": "NPCtoken18",
-            "displayName": new GameText("Whattso_Token"),
+            "displayName": "Whattso Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9089,7 +8800,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(408, <ItemUsesModel>{
             "item": "NPCtoken19",
-            "displayName": new GameText("Cowbo_Jones_Token"),
+            "displayName": "Cowbo Jones Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9101,7 +8812,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(409, <ItemUsesModel>{
             "item": "NPCtoken2",
-            "displayName": new GameText("Med_Blunderhills|NPC_Token"),
+            "displayName": "Med Blunderhills NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9113,7 +8824,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(410, <ItemUsesModel>{
             "item": "NPCtoken20",
-            "displayName": new GameText("Carpetiem_Token"),
+            "displayName": "Carpetiem Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9125,7 +8836,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(411, <ItemUsesModel>{
             "item": "NPCtoken21",
-            "displayName": new GameText("Goldric_Token"),
+            "displayName": "Goldric Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9137,7 +8848,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(412, <ItemUsesModel>{
             "item": "NPCtoken22",
-            "displayName": new GameText("Fishpaste_Token"),
+            "displayName": "Fishpaste Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9149,7 +8860,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(413, <ItemUsesModel>{
             "item": "NPCtoken23",
-            "displayName": new GameText("Wellington_Token"),
+            "displayName": "Wellington Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9161,7 +8872,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(414, <ItemUsesModel>{
             "item": "NPCtoken24",
-            "displayName": new GameText("Loominadi_Token"),
+            "displayName": "Loominadi Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9173,7 +8884,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(415, <ItemUsesModel>{
             "item": "NPCtoken25",
-            "displayName": new GameText("Djonnut_Token"),
+            "displayName": "Djonnut Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9185,7 +8896,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(416, <ItemUsesModel>{
             "item": "NPCtoken26",
-            "displayName": new GameText("Scubidew_Token"),
+            "displayName": "Scubidew Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9197,7 +8908,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(417, <ItemUsesModel>{
             "item": "NPCtoken27",
-            "displayName": new GameText("Cattleprod_Token"),
+            "displayName": "Cattleprod Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9209,7 +8920,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(418, <ItemUsesModel>{
             "item": "NPCtoken28",
-            "displayName": new GameText("Easy_Yumyum_Dez|NPC_Token"),
+            "displayName": "Easy Yumyum Dez NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9221,7 +8932,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(419, <ItemUsesModel>{
             "item": "NPCtoken29",
-            "displayName": new GameText("Med_Yumyum_Dez|NPC_Token"),
+            "displayName": "Med Yumyum Dez NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9233,7 +8944,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(420, <ItemUsesModel>{
             "item": "NPCtoken3",
-            "displayName": new GameText("Hard_Blunderhills|NPC_Token"),
+            "displayName": "Hard Blunderhills NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9245,7 +8956,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(421, <ItemUsesModel>{
             "item": "NPCtoken30",
-            "displayName": new GameText("Hard_Yumyum_Dez|NPC_Token"),
+            "displayName": "Hard Yumyum Dez NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9257,7 +8968,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(422, <ItemUsesModel>{
             "item": "NPCtoken31",
-            "displayName": new GameText("Lonely_Hunter|Token"),
+            "displayName": "Lonely Hunter Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9269,7 +8980,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(423, <ItemUsesModel>{
             "item": "NPCtoken32",
-            "displayName": new GameText("Hoggi_Token"),
+            "displayName": "Hoggi Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9281,7 +8992,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(424, <ItemUsesModel>{
             "item": "NPCtoken33",
-            "displayName": new GameText("Bellows_Token"),
+            "displayName": "Bellows Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9293,7 +9004,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(425, <ItemUsesModel>{
             "item": "NPCtoken34",
-            "displayName": new GameText("Snouts_Token"),
+            "displayName": "Snouts Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9305,7 +9016,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(426, <ItemUsesModel>{
             "item": "NPCtoken35",
-            "displayName": new GameText("Shuvelle_Token"),
+            "displayName": "Shuvelle Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9317,7 +9028,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(427, <ItemUsesModel>{
             "item": "NPCtoken36",
-            "displayName": new GameText("Yondergreen_Token"),
+            "displayName": "Yondergreen Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9329,7 +9040,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(428, <ItemUsesModel>{
             "item": "NPCtoken37",
-            "displayName": new GameText("Bill_Brr_Token"),
+            "displayName": "Bill Brr Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9341,7 +9052,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(429, <ItemUsesModel>{
             "item": "NPCtoken38",
-            "displayName": new GameText("Crystalswine_Token"),
+            "displayName": "Crystalswine Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9353,7 +9064,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(430, <ItemUsesModel>{
             "item": "NPCtoken39",
-            "displayName": new GameText("Easy_FB_Tundra|NPC_Token"),
+            "displayName": "Easy FB Tundra NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9365,7 +9076,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(431, <ItemUsesModel>{
             "item": "NPCtoken4",
-            "displayName": new GameText("Stiltzcho_Token"),
+            "displayName": "Stiltzcho Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9377,7 +9088,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(432, <ItemUsesModel>{
             "item": "NPCtoken40",
-            "displayName": new GameText("Med_FB_Tundra|NPC_Token"),
+            "displayName": "Med FB Tundra NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9389,7 +9100,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(433, <ItemUsesModel>{
             "item": "NPCtoken41",
-            "displayName": new GameText("Hard_FB_Tundra|NPC_Token"),
+            "displayName": "Hard FB Tundra NPC Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9401,7 +9112,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(434, <ItemUsesModel>{
             "item": "NPCtoken5",
-            "displayName": new GameText("Woodsman_Token"),
+            "displayName": "Woodsman Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9413,7 +9124,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(435, <ItemUsesModel>{
             "item": "NPCtoken6",
-            "displayName": new GameText("Glumlee_Token"),
+            "displayName": "Glumlee Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9425,7 +9136,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(436, <ItemUsesModel>{
             "item": "NPCtoken7",
-            "displayName": new GameText("Papua_Piggea|Token"),
+            "displayName": "Papua Piggea Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9437,7 +9148,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(437, <ItemUsesModel>{
             "item": "NPCtoken9",
-            "displayName": new GameText("Funguy_Token"),
+            "displayName": "Funguy Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9449,7 +9160,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(438, <ItemUsesModel>{
             "item": "OakTree",
-            "displayName": new GameText("Oak_Logs"),
+            "displayName": "Oak Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9486,12 +9197,6 @@ export const initUsesRepo = () => {
                     "repository": "BubbleRepo",
                     "key": "High-IQ Cauldron: STABLE JENIUS",
                     "quantity": 1
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SIPPY SPLINTERS",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -9533,7 +9238,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(439, <ItemUsesModel>{
             "item": "OilBarrel1",
-            "displayName": new GameText("Crude_Oil"),
+            "displayName": "Crude Oil",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9557,7 +9262,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(440, <ItemUsesModel>{
             "item": "PalmTree",
-            "displayName": new GameText("Tropilogs"),
+            "displayName": "Tropilogs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9593,7 +9298,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(441, <ItemUsesModel>{
             "item": "Peanut",
-            "displayName": new GameText("Peanut"),
+            "displayName": "Peanut",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9635,7 +9340,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(442, <ItemUsesModel>{
             "item": "PeanutG",
-            "displayName": new GameText("Golden_Peanut"),
+            "displayName": "Golden Peanut",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9653,7 +9358,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(443, <ItemUsesModel>{
             "item": "Plat",
-            "displayName": new GameText("Platinum_Ore"),
+            "displayName": "Platinum Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9674,12 +9379,6 @@ export const initUsesRepo = () => {
                     "quantity": 60
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: BLUE FLAV",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "BLUE FLAV",
@@ -9689,7 +9388,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(444, <ItemUsesModel>{
             "item": "PlatBar",
-            "displayName": new GameText("Platinum_Bar"),
+            "displayName": "Platinum Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9737,7 +9436,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(445, <ItemUsesModel>{
             "item": "Prehistrium",
-            "displayName": new GameText("Prehistrium_Ore"),
+            "displayName": "Prehistrium Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9752,12 +9451,6 @@ export const initUsesRepo = () => {
                     "quantity": 1000
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: ROCKY BOBA",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "ROCKY BOBA",
@@ -9767,7 +9460,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(446, <ItemUsesModel>{
             "item": "PrehistriumBar",
-            "displayName": new GameText("Prehistrium_Bar"),
+            "displayName": "Prehistrium Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9809,7 +9502,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(447, <ItemUsesModel>{
             "item": "PureWater",
-            "displayName": new GameText("Distilled_Water"),
+            "displayName": "Distilled Water",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -9983,7 +9676,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(448, <ItemUsesModel>{
             "item": "PureWater2",
-            "displayName": new GameText("Dense_Water"),
+            "displayName": "Dense Water",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10097,7 +9790,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(449, <ItemUsesModel>{
             "item": "Quest1",
-            "displayName": new GameText("Mining|Certificate"),
+            "displayName": "Mining Certificate",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10109,7 +9802,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(450, <ItemUsesModel>{
             "item": "Quest12",
-            "displayName": new GameText("Wood_Board_Bone"),
+            "displayName": "Wood Board Bone",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10121,7 +9814,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(451, <ItemUsesModel>{
             "item": "Quest13",
-            "displayName": new GameText("Empty_Box"),
+            "displayName": "Empty Box",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10133,7 +9826,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(452, <ItemUsesModel>{
             "item": "Quest14",
-            "displayName": new GameText("Employment|Statistics"),
+            "displayName": "Employment Statistics",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10145,7 +9838,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(453, <ItemUsesModel>{
             "item": "Quest15",
-            "displayName": new GameText("Red_Frisbee"),
+            "displayName": "Red Frisbee",
             "uses": [
                 {
                     "kind": UseKindEnum.Jewel,
@@ -10163,7 +9856,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(454, <ItemUsesModel>{
             "item": "Quest16",
-            "displayName": new GameText("Broken_Mic"),
+            "displayName": "Broken Mic",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10181,7 +9874,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(455, <ItemUsesModel>{
             "item": "Quest17",
-            "displayName": new GameText("Amarok_Slab"),
+            "displayName": "Amarok Slab",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10229,7 +9922,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(456, <ItemUsesModel>{
             "item": "Quest18",
-            "displayName": new GameText("Loomi's_Room_Key"),
+            "displayName": "Loomi's Room Key",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10241,7 +9934,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(457, <ItemUsesModel>{
             "item": "Quest19",
-            "displayName": new GameText("Golden_Dubloon"),
+            "displayName": "Golden Dubloon",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10271,7 +9964,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(458, <ItemUsesModel>{
             "item": "Quest20",
-            "displayName": new GameText("Signed_Arrest|Warrant"),
+            "displayName": "Signed Arrest Warrant",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10283,7 +9976,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(459, <ItemUsesModel>{
             "item": "Quest21",
-            "displayName": new GameText("Time_Thingy"),
+            "displayName": "Time Thingy",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10295,7 +9988,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(460, <ItemUsesModel>{
             "item": "Quest22",
-            "displayName": new GameText("Corporatube_Sub"),
+            "displayName": "Corporatube Sub",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10319,7 +10012,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(461, <ItemUsesModel>{
             "item": "Quest23",
-            "displayName": new GameText("Instablab|Follower"),
+            "displayName": "Instablab Follower",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10337,7 +10030,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(462, <ItemUsesModel>{
             "item": "Quest24",
-            "displayName": new GameText("Cloudsound|Follower"),
+            "displayName": "Cloudsound Follower",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10349,7 +10042,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(463, <ItemUsesModel>{
             "item": "Quest29",
-            "displayName": new GameText("Chaotic_Amarok|Slab"),
+            "displayName": "Chaotic Amarok Slab",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10361,7 +10054,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(464, <ItemUsesModel>{
             "item": "Quest3",
-            "displayName": new GameText("Ketchup_Bottle"),
+            "displayName": "Ketchup Bottle",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10373,7 +10066,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(465, <ItemUsesModel>{
             "item": "Quest32",
-            "displayName": new GameText("Monster_Rating"),
+            "displayName": "Monster Rating",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10385,7 +10078,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(466, <ItemUsesModel>{
             "item": "Quest33",
-            "displayName": new GameText("Player_Rating|With_Letter_P"),
+            "displayName": "Player Rating With Letter P",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10397,7 +10090,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(467, <ItemUsesModel>{
             "item": "Quest34",
-            "displayName": new GameText("Player_Rating|With_Letter_S"),
+            "displayName": "Player Rating With Letter S",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10409,7 +10102,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(468, <ItemUsesModel>{
             "item": "Quest35",
-            "displayName": new GameText("Googley_Eyes"),
+            "displayName": "Googley Eyes",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10427,7 +10120,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(469, <ItemUsesModel>{
             "item": "Quest36",
-            "displayName": new GameText("Dootjat_Eye"),
+            "displayName": "Dootjat Eye",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10445,7 +10138,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(470, <ItemUsesModel>{
             "item": "Quest37",
-            "displayName": new GameText("Silver_Antique"),
+            "displayName": "Silver Antique",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10457,7 +10150,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(471, <ItemUsesModel>{
             "item": "Quest38",
-            "displayName": new GameText("Guild_Giftbox"),
+            "displayName": "Guild Giftbox",
             "uses": [
                 {
                     "kind": UseKindEnum.Jewel,
@@ -10469,7 +10162,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(472, <ItemUsesModel>{
             "item": "Quest39",
-            "displayName": new GameText("Lovey_Dovey|Letter"),
+            "displayName": "Lovey Dovey Letter",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10481,7 +10174,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(473, <ItemUsesModel>{
             "item": "Quest4",
-            "displayName": new GameText("Mustard_Bottle"),
+            "displayName": "Mustard Bottle",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10493,7 +10186,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(474, <ItemUsesModel>{
             "item": "Quest41",
-            "displayName": new GameText("Flowies"),
+            "displayName": "Flowies",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10511,7 +10204,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(475, <ItemUsesModel>{
             "item": "Quest45",
-            "displayName": new GameText("Sesame_Seed"),
+            "displayName": "Sesame Seed",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10523,7 +10216,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(476, <ItemUsesModel>{
             "item": "Quest48",
-            "displayName": new GameText("Pete_the_Peanut"),
+            "displayName": "Pete the Peanut",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10535,7 +10228,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(477, <ItemUsesModel>{
             "item": "Quest58",
-            "displayName": new GameText("Refurbished_Cog"),
+            "displayName": "Refurbished Cog",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10547,7 +10240,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(478, <ItemUsesModel>{
             "item": "Quest59",
-            "displayName": new GameText("Shuvelle's_Vote"),
+            "displayName": "Shuvelle's Vote",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10559,7 +10252,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(479, <ItemUsesModel>{
             "item": "Quest6",
-            "displayName": new GameText("Scouting_Report"),
+            "displayName": "Scouting Report",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10571,7 +10264,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(480, <ItemUsesModel>{
             "item": "Quest60",
-            "displayName": new GameText("Yondergreens_Vote"),
+            "displayName": "Yondergreens Vote",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10583,7 +10276,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(481, <ItemUsesModel>{
             "item": "Quest61",
-            "displayName": new GameText("Bill_Brr's_Vote"),
+            "displayName": "Bill Brr's Vote",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10595,7 +10288,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(482, <ItemUsesModel>{
             "item": "Quest62",
-            "displayName": new GameText("Signed_Contract"),
+            "displayName": "Signed Contract",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10607,7 +10300,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(483, <ItemUsesModel>{
             "item": "Quest66",
-            "displayName": new GameText("Strung_Jewels"),
+            "displayName": "Strung Jewels",
             "uses": [
                 {
                     "kind": UseKindEnum.Jewel,
@@ -10619,7 +10312,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(484, <ItemUsesModel>{
             "item": "Quest7",
-            "displayName": new GameText("Strange_Rock"),
+            "displayName": "Strange Rock",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -10631,7 +10324,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(485, <ItemUsesModel>{
             "item": "Quest9",
-            "displayName": new GameText("Picnic_Token"),
+            "displayName": "Picnic Token",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10649,7 +10342,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(486, <ItemUsesModel>{
             "item": "Refinery1",
-            "displayName": new GameText("Redox_Salts"),
+            "displayName": "Redox Salts",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10760,12 +10453,6 @@ export const initUsesRepo = () => {
                     "quantity": 3
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: RED MALT",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "RED MALT",
@@ -10835,7 +10522,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(487, <ItemUsesModel>{
             "item": "Refinery2",
-            "displayName": new GameText("Explosive_Salts"),
+            "displayName": "Explosive Salts",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -10854,12 +10541,6 @@ export const initUsesRepo = () => {
                     "repository": "BubbleRepo",
                     "key": "Power Cauldron: CARPENTER",
                     "quantity": 3
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: ORANGE MALT",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -10937,7 +10618,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(488, <ItemUsesModel>{
             "item": "Refinery3",
-            "displayName": new GameText("Spontaneity_Salts"),
+            "displayName": "Spontaneity Salts",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11063,7 +10744,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(489, <ItemUsesModel>{
             "item": "Refinery4",
-            "displayName": new GameText("Dioxide_Synthesis"),
+            "displayName": "Dioxide Synthesis",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11285,7 +10966,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(490, <ItemUsesModel>{
             "item": "Refinery5",
-            "displayName": new GameText("Purple_Salt"),
+            "displayName": "Purple Salt",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11322,12 +11003,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "MaxCapBagTr11",
                     "quantity": 10000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SHAVED ICE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -11369,7 +11044,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(491, <ItemUsesModel>{
             "item": "Refinery6",
-            "displayName": new GameText("Nullo_Salt"),
+            "displayName": "Nullo Salt",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11549,7 +11224,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(492, <ItemUsesModel>{
             "item": "Refinery7",
-            "displayName": new GameText("Crosslink_Salt"),
+            "displayName": "Crosslink Salt",
             "uses": [
                 {
                     "kind": UseKindEnum.Refinery,
@@ -11561,7 +11236,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(493, <ItemUsesModel>{
             "item": "Refinery8",
-            "displayName": new GameText("Propagated_Salt"),
+            "displayName": "Propagated Salt",
             "uses": [
                 {
                     "kind": UseKindEnum.Refinery,
@@ -11573,7 +11248,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(494, <ItemUsesModel>{
             "item": "ResetFrag",
-            "displayName": new GameText("Talent_Point|Reset_Fragment"),
+            "displayName": "Talent Point Reset Fragment",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11585,7 +11260,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(495, <ItemUsesModel>{
             "item": "SaharanFoal",
-            "displayName": new GameText("Tundra_Logs"),
+            "displayName": "Tundra Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11612,12 +11287,6 @@ export const initUsesRepo = () => {
                     "quantity": 100
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: THE SPANISH SAHARA",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "THE SPANISH SAHARA",
@@ -11627,7 +11296,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(496, <ItemUsesModel>{
             "item": "Secretstone",
-            "displayName": new GameText("Secretstone"),
+            "displayName": "Secretstone",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -11639,7 +11308,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(497, <ItemUsesModel>{
             "item": "Sewers1",
-            "displayName": new GameText("Corn_Kernels"),
+            "displayName": "Corn Kernels",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11663,7 +11332,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(498, <ItemUsesModel>{
             "item": "Sewers1b",
-            "displayName": new GameText("Golden_Plop"),
+            "displayName": "Golden Plop",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11717,14 +11386,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(499, <ItemUsesModel>{
             "item": "Sewers2",
-            "displayName": new GameText("Rats_Tail"),
+            "displayName": "Rats Tail",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: TAIL TIME",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -11741,7 +11404,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(500, <ItemUsesModel>{
             "item": "Sewers3",
-            "displayName": new GameText("Bonemeal"),
+            "displayName": "Bonemeal",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -11753,7 +11416,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(501, <ItemUsesModel>{
             "item": "SmithingHammerChisel",
-            "displayName": new GameText("Sculpting_Tools"),
+            "displayName": "Sculpting Tools",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -11771,19 +11434,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(502, <ItemUsesModel>{
             "item": "SnowA1",
-            "displayName": new GameText("Floof_Ploof"),
+            "displayName": "Floof Ploof",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "EquipmentPants6",
                     "quantity": 8000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: FUR REFRESHER",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -11807,7 +11464,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(503, <ItemUsesModel>{
             "item": "SnowA2",
-            "displayName": new GameText("Melty_Cube"),
+            "displayName": "Melty Cube",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11861,7 +11518,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(504, <ItemUsesModel>{
             "item": "SnowA2a",
-            "displayName": new GameText("Yellow_Snowflake"),
+            "displayName": "Yellow Snowflake",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11891,7 +11548,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(505, <ItemUsesModel>{
             "item": "SnowA3",
-            "displayName": new GameText("Moustache_Comb"),
+            "displayName": "Moustache Comb",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11915,7 +11572,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(506, <ItemUsesModel>{
             "item": "SnowA4",
-            "displayName": new GameText("Ram_Wool"),
+            "displayName": "Ram Wool",
             "uses": [
                 {
                     "kind": UseKindEnum.PostOffice,
@@ -11927,7 +11584,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(507, <ItemUsesModel>{
             "item": "SnowB1",
-            "displayName": new GameText("Sticky_Stick"),
+            "displayName": "Sticky Stick",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -11951,14 +11608,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(508, <ItemUsesModel>{
             "item": "SnowB2",
-            "displayName": new GameText("Mamooth_Tusk"),
+            "displayName": "Mamooth Tusk",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: ETRUSCAN LAGER",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -11987,7 +11638,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(509, <ItemUsesModel>{
             "item": "SnowB2a",
-            "displayName": new GameText("Ice_Age_3"),
+            "displayName": "Ice Age 3",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12029,14 +11680,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(510, <ItemUsesModel>{
             "item": "SnowB3",
-            "displayName": new GameText("Pen"),
+            "displayName": "Pen",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: VISIBLE INK",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -12053,7 +11698,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(511, <ItemUsesModel>{
             "item": "SnowB4",
-            "displayName": new GameText("Cracked_Glass"),
+            "displayName": "Cracked Glass",
             "uses": [
                 {
                     "kind": UseKindEnum.Refinery,
@@ -12071,19 +11716,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(512, <ItemUsesModel>{
             "item": "SnowB5",
-            "displayName": new GameText("Snow_Ball"),
+            "displayName": "Snow Ball",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "Quest68",
                     "quantity": 20
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SNOW SLURRY",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -12101,19 +11740,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(513, <ItemUsesModel>{
             "item": "SnowC1",
-            "displayName": new GameText("Sippy_Straw"),
+            "displayName": "Sippy Straw",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
                     "repository": "BubbleRepo",
                     "key": "High-IQ Cauldron: SMART BOI TALENT",
                     "quantity": 150
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SIPPY CUP",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -12137,7 +11770,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(514, <ItemUsesModel>{
             "item": "SnowC2",
-            "displayName": new GameText("Cryosnake_Skin"),
+            "displayName": "Cryosnake Skin",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12155,7 +11788,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(515, <ItemUsesModel>{
             "item": "SnowC3",
-            "displayName": new GameText("Audio_Cord"),
+            "displayName": "Audio Cord",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12179,14 +11812,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(516, <ItemUsesModel>{
             "item": "SnowC4",
-            "displayName": new GameText("Contact_Lense"),
+            "displayName": "Contact Lense",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: 40-40 PURITY",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -12215,7 +11842,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(517, <ItemUsesModel>{
             "item": "SnowC4a",
-            "displayName": new GameText("Black_Lense"),
+            "displayName": "Black Lense",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12275,7 +11902,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(518, <ItemUsesModel>{
             "item": "SnowC5",
-            "displayName": new GameText("Blood_Bone"),
+            "displayName": "Blood Bone",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12293,7 +11920,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(519, <ItemUsesModel>{
             "item": "Soul1",
-            "displayName": new GameText("Forest_Soul"),
+            "displayName": "Forest Soul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12332,22 +11959,82 @@ export const initUsesRepo = () => {
                     "quantity": 500
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SIPPY SOUL",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "SIPPY SOUL",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Big Brain Time",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Skilled Dimwit",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Unending Energy",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Shiny Snitch",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Zerg Rushogen",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Some Prayer Name0",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Some Prayer Name0",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Some Prayer Name0",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Some Prayer Name0",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Some Prayer Name0",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Some Prayer Name0",
                     "quantity": undefined
                 }
             ]
         }),
         new ItemUsesBase(520, <ItemUsesModel>{
             "item": "Soul2",
-            "displayName": new GameText("Dune_Soul"),
+            "displayName": "Dune Soul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12374,12 +12061,6 @@ export const initUsesRepo = () => {
                     "quantity": 15
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: CHONKER CHUG",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "CHONKER CHUG",
@@ -12390,12 +12071,36 @@ export const initUsesRepo = () => {
                     "repository": "RefineryCostRepo",
                     "key": "Refinery4",
                     "quantity": 2
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Tachion of the Titans",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Balance of Precision",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Midas Minded",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Jawbreaker",
+                    "quantity": undefined
                 }
             ]
         }),
         new ItemUsesBase(521, <ItemUsesModel>{
             "item": "Soul3",
-            "displayName": new GameText("Rooted_Soul"),
+            "displayName": "Rooted Soul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12420,12 +12125,36 @@ export const initUsesRepo = () => {
                     "repository": "BubbleRepo",
                     "key": "Quicc Cauldron: CUZ I CATCH EM ALL",
                     "quantity": 25
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "The Royal Sampler",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Antifun Spirit",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Circular Criticals",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Ruck Sack",
+                    "quantity": undefined
                 }
             ]
         }),
         new ItemUsesBase(522, <ItemUsesModel>{
             "item": "Soul4",
-            "displayName": new GameText("Frigid_Soul"),
+            "displayName": "Frigid Soul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12470,12 +12199,6 @@ export const initUsesRepo = () => {
                     "quantity": 30
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SLOWERGY DRINK",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "SLOWERGY DRINK",
@@ -12486,12 +12209,30 @@ export const initUsesRepo = () => {
                     "repository": "RefineryCostRepo",
                     "key": "Refinery6",
                     "quantity": 5
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Fibers of Absence",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Vacuous Tissue",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Beefy For Real",
+                    "quantity": undefined
                 }
             ]
         }),
         new ItemUsesBase(523, <ItemUsesModel>{
             "item": "Soul5",
-            "displayName": new GameText("Squishy_Soul"),
+            "displayName": "Squishy Soul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12524,12 +12265,6 @@ export const initUsesRepo = () => {
                     "quantity": 60
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SPOOK PINT",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "SPOOK PINT",
@@ -12540,12 +12275,30 @@ export const initUsesRepo = () => {
                     "repository": "ChipRepo",
                     "key": "Silkrode Motherboard",
                     "quantity": 2000000
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Balance of Pain",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Balance of Proficiency",
+                    "quantity": undefined
+                },
+                {
+                    "kind": UseKindEnum.Prayer,
+                    "repository": "PrayerRepo",
+                    "key": "Glitterbug",
+                    "quantity": undefined
                 }
             ]
         }),
         new ItemUsesBase(524, <ItemUsesModel>{
             "item": "Soul6",
-            "displayName": new GameText("Oozie_Soul"),
+            "displayName": "Oozie Soul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12578,12 +12331,6 @@ export const initUsesRepo = () => {
                     "quantity": 150
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: OOZIE OOBLEK",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "OOZIE OOBLEK",
@@ -12593,7 +12340,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(525, <ItemUsesModel>{
             "item": "Soul7",
-            "displayName": new GameText("Breezy_Soul"),
+            "displayName": "Breezy Soul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12620,12 +12367,6 @@ export const initUsesRepo = () => {
                     "quantity": 250
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: REFRESHMENT",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "REFRESHMENT",
@@ -12641,7 +12382,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(526, <ItemUsesModel>{
             "item": "Soul8",
-            "displayName": new GameText("Deepsea_Soul"),
+            "displayName": "Deepsea Soul",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12680,12 +12421,6 @@ export const initUsesRepo = () => {
                     "quantity": 300
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: OCTOSODA",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "OCTOSODA",
@@ -12701,19 +12436,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(527, <ItemUsesModel>{
             "item": "Spelunking0",
-            "displayName": new GameText("Chapter_One|'The_Fear_Within'"),
+            "displayName": "Chapter One 'The Fear Within'",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "EquipmentShoes41",
                     "quantity": 100000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: CHAPTER CHUG",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -12725,7 +12454,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(528, <ItemUsesModel>{
             "item": "Spelunking1",
-            "displayName": new GameText("Chapter_Two|'Decay_Surrounds'"),
+            "displayName": "Chapter Two 'Decay Surrounds'",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -12737,14 +12466,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(529, <ItemUsesModel>{
             "item": "Spelunking2",
-            "displayName": new GameText("Chapter_Three|'This_is_Gospel'"),
+            "displayName": "Chapter Three 'This is Gospel'",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: PAPER PINT",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -12755,14 +12478,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(530, <ItemUsesModel>{
             "item": "Spelunking5",
-            "displayName": new GameText("Chapter_Six|'Kelp_Primeval'"),
+            "displayName": "Chapter Six 'Kelp Primeval'",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: CANTEEN READ",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -12773,7 +12490,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(531, <ItemUsesModel>{
             "item": "SpiA1",
-            "displayName": new GameText("Leafy_Droplet"),
+            "displayName": "Leafy Droplet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12803,14 +12520,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(532, <ItemUsesModel>{
             "item": "SpiA2",
-            "displayName": new GameText("Rice_Cake"),
+            "displayName": "Rice Cake",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: RICECAKORADE",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -12827,7 +12538,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(533, <ItemUsesModel>{
             "item": "SpiA2b",
-            "displayName": new GameText("Stacked_Rice_Cake"),
+            "displayName": "Stacked Rice Cake",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12851,7 +12562,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(534, <ItemUsesModel>{
             "item": "SpiA3",
-            "displayName": new GameText("Bamboo"),
+            "displayName": "Bamboo",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12875,7 +12586,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(535, <ItemUsesModel>{
             "item": "SpiA4",
-            "displayName": new GameText("Leafy_Horn"),
+            "displayName": "Leafy Horn",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12887,7 +12598,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(536, <ItemUsesModel>{
             "item": "SpiA5",
-            "displayName": new GameText("Wooden_Aortic|Mass"),
+            "displayName": "Wooden Aortic Mass",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12905,14 +12616,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(537, <ItemUsesModel>{
             "item": "SpiB1",
-            "displayName": new GameText("Leafy_Branch"),
+            "displayName": "Leafy Branch",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: GREENLEAF TEA",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -12923,7 +12628,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(538, <ItemUsesModel>{
             "item": "SpiB2",
-            "displayName": new GameText("Light_Lantern"),
+            "displayName": "Light Lantern",
             "uses": [
                 {
                     "kind": UseKindEnum.Refinery,
@@ -12935,7 +12640,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(539, <ItemUsesModel>{
             "item": "SpiB2b",
-            "displayName": new GameText("Dark_Lantern"),
+            "displayName": "Dark Lantern",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -12989,7 +12694,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(540, <ItemUsesModel>{
             "item": "SpiB3",
-            "displayName": new GameText("Troll_Flower"),
+            "displayName": "Troll Flower",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13001,7 +12706,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(541, <ItemUsesModel>{
             "item": "SpiB4",
-            "displayName": new GameText("Chopped_Leek"),
+            "displayName": "Chopped Leek",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13013,7 +12718,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(542, <ItemUsesModel>{
             "item": "SpiC1",
-            "displayName": new GameText("Shattered_Ceramic"),
+            "displayName": "Shattered Ceramic",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13025,14 +12730,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(543, <ItemUsesModel>{
             "item": "SpiC2",
-            "displayName": new GameText("Eviscerated_Chunk"),
+            "displayName": "Eviscerated Chunk",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: GIBBED DRINK",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -13043,7 +12742,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(544, <ItemUsesModel>{
             "item": "SpiD1",
-            "displayName": new GameText("Royal_Yolk"),
+            "displayName": "Royal Yolk",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13067,7 +12766,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(545, <ItemUsesModel>{
             "item": "SpiD2",
-            "displayName": new GameText("Royal_Fabric"),
+            "displayName": "Royal Fabric",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13103,7 +12802,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(546, <ItemUsesModel>{
             "item": "SpiD3",
-            "displayName": new GameText("Royal_Headpiece"),
+            "displayName": "Royal Headpiece",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13116,12 +12815,6 @@ export const initUsesRepo = () => {
                     "repository": "RecipeRepo",
                     "key": "EquipmentRings36",
                     "quantity": 10000000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: ROYALE COLA",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -13133,7 +12826,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(547, <ItemUsesModel>{
             "item": "StampA12",
-            "displayName": new GameText("Vitality_Stamp"),
+            "displayName": "Vitality Stamp",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -13145,7 +12838,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(548, <ItemUsesModel>{
             "item": "StampA3",
-            "displayName": new GameText("Mana_Stamp"),
+            "displayName": "Mana Stamp",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -13157,7 +12850,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(549, <ItemUsesModel>{
             "item": "StampA5",
-            "displayName": new GameText("Target_Stamp"),
+            "displayName": "Target Stamp",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -13169,7 +12862,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(550, <ItemUsesModel>{
             "item": "StampA8",
-            "displayName": new GameText("Kapow_Stamp"),
+            "displayName": "Kapow Stamp",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -13181,7 +12874,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(551, <ItemUsesModel>{
             "item": "StampC3",
-            "displayName": new GameText("Crystallin"),
+            "displayName": "Crystallin",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -13193,7 +12886,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(552, <ItemUsesModel>{
             "item": "Starfire",
-            "displayName": new GameText("Starfire_Ore"),
+            "displayName": "Starfire Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13217,7 +12910,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(553, <ItemUsesModel>{
             "item": "StarfireBar",
-            "displayName": new GameText("Starfire_Bar"),
+            "displayName": "Starfire Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13307,7 +13000,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(554, <ItemUsesModel>{
             "item": "StoneA3b",
-            "displayName": new GameText("Armor_Upgrade|Stone_C"),
+            "displayName": "Armor Upgrade Stone C",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13319,7 +13012,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(555, <ItemUsesModel>{
             "item": "StumpTree",
-            "displayName": new GameText("Veiny_Logs"),
+            "displayName": "Veiny Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13349,7 +13042,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(556, <ItemUsesModel>{
             "item": "TestObj1",
-            "displayName": new GameText("Wooden_Spear"),
+            "displayName": "Wooden Spear",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13367,7 +13060,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(557, <ItemUsesModel>{
             "item": "TestObj3",
-            "displayName": new GameText("Royal_Bayonet"),
+            "displayName": "Royal Bayonet",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13385,7 +13078,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(558, <ItemUsesModel>{
             "item": "TestObj7",
-            "displayName": new GameText("Steel_Axe"),
+            "displayName": "Steel Axe",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13409,7 +13102,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(559, <ItemUsesModel>{
             "item": "Timecandy1",
-            "displayName": new GameText("1_HR_Time_Candy"),
+            "displayName": "1 HR Time Candy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13439,7 +13132,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(560, <ItemUsesModel>{
             "item": "Timecandy2",
-            "displayName": new GameText("2_HR_Time_Candy"),
+            "displayName": "2 HR Time Candy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13463,7 +13156,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(561, <ItemUsesModel>{
             "item": "Timecandy3",
-            "displayName": new GameText("4_HR_Time_Candy"),
+            "displayName": "4 HR Time Candy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13481,7 +13174,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(562, <ItemUsesModel>{
             "item": "Timecandy4",
-            "displayName": new GameText("12_HR_Time_Candy"),
+            "displayName": "12 HR Time Candy",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13493,7 +13186,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(563, <ItemUsesModel>{
             "item": "ToiletTree",
-            "displayName": new GameText("Potty_Rolls"),
+            "displayName": "Potty Rolls",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13512,12 +13205,6 @@ export const initUsesRepo = () => {
                     "repository": "BubbleRepo",
                     "key": "Kazam Cauldron: PROWESESSARY",
                     "quantity": 20
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: TEA WITH PEA",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -13541,7 +13228,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(564, <ItemUsesModel>{
             "item": "TrapBoxSet1",
-            "displayName": new GameText("Cardboard_Traps"),
+            "displayName": "Cardboard Traps",
             "uses": [
                 {
                     "kind": UseKindEnum.Quest,
@@ -13553,7 +13240,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(565, <ItemUsesModel>{
             "item": "TrapBoxSet10",
-            "displayName": new GameText("Containment_of|the_Zrgyios"),
+            "displayName": "Containment of the Zrgyios",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13565,7 +13252,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(566, <ItemUsesModel>{
             "item": "TrapBoxSet3",
-            "displayName": new GameText("Wooden_Traps"),
+            "displayName": "Wooden Traps",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13577,7 +13264,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(567, <ItemUsesModel>{
             "item": "TrapBoxSet4",
-            "displayName": new GameText("Natural_Traps"),
+            "displayName": "Natural Traps",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13589,7 +13276,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(568, <ItemUsesModel>{
             "item": "TrapBoxSet5",
-            "displayName": new GameText("Steel_Traps"),
+            "displayName": "Steel Traps",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13601,7 +13288,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(569, <ItemUsesModel>{
             "item": "TrapBoxSet6",
-            "displayName": new GameText("Meaty_Traps"),
+            "displayName": "Meaty Traps",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13613,7 +13300,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(570, <ItemUsesModel>{
             "item": "TrapBoxSet7",
-            "displayName": new GameText("Royal_Traps"),
+            "displayName": "Royal Traps",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13625,7 +13312,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(571, <ItemUsesModel>{
             "item": "TrapBoxSet8",
-            "displayName": new GameText("Egalitarian_Traps"),
+            "displayName": "Egalitarian Traps",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13637,7 +13324,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(572, <ItemUsesModel>{
             "item": "TrapBoxSet9",
-            "displayName": new GameText("Forbidden_Traps"),
+            "displayName": "Forbidden Traps",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13649,7 +13336,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(573, <ItemUsesModel>{
             "item": "Tree10",
-            "displayName": new GameText("Dandielogs"),
+            "displayName": "Dandielogs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13691,7 +13378,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(574, <ItemUsesModel>{
             "item": "Tree11",
-            "displayName": new GameText("Willow_Logs"),
+            "displayName": "Willow Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13706,12 +13393,6 @@ export const initUsesRepo = () => {
                     "quantity": 3000000
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: WILLOW SIPPY",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "WILLOW SIPPY",
@@ -13721,7 +13402,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(575, <ItemUsesModel>{
             "item": "Tree12",
-            "displayName": new GameText("Bamboo_Logs"),
+            "displayName": "Bamboo Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13745,7 +13426,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(576, <ItemUsesModel>{
             "item": "Tree13",
-            "displayName": new GameText("Effervescent_Logs"),
+            "displayName": "Effervescent Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13796,12 +13477,6 @@ export const initUsesRepo = () => {
                     "quantity": 200
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: DED SAP",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "DED SAP",
@@ -13811,7 +13486,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(577, <ItemUsesModel>{
             "item": "Tree14",
-            "displayName": new GameText("Seaweed_Logs"),
+            "displayName": "Seaweed Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13838,12 +13513,6 @@ export const initUsesRepo = () => {
                     "quantity": 1000
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SIPPY SEAWEED",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "SIPPY SEAWEED",
@@ -13853,7 +13522,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(578, <ItemUsesModel>{
             "item": "Tree7",
-            "displayName": new GameText("Wispy_Lumber"),
+            "displayName": "Wispy Lumber",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13889,7 +13558,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(579, <ItemUsesModel>{
             "item": "Tree8",
-            "displayName": new GameText("Cubed_Logs"),
+            "displayName": "Cubed Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13937,7 +13606,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(580, <ItemUsesModel>{
             "item": "Tree9",
-            "displayName": new GameText("Maple_Logs"),
+            "displayName": "Maple Logs",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13958,12 +13627,6 @@ export const initUsesRepo = () => {
                     "quantity": 500
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: MAPLE SYRUP",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "MAPLE SYRUP",
@@ -13973,7 +13636,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(581, <ItemUsesModel>{
             "item": "TreeInterior1",
-            "displayName": new GameText("Stick"),
+            "displayName": "Stick",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -13997,7 +13660,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(582, <ItemUsesModel>{
             "item": "TreeInterior1b",
-            "displayName": new GameText("Woodular_Circle"),
+            "displayName": "Woodular Circle",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14051,7 +13714,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(583, <ItemUsesModel>{
             "item": "TreeInterior2",
-            "displayName": new GameText("Acorn"),
+            "displayName": "Acorn",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14069,7 +13732,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(584, <ItemUsesModel>{
             "item": "TrollPart",
-            "displayName": new GameText("Troll_Scales"),
+            "displayName": "Troll Scales",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14099,7 +13762,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(585, <ItemUsesModel>{
             "item": "Trophy2",
-            "displayName": new GameText("Lucky_Lad"),
+            "displayName": "Lucky Lad",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14117,7 +13780,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(586, <ItemUsesModel>{
             "item": "Void",
-            "displayName": new GameText("Void_Ore"),
+            "displayName": "Void Ore",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14132,12 +13795,6 @@ export const initUsesRepo = () => {
                     "quantity": 175
                 },
                 {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: VOID VIAL",
-                    "quantity": undefined
-                },
-                {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
                     "key": "VOID VIAL",
@@ -14147,7 +13804,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(587, <ItemUsesModel>{
             "item": "VoidBar",
-            "displayName": new GameText("Void_Bar"),
+            "displayName": "Void Bar",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14195,7 +13852,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(588, <ItemUsesModel>{
             "item": "W7item0",
-            "displayName": new GameText("Strung_Jewels"),
+            "displayName": "Strung Jewels",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -14207,7 +13864,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(589, <ItemUsesModel>{
             "item": "W7item1",
-            "displayName": new GameText("Strung_Jewels"),
+            "displayName": "Strung Jewels",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -14219,7 +13876,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(590, <ItemUsesModel>{
             "item": "W7item2",
-            "displayName": new GameText("Strung_Jewels"),
+            "displayName": "Strung Jewels",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -14231,7 +13888,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(591, <ItemUsesModel>{
             "item": "WorshipSkull10",
-            "displayName": new GameText("Cultist_Skull"),
+            "displayName": "Cultist Skull",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14243,7 +13900,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(592, <ItemUsesModel>{
             "item": "WorshipSkull11",
-            "displayName": new GameText("Crystal_Skull_of|Esquire_Vnoze"),
+            "displayName": "Crystal Skull of Esquire Vnoze",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14255,7 +13912,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(593, <ItemUsesModel>{
             "item": "WorshipSkull3",
-            "displayName": new GameText("Horned_Skull"),
+            "displayName": "Horned Skull",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14267,7 +13924,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(594, <ItemUsesModel>{
             "item": "WorshipSkull4",
-            "displayName": new GameText("Prickle_Skull"),
+            "displayName": "Prickle Skull",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14279,7 +13936,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(595, <ItemUsesModel>{
             "item": "WorshipSkull5",
-            "displayName": new GameText("Manifested_Skull"),
+            "displayName": "Manifested Skull",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14291,7 +13948,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(596, <ItemUsesModel>{
             "item": "WorshipSkull6",
-            "displayName": new GameText("Glauss_Skull"),
+            "displayName": "Glauss Skull",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14303,7 +13960,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(597, <ItemUsesModel>{
             "item": "WorshipSkull7",
-            "displayName": new GameText("Luciferian_Skull"),
+            "displayName": "Luciferian Skull",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14315,7 +13972,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(598, <ItemUsesModel>{
             "item": "WorshipSkull8",
-            "displayName": new GameText("Slush_Skull"),
+            "displayName": "Slush Skull",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14327,7 +13984,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(599, <ItemUsesModel>{
             "item": "WorshipSkull9",
-            "displayName": new GameText("Dreadnaught_Skull"),
+            "displayName": "Dreadnaught Skull",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14339,7 +13996,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(600, <ItemUsesModel>{
             "item": "w7A1",
-            "displayName": new GameText("Equinox_Flesh"),
+            "displayName": "Equinox Flesh",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -14363,7 +14020,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(601, <ItemUsesModel>{
             "item": "w7A11",
-            "displayName": new GameText("Crabclaw"),
+            "displayName": "Crabclaw",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14375,19 +14032,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(602, <ItemUsesModel>{
             "item": "w7A12",
-            "displayName": new GameText("Guardian_Mace"),
+            "displayName": "Guardian Mace",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "EquipmentPunching12",
                     "quantity": 500000000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: CRABOMAYSE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -14399,7 +14050,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(603, <ItemUsesModel>{
             "item": "w7A2",
-            "displayName": new GameText("Doodlefins"),
+            "displayName": "Doodlefins",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -14411,19 +14062,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(604, <ItemUsesModel>{
             "item": "w7A3",
-            "displayName": new GameText("Earl_Tail"),
+            "displayName": "Earl Tail",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "EquipmentSword10",
                     "quantity": 100000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: WRIGGLE WATER",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -14441,7 +14086,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(605, <ItemUsesModel>{
             "item": "w7A4",
-            "displayName": new GameText("Cracked_Shell"),
+            "displayName": "Cracked Shell",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14459,19 +14104,13 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(606, <ItemUsesModel>{
             "item": "w7A5",
-            "displayName": new GameText("Scaled_Fragment"),
+            "displayName": "Scaled Fragment",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "RecipeRepo",
                     "key": "EquipmentWands14",
                     "quantity": 100000
-                },
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SCALE ON ICE",
-                    "quantity": undefined
                 },
                 {
                     "kind": UseKindEnum.Vial,
@@ -14489,7 +14128,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(607, <ItemUsesModel>{
             "item": "w7A6",
-            "displayName": new GameText("Clammy_Chunk"),
+            "displayName": "Clammy Chunk",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14501,7 +14140,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(608, <ItemUsesModel>{
             "item": "w7A8",
-            "displayName": new GameText("Pufferflesh"),
+            "displayName": "Pufferflesh",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -14513,7 +14152,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(609, <ItemUsesModel>{
             "item": "w7A9",
-            "displayName": new GameText("Demonflesh"),
+            "displayName": "Demonflesh",
             "uses": [
                 {
                     "kind": UseKindEnum.Recipe,
@@ -14525,7 +14164,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(610, <ItemUsesModel>{
             "item": "w7B10",
-            "displayName": new GameText("Magmaspike"),
+            "displayName": "Magmaspike",
             "uses": [
                 {
                     "kind": UseKindEnum.Refinery,
@@ -14537,14 +14176,8 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(611, <ItemUsesModel>{
             "item": "w7B12b",
-            "displayName": new GameText("Pirate_Ship|Figurine"),
+            "displayName": "Pirate Ship Figurine",
             "uses": [
-                {
-                    "kind": UseKindEnum.Bubble,
-                    "repository": "BubbleRepo",
-                    "key": "Vials: SHIPINABOTTLE",
-                    "quantity": undefined
-                },
                 {
                     "kind": UseKindEnum.Vial,
                     "repository": "VialRepo",
@@ -14555,7 +14188,7 @@ export const initUsesRepo = () => {
         }),
         new ItemUsesBase(612, <ItemUsesModel>{
             "item": "w7B2",
-            "displayName": new GameText("Bubble_N_Chains"),
+            "displayName": "Bubble N Chains",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,

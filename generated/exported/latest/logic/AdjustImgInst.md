@@ -1,6 +1,6 @@
 # AdjustImgInst
 
-1 rules, rewritten from the game bundle.
+1 rule, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -11,6 +11,8 @@
 ---
 
 ### width
+
+**Presentation:** the size an image is drawn at, rather than a game rule.
 
 **Inputs:** `t`, `i`
 

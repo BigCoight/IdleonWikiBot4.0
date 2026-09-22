@@ -8,5 +8,6 @@ export enum UseKindEnum {
     Quest = "Quest",
     Refinery = "Refinery",
     SaltLick = "SaltLick",
-    Building = "Building"
+    Building = "Building",
+    Prayer = "Prayer"
 }

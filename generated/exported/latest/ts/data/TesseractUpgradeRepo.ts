@@ -1,830 +1,830 @@
 import { GameText } from '../model/gameText';
-import { TieredUpgradeModel } from '../model/tieredUpgradeModel';
+import { TesseractUpgradeModel } from '../model/tesseractUpgradeModel';
 
-export class TieredUpgradeBase { constructor(public index: number, public data: TieredUpgradeModel) { } }
+export class TesseractUpgradeBase { constructor(public index: number, public data: TesseractUpgradeModel) { } }
 
 
 
 export const initTesseractUpgradeRepo = () => {
     return [    
-        new TieredUpgradeBase(0, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(0, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Damage"),
             "baseCost": 8,
             "costScaling": 1.08,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 0,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(1, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(1, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Accuracy"),
             "baseCost": 8,
             "costScaling": 1.1,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 1,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(2, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(2, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Defence"),
             "baseCost": 9,
             "costScaling": 1.12,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 5,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(3, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(3, <TesseractUpgradeModel>{
             "name": new GameText("The_Prisma_Bubble_is_Real"),
             "baseCost": 10,
             "costScaling": 1.07,
-            "x1": 0,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 10,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("While_in_Arcanist_Form,_1_in_$_mobs_drop_Prisma_Bubbles"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(4, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(4, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Cataclysm"),
             "baseCost": 1000,
             "costScaling": 1.15,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 25,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(5, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(5, <TesseractUpgradeModel>{
             "name": new GameText("Wand_Drops"),
             "baseCost": 50,
             "costScaling": 1.2,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 40,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Mobs_can_drop_Arcanist_Weapons_up_to_{%_Quality"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(6, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(6, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Damage_II"),
             "baseCost": 25,
             "costScaling": 1.11,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 70,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(7, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(7, <TesseractUpgradeModel>{
             "name": new GameText("Tenteyecle_Nostalgia"),
             "baseCost": 50,
             "costScaling": 1.27,
-            "x1": 0,
             "maxLevel": 50,
             "value": 2,
             "unlockRequirement": 75,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Tenteyecle_now_works_again,_but_only_has_a_$%_chance"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(8, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(8, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Crits"),
             "baseCost": 70,
             "costScaling": 1.4,
-            "x1": 0,
             "maxLevel": 70,
             "value": 1,
             "unlockRequirement": 105,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Critical_Hit_chance_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(9, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(9, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Accuracy_II"),
             "baseCost": 100,
             "costScaling": 1.12,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 120,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(10, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(10, <TesseractUpgradeModel>{
             "name": new GameText("World_Ender"),
             "baseCost": 1000,
             "costScaling": 1.25,
-            "x1": 0,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 130,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Defeating_the_World_Boss_now_unlocks_the_next_world"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(11, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(11, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Defence_II"),
             "baseCost": 150,
             "costScaling": 1.15,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 160,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(12, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(12, <TesseractUpgradeModel>{
             "name": new GameText("Singulon_Hoarding"),
             "baseCost": 200,
             "costScaling": 1.16,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 190,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Arcanist_Damage_per_POW_10_Purple_Tachyon_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(13, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(13, <TesseractUpgradeModel>{
             "name": new GameText("Arcane_Charging"),
             "baseCost": 350,
             "costScaling": 1.35,
-            "x1": 1,
             "maxLevel": 100,
             "value": 1,
             "unlockRequirement": 220,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Arcane_Crystals_take_$_kills_to_charge_instead_of_200"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(14, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(14, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Supercharge"),
             "baseCost": 500,
             "costScaling": 1.25,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 250,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Critical_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(15, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(15, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Damage_III"),
             "baseCost": 800,
             "costScaling": 1.11,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 4,
             "unlockRequirement": 290,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(16, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(16, <TesseractUpgradeModel>{
             "name": new GameText("Spheres_of_Gold"),
             "baseCost": 1200,
             "costScaling": 5,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 330,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_extra_Gold_Balls_earned_in_the_Arcade"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(17, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(17, <TesseractUpgradeModel>{
             "name": new GameText("Ripple_in_Spacetime"),
             "baseCost": 1550,
             "costScaling": 1.23,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 375,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Extra_Tachyons"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(18, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(18, <TesseractUpgradeModel>{
             "name": new GameText("Parallel_Statues"),
             "baseCost": 2000,
             "costScaling": 1.55,
-            "x1": 2,
             "maxLevel": 40,
             "value": 1,
             "unlockRequirement": 415,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("{%_chance_for_Statues_to_drop_with_2x_Quantity"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(19, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(19, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Accuracy_III"),
             "baseCost": 3500,
             "costScaling": 1.13,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 460,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(20, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(20, <TesseractUpgradeModel>{
             "name": new GameText("Arcane_Basics"),
             "baseCost": 10000,
             "costScaling": 1.07,
-            "x1": 2,
             "maxLevel": 1,
             "value": 2,
             "unlockRequirement": 510,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Basic_attacks_now_do_Arcane_damage"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(21, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(21, <TesseractUpgradeModel>{
             "name": new GameText("Fastcasting"),
             "baseCost": 5800,
             "costScaling": 1.15,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 560,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_faster_Attack_Speed_while_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(22, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(22, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_of_All_Trades"),
             "baseCost": 6250,
             "costScaling": 1.18,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 610,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Defence_and_Accuracy_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(23, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(23, <TesseractUpgradeModel>{
             "name": new GameText("Ring_Drops"),
             "baseCost": 7500,
             "costScaling": 1.2,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 5,
             "unlockRequirement": 670,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Mobs_can_drop_Arcanist_Rings_up_to_{%_Quality"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(24, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(24, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Cataclysm_II"),
             "baseCost": 8000,
             "costScaling": 1.21,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 735,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(25, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(25, <TesseractUpgradeModel>{
             "name": new GameText("Ethereal_Opals"),
             "baseCost": 8500,
             "costScaling": 1.8,
-            "x1": 2,
             "maxLevel": 25,
             "value": 1,
             "unlockRequirement": 800,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Opals_to_give_to_villagers"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(26, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(26, <TesseractUpgradeModel>{
             "name": new GameText("Inviting_a_Plus_One"),
             "baseCost": 5000,
             "costScaling": 1.15,
-            "x1": 3,
             "maxLevel": 300,
             "value": 1,
             "unlockRequirement": 890,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_chance_for_crystals_to_spawn_+1_more_Arcane_Mob"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(27, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(27, <TesseractUpgradeModel>{
             "name": new GameText("Doubulon_Hoarding"),
             "baseCost": 11000,
             "costScaling": 1.28,
-            "x1": 0,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 990,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Arcanist_Accuracy_per_POW_10_Brown_Tachyons_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 0,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(28, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(28, <TesseractUpgradeModel>{
             "name": new GameText("Jewel_of_Deadly_Wrath"),
             "baseCost": 50000,
             "costScaling": 1.2,
-            "x1": 3,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 1050,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Permanently_unlocks_a_new_Jewel_in_the_Lab"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(29, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(29, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Defence_III"),
             "baseCost": 13900,
             "costScaling": 1.16,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 1150,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(30, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(30, <TesseractUpgradeModel>{
             "name": new GameText("Parallel_Golden_Food"),
             "baseCost": 7000,
             "costScaling": 1.55,
-            "x1": 3,
             "maxLevel": 40,
             "value": 1,
             "unlockRequirement": 1250,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("{%_chance_for_Golden_Food_to_drop_with_2x_Quantity"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(31, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(31, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Cataclysm_III"),
             "baseCost": 14500,
             "costScaling": 1.15,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 4,
             "unlockRequirement": 1350,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(32, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(32, <TesseractUpgradeModel>{
             "name": new GameText("Villager_Indoctrination"),
             "baseCost": 16500,
             "costScaling": 1.16,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 1500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_Villager_EXP_gain_in_World_5"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(33, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(33, <TesseractUpgradeModel>{
             "name": new GameText("My_Talents,_and_Mine_Alone"),
             "baseCost": 9000,
             "costScaling": 1.11,
-            "x1": 3,
             "maxLevel": 200,
             "value": 1,
             "unlockRequirement": 1650,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Talent_PTS_for_the_Arcane_Cultist_class_only"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(34, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(34, <TesseractUpgradeModel>{
             "name": new GameText("Verdon_Hoarding"),
             "baseCost": 19750,
             "costScaling": 1.26,
-            "x1": 1,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 1800,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Extra_Tachyon_per_POW_10_Green_Tachyons_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(35, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(35, <TesseractUpgradeModel>{
             "name": new GameText("Jewel_of_the_North_Winds"),
             "baseCost": 200000,
             "costScaling": 1.07,
-            "x1": 3,
             "maxLevel": 1,
             "value": 3,
             "unlockRequirement": 2000,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Permanently_unlocks_a_new_Jewel_in_the_Lab"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(36, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(36, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Damage_IV"),
             "baseCost": 14000,
             "costScaling": 1.04,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 6,
             "unlockRequirement": 2050,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(37, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(37, <TesseractUpgradeModel>{
             "name": new GameText("Eternal_Stream"),
             "baseCost": 20000,
             "costScaling": 1.35,
-            "x1": 4,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 2350,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_higher_Equinox_Bar_Fill_Rate"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(38, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(38, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Accuracy_IV"),
             "baseCost": 30000,
             "costScaling": 1.08,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 8,
             "unlockRequirement": 2600,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(39, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(39, <TesseractUpgradeModel>{
             "name": new GameText("Fractal_Tesseract"),
             "baseCost": 40000,
             "costScaling": 2.35,
-            "x1": 4,
             "maxLevel": 50,
             "value": 1,
             "unlockRequirement": 2750,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_higher_bonuses_from_most_Tesseract_upgrades"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(40, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(40, <TesseractUpgradeModel>{
             "name": new GameText("Astrology_Cultism"),
             "baseCost": 50000,
             "costScaling": 150,
-            "x1": 4,
             "maxLevel": 10,
             "value": 1,
             "unlockRequirement": 2850,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Seraph_Cosmos's_multiplier_is_now_$x_instead_of_1.10x"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(41, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(41, <TesseractUpgradeModel>{
             "name": new GameText("Bludon_Hoarding"),
             "baseCost": 57000,
             "costScaling": 1.25,
-            "x1": 2,
             "maxLevel": 999999,
             "value": 3,
             "unlockRequirement": 3000,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Arcanist_DEF_per_POW_10_Red_Tachyons_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 2,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(42, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(42, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Cataclysm_IV"),
             "baseCost": 63000,
             "costScaling": 1.17,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 6,
             "unlockRequirement": 3350,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(43, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(43, <TesseractUpgradeModel>{
             "name": new GameText("Jewel_of_Eternal_Energy"),
             "baseCost": 1500000,
             "costScaling": 1.09,
-            "x1": 4,
             "maxLevel": 1,
             "value": 5,
             "unlockRequirement": 3700,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Permanently_unlocks_a_new_Jewel_in_the_Lab"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(44, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(44, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_of_All_Trades_II"),
             "baseCost": 85000,
             "costScaling": 1.22,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 6,
             "unlockRequirement": 3850,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Defence_and_Accuracy_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(45, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(45, <TesseractUpgradeModel>{
             "name": new GameText("Pinnacle_of_Prisma"),
             "baseCost": 10000,
             "costScaling": 40,
-            "x1": 5,
             "maxLevel": 20,
             "value": 1,
             "unlockRequirement": 4000,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("Prisma_Bubbles_give_$x_higher_bonuses_instead_of_2.00x"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 5,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(46, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(46, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Defence_IV"),
             "baseCost": 120000,
             "costScaling": 1.15,
-            "x1": 4,
             "maxLevel": 999999,
             "value": 8,
             "unlockRequirement": 4300,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Defence_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(47, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(47, <TesseractUpgradeModel>{
             "name": new GameText("Gambit_Grandmaster"),
             "baseCost": 150000,
             "costScaling": 1.25,
-            "x1": 4,
             "maxLevel": 200,
             "value": 1,
             "unlockRequirement": 4600,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("}x_higher_total_PTS_in_the_Gambit_Cavern"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(48, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(48, <TesseractUpgradeModel>{
             "name": new GameText("Vicar_of_the_Emperor"),
             "baseCost": 50000,
             "costScaling": 4.5,
-            "x1": 5,
             "maxLevel": 50,
             "value": 1,
             "unlockRequirement": 4900,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("All_bonuses_from_defeating_The_Emperor_are_}x_higher"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 5,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(49, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(49, <TesseractUpgradeModel>{
             "name": new GameText("Massivon_Hoarding"),
             "baseCost": 300000,
             "costScaling": 1.35,
-            "x1": 3,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 5100,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_cheaper_upgrades_per_POW_10_Silver_Tachyons_owned"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 3,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(50, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(50, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Damage_V"),
             "baseCost": 500000,
             "costScaling": 1.14,
-            "x1": 4,
             "maxLevel": 999999,
             "value": 10,
             "unlockRequirement": 5400,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(51, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(51, <TesseractUpgradeModel>{
             "name": new GameText("Drop_Rate_Crossfire"),
             "baseCost": 600000,
             "costScaling": 1.5,
-            "x1": 4,
             "maxLevel": 100,
             "value": 1,
             "unlockRequirement": 5700,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("{%_of_your_Drop_Rate_affects_Prisma_Bubble_drop_chance"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(52, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(52, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Accuracy_V"),
             "baseCost": 750000,
             "costScaling": 1.15,
-            "x1": 4,
             "maxLevel": 999999,
             "value": 12,
             "unlockRequirement": 5900,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Base_Accuracy_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(53, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(53, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_Cataclysm_V"),
             "baseCost": 950000,
             "costScaling": 1.17,
-            "x1": 5,
             "maxLevel": 999999,
             "value": 10,
             "unlockRequirement": 6200,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Total_Damage_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 5,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(54, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(54, <TesseractUpgradeModel>{
             "name": new GameText("Endless_Reductions"),
             "baseCost": 1200000,
             "costScaling": 1.8,
-            "x1": 5,
             "maxLevel": 999999,
             "value": 1,
             "unlockRequirement": 6500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_cheaper_Summoning_upgrades_per_Endless_Mode_Victory"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 5,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(55, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(55, <TesseractUpgradeModel>{
             "name": new GameText("Arcanist_of_All_Trades_III"),
             "baseCost": 1500000,
             "costScaling": 1.35,
-            "x1": 5,
             "maxLevel": 999999,
             "value": 8,
             "unlockRequirement": 6750,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Defence_and_Accuracy_in_Arcanist_Form"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 5,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(56, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(56, <TesseractUpgradeModel>{
             "name": new GameText("Aurion_Hoarding"),
             "baseCost": 2000000,
             "costScaling": 1.8,
-            "x1": 4,
             "maxLevel": 999999,
             "value": 2,
             "unlockRequirement": 7000,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{%_Extra_Tachyons_per_POW_10_Gold_Tachyons_owned"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 4,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(57, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(57, <TesseractUpgradeModel>{
             "name": new GameText("Universe_Talent"),
             "baseCost": 3000000,
             "costScaling": 500,
-            "x1": 5,
             "maxLevel": 5,
             "value": 1,
             "unlockRequirement": 7300,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("+{_Talent_LVs_for_all_characters,_always!"),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 5,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(58, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(58, <TesseractUpgradeModel>{
             "name": new GameText("Beyond_All_Limits"),
             "baseCost": 5000000,
             "costScaling": 200,
-            "x1": 5,
             "maxLevel": 10,
             "value": 1,
             "unlockRequirement": 7600,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("The_max_Arcane_Crystal_bonus_is_+$x_higher"),
-            "hasTooltip": true
+            "hasTooltip": true,
+            "costType": 5,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(59, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(59, <TesseractUpgradeModel>{
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
-            "x1": 1,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 7800,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("These_pages_are_missing..."),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(60, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(60, <TesseractUpgradeModel>{
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
-            "x1": 1,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 8200,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("These_pages_are_missing..."),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(61, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(61, <TesseractUpgradeModel>{
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
-            "x1": 1,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 8500,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("These_pages_are_missing..."),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         }),
-        new TieredUpgradeBase(62, <TieredUpgradeModel>{
+        new TesseractUpgradeBase(62, <TesseractUpgradeModel>{
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
             "costScaling": 99999,
-            "x1": 1,
             "maxLevel": 1,
             "value": 1,
             "unlockRequirement": 8800,
-            "x2": 0,
-            "x3": 0,
             "description": new GameText("These_pages_are_missing..."),
-            "hasTooltip": false
+            "hasTooltip": false,
+            "costType": 1,
+            "filler1": 0,
+            "filler2": 0
         })    
 ]
 }

@@ -1,6 +1,6 @@
 # DoActionOnActor
 
-1 rules, rewritten from the game bundle.
+1 rule, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -63,5 +63,7 @@ if "BigPick" == r:
 
 **Uses:** `ExpMulti`, `RunCodeOfTypeXforThingY`, `SkillStats`, `getAnimation`, `getX`, `giveEXP`, `push`  
 **Reads:** `DNSM`, `DummyNumber2`, `DummyNumber4`, `MonsterDefinitionsGET`, `MonsterHP`, `NodeY`, `dummyActor`, `dummyDamageDealt`  
+
+**Follows on to:** [MiningMaxOre](SkillStats.md#miningmaxore), [MiningMultiOre](SkillStats.md#miningmultiore), [MiningOreValue](SkillStats.md#miningorevalue)
 
 **Engine residue:** `engine-namespace`

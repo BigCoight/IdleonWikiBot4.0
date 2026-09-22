@@ -567,6 +567,7 @@ if i == 999 then 0.00004
     * (1 + Spelunk("ShopUpgBonus", 43, 0) / 100)
     * (1 + Thingies("ZenithMarketBonus", 6, 0) / 100)
     * (1 + Spelunk("ChapterBonus", 4, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 31, 0) / 100)
     * (
         1
         + save.Lv0[19]
@@ -581,6 +582,7 @@ if i == 999 then 0.00004
     * (1 + Spelunk("ShopUpgBonus", 43, 0) / 100)
     * (1 + Thingies("ZenithMarketBonus", 6, 0) / 100)
     * (1 + Spelunk("ChapterBonus", 4, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 31, 0) / 100)
     * (1 / pow(2, save.Spelunk[44][floor(t)]))
     * (1 + min(4, 4 * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][9]))
     * (
@@ -596,7 +598,7 @@ if i == 999 then 0.00004
     * (1 + Spelunk("ShopUpgBonus", 55, 0) / 100)
 ```
 
-**Uses:** `Holes2`, `Minehead`, `Spelunk`, `SushiStuff`, `Thingies`, `getbonus2`  
+**Uses:** `Holes2`, `JellyOperation`, `Minehead`, `Spelunk`, `SushiStuff`, `Thingies`, `getbonus2`  
 **Reads:** `Lv0`, `PixelHelperActor`, `Spelunk`  
 
 **Engine residue:** `engine-behavior`
@@ -827,6 +829,8 @@ return if save.OptionsListAccount[478] < 8 then 2
 ```python
 (1 + Summoning("WinBonus", 27, 0) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 20, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 38, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 21, 0) / 100)
     * (1 + Minehead("Button_Bonuses", 6, 0) / 100)
     * (1 + 15 * save.Tasks[2][6][0] / 100)
     * max(1, pow(2, save.GemItemsPurchased[43]))
@@ -874,7 +878,7 @@ return if save.OptionsListAccount[478] < 8 then 2
     )
 ```
 
-**Uses:** `Companions`, `FarmingStuffs`, `GamingStatType`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`  
+**Uses:** `Companions`, `FarmingStuffs`, `GamingStatType`, `JellyOperation`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `DNSM`, `GemItemsPurchased`, `OptionsListAccount`, `PixelHelperActor`, `Tasks`  
 
 **Engine residue:** `engine-behavior`
@@ -1123,9 +1127,12 @@ cache.DNSM.SpelunkyDN = temp
       / 100)) * (10 + Spelunk_entry)
     * max(
         0.1, 1
-        - max(
-            SushiStuff("RoG_BonusQTY", 6, 0),
-            SushiStuff("RoG_BonusQTY", 27, 0)
+        - (
+            max(
+                SushiStuff("RoG_BonusQTY", 6, 0),
+                SushiStuff("RoG_BonusQTY", 27, 0)
+            )
+            + JellyOperation("RoG_BonusQTY", 22, 0)
         ) / 100
     )
     * CustomLists.SpelunkUpg[floor(t)][1]
@@ -1141,7 +1148,7 @@ return if Spelunk_entry == -1 then cache.DNSM.SpelunkyDN else 0.25
       + (pow(Spelunk_entry, 2) + 5 * Spelunk_entry)
 ```
 
-**Uses:** `SushiStuff`, `getbonus2`  
+**Uses:** `JellyOperation`, `SushiStuff`, `getbonus2`  
 **Reads:** `CustomLists`, `DNSM`, `GetPlayersUsernames`, `PlayerDATABASE`, `Spelunk`  
 
 ### ShopUpgMaxLV
@@ -1245,9 +1252,14 @@ max(
 ### SpelunkingMultiOre
 
 ```python
-min(99, 2 + cache.DNSM.AlchBubbles.W11)
+min(
+    100, 2
+    + cache.DNSM.AlchBubbles.W11
+    + JellyOperation("RoG_BonusQTY", 47, 0)
+)
 ```
 
+**Uses:** `JellyOperation`  
 **Reads:** `DNSM`  
 
 ### SpelunkingOreValue

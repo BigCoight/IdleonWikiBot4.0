@@ -13,5 +13,7 @@ export interface QuestModel {
     noSpaceIndex?: number,
     itemRequirements?: ComponentModel[],
     customRequirements?: CustomRequirementModel[],
-    rewards?: ComponentModel[]
+    rewards?: ComponentModel[],
+    accountWide?: boolean,
+    mainStory?: boolean
 }

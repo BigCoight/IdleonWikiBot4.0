@@ -80,7 +80,7 @@
 **Inputs:** `t`
 
 ```python
-if round(t + 1) == save.Bubba[0][15] then 3
+if round(t + 1) == save.Bubba[0][15 = Emulsified charisma] then 3
     * save.Bubba[3][floor(t)]
     * CustomLists.Spelunky[37 = CharismaBonus][floor(t)]
     * (1 + Bubbastuff("TotUpgBonus", 13, 0) / 100)
@@ -256,10 +256,10 @@ Bubbastuff("GiftPassiveBonus", 5, 999) + Bubbastuff("CharismaBonus", 4, 0)
 
 ```python
 if Bubbastuff("GiftSelectionOptions", 0, 0) >= 1
-    and save.Bubba[0][2] == 0
+    and save.Bubba[0][2 = Equipped gift 1] == 0
     or Bubbastuff("GiftSelectionOptions", 0, 0) >= 2
     and Bubbastuff("MegafleshOwned", 2, 0) == 1
-    and save.Bubba[0][3] == 0 then 1 else 0
+    and save.Bubba[0][3 = Equipped gift 2] == 0 then 1 else 0
 ```
 
 **Uses:** `Bubbastuff`  
@@ -271,8 +271,8 @@ if Bubbastuff("GiftSelectionOptions", 0, 0) >= 1
 
 ```python
 if i == 999
-    and save.Bubba[0][2] != round(t + 1)
-    and save.Bubba[0][3] != round(t + 1) then 0
+    and save.Bubba[0][2 = Equipped gift 1] != round(t + 1)
+    and save.Bubba[0][3 = Equipped gift 2] != round(t + 1) then 0
     else CustomLists.Spelunky[41 = GiftPassiveBonus][floor(t)]
     * min(5, 1 + Bubbastuff("TotUpgBonus", 17, 0) / 100)
 ```
@@ -293,9 +293,9 @@ min(6, round(Bubbastuff("TotUpgBonus", 9, 0)))
 ```python
 1 + 10
     * (
-        Log2(save.Bubba[0][1])
-        + 25 * getLOG(save.Bubba[0][1])
-        + pow(save.Bubba[0][1], 0.75)
+        Log2(save.Bubba[0][1 = Bubba happiness])
+        + 25 * getLOG(save.Bubba[0][1 = Bubba happiness])
+        + pow(save.Bubba[0][1 = Bubba happiness], 0.75)
     ) / 100
 ```
 
@@ -305,7 +305,7 @@ min(6, round(Bubbastuff("TotUpgBonus", 9, 0)))
 ### HappinessLoss
 
 ```python
-max(1, save.Bubba[0][1] / 13)
+max(1, save.Bubba[0][1 = Bubba happiness] / 13)
 ```
 
 **Reads:** `Bubba`  
@@ -313,7 +313,7 @@ max(1, save.Bubba[0][1] / 13)
 ### HappinessRank
 
 ```python
-min(4, getLOG(pow(max(1, save.Bubba[0][1] / 30 + 1), 1.5)))
+min(4, getLOG(pow(max(1, save.Bubba[0][1 = Bubba happiness] / 30 + 1), 1.5)))
 ```
 
 **Uses:** `getLOG`  
@@ -349,6 +349,7 @@ if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
     * Bubbastuff("SmokeMeat_Multi", 0, 0)
     * (1 + Bubbastuff("CharismaBonus", 0, 0) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 39, 0) / 100)
+    * (1 + JellyOperation("RoG_BonusQTY", 58, 0) / 100)
     * (
         1
         + Bubbastuff("MegafleshOwned", 0, 0)
@@ -360,7 +361,7 @@ if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
     * (1 + Holes2("Fountain_BonTOT", 2, 18) / 100)
 ```
 
-**Uses:** `Bubbastuff`, `Holes2`, `Summoning`, `SushiStuff`, `getLOG`  
+**Uses:** `Bubbastuff`, `Holes2`, `JellyOperation`, `Summoning`, `SushiStuff`, `getLOG`  
 **Reads:** `OptionsListAccount`  
 
 ### MegafleshOwned
@@ -443,12 +444,12 @@ Bubbastuff("TotUpgBonus", 21, 0) / 100
 ```python
 (
     if randomFloat() < 0.001 * (1
-      + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][12] = save.Bubba[0][12]
+      + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][12 = Spare coins 4] = save.Bubba[0][12 = Spare coins 4]
     + Bubbastuff("SpareCoins_QTYfound", 0, 0) else if randomFloat() < 0.02
-      * (1 + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][11] = save.Bubba[0][11]
+      * (1 + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][11 = Spare coins 3] = save.Bubba[0][11 = Spare coins 3]
     + Bubbastuff("SpareCoins_QTYfound", 0, 0) else if randomFloat() < 0.25
-      * (1 + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][10] = save.Bubba[0][10]
-    + Bubbastuff("SpareCoins_QTYfound", 0, 0) else save.Bubba[0][9] = save.Bubba[0][9]
+      * (1 + Bubbastuff("MegafleshOwned", 10, 0)) then save.Bubba[0][10 = Spare coins 2] = save.Bubba[0][10 = Spare coins 2]
+    + Bubbastuff("SpareCoins_QTYfound", 0, 0) else save.Bubba[0][9 = Spare coins 1] = save.Bubba[0][9 = Spare coins 1]
     + Bubbastuff("SpareCoins_QTYfound", 0, 0), 0
 )
 ```
@@ -460,10 +461,10 @@ Bubbastuff("TotUpgBonus", 21, 0) / 100
 
 ```python
 1 + (
-    save.Bubba[0][9]
-    + 5 * save.Bubba[0][10]
-    + 25 * save.Bubba[0][11]
-    + 100 * save.Bubba[0][12]
+    save.Bubba[0][9 = Spare coins 1]
+    + 5 * save.Bubba[0][10 = Spare coins 2]
+    + 25 * save.Bubba[0][11 = Spare coins 3]
+    + 100 * save.Bubba[0][12 = Spare coins 4]
 ) / 100
 ```
 

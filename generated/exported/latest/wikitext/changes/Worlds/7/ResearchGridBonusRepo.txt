@@ -1,8 +1,21 @@
 <div class="GenericFlex"><div class="GenericChild">
 ==Changes==
 {{patchnote/head|changed=Research Grid Bonus}}
-{{patchnote/bold|Masterclass Research|0}}
-{{patchnote|Bonus|Reduces the cost of all Masterclass upgrades by {% every day, FOREVER! Total Reduction:-&%|Reduces the cost of all OG Masterclass upgrades (DB, WW, AC) by {% every day, FOREVER! Total Reduction:-&%|1}}
+{{patchnote/bold|Cellular Warfare|0}}
+{{patchnote|Name|Name|Cellular Warfare|1}}
+{{patchnote|x1|1|4|1}}
+{{patchnote|x2|1|5|1}}
+{{patchnote|Bonus|desc|Multiplies all damage dealt by your cells during operations by }x @ A true operator must consider the indirect bloodcell gain...|1}}
+{{patchnote/bold|Daily Operating Procedure|0}}
+{{patchnote|Name|Name|Daily Operating Procedure|1}}
+{{patchnote|x1|1|4|1}}
+{{patchnote|x2|1|2|1}}
+{{patchnote|Bonus|desc|Gives you + more operations to start every day at the Jelly Operator game!|1}}
+{{patchnote/bold|Jelly Operator Linguistics|0}}
+{{patchnote|Name|Name|Jelly Operator Linguistics|1}}
+{{patchnote|x1|1|4|1}}
+{{patchnote|x2|1|10|1}}
+{{patchnote|Bonus|desc|You can now speak to the Jelly found in the Jellofish map to play the Jelly Operator game! @ Also, }x more Bloodcells gained from operations!|1}}
 |}
 
 </div><div class="GenericChild">

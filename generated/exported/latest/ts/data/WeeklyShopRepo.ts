@@ -13,7 +13,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 50,
             "internalName": "UImain_a",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(1, <WeeklyShopModel>{
@@ -21,7 +21,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 15,
             "internalName": "UImain_b",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(2, <WeeklyShopModel>{
@@ -29,7 +29,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 15,
             "internalName": "UImain_c",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(3, <WeeklyShopModel>{
@@ -37,7 +37,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 25,
             "internalName": "UImain_d",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(4, <WeeklyShopModel>{
@@ -45,7 +45,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 40,
             "internalName": "UImain_e",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(5, <WeeklyShopModel>{
@@ -53,7 +53,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 35,
             "internalName": "UImain_f",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(6, <WeeklyShopModel>{
@@ -61,7 +61,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 40,
             "internalName": "UImain_g",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(7, <WeeklyShopModel>{
@@ -69,7 +69,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 30,
             "internalName": "UImain_h",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(8, <WeeklyShopModel>{
@@ -77,7 +77,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 25,
             "internalName": "UImain_i",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(9, <WeeklyShopModel>{
@@ -85,7 +85,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 20,
             "internalName": "UImain_j",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(10, <WeeklyShopModel>{
@@ -93,7 +93,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 60,
             "internalName": "UImain_k",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(11, <WeeklyShopModel>{
@@ -101,7 +101,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 20,
             "internalName": "UImain_l",
             "description": new GameText("filler"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.UI
         }),
         new WeeklyShopBase(12, <WeeklyShopModel>{
@@ -109,7 +109,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 999,
             "internalName": "EquipmentHats10",
             "description": new GameText("The_legendary_Pink_Headband"),
-            "x1": 1,
+            "grantsNamedItem": 1,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(13, <WeeklyShopModel>{
@@ -117,7 +117,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 14,
             "internalName": "Quest69",
             "description": new GameText("25_Skulls_for_Killroy's_Shop,_deposited_instantly_for_use"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(14, <WeeklyShopModel>{
@@ -125,7 +125,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 25,
             "internalName": "TalentBook1",
             "description": new GameText("Trophy_Star_Talent_book_with_random_Max_LV_up_to_Lv_100"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(15, <WeeklyShopModel>{
@@ -133,7 +133,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 25,
             "internalName": "TalentBook1",
             "description": new GameText("Death_Star_Talent_book_with_random_Max_LV_up_to_Lv_100"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(16, <WeeklyShopModel>{
@@ -141,7 +141,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 125,
             "internalName": "EquipmentHats84",
             "description": new GameText("A_little_crow_on_a_hat,_perfect_for_premiumify-ing"),
-            "x1": 1,
+            "grantsNamedItem": 1,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(17, <WeeklyShopModel>{
@@ -149,7 +149,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 12,
             "internalName": "FoodG",
             "description": new GameText("100_Gold_Food_of_the_type_shown_to_the_left"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(18, <WeeklyShopModel>{
@@ -157,7 +157,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 12,
             "internalName": "EquipmentStatues",
             "description": new GameText("1000_Statues_of_the_type_shown_to_the_left"),
-            "x1": 0,
+            "grantsNamedItem": 0,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(19, <WeeklyShopModel>{
@@ -165,7 +165,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 2,
             "internalName": "Quest76",
             "description": new GameText("Alter_your_daily_reset_time_forward_or_backward_by_15_mins"),
-            "x1": 1,
+            "grantsNamedItem": 1,
             "section": WeeklyShopSectionEnum.Items
         }),
         new WeeklyShopBase(20, <WeeklyShopModel>{
@@ -173,7 +173,7 @@ export const initWeeklyShopRepo = () => {
             "cost": 50,
             "internalName": "Quest77",
             "description": new GameText("Shift_time_forward_by_24_hours,_triggering_daily_bonuses_and_resets"),
-            "x1": 1,
+            "grantsNamedItem": 1,
             "section": WeeklyShopSectionEnum.Items
         })    
 ]

@@ -33,7 +33,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 21
             ],
-            "displayName": new GameText("Green_Mushroom")
+            "displayName": "Green Mushroom"
         }),
         new MapDataBase(2, <MapDataModel>{
             "enemy": "frogG",
@@ -46,7 +46,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 25
             ],
-            "displayName": new GameText("Frog")
+            "displayName": "Frog"
         }),
         new MapDataBase(3, <MapDataModel>{
             "enemy": "JungleZ",
@@ -99,7 +99,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 10
             ],
-            "displayName": new GameText("Copper")
+            "displayName": "Copper"
         }),
         new MapDataBase(7, <MapDataModel>{
             "enemy": "Iron",
@@ -113,7 +113,7 @@ export const initMapDataRepo = () => {
                 25,
                 81
             ],
-            "displayName": new GameText("Iron")
+            "displayName": "Iron"
         }),
         new MapDataBase(8, <MapDataModel>{
             "enemy": "poopSmall",
@@ -126,7 +126,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 20000
             ],
-            "displayName": new GameText("Poop")
+            "displayName": "Poop"
         }),
         new MapDataBase(9, <MapDataModel>{
             "enemy": "poopSmall",
@@ -139,7 +139,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Poop")
+            "displayName": "Poop"
         }),
         new MapDataBase(10, <MapDataModel>{
             "enemy": "Plat",
@@ -152,7 +152,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 40
             ],
-            "displayName": new GameText("Plat")
+            "displayName": "Plat"
         }),
         new MapDataBase(11, <MapDataModel>{
             "enemy": "Void",
@@ -166,7 +166,7 @@ export const initMapDataRepo = () => {
                 50,
                 60
             ],
-            "displayName": new GameText("Void")
+            "displayName": "Void"
         }),
         new MapDataBase(12, <MapDataModel>{
             "enemy": "Starfire",
@@ -179,7 +179,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 60
             ],
-            "displayName": new GameText("Starfire")
+            "displayName": "Starfire"
         }),
         new MapDataBase(13, <MapDataModel>{
             "enemy": "branch",
@@ -193,7 +193,7 @@ export const initMapDataRepo = () => {
                 2500,
                 50000
             ],
-            "displayName": new GameText("Walking_Stick")
+            "displayName": "Walking Stick"
         }),
         new MapDataBase(14, <MapDataModel>{
             "enemy": "beanG",
@@ -207,7 +207,7 @@ export const initMapDataRepo = () => {
                 50,
                 2000
             ],
-            "displayName": new GameText("Bored_Bean")
+            "displayName": "Bored Bean"
         }),
         new MapDataBase(15, <MapDataModel>{
             "enemy": "ratB",
@@ -220,7 +220,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 35000
             ],
-            "displayName": new GameText("Rat")
+            "displayName": "Rat"
         }),
         new MapDataBase(16, <MapDataModel>{
             "enemy": "slimeG",
@@ -234,7 +234,7 @@ export const initMapDataRepo = () => {
                 60,
                 3000
             ],
-            "displayName": new GameText("Slime")
+            "displayName": "Slime"
         }),
         new MapDataBase(17, <MapDataModel>{
             "enemy": "mushR",
@@ -247,7 +247,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Red_Mushroom")
+            "displayName": "Red Mushroom"
         }),
         new MapDataBase(18, <MapDataModel>{
             "enemy": "acorn",
@@ -260,7 +260,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 5000
             ],
-            "displayName": new GameText("Nutto")
+            "displayName": "Nutto"
         }),
         new MapDataBase(19, <MapDataModel>{
             "enemy": "snakeG",
@@ -273,7 +273,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 90
             ],
-            "displayName": new GameText("Baby_Boa")
+            "displayName": "Baby Boa"
         }),
         new MapDataBase(20, <MapDataModel>{
             "enemy": "Nothing",
@@ -339,7 +339,7 @@ export const initMapDataRepo = () => {
                 120,
                 2000
             ],
-            "displayName": new GameText("Carrotman")
+            "displayName": "Carrotman"
         }),
         new MapDataBase(25, <MapDataModel>{
             "enemy": "Nothing",
@@ -365,7 +365,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 130
             ],
-            "displayName": new GameText("Glublin")
+            "displayName": "Glublin"
         }),
         new MapDataBase(27, <MapDataModel>{
             "enemy": "plank",
@@ -379,7 +379,7 @@ export const initMapDataRepo = () => {
                 30,
                 4200
             ],
-            "displayName": new GameText("Wode_Board")
+            "displayName": "Wode Board"
         }),
         new MapDataBase(28, <MapDataModel>{
             "enemy": "frogBIG",
@@ -392,7 +392,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Gigafrog")
+            "displayName": "Gigafrog"
         }),
         new MapDataBase(29, <MapDataModel>{
             "enemy": "plank",
@@ -405,7 +405,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Wode_Board")
+            "displayName": "Wode Board"
         }),
         new MapDataBase(30, <MapDataModel>{
             "enemy": "acorn",
@@ -418,7 +418,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Nutto")
+            "displayName": "Nutto"
         }),
         new MapDataBase(31, <MapDataModel>{
             "enemy": "mushW",
@@ -431,7 +431,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Wood_Mushroom")
+            "displayName": "Wood Mushroom"
         }),
         new MapDataBase(32, <MapDataModel>{
             "enemy": "Godshard",
@@ -444,7 +444,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Godshard")
+            "displayName": "Godshard"
         }),
         new MapDataBase(33, <MapDataModel>{
             "enemy": "Z",
@@ -496,7 +496,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Frog")
+            "displayName": "Frog"
         }),
         new MapDataBase(37, <MapDataModel>{
             "enemy": "Nothing",
@@ -522,7 +522,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Boop")
+            "displayName": "Boop"
         }),
         new MapDataBase(39, <MapDataModel>{
             "enemy": "frogG",
@@ -535,7 +535,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Frog")
+            "displayName": "Frog"
         }),
         new MapDataBase(40, <MapDataModel>{
             "enemy": "frogG",
@@ -548,7 +548,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Frog")
+            "displayName": "Frog"
         }),
         new MapDataBase(41, <MapDataModel>{
             "enemy": "Nothing",
@@ -693,7 +693,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 100
             ],
-            "displayName": new GameText("Sandy_Pot")
+            "displayName": "Sandy Pot"
         }),
         new MapDataBase(52, <MapDataModel>{
             "enemy": "mimicA",
@@ -707,7 +707,7 @@ export const initMapDataRepo = () => {
                 120,
                 1000
             ],
-            "displayName": new GameText("Mimic")
+            "displayName": "Mimic"
         }),
         new MapDataBase(53, <MapDataModel>{
             "enemy": "crabcake",
@@ -720,7 +720,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 150
             ],
-            "displayName": new GameText("Crabcake")
+            "displayName": "Crabcake"
         }),
         new MapDataBase(54, <MapDataModel>{
             "enemy": "FishSmall",
@@ -733,7 +733,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 15
             ],
-            "displayName": new GameText("Small_Fish")
+            "displayName": "Small Fish"
         }),
         new MapDataBase(55, <MapDataModel>{
             "enemy": "FishSmall",
@@ -746,7 +746,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 30
             ],
-            "displayName": new GameText("Small_Fish")
+            "displayName": "Small Fish"
         }),
         new MapDataBase(56, <MapDataModel>{
             "enemy": "Filler",
@@ -772,7 +772,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 200
             ],
-            "displayName": new GameText("Mafioso")
+            "displayName": "Mafioso"
         }),
         new MapDataBase(58, <MapDataModel>{
             "enemy": "sandcastle",
@@ -785,7 +785,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 250
             ],
-            "displayName": new GameText("Sand_Castle")
+            "displayName": "Sand Castle"
         }),
         new MapDataBase(59, <MapDataModel>{
             "enemy": "pincermin",
@@ -798,7 +798,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 300
             ],
-            "displayName": new GameText("Pincermin")
+            "displayName": "Pincermin"
         }),
         new MapDataBase(60, <MapDataModel>{
             "enemy": "potato",
@@ -812,7 +812,7 @@ export const initMapDataRepo = () => {
                 500,
                 0
             ],
-            "displayName": new GameText("Mashed_Potato")
+            "displayName": "Mashed Potato"
         }),
         new MapDataBase(61, <MapDataModel>{
             "enemy": "FishMed",
@@ -825,7 +825,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 30
             ],
-            "displayName": new GameText("Medium_Fish")
+            "displayName": "Medium Fish"
         }),
         new MapDataBase(62, <MapDataModel>{
             "enemy": "steak",
@@ -838,7 +838,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1000
             ],
-            "displayName": new GameText("Tyson")
+            "displayName": "Tyson"
         }),
         new MapDataBase(63, <MapDataModel>{
             "enemy": "moonman",
@@ -851,7 +851,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 2000
             ],
-            "displayName": new GameText("Moonmoon")
+            "displayName": "Moonmoon"
         }),
         new MapDataBase(64, <MapDataModel>{
             "enemy": "sandgiant",
@@ -864,7 +864,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 3000
             ],
-            "displayName": new GameText("Sand_Giant")
+            "displayName": "Sand Giant"
         }),
         new MapDataBase(65, <MapDataModel>{
             "enemy": "snailZ",
@@ -877,7 +877,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1
             ],
-            "displayName": new GameText("Snelbie")
+            "displayName": "Snelbie"
         }),
         new MapDataBase(66, <MapDataModel>{
             "enemy": "snailZ",
@@ -890,7 +890,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Snelbie")
+            "displayName": "Snelbie"
         }),
         new MapDataBase(67, <MapDataModel>{
             "enemy": "Bug2",
@@ -903,7 +903,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Butterflies")
+            "displayName": "Butterflies"
         }),
         new MapDataBase(68, <MapDataModel>{
             "enemy": "mimicA",
@@ -916,7 +916,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Mimic")
+            "displayName": "Mimic"
         }),
         new MapDataBase(69, <MapDataModel>{
             "enemy": "sandgiant",
@@ -929,7 +929,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Sand_Giant")
+            "displayName": "Sand Giant"
         }),
         new MapDataBase(70, <MapDataModel>{
             "enemy": "mimicA",
@@ -942,7 +942,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Mimic")
+            "displayName": "Mimic"
         }),
         new MapDataBase(71, <MapDataModel>{
             "enemy": "mimicA",
@@ -955,7 +955,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Mimic")
+            "displayName": "Mimic"
         }),
         new MapDataBase(72, <MapDataModel>{
             "enemy": "FishMed",
@@ -968,7 +968,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Medium_Fish")
+            "displayName": "Medium Fish"
         }),
         new MapDataBase(73, <MapDataModel>{
             "enemy": "Nothing",
@@ -1346,7 +1346,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1000
             ],
-            "displayName": new GameText("Sheepie")
+            "displayName": "Sheepie"
         }),
         new MapDataBase(102, <MapDataModel>{
             "enemy": "Nothing",
@@ -1372,7 +1372,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 2000
             ],
-            "displayName": new GameText("Frost_Flake")
+            "displayName": "Frost Flake"
         }),
         new MapDataBase(104, <MapDataModel>{
             "enemy": "stache",
@@ -1386,7 +1386,7 @@ export const initMapDataRepo = () => {
                 3000,
                 100000
             ],
-            "displayName": new GameText("Sir_Stache")
+            "displayName": "Sir Stache"
         }),
         new MapDataBase(105, <MapDataModel>{
             "enemy": "bloque",
@@ -1399,7 +1399,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 4000
             ],
-            "displayName": new GameText("Bloque")
+            "displayName": "Bloque"
         }),
         new MapDataBase(106, <MapDataModel>{
             "enemy": "mamoth",
@@ -1412,7 +1412,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 6000
             ],
-            "displayName": new GameText("Mamooth")
+            "displayName": "Mamooth"
         }),
         new MapDataBase(107, <MapDataModel>{
             "enemy": "snowball",
@@ -1425,7 +1425,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 8000
             ],
-            "displayName": new GameText("Snowman")
+            "displayName": "Snowman"
         }),
         new MapDataBase(108, <MapDataModel>{
             "enemy": "penguin",
@@ -1438,7 +1438,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 11000
             ],
-            "displayName": new GameText("Penguin")
+            "displayName": "Penguin"
         }),
         new MapDataBase(109, <MapDataModel>{
             "enemy": "thermostat",
@@ -1451,7 +1451,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 15000
             ],
-            "displayName": new GameText("Thermister")
+            "displayName": "Thermister"
         }),
         new MapDataBase(110, <MapDataModel>{
             "enemy": "glass",
@@ -1464,7 +1464,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 18000
             ],
-            "displayName": new GameText("Quenchie")
+            "displayName": "Quenchie"
         }),
         new MapDataBase(111, <MapDataModel>{
             "enemy": "snakeB",
@@ -1477,7 +1477,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 22000
             ],
-            "displayName": new GameText("Cryosnake")
+            "displayName": "Cryosnake"
         }),
         new MapDataBase(112, <MapDataModel>{
             "enemy": "speaker",
@@ -1490,7 +1490,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 35000
             ],
-            "displayName": new GameText("Bop_Box")
+            "displayName": "Bop Box"
         }),
         new MapDataBase(113, <MapDataModel>{
             "enemy": "eye",
@@ -1503,7 +1503,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 120000
             ],
-            "displayName": new GameText("Neyeptune")
+            "displayName": "Neyeptune"
         }),
         new MapDataBase(114, <MapDataModel>{
             "enemy": "eye",
@@ -1516,7 +1516,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1000
             ],
-            "displayName": new GameText("Neyeptune")
+            "displayName": "Neyeptune"
         }),
         new MapDataBase(115, <MapDataModel>{
             "enemy": "flake",
@@ -1529,7 +1529,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1000
             ],
-            "displayName": new GameText("Frost_Flake")
+            "displayName": "Frost Flake"
         }),
         new MapDataBase(116, <MapDataModel>{
             "enemy": "ram",
@@ -1542,7 +1542,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 250000
             ],
-            "displayName": new GameText("Dedotated_Ram")
+            "displayName": "Dedotated Ram"
         }),
         new MapDataBase(117, <MapDataModel>{
             "enemy": "skele2",
@@ -1555,7 +1555,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Bloodbone")
+            "displayName": "Bloodbone"
         }),
         new MapDataBase(118, <MapDataModel>{
             "enemy": "sheep",
@@ -1568,7 +1568,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Sheepie")
+            "displayName": "Sheepie"
         }),
         new MapDataBase(119, <MapDataModel>{
             "enemy": "sheep",
@@ -1581,7 +1581,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Sheepie")
+            "displayName": "Sheepie"
         }),
         new MapDataBase(120, <MapDataModel>{
             "enemy": "ram",
@@ -1594,7 +1594,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Dedotated_Ram")
+            "displayName": "Dedotated Ram"
         }),
         new MapDataBase(121, <MapDataModel>{
             "enemy": "Z",
@@ -1998,7 +1998,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 5000
             ],
-            "displayName": new GameText("Purp_Mushroom")
+            "displayName": "Purp Mushroom"
         }),
         new MapDataBase(152, <MapDataModel>{
             "enemy": "w4a2",
@@ -2011,7 +2011,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 12000
             ],
-            "displayName": new GameText("TV")
+            "displayName": "TV"
         }),
         new MapDataBase(153, <MapDataModel>{
             "enemy": "w4a3",
@@ -2024,7 +2024,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 18000
             ],
-            "displayName": new GameText("Donut")
+            "displayName": "Donut"
         }),
         new MapDataBase(154, <MapDataModel>{
             "enemy": "demonP",
@@ -2037,7 +2037,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 25000
             ],
-            "displayName": new GameText("Demon_Genie")
+            "displayName": "Demon Genie"
         }),
         new MapDataBase(155, <MapDataModel>{
             "enemy": "w4b2",
@@ -2050,7 +2050,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 40000
             ],
-            "displayName": new GameText("Soda_Can")
+            "displayName": "Soda Can"
         }),
         new MapDataBase(156, <MapDataModel>{
             "enemy": "w4b1",
@@ -2063,7 +2063,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 60000
             ],
-            "displayName": new GameText("Flying_Worm")
+            "displayName": "Flying Worm"
         }),
         new MapDataBase(157, <MapDataModel>{
             "enemy": "w4b3",
@@ -2076,7 +2076,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 90000
             ],
-            "displayName": new GameText("Gelatinous_Cuboid")
+            "displayName": "Gelatinous Cuboid"
         }),
         new MapDataBase(158, <MapDataModel>{
             "enemy": "w4b4",
@@ -2089,7 +2089,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 120000
             ],
-            "displayName": new GameText("Choccie")
+            "displayName": "Choccie"
         }),
         new MapDataBase(159, <MapDataModel>{
             "enemy": "w4b5",
@@ -2102,7 +2102,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 150000
             ],
-            "displayName": new GameText("Biggole_Wurm")
+            "displayName": "Biggole Wurm"
         }),
         new MapDataBase(160, <MapDataModel>{
             "enemy": "w4c1",
@@ -2115,7 +2115,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 190000
             ],
-            "displayName": new GameText("Clammie")
+            "displayName": "Clammie"
         }),
         new MapDataBase(161, <MapDataModel>{
             "enemy": "w4c2",
@@ -2128,7 +2128,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 250000
             ],
-            "displayName": new GameText("Octodar")
+            "displayName": "Octodar"
         }),
         new MapDataBase(162, <MapDataModel>{
             "enemy": "w4c3",
@@ -2141,7 +2141,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 300000
             ],
-            "displayName": new GameText("Flombeige")
+            "displayName": "Flombeige"
         }),
         new MapDataBase(163, <MapDataModel>{
             "enemy": "w4c4",
@@ -2154,7 +2154,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 350000
             ],
-            "displayName": new GameText("Stilted_Seeker")
+            "displayName": "Stilted Seeker"
         }),
         new MapDataBase(164, <MapDataModel>{
             "enemy": "mushP",
@@ -2167,7 +2167,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 250
             ],
-            "displayName": new GameText("Purp_Mushroom")
+            "displayName": "Purp Mushroom"
         }),
         new MapDataBase(165, <MapDataModel>{
             "enemy": "w4c4",
@@ -2180,7 +2180,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 700
             ],
-            "displayName": new GameText("Stilted_Seeker")
+            "displayName": "Stilted Seeker"
         }),
         new MapDataBase(166, <MapDataModel>{
             "enemy": "riftAll",
@@ -2193,7 +2193,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 100
             ],
-            "displayName": new GameText("The_Rift")
+            "displayName": "The Rift"
         }),
         new MapDataBase(167, <MapDataModel>{
             "enemy": "Z",
@@ -2649,7 +2649,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 15000
             ],
-            "displayName": new GameText("Suggma")
+            "displayName": "Suggma"
         }),
         new MapDataBase(202, <MapDataModel>{
             "enemy": "w5a2",
@@ -2662,7 +2662,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 25000
             ],
-            "displayName": new GameText("Maccie")
+            "displayName": "Maccie"
         }),
         new MapDataBase(203, <MapDataModel>{
             "enemy": "w5a3",
@@ -2675,7 +2675,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 40000
             ],
-            "displayName": new GameText("Mister_Brightside")
+            "displayName": "Mister Brightside"
         }),
         new MapDataBase(204, <MapDataModel>{
             "enemy": "w5a4",
@@ -2688,7 +2688,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 50000
             ],
-            "displayName": new GameText("Cheese_Nub")
+            "displayName": "Cheese Nub"
         }),
         new MapDataBase(205, <MapDataModel>{
             "enemy": "w5a5",
@@ -2701,7 +2701,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 75000
             ],
-            "displayName": new GameText("Stiltmole")
+            "displayName": "Stiltmole"
         }),
         new MapDataBase(206, <MapDataModel>{
             "enemy": "w5b1",
@@ -2714,7 +2714,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 100000
             ],
-            "displayName": new GameText("Molti")
+            "displayName": "Molti"
         }),
         new MapDataBase(207, <MapDataModel>{
             "enemy": "w5b2",
@@ -2727,7 +2727,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 200000
             ],
-            "displayName": new GameText("Purgatory_Stalker")
+            "displayName": "Purgatory Stalker"
         }),
         new MapDataBase(208, <MapDataModel>{
             "enemy": "w5b3",
@@ -2740,7 +2740,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 300000
             ],
-            "displayName": new GameText("Citringe")
+            "displayName": "Citringe"
         }),
         new MapDataBase(209, <MapDataModel>{
             "enemy": "w5b4",
@@ -2753,7 +2753,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 450000
             ],
-            "displayName": new GameText("Lampar")
+            "displayName": "Lampar"
         }),
         new MapDataBase(210, <MapDataModel>{
             "enemy": "w5b5",
@@ -2766,7 +2766,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 600000
             ],
-            "displayName": new GameText("Fire_Spirit")
+            "displayName": "Fire Spirit"
         }),
         new MapDataBase(211, <MapDataModel>{
             "enemy": "w5b6",
@@ -2779,7 +2779,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1000000
             ],
-            "displayName": new GameText("Biggole_Mole")
+            "displayName": "Biggole Mole"
         }),
         new MapDataBase(212, <MapDataModel>{
             "enemy": "w5c1",
@@ -2792,7 +2792,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 3000000
             ],
-            "displayName": new GameText("Crawler")
+            "displayName": "Crawler"
         }),
         new MapDataBase(213, <MapDataModel>{
             "enemy": "w5c2",
@@ -2805,7 +2805,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 60000
             ],
-            "displayName": new GameText("Tremor_Wurm")
+            "displayName": "Tremor Wurm"
         }),
         new MapDataBase(214, <MapDataModel>{
             "enemy": "w5b6",
@@ -2818,7 +2818,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 100
             ],
-            "displayName": new GameText("Biggole_Mole")
+            "displayName": "Biggole Mole"
         }),
         new MapDataBase(215, <MapDataModel>{
             "enemy": "w5a2",
@@ -2831,7 +2831,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Maccie")
+            "displayName": "Maccie"
         }),
         new MapDataBase(216, <MapDataModel>{
             "enemy": "Nothing",
@@ -3300,7 +3300,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 30000
             ],
-            "displayName": new GameText("Sprout_Spirit")
+            "displayName": "Sprout Spirit"
         }),
         new MapDataBase(252, <MapDataModel>{
             "enemy": "w6a2",
@@ -3313,7 +3313,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 50000
             ],
-            "displayName": new GameText("Ricecake")
+            "displayName": "Ricecake"
         }),
         new MapDataBase(253, <MapDataModel>{
             "enemy": "w6a3",
@@ -3326,7 +3326,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 100000
             ],
-            "displayName": new GameText("River_Spirit")
+            "displayName": "River Spirit"
         }),
         new MapDataBase(254, <MapDataModel>{
             "enemy": "w6a4",
@@ -3339,7 +3339,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 250000
             ],
-            "displayName": new GameText("Baby_Troll")
+            "displayName": "Baby Troll"
         }),
         new MapDataBase(255, <MapDataModel>{
             "enemy": "w6a5",
@@ -3352,7 +3352,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 400000
             ],
-            "displayName": new GameText("Woodlin_Spirit")
+            "displayName": "Woodlin Spirit"
         }),
         new MapDataBase(256, <MapDataModel>{
             "enemy": "w6b1",
@@ -3365,7 +3365,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1100000
             ],
-            "displayName": new GameText("Bamboo_Spirit")
+            "displayName": "Bamboo Spirit"
         }),
         new MapDataBase(257, <MapDataModel>{
             "enemy": "w6b2",
@@ -3378,7 +3378,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 3200000
             ],
-            "displayName": new GameText("Lantern_Spirit")
+            "displayName": "Lantern Spirit"
         }),
         new MapDataBase(258, <MapDataModel>{
             "enemy": "w6b3",
@@ -3391,7 +3391,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 8000000
             ],
-            "displayName": new GameText("Mama_Troll")
+            "displayName": "Mama Troll"
         }),
         new MapDataBase(259, <MapDataModel>{
             "enemy": "w6b4",
@@ -3404,7 +3404,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 12000000
             ],
-            "displayName": new GameText("Leek_Spirit")
+            "displayName": "Leek Spirit"
         }),
         new MapDataBase(260, <MapDataModel>{
             "enemy": "w6c1",
@@ -3417,7 +3417,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 25000000
             ],
-            "displayName": new GameText("Ceramic_Spirit")
+            "displayName": "Ceramic Spirit"
         }),
         new MapDataBase(261, <MapDataModel>{
             "enemy": "w6c2",
@@ -3430,7 +3430,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 70000000
             ],
-            "displayName": new GameText("Skydoggie_Spirit")
+            "displayName": "Skydoggie Spirit"
         }),
         new MapDataBase(262, <MapDataModel>{
             "enemy": "w6d1",
@@ -3443,7 +3443,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 100000000
             ],
-            "displayName": new GameText("Royal_Egg")
+            "displayName": "Royal Egg"
         }),
         new MapDataBase(263, <MapDataModel>{
             "enemy": "w6d2",
@@ -3456,7 +3456,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 150000000
             ],
-            "displayName": new GameText("Minichief_Spirit")
+            "displayName": "Minichief Spirit"
         }),
         new MapDataBase(264, <MapDataModel>{
             "enemy": "w6d3",
@@ -3469,7 +3469,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 100
             ],
-            "displayName": new GameText("Samurai_Guardian")
+            "displayName": "Samurai Guardian"
         }),
         new MapDataBase(265, <MapDataModel>{
             "enemy": "w6a2",
@@ -3482,7 +3482,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Ricecake")
+            "displayName": "Ricecake"
         }),
         new MapDataBase(266, <MapDataModel>{
             "enemy": "w6d3",
@@ -3495,7 +3495,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Samurai_Guardian")
+            "displayName": "Samurai Guardian"
         }),
         new MapDataBase(267, <MapDataModel>{
             "enemy": "Z",
@@ -3951,7 +3951,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 100000
             ],
-            "displayName": new GameText("Equinox_Broadbass")
+            "displayName": "Equinox Broadbass"
         }),
         new MapDataBase(302, <MapDataModel>{
             "enemy": "w7a2",
@@ -3964,7 +3964,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 250000
             ],
-            "displayName": new GameText("Doodlefish")
+            "displayName": "Doodlefish"
         }),
         new MapDataBase(303, <MapDataModel>{
             "enemy": "w7a3",
@@ -3978,7 +3978,7 @@ export const initMapDataRepo = () => {
                 10000000,
                 1500000
             ],
-            "displayName": new GameText("Eamsy_Earl")
+            "displayName": "Eamsy Earl"
         }),
         new MapDataBase(304, <MapDataModel>{
             "enemy": "w7a4",
@@ -3991,7 +3991,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 5000000
             ],
-            "displayName": new GameText("Shellslug")
+            "displayName": "Shellslug"
         }),
         new MapDataBase(305, <MapDataModel>{
             "enemy": "w7a5",
@@ -4005,7 +4005,7 @@ export const initMapDataRepo = () => {
                 20000000,
                 1000000
             ],
-            "displayName": new GameText("Balloonfish")
+            "displayName": "Balloonfish"
         }),
         new MapDataBase(306, <MapDataModel>{
             "enemy": "w7a6",
@@ -4018,7 +4018,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Noble_Clam")
+            "displayName": "Noble Clam"
         }),
         new MapDataBase(307, <MapDataModel>{
             "enemy": "w7a7",
@@ -4032,7 +4032,7 @@ export const initMapDataRepo = () => {
                 250000000,
                 20000000
             ],
-            "displayName": new GameText("Litterfish")
+            "displayName": "Litterfish"
         }),
         new MapDataBase(308, <MapDataModel>{
             "enemy": "w7a8",
@@ -4045,7 +4045,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 60000000
             ],
-            "displayName": new GameText("Pufferblob")
+            "displayName": "Pufferblob"
         }),
         new MapDataBase(309, <MapDataModel>{
             "enemy": "w7a9",
@@ -4058,7 +4058,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Demonblub")
+            "displayName": "Demonblub"
         }),
         new MapDataBase(310, <MapDataModel>{
             "enemy": "w7a10",
@@ -4072,7 +4072,7 @@ export const initMapDataRepo = () => {
                 500000000,
                 75000000
             ],
-            "displayName": new GameText("Spearfish")
+            "displayName": "Spearfish"
         }),
         new MapDataBase(311, <MapDataModel>{
             "enemy": "w7a11",
@@ -4085,7 +4085,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1000000000
             ],
-            "displayName": new GameText("Coralcave_Crab")
+            "displayName": "Coralcave Crab"
         }),
         new MapDataBase(312, <MapDataModel>{
             "enemy": "w7a12",
@@ -4098,7 +4098,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Coralcave_Guardian")
+            "displayName": "Coralcave Guardian"
         }),
         new MapDataBase(313, <MapDataModel>{
             "enemy": "Nothing",
@@ -4137,7 +4137,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 2000000
             ],
-            "displayName": new GameText("Trench_Fish")
+            "displayName": "Trench Fish"
         }),
         new MapDataBase(316, <MapDataModel>{
             "enemy": "w7b2",
@@ -4150,7 +4150,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 6000000
             ],
-            "displayName": new GameText("Boomy_Mine")
+            "displayName": "Boomy Mine"
         }),
         new MapDataBase(317, <MapDataModel>{
             "enemy": "w7b3",
@@ -4164,7 +4164,7 @@ export const initMapDataRepo = () => {
                 1000000000,
                 40000000
             ],
-            "displayName": new GameText("Pirate_Underling")
+            "displayName": "Pirate Underling"
         }),
         new MapDataBase(318, <MapDataModel>{
             "enemy": "w7b4",
@@ -4177,7 +4177,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 60000000
             ],
-            "displayName": new GameText("Eggroll")
+            "displayName": "Eggroll"
         }),
         new MapDataBase(319, <MapDataModel>{
             "enemy": "w7b5",
@@ -4190,7 +4190,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 125000000
             ],
-            "displayName": new GameText("Jellofish")
+            "displayName": "Jellofish"
         }),
         new MapDataBase(320, <MapDataModel>{
             "enemy": "w7b6",
@@ -4203,7 +4203,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 250000000
             ],
-            "displayName": new GameText("Kelpfish")
+            "displayName": "Kelpfish"
         }),
         new MapDataBase(321, <MapDataModel>{
             "enemy": "w7b7",
@@ -4216,7 +4216,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 350000000
             ],
-            "displayName": new GameText("Mantaray")
+            "displayName": "Mantaray"
         }),
         new MapDataBase(322, <MapDataModel>{
             "enemy": "w7b8",
@@ -4229,7 +4229,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 500000000
             ],
-            "displayName": new GameText("Glowfish")
+            "displayName": "Glowfish"
         }),
         new MapDataBase(323, <MapDataModel>{
             "enemy": "w7b9",
@@ -4242,7 +4242,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 750000000
             ],
-            "displayName": new GameText("Ancientfish")
+            "displayName": "Ancientfish"
         }),
         new MapDataBase(324, <MapDataModel>{
             "enemy": "w7b10",
@@ -4255,7 +4255,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 1000000000
             ],
-            "displayName": new GameText("Magni_Pufferfin")
+            "displayName": "Magni Pufferfin"
         }),
         new MapDataBase(325, <MapDataModel>{
             "enemy": "w7b11",
@@ -4268,7 +4268,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 2000000000
             ],
-            "displayName": new GameText("Pirate_Deckhand")
+            "displayName": "Pirate Deckhand"
         }),
         new MapDataBase(326, <MapDataModel>{
             "enemy": "w7b12",
@@ -4281,7 +4281,7 @@ export const initMapDataRepo = () => {
             "portalRequirements": [
                 0
             ],
-            "displayName": new GameText("Dreadnaught_Captain")
+            "displayName": "Dreadnaught Captain"
         })    
 ]
 }

@@ -6,6 +6,6 @@ export interface ZenithMarketModel {
     costExponent: number,
     maxLevel: number,
     bonusPerLevel: number,
-    x1: number,
+    filler: number,
     description: GameText
 }

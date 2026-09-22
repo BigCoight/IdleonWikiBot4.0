@@ -94,7 +94,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -119,7 +121,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -146,7 +150,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -272,7 +278,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -297,7 +305,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -464,7 +474,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 2": {
                     "instance": 2,
@@ -491,7 +503,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -522,7 +536,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -549,7 +565,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -576,7 +594,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -603,7 +623,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 8": {
                     "instance": 8,
@@ -630,7 +652,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 11": {
                     "instance": 11,
@@ -657,7 +681,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 12": {
                     "instance": 12,
@@ -684,7 +710,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 13": {
                     "instance": 13,
@@ -709,7 +737,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 14": {
                     "instance": 14,
@@ -734,7 +764,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 15": {
                     "instance": 15,
@@ -761,7 +793,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 16": {
                     "instance": 16,
@@ -788,7 +822,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 17": {
                     "instance": 17,
@@ -815,7 +851,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 18": {
                     "instance": 18,
@@ -842,7 +880,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 19": {
                     "instance": 19,
@@ -869,7 +909,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 20": {
                     "instance": 20,
@@ -896,7 +938,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -1152,7 +1196,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -1174,7 +1220,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 3": {
                     "instance": 3,
@@ -1199,7 +1247,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -1226,7 +1276,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -1375,7 +1427,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -1399,7 +1453,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "front",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -1421,7 +1477,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -1448,7 +1506,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 200,
+                    "besideFromCode": []
                 },
                 "NPCs 7": {
                     "instance": 7,
@@ -1475,7 +1535,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -1499,7 +1561,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -1668,7 +1732,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -1690,7 +1756,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -1819,7 +1887,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -1844,7 +1914,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -1868,7 +1940,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -1892,7 +1966,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -2005,7 +2081,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -2027,7 +2105,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -2149,7 +2229,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -2171,7 +2253,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -2359,7 +2443,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -2384,7 +2470,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -2408,7 +2496,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -2507,7 +2597,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -2534,7 +2626,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 8": {
                     "instance": 8,
@@ -2556,7 +2650,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -2696,7 +2792,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -2718,7 +2816,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -2745,7 +2845,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -2933,7 +3035,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -2958,7 +3062,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -2985,7 +3091,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -3012,7 +3120,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 5": {
                     "instance": 5,
@@ -3039,7 +3149,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -3063,7 +3175,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 7": {
                     "instance": 7,
@@ -3090,7 +3204,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -3114,7 +3230,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 9": {
                     "instance": 9,
@@ -3138,7 +3256,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "disableActorDrawing",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -3328,7 +3448,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -3350,7 +3472,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -3377,7 +3501,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 7": {
                     "instance": 7,
@@ -3404,7 +3530,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -3535,7 +3663,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -3557,7 +3687,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -3584,7 +3716,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -3685,7 +3819,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -3710,7 +3846,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -3737,7 +3875,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -3888,7 +4028,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -3913,7 +4055,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -4018,7 +4162,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -4040,7 +4186,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -4068,7 +4216,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -4250,7 +4400,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -4275,7 +4427,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -4302,7 +4456,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -4414,7 +4570,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -4439,7 +4597,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -4466,7 +4626,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -4597,7 +4759,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -4622,7 +4786,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -4723,7 +4889,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Portal 2": {
                     "instance": 2,
@@ -4751,7 +4919,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Portal 3": {
                     "instance": 3,
@@ -4780,7 +4950,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -4804,7 +4976,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -4828,7 +5002,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -4852,7 +5028,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -4969,7 +5147,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -4991,7 +5171,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -5018,7 +5200,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 7": {
                     "instance": 7,
@@ -5045,7 +5229,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -5167,7 +5353,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -5189,7 +5377,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -5213,7 +5403,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -5237,7 +5429,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -5261,7 +5455,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -5285,7 +5481,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -5309,7 +5507,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -5333,7 +5533,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 9": {
                     "instance": 9,
@@ -5357,7 +5559,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 10": {
                     "instance": 10,
@@ -5381,7 +5585,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 11": {
                     "instance": 11,
@@ -5408,7 +5614,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -5568,7 +5776,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -5590,7 +5800,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -5614,7 +5826,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 120,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -5638,7 +5852,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -5739,7 +5955,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -5761,7 +5979,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -5788,7 +6008,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -5815,7 +6037,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -5839,7 +6063,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -5863,7 +6089,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 9": {
                     "instance": 9,
@@ -5887,7 +6115,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 11": {
                     "instance": 11,
@@ -5914,7 +6144,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -6052,7 +6284,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -6074,7 +6308,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -6101,7 +6337,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -6190,7 +6428,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "disableActorDrawing",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 2": {
                     "instance": 2,
@@ -6217,7 +6457,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "disableActorDrawing",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -6244,7 +6486,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -6271,7 +6515,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 9": {
                     "instance": 9,
@@ -6298,7 +6544,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 10": {
                     "instance": 10,
@@ -6325,7 +6573,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 11": {
                     "instance": 11,
@@ -6352,7 +6602,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 12": {
                     "instance": 12,
@@ -6379,7 +6631,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 13": {
                     "instance": 13,
@@ -6404,7 +6658,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 14": {
                     "instance": 14,
@@ -6429,7 +6685,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 15": {
                     "instance": 15,
@@ -6456,7 +6714,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 16": {
                     "instance": 16,
@@ -6483,7 +6743,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 17": {
                     "instance": 17,
@@ -6510,7 +6772,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 18": {
                     "instance": 18,
@@ -6534,7 +6798,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 19": {
                     "instance": 19,
@@ -6561,7 +6827,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 20": {
                     "instance": 20,
@@ -6588,7 +6856,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 21": {
                     "instance": 21,
@@ -6612,7 +6882,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 22": {
                     "instance": 22,
@@ -6636,7 +6908,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 23": {
                     "instance": 23,
@@ -6660,7 +6934,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -6899,7 +7175,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -6921,7 +7199,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -6945,7 +7225,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -6969,7 +7251,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -6993,7 +7277,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -7017,7 +7303,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -7041,7 +7329,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -7065,7 +7355,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 9": {
                     "instance": 9,
@@ -7089,7 +7381,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 10": {
                     "instance": 10,
@@ -7113,7 +7407,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 11": {
                     "instance": 11,
@@ -7137,7 +7433,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 12": {
                     "instance": 12,
@@ -7161,7 +7459,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 13": {
                     "instance": 13,
@@ -7185,7 +7485,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 14": {
                     "instance": 14,
@@ -7209,7 +7511,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 16": {
                     "instance": 16,
@@ -7233,7 +7537,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 17": {
                     "instance": 17,
@@ -7257,7 +7563,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 18": {
                     "instance": 18,
@@ -7281,7 +7589,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 19": {
                     "instance": 19,
@@ -7305,7 +7615,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 20": {
                     "instance": 20,
@@ -7329,7 +7641,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 21": {
                     "instance": 21,
@@ -7353,7 +7667,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 22": {
                     "instance": 22,
@@ -7377,7 +7693,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -7488,7 +7806,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -7513,7 +7833,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -7615,7 +7937,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -7640,7 +7964,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -7667,7 +7993,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -7691,7 +8019,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -7715,7 +8045,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 9": {
                     "instance": 9,
@@ -7742,7 +8074,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -7861,7 +8195,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -7883,7 +8219,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -7907,7 +8245,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -7934,7 +8274,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -8055,7 +8397,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -8080,7 +8424,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -8192,7 +8538,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -8217,7 +8565,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -8241,7 +8591,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 5": {
                     "instance": 5,
@@ -8268,7 +8620,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -8292,7 +8646,12 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": [
+                        5,
+                        1
+                    ]
                 }
             },
             "regions": {
@@ -8413,7 +8772,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -8438,7 +8799,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -8462,7 +8825,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 5": {
                     "instance": 5,
@@ -8489,7 +8854,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -8516,7 +8883,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -8543,7 +8912,12 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": [
+                        1,
+                        1
+                    ]
                 }
             },
             "regions": {
@@ -8662,7 +9036,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -8687,7 +9063,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -8714,7 +9092,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -8738,7 +9118,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -8839,7 +9221,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -8864,7 +9248,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -8891,7 +9277,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -8992,7 +9380,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -9014,7 +9404,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -9038,7 +9430,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -9139,7 +9533,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -9164,7 +9560,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -9191,7 +9589,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -9311,7 +9711,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -9333,7 +9735,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -9444,7 +9848,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -9466,7 +9872,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -9493,7 +9901,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -9517,7 +9927,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -9543,8 +9955,10 @@ export const initMapLayoutRepo = () => {
                     ],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
-                    "removedFromCode": "disableActorDrawing",
-                    "maybeRemovedFromCode": ""
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -9664,7 +10078,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -9689,7 +10105,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -9716,7 +10134,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -9740,7 +10160,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 30,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -9764,7 +10186,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 21,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -9884,7 +10308,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -9909,7 +10335,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -9936,7 +10364,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -9960,7 +10390,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -9987,7 +10419,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -10106,7 +10540,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -10131,7 +10567,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -10158,7 +10596,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -10311,7 +10751,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -10336,7 +10778,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -10434,7 +10878,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -10456,7 +10902,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -10478,7 +10926,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -10500,7 +10950,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -10522,7 +10974,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 9": {
                     "instance": 9,
@@ -10544,7 +10998,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 10": {
                     "instance": 10,
@@ -10566,7 +11022,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 11": {
                     "instance": 11,
@@ -10588,7 +11046,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 12": {
                     "instance": 12,
@@ -10610,7 +11070,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 13": {
                     "instance": 13,
@@ -10632,7 +11094,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 14": {
                     "instance": 14,
@@ -10654,7 +11118,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 15": {
                     "instance": 15,
@@ -10676,7 +11142,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 16": {
                     "instance": 16,
@@ -10698,7 +11166,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 17": {
                     "instance": 17,
@@ -10720,7 +11190,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 18": {
                     "instance": 18,
@@ -10742,7 +11214,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 19": {
                     "instance": 19,
@@ -10764,7 +11238,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 20": {
                     "instance": 20,
@@ -10786,7 +11262,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 21": {
                     "instance": 21,
@@ -10808,7 +11286,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 22": {
                     "instance": 22,
@@ -10830,7 +11310,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 23": {
                     "instance": 23,
@@ -10852,7 +11334,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 24": {
                     "instance": 24,
@@ -10874,7 +11358,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 25": {
                     "instance": 25,
@@ -10896,7 +11382,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 26": {
                     "instance": 26,
@@ -10918,7 +11406,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 27": {
                     "instance": 27,
@@ -10940,7 +11430,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 28": {
                     "instance": 28,
@@ -10962,7 +11454,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 29": {
                     "instance": 29,
@@ -10984,7 +11478,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 30": {
                     "instance": 30,
@@ -11006,7 +11502,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 31": {
                     "instance": 31,
@@ -11028,7 +11526,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 32": {
                     "instance": 32,
@@ -11050,7 +11550,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 33": {
                     "instance": 33,
@@ -11072,7 +11574,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 34": {
                     "instance": 34,
@@ -11094,7 +11598,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 35": {
                     "instance": 35,
@@ -11116,7 +11622,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 36": {
                     "instance": 36,
@@ -11138,7 +11646,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 37": {
                     "instance": 37,
@@ -11160,7 +11670,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 38": {
                     "instance": 38,
@@ -11182,7 +11694,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 39": {
                     "instance": 39,
@@ -11204,7 +11718,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 40": {
                     "instance": 40,
@@ -11226,7 +11742,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 41": {
                     "instance": 41,
@@ -11248,7 +11766,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 42": {
                     "instance": 42,
@@ -11270,7 +11790,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 43": {
                     "instance": 43,
@@ -11292,7 +11814,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 44": {
                     "instance": 44,
@@ -11314,7 +11838,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 45": {
                     "instance": 45,
@@ -11336,7 +11862,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 46": {
                     "instance": 46,
@@ -11358,7 +11886,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 47": {
                     "instance": 47,
@@ -11380,7 +11910,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 48": {
                     "instance": 48,
@@ -11402,7 +11934,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 49": {
                     "instance": 49,
@@ -11424,7 +11958,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 50": {
                     "instance": 50,
@@ -11446,7 +11982,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 51": {
                     "instance": 51,
@@ -11468,7 +12006,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -11559,7 +12099,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -11581,7 +12123,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -11682,7 +12226,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -11707,7 +12253,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -11734,7 +12282,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -11856,7 +12406,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -11881,7 +12433,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -11905,7 +12459,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -12028,7 +12584,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -12053,7 +12611,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -12080,7 +12640,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -12192,7 +12754,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -12214,7 +12778,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -12241,7 +12807,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -12268,7 +12836,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -12295,7 +12865,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -12322,7 +12894,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 7": {
                     "instance": 7,
@@ -12349,7 +12923,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -12376,7 +12952,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 9": {
                     "instance": 9,
@@ -12403,7 +12981,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 10": {
                     "instance": 10,
@@ -12430,7 +13010,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 11": {
                     "instance": 11,
@@ -12457,7 +13039,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 12": {
                     "instance": 12,
@@ -12484,7 +13068,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 13": {
                     "instance": 13,
@@ -12511,7 +13097,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 14": {
                     "instance": 14,
@@ -12538,7 +13126,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 15": {
                     "instance": 15,
@@ -12565,7 +13155,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 16": {
                     "instance": 16,
@@ -12592,7 +13184,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 17": {
                     "instance": 17,
@@ -12619,7 +13213,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 18": {
                     "instance": 18,
@@ -12646,7 +13242,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 19": {
                     "instance": 19,
@@ -12673,7 +13271,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 20": {
                     "instance": 20,
@@ -12700,7 +13300,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 21": {
                     "instance": 21,
@@ -12727,7 +13329,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -13001,7 +13605,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -13026,7 +13632,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -13138,7 +13746,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -13163,7 +13773,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -13187,7 +13799,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 2,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 7": {
                     "instance": 7,
@@ -13214,7 +13828,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -13334,7 +13950,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -13356,7 +13974,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -13383,7 +14003,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -13513,7 +14135,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -13538,7 +14162,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -13659,7 +14285,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -13684,7 +14312,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -13711,7 +14341,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -13832,7 +14464,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -13857,7 +14491,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -13881,7 +14517,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 168,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -13905,7 +14543,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 56,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -14026,7 +14666,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -14051,7 +14693,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -14078,7 +14722,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -14199,7 +14845,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -14224,7 +14872,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -14325,7 +14975,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -14350,7 +15002,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -14451,7 +15105,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -14473,7 +15129,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -14500,7 +15158,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -14601,7 +15261,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -14626,7 +15288,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -14653,7 +15317,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -14754,7 +15420,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -14779,7 +15447,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -14806,7 +15476,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -14833,7 +15505,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -14944,7 +15618,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -14969,7 +15645,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -15071,7 +15749,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -15093,7 +15773,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 3": {
                     "instance": 3,
@@ -15117,7 +15799,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 4": {
                     "instance": 4,
@@ -15141,7 +15825,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 5": {
                     "instance": 5,
@@ -15165,7 +15851,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 2,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 6": {
                     "instance": 6,
@@ -15189,7 +15877,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 3,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 7": {
                     "instance": 7,
@@ -15213,7 +15903,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 4,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 8": {
                     "instance": 8,
@@ -15237,7 +15929,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 5,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 9": {
                     "instance": 9,
@@ -15261,7 +15955,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 6,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 10": {
                     "instance": 10,
@@ -15285,7 +15981,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 7,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 11": {
                     "instance": 11,
@@ -15309,7 +16007,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 8,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 12": {
                     "instance": 12,
@@ -15336,7 +16036,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -15440,7 +16142,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -15462,7 +16166,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -15564,7 +16270,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -15589,7 +16297,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -15613,7 +16323,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 300,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -15637,7 +16349,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 38,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -15729,7 +16443,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -15754,7 +16470,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -15887,7 +16605,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -15912,7 +16632,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -15939,7 +16661,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -15966,7 +16690,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -16086,7 +16812,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -16111,7 +16839,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -16138,7 +16868,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -16249,7 +16981,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -16274,7 +17008,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -16301,7 +17037,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -16328,7 +17066,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -16430,7 +17170,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -16455,7 +17197,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -16482,7 +17226,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -16572,7 +17318,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -16594,7 +17342,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -16698,7 +17448,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -16723,7 +17475,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -16750,7 +17504,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -16852,7 +17608,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -16877,7 +17635,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -16904,7 +17664,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -16931,7 +17693,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -17042,7 +17806,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -17064,7 +17830,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -17092,7 +17860,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -17120,7 +17890,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -17148,7 +17920,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -17176,7 +17950,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -17204,7 +17980,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 8": {
                     "instance": 8,
@@ -17232,7 +18010,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 9": {
                     "instance": 9,
@@ -17260,7 +18040,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 10": {
                     "instance": 10,
@@ -17288,7 +18070,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 11": {
                     "instance": 11,
@@ -17316,7 +18100,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 12": {
                     "instance": 12,
@@ -17344,7 +18130,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 13": {
                     "instance": 13,
@@ -17371,7 +18159,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 14": {
                     "instance": 14,
@@ -17398,7 +18188,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 15": {
                     "instance": 15,
@@ -17425,7 +18217,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 16": {
                     "instance": 16,
@@ -17452,7 +18246,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 17": {
                     "instance": 17,
@@ -17479,7 +18275,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 18": {
                     "instance": 18,
@@ -17506,7 +18304,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 19": {
                     "instance": 19,
@@ -17533,7 +18333,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 20": {
                     "instance": 20,
@@ -17560,7 +18362,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 21": {
                     "instance": 21,
@@ -17584,7 +18388,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -17766,7 +18572,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -17791,7 +18599,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -17893,7 +18703,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -17915,7 +18727,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -17939,7 +18753,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 3,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -18049,7 +18865,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -18074,7 +18892,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -18101,7 +18921,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -18202,7 +19024,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -18227,7 +19051,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -18254,7 +19080,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -18355,7 +19183,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -18377,7 +19207,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -18401,7 +19233,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 232,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -18425,7 +19259,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 74,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -18526,7 +19362,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -18551,7 +19389,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -18578,7 +19418,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -18679,7 +19521,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -18701,7 +19545,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -18728,7 +19574,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 4": {
                     "instance": 4,
@@ -18752,7 +19600,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 4,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -18853,7 +19703,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -18878,7 +19730,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -18905,7 +19759,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -19006,7 +19862,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -19031,7 +19889,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -19133,7 +19993,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -19158,7 +20020,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -19260,7 +20124,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -19285,7 +20151,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -19386,7 +20254,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -19411,7 +20281,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -19438,7 +20310,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -19539,7 +20413,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -19564,7 +20440,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -19591,7 +20469,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -19692,7 +20572,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -19717,7 +20599,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -19744,7 +20628,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -19865,7 +20751,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -19890,7 +20778,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -19914,7 +20804,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 5": {
                     "instance": 5,
@@ -19941,7 +20833,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -20042,7 +20936,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -20067,7 +20963,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -20169,7 +21067,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -20191,7 +21091,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -20218,7 +21120,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 4": {
                     "instance": 4,
@@ -20242,7 +21146,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -20269,7 +21175,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 6": {
                     "instance": 6,
@@ -20293,7 +21201,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 7": {
                     "instance": 7,
@@ -20317,7 +21227,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 8": {
                     "instance": 8,
@@ -20341,7 +21253,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 9": {
                     "instance": 9,
@@ -20365,7 +21279,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 10": {
                     "instance": 10,
@@ -20389,7 +21305,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 11": {
                     "instance": 11,
@@ -20413,7 +21331,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 12": {
                     "instance": 12,
@@ -20437,7 +21357,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 13": {
                     "instance": 13,
@@ -20461,7 +21383,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 14": {
                     "instance": 14,
@@ -20485,7 +21409,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 15": {
                     "instance": 15,
@@ -20509,7 +21435,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 16": {
                     "instance": 16,
@@ -20533,7 +21461,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 17": {
                     "instance": 17,
@@ -20557,7 +21487,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 18": {
                     "instance": 18,
@@ -20581,7 +21513,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 19": {
                     "instance": 19,
@@ -20605,7 +21539,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 20": {
                     "instance": 20,
@@ -20629,7 +21565,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 21": {
                     "instance": 21,
@@ -20653,7 +21591,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 22": {
                     "instance": 22,
@@ -20680,7 +21620,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 23": {
                     "instance": 23,
@@ -20707,7 +21649,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 24": {
                     "instance": 24,
@@ -20734,7 +21678,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 25": {
                     "instance": 25,
@@ -20761,7 +21707,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "recycleActor"
+                    "maybeRemovedFromCode": "recycleActor",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -20980,7 +21928,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -21005,7 +21955,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -21032,7 +21984,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -21134,7 +22088,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -21159,7 +22115,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -21183,7 +22141,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 4,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -21293,7 +22253,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -21318,7 +22280,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -21437,7 +22401,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -21462,7 +22428,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -21489,7 +22457,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 7": {
                     "instance": 7,
@@ -21513,7 +22483,12 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "front",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": [
+                        6,
+                        1
+                    ]
                 }
             },
             "regions": {
@@ -21615,7 +22590,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -21637,7 +22614,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -21735,7 +22714,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -21760,7 +22741,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -21861,7 +22844,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -21886,7 +22871,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -21996,7 +22983,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -22021,7 +23010,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -22045,7 +23036,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 340,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -22069,7 +23062,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 91,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -22170,7 +23165,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -22195,7 +23192,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -22222,7 +23221,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -22323,7 +23324,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -22348,7 +23351,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -22449,7 +23454,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -22474,7 +23481,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -22501,7 +23510,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 2,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -22528,7 +23539,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -22638,7 +23651,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 3": {
                     "instance": 3,
@@ -22663,7 +23678,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 4": {
                     "instance": 4,
@@ -22687,7 +23704,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 5,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -22788,7 +23807,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -22813,7 +23834,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -22905,7 +23928,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -22927,7 +23952,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -22954,7 +23981,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -23055,7 +24084,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -23080,7 +24111,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {},
@@ -23212,7 +24245,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -23237,7 +24272,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -23376,7 +24413,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -23401,7 +24440,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -23510,7 +24551,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -23535,7 +24578,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -23563,7 +24608,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -23671,7 +24718,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -23696,7 +24745,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 3": {
                     "instance": 3,
@@ -23723,7 +24774,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 4": {
                     "instance": 4,
@@ -23747,7 +24800,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 3,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -23858,7 +24913,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -23883,7 +24940,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 5": {
                     "instance": 5,
@@ -23910,7 +24969,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 9": {
                     "instance": 9,
@@ -23934,7 +24995,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 10": {
                     "instance": 10,
@@ -23958,7 +25021,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 11": {
                     "instance": 11,
@@ -23982,7 +25047,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 12": {
                     "instance": 12,
@@ -24006,7 +25073,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 13": {
                     "instance": 13,
@@ -24030,7 +25099,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 14": {
                     "instance": 14,
@@ -24054,7 +25125,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 15": {
                     "instance": 15,
@@ -24081,7 +25154,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 16": {
                     "instance": 16,
@@ -24108,7 +25183,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 17": {
                     "instance": 17,
@@ -24135,7 +25212,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 18": {
                     "instance": 18,
@@ -24162,7 +25241,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 19": {
                     "instance": 19,
@@ -24189,7 +25270,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 20": {
                     "instance": 20,
@@ -24216,7 +25299,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 21": {
                     "instance": 21,
@@ -24243,7 +25328,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 22": {
                     "instance": 22,
@@ -24270,7 +25357,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 23": {
                     "instance": 23,
@@ -24297,7 +25386,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 24": {
                     "instance": 24,
@@ -24324,7 +25415,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 25": {
                     "instance": 25,
@@ -24348,7 +25441,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": "disableActorDrawing"
+                    "maybeRemovedFromCode": "disableActorDrawing",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -24594,7 +25689,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -24616,7 +25713,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -24727,7 +25826,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -24749,7 +25850,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -24776,7 +25879,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -24800,7 +25905,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 5,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -24910,7 +26017,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -24932,7 +26041,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -25042,7 +26153,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -25064,7 +26177,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -25091,7 +26206,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -25201,7 +26318,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -25223,7 +26342,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -25250,7 +26371,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -25360,7 +26483,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -25385,7 +26510,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -25412,7 +26539,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 7": {
                     "instance": 7,
@@ -25436,7 +26565,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 0,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -25546,7 +26677,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -25568,7 +26701,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -25592,7 +26727,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 1,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -25711,7 +26848,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -25733,7 +26872,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -25760,7 +26901,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -25880,7 +27023,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -25905,7 +27050,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 6": {
                     "instance": 6,
@@ -25929,7 +27076,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 165,
+                    "besideFromCode": []
                 },
                 "Scenery 7": {
                     "instance": 7,
@@ -25953,7 +27102,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 108,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 8": {
                     "instance": 8,
@@ -25980,7 +27131,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -26100,7 +27253,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -26125,7 +27280,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -26152,7 +27309,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -26263,7 +27422,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -26288,7 +27449,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -26389,7 +27552,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -26414,7 +27579,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 6": {
                     "instance": 6,
@@ -26438,7 +27605,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 2,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -26539,7 +27708,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -26561,7 +27732,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -26662,7 +27835,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -26684,7 +27859,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -26711,7 +27888,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 4": {
                     "instance": 4,
@@ -26735,7 +27914,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 6,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -26845,7 +28026,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -26867,7 +28050,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -26968,7 +28153,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -26993,7 +28180,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -27095,7 +28284,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -27120,7 +28311,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -27244,7 +28437,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -27269,7 +28464,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 3": {
                     "instance": 3,
@@ -27296,7 +28493,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -27389,7 +28588,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -27414,7 +28615,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 3": {
                     "instance": 3,
@@ -27441,7 +28644,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -27534,7 +28739,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Backgrounds 2": {
                     "instance": 2,
@@ -27559,7 +28766,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -27586,7 +28795,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -27685,7 +28896,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -27710,7 +28923,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -27814,7 +29029,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -27839,7 +29056,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -27866,7 +29085,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -27893,7 +29114,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 5": {
                     "instance": 5,
@@ -27920,7 +29143,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 6": {
                     "instance": 6,
@@ -27944,7 +29169,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 7": {
                     "instance": 7,
@@ -27968,7 +29195,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 8": {
                     "instance": 8,
@@ -27992,7 +29221,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 9": {
                     "instance": 9,
@@ -28016,7 +29247,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 10": {
                     "instance": 10,
@@ -28040,7 +29273,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 11": {
                     "instance": 11,
@@ -28064,7 +29299,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 12": {
                     "instance": 12,
@@ -28091,7 +29328,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 13": {
                     "instance": 13,
@@ -28118,7 +29357,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 14": {
                     "instance": 14,
@@ -28145,7 +29386,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 15": {
                     "instance": 15,
@@ -28172,7 +29415,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 16": {
                     "instance": 16,
@@ -28199,7 +29444,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 17": {
                     "instance": 17,
@@ -28226,7 +29473,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 18": {
                     "instance": 18,
@@ -28253,7 +29502,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -28499,7 +29750,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -28521,7 +29774,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -28650,7 +29905,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -28672,7 +29929,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -28699,7 +29958,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -28809,7 +30070,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -28834,7 +30097,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -28861,7 +30126,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -28971,7 +30238,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -28996,7 +30265,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 6": {
                     "instance": 6,
@@ -29023,7 +30294,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -29124,7 +30397,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -29149,7 +30424,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 3": {
                     "instance": 3,
@@ -29173,7 +30450,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 4": {
                     "instance": 4,
@@ -29200,7 +30479,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -29319,7 +30600,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 5": {
                     "instance": 5,
@@ -29344,7 +30627,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -29445,7 +30730,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -29470,7 +30757,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery2 3": {
                     "instance": 3,
@@ -29494,7 +30783,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 230,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -29521,7 +30812,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -29640,7 +30933,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -29662,7 +30957,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery 3": {
                     "instance": 3,
@@ -29686,7 +30983,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": 170,
+                    "besideFromCode": []
                 },
                 "Scenery 4": {
                     "instance": 4,
@@ -29710,7 +31009,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": 126,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 5": {
                     "instance": 5,
@@ -29737,7 +31038,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 6": {
                     "instance": 6,
@@ -29764,7 +31067,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -29874,7 +31179,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -29896,7 +31203,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -29923,7 +31232,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 4": {
                     "instance": 4,
@@ -29950,7 +31261,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 5": {
                     "instance": 5,
@@ -29977,7 +31290,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -30087,7 +31402,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -30112,7 +31429,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -30139,7 +31458,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -30258,7 +31579,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -30283,7 +31606,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -30393,7 +31718,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -30418,7 +31745,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "NPCs 3": {
                     "instance": 3,
@@ -30445,7 +31774,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -30564,7 +31895,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -30586,7 +31919,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -30714,7 +32049,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -30736,7 +32073,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -30846,7 +32185,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -30871,7 +32212,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -30898,7 +32241,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -31017,7 +32362,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -31039,7 +32386,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -31063,7 +32412,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -31173,7 +32524,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -31195,7 +32548,38 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "Scenery3 3": {
+                    "instance": 3,
+                    "name": "Scenery3 3",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "JellyCube"
+                    ],
+                    "x": 724,
+                    "y": 658,
+                    "layer": 4,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [
+                        2.3,
+                        2.4
+                    ],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -31224,6 +32608,15 @@ export const initMapLayoutRepo = () => {
                     "y": 31,
                     "width": 44,
                     "height": 38,
+                    "corners": 4
+                },
+                "Region 11": {
+                    "id": 11,
+                    "name": "Region 11",
+                    "x": 608,
+                    "y": 536,
+                    "width": 280,
+                    "height": 193,
                     "corners": 4
                 }
             },
@@ -31305,7 +32698,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -31327,7 +32722,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -31437,7 +32834,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -31459,7 +32858,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -31569,7 +32970,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -31591,7 +32994,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 3": {
                     "instance": 3,
@@ -31615,7 +33020,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "Scenery3 4": {
                     "instance": 4,
@@ -31642,7 +33049,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -31743,7 +33152,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -31765,7 +33176,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -31875,7 +33288,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -31897,7 +33312,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -31998,7 +33415,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -32023,7 +33442,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
@@ -32115,7 +33536,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 },
                 "StaticBG 2": {
                     "instance": 2,
@@ -32137,7 +33560,9 @@ export const initMapLayoutRepo = () => {
                     "frameFromCode": undefined,
                     "orderFromCode": "back",
                     "removedFromCode": "",
-                    "maybeRemovedFromCode": ""
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {

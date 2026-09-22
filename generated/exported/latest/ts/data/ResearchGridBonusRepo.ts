@@ -1674,30 +1674,30 @@ export const initResearchGridBonusRepo = () => {
         }),
         new ResearchGridBonusBase(185, <ResearchGridBonusModel>{
             "square": 185,
-            "name": new GameText("Name"),
-            "x1": 1,
-            "x2": 1,
+            "name": new GameText("Cellular_Warfare"),
+            "x1": 4,
+            "x2": 5,
             "x3": 0,
             "x4": 0,
-            "bonus": new GameText("desc")
+            "bonus": new GameText("Multiplies_all_damage_dealt_by_your_cells_during_operations_by_}x_@_A_true_operator_must_consider_the_indirect_bloodcell_gain...")
         }),
         new ResearchGridBonusBase(186, <ResearchGridBonusModel>{
             "square": 186,
-            "name": new GameText("Name"),
-            "x1": 1,
-            "x2": 1,
+            "name": new GameText("Daily_Operating_Procedure"),
+            "x1": 4,
+            "x2": 2,
             "x3": 0,
             "x4": 0,
-            "bonus": new GameText("desc")
+            "bonus": new GameText("Gives_you_+|_more_operations_to_start_every_day_at_the_Jelly_Operator_game!")
         }),
         new ResearchGridBonusBase(187, <ResearchGridBonusModel>{
             "square": 187,
-            "name": new GameText("Name"),
-            "x1": 1,
-            "x2": 1,
+            "name": new GameText("Jelly_Operator_Linguistics"),
+            "x1": 4,
+            "x2": 10,
             "x3": 0,
             "x4": 0,
-            "bonus": new GameText("desc")
+            "bonus": new GameText("You_can_now_speak_to_the_Jelly_found_in_the_Jellofish_map_to_play_the_Jelly_Operator_game!_@_Also,_}x_more_Bloodcells_gained_from_operations!")
         }),
         new ResearchGridBonusBase(188, <ResearchGridBonusModel>{
             "square": 188,

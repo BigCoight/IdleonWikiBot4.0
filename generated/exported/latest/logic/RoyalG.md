@@ -99,20 +99,36 @@ save.RoyalG[2][floor(t)]
 
 ```python
 if save.RoyalG[2][46] < 3
-    and CustomLists.Research[43 = ArmoryUpgCost][floor(t)] == 46
+    and CustomLists.Research[43 = ArmoryUpgradeOrder][floor(t)] == 46
     or save.RoyalG[2][58] < 1
-    and CustomLists.Research[43 = ArmoryUpgCost][floor(t)] == 58
-    then if CustomLists.Research[43 = ArmoryUpgCost][floor(t)] == 46 then 2 else 3 else 25
+    and CustomLists.Research[43 = ArmoryUpgradeOrder][floor(t)] == 58
+    then if CustomLists.Research[43 = ArmoryUpgradeOrder][floor(t)] == 46 then 2 else 3 else 25
     * Summoning("AllMasterclassCostRedux", 0, 0) * pow(1.24, t) * (3 + 5 * t)
-    * CustomLists.ArmoryUpg[floor(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])][1]
+    * (
+        1
+        / (
+            1
+            + (
+                max(0, ceil((5 - CustomLists.Research[43 = ArmoryUpgradeOrder].indexOf(str(t)))
+                  / 5))
+                * JellyOperation("RoG_BonusQTY", 11, 0)
+                + max(0, ceil((10 - CustomLists.Research[43 = ArmoryUpgradeOrder].indexOf(str(t)))
+                  / 10))
+                * JellyOperation("RoG_BonusQTY", 26, 0)
+            ) / 100
+        )
+    )
+    * CustomLists.ArmoryUpg[floor(CustomLists.Research[43 = ArmoryUpgradeOrder][floor(t)])][1]
     * pow(
-        CustomLists.ArmoryUpg[floor(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])][2],
-        save.RoyalG[2][round(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])]
+        CustomLists.ArmoryUpg[floor(CustomLists.Research[43 = ArmoryUpgradeOrder][floor(t)])][2],
+        save.RoyalG[2][round(CustomLists.Research[43 = ArmoryUpgradeOrder][floor(t)])]
     )
 ```
 
-**Uses:** `Summoning`  
+**Uses:** `JellyOperation`, `Summoning`, `indexOf`  
 **Reads:** `CustomLists`, `RoyalG`  
+
+**Engine residue:** `index-search`
 
 ### ArmoryUpgTotal
 
@@ -133,7 +149,7 @@ cache.DNSM.rArmoryDN = 0
 for index in range(len(CustomLists.ArmoryUpg)):
     if RoyalG("ArmoryUpgTotal", 0, 0) >= CustomLists.ArmoryUpg[index][6]:
         cache.DNSM.rArmoryDN += 1
-return round(min(cache.DNSM.rArmoryDN, len(CustomLists.Research[43 = ArmoryUpgCost])))
+return round(min(cache.DNSM.rArmoryDN, len(CustomLists.Research[43 = ArmoryUpgradeOrder])))
 ```
 
 **Uses:** `RoyalG`  
@@ -163,9 +179,10 @@ return RoyalG("BarExpRate_Base", t, 1)
         + RoyalG("SupportEXP", 0, 0)
         * RoyalG("TotalSupports", i, 0) / 100
     )
+    * (1 + JellyOperation("RoG_BonusQTY", 1, 0) / 100)
 ```
 
-**Uses:** `RoyalG`  
+**Uses:** `JellyOperation`, `RoyalG`  
 **Reads:** `DNSM`, `RoyalMaps`  
 
 ### BarExpRate_Base
@@ -358,7 +375,7 @@ if i == 0 then 12 else if i == 1 then 2 else 1
 
 ```python
 if i == 4 then 100000 * pow(10, t) else if i == 2 then (50 + 50 * t)
-  * pow(1.6, t) else (10 + 5 * t)
+  * pow(1.8, t) else (10 + 5 * t)
   * pow(1.3, t)
 ```
 
@@ -453,10 +470,8 @@ else:
 ```python
 cache.DNSM.rArmoryPTS = 0
 if len(save.RoyalMaps[floor(t)]) > 3:
-    cache.DNSM.rArmoryPTS = 2 + (
-        RoyalG("ArmoryUpgBonus", round(9 + floor(t / 50)), 0)
-        + RoyalG("OutpostEXPrank", t, 0)
-    )
+    cache.DNSM.rArmoryPTS = 2 + JellyOperation("RoG_BonusQTY", "3 15 32 43 48 52 61 61".split(" ")[floor(min(7, round(floor(t / 50))))], 0)
+      + (RoyalG("ArmoryUpgBonus", round(9 + floor(t / 50)), 0) + RoyalG("OutpostEXPrank", t, 0))
     if RoyalG("ArmoryUpgBonus", 71, 0) >= 1:
         cache.DNSM.rArmoryPTS += floor(
             RoyalG("OutpostEXPrank", t, 0)
@@ -482,7 +497,7 @@ if len(save.RoyalMaps[floor(t)]) > 3:
 return cache.DNSM.rArmoryPTS
 ```
 
-**Uses:** `RoyalG`  
+**Uses:** `JellyOperation`, `RoyalG`, `split`  
 **Reads:** `DNSM`, `RoyalMaps`  
 
 ### OutpostPurifyBonus
@@ -666,11 +681,12 @@ if RoyalG("ArmoryUpgBonus", 37, 0) >= 1 then 0.001
             RoyalG("ArmoryUpgBonus", 38, 0)
             + Thingies("OrbletMarketBonus", 9, 0)
             + Companions(172 = Imperial Ogre)
+            + JellyOperation("RoG_BonusQTY", 40, 0)
         ) / 100
     ) else 0.001
 ```
 
-**Uses:** `Companions`, `RoyalG`, `Thingies`  
+**Uses:** `Companions`, `JellyOperation`, `RoyalG`, `Thingies`  
 
 ### ParchmentRecycle
 
@@ -686,14 +702,14 @@ min(0.75, RoyalG("ArmoryUpgBonus", 40, 0) / 100)
 
 ```python
 if i == 0:
-    return floor(max(0, RoyalG("OutpostEXPrank", t, 2)) / 4)
+    return ceil(max(0, RoyalG("OutpostEXPrank", t, 2)) / 4)
       + min(1, save.RoyalMaps[floor(t)][12])
 elif i == 1:
-    return floor(max(0, RoyalG("OutpostEXPrank", t, 2) - 1) / 4)
+    return ceil(max(0, RoyalG("OutpostEXPrank", t, 2) - 1) / 4)
 elif i == 2:
-    return floor(max(0, RoyalG("OutpostEXPrank", t, 2) - 2) / 4)
+    return ceil(max(0, RoyalG("OutpostEXPrank", t, 2) - 2) / 4)
 elif i == 3:
-    return floor(max(0, RoyalG("OutpostEXPrank", t, 2) - 3) / 4)
+    return ceil(max(0, RoyalG("OutpostEXPrank", t, 2) - 3) / 4)
 else:
     return 0
 ```
@@ -758,9 +774,11 @@ if RoyalG("ArmoryUpgBonus", 0, 0) >= 1 then 1 else 0
 ```python
 Talent(1, 229 = REGAL INTERVENTION) / 100
     * (1 + Thingies("OrbletMarketBonus", 5, 0) / 100)
+      + JellyOperation("RoG_BonusQTY", 56, 0)
+      / 1000
 ```
 
-**Uses:** `Talent`, `Thingies`  
+**Uses:** `JellyOperation`, `Talent`, `Thingies`  
 
 ### RI_mobs
 
@@ -772,10 +790,11 @@ floor(
         save.CurrentMap, 0
     )
     + SushiStuff("RoG_BonusQTY", 61, 0)
+    + JellyOperation("RoG_BonusQTY", 35, 0)
 )
 ```
 
-**Uses:** `RoyalG`, `SushiStuff`, `Talent`  
+**Uses:** `JellyOperation`, `RoyalG`, `SushiStuff`, `Talent`  
 **Reads:** `CurrentMap`  
 
 ### SavageCollection
@@ -1069,9 +1088,10 @@ max(1, getbonus2(1, 231, -1))
             + Spelunk("BigFishBonuses", 6, 0)
         ) / 100
     )
+    * (1 + JellyOperation("RoG_BonusQTY", 2, 0) / 100)
 ```
 
-**Uses:** `Spelunk`, `Thingies`, `getbonus2`  
+**Uses:** `JellyOperation`, `Spelunk`, `Thingies`, `getbonus2`  
 
 ### Yi_OutpostInfo
 

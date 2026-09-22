@@ -513,7 +513,10 @@ min(
         ArcaneType("ArcaneUpgBonus", 45, 0)
         + (
             ArcadeBonus(54 = +{% Prisma Bonuses)
-            + SushiStuff("RoG_BonusQTY", 23, 0)
+            + (
+                SushiStuff("RoG_BonusQTY", 23, 0)
+                + JellyOperation("RoG_BonusQTY", 36, 0)
+            )
             + Thingies("HaveW6Trophy", 0, 0)
             + GamingStatType("PaletteBonus", 28, 0)
             + 0.2 * Labb("TotalPurpleSigils", "0", 0, 0)
@@ -525,7 +528,7 @@ min(
 )
 ```
 
-**Uses:** `ArcadeBonus`, `ArcaneType`, `Companions`, `FarmingStuffs`, `GamingStatType`, `Labb`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `ArcaneType`, `Companions`, `FarmingStuffs`, `GamingStatType`, `JellyOperation`, `Labb`, `SushiStuff`, `Thingies`  
 
 ### PrismaBubDropChance
 
@@ -535,7 +538,7 @@ if ArcaneType("ArcaneUpgBonus", 3, 0) == 0 then 0 else 1
         1000
         * pow(
             1.27,
-            save.OptionsListAccount[395]
+            save.OptionsListAccount[395 = Prisma bubbles found]
             + save.PixelHelperActor[26].ActorEvents_713._GenINFO[43]
         )
     )

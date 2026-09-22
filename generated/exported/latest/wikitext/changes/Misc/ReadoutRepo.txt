@@ -1,0 +1,14 @@
+<div class="GenericFlex"><div class="GenericChild">
+==Changes==
+{{patchnote/head|changed=Readout}}
+{{patchnote/bold|ResGridSquares[5]|0}}
+{{patchnote/bold|Readings 1|1}}
+{{patchnote|Verdict|unsayable| |2}}
+{{patchnote|Value|the grid bonus's running total, which reads the square's level out of the save| |2}}
+{{patchnote|Source|ResearchStuff("Grid_Bonus", t) = CustomLists.ResGridSquares[t][2] * save.Research[0][t] * ..., with eight indices adjusted further -- 31, 67, 68, 94, 107, 112, 151, 168| |2}}
+{{patchnote|Covers|19| |2}}
+|}
+
+</div><div class="GenericChild">
+==New==
+</div></div>

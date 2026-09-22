@@ -32,7 +32,7 @@ export const initCompanionRepo = () => {
                 0.57,
                 0.85
             ],
-            "displayName": new GameText("King_Doot")
+            "displayName": "King Doot"
         }),
         new CompanionBase(1, <CompanionModel>{
             "id": "rift2",
@@ -59,7 +59,7 @@ export const initCompanionRepo = () => {
                 2,
                 3
             ],
-            "displayName": new GameText("Rift_Slug")
+            "displayName": "Rift Slug"
         }),
         new CompanionBase(2, <CompanionModel>{
             "id": "ram",
@@ -86,7 +86,7 @@ export const initCompanionRepo = () => {
                 5,
                 7.5
             ],
-            "displayName": new GameText("Dedotated_Ram")
+            "displayName": "Dedotated Ram"
         }),
         new CompanionBase(3, <CompanionModel>{
             "id": "Crystal3",
@@ -113,7 +113,7 @@ export const initCompanionRepo = () => {
                 5,
                 7.5
             ],
-            "displayName": new GameText("Crystal_Custard")
+            "displayName": "Crystal Custard"
         }),
         new CompanionBase(4, <CompanionModel>{
             "id": "sheep",
@@ -140,7 +140,7 @@ export const initCompanionRepo = () => {
                 22.22,
                 27.04
             ],
-            "displayName": new GameText("Sheepie")
+            "displayName": "Sheepie"
         }),
         new CompanionBase(5, <CompanionModel>{
             "id": "w5b1",
@@ -167,7 +167,7 @@ export const initCompanionRepo = () => {
                 22.22,
                 27.04
             ],
-            "displayName": new GameText("Molti")
+            "displayName": "Molti"
         }),
         new CompanionBase(6, <CompanionModel>{
             "id": "beanG",
@@ -194,7 +194,7 @@ export const initCompanionRepo = () => {
                 22.22,
                 27.04
             ],
-            "displayName": new GameText("Bored_Bean")
+            "displayName": "Bored Bean"
         }),
         new CompanionBase(7, <CompanionModel>{
             "id": "slimeG",
@@ -221,7 +221,7 @@ export const initCompanionRepo = () => {
                 5.19,
                 0
             ],
-            "displayName": new GameText("Slime")
+            "displayName": "Slime"
         }),
         new CompanionBase(8, <CompanionModel>{
             "id": "jarSand",
@@ -248,7 +248,7 @@ export const initCompanionRepo = () => {
                 5.19,
                 0
             ],
-            "displayName": new GameText("Sandy_Pot")
+            "displayName": "Sandy Pot"
         }),
         new CompanionBase(9, <CompanionModel>{
             "id": "bloque",
@@ -275,7 +275,7 @@ export const initCompanionRepo = () => {
                 5.19,
                 0
             ],
-            "displayName": new GameText("Bloque")
+            "displayName": "Bloque"
         }),
         new CompanionBase(10, <CompanionModel>{
             "id": "frogG",
@@ -302,7 +302,7 @@ export const initCompanionRepo = () => {
                 5.19,
                 0
             ],
-            "displayName": new GameText("Frog")
+            "displayName": "Frog"
         }),
         new CompanionBase(11, <CompanionModel>{
             "id": "slimeBz",
@@ -323,7 +323,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Glunko_Supreme")
+            "displayName": "Glunko Supreme"
         }),
         new CompanionBase(12, <CompanionModel>{
             "id": "caveC",
@@ -349,7 +349,7 @@ export const initCompanionRepo = () => {
                 1.4,
                 3
             ],
-            "displayName": new GameText("Ancient_Golem")
+            "displayName": "Ancient Golem"
         }),
         new CompanionBase(13, <CompanionModel>{
             "id": "w6d3",
@@ -375,7 +375,7 @@ export const initCompanionRepo = () => {
                 1.25,
                 2.25
             ],
-            "displayName": new GameText("Samurai_Guardian")
+            "displayName": "Samurai Guardian"
         }),
         new CompanionBase(14, <CompanionModel>{
             "id": "rift3",
@@ -401,7 +401,7 @@ export const initCompanionRepo = () => {
                 1.25,
                 2.25
             ],
-            "displayName": new GameText("Rift_Jocund")
+            "displayName": "Rift Jocund"
         }),
         new CompanionBase(15, <CompanionModel>{
             "id": "w6b4",
@@ -427,7 +427,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
-            "displayName": new GameText("Leek_Spirit")
+            "displayName": "Leek Spirit"
         }),
         new CompanionBase(16, <CompanionModel>{
             "id": "Crystal4",
@@ -453,7 +453,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
-            "displayName": new GameText("Crystal_Capybara")
+            "displayName": "Crystal Capybara"
         }),
         new CompanionBase(17, <CompanionModel>{
             "id": "w5b6",
@@ -479,7 +479,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
-            "displayName": new GameText("Biggole_Mole")
+            "displayName": "Biggole Mole"
         }),
         new CompanionBase(18, <CompanionModel>{
             "id": "frogBIG",
@@ -505,7 +505,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
-            "displayName": new GameText("Gigafrog")
+            "displayName": "Gigafrog"
         }),
         new CompanionBase(19, <CompanionModel>{
             "id": "potato",
@@ -531,7 +531,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
-            "displayName": new GameText("Mashed_Potato")
+            "displayName": "Mashed Potato"
         }),
         new CompanionBase(20, <CompanionModel>{
             "id": "w4b1",
@@ -557,7 +557,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
-            "displayName": new GameText("Flying_Worm")
+            "displayName": "Flying Worm"
         }),
         new CompanionBase(21, <CompanionModel>{
             "id": "frogP",
@@ -583,7 +583,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
-            "displayName": new GameText("Poisonic_Frog")
+            "displayName": "Poisonic Frog"
         }),
         new CompanionBase(22, <CompanionModel>{
             "id": "glass",
@@ -609,7 +609,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
-            "displayName": new GameText("Quenchie")
+            "displayName": "Quenchie"
         }),
         new CompanionBase(23, <CompanionModel>{
             "id": "mushG",
@@ -635,7 +635,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
-            "displayName": new GameText("Green_Mushroom")
+            "displayName": "Green Mushroom"
         }),
         new CompanionBase(24, <CompanionModel>{
             "id": "Pet10",
@@ -656,7 +656,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_c",
             "chances": [],
-            "displayName": new GameText("Cool_Bird")
+            "displayName": "Cool Bird"
         }),
         new CompanionBase(25, <CompanionModel>{
             "id": "Pet12",
@@ -677,7 +677,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_d",
             "chances": [],
-            "displayName": new GameText("Axolotl")
+            "displayName": "Axolotl"
         }),
         new CompanionBase(26, <CompanionModel>{
             "id": "Pet3",
@@ -698,7 +698,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_e",
             "chances": [],
-            "displayName": new GameText("Mallay")
+            "displayName": "Mallay"
         }),
         new CompanionBase(27, <CompanionModel>{
             "id": "reindeer",
@@ -719,7 +719,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_f",
             "chances": [],
-            "displayName": new GameText("Spirit_Reindeer")
+            "displayName": "Spirit Reindeer"
         }),
         new CompanionBase(28, <CompanionModel>{
             "id": "w7d1",
@@ -740,7 +740,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("RIP_Tide")
+            "displayName": "RIP Tide"
         }),
         new CompanionBase(29, <CompanionModel>{
             "id": "Pet0",
@@ -761,7 +761,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Squirrel")
+            "displayName": "Squirrel"
         }),
         new CompanionBase(30, <CompanionModel>{
             "id": "Pet1",
@@ -782,7 +782,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Mr_Pig")
+            "displayName": "Mr Pig"
         }),
         new CompanionBase(31, <CompanionModel>{
             "id": "Pet2",
@@ -803,7 +803,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Wild_Boar")
+            "displayName": "Wild Boar"
         }),
         new CompanionBase(32, <CompanionModel>{
             "id": "Pet4",
@@ -824,7 +824,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_i",
             "chances": [],
-            "displayName": new GameText("Whale")
+            "displayName": "Whale"
         }),
         new CompanionBase(33, <CompanionModel>{
             "id": "Pet5",
@@ -845,7 +845,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_k",
             "chances": [],
-            "displayName": new GameText("Chippy")
+            "displayName": "Chippy"
         }),
         new CompanionBase(34, <CompanionModel>{
             "id": "Pet6",
@@ -866,7 +866,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_m",
             "chances": [],
-            "displayName": new GameText("Bunny")
+            "displayName": "Bunny"
         }),
         new CompanionBase(35, <CompanionModel>{
             "id": "Pet8",
@@ -887,7 +887,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_o",
             "chances": [],
-            "displayName": new GameText("Panda")
+            "displayName": "Panda"
         }),
         new CompanionBase(36, <CompanionModel>{
             "id": "Pet11",
@@ -908,7 +908,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_n",
             "chances": [],
-            "displayName": new GameText("Hedgehog")
+            "displayName": "Hedgehog"
         }),
         new CompanionBase(37, <CompanionModel>{
             "id": "w7e1",
@@ -934,7 +934,7 @@ export const initCompanionRepo = () => {
                 1.4,
                 3
             ],
-            "displayName": new GameText("Whallamus")
+            "displayName": "Whallamus"
         }),
         new CompanionBase(38, <CompanionModel>{
             "id": "w7a5",
@@ -960,7 +960,7 @@ export const initCompanionRepo = () => {
                 1.25,
                 2.25
             ],
-            "displayName": new GameText("Balloonfish")
+            "displayName": "Balloonfish"
         }),
         new CompanionBase(39, <CompanionModel>{
             "id": "w7a8",
@@ -986,7 +986,7 @@ export const initCompanionRepo = () => {
                 1.25,
                 2.25
             ],
-            "displayName": new GameText("Pufferblob")
+            "displayName": "Pufferblob"
         }),
         new CompanionBase(40, <CompanionModel>{
             "id": "w7a4",
@@ -1012,7 +1012,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
-            "displayName": new GameText("Shellslug")
+            "displayName": "Shellslug"
         }),
         new CompanionBase(41, <CompanionModel>{
             "id": "Crystal6",
@@ -1038,7 +1038,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
-            "displayName": new GameText("Crystal_Cuttlefish")
+            "displayName": "Crystal Cuttlefish"
         }),
         new CompanionBase(42, <CompanionModel>{
             "id": "w7a3",
@@ -1064,7 +1064,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
-            "displayName": new GameText("Eamsy_Earl")
+            "displayName": "Eamsy Earl"
         }),
         new CompanionBase(43, <CompanionModel>{
             "id": "w7a7",
@@ -1090,7 +1090,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
-            "displayName": new GameText("Litterfish")
+            "displayName": "Litterfish"
         }),
         new CompanionBase(44, <CompanionModel>{
             "id": "w7a10",
@@ -1116,7 +1116,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
-            "displayName": new GameText("Spearfish")
+            "displayName": "Spearfish"
         }),
         new CompanionBase(45, <CompanionModel>{
             "id": "w7a1",
@@ -1142,7 +1142,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
-            "displayName": new GameText("Equinox_Broadbass")
+            "displayName": "Equinox Broadbass"
         }),
         new CompanionBase(46, <CompanionModel>{
             "id": "coconut",
@@ -1168,7 +1168,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
-            "displayName": new GameText("Mafioso")
+            "displayName": "Mafioso"
         }),
         new CompanionBase(47, <CompanionModel>{
             "id": "snakeG",
@@ -1194,7 +1194,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
-            "displayName": new GameText("Baby_Boa")
+            "displayName": "Baby Boa"
         }),
         new CompanionBase(48, <CompanionModel>{
             "id": "mushP",
@@ -1220,7 +1220,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
-            "displayName": new GameText("Purp_Mushroom")
+            "displayName": "Purp Mushroom"
         }),
         new CompanionBase(49, <CompanionModel>{
             "id": "bubba",
@@ -1241,7 +1241,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_l",
             "chances": [],
-            "displayName": new GameText("Bubba_the_Seal")
+            "displayName": "Bubba the Seal"
         }),
         new CompanionBase(50, <CompanionModel>{
             "id": "snakeR",
@@ -1262,7 +1262,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Santa_Snake")
+            "displayName": "Santa Snake"
         }),
         new CompanionBase(51, <CompanionModel>{
             "id": "w6c2b",
@@ -1283,7 +1283,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_p",
             "chances": [],
-            "displayName": new GameText("Santas_Little_Helper")
+            "displayName": "Santas Little Helper"
         }),
         new CompanionBase(52, <CompanionModel>{
             "id": "w7b5",
@@ -1304,7 +1304,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Jellofish")
+            "displayName": "Jellofish"
         }),
         new CompanionBase(53, <CompanionModel>{
             "id": "w7b1b",
@@ -1325,7 +1325,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Koi_Fish")
+            "displayName": "Koi Fish"
         }),
         new CompanionBase(54, <CompanionModel>{
             "id": "w7b6b",
@@ -1346,7 +1346,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Neonscale")
+            "displayName": "Neonscale"
         }),
         new CompanionBase(55, <CompanionModel>{
             "id": "w7b11",
@@ -1367,7 +1367,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Pirate_Deckhand")
+            "displayName": "Pirate Deckhand"
         }),
         new CompanionBase(56, <CompanionModel>{
             "id": "w7b10",
@@ -1388,7 +1388,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Magni_Pufferfin")
+            "displayName": "Magni Pufferfin"
         }),
         new CompanionBase(57, <CompanionModel>{
             "id": "w7b12",
@@ -1409,7 +1409,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Dreadnaught_Captain")
+            "displayName": "Dreadnaught Captain"
         }),
         new CompanionBase(58, <CompanionModel>{
             "id": "bubbab",
@@ -1430,7 +1430,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Bubba_Supreme")
+            "displayName": "Bubba Supreme"
         }),
         new CompanionBase(59, <CompanionModel>{
             "id": "acorn",
@@ -1451,7 +1451,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Nutto")
+            "displayName": "Nutto"
         }),
         new CompanionBase(60, <CompanionModel>{
             "id": "babaHour",
@@ -1472,7 +1472,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Biggie_Hours")
+            "displayName": "Biggie Hours"
         }),
         new CompanionBase(61, <CompanionModel>{
             "id": "babayaga",
@@ -1493,7 +1493,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Baba_Yaga")
+            "displayName": "Baba Yaga"
         }),
         new CompanionBase(62, <CompanionModel>{
             "id": "branch",
@@ -1514,7 +1514,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Walking_Stick")
+            "displayName": "Walking Stick"
         }),
         new CompanionBase(63, <CompanionModel>{
             "id": "carrotO",
@@ -1535,7 +1535,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Carrotman")
+            "displayName": "Carrotman"
         }),
         new CompanionBase(64, <CompanionModel>{
             "id": "caveA",
@@ -1556,7 +1556,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Demon_Hound")
+            "displayName": "Demon Hound"
         }),
         new CompanionBase(65, <CompanionModel>{
             "id": "caveB",
@@ -1577,7 +1577,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Gloomie_Mushroom")
+            "displayName": "Gloomie Mushroom"
         }),
         new CompanionBase(66, <CompanionModel>{
             "id": "crabcake",
@@ -1598,7 +1598,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Crabcake")
+            "displayName": "Crabcake"
         }),
         new CompanionBase(67, <CompanionModel>{
             "id": "crabcakeB",
@@ -1619,7 +1619,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Mr_Blueberry")
+            "displayName": "Mr Blueberry"
         }),
         new CompanionBase(68, <CompanionModel>{
             "id": "Crystal0",
@@ -1640,7 +1640,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Crystal_Carrot")
+            "displayName": "Crystal Carrot"
         }),
         new CompanionBase(69, <CompanionModel>{
             "id": "Crystal1",
@@ -1661,7 +1661,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Crystal_Crabal")
+            "displayName": "Crystal Crabal"
         }),
         new CompanionBase(70, <CompanionModel>{
             "id": "Crystal2",
@@ -1682,7 +1682,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Crystal_Cattle")
+            "displayName": "Crystal Cattle"
         }),
         new CompanionBase(71, <CompanionModel>{
             "id": "Crystal5",
@@ -1703,7 +1703,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Crystal_Candalight")
+            "displayName": "Crystal Candalight"
         }),
         new CompanionBase(72, <CompanionModel>{
             "id": "demonP",
@@ -1724,7 +1724,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Demon_Genie")
+            "displayName": "Demon Genie"
         }),
         new CompanionBase(73, <CompanionModel>{
             "id": "frogGG",
@@ -1745,7 +1745,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Eldritch_Croaker")
+            "displayName": "Eldritch Croaker"
         }),
         new CompanionBase(74, <CompanionModel>{
             "id": "frogR",
@@ -1766,7 +1766,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Lava_Slimer")
+            "displayName": "Lava Slimer"
         }),
         new CompanionBase(75, <CompanionModel>{
             "id": "frogY",
@@ -1787,7 +1787,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("King_Frog")
+            "displayName": "King Frog"
         }),
         new CompanionBase(76, <CompanionModel>{
             "id": "ghost",
@@ -1808,7 +1808,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Ghost")
+            "displayName": "Ghost"
         }),
         new CompanionBase(77, <CompanionModel>{
             "id": "goblinG",
@@ -1829,7 +1829,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Glublin")
+            "displayName": "Glublin"
         }),
         new CompanionBase(78, <CompanionModel>{
             "id": "mamoth",
@@ -1850,7 +1850,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Mamooth")
+            "displayName": "Mamooth"
         }),
         new CompanionBase(79, <CompanionModel>{
             "id": "mimicA",
@@ -1871,7 +1871,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Mimic")
+            "displayName": "Mimic"
         }),
         new CompanionBase(80, <CompanionModel>{
             "id": "moonman",
@@ -1892,7 +1892,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Moonmoon")
+            "displayName": "Moonmoon"
         }),
         new CompanionBase(81, <CompanionModel>{
             "id": "mushR",
@@ -1913,7 +1913,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Red_Mushroom")
+            "displayName": "Red Mushroom"
         }),
         new CompanionBase(82, <CompanionModel>{
             "id": "mushW",
@@ -1934,7 +1934,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Wood_Mushroom")
+            "displayName": "Wood Mushroom"
         }),
         new CompanionBase(83, <CompanionModel>{
             "id": "pincermin",
@@ -1955,7 +1955,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Pincermin")
+            "displayName": "Pincermin"
         }),
         new CompanionBase(84, <CompanionModel>{
             "id": "plank",
@@ -1976,7 +1976,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Wode_Board")
+            "displayName": "Wode Board"
         }),
         new CompanionBase(85, <CompanionModel>{
             "id": "potatoB",
@@ -1997,7 +1997,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Crescent_Spud")
+            "displayName": "Crescent Spud"
         }),
         new CompanionBase(86, <CompanionModel>{
             "id": "ratB",
@@ -2018,7 +2018,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Rat")
+            "displayName": "Rat"
         }),
         new CompanionBase(87, <CompanionModel>{
             "id": "rift1",
@@ -2039,7 +2039,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "ban_d",
             "chances": [],
-            "displayName": new GameText("Rift_Spooker")
+            "displayName": "Rift Spooker"
         }),
         new CompanionBase(88, <CompanionModel>{
             "id": "rift4",
@@ -2060,7 +2060,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Rift_Hivemind")
+            "displayName": "Rift Hivemind"
         }),
         new CompanionBase(89, <CompanionModel>{
             "id": "sheepB",
@@ -2081,7 +2081,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Floofie")
+            "displayName": "Floofie"
         }),
         new CompanionBase(90, <CompanionModel>{
             "id": "sandcastle",
@@ -2102,7 +2102,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Sand_Castle")
+            "displayName": "Sand Castle"
         }),
         new CompanionBase(91, <CompanionModel>{
             "id": "sandgiant",
@@ -2123,7 +2123,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Sand_Giant")
+            "displayName": "Sand Giant"
         }),
         new CompanionBase(92, <CompanionModel>{
             "id": "shovelR",
@@ -2144,7 +2144,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Dig_Doug")
+            "displayName": "Dig Doug"
         }),
         new CompanionBase(93, <CompanionModel>{
             "id": "shovel",
@@ -2186,7 +2186,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Xylobone")
+            "displayName": "Xylobone"
         }),
         new CompanionBase(95, <CompanionModel>{
             "id": "skele2",
@@ -2207,7 +2207,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Bloodbone")
+            "displayName": "Bloodbone"
         }),
         new CompanionBase(96, <CompanionModel>{
             "id": "slimeB",
@@ -2228,7 +2228,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Glunko_The_Massive")
+            "displayName": "Glunko The Massive"
         }),
         new CompanionBase(97, <CompanionModel>{
             "id": "slimmer",
@@ -2270,7 +2270,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Snelbie")
+            "displayName": "Snelbie"
         }),
         new CompanionBase(99, <CompanionModel>{
             "id": "snakeB",
@@ -2291,7 +2291,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Cryosnake")
+            "displayName": "Cryosnake"
         }),
         new CompanionBase(100, <CompanionModel>{
             "id": "snakeY",
@@ -2312,7 +2312,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Shell_Snake")
+            "displayName": "Shell Snake"
         }),
         new CompanionBase(101, <CompanionModel>{
             "id": "snowball",
@@ -2333,7 +2333,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Snowman")
+            "displayName": "Snowman"
         }),
         new CompanionBase(102, <CompanionModel>{
             "id": "speaker",
@@ -2354,7 +2354,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Bop_Box")
+            "displayName": "Bop Box"
         }),
         new CompanionBase(103, <CompanionModel>{
             "id": "steak",
@@ -2375,7 +2375,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Tyson")
+            "displayName": "Tyson"
         }),
         new CompanionBase(104, <CompanionModel>{
             "id": "steakR",
@@ -2396,7 +2396,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Beefie")
+            "displayName": "Beefie"
         }),
         new CompanionBase(105, <CompanionModel>{
             "id": "thermostat",
@@ -2417,7 +2417,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Thermister")
+            "displayName": "Thermister"
         }),
         new CompanionBase(106, <CompanionModel>{
             "id": "w4a2",
@@ -2438,7 +2438,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("TV")
+            "displayName": "TV"
         }),
         new CompanionBase(107, <CompanionModel>{
             "id": "w4a3",
@@ -2459,7 +2459,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Donut")
+            "displayName": "Donut"
         }),
         new CompanionBase(108, <CompanionModel>{
             "id": "w4b2",
@@ -2480,28 +2480,28 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Soda_Can")
+            "displayName": "Soda Can"
         }),
         new CompanionBase(109, <CompanionModel>{
             "id": "w4b3",
-            "desc": new GameText("Not_officially_in_the_game_and_may_never_be"),
-            "bonus": 1,
-            "x1": 0,
+            "desc": new GameText("10x_Farming_Sticker_find_chance"),
+            "bonus": 9,
+            "x1": -18,
             "x2": 0,
-            "x3": 0,
+            "x3": -15,
             "recycleCrystals": 1,
-            "tournamentPower": 100,
-            "upgradeCost": undefined,
-            "tournamentPowerPlus": undefined,
-            "desc2": undefined,
-            "bonus2": undefined,
+            "tournamentPower": 180,
+            "upgradeCost": 2500,
+            "tournamentPowerPlus": 270,
+            "desc2": new GameText("20x_Farming_Sticker_find_chance"),
+            "bonus2": 19,
             "order": 109,
-            "pool": undefined,
-            "group": "",
+            "pool": 3,
+            "group": "Exclusive Pets",
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Gelatinous_Cuboid")
+            "displayName": "Gelatinous Cuboid"
         }),
         new CompanionBase(110, <CompanionModel>{
             "id": "w4b4",
@@ -2522,7 +2522,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Choccie")
+            "displayName": "Choccie"
         }),
         new CompanionBase(111, <CompanionModel>{
             "id": "w4c1",
@@ -2543,7 +2543,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Clammie")
+            "displayName": "Clammie"
         }),
         new CompanionBase(112, <CompanionModel>{
             "id": "w4c2",
@@ -2564,7 +2564,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Octodar")
+            "displayName": "Octodar"
         }),
         new CompanionBase(113, <CompanionModel>{
             "id": "w4c3",
@@ -2585,7 +2585,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Flombeige")
+            "displayName": "Flombeige"
         }),
         new CompanionBase(114, <CompanionModel>{
             "id": "w4c4",
@@ -2606,7 +2606,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Stilted_Seeker")
+            "displayName": "Stilted Seeker"
         }),
         new CompanionBase(115, <CompanionModel>{
             "id": "w5a1",
@@ -2627,7 +2627,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Suggma")
+            "displayName": "Suggma"
         }),
         new CompanionBase(116, <CompanionModel>{
             "id": "w5a2",
@@ -2648,7 +2648,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Maccie")
+            "displayName": "Maccie"
         }),
         new CompanionBase(117, <CompanionModel>{
             "id": "w5a3",
@@ -2669,7 +2669,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Mister_Brightside")
+            "displayName": "Mister Brightside"
         }),
         new CompanionBase(118, <CompanionModel>{
             "id": "w5a4",
@@ -2690,7 +2690,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Cheese_Nub")
+            "displayName": "Cheese Nub"
         }),
         new CompanionBase(119, <CompanionModel>{
             "id": "w5a5",
@@ -2711,7 +2711,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Stiltmole")
+            "displayName": "Stiltmole"
         }),
         new CompanionBase(120, <CompanionModel>{
             "id": "w5b3",
@@ -2732,7 +2732,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Citringe")
+            "displayName": "Citringe"
         }),
         new CompanionBase(121, <CompanionModel>{
             "id": "w5b4",
@@ -2753,7 +2753,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Lampar")
+            "displayName": "Lampar"
         }),
         new CompanionBase(122, <CompanionModel>{
             "id": "w5b5",
@@ -2774,7 +2774,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Fire_Spirit")
+            "displayName": "Fire Spirit"
         }),
         new CompanionBase(123, <CompanionModel>{
             "id": "w5c1",
@@ -2795,7 +2795,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Crawler")
+            "displayName": "Crawler"
         }),
         new CompanionBase(124, <CompanionModel>{
             "id": "w5c2",
@@ -2816,7 +2816,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Tremor_Wurm")
+            "displayName": "Tremor Wurm"
         }),
         new CompanionBase(125, <CompanionModel>{
             "id": "w6a1",
@@ -2837,7 +2837,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Sprout_Spirit")
+            "displayName": "Sprout Spirit"
         }),
         new CompanionBase(126, <CompanionModel>{
             "id": "w6a2",
@@ -2858,7 +2858,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Ricecake")
+            "displayName": "Ricecake"
         }),
         new CompanionBase(127, <CompanionModel>{
             "id": "w6a3",
@@ -2879,7 +2879,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("River_Spirit")
+            "displayName": "River Spirit"
         }),
         new CompanionBase(128, <CompanionModel>{
             "id": "w6a4",
@@ -2900,7 +2900,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Baby_Troll")
+            "displayName": "Baby Troll"
         }),
         new CompanionBase(129, <CompanionModel>{
             "id": "w6a5",
@@ -2921,7 +2921,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Woodlin_Spirit")
+            "displayName": "Woodlin Spirit"
         }),
         new CompanionBase(130, <CompanionModel>{
             "id": "w6b1",
@@ -2942,7 +2942,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Bamboo_Spirit")
+            "displayName": "Bamboo Spirit"
         }),
         new CompanionBase(131, <CompanionModel>{
             "id": "w6b2",
@@ -2963,7 +2963,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Lantern_Spirit")
+            "displayName": "Lantern Spirit"
         }),
         new CompanionBase(132, <CompanionModel>{
             "id": "w6b3",
@@ -2984,7 +2984,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Mama_Troll")
+            "displayName": "Mama Troll"
         }),
         new CompanionBase(133, <CompanionModel>{
             "id": "w6c1",
@@ -3005,7 +3005,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Ceramic_Spirit")
+            "displayName": "Ceramic Spirit"
         }),
         new CompanionBase(134, <CompanionModel>{
             "id": "w6c2",
@@ -3026,7 +3026,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Skydoggie_Spirit")
+            "displayName": "Skydoggie Spirit"
         }),
         new CompanionBase(135, <CompanionModel>{
             "id": "w6d1",
@@ -3047,7 +3047,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "ban_c",
             "chances": [],
-            "displayName": new GameText("Royal_Egg")
+            "displayName": "Royal Egg"
         }),
         new CompanionBase(136, <CompanionModel>{
             "id": "w6d2",
@@ -3068,7 +3068,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Minichief_Spirit")
+            "displayName": "Minichief Spirit"
         }),
         new CompanionBase(137, <CompanionModel>{
             "id": "w7a2",
@@ -3089,7 +3089,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Doodlefish")
+            "displayName": "Doodlefish"
         }),
         new CompanionBase(138, <CompanionModel>{
             "id": "w7a6",
@@ -3110,7 +3110,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Noble_Clam")
+            "displayName": "Noble Clam"
         }),
         new CompanionBase(139, <CompanionModel>{
             "id": "w7a9",
@@ -3131,7 +3131,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Demonblub")
+            "displayName": "Demonblub"
         }),
         new CompanionBase(140, <CompanionModel>{
             "id": "w7a11",
@@ -3152,7 +3152,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Coralcave_Crab")
+            "displayName": "Coralcave Crab"
         }),
         new CompanionBase(141, <CompanionModel>{
             "id": "w7a12",
@@ -3173,7 +3173,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Coralcave_Guardian")
+            "displayName": "Coralcave Guardian"
         }),
         new CompanionBase(142, <CompanionModel>{
             "id": "w7b1",
@@ -3194,7 +3194,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Trench_Fish")
+            "displayName": "Trench Fish"
         }),
         new CompanionBase(143, <CompanionModel>{
             "id": "w7b2",
@@ -3215,7 +3215,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_s",
             "chances": [],
-            "displayName": new GameText("Boomy_Mine")
+            "displayName": "Boomy Mine"
         }),
         new CompanionBase(144, <CompanionModel>{
             "id": "w7b3",
@@ -3236,7 +3236,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Pirate_Underling")
+            "displayName": "Pirate Underling"
         }),
         new CompanionBase(145, <CompanionModel>{
             "id": "w7b4",
@@ -3257,7 +3257,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_v",
             "chances": [],
-            "displayName": new GameText("Eggroll")
+            "displayName": "Eggroll"
         }),
         new CompanionBase(146, <CompanionModel>{
             "id": "w7b6",
@@ -3278,7 +3278,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Kelpfish")
+            "displayName": "Kelpfish"
         }),
         new CompanionBase(147, <CompanionModel>{
             "id": "w7b7",
@@ -3299,7 +3299,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Mantaray")
+            "displayName": "Mantaray"
         }),
         new CompanionBase(148, <CompanionModel>{
             "id": "w7b8",
@@ -3320,7 +3320,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Glowfish")
+            "displayName": "Glowfish"
         }),
         new CompanionBase(149, <CompanionModel>{
             "id": "w7b9",
@@ -3341,7 +3341,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Ancientfish")
+            "displayName": "Ancientfish"
         }),
         new CompanionBase(150, <CompanionModel>{
             "id": "T1a",
@@ -3362,7 +3362,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Bronze_Champion_Ram")
+            "displayName": "Bronze Champion Ram"
         }),
         new CompanionBase(151, <CompanionModel>{
             "id": "T1b",
@@ -3383,7 +3383,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Silver_Champion_Ram")
+            "displayName": "Silver Champion Ram"
         }),
         new CompanionBase(152, <CompanionModel>{
             "id": "T1c",
@@ -3404,7 +3404,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Gold_Champion_Ram")
+            "displayName": "Gold Champion Ram"
         }),
         new CompanionBase(153, <CompanionModel>{
             "id": "rift5",
@@ -3425,7 +3425,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Rift_Stalker")
+            "displayName": "Rift Stalker"
         }),
         new CompanionBase(154, <CompanionModel>{
             "id": "w7b3b",
@@ -3446,7 +3446,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Glimbo")
+            "displayName": "Glimbo"
         }),
         new CompanionBase(155, <CompanionModel>{
             "id": "w4b4b",
@@ -3467,7 +3467,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_t",
             "chances": [],
-            "displayName": new GameText("Vanillie")
+            "displayName": "Vanillie"
         }),
         new CompanionBase(156, <CompanionModel>{
             "id": "slimeR",
@@ -3488,7 +3488,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Valenslime")
+            "displayName": "Valenslime"
         }),
         new CompanionBase(157, <CompanionModel>{
             "id": "Pet7",
@@ -3509,7 +3509,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Mechanical_Mouse")
+            "displayName": "Mechanical Mouse"
         }),
         new CompanionBase(158, <CompanionModel>{
             "id": "slugG",
@@ -3530,7 +3530,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Lucky_Slug")
+            "displayName": "Lucky Slug"
         }),
         new CompanionBase(159, <CompanionModel>{
             "id": "PotG",
@@ -3551,7 +3551,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_u",
             "chances": [],
-            "displayName": new GameText("Potluck")
+            "displayName": "Potluck"
         }),
         new CompanionBase(160, <CompanionModel>{
             "id": "slimeB",
@@ -3572,7 +3572,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Glunko_The_Massive")
+            "displayName": "Glunko The Massive"
         }),
         new CompanionBase(161, <CompanionModel>{
             "id": "poppy",
@@ -3593,7 +3593,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Poppy")
+            "displayName": "Poppy"
         }),
         new CompanionBase(162, <CompanionModel>{
             "id": "w6b2b",
@@ -3614,7 +3614,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "ban_a",
             "chances": [],
-            "displayName": new GameText("Wickerlight_Spirit")
+            "displayName": "Wickerlight Spirit"
         }),
         new CompanionBase(163, <CompanionModel>{
             "id": "w5b5b",
@@ -3635,7 +3635,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "ban_b",
             "chances": [],
-            "displayName": new GameText("Smoke_Devil")
+            "displayName": "Smoke Devil"
         }),
         new CompanionBase(164, <CompanionModel>{
             "id": "T2a",
@@ -3656,7 +3656,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Bronze_Champion_Troll")
+            "displayName": "Bronze Champion Troll"
         }),
         new CompanionBase(165, <CompanionModel>{
             "id": "T2b",
@@ -3677,7 +3677,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Silver_Champion_Troll")
+            "displayName": "Silver Champion Troll"
         }),
         new CompanionBase(166, <CompanionModel>{
             "id": "T2c",
@@ -3698,7 +3698,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Gold_Champion_Troll")
+            "displayName": "Gold Champion Troll"
         }),
         new CompanionBase(167, <CompanionModel>{
             "id": "fm_frog",
@@ -3719,7 +3719,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Abacus_Frog")
+            "displayName": "Abacus Frog"
         }),
         new CompanionBase(168, <CompanionModel>{
             "id": "caveD",
@@ -3740,7 +3740,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Crystal_Glunko")
+            "displayName": "Crystal Glunko"
         }),
         new CompanionBase(169, <CompanionModel>{
             "id": "fm_goose",
@@ -3761,7 +3761,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Bin_Goosey")
+            "displayName": "Bin Goosey"
         }),
         new CompanionBase(170, <CompanionModel>{
             "id": "r0a",
@@ -3782,7 +3782,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Magician_Grub")
+            "displayName": "Magician Grub"
         }),
         new CompanionBase(171, <CompanionModel>{
             "id": "r0b",
@@ -3803,7 +3803,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Armadillo")
+            "displayName": "Armadillo"
         }),
         new CompanionBase(172, <CompanionModel>{
             "id": "r0c",
@@ -3824,7 +3824,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Imperial_Ogre")
+            "displayName": "Imperial Ogre"
         }),
         new CompanionBase(173, <CompanionModel>{
             "id": "r0d",
@@ -3845,7 +3845,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Pipsqueak")
+            "displayName": "Pipsqueak"
         }),
         new CompanionBase(174, <CompanionModel>{
             "id": "fm_rat",
@@ -3866,7 +3866,70 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
-            "displayName": new GameText("Verminous")
+            "displayName": "Verminous"
+        }),
+        new CompanionBase(175, <CompanionModel>{
+            "id": "T3a",
+            "desc": new GameText("Congratulations_on_winning_the_Tournament!"),
+            "bonus": 1,
+            "x1": -9,
+            "x2": 0,
+            "x3": -17,
+            "recycleCrystals": 1,
+            "tournamentPower": 10,
+            "upgradeCost": undefined,
+            "tournamentPowerPlus": undefined,
+            "desc2": undefined,
+            "bonus2": undefined,
+            "order": 175,
+            "pool": 4,
+            "group": "Spectacular Pets",
+            "band": undefined,
+            "bundle": "",
+            "chances": [],
+            "displayName": "Bronze Champion Earl"
+        }),
+        new CompanionBase(176, <CompanionModel>{
+            "id": "T3b",
+            "desc": new GameText("Congratulations_on_winning_the_Tournament!"),
+            "bonus": 1,
+            "x1": -9,
+            "x2": 0,
+            "x3": -17,
+            "recycleCrystals": 1,
+            "tournamentPower": 10,
+            "upgradeCost": undefined,
+            "tournamentPowerPlus": undefined,
+            "desc2": undefined,
+            "bonus2": undefined,
+            "order": 176,
+            "pool": 4,
+            "group": "Spectacular Pets",
+            "band": undefined,
+            "bundle": "",
+            "chances": [],
+            "displayName": "Silver Champion Earl"
+        }),
+        new CompanionBase(177, <CompanionModel>{
+            "id": "T3c",
+            "desc": new GameText("Congratulations_on_winning_the_Tournament!"),
+            "bonus": 1,
+            "x1": -9,
+            "x2": 0,
+            "x3": -17,
+            "recycleCrystals": 1,
+            "tournamentPower": 10,
+            "upgradeCost": undefined,
+            "tournamentPowerPlus": undefined,
+            "desc2": undefined,
+            "bonus2": undefined,
+            "order": 177,
+            "pool": 4,
+            "group": "Spectacular Pets",
+            "band": undefined,
+            "bundle": "",
+            "chances": [],
+            "displayName": "Gold Champion Earl"
         })    
 ]
 }

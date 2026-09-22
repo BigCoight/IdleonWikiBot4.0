@@ -1,7 +1,6 @@
 import { DropKindEnum } from '../enum/dropKindEnum';
 import { DropModel } from '../model/dropModel';
 import { EnemyTableModel } from '../model/enemyTableModel';
-import { GameText } from '../model/gameText';
 
 export class EnemyTableBase { constructor(public index: number, public data: EnemyTableModel) { } }
 
@@ -34,7 +33,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Poisonic_Frog")
+            "displayName": "Poisonic Frog"
         }),
         new EnemyTableBase(1, <EnemyTableModel>{
             "monster": "frogNest",
@@ -47,7 +46,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Frog_Nest")
+            "displayName": "Frog Nest"
         }),
         new EnemyTableBase(2, <EnemyTableModel>{
             "monster": "frogD",
@@ -74,7 +73,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Globohopper")
+            "displayName": "Globohopper"
         }),
         new EnemyTableBase(3, <EnemyTableModel>{
             "monster": "frogY",
@@ -101,7 +100,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("King_Frog")
+            "displayName": "King Frog"
         }),
         new EnemyTableBase(4, <EnemyTableModel>{
             "monster": "frogR",
@@ -128,7 +127,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Lava_Slimer")
+            "displayName": "Lava Slimer"
         }),
         new EnemyTableBase(5, <EnemyTableModel>{
             "monster": "frogW",
@@ -155,7 +154,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chromatium_Frog")
+            "displayName": "Chromatium Frog"
         }),
         new EnemyTableBase(6, <EnemyTableModel>{
             "monster": "frogGG",
@@ -182,7 +181,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Eldritch_Croaker")
+            "displayName": "Eldritch Croaker"
         }),
         new EnemyTableBase(7, <EnemyTableModel>{
             "monster": "frogGR",
@@ -209,7 +208,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Grandfrogger")
+            "displayName": "Grandfrogger"
         }),
         new EnemyTableBase(8, <EnemyTableModel>{
             "monster": "frogGR2",
@@ -236,7 +235,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Rotting_Grandfrogger")
+            "displayName": "Rotting Grandfrogger"
         }),
         new EnemyTableBase(9, <EnemyTableModel>{
             "monster": "frogGR3",
@@ -263,7 +262,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Forlorn_Grandfrogger")
+            "displayName": "Forlorn Grandfrogger"
         }),
         new EnemyTableBase(10, <EnemyTableModel>{
             "monster": "frogGR4",
@@ -290,7 +289,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Vengeful_Grandfrogger")
+            "displayName": "Vengeful Grandfrogger"
         }),
         new EnemyTableBase(11, <EnemyTableModel>{
             "monster": "frogFiller1",
@@ -342,7 +341,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fallen_Meteor")
+            "displayName": "Fallen Meteor"
         }),
         new EnemyTableBase(15, <EnemyTableModel>{
             "monster": "rocky",
@@ -369,7 +368,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Grumblo")
+            "displayName": "Grumblo"
         }),
         new EnemyTableBase(16, <EnemyTableModel>{
             "monster": "cactus",
@@ -396,7 +395,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Cactopunk")
+            "displayName": "Cactopunk"
         }),
         new EnemyTableBase(17, <EnemyTableModel>{
             "monster": "target",
@@ -423,7 +422,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Target")
+            "displayName": "Target"
         }),
         new EnemyTableBase(18, <EnemyTableModel>{
             "monster": "totem",
@@ -450,7 +449,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Lazlo")
+            "displayName": "Lazlo"
         }),
         new EnemyTableBase(19, <EnemyTableModel>{
             "monster": "steakR",
@@ -477,7 +476,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Beefie")
+            "displayName": "Beefie"
         }),
         new EnemyTableBase(20, <EnemyTableModel>{
             "monster": "potatoB",
@@ -504,7 +503,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crescent_Spud")
+            "displayName": "Crescent Spud"
         }),
         new EnemyTableBase(21, <EnemyTableModel>{
             "monster": "snakeZ",
@@ -531,7 +530,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Snakenhotep")
+            "displayName": "Snakenhotep"
         }),
         new EnemyTableBase(22, <EnemyTableModel>{
             "monster": "snakeZ2",
@@ -558,7 +557,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Enraged_Snakenhotep")
+            "displayName": "Enraged Snakenhotep"
         }),
         new EnemyTableBase(23, <EnemyTableModel>{
             "monster": "snakeZ3",
@@ -585,7 +584,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Inevitable_Snakenhotep")
+            "displayName": "Inevitable Snakenhotep"
         }),
         new EnemyTableBase(24, <EnemyTableModel>{
             "monster": "iceknight",
@@ -612,7 +611,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ice_Guard")
+            "displayName": "Ice Guard"
         }),
         new EnemyTableBase(25, <EnemyTableModel>{
             "monster": "iceBossZ",
@@ -646,7 +645,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Glaciaxus")
+            "displayName": "Glaciaxus"
         }),
         new EnemyTableBase(26, <EnemyTableModel>{
             "monster": "iceBossZ2",
@@ -680,7 +679,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Golden_Glaciaxus")
+            "displayName": "Golden Glaciaxus"
         }),
         new EnemyTableBase(27, <EnemyTableModel>{
             "monster": "iceBossZ3",
@@ -714,7 +713,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Caustic_Glaciaxus")
+            "displayName": "Caustic Glaciaxus"
         }),
         new EnemyTableBase(28, <EnemyTableModel>{
             "monster": "frogFiller3de",
@@ -835,7 +834,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fire_Forge")
+            "displayName": "Fire Forge"
         }),
         new EnemyTableBase(33, <EnemyTableModel>{
             "monster": "ForgeB",
@@ -876,7 +875,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Cinder_Forge")
+            "displayName": "Cinder Forge"
         }),
         new EnemyTableBase(34, <EnemyTableModel>{
             "monster": "Bandit_Bob",
@@ -931,7 +930,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bandit_Bob")
+            "displayName": "Bandit Bob"
         }),
         new EnemyTableBase(35, <EnemyTableModel>{
             "monster": "fm_rat",
@@ -958,7 +957,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Verminous")
+            "displayName": "Verminous"
         }),
         new EnemyTableBase(36, <EnemyTableModel>{
             "monster": "mushPtutorial",
@@ -971,7 +970,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Error")
+            "displayName": "Error"
         }),
         new EnemyTableBase(37, <EnemyTableModel>{
             "monster": "demonPtutorial",
@@ -984,7 +983,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Error")
+            "displayName": "Error"
         }),
         new EnemyTableBase(38, <EnemyTableModel>{
             "monster": "behemoth",
@@ -997,7 +996,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Error")
+            "displayName": "Error"
         }),
         new EnemyTableBase(39, <EnemyTableModel>{
             "monster": "AlienTreetutorial",
@@ -1010,7 +1009,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Error")
+            "displayName": "Error"
         }),
         new EnemyTableBase(40, <EnemyTableModel>{
             "monster": "Starlight",
@@ -1023,7 +1022,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Error")
+            "displayName": "Error"
         }),
         new EnemyTableBase(41, <EnemyTableModel>{
             "monster": "Crystal0",
@@ -1099,7 +1098,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crystal_Carrot")
+            "displayName": "Crystal Carrot"
         }),
         new EnemyTableBase(42, <EnemyTableModel>{
             "monster": "Crystal1",
@@ -1175,7 +1174,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crystal_Crabal")
+            "displayName": "Crystal Crabal"
         }),
         new EnemyTableBase(43, <EnemyTableModel>{
             "monster": "Crystal2",
@@ -1251,7 +1250,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crystal_Cattle")
+            "displayName": "Crystal Cattle"
         }),
         new EnemyTableBase(44, <EnemyTableModel>{
             "monster": "Crystal3",
@@ -1313,7 +1312,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crystal_Custard")
+            "displayName": "Crystal Custard"
         }),
         new EnemyTableBase(45, <EnemyTableModel>{
             "monster": "Crystal4",
@@ -1368,7 +1367,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crystal_Capybara")
+            "displayName": "Crystal Capybara"
         }),
         new EnemyTableBase(46, <EnemyTableModel>{
             "monster": "Crystal5",
@@ -1430,7 +1429,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crystal_Candalight")
+            "displayName": "Crystal Candalight"
         }),
         new EnemyTableBase(47, <EnemyTableModel>{
             "monster": "Crystal6",
@@ -1464,7 +1463,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crystal_Cuttlefish")
+            "displayName": "Crystal Cuttlefish"
         }),
         new EnemyTableBase(48, <EnemyTableModel>{
             "monster": "mushG",
@@ -1526,7 +1525,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Green_Mushroom")
+            "displayName": "Green Mushroom"
         }),
         new EnemyTableBase(49, <EnemyTableModel>{
             "monster": "mushR",
@@ -1560,7 +1559,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Red_Mushroom")
+            "displayName": "Red Mushroom"
         }),
         new EnemyTableBase(50, <EnemyTableModel>{
             "monster": "mushW",
@@ -1608,7 +1607,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Wood_Mushroom")
+            "displayName": "Wood Mushroom"
         }),
         new EnemyTableBase(51, <EnemyTableModel>{
             "monster": "frogG",
@@ -1684,7 +1683,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Frog")
+            "displayName": "Frog"
         }),
         new EnemyTableBase(52, <EnemyTableModel>{
             "monster": "beanG",
@@ -1739,7 +1738,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bored_Bean")
+            "displayName": "Bored Bean"
         }),
         new EnemyTableBase(53, <EnemyTableModel>{
             "monster": "slimeG",
@@ -1801,7 +1800,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Slime")
+            "displayName": "Slime"
         }),
         new EnemyTableBase(54, <EnemyTableModel>{
             "monster": "snakeG",
@@ -1877,7 +1876,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Baby_Boa")
+            "displayName": "Baby Boa"
         }),
         new EnemyTableBase(55, <EnemyTableModel>{
             "monster": "carrotO",
@@ -1918,7 +1917,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Carrotman")
+            "displayName": "Carrotman"
         }),
         new EnemyTableBase(56, <EnemyTableModel>{
             "monster": "goblinG",
@@ -1966,7 +1965,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Glublin")
+            "displayName": "Glublin"
         }),
         new EnemyTableBase(57, <EnemyTableModel>{
             "monster": "plank",
@@ -2028,7 +2027,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Wode_Board")
+            "displayName": "Wode Board"
         }),
         new EnemyTableBase(58, <EnemyTableModel>{
             "monster": "frogBIG",
@@ -2097,7 +2096,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Gigafrog")
+            "displayName": "Gigafrog"
         }),
         new EnemyTableBase(59, <EnemyTableModel>{
             "monster": "branch",
@@ -2145,7 +2144,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Walking_Stick")
+            "displayName": "Walking Stick"
         }),
         new EnemyTableBase(60, <EnemyTableModel>{
             "monster": "acorn",
@@ -2179,7 +2178,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Nutto")
+            "displayName": "Nutto"
         }),
         new EnemyTableBase(61, <EnemyTableModel>{
             "monster": "poopSmall",
@@ -2248,7 +2247,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Poop")
+            "displayName": "Poop"
         }),
         new EnemyTableBase(62, <EnemyTableModel>{
             "monster": "ratB",
@@ -2303,7 +2302,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Rat")
+            "displayName": "Rat"
         }),
         new EnemyTableBase(63, <EnemyTableModel>{
             "monster": "poopD",
@@ -2330,7 +2329,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Boop")
+            "displayName": "Boop"
         }),
         new EnemyTableBase(64, <EnemyTableModel>{
             "monster": "babayaga",
@@ -2392,7 +2391,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Baba_Yaga")
+            "displayName": "Baba Yaga"
         }),
         new EnemyTableBase(65, <EnemyTableModel>{
             "monster": "poopBig",
@@ -2461,7 +2460,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dr_Defecaus")
+            "displayName": "Dr Defecaus"
         }),
         new EnemyTableBase(66, <EnemyTableModel>{
             "monster": "slimeB",
@@ -2509,7 +2508,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Glunko_The_Massive")
+            "displayName": "Glunko The Massive"
         }),
         new EnemyTableBase(67, <EnemyTableModel>{
             "monster": "wolfA",
@@ -2585,7 +2584,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Amarok")
+            "displayName": "Amarok"
         }),
         new EnemyTableBase(68, <EnemyTableModel>{
             "monster": "GrasslandsBoss",
@@ -2737,7 +2736,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chaotic_Amarok")
+            "displayName": "Chaotic Amarok"
         }),
         new EnemyTableBase(70, <EnemyTableModel>{
             "monster": "wolfC",
@@ -2820,7 +2819,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Radiant_Amarok")
+            "displayName": "Radiant Amarok"
         }),
         new EnemyTableBase(71, <EnemyTableModel>{
             "monster": "BossPart",
@@ -2833,7 +2832,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Error")
+            "displayName": "Error"
         }),
         new EnemyTableBase(72, <EnemyTableModel>{
             "monster": "rockG",
@@ -2846,7 +2845,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Healing_Rune")
+            "displayName": "Healing Rune"
         }),
         new EnemyTableBase(73, <EnemyTableModel>{
             "monster": "rockB",
@@ -2859,7 +2858,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Shielding_Rune")
+            "displayName": "Shielding Rune"
         }),
         new EnemyTableBase(74, <EnemyTableModel>{
             "monster": "rockS",
@@ -2872,7 +2871,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Skeleton_Rune")
+            "displayName": "Skeleton Rune"
         }),
         new EnemyTableBase(75, <EnemyTableModel>{
             "monster": "Iceball",
@@ -2885,7 +2884,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ice_Ball")
+            "displayName": "Ice Ball"
         }),
         new EnemyTableBase(76, <EnemyTableModel>{
             "monster": "jarSand",
@@ -2933,7 +2932,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sandy_Pot")
+            "displayName": "Sandy Pot"
         }),
         new EnemyTableBase(77, <EnemyTableModel>{
             "monster": "mimicA",
@@ -2988,7 +2987,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mimic")
+            "displayName": "Mimic"
         }),
         new EnemyTableBase(78, <EnemyTableModel>{
             "monster": "crabcake",
@@ -3036,7 +3035,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crabcake")
+            "displayName": "Crabcake"
         }),
         new EnemyTableBase(79, <EnemyTableModel>{
             "monster": "shovelR",
@@ -3063,7 +3062,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dig_Doug")
+            "displayName": "Dig Doug"
         }),
         new EnemyTableBase(80, <EnemyTableModel>{
             "monster": "coconut",
@@ -3111,7 +3110,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mafioso")
+            "displayName": "Mafioso"
         }),
         new EnemyTableBase(81, <EnemyTableModel>{
             "monster": "sandcastle",
@@ -3159,7 +3158,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sand_Castle")
+            "displayName": "Sand Castle"
         }),
         new EnemyTableBase(82, <EnemyTableModel>{
             "monster": "pincermin",
@@ -3200,7 +3199,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Pincermin")
+            "displayName": "Pincermin"
         }),
         new EnemyTableBase(83, <EnemyTableModel>{
             "monster": "potato",
@@ -3234,7 +3233,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mashed_Potato")
+            "displayName": "Mashed Potato"
         }),
         new EnemyTableBase(84, <EnemyTableModel>{
             "monster": "steak",
@@ -3275,7 +3274,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Tyson")
+            "displayName": "Tyson"
         }),
         new EnemyTableBase(85, <EnemyTableModel>{
             "monster": "moonman",
@@ -3330,7 +3329,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Moonmoon")
+            "displayName": "Moonmoon"
         }),
         new EnemyTableBase(86, <EnemyTableModel>{
             "monster": "sandgiant",
@@ -3371,7 +3370,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sand_Giant")
+            "displayName": "Sand Giant"
         }),
         new EnemyTableBase(87, <EnemyTableModel>{
             "monster": "snailZ",
@@ -3412,7 +3411,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Snelbie")
+            "displayName": "Snelbie"
         }),
         new EnemyTableBase(88, <EnemyTableModel>{
             "monster": "babaHour",
@@ -3481,7 +3480,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Biggie_Hours")
+            "displayName": "Biggie Hours"
         }),
         new EnemyTableBase(89, <EnemyTableModel>{
             "monster": "babaMummy",
@@ -3557,7 +3556,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("King_Doot")
+            "displayName": "King Doot"
         }),
         new EnemyTableBase(90, <EnemyTableModel>{
             "monster": "Boss2A",
@@ -3640,7 +3639,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Efaunt")
+            "displayName": "Efaunt"
         }),
         new EnemyTableBase(91, <EnemyTableModel>{
             "monster": "Boss2B",
@@ -3716,7 +3715,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chaotic_Efaunt")
+            "displayName": "Chaotic Efaunt"
         }),
         new EnemyTableBase(92, <EnemyTableModel>{
             "monster": "Boss2C",
@@ -3792,7 +3791,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Gilded_Efaunt")
+            "displayName": "Gilded Efaunt"
         }),
         new EnemyTableBase(93, <EnemyTableModel>{
             "monster": "EfauntArm",
@@ -3812,7 +3811,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Error")
+            "displayName": "Error"
         }),
         new EnemyTableBase(94, <EnemyTableModel>{
             "monster": "sheep",
@@ -3860,7 +3859,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sheepie")
+            "displayName": "Sheepie"
         }),
         new EnemyTableBase(95, <EnemyTableModel>{
             "monster": "flake",
@@ -3908,7 +3907,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Frost_Flake")
+            "displayName": "Frost Flake"
         }),
         new EnemyTableBase(96, <EnemyTableModel>{
             "monster": "stache",
@@ -3956,7 +3955,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sir_Stache")
+            "displayName": "Sir Stache"
         }),
         new EnemyTableBase(97, <EnemyTableModel>{
             "monster": "ram",
@@ -4004,7 +4003,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dedotated_Ram")
+            "displayName": "Dedotated Ram"
         }),
         new EnemyTableBase(98, <EnemyTableModel>{
             "monster": "bloque",
@@ -4052,7 +4051,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bloque")
+            "displayName": "Bloque"
         }),
         new EnemyTableBase(99, <EnemyTableModel>{
             "monster": "mamoth",
@@ -4107,7 +4106,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mamooth")
+            "displayName": "Mamooth"
         }),
         new EnemyTableBase(100, <EnemyTableModel>{
             "monster": "snowball",
@@ -4162,7 +4161,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Snowman")
+            "displayName": "Snowman"
         }),
         new EnemyTableBase(101, <EnemyTableModel>{
             "monster": "penguin",
@@ -4203,7 +4202,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Penguin")
+            "displayName": "Penguin"
         }),
         new EnemyTableBase(102, <EnemyTableModel>{
             "monster": "thermostat",
@@ -4258,7 +4257,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Thermister")
+            "displayName": "Thermister"
         }),
         new EnemyTableBase(103, <EnemyTableModel>{
             "monster": "glass",
@@ -4299,7 +4298,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Quenchie")
+            "displayName": "Quenchie"
         }),
         new EnemyTableBase(104, <EnemyTableModel>{
             "monster": "snakeB",
@@ -4340,7 +4339,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Cryosnake")
+            "displayName": "Cryosnake"
         }),
         new EnemyTableBase(105, <EnemyTableModel>{
             "monster": "speaker",
@@ -4381,7 +4380,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bop_Box")
+            "displayName": "Bop Box"
         }),
         new EnemyTableBase(106, <EnemyTableModel>{
             "monster": "eye",
@@ -4422,7 +4421,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Neyeptune")
+            "displayName": "Neyeptune"
         }),
         new EnemyTableBase(107, <EnemyTableModel>{
             "monster": "skele",
@@ -4449,7 +4448,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Xylobone")
+            "displayName": "Xylobone"
         }),
         new EnemyTableBase(108, <EnemyTableModel>{
             "monster": "skele2",
@@ -4490,7 +4489,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bloodbone")
+            "displayName": "Bloodbone"
         }),
         new EnemyTableBase(109, <EnemyTableModel>{
             "monster": "Boss3A",
@@ -4552,7 +4551,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chizoar")
+            "displayName": "Chizoar"
         }),
         new EnemyTableBase(110, <EnemyTableModel>{
             "monster": "Boss3B",
@@ -4614,7 +4613,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chaotic_Chizoar")
+            "displayName": "Chaotic Chizoar"
         }),
         new EnemyTableBase(111, <EnemyTableModel>{
             "monster": "Boss3C",
@@ -4683,7 +4682,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Blighted_Chizoar")
+            "displayName": "Blighted Chizoar"
         }),
         new EnemyTableBase(112, <EnemyTableModel>{
             "monster": "mini3a",
@@ -4752,7 +4751,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dilapidated_Slush")
+            "displayName": "Dilapidated Slush"
         }),
         new EnemyTableBase(113, <EnemyTableModel>{
             "monster": "Boss4A",
@@ -4807,7 +4806,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Massive_Troll")
+            "displayName": "Massive Troll"
         }),
         new EnemyTableBase(114, <EnemyTableModel>{
             "monster": "Boss4B",
@@ -4862,7 +4861,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chaotic_Troll")
+            "displayName": "Chaotic Troll"
         }),
         new EnemyTableBase(115, <EnemyTableModel>{
             "monster": "Boss4C",
@@ -4931,7 +4930,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Blitzkrieg_Troll")
+            "displayName": "Blitzkrieg Troll"
         }),
         new EnemyTableBase(116, <EnemyTableModel>{
             "monster": "mini4a",
@@ -5000,7 +4999,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mutated_Mush")
+            "displayName": "Mutated Mush"
         }),
         new EnemyTableBase(117, <EnemyTableModel>{
             "monster": "mini5a",
@@ -5069,7 +5068,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Domeo_Magmus")
+            "displayName": "Domeo Magmus"
         }),
         new EnemyTableBase(118, <EnemyTableModel>{
             "monster": "mini6a",
@@ -5124,7 +5123,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Demented_Spiritlord")
+            "displayName": "Demented Spiritlord"
         }),
         new EnemyTableBase(119, <EnemyTableModel>{
             "monster": "mushP",
@@ -5165,7 +5164,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Purp_Mushroom")
+            "displayName": "Purp Mushroom"
         }),
         new EnemyTableBase(120, <EnemyTableModel>{
             "monster": "w4a2",
@@ -5220,7 +5219,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("TV")
+            "displayName": "TV"
         }),
         new EnemyTableBase(121, <EnemyTableModel>{
             "monster": "w4a3",
@@ -5261,7 +5260,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Donut")
+            "displayName": "Donut"
         }),
         new EnemyTableBase(122, <EnemyTableModel>{
             "monster": "demonP",
@@ -5302,7 +5301,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Demon_Genie")
+            "displayName": "Demon Genie"
         }),
         new EnemyTableBase(123, <EnemyTableModel>{
             "monster": "w4b2",
@@ -5343,7 +5342,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Soda_Can")
+            "displayName": "Soda Can"
         }),
         new EnemyTableBase(124, <EnemyTableModel>{
             "monster": "w4b1",
@@ -5384,7 +5383,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Flying_Worm")
+            "displayName": "Flying Worm"
         }),
         new EnemyTableBase(125, <EnemyTableModel>{
             "monster": "w4b3",
@@ -5432,7 +5431,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Gelatinous_Cuboid")
+            "displayName": "Gelatinous Cuboid"
         }),
         new EnemyTableBase(126, <EnemyTableModel>{
             "monster": "w4b4",
@@ -5473,7 +5472,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Choccie")
+            "displayName": "Choccie"
         }),
         new EnemyTableBase(127, <EnemyTableModel>{
             "monster": "w4b5",
@@ -5514,7 +5513,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Biggole_Wurm")
+            "displayName": "Biggole Wurm"
         }),
         new EnemyTableBase(128, <EnemyTableModel>{
             "monster": "w4c1",
@@ -5555,7 +5554,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Clammie")
+            "displayName": "Clammie"
         }),
         new EnemyTableBase(129, <EnemyTableModel>{
             "monster": "w4c2",
@@ -5596,7 +5595,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Octodar")
+            "displayName": "Octodar"
         }),
         new EnemyTableBase(130, <EnemyTableModel>{
             "monster": "w4c3",
@@ -5637,7 +5636,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Flombeige")
+            "displayName": "Flombeige"
         }),
         new EnemyTableBase(131, <EnemyTableModel>{
             "monster": "w4c4",
@@ -5678,7 +5677,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Stilted_Seeker")
+            "displayName": "Stilted Seeker"
         }),
         new EnemyTableBase(132, <EnemyTableModel>{
             "monster": "w5a1",
@@ -5726,7 +5725,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Suggma")
+            "displayName": "Suggma"
         }),
         new EnemyTableBase(133, <EnemyTableModel>{
             "monster": "w5a2",
@@ -5774,7 +5773,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Maccie")
+            "displayName": "Maccie"
         }),
         new EnemyTableBase(134, <EnemyTableModel>{
             "monster": "w5a3",
@@ -5815,7 +5814,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mister_Brightside")
+            "displayName": "Mister Brightside"
         }),
         new EnemyTableBase(135, <EnemyTableModel>{
             "monster": "w5a4",
@@ -5863,7 +5862,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Cheese_Nub")
+            "displayName": "Cheese Nub"
         }),
         new EnemyTableBase(136, <EnemyTableModel>{
             "monster": "w5a5",
@@ -5911,7 +5910,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Stiltmole")
+            "displayName": "Stiltmole"
         }),
         new EnemyTableBase(137, <EnemyTableModel>{
             "monster": "w5b1",
@@ -5952,7 +5951,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Molti")
+            "displayName": "Molti"
         }),
         new EnemyTableBase(138, <EnemyTableModel>{
             "monster": "w5b2",
@@ -5993,7 +5992,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Purgatory_Stalker")
+            "displayName": "Purgatory Stalker"
         }),
         new EnemyTableBase(139, <EnemyTableModel>{
             "monster": "w5b3",
@@ -6041,7 +6040,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Citringe")
+            "displayName": "Citringe"
         }),
         new EnemyTableBase(140, <EnemyTableModel>{
             "monster": "w5b4",
@@ -6089,7 +6088,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Lampar")
+            "displayName": "Lampar"
         }),
         new EnemyTableBase(141, <EnemyTableModel>{
             "monster": "w5b5",
@@ -6130,7 +6129,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fire_Spirit")
+            "displayName": "Fire Spirit"
         }),
         new EnemyTableBase(142, <EnemyTableModel>{
             "monster": "w5b6",
@@ -6178,7 +6177,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Biggole_Mole")
+            "displayName": "Biggole Mole"
         }),
         new EnemyTableBase(143, <EnemyTableModel>{
             "monster": "w5c1",
@@ -6219,7 +6218,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crawler")
+            "displayName": "Crawler"
         }),
         new EnemyTableBase(144, <EnemyTableModel>{
             "monster": "w5c2",
@@ -6267,7 +6266,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Tremor_Wurm")
+            "displayName": "Tremor Wurm"
         }),
         new EnemyTableBase(145, <EnemyTableModel>{
             "monster": "Boss5A",
@@ -6336,7 +6335,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Kattlekruk")
+            "displayName": "Kattlekruk"
         }),
         new EnemyTableBase(146, <EnemyTableModel>{
             "monster": "Boss5B",
@@ -6412,7 +6411,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chaotic_Kattlekruk")
+            "displayName": "Chaotic Kattlekruk"
         }),
         new EnemyTableBase(147, <EnemyTableModel>{
             "monster": "Boss5C",
@@ -6488,7 +6487,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sacrilegious_Kattlekruk")
+            "displayName": "Sacrilegious Kattlekruk"
         }),
         new EnemyTableBase(148, <EnemyTableModel>{
             "monster": "riftAll",
@@ -6508,7 +6507,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("The_Rift")
+            "displayName": "The Rift"
         }),
         new EnemyTableBase(149, <EnemyTableModel>{
             "monster": "rift1",
@@ -6528,7 +6527,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Rift_Spooker")
+            "displayName": "Rift Spooker"
         }),
         new EnemyTableBase(150, <EnemyTableModel>{
             "monster": "rift2",
@@ -6548,7 +6547,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Rift_Slug")
+            "displayName": "Rift Slug"
         }),
         new EnemyTableBase(151, <EnemyTableModel>{
             "monster": "rift3",
@@ -6568,7 +6567,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Rift_Jocund")
+            "displayName": "Rift Jocund"
         }),
         new EnemyTableBase(152, <EnemyTableModel>{
             "monster": "rift4",
@@ -6588,7 +6587,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Rift_Hivemind")
+            "displayName": "Rift Hivemind"
         }),
         new EnemyTableBase(153, <EnemyTableModel>{
             "monster": "rift5",
@@ -6608,7 +6607,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Rift_Stalker")
+            "displayName": "Rift Stalker"
         }),
         new EnemyTableBase(154, <EnemyTableModel>{
             "monster": "w6a1",
@@ -6649,7 +6648,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sprout_Spirit")
+            "displayName": "Sprout Spirit"
         }),
         new EnemyTableBase(155, <EnemyTableModel>{
             "monster": "w6a2",
@@ -6697,7 +6696,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ricecake")
+            "displayName": "Ricecake"
         }),
         new EnemyTableBase(156, <EnemyTableModel>{
             "monster": "w6a3",
@@ -6738,7 +6737,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("River_Spirit")
+            "displayName": "River Spirit"
         }),
         new EnemyTableBase(157, <EnemyTableModel>{
             "monster": "w6a4",
@@ -6779,7 +6778,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Baby_Troll")
+            "displayName": "Baby Troll"
         }),
         new EnemyTableBase(158, <EnemyTableModel>{
             "monster": "w6a5",
@@ -6820,7 +6819,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Woodlin_Spirit")
+            "displayName": "Woodlin Spirit"
         }),
         new EnemyTableBase(159, <EnemyTableModel>{
             "monster": "w6b1",
@@ -6854,7 +6853,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bamboo_Spirit")
+            "displayName": "Bamboo Spirit"
         }),
         new EnemyTableBase(160, <EnemyTableModel>{
             "monster": "w6b2",
@@ -6902,7 +6901,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Lantern_Spirit")
+            "displayName": "Lantern Spirit"
         }),
         new EnemyTableBase(161, <EnemyTableModel>{
             "monster": "w6b3",
@@ -6943,7 +6942,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mama_Troll")
+            "displayName": "Mama Troll"
         }),
         new EnemyTableBase(162, <EnemyTableModel>{
             "monster": "w6b4",
@@ -6984,7 +6983,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Leek_Spirit")
+            "displayName": "Leek Spirit"
         }),
         new EnemyTableBase(163, <EnemyTableModel>{
             "monster": "w6c1",
@@ -7025,7 +7024,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ceramic_Spirit")
+            "displayName": "Ceramic Spirit"
         }),
         new EnemyTableBase(164, <EnemyTableModel>{
             "monster": "w6c2",
@@ -7101,7 +7100,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Skydoggie_Spirit")
+            "displayName": "Skydoggie Spirit"
         }),
         new EnemyTableBase(165, <EnemyTableModel>{
             "monster": "w6d1",
@@ -7135,7 +7134,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Royal_Egg")
+            "displayName": "Royal Egg"
         }),
         new EnemyTableBase(166, <EnemyTableModel>{
             "monster": "w6d2",
@@ -7176,7 +7175,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Minichief_Spirit")
+            "displayName": "Minichief Spirit"
         }),
         new EnemyTableBase(167, <EnemyTableModel>{
             "monster": "w6d3",
@@ -7224,7 +7223,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Samurai_Guardian")
+            "displayName": "Samurai Guardian"
         }),
         new EnemyTableBase(168, <EnemyTableModel>{
             "monster": "reindeer",
@@ -7244,7 +7243,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Spirit_Reindeer")
+            "displayName": "Spirit Reindeer"
         }),
         new EnemyTableBase(169, <EnemyTableModel>{
             "monster": "Boss6",
@@ -7396,7 +7395,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Emperor")
+            "displayName": "Emperor"
         }),
         new EnemyTableBase(171, <EnemyTableModel>{
             "monster": "Boss6B",
@@ -7472,7 +7471,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chaotic_Emperor")
+            "displayName": "Chaotic Emperor"
         }),
         new EnemyTableBase(172, <EnemyTableModel>{
             "monster": "Boss6C",
@@ -7548,7 +7547,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sovereign_Emperor")
+            "displayName": "Sovereign Emperor"
         }),
         new EnemyTableBase(173, <EnemyTableModel>{
             "monster": "caveA",
@@ -7568,7 +7567,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Demon_Hound")
+            "displayName": "Demon Hound"
         }),
         new EnemyTableBase(174, <EnemyTableModel>{
             "monster": "caveB",
@@ -7595,7 +7594,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Gloomie_Mushroom")
+            "displayName": "Gloomie Mushroom"
         }),
         new EnemyTableBase(175, <EnemyTableModel>{
             "monster": "caveC",
@@ -7643,7 +7642,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ancient_Golem")
+            "displayName": "Ancient Golem"
         }),
         new EnemyTableBase(176, <EnemyTableModel>{
             "monster": "caveD",
@@ -7712,7 +7711,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crystal_Glunko")
+            "displayName": "Crystal Glunko"
         }),
         new EnemyTableBase(177, <EnemyTableModel>{
             "monster": "w7a1",
@@ -7753,7 +7752,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Equinox_Broadbass")
+            "displayName": "Equinox Broadbass"
         }),
         new EnemyTableBase(178, <EnemyTableModel>{
             "monster": "w7a2",
@@ -7794,7 +7793,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Doodlefish")
+            "displayName": "Doodlefish"
         }),
         new EnemyTableBase(179, <EnemyTableModel>{
             "monster": "w7a3",
@@ -7835,7 +7834,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Eamsy_Earl")
+            "displayName": "Eamsy Earl"
         }),
         new EnemyTableBase(180, <EnemyTableModel>{
             "monster": "w7a4",
@@ -7883,7 +7882,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Shellslug")
+            "displayName": "Shellslug"
         }),
         new EnemyTableBase(181, <EnemyTableModel>{
             "monster": "w7a5",
@@ -7924,7 +7923,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Balloonfish")
+            "displayName": "Balloonfish"
         }),
         new EnemyTableBase(182, <EnemyTableModel>{
             "monster": "w7a6",
@@ -7958,7 +7957,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Noble_Clam")
+            "displayName": "Noble Clam"
         }),
         new EnemyTableBase(183, <EnemyTableModel>{
             "monster": "w7a7",
@@ -8006,7 +8005,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Litterfish")
+            "displayName": "Litterfish"
         }),
         new EnemyTableBase(184, <EnemyTableModel>{
             "monster": "w7a8",
@@ -8040,7 +8039,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Pufferblob")
+            "displayName": "Pufferblob"
         }),
         new EnemyTableBase(185, <EnemyTableModel>{
             "monster": "w7a9",
@@ -8074,7 +8073,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Demonblub")
+            "displayName": "Demonblub"
         }),
         new EnemyTableBase(186, <EnemyTableModel>{
             "monster": "w7a10",
@@ -8108,7 +8107,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Spearfish")
+            "displayName": "Spearfish"
         }),
         new EnemyTableBase(187, <EnemyTableModel>{
             "monster": "w7a11",
@@ -8156,7 +8155,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Coralcave_Crab")
+            "displayName": "Coralcave Crab"
         }),
         new EnemyTableBase(188, <EnemyTableModel>{
             "monster": "w7a12",
@@ -8197,7 +8196,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Coralcave_Guardian")
+            "displayName": "Coralcave Guardian"
         }),
         new EnemyTableBase(189, <EnemyTableModel>{
             "monster": "w7b1",
@@ -8245,7 +8244,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Trench_Fish")
+            "displayName": "Trench Fish"
         }),
         new EnemyTableBase(190, <EnemyTableModel>{
             "monster": "w7b2",
@@ -8286,7 +8285,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Boomy_Mine")
+            "displayName": "Boomy Mine"
         }),
         new EnemyTableBase(191, <EnemyTableModel>{
             "monster": "w7b3",
@@ -8327,7 +8326,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Pirate_Underling")
+            "displayName": "Pirate Underling"
         }),
         new EnemyTableBase(192, <EnemyTableModel>{
             "monster": "w7b4",
@@ -8375,7 +8374,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Eggroll")
+            "displayName": "Eggroll"
         }),
         new EnemyTableBase(193, <EnemyTableModel>{
             "monster": "w7b5",
@@ -8416,7 +8415,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Jellofish")
+            "displayName": "Jellofish"
         }),
         new EnemyTableBase(194, <EnemyTableModel>{
             "monster": "w7b6",
@@ -8457,7 +8456,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Kelpfish")
+            "displayName": "Kelpfish"
         }),
         new EnemyTableBase(195, <EnemyTableModel>{
             "monster": "w7b7",
@@ -8498,7 +8497,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mantaray")
+            "displayName": "Mantaray"
         }),
         new EnemyTableBase(196, <EnemyTableModel>{
             "monster": "w7b8",
@@ -8539,7 +8538,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Glowfish")
+            "displayName": "Glowfish"
         }),
         new EnemyTableBase(197, <EnemyTableModel>{
             "monster": "w7b9",
@@ -8587,7 +8586,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ancientfish")
+            "displayName": "Ancientfish"
         }),
         new EnemyTableBase(198, <EnemyTableModel>{
             "monster": "w7b10",
@@ -8628,7 +8627,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Magni_Pufferfin")
+            "displayName": "Magni Pufferfin"
         }),
         new EnemyTableBase(199, <EnemyTableModel>{
             "monster": "w7b11",
@@ -8676,7 +8675,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Pirate_Deckhand")
+            "displayName": "Pirate Deckhand"
         }),
         new EnemyTableBase(200, <EnemyTableModel>{
             "monster": "w7b12",
@@ -8724,7 +8723,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dreadnaught_Captain")
+            "displayName": "Dreadnaught Captain"
         }),
         new EnemyTableBase(201, <EnemyTableModel>{
             "monster": "w7d1",
@@ -8758,7 +8757,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("RIP_Tide")
+            "displayName": "RIP Tide"
         }),
         new EnemyTableBase(202, <EnemyTableModel>{
             "monster": "ChestA1",
@@ -8827,7 +8826,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bronze_Chest(W1)")
+            "displayName": "Bronze Chest(W1)"
         }),
         new EnemyTableBase(203, <EnemyTableModel>{
             "monster": "ChestB1",
@@ -8917,7 +8916,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Silver_Chest(W1)")
+            "displayName": "Silver Chest(W1)"
         }),
         new EnemyTableBase(204, <EnemyTableModel>{
             "monster": "ChestC1",
@@ -9000,7 +8999,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Golden_Chest(W1)")
+            "displayName": "Golden Chest(W1)"
         }),
         new EnemyTableBase(205, <EnemyTableModel>{
             "monster": "ChestD1",
@@ -9013,7 +9012,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Legendary_Chest")
+            "displayName": "Legendary Chest"
         }),
         new EnemyTableBase(206, <EnemyTableModel>{
             "monster": "ChestA2",
@@ -9096,7 +9095,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bronze_Chest(W2)")
+            "displayName": "Bronze Chest(W2)"
         }),
         new EnemyTableBase(207, <EnemyTableModel>{
             "monster": "ChestB2",
@@ -9193,7 +9192,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Silver_Chest(W2)")
+            "displayName": "Silver Chest(W2)"
         }),
         new EnemyTableBase(208, <EnemyTableModel>{
             "monster": "ChestC2",
@@ -9269,7 +9268,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Golden_Chest(W2)")
+            "displayName": "Golden Chest(W2)"
         }),
         new EnemyTableBase(209, <EnemyTableModel>{
             "monster": "ChestD2",
@@ -9282,7 +9281,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Legendary_Chest")
+            "displayName": "Legendary Chest"
         }),
         new EnemyTableBase(210, <EnemyTableModel>{
             "monster": "ChestA3",
@@ -9365,7 +9364,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bronze_Chest(W3)")
+            "displayName": "Bronze Chest(W3)"
         }),
         new EnemyTableBase(211, <EnemyTableModel>{
             "monster": "ChestB3",
@@ -9455,7 +9454,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Silver_Chest(W3)")
+            "displayName": "Silver Chest(W3)"
         }),
         new EnemyTableBase(212, <EnemyTableModel>{
             "monster": "ChestC3",
@@ -9531,7 +9530,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Golden_Chest(W3)")
+            "displayName": "Golden Chest(W3)"
         }),
         new EnemyTableBase(213, <EnemyTableModel>{
             "monster": "ChestD3",
@@ -9544,7 +9543,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Legendary_Chest")
+            "displayName": "Legendary Chest"
         }),
         new EnemyTableBase(214, <EnemyTableModel>{
             "monster": "ChestA4",
@@ -9620,7 +9619,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bronze_Chest(W4)")
+            "displayName": "Bronze Chest(W4)"
         }),
         new EnemyTableBase(215, <EnemyTableModel>{
             "monster": "ChestB4",
@@ -9703,7 +9702,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Silver_Chest(W4)")
+            "displayName": "Silver Chest(W4)"
         }),
         new EnemyTableBase(216, <EnemyTableModel>{
             "monster": "ChestC4",
@@ -9765,7 +9764,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Golden_Chest(W4)")
+            "displayName": "Golden Chest(W4)"
         }),
         new EnemyTableBase(217, <EnemyTableModel>{
             "monster": "ChestD4",
@@ -9778,7 +9777,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Legendary_Chest")
+            "displayName": "Legendary Chest"
         }),
         new EnemyTableBase(218, <EnemyTableModel>{
             "monster": "ChestA5",
@@ -9847,7 +9846,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bronze_Chest(W5)")
+            "displayName": "Bronze Chest(W5)"
         }),
         new EnemyTableBase(219, <EnemyTableModel>{
             "monster": "ChestB5",
@@ -9923,7 +9922,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Silver_Chest(W5)")
+            "displayName": "Silver Chest(W5)"
         }),
         new EnemyTableBase(220, <EnemyTableModel>{
             "monster": "ChestC5",
@@ -9992,7 +9991,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Golden_Chest(W5)")
+            "displayName": "Golden Chest(W5)"
         }),
         new EnemyTableBase(221, <EnemyTableModel>{
             "monster": "ChestD5",
@@ -10005,7 +10004,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Legendary_Chest")
+            "displayName": "Legendary Chest"
         }),
         new EnemyTableBase(222, <EnemyTableModel>{
             "monster": "ChestA6",
@@ -10081,7 +10080,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bronze_Chest(W6)")
+            "displayName": "Bronze Chest(W6)"
         }),
         new EnemyTableBase(223, <EnemyTableModel>{
             "monster": "ChestB6",
@@ -10150,7 +10149,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Silver_Chest(W6)")
+            "displayName": "Silver Chest(W6)"
         }),
         new EnemyTableBase(224, <EnemyTableModel>{
             "monster": "ChestC6",
@@ -10219,7 +10218,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Golden_Chest(W6)")
+            "displayName": "Golden Chest(W6)"
         }),
         new EnemyTableBase(225, <EnemyTableModel>{
             "monster": "ChestD6",
@@ -10232,7 +10231,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Legendary_Chest")
+            "displayName": "Legendary Chest"
         }),
         new EnemyTableBase(226, <EnemyTableModel>{
             "monster": "GiantMobzz69",
@@ -10307,7 +10306,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ghost")
+            "displayName": "Ghost"
         }),
         new EnemyTableBase(228, <EnemyTableModel>{
             "monster": "xmasEvent",
@@ -10362,7 +10361,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Giftmas_Blobulyte")
+            "displayName": "Giftmas Blobulyte"
         }),
         new EnemyTableBase(229, <EnemyTableModel>{
             "monster": "xmasEvent2",
@@ -10417,7 +10416,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Meaning_of_Giftmas")
+            "displayName": "Meaning of Giftmas"
         }),
         new EnemyTableBase(230, <EnemyTableModel>{
             "monster": "xmasEvent3",
@@ -10472,7 +10471,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Golden_Giftmas_Box")
+            "displayName": "Golden Giftmas Box"
         }),
         new EnemyTableBase(231, <EnemyTableModel>{
             "monster": "xmasEvent4",
@@ -10548,7 +10547,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Big_Ol_Giftmas_Box")
+            "displayName": "Big Ol Giftmas Box"
         }),
         new EnemyTableBase(232, <EnemyTableModel>{
             "monster": "slimeR",
@@ -10596,7 +10595,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Valenslime")
+            "displayName": "Valenslime"
         }),
         new EnemyTableBase(233, <EnemyTableModel>{
             "monster": "loveEvent",
@@ -10651,7 +10650,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Loveulyte")
+            "displayName": "Loveulyte"
         }),
         new EnemyTableBase(234, <EnemyTableModel>{
             "monster": "loveEvent2",
@@ -10713,7 +10712,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Chocco_Box")
+            "displayName": "Chocco Box"
         }),
         new EnemyTableBase(235, <EnemyTableModel>{
             "monster": "loveEvent3",
@@ -10754,7 +10753,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Giant_Rose")
+            "displayName": "Giant Rose"
         }),
         new EnemyTableBase(236, <EnemyTableModel>{
             "monster": "sheepB",
@@ -10816,7 +10815,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Floofie")
+            "displayName": "Floofie"
         }),
         new EnemyTableBase(237, <EnemyTableModel>{
             "monster": "snakeY",
@@ -10871,7 +10870,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Shell_Snake")
+            "displayName": "Shell Snake"
         }),
         new EnemyTableBase(238, <EnemyTableModel>{
             "monster": "EasterEvent1",
@@ -10926,7 +10925,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Egggulyte")
+            "displayName": "Egggulyte"
         }),
         new EnemyTableBase(239, <EnemyTableModel>{
             "monster": "EasterEvent2",
@@ -10988,7 +10987,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Egg_Capsule")
+            "displayName": "Egg Capsule"
         }),
         new EnemyTableBase(240, <EnemyTableModel>{
             "monster": "crabcakeB",
@@ -11029,7 +11028,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mr_Blueberry")
+            "displayName": "Mr Blueberry"
         }),
         new EnemyTableBase(241, <EnemyTableModel>{
             "monster": "shovelY",
@@ -11070,7 +11069,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Plasti_Doug")
+            "displayName": "Plasti Doug"
         }),
         new EnemyTableBase(242, <EnemyTableModel>{
             "monster": "SummerEvent1",
@@ -11104,7 +11103,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Coastiolyte")
+            "displayName": "Coastiolyte"
         }),
         new EnemyTableBase(243, <EnemyTableModel>{
             "monster": "SummerEvent2",
@@ -11173,7 +11172,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Summer_Spirit")
+            "displayName": "Summer Spirit"
         }),
         new EnemyTableBase(244, <EnemyTableModel>{
             "monster": "springEvent1",
@@ -11207,7 +11206,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bubbulyte")
+            "displayName": "Bubbulyte"
         }),
         new EnemyTableBase(245, <EnemyTableModel>{
             "monster": "springEvent2",
@@ -11283,7 +11282,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Spring_Splendor")
+            "displayName": "Spring Splendor"
         }),
         new EnemyTableBase(246, <EnemyTableModel>{
             "monster": "fallEvent1",
@@ -11359,7 +11358,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Falloween_Pumpkin")
+            "displayName": "Falloween Pumpkin"
         }),
         new EnemyTableBase(247, <EnemyTableModel>{
             "monster": "anni4Event1",
@@ -11428,7 +11427,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("IdleOn_4th_Anniversary")
+            "displayName": "IdleOn 4th Anniversary"
         }),
         new EnemyTableBase(248, <EnemyTableModel>{
             "monster": "cropfallEvent1",
@@ -11497,7 +11496,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bort_The_Cornhusk")
+            "displayName": "Bort The Cornhusk"
         }),
         new EnemyTableBase(249, <EnemyTableModel>{
             "monster": "luckEvent1",
@@ -11559,7 +11558,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Luckulyte")
+            "displayName": "Luckulyte"
         }),
         new EnemyTableBase(250, <EnemyTableModel>{
             "monster": "luckEvent2",
@@ -11607,7 +11606,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Potluck")
+            "displayName": "Potluck"
         }),
         new EnemyTableBase(251, <EnemyTableModel>{
             "monster": "anni5Event1",
@@ -11683,7 +11682,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("IdleOn_5th_Anniversary")
+            "displayName": "IdleOn 5th Anniversary"
         }),
         new EnemyTableBase(252, <EnemyTableModel>{
             "monster": "Copper",
@@ -11710,7 +11709,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Copper")
+            "displayName": "Copper"
         }),
         new EnemyTableBase(253, <EnemyTableModel>{
             "monster": "Iron",
@@ -11737,7 +11736,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Iron")
+            "displayName": "Iron"
         }),
         new EnemyTableBase(254, <EnemyTableModel>{
             "monster": "Gold",
@@ -11771,7 +11770,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Gold")
+            "displayName": "Gold"
         }),
         new EnemyTableBase(255, <EnemyTableModel>{
             "monster": "Plat",
@@ -11798,7 +11797,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Plat")
+            "displayName": "Plat"
         }),
         new EnemyTableBase(256, <EnemyTableModel>{
             "monster": "Dementia",
@@ -11825,7 +11824,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dementia")
+            "displayName": "Dementia"
         }),
         new EnemyTableBase(257, <EnemyTableModel>{
             "monster": "Void",
@@ -11852,7 +11851,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Void")
+            "displayName": "Void"
         }),
         new EnemyTableBase(258, <EnemyTableModel>{
             "monster": "Lustre",
@@ -11879,7 +11878,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Lustre")
+            "displayName": "Lustre"
         }),
         new EnemyTableBase(259, <EnemyTableModel>{
             "monster": "Starfire",
@@ -11906,7 +11905,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Starfire")
+            "displayName": "Starfire"
         }),
         new EnemyTableBase(260, <EnemyTableModel>{
             "monster": "Dreadlo",
@@ -11933,7 +11932,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dreadlo")
+            "displayName": "Dreadlo"
         }),
         new EnemyTableBase(261, <EnemyTableModel>{
             "monster": "Marble",
@@ -11960,7 +11959,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Marble")
+            "displayName": "Marble"
         }),
         new EnemyTableBase(262, <EnemyTableModel>{
             "monster": "Godshard",
@@ -11987,7 +11986,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Godshard")
+            "displayName": "Godshard"
         }),
         new EnemyTableBase(263, <EnemyTableModel>{
             "monster": "Prehistrium",
@@ -12014,7 +12013,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Prehistrium")
+            "displayName": "Prehistrium"
         }),
         new EnemyTableBase(264, <EnemyTableModel>{
             "monster": "Motherlode",
@@ -12041,7 +12040,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Motherlode")
+            "displayName": "Motherlode"
         }),
         new EnemyTableBase(265, <EnemyTableModel>{
             "monster": "Bug14",
@@ -12068,7 +12067,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fractalfly")
+            "displayName": "Fractalfly"
         }),
         new EnemyTableBase(266, <EnemyTableModel>{
             "monster": "MotherlodeTREE",
@@ -12095,7 +12094,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Evertree")
+            "displayName": "Evertree"
         }),
         new EnemyTableBase(267, <EnemyTableModel>{
             "monster": "MotherlodeFISH",
@@ -12122,7 +12121,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Trench_Fish")
+            "displayName": "Trench Fish"
         }),
         new EnemyTableBase(268, <EnemyTableModel>{
             "monster": "OakTree",
@@ -12149,7 +12148,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Oak_Tree")
+            "displayName": "Oak Tree"
         }),
         new EnemyTableBase(269, <EnemyTableModel>{
             "monster": "BirchTree",
@@ -12176,7 +12175,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Birch_Tree")
+            "displayName": "Birch Tree"
         }),
         new EnemyTableBase(270, <EnemyTableModel>{
             "monster": "JungleTree",
@@ -12203,7 +12202,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Jungle_Tree")
+            "displayName": "Jungle Tree"
         }),
         new EnemyTableBase(271, <EnemyTableModel>{
             "monster": "ForestTree",
@@ -12230,7 +12229,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Forest_Tree")
+            "displayName": "Forest Tree"
         }),
         new EnemyTableBase(272, <EnemyTableModel>{
             "monster": "StumpTree",
@@ -12257,7 +12256,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Stump_Tree")
+            "displayName": "Stump Tree"
         }),
         new EnemyTableBase(273, <EnemyTableModel>{
             "monster": "ToiletTree",
@@ -12284,7 +12283,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Toilet_Tree")
+            "displayName": "Toilet Tree"
         }),
         new EnemyTableBase(274, <EnemyTableModel>{
             "monster": "PalmTree",
@@ -12311,7 +12310,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Palm_Tree")
+            "displayName": "Palm Tree"
         }),
         new EnemyTableBase(275, <EnemyTableModel>{
             "monster": "SaharanFoal",
@@ -12338,7 +12337,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Saharan_Foal")
+            "displayName": "Saharan Foal"
         }),
         new EnemyTableBase(276, <EnemyTableModel>{
             "monster": "Tree7",
@@ -12365,7 +12364,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Wispy_Tree")
+            "displayName": "Wispy Tree"
         }),
         new EnemyTableBase(277, <EnemyTableModel>{
             "monster": "AlienTree",
@@ -12392,7 +12391,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Alien_Tree")
+            "displayName": "Alien Tree"
         }),
         new EnemyTableBase(278, <EnemyTableModel>{
             "monster": "Tree8",
@@ -12419,7 +12418,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Cubed_Tree")
+            "displayName": "Cubed Tree"
         }),
         new EnemyTableBase(279, <EnemyTableModel>{
             "monster": "Tree9",
@@ -12446,7 +12445,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Maple_Tree")
+            "displayName": "Maple Tree"
         }),
         new EnemyTableBase(280, <EnemyTableModel>{
             "monster": "Tree10",
@@ -12473,7 +12472,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dandelioli_Tree")
+            "displayName": "Dandelioli Tree"
         }),
         new EnemyTableBase(281, <EnemyTableModel>{
             "monster": "Tree11",
@@ -12500,7 +12499,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Equinox_Willow")
+            "displayName": "Equinox Willow"
         }),
         new EnemyTableBase(282, <EnemyTableModel>{
             "monster": "Tree12",
@@ -12527,7 +12526,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bamboo")
+            "displayName": "Bamboo"
         }),
         new EnemyTableBase(283, <EnemyTableModel>{
             "monster": "Tree13",
@@ -12554,7 +12553,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Effervescent_Eucalyptus")
+            "displayName": "Effervescent Eucalyptus"
         }),
         new EnemyTableBase(284, <EnemyTableModel>{
             "monster": "Tree14",
@@ -12581,7 +12580,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ancient_Seaweed")
+            "displayName": "Ancient Seaweed"
         }),
         new EnemyTableBase(285, <EnemyTableModel>{
             "monster": "BirchTree2",
@@ -12641,7 +12640,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Small_Fish")
+            "displayName": "Small Fish"
         }),
         new EnemyTableBase(288, <EnemyTableModel>{
             "monster": "FishMed",
@@ -12661,7 +12660,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Medium_Fish")
+            "displayName": "Medium Fish"
         }),
         new EnemyTableBase(289, <EnemyTableModel>{
             "monster": "FishBig",
@@ -12681,7 +12680,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Large_Fish")
+            "displayName": "Large Fish"
         }),
         new EnemyTableBase(290, <EnemyTableModel>{
             "monster": "FishEquinox",
@@ -12701,7 +12700,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Equinox_Fish")
+            "displayName": "Equinox Fish"
         }),
         new EnemyTableBase(291, <EnemyTableModel>{
             "monster": "Fish1",
@@ -12721,7 +12720,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Goldfish")
+            "displayName": "Goldfish"
         }),
         new EnemyTableBase(292, <EnemyTableModel>{
             "monster": "Fish2",
@@ -12741,7 +12740,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Hermit_Can")
+            "displayName": "Hermit Can"
         }),
         new EnemyTableBase(293, <EnemyTableModel>{
             "monster": "Fish3",
@@ -12761,7 +12760,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Jellyfish")
+            "displayName": "Jellyfish"
         }),
         new EnemyTableBase(294, <EnemyTableModel>{
             "monster": "Fish4",
@@ -12781,7 +12780,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bloach")
+            "displayName": "Bloach"
         }),
         new EnemyTableBase(295, <EnemyTableModel>{
             "monster": "Fish5",
@@ -12801,7 +12800,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Skelefish")
+            "displayName": "Skelefish"
         }),
         new EnemyTableBase(296, <EnemyTableModel>{
             "monster": "Fish6",
@@ -12821,7 +12820,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Shark")
+            "displayName": "Shark"
         }),
         new EnemyTableBase(297, <EnemyTableModel>{
             "monster": "Fish7",
@@ -12841,7 +12840,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Manta_Ray")
+            "displayName": "Manta Ray"
         }),
         new EnemyTableBase(298, <EnemyTableModel>{
             "monster": "Fish8",
@@ -12861,7 +12860,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Kraken")
+            "displayName": "Kraken"
         }),
         new EnemyTableBase(299, <EnemyTableModel>{
             "monster": "Fish9",
@@ -12881,7 +12880,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Icefish")
+            "displayName": "Icefish"
         }),
         new EnemyTableBase(300, <EnemyTableModel>{
             "monster": "Fish10",
@@ -12901,7 +12900,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Shellfish")
+            "displayName": "Shellfish"
         }),
         new EnemyTableBase(301, <EnemyTableModel>{
             "monster": "Fish11",
@@ -12921,7 +12920,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Jumbo_Shrimp")
+            "displayName": "Jumbo Shrimp"
         }),
         new EnemyTableBase(302, <EnemyTableModel>{
             "monster": "Fish12",
@@ -12941,7 +12940,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Caulifish")
+            "displayName": "Caulifish"
         }),
         new EnemyTableBase(303, <EnemyTableModel>{
             "monster": "Fish13",
@@ -12961,7 +12960,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Equinox_Fish")
+            "displayName": "Equinox Fish"
         }),
         new EnemyTableBase(304, <EnemyTableModel>{
             "monster": "Fish14",
@@ -12981,7 +12980,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Trench_Fish")
+            "displayName": "Trench Fish"
         }),
         new EnemyTableBase(305, <EnemyTableModel>{
             "monster": "BugNest1",
@@ -13001,7 +13000,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fly_Nest")
+            "displayName": "Fly Nest"
         }),
         new EnemyTableBase(306, <EnemyTableModel>{
             "monster": "BugNest2",
@@ -13021,7 +13020,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Butterfly_Bar")
+            "displayName": "Butterfly Bar"
         }),
         new EnemyTableBase(307, <EnemyTableModel>{
             "monster": "BugNest3",
@@ -13041,7 +13040,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sentient_Bowl")
+            "displayName": "Sentient Bowl"
         }),
         new EnemyTableBase(308, <EnemyTableModel>{
             "monster": "BugNest4",
@@ -13061,7 +13060,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Grocery_Bag")
+            "displayName": "Grocery Bag"
         }),
         new EnemyTableBase(309, <EnemyTableModel>{
             "monster": "BugNest5",
@@ -13081,7 +13080,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Snowden")
+            "displayName": "Snowden"
         }),
         new EnemyTableBase(310, <EnemyTableModel>{
             "monster": "BugNest6",
@@ -13101,7 +13100,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Icicle_Nest")
+            "displayName": "Icicle Nest"
         }),
         new EnemyTableBase(311, <EnemyTableModel>{
             "monster": "BugNest7",
@@ -13121,7 +13120,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bee_Hive")
+            "displayName": "Bee Hive"
         }),
         new EnemyTableBase(312, <EnemyTableModel>{
             "monster": "BugNest8",
@@ -13141,7 +13140,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fairy_Hovel")
+            "displayName": "Fairy Hovel"
         }),
         new EnemyTableBase(313, <EnemyTableModel>{
             "monster": "BugNest9",
@@ -13161,7 +13160,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Scarab_Nest")
+            "displayName": "Scarab Nest"
         }),
         new EnemyTableBase(314, <EnemyTableModel>{
             "monster": "BugNest10",
@@ -13181,7 +13180,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mote_Hovel")
+            "displayName": "Mote Hovel"
         }),
         new EnemyTableBase(315, <EnemyTableModel>{
             "monster": "BugNest11",
@@ -13201,7 +13200,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Equinox_Nest")
+            "displayName": "Equinox Nest"
         }),
         new EnemyTableBase(316, <EnemyTableModel>{
             "monster": "BugNest12",
@@ -13221,7 +13220,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ladybug_Nest")
+            "displayName": "Ladybug Nest"
         }),
         new EnemyTableBase(317, <EnemyTableModel>{
             "monster": "BugNest13",
@@ -13241,7 +13240,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Firefly_Nest")
+            "displayName": "Firefly Nest"
         }),
         new EnemyTableBase(318, <EnemyTableModel>{
             "monster": "BugNest14",
@@ -13261,7 +13260,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fractal_Nest")
+            "displayName": "Fractal Nest"
         }),
         new EnemyTableBase(319, <EnemyTableModel>{
             "monster": "BugNest15",
@@ -13281,7 +13280,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Litter_Nest")
+            "displayName": "Litter Nest"
         }),
         new EnemyTableBase(320, <EnemyTableModel>{
             "monster": "Bug1",
@@ -13308,7 +13307,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Flies")
+            "displayName": "Flies"
         }),
         new EnemyTableBase(321, <EnemyTableModel>{
             "monster": "Bug2",
@@ -13349,7 +13348,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Butterflies")
+            "displayName": "Butterflies"
         }),
         new EnemyTableBase(322, <EnemyTableModel>{
             "monster": "Bug3",
@@ -13376,7 +13375,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Sentient_Cereal")
+            "displayName": "Sentient Cereal"
         }),
         new EnemyTableBase(323, <EnemyTableModel>{
             "monster": "Bug4",
@@ -13403,7 +13402,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fruitflies")
+            "displayName": "Fruitflies"
         }),
         new EnemyTableBase(324, <EnemyTableModel>{
             "monster": "Bug5",
@@ -13430,7 +13429,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mosquisnow")
+            "displayName": "Mosquisnow"
         }),
         new EnemyTableBase(325, <EnemyTableModel>{
             "monster": "Bug6",
@@ -13457,7 +13456,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Flycicle")
+            "displayName": "Flycicle"
         }),
         new EnemyTableBase(326, <EnemyTableModel>{
             "monster": "Bug7",
@@ -13484,7 +13483,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bumble_Bee")
+            "displayName": "Bumble Bee"
         }),
         new EnemyTableBase(327, <EnemyTableModel>{
             "monster": "Bug8",
@@ -13511,7 +13510,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fairy")
+            "displayName": "Fairy"
         }),
         new EnemyTableBase(328, <EnemyTableModel>{
             "monster": "Bug9",
@@ -13538,7 +13537,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Scarab")
+            "displayName": "Scarab"
         }),
         new EnemyTableBase(329, <EnemyTableModel>{
             "monster": "Bug10",
@@ -13565,7 +13564,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dust_Mote")
+            "displayName": "Dust Mote"
         }),
         new EnemyTableBase(330, <EnemyTableModel>{
             "monster": "Bug11",
@@ -13592,7 +13591,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dream_Particulate")
+            "displayName": "Dream Particulate"
         }),
         new EnemyTableBase(331, <EnemyTableModel>{
             "monster": "Bug12",
@@ -13619,7 +13618,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Ladybug")
+            "displayName": "Ladybug"
         }),
         new EnemyTableBase(332, <EnemyTableModel>{
             "monster": "Bug13",
@@ -13646,7 +13645,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Firefly")
+            "displayName": "Firefly"
         }),
         new EnemyTableBase(333, <EnemyTableModel>{
             "monster": "Bug15",
@@ -13673,7 +13672,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Litterbug")
+            "displayName": "Litterbug"
         }),
         new EnemyTableBase(334, <EnemyTableModel>{
             "monster": "SoulCard1",
@@ -13721,7 +13720,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Forest_Soul")
+            "displayName": "Forest Soul"
         }),
         new EnemyTableBase(335, <EnemyTableModel>{
             "monster": "SoulCard2",
@@ -13769,7 +13768,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dune_Soul")
+            "displayName": "Dune Soul"
         }),
         new EnemyTableBase(336, <EnemyTableModel>{
             "monster": "SoulCard3",
@@ -13817,7 +13816,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Rooted_Soul")
+            "displayName": "Rooted Soul"
         }),
         new EnemyTableBase(337, <EnemyTableModel>{
             "monster": "SoulCard4",
@@ -13865,7 +13864,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Frigid_Soul")
+            "displayName": "Frigid Soul"
         }),
         new EnemyTableBase(338, <EnemyTableModel>{
             "monster": "SoulCard5",
@@ -13913,7 +13912,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Squishy_Soul")
+            "displayName": "Squishy Soul"
         }),
         new EnemyTableBase(339, <EnemyTableModel>{
             "monster": "SoulCard6",
@@ -13961,7 +13960,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Oozie_Soul")
+            "displayName": "Oozie Soul"
         }),
         new EnemyTableBase(340, <EnemyTableModel>{
             "monster": "SoulCard7",
@@ -14009,7 +14008,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Breezy_Soul")
+            "displayName": "Breezy Soul"
         }),
         new EnemyTableBase(341, <EnemyTableModel>{
             "monster": "SoulCard8",
@@ -14057,7 +14056,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Deepsea_Soul")
+            "displayName": "Deepsea Soul"
         }),
         new EnemyTableBase(342, <EnemyTableModel>{
             "monster": "CritterCard1",
@@ -14084,7 +14083,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Froge")
+            "displayName": "Froge"
         }),
         new EnemyTableBase(343, <EnemyTableModel>{
             "monster": "CritterCard2",
@@ -14111,7 +14110,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Crabbo")
+            "displayName": "Crabbo"
         }),
         new EnemyTableBase(344, <EnemyTableModel>{
             "monster": "CritterCard3",
@@ -14138,7 +14137,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Scorpie")
+            "displayName": "Scorpie"
         }),
         new EnemyTableBase(345, <EnemyTableModel>{
             "monster": "CritterCard4",
@@ -14165,7 +14164,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Mousey")
+            "displayName": "Mousey"
         }),
         new EnemyTableBase(346, <EnemyTableModel>{
             "monster": "CritterCard5",
@@ -14192,7 +14191,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Owlio")
+            "displayName": "Owlio"
         }),
         new EnemyTableBase(347, <EnemyTableModel>{
             "monster": "CritterCard6",
@@ -14219,7 +14218,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Pingy")
+            "displayName": "Pingy"
         }),
         new EnemyTableBase(348, <EnemyTableModel>{
             "monster": "CritterCard7",
@@ -14246,7 +14245,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Bunny")
+            "displayName": "Bunny"
         }),
         new EnemyTableBase(349, <EnemyTableModel>{
             "monster": "CritterCard8",
@@ -14273,7 +14272,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Dung_Beat")
+            "displayName": "Dung Beat"
         }),
         new EnemyTableBase(350, <EnemyTableModel>{
             "monster": "CritterCard9",
@@ -14300,7 +14299,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Honker")
+            "displayName": "Honker"
         }),
         new EnemyTableBase(351, <EnemyTableModel>{
             "monster": "CritterCard10",
@@ -14327,7 +14326,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Blobfish")
+            "displayName": "Blobfish"
         }),
         new EnemyTableBase(352, <EnemyTableModel>{
             "monster": "CritterCard11",
@@ -14354,7 +14353,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Tuttle")
+            "displayName": "Tuttle"
         }),
         new EnemyTableBase(353, <EnemyTableModel>{
             "monster": "Spelunking0",
@@ -14381,7 +14380,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fearful_Tunnel")
+            "displayName": "Fearful Tunnel"
         }),
         new EnemyTableBase(354, <EnemyTableModel>{
             "monster": "Spelunking1",
@@ -14408,7 +14407,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Decaying_Crevasse")
+            "displayName": "Decaying Crevasse"
         }),
         new EnemyTableBase(355, <EnemyTableModel>{
             "monster": "Spelunking2",
@@ -14435,7 +14434,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Buried_Church")
+            "displayName": "Buried Church"
         }),
         new EnemyTableBase(356, <EnemyTableModel>{
             "monster": "Spelunking3",
@@ -14462,7 +14461,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("One_Way_Opening")
+            "displayName": "One Way Opening"
         }),
         new EnemyTableBase(357, <EnemyTableModel>{
             "monster": "Spelunking4",
@@ -14489,7 +14488,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Plunder_Cranny")
+            "displayName": "Plunder Cranny"
         }),
         new EnemyTableBase(358, <EnemyTableModel>{
             "monster": "Spelunking5",
@@ -14516,7 +14515,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Kelp_Forest")
+            "displayName": "Kelp Forest"
         }),
         new EnemyTableBase(359, <EnemyTableModel>{
             "monster": "SpelunkingCard0",
@@ -14543,7 +14542,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Fearful_Tunnel")
+            "displayName": "Fearful Tunnel"
         }),
         new EnemyTableBase(360, <EnemyTableModel>{
             "monster": "SpelunkingCard1",
@@ -14570,7 +14569,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Decaying_Crevasse")
+            "displayName": "Decaying Crevasse"
         }),
         new EnemyTableBase(361, <EnemyTableModel>{
             "monster": "SpelunkingCard2",
@@ -14597,7 +14596,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Buried_Church")
+            "displayName": "Buried Church"
         }),
         new EnemyTableBase(362, <EnemyTableModel>{
             "monster": "SpelunkingCard3",
@@ -14624,7 +14623,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("One_Way_Opening")
+            "displayName": "One Way Opening"
         }),
         new EnemyTableBase(363, <EnemyTableModel>{
             "monster": "SpelunkingCard4",
@@ -14651,7 +14650,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Plunder_Cranny")
+            "displayName": "Plunder Cranny"
         }),
         new EnemyTableBase(364, <EnemyTableModel>{
             "monster": "SpelunkingCard5",
@@ -14678,7 +14677,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 }
             ],
-            "displayName": new GameText("Kelp_Forest")
+            "displayName": "Kelp Forest"
         })    
 ]
 }

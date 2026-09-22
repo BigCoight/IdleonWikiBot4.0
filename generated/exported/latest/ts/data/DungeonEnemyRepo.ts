@@ -1,5 +1,4 @@
 import { DungeonEnemyModel } from '../model/dungeonEnemyModel';
-import { GameText } from '../model/gameText';
 
 export class DungeonEnemyBase { constructor(public index: number, public data: DungeonEnemyModel) { } }
 
@@ -17,7 +16,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 3,
             "itemDropChance": 0.1,
             "cardDropChance": 0.01,
-            "displayName": new GameText("Healing_Rune")
+            "displayName": "Healing Rune"
         }),
         new DungeonEnemyBase(1, <DungeonEnemyModel>{
             "internalName": "frogG",
@@ -29,7 +28,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 3,
             "itemDropChance": 0.1,
             "cardDropChance": 0.007,
-            "displayName": new GameText("Frog")
+            "displayName": "Frog"
         }),
         new DungeonEnemyBase(2, <DungeonEnemyModel>{
             "internalName": "frogP",
@@ -41,7 +40,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 5,
             "itemDropChance": 0.1,
             "cardDropChance": 0.004,
-            "displayName": new GameText("Poisonic_Frog")
+            "displayName": "Poisonic Frog"
         }),
         new DungeonEnemyBase(3, <DungeonEnemyModel>{
             "internalName": "frogNest",
@@ -53,7 +52,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 6,
             "itemDropChance": 0.1,
             "cardDropChance": 0.003,
-            "displayName": new GameText("Frog_Nest")
+            "displayName": "Frog Nest"
         }),
         new DungeonEnemyBase(4, <DungeonEnemyModel>{
             "internalName": "frogBIG",
@@ -65,7 +64,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 8,
             "itemDropChance": 0.1,
             "cardDropChance": 0.0025,
-            "displayName": new GameText("Gigafrog")
+            "displayName": "Gigafrog"
         }),
         new DungeonEnemyBase(5, <DungeonEnemyModel>{
             "internalName": "frogD",
@@ -77,7 +76,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 15,
             "itemDropChance": 0.1,
             "cardDropChance": 0.0025,
-            "displayName": new GameText("Globohopper")
+            "displayName": "Globohopper"
         }),
         new DungeonEnemyBase(6, <DungeonEnemyModel>{
             "internalName": "frogY",
@@ -89,7 +88,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 25,
             "itemDropChance": 0.1,
             "cardDropChance": 0.0025,
-            "displayName": new GameText("King_Frog")
+            "displayName": "King Frog"
         }),
         new DungeonEnemyBase(7, <DungeonEnemyModel>{
             "internalName": "frogR",
@@ -101,7 +100,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 40,
             "itemDropChance": 0.1,
             "cardDropChance": 0.0025,
-            "displayName": new GameText("Lava_Slimer")
+            "displayName": "Lava Slimer"
         }),
         new DungeonEnemyBase(8, <DungeonEnemyModel>{
             "internalName": "frogW",
@@ -113,7 +112,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 75,
             "itemDropChance": 0.1,
             "cardDropChance": 0.0025,
-            "displayName": new GameText("Chromatium_Frog")
+            "displayName": "Chromatium Frog"
         }),
         new DungeonEnemyBase(9, <DungeonEnemyModel>{
             "internalName": "frogGG",
@@ -125,7 +124,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 600,
             "itemDropChance": 0.2,
             "cardDropChance": 0.004,
-            "displayName": new GameText("Eldritch_Croaker")
+            "displayName": "Eldritch Croaker"
         }),
         new DungeonEnemyBase(10, <DungeonEnemyModel>{
             "internalName": "frogGR",
@@ -137,7 +136,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 100,
             "itemDropChance": 0.1,
             "cardDropChance": 0.04,
-            "displayName": new GameText("Grandfrogger")
+            "displayName": "Grandfrogger"
         }),
         new DungeonEnemyBase(11, <DungeonEnemyModel>{
             "internalName": "JungleTree",
@@ -149,7 +148,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 3,
             "itemDropChance": 0.1,
             "cardDropChance": 0.01,
-            "displayName": new GameText("Jungle_Tree")
+            "displayName": "Jungle Tree"
         }),
         new DungeonEnemyBase(12, <DungeonEnemyModel>{
             "internalName": "Pet2",
@@ -161,7 +160,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 1,
             "itemDropChance": 0,
             "cardDropChance": 0,
-            "displayName": new GameText("Wild_Boar")
+            "displayName": "Wild Boar"
         }),
         new DungeonEnemyBase(13, <DungeonEnemyModel>{
             "internalName": "Pet5",
@@ -173,7 +172,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 1,
             "itemDropChance": 0,
             "cardDropChance": 0,
-            "displayName": new GameText("Chippy")
+            "displayName": "Chippy"
         }),
         new DungeonEnemyBase(14, <DungeonEnemyModel>{
             "internalName": "pghost",
@@ -185,7 +184,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 1,
             "itemDropChance": 0,
             "cardDropChance": 0,
-            "displayName": new GameText("Ghost")
+            "displayName": "Ghost"
         }),
         new DungeonEnemyBase(15, <DungeonEnemyModel>{
             "internalName": "rockS",
@@ -197,7 +196,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 10,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Skeleton_Rune")
+            "displayName": "Skeleton Rune"
         }),
         new DungeonEnemyBase(16, <DungeonEnemyModel>{
             "internalName": "jarSand",
@@ -209,7 +208,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 4,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Sandy_Pot")
+            "displayName": "Sandy Pot"
         }),
         new DungeonEnemyBase(17, <DungeonEnemyModel>{
             "internalName": "target",
@@ -221,7 +220,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 5,
             "itemDropChance": 0.1,
             "cardDropChance": 0.005,
-            "displayName": new GameText("Target")
+            "displayName": "Target"
         }),
         new DungeonEnemyBase(18, <DungeonEnemyModel>{
             "internalName": "mimicA",
@@ -233,7 +232,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 7,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Mimic")
+            "displayName": "Mimic"
         }),
         new DungeonEnemyBase(19, <DungeonEnemyModel>{
             "internalName": "shovelR",
@@ -245,7 +244,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 7,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Dig_Doug")
+            "displayName": "Dig Doug"
         }),
         new DungeonEnemyBase(20, <DungeonEnemyModel>{
             "internalName": "rocky",
@@ -257,7 +256,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 12,
             "itemDropChance": 0.1,
             "cardDropChance": 0.008,
-            "displayName": new GameText("Grumblo")
+            "displayName": "Grumblo"
         }),
         new DungeonEnemyBase(21, <DungeonEnemyModel>{
             "internalName": "crabcake",
@@ -269,7 +268,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 10,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Crabcake")
+            "displayName": "Crabcake"
         }),
         new DungeonEnemyBase(22, <DungeonEnemyModel>{
             "internalName": "coconut",
@@ -281,7 +280,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 16,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Mafioso")
+            "displayName": "Mafioso"
         }),
         new DungeonEnemyBase(23, <DungeonEnemyModel>{
             "internalName": "totem",
@@ -293,7 +292,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 30,
             "itemDropChance": 0.1,
             "cardDropChance": 0.07,
-            "displayName": new GameText("Lazlo")
+            "displayName": "Lazlo"
         }),
         new DungeonEnemyBase(24, <DungeonEnemyModel>{
             "internalName": "sandcastle",
@@ -305,7 +304,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 19,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Sand_Castle")
+            "displayName": "Sand Castle"
         }),
         new DungeonEnemyBase(25, <DungeonEnemyModel>{
             "internalName": "steakR",
@@ -317,7 +316,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 19,
             "itemDropChance": 0.1,
             "cardDropChance": 0.0025,
-            "displayName": new GameText("Beefie")
+            "displayName": "Beefie"
         }),
         new DungeonEnemyBase(26, <DungeonEnemyModel>{
             "internalName": "steak",
@@ -329,7 +328,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 22,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Tyson")
+            "displayName": "Tyson"
         }),
         new DungeonEnemyBase(27, <DungeonEnemyModel>{
             "internalName": "cactus",
@@ -341,7 +340,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 27,
             "itemDropChance": 0.1,
             "cardDropChance": 0.0025,
-            "displayName": new GameText("Cactopunk")
+            "displayName": "Cactopunk"
         }),
         new DungeonEnemyBase(28, <DungeonEnemyModel>{
             "internalName": "potatoB",
@@ -353,7 +352,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 35,
             "itemDropChance": 0.1,
             "cardDropChance": 0.0025,
-            "displayName": new GameText("Crescent_Spud")
+            "displayName": "Crescent Spud"
         }),
         new DungeonEnemyBase(29, <DungeonEnemyModel>{
             "internalName": "babaHour",
@@ -365,7 +364,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 100,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Biggie_Hours")
+            "displayName": "Biggie Hours"
         }),
         new DungeonEnemyBase(30, <DungeonEnemyModel>{
             "internalName": "babaMummy",
@@ -377,7 +376,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 80,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("King_Doot")
+            "displayName": "King Doot"
         }),
         new DungeonEnemyBase(31, <DungeonEnemyModel>{
             "internalName": "snakeZ",
@@ -389,7 +388,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 150,
             "itemDropChance": 0.1,
             "cardDropChance": 0.02,
-            "displayName": new GameText("Snakenhotep")
+            "displayName": "Snakenhotep"
         }),
         new DungeonEnemyBase(32, <DungeonEnemyModel>{
             "internalName": "PalmTree",
@@ -401,7 +400,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Palm_Tree")
+            "displayName": "Palm Tree"
         }),
         new DungeonEnemyBase(33, <DungeonEnemyModel>{
             "internalName": "Copper",
@@ -413,7 +412,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Copper")
+            "displayName": "Copper"
         }),
         new DungeonEnemyBase(34, <DungeonEnemyModel>{
             "internalName": "FishSmall",
@@ -425,7 +424,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Small_Fish")
+            "displayName": "Small Fish"
         }),
         new DungeonEnemyBase(35, <DungeonEnemyModel>{
             "internalName": "FishMed",
@@ -437,7 +436,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Medium_Fish")
+            "displayName": "Medium Fish"
         }),
         new DungeonEnemyBase(36, <DungeonEnemyModel>{
             "internalName": "Iron",
@@ -449,7 +448,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Iron")
+            "displayName": "Iron"
         }),
         new DungeonEnemyBase(37, <DungeonEnemyModel>{
             "internalName": "Gold",
@@ -461,7 +460,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Gold")
+            "displayName": "Gold"
         }),
         new DungeonEnemyBase(38, <DungeonEnemyModel>{
             "internalName": "Plat",
@@ -473,7 +472,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Plat")
+            "displayName": "Plat"
         }),
         new DungeonEnemyBase(39, <DungeonEnemyModel>{
             "internalName": "Void",
@@ -485,7 +484,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0,
-            "displayName": new GameText("Void")
+            "displayName": "Void"
         }),
         new DungeonEnemyBase(40, <DungeonEnemyModel>{
             "internalName": "iceBossZ",
@@ -497,7 +496,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 250,
             "itemDropChance": 0.1,
             "cardDropChance": 0.02,
-            "displayName": new GameText("Glaciaxus")
+            "displayName": "Glaciaxus"
         }),
         new DungeonEnemyBase(41, <DungeonEnemyModel>{
             "internalName": "sheep",
@@ -509,7 +508,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 0,
             "itemDropChance": 0.1,
             "cardDropChance": 0.01,
-            "displayName": new GameText("Sheepie")
+            "displayName": "Sheepie"
         }),
         new DungeonEnemyBase(42, <DungeonEnemyModel>{
             "internalName": "iceknight",
@@ -521,7 +520,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 65,
             "itemDropChance": 0.1,
             "cardDropChance": 0.017,
-            "displayName": new GameText("Ice_Guard")
+            "displayName": "Ice Guard"
         }),
         new DungeonEnemyBase(43, <DungeonEnemyModel>{
             "internalName": "flake",
@@ -533,7 +532,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 7,
             "itemDropChance": 0.1,
             "cardDropChance": 0.01,
-            "displayName": new GameText("Frost_Flake")
+            "displayName": "Frost Flake"
         }),
         new DungeonEnemyBase(44, <DungeonEnemyModel>{
             "internalName": "mamoth",
@@ -545,7 +544,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 10,
             "itemDropChance": 0.1,
             "cardDropChance": 0.01,
-            "displayName": new GameText("Mamooth")
+            "displayName": "Mamooth"
         }),
         new DungeonEnemyBase(45, <DungeonEnemyModel>{
             "internalName": "snowball",
@@ -557,7 +556,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 18,
             "itemDropChance": 0.1,
             "cardDropChance": 0.01,
-            "displayName": new GameText("Snowman")
+            "displayName": "Snowman"
         }),
         new DungeonEnemyBase(46, <DungeonEnemyModel>{
             "internalName": "thermostat",
@@ -569,7 +568,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 33,
             "itemDropChance": 0.1,
             "cardDropChance": 0.01,
-            "displayName": new GameText("Thermister")
+            "displayName": "Thermister"
         }),
         new DungeonEnemyBase(47, <DungeonEnemyModel>{
             "internalName": "eye",
@@ -581,7 +580,7 @@ export const initDungeonEnemyRepo = () => {
             "coins": 50,
             "itemDropChance": 0.1,
             "cardDropChance": 0.01,
-            "displayName": new GameText("Neyeptune")
+            "displayName": "Neyeptune"
         }),
         new DungeonEnemyBase(48, <DungeonEnemyModel>{
             "internalName": "Fillerzz3",

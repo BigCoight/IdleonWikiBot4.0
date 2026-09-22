@@ -2485,7 +2485,7 @@
     "tierRequirement": 2,
     "effect": "+{% Monster EXP While Active",
     "bonus": 3,
-    "displayName": "Ghost (Event) Card",
+    "displayName": "Ghost Card",
     "category": "Event",
     "order": 1
   },

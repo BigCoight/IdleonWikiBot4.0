@@ -20,7 +20,7 @@ export const initChapterRepo = () => {
                         "x2": 0
                     },
                     "x3": 1,
-                    "x4": 100,
+                    "requiredPages": 100,
                     "x5": 320,
                     "x6": 0
                 },
@@ -32,7 +32,7 @@ export const initChapterRepo = () => {
                         "x2": 1000
                     },
                     "x3": 1,
-                    "x4": 2000,
+                    "requiredPages": 2000,
                     "x5": 320,
                     "x6": 0
                 },
@@ -44,7 +44,7 @@ export const initChapterRepo = () => {
                         "x2": 2000
                     },
                     "x3": 1,
-                    "x4": 25000,
+                    "requiredPages": 25000,
                     "x5": 320,
                     "x6": 0
                 }
@@ -62,7 +62,7 @@ export const initChapterRepo = () => {
                         "x2": 0
                     },
                     "x3": 1,
-                    "x4": 100,
+                    "requiredPages": 100,
                     "x5": 320,
                     "x6": 0
                 },
@@ -74,7 +74,7 @@ export const initChapterRepo = () => {
                         "x2": 500
                     },
                     "x3": 1,
-                    "x4": 2500,
+                    "requiredPages": 2500,
                     "x5": 80,
                     "x6": 0
                 },
@@ -86,7 +86,7 @@ export const initChapterRepo = () => {
                         "x2": 1000
                     },
                     "x3": 1,
-                    "x4": 10000,
+                    "requiredPages": 10000,
                     "x5": 80,
                     "x6": 0
                 },
@@ -98,7 +98,7 @@ export const initChapterRepo = () => {
                         "x2": 1000
                     },
                     "x3": 1,
-                    "x4": 200000,
+                    "requiredPages": 200000,
                     "x5": 80,
                     "x6": 0
                 }
@@ -116,7 +116,7 @@ export const initChapterRepo = () => {
                         "x2": 500
                     },
                     "x3": 1,
-                    "x4": 100,
+                    "requiredPages": 100,
                     "x5": 150,
                     "x6": 0
                 },
@@ -128,7 +128,7 @@ export const initChapterRepo = () => {
                         "x2": 600
                     },
                     "x3": 1,
-                    "x4": 10000,
+                    "requiredPages": 10000,
                     "x5": 150,
                     "x6": 0
                 },
@@ -140,7 +140,7 @@ export const initChapterRepo = () => {
                         "x2": 1000
                     },
                     "x3": 1,
-                    "x4": 200000,
+                    "requiredPages": 200000,
                     "x5": 150,
                     "x6": 0
                 }
@@ -158,7 +158,7 @@ export const initChapterRepo = () => {
                         "x2": 400
                     },
                     "x3": 1,
-                    "x4": 100,
+                    "requiredPages": 100,
                     "x5": 0,
                     "x6": 0
                 },
@@ -170,7 +170,7 @@ export const initChapterRepo = () => {
                         "x2": 600
                     },
                     "x3": 1,
-                    "x4": 4000,
+                    "requiredPages": 4000,
                     "x5": 0,
                     "x6": 0
                 },
@@ -182,7 +182,7 @@ export const initChapterRepo = () => {
                         "x2": 1000
                     },
                     "x3": 1,
-                    "x4": 100000,
+                    "requiredPages": 100000,
                     "x5": 0,
                     "x6": 0
                 },
@@ -194,7 +194,7 @@ export const initChapterRepo = () => {
                         "x2": 2000
                     },
                     "x3": 1,
-                    "x4": 2500000,
+                    "requiredPages": 2500000,
                     "x5": 0,
                     "x6": 0
                 }
@@ -212,7 +212,7 @@ export const initChapterRepo = () => {
                         "x2": 1000
                     },
                     "x3": 1,
-                    "x4": 100,
+                    "requiredPages": 100,
                     "x5": 0,
                     "x6": 0
                 },
@@ -224,7 +224,7 @@ export const initChapterRepo = () => {
                         "x2": 3500
                     },
                     "x3": 1,
-                    "x4": 80000,
+                    "requiredPages": 80000,
                     "x5": 0,
                     "x6": 0
                 },
@@ -236,7 +236,7 @@ export const initChapterRepo = () => {
                         "x2": 3500
                     },
                     "x3": 1,
-                    "x4": 5000000,
+                    "requiredPages": 5000000,
                     "x5": 0,
                     "x6": 0
                 }
@@ -254,7 +254,7 @@ export const initChapterRepo = () => {
                         "x2": 3500
                     },
                     "x3": 1,
-                    "x4": 5000,
+                    "requiredPages": 5000,
                     "x5": 0,
                     "x6": 0
                 },
@@ -266,7 +266,7 @@ export const initChapterRepo = () => {
                         "x2": 3500
                     },
                     "x3": 1,
-                    "x4": 80000,
+                    "requiredPages": 80000,
                     "x5": 0,
                     "x6": 0
                 },
@@ -278,7 +278,7 @@ export const initChapterRepo = () => {
                         "x2": 6000
                     },
                     "x3": 1,
-                    "x4": 1000000,
+                    "requiredPages": 1000000,
                     "x5": 0,
                     "x6": 0
                 }
@@ -296,7 +296,7 @@ export const initChapterRepo = () => {
                         "x2": 1000
                     },
                     "x3": 1,
-                    "x4": 100,
+                    "requiredPages": 100,
                     "x5": 0,
                     "x6": 0
                 },
@@ -308,7 +308,7 @@ export const initChapterRepo = () => {
                         "x2": 3500
                     },
                     "x3": 1,
-                    "x4": 80000,
+                    "requiredPages": 80000,
                     "x5": 0,
                     "x6": 0
                 },
@@ -320,7 +320,7 @@ export const initChapterRepo = () => {
                         "x2": 3500
                     },
                     "x3": 1,
-                    "x4": 5000000,
+                    "requiredPages": 5000000,
                     "x5": 0,
                     "x6": 0
                 }

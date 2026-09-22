@@ -5,7 +5,7 @@ export interface ChapterBonusModel {
     name: GameText,
     scaling?: ScalingModel,
     x3: number,
-    x4: number,
+    requiredPages: number,
     x5: number,
     x6: number
 }

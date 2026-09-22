@@ -4,7 +4,7 @@
     "cost": 50,
     "internalName": "UImain_a",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -12,7 +12,7 @@
     "cost": 15,
     "internalName": "UImain_b",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -20,7 +20,7 @@
     "cost": 15,
     "internalName": "UImain_c",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -28,7 +28,7 @@
     "cost": 25,
     "internalName": "UImain_d",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -36,7 +36,7 @@
     "cost": 40,
     "internalName": "UImain_e",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -44,7 +44,7 @@
     "cost": 35,
     "internalName": "UImain_f",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -52,7 +52,7 @@
     "cost": 40,
     "internalName": "UImain_g",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -60,7 +60,7 @@
     "cost": 30,
     "internalName": "UImain_h",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -68,7 +68,7 @@
     "cost": 25,
     "internalName": "UImain_i",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -76,7 +76,7 @@
     "cost": 20,
     "internalName": "UImain_j",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -84,7 +84,7 @@
     "cost": 60,
     "internalName": "UImain_k",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -92,7 +92,7 @@
     "cost": 20,
     "internalName": "UImain_l",
     "description": "filler",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "UI"
   },
   {
@@ -100,7 +100,7 @@
     "cost": 999,
     "internalName": "EquipmentHats10",
     "description": "The legendary Pink Headband",
-    "x1": 1,
+    "grantsNamedItem": 1,
     "section": "Items"
   },
   {
@@ -108,7 +108,7 @@
     "cost": 14,
     "internalName": "Quest69",
     "description": "25 Skulls for Killroy's Shop, deposited instantly for use",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "Items"
   },
   {
@@ -116,7 +116,7 @@
     "cost": 25,
     "internalName": "TalentBook1",
     "description": "Trophy Star Talent book with random Max LV up to Lv 100",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "Items"
   },
   {
@@ -124,7 +124,7 @@
     "cost": 25,
     "internalName": "TalentBook1",
     "description": "Death Star Talent book with random Max LV up to Lv 100",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "Items"
   },
   {
@@ -132,7 +132,7 @@
     "cost": 125,
     "internalName": "EquipmentHats84",
     "description": "A little crow on a hat, perfect for premiumify-ing",
-    "x1": 1,
+    "grantsNamedItem": 1,
     "section": "Items"
   },
   {
@@ -140,7 +140,7 @@
     "cost": 12,
     "internalName": "FoodG",
     "description": "100 Gold Food of the type shown to the left",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "Items"
   },
   {
@@ -148,7 +148,7 @@
     "cost": 12,
     "internalName": "EquipmentStatues",
     "description": "1000 Statues of the type shown to the left",
-    "x1": 0,
+    "grantsNamedItem": 0,
     "section": "Items"
   },
   {
@@ -156,7 +156,7 @@
     "cost": 2,
     "internalName": "Quest76",
     "description": "Alter your daily reset time forward or backward by 15 mins",
-    "x1": 1,
+    "grantsNamedItem": 1,
     "section": "Items"
   },
   {
@@ -164,7 +164,7 @@
     "cost": 50,
     "internalName": "Quest77",
     "description": "Shift time forward by 24 hours, triggering daily bonuses and resets",
-    "x1": 1,
+    "grantsNamedItem": 1,
     "section": "Items"
   }
 ]
