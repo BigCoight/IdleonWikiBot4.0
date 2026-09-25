@@ -1,6 +1,6 @@
 <noinclude>
-One row of the drop table [[Template:ItemDropHead]] opens. Drawn by
-[[Template:ItemSources]], once per source with a chance.
+One row of the source table [[Template:ItemDropHead]] opens. Drawn by
+[[Template:ItemSources]], once per way the item is obtained.
 
 === Parameters ===
 {| class="wikitable"
@@ -8,15 +8,19 @@ One row of the drop table [[Template:ItemDropHead]] opens. Drawn by
 |-
 | <code>1</code> || The source. Wikitext, so it may be a link. Nothing is drawn without it.
 |-
-| <code>2</code> || The chance, 0 to 1. Rendered by [[Template:Chancedisplay]].
+| <code>2</code> || What kind of source it is &mdash; ''Drop'', ''Quest reward'', ''Shop''.
 |-
-| <code>3</code> || The quantity, centred.
+| <code>3</code> || The chance, 0 to 1, rendered by [[Template:Chancedisplay]]. A source that is given rather than rolled for leaves it out and shows a dash.
+|-
+| <code>4</code> || The quantity. A dash where the game states none.
 |}
 
 === Usage ===
-<pre>{{ItemDropRow|[[Copper Vein]]|0.25|1-3}}</pre>
+<pre>{{ItemDropRow|[[Dewdrop Bronze Chest]]|Drop|0.6|30}}
+{{ItemDropRow|[[Copper Vein]]|Skilling||1-3}}</pre>
 </noinclude><includeonly>
 {{#if:{{{1|}}}|{{!}}-
 {{!}}{{{1}}}
-{{!}}{{Chancedisplay|{{{2|}}}}}
-{{!}}style="text-align:center;"{{!}}{{{3|}}}}}</includeonly>
+{{!}}{{{2|}}}
+{{!}}style="text-align:center;"{{!}}{{#if:{{{3|}}}|{{Chancedisplay|{{{3}}}}}|&mdash;}}
+{{!}}style="text-align:center;"{{!}}{{#if:{{{4|}}}|{{{4}}}|&mdash;}}}}</includeonly>

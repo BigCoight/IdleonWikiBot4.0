@@ -1,0 +1,111 @@
+<noinclude>
+Declares and fills the '''WrittenSourceData''' Cargo table &mdash; where an item
+comes from when the game's own files do not say. One call per source, on the
+page of the item it is about.
+
+It draws nothing. [[Template:ItemSources]] reads the table and puts these rows
+in the tables it draws, beside the sources the bot reads from the game.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Required !! What it is
+|-
+| <code>Item</code> || '''yes''' || The item's name, as [[Template:ItemDataStore|ItemData]] spells it.
+|-
+| <code>Source</code> || '''yes''' || Where the item comes from, in words. ''Gem Shop'', ''Killroy's Slaughterhouse''.
+|-
+| <code>Link</code> || '''yes''' || The page that explains it, as the inside of a link: <code>Events/Easter</code>, or <code>Arcade#Copper-0{{!}}Arcade</code> to land on a section.
+|-
+| <code>SpecialText</code> || no || A few words telling this source from another on the same page &mdash; ''World 3'', ''Any Difficulty''.
+|-
+| <code>Chance</code> || no || How often it drops, 0 to 1. <code>0.05</code> is drawn as ''1 in 20''. Left out where nobody has measured it, which shows a dash rather than a rate.
+|-
+| <code>Quantity</code> || no || How many at a time.
+|-
+| <code>Category</code> || no || What kind of source it is, e.g. ''Skilling''. Shown in the Type column. Two values also decide which table a list puts the item in: <code>Limited</code> for a source that is not always available, and <code>Dungeon</code> for one inside a dungeon.
+|-
+| <code>EventRules</code> || no || Anything non-empty marks a source that only drops during an event.
+|}
+
+=== Source and Link are required, and not taken from the page ===
+[[Template:Sources/datarow]] defaults both to <code><nowiki>{{PAGENAME}}</nowiki></code>,
+which suits a call written on the hub page that ''is'' the source. These calls
+sit on the item's own page, where the page name is the item &mdash; never its
+source &mdash; so a call leaving them out would say the item comes from itself.
+They are written out instead.
+
+=== It decides which table an item list puts the item in ===
+[[Template:ItemTable]] reads these rows and splits a list four ways. An item
+goes in the first group it belongs to:
+
+{| class="wikitable"
+! Group !! What puts it there
+|-
+| ''limited-time'' || <code>Category=Limited</code>, <code>Event</code> or <code>Retired</code>; <code>EventRules</code> set; or a <code>Link</code> starting <code>Events</code> or naming a <code>#Limited</code> or <code>#Retired</code> section
+|-
+| ''dungeon'' || <code>Category=Dungeon</code>, or any <code>Category</code> or <code>Link</code> with ''dungeon'' in it &mdash; <code>Dungeon Shop</code> and a link to <code>Dungeons#Keychains</code> both count
+|-
+| ''not obtainable'' || no row here '''and''' none in [[Template:ItemSourceStore|ItemSourceData]]
+|-
+| the plain table || anything else
+|}
+
+One event row is enough: an item with five sources, one of them an event, is an
+event item.
+
+Adding a row here can only move an item '''into''' a group. The sources the bot
+reads from the game are in <code>ItemSourceData</code> and cannot be edited from
+the wiki, so an item the game gives out never becomes ''not obtainable''.
+
+=== Usage ===
+A source the game's files do not carry:
+<pre>{{ItemWrittenSourceStore|Item=Copper Ore|Source=Mining-Copper Vein
+ |Link=Mining|SpecialText=[[Copper Vein]]|Category=Skilling}}</pre>
+
+A drop that only happens once something is unlocked. The condition goes in
+<code>SpecialText</code>, which is drawn after the link, and the rate in
+<code>Chance</code>:
+<pre>{{ItemWrittenSourceStore|Item=Charcoal Hat|Source=Ricecake|Link=Ricecake
+ |SpecialText=Only after unlocking it in [[Sneaking{{!}}Ninja Castle]]
+ |Chance=0.05|Quantity=1}}</pre>
+
+Leave <code>Chance</code> out where nobody has measured the rate. The cell then
+shows a dash, which says less than a number somebody guessed.
+
+A source that is not always there but is no event &mdash; a Gem Shop special,
+or something retired:
+<pre>{{ItemWrittenSourceStore|Item=Angel Wings|Source=Gem Shop
+ |Link=Gem Shop#Limited Specials{{!}}Gem Shop|Category=Limited}}</pre>
+
+Putting a hat in the limited-time table as an event &mdash; the
+<code>Category</code> is what does it, and the link names the event's page:
+<pre>{{ItemWrittenSourceStore|Item=Pumpkin Hat|Source=Falloween Event
+ |Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}</pre>
+
+'''A pipe inside a value is written''' <code><nowiki>{{!}}</nowiki></code>. A
+plain one would end the parameter and leave the rest as a positional one, so
+<code>Link=Events/Falloween|Falloween Treat</code> silently loses its label.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/ItemWrittenSourceStore]].
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=WrittenSourceData
+ |Item=String (mandatory)
+ |Source=String
+ |Link=Wikitext
+ |SpecialText=Wikitext
+ |Category=String
+ |EventRules=Boolean
+ |Chance=Float
+ |Quantity=Float
+}}</noinclude><includeonly><span style="display:none">{{#cargo_store:_table=WrittenSourceData
+ |Item={{{Item|}}}
+ |Source={{{Source|}}}
+ |Link={{{Link|}}}
+ |SpecialText={{{SpecialText|None}}}
+ |Category={{{Category|None}}}
+ |EventRules={{#if:{{{EventRules|}}}|1|0}}
+ |Chance={{{Chance|}}}
+ |Quantity={{{Quantity|}}}
+}}</span></includeonly>

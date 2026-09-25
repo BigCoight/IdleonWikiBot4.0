@@ -1,0 +1,164 @@
+6 item articles; 2344 items the game defines; 1515 hand-written sources over 831 items
+  read 6/6
+
+
+      6  would be rewritten
+    Copper Ore  238 -> 206 (-32)
+      --- Copper Ore (on the wiki)
+      +++ Copper Ore (proposed)
+      @@ -1,10 +1,6 @@
+      -{{InfoItem
+      -|type=Ore
+      -|hascard=yes
+      -|description=Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 15 Seconds per Bar using Forge Slot 1. 
+      -|sellprice=3
+      -|notes=
+      -}}
+      -{{detdrops/head}}
+      -{{detdrops|[[Dewdrop Bronze Chest]]|0.6|30}}
+      -|}
+      +{{ItemInfobox}}
+      +{{ItemWrittenSourceStore|Item=Copper Ore|Source=Mining-Copper Vein|Link=Mining|SpecialText=[[Copper Vein]]|Category=Skilling}}
+      +{{ItemSources}}
+      +{{ItemRecipe}}
+      +{{ItemSections}}
+      +{{ItemUsedIn}}
+    Gem  1,808 -> 3,055 (+1,247)
+      --- Gem (on the wiki)
+      +++ Gem (proposed)
+      @@ -1,30 +1,31 @@
+      -{{InfoItem
+      -|type=Gem
+      -|description=Hold down to add these gems to your account. You can then spend them in the Gem Shop!
+      -|sellprice=69
+      -|source=
+      -|notes={{Otheruses|the gem shop currency}}
+      -}}
+      -{{detdrops/head}}
+      -{{detdrops|[[King Doot]]|0.6|8}}
+      -{{detdrops|[[Colosseum/Dewdrop#Bronze Chest|Dewdrop Bronze Chest]]|0.05|1}}
+      -{{detdrops|[[Colosseum/Dewdrop#Silver Chest|Dewdrop Silver Chest]]|0.12|1}}
+      -{{detdrops|[[Colosseum/Dewdrop#Golden Chest|Dewdrop Golden Chest]]|0.3|1}}
+      -{{detdrops|[[Colosseum/Sandstone#Bronze Chest|Sandstone Bronze Chest]]|0.1|1}}
+      -{{detdrops|[[Colosseum/Sandstone#Silver Chest|Sandstone Silver Chest]]|0.2|1}}
+      -{{detdrops|[[Colosseum/Sandstone#Golden Chest|Sandstone Golden Chest]]|0.4|1}}
+      -{{detdrops|[[Colosseum/Chillsnap#Bronze Chest|Chillsnap Bronze Chest]]|0.12|1}}
+      -{{detdrops|[[Colosseum/Chillsnap#Silver Chest|Chillsnap Silver Chest]]|0.23|1}}
+      -{{detdrops|[[Colosseum/Chillsnap#Golden Chest|Chillsnap Golden Chest]]|0.45|1}}
+      -{{detdrops|[[Biggie Hours]]|0.4|5.0}}
+      -{{detdrops|[[Colosseum/Astro#Bronze Chest|Astro Bronze Chest]]|0.12|1}}
+      -{{detdrops|[[Colosseum/Astro#Silver Chest|Astro Silver Chest]]|0.23|1}}
+      -{{detdrops|[[Colosseum/Astro#Golden Chest|Astro Golden Chest]]|0.45|1}}
+      -{{detdrops|[[Gem Envelope]]|0.0001|10,000}}
+      -{{detdrops|[[Gem Envelope]]|0.0009|1,000}}
+      -{{detdrops|[[Gem Envelope]]|0.009|200}}
+      -{{detdrops|[[Gem Envelope]]|0.19|6 to 30}}
+      -{{detdrops|[[Gem Envelope]]|0.80|2 to 4}}
+      -|}
+      +{{ItemInfobox}}
+      +{{Otheruses|the gem shop currency}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=4th Anniversary Event|Link=Events/Anniversary{{!}}4th Anniversary Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Alchemy Liquid Shop 1|Link=Alchemy#Liquids{{!}}Alchemy Shop|Category=Alchemy}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Alchemy: Level up Gift|Link=Alchemy#Level up Gift}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Anniversary Box|Link=Events/Anniversary{{!}}3rd Anniversary Event Boxes}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Arcade|Link=Arcade}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Easter Event|Link=Events/Easter{{!}}Egg Capsule|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Falloween Event|Link=Events/Falloween{{!}}Falloween Treat|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Gem Envelope|Link=Events/iOS Release{{!}}Gem Envelope|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Giant Monsters|Link=Giant Monsters}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Giftmas 2020|Link=Events/Giftmas{{!}}Giftmas Box|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Giftmas 2021|Link=Events/Giftmas{{!}}2021 Giftmas Box|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Giftmas 2024|Link=Events/Giftmas{{!}}Giftmas Present|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Giftmas 2025|Link=Events/Giftmas{{!}}Giftmas Gift|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Guild Giftbox|Link=Guild Giftbox}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Idle Skilling Crossover Event|Link=Events/Idle Skilling Crossover{{!}}Idle Skilling Crossover|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Its Your Birthday!|Link=Journeyman#It's Your Birthday Droptable{{!}}It's Your Birthday Talent|Category=Talents}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Level Up Gift|Link=Alchemy#Level Up Gift Rewards{{!}}Level Up Gift Bubble|Category=Bubble}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Phone Box|Link=Events/iOS Release{{!}}Phone Box|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Spring Splendor Event|Link=Events/Spring Splendor{{!}}Spring Splendor Event|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Summer Break Event|Link=Events/Summer Break{{!}}Summer Cooler|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Twitch Prizes|Link=Twitch Prizes}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Valentslimes Day|Link=Events/Valentslimes Day{{!}}Choco Box|Category=Event}}
+      +{{ItemWrittenSourceStore|Item=Gem|Source=Valentslimes Day 2025|Link=Events/Valentslimes Day{{!}}Choco Box|Category=Event}}
+      +{{ItemSources}}
+      +{{ItemRecipe}}
+      +{{ItemSections}}
+      +{{ItemUsedIn}}
+       
+       <h2 style="clear:right;">Gem Quests</h2>
+      @@ -39,3 +40,2 @@
+       |outro=</td></tr></table>
+       }}
+      -|}
+    Oak Logs Card  232 -> 171 (-61)
+      --- Oak Logs Card (on the wiki)
+      +++ Oak Logs Card (proposed)
+      @@ -1,14 +1,6 @@
+      -{{InfoCard
+      -|title=Oak Logs Card
+      -|dropchance=0.0004
+      -|order=5
+      -|category=Easy Resources
+      -|effect=+ Base Defence
+      -|bonus=3
+      -|reqtier=10.0
+      -|sellprice=1
+      -|notes=
+      -}}
+      -{{detdrops/head}}
+      -{{detdrops|[[Choppin#Drops|Choppin Oak Tree]]|0.0004|1}}
+      -|}
+      +{{ItemInfobox}}
+      +{{ItemWrittenSourceStore|Item=Oak Logs Card|Source=Newbie Card Pack|Link=Newbie Card Pack}}
+      +{{ItemSources}}
+      +{{ItemRecipe}}
+      +{{ItemSections}}
+      +{{ItemUsedIn}}
+    Sword Stamp  233 -> 227 (-6)
+      --- Sword Stamp (on the wiki)
+      +++ Sword Stamp (proposed)
+      @@ -1,9 +1,7 @@
+      -{{InfoStamp
+      -|type=Combat Stamp
+      -|bonus=+ Base Damage
+      -|number=1
+      -|material=Spore Cap
+      -|sellprice=500
+      -|notes=
+      -}}
+      -{{stampdata|stype=BaseDmg|ftype=add|x1=1|x2=0|i4=5|material=Spore Cap|i6=3|i7=5|i8=10|i9=1.2|i10=0|i11={} Base Damage|i12=3}}
+      +{{ItemInfobox}}
+      +{{ItemWrittenSourceStore|Item=Sword Stamp|Source=Mr Pigibank|Link=Mr Pigibank}}
+      +{{ItemWrittenSourceStore|Item=Sword Stamp|Source=Start|Link=Start}}
+      +{{ItemSources}}
+      +{{ItemRecipe}}
+      +{{ItemSections}}
+      +{{ItemUsedIn}}
+    Acorn Topper  188 -> 183 (-5)
+      --- Acorn Topper (on the wiki)
+      +++ Acorn Topper (proposed)
+      @@ -1,3 +1,4 @@
+      -{{ItemInfobox|notes=This recipe is unlocked from the World 1 [[Achievements#tabber-Blunder_Hills|Based Roots]] achievement.}}
+      +{{ItemInfobox}}
+      +This recipe is unlocked from the World 1 [[Achievements#tabber-Blunder_Hills|Based Roots]] achievement.
+       {{ItemSources}}
+       {{ItemRecipe}}
+    Newbie Card Pack  4,953 -> 4,981 (+28)
+      --- Newbie Card Pack (on the wiki)
+      +++ Newbie Card Pack (proposed)
+      @@ -1,6 +1,7 @@
+      -{{InfoItem
+      -|type=Card Pack
+      -|description=Hold down to open the pack! The cards drop on the ground, make sure to pick them up!! 
+      -|sellprice=1
+      -|notes=Contains 3 cards from these sets: Blunder Hills, Easy Resources, Bosses n Nightmares (15% Chance).<table class='wikitable mw-collapsible mw-collapsed'><tr><th>Card</th><th>Rate</th><th>Notes</th></tr><tr><td>{{ItemDisplay|Green Mushroom Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Red Mushroom Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Frog Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Bored Bean Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Slime Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Baby Boa Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Carrotman Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Glublin Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Wode Board Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Gigafrog Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Poop Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Rat Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Walking Stick Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Nutto Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Crystal Carrot Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Wood Mushroom Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Copper Ore Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Iron Ore Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Gold Ore Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Oak Logs Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Bleach Logs Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Jungle Logs Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Forest Fibres Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Goldfish Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Hermit Can Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Jellyfish Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Fly Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Butterfly Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Fire Forge Card}}</td><td>{{Chancedisplay|0.0285}}</td><td></td></tr><tr><td>{{ItemDisplay|Radiant Amarok Card}}</td><td>{{Chancedisplay|0.005}}</td><td>Guaranteed if the following conditions are met:* You don't have Gold Nightmare Amarok* have Silver Chaotic Amarok+* and Silver Normal Amarok+</td></tr><tr><td>{{ItemDisplay|Baba Yaga Card}}</td><td>{{Chancedisplay|0.015}}</td><td></td></tr><tr><td>{{ItemDisplay|Dr Defecaus Card}}</td><td>{{Chancedisplay|0.0175}}</td><td></td></tr><tr><td>{{ItemDisplay|Amarok Card}}</td><td>{{Chancedisplay|0.0125}}</td><td></td></tr></table><noinclude>{{Sources/datarow|Item=Green Mushroom Card}}{{Sources/datarow|Item=Red Mushroom Card}}{{Sources/datarow|Item=Frog Card}}{{Sources/datarow|Item=Bored Bean Card}}{{Sources/datarow|Item=Slime Card}}{{Sources/datarow|Item=Baby Boa Card}}{{Sources/datarow|Item=Carrotman Card}}{{Sources/datarow|Item=Glublin Card}}{{Sources/datarow|Item=Wode Board Card}}{{Sources/datarow|Item=Gigafrog Card}}{{Sources/datarow|Item=Poop Card}}{{Sources/datarow|Item=Rat Card}}{{Sources/datarow|Item=Walking Stick Card}}{{Sources/datarow|Item=Nutto Card}}{{Sources/datarow|Item=Crystal Carrot Card}}{{Sources/datarow|Item=Wood Mushroom Card}}{{Sources/datarow|Item=Copper Ore Card}}{{Sources/datarow|Item=Iron Ore Card}}{{Sources/datarow|Item=Gold Ore Card}}{{Sources/datarow|Item=Oak Logs Card}}{{Sources/datarow|Item=Bleach Logs Card}}{{Sources/datarow|Item=Jungle Logs Card}}{{Sources/datarow|Item=Forest Fibres Card}}{{Sources/datarow|Item=Goldfish Card}}{{Sources/datarow|Item=Hermit Can Card}}{{Sources/datarow|Item=Jellyfish Card}}{{Sources/datarow|Item=Fly Card}}{{Sources/datarow|Item=Butterfly Card}}{{Sources/datarow|Item=Fire Forge Card}}{{Sources/datarow|Item=Radiant Amarok Card}}{{Sources/datarow|Item=Baba Yaga Card}}{{Sources/datarow|Item=Dr Defecaus Card}}{{Sources/datarow|Item=Amarok Card}}</noinclude>
+      -}}
+      +{{ItemInfobox}}
+      +Contains 3 cards from these sets: Blunder Hills, Easy Resources, Bosses n Nightmares (15% Chance).<table class='wikitable mw-collapsible mw-collapsed'><tr><th>Card</th><th>Rate</th><th>Notes</th></tr><tr><td>{{ItemDisplay|Green Mushroom Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Red Mushroom Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Frog Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Bored Bean Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Slime Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Baby Boa Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Carrotman Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Glublin Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Wode Board Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Gigafrog Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Poop Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Rat Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Walking Stick Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Nutto Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Crystal Carrot Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Wood Mushroom Card}}</td><td>{{Chancedisplay|0.035625}}</td><td></td></tr><tr><td>{{ItemDisplay|Copper Ore Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Iron Ore Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Gold Ore Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Oak Logs Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Bleach Logs Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Jungle Logs Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Forest Fibres Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Goldfish Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Hermit Can Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Jellyfish Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Fly Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Butterfly Card}}</td><td>{{Chancedisplay|0.0292916666666667}}</td><td></td></tr><tr><td>{{ItemDisplay|Fire Forge Card}}</td><td>{{Chancedisplay|0.0285}}</td><td></td></tr><tr><td>{{ItemDisplay|Radiant Amarok Card}}</td><td>{{Chancedisplay|0.005}}</td><td>Guaranteed if the following conditions are met:* You don't have Gold Nightmare Amarok* have Silver Chaotic Amarok+* and Silver Normal Amarok+</td></tr><tr><td>{{ItemDisplay|Baba Yaga Card}}</td><td>{{Chancedisplay|0.015}}</td><td></td></tr><tr><td>{{ItemDisplay|Dr Defecaus Card}}</td><td>{{Chancedisplay|0.0175}}</td><td></td></tr><tr><td>{{ItemDisplay|Amarok Card}}</td><td>{{Chancedisplay|0.0125}}</td><td></td></tr></table><noinclude>{{Sources/datarow|Item=Green Mushroom Card}}{{Sources/datarow|Item=Red Mushroom Card}}{{Sources/datarow|Item=Frog Card}}{{Sources/datarow|Item=Bored Bean Card}}{{Sources/datarow|Item=Slime Card}}{{Sources/datarow|Item=Baby Boa Card}}{{Sources/datarow|Item=Carrotman Card}}{{Sources/datarow|Item=Glublin Card}}{{Sources/datarow|Item=Wode Board Card}}{{Sources/datarow|Item=Gigafrog Card}}{{Sources/datarow|Item=Poop Card}}{{Sources/datarow|Item=Rat Card}}{{Sources/datarow|Item=Walking Stick Card}}{{Sources/datarow|Item=Nutto Card}}{{Sources/datarow|Item=Crystal Carrot Card}}{{Sources/datarow|Item=Wood Mushroom Card}}{{Sources/datarow|Item=Copper Ore Card}}{{Sources/datarow|Item=Iron Ore Card}}{{Sources/datarow|Item=Gold Ore Card}}{{Sources/datarow|Item=Oak Logs Card}}{{Sources/datarow|Item=Bleach Logs Card}}{{Sources/datarow|Item=Jungle Logs Card}}{{Sources/datarow|Item=Forest Fibres Card}}{{Sources/datarow|Item=Goldfish Card}}{{Sources/datarow|Item=Hermit Can Card}}{{Sources/datarow|Item=Jellyfish Card}}{{Sources/datarow|Item=Fly Card}}{{Sources/datarow|Item=Butterfly Card}}{{Sources/datarow|Item=Fire Forge Card}}{{Sources/datarow|Item=Radiant Amarok Card}}{{Sources/datarow|Item=Baba Yaga Card}}{{Sources/datarow|Item=Dr Defecaus Card}}{{Sources/datarow|Item=Amarok Card}}</noinclude>
+      +{{ItemWrittenSourceStore|Item=Newbie Card Pack|Source=Gem Shop|Link=Gem Shop#Cards{{!}}Gem Shop}}
+      +{{ItemSources}}
+      +{{ItemRecipe}}
+      +{{ItemSections}}
+      +{{ItemUsedIn}}
+
+dry run -- nothing was sent. Pass --upload to make these edits.

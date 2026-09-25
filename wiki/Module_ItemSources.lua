@@ -23,6 +23,20 @@ local KIND = {
     Custom = 'Other',
 }
 
+-- Where a kind's own page is, for a source the game never names: a recipe's
+-- source is the anvil and nothing else, so `Smithing` is the whole answer.
+-- Only the kinds that have a page are here; `Flurbo Shop` and `Skull Shop` have
+-- none, so they are drawn as words.
+local KIND_PAGE = {
+    Recipe = 'Smithing',
+    AnvilProduce = 'Anvil',
+    Refinery = 'Refinery',
+    PostOffice = 'Post Office',
+    GemShop = 'Gem Shop',
+    Bundle = 'Bundle',
+    Keychain = 'Keychains',
+}
+
 -- Kinds whose `SourceName` is reliably a page title, so the name may be linked
 -- without being told which page it is.
 --
@@ -59,10 +73,15 @@ local function cell(one)
     if LINKED[one.Kind] and name ~= '' then
         return '[[' .. name .. ']]'
     end
-    -- Empty. `NamedBy` says `Kind` where the kind is the whole answer -- a
-    -- recipe's source is the anvil -- and `Unnamed` where nothing in the game
-    -- spells one out. The Type column beside this one says what it is.
-    return name ~= '' and name or '&mdash;'
+    -- No name of its own. `NamedBy` says `Kind` where the kind is the whole
+    -- answer -- a recipe's source is the anvil -- so the kind is drawn, linked
+    -- where it has a page. `Unnamed` is where nothing in the game spells one
+    -- out, and a dash is the honest answer to that.
+    if name ~= '' then return name end
+    local page = KIND_PAGE[one.Kind]
+    if page ~= nil then return '[[' .. page .. ']]' end
+    local said = KIND[one.Kind]
+    return said ~= nil and said or '&mdash;'
 end
 
 local function number(text)
@@ -105,11 +124,15 @@ end
 
 --- What an editor has written down about where this item comes from.
 --
--- Mostly sources the game's tables do not hold: Copper Ore's chest is read from
--- the game, and the vein it is mined from is written here.
+-- Sources the game's tables do not hold: Copper Ore's chest is read from the
+-- game, and the vein it is mined from is written here.
+--
+-- `WrittenSourceData`, which the item pages fill themselves, a call per source.
+-- `ExtraSourceData` still holds the same sources, written on the hub pages that
+-- record them, so reading both would draw every one of them twice.
 local function written(name)
-    local rows = mw.ext.cargo.query('ExtraSourceData',
-        'Source,Link,SpecialText,Category',
+    local rows = mw.ext.cargo.query('WrittenSourceData',
+        'Source,Link,SpecialText,Category,Chance,Quantity',
         { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '200' })
     local out = {}
     for _, row in ipairs(rows) do
@@ -140,44 +163,34 @@ local function written_kind(row)
     return 'Noted by an editor'
 end
 
--- The drop table, built out of the wiki's own row template.
+--- Every way the item is obtained, in one table.
 --
--- `{{ItemDropRow}}` draws it, taking source, chance and quantity positionally.
-local function drops(rows, name)
-    if #rows == 0 then return '' end
-    local out = { '{{ItemDropHead|Detailed Drop Details for ' .. name .. '}}' }
-    for _, one in ipairs(rows) do
+-- One table rather than two. The split was `{{detdrops}}`'s: it has a Chance
+-- column and nothing else, so a quest reward and a shop purchase had to go
+-- somewhere separate. This draws the Type column itself, and a source that is
+-- given rather than rolled for shows a dash where a rate would be.
+--
+-- Drops lead, because a rate is what most readers come for, and the sources an
+-- editor wrote that match nothing the bot found close the table.
+local function sources(dropped, rest, hand, name)
+    if #dropped == 0 and #rest == 0 and #hand == 0 then return '' end
+    local out = { '{{ItemDropHead|Sources for ' .. name .. '}}' }
+    for _, one in ipairs(dropped) do
         out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. '|' ..
+            (KIND[one.Kind] or one.Kind or '') .. '|' ..
             number(one.Chance) .. '|' .. number(one.Quantity) .. '}}'
     end
-    out[#out + 1] = '|}'
-    return table.concat(out, '\n')
-end
-
--- Everything that is not a drop, which is everything with no chance attached:
--- a quest reward is given, not rolled for, and a shop sells what it sells.
--- `{{ItemDropRow}}` has a Chance column and cannot hold these.
-local function others(rows, name, hand)
-    hand = hand or {}
-    if #rows == 0 and #hand == 0 then return '' end
-    local out = {
-        '{|class="wikitable sortable mw-collapsible mw-collapsed" style="width:45%"',
-        '|+ Other Sources for ' .. name,
-        '! Source !! Type !! Quantity',
-    }
-    for _, one in ipairs(rows) do
-        local qty = number(one.Quantity)
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. cell(one)
-        out[#out + 1] = '|' .. (KIND[one.Kind] or one.Kind or '')
-        out[#out + 1] = '|style="text-align:center;"|' ..
-            (qty ~= '' and qty or '&mdash;')
+    for _, one in ipairs(rest) do
+        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. '|' ..
+            (KIND[one.Kind] or one.Kind or '') .. '||' ..
+            number(one.Quantity) .. '}}'
     end
     for _, said in ipairs(hand) do
-        out[#out + 1] = '|-'
-        out[#out + 1] = '|' .. written_cell(said)
-        out[#out + 1] = '|' .. written_kind(said)
-        out[#out + 1] = '|style="text-align:center;"|&mdash;'
+        -- A written row states its own rate where somebody has measured one.
+        -- Left out it draws a dash, which says less than a guess.
+        out[#out + 1] = '{{ItemDropRow|' .. written_cell(said) .. '|' ..
+            written_kind(said) .. '|' .. number(said.Chance) .. '|' ..
+            number(said.Quantity) .. '}}'
     end
     out[#out + 1] = '|}'
     return table.concat(out, '\n')
@@ -246,6 +259,154 @@ function p.summary(internal, name)
     return table.concat(out, ', ')
 end
 
+--- The Source line for many items at once, for a list table.
+--
+-- Two queries for the whole list rather than two per item: a list of 280 cards
+-- asking one at a time is 560 Cargo queries and the page runs out of Lua time
+-- before it finishes.
+--
+-- @param wanted list of { internal = ..., name = ... }
+-- @return a map from internal name to wikitext, one to whether anything gives
+--         the item out at all, one to whether any of it is an event, one to
+--         whether any of it is a dungeon, and one holding the rate and
+--         quantity a list can show
+function p.bulk(wanted)
+    local internals, names = {}, {}
+    for _, one in ipairs(wanted) do
+        internals[#internals + 1] = '"' .. one.internal .. '"'
+        names[#names + 1] = '"' .. likeness(one.name) .. '"'
+    end
+    if #internals == 0 then return {}, {} end
+
+    local read, hand = {}, {}
+    for _, row in ipairs(mw.ext.cargo.query('ItemSourceData',
+        'Item,Kind,Reference,SourceName,Page,Chance,Quantity',
+        { where = 'Item IN (' .. table.concat(internals, ',') .. ')',
+          orderBy = 'Item,Ordering', limit = '5000' })) do
+        read[row.Item] = read[row.Item] or {}
+        table.insert(read[row.Item], row)
+    end
+    for _, row in ipairs(mw.ext.cargo.query('WrittenSourceData',
+        'Item,Source,Link,SpecialText,Category,EventRules,Chance,Quantity',
+        { where = 'Item IN (' .. table.concat(names, ',') .. ')', limit = '5000' })) do
+        if (row.Source or '') ~= '' and not mw.ustring.find(row.Source, '{{{', 1, true) then
+            hand[row.Item] = hand[row.Item] or {}
+            table.insert(hand[row.Item], row)
+        end
+    end
+
+    local said, known, seasonal, dungeon, rate = {}, {}, {}, {}, {}
+    for _, one in ipairs(wanted) do
+        local mine, theirs = read[one.internal] or {}, hand[one.name] or {}
+        -- An event source says so three ways, and any of them counts: the
+        -- category an editor picked, the page it links, and the flag for a
+        -- drop that only happens while an event runs.
+        for _, row in ipairs(theirs) do
+            -- Limited: here for a while and then not. An event is one way of
+            -- being limited and the shops are another -- the Gem Shop's
+            -- Limited Specials, and what it has retired -- so the test is
+            -- wider than the word `Event`.
+            --
+            -- `Events` and `Events/Easter` both name an event. The link is the
+            -- inside of one, so what follows the page is `/`, `|` or `#`, or
+            -- nothing at all.
+            local link = row.Link or ''
+            local category = row.Category or ''
+            if category == 'Event' or category == 'Limited'
+                    or category == 'Retired'
+                    or (row.EventRules or '0') == '1'
+                    or link == 'Events'
+                    or mw.ustring.find(link, '^Events[/|#]')
+                    or mw.ustring.find(link, '#Limited')
+                    or mw.ustring.find(link, '#Retired') then
+                seasonal[one.internal] = true
+            end
+            if mw.ustring.find(mw.ustring.lower((row.Category or '') .. ' ' ..
+                                                (row.Link or '')), 'dungeon') then
+                dungeon[one.internal] = true
+            end
+        end
+        local out, seen = {}, {}
+        for _, row in ipairs(mine) do
+            local text = cell(row)
+            -- A source with no name of its own is named by its kind: a recipe's
+            -- source is the anvil, and `cell` draws a dash rather than repeat
+            -- the item's own name. The item page has a Type column to say so
+            -- and a list has only this one, so the kind goes in it.
+            if text == '' or text == '&mdash;' then
+                text = KIND[row.Kind] or row.Kind or ''
+            end
+            if text ~= '' and not seen[text] then
+                seen[text] = true
+                out[#out + 1] = text
+            end
+        end
+        for _, row in ipairs(theirs) do
+            local text = written_cell(row)
+            if not seen[text] then
+                seen[text] = true
+                out[#out + 1] = text
+            end
+        end
+        -- What a list can put in a Chance or Quantity column. An item with
+        -- several sources has several of each, so the answer is the span they
+        -- cover: one value where they agree, and the two ends where they do
+        -- not. Picking one of them would say a rate the item does not have.
+        local chances, amounts = {}, {}
+        for _, row in ipairs(mine) do
+            local c = tonumber(row.Chance)
+            if c ~= nil then chances[#chances + 1] = c end
+            local q = tonumber(row.Quantity)
+            if q ~= nil then amounts[#amounts + 1] = q end
+        end
+        for _, row in ipairs(theirs) do
+            local c = tonumber(row.Chance)
+            if c ~= nil then chances[#chances + 1] = c end
+            local q = tonumber(row.Quantity)
+            if q ~= nil then amounts[#amounts + 1] = q end
+        end
+        local function span(values, draw)
+            if #values == 0 then return '' end
+            local low, high = values[1], values[1]
+            for _, v in ipairs(values) do
+                if v < low then low = v end
+                if v > high then high = v end
+            end
+            if low == high then return draw(low) end
+            return draw(low) .. ' &ndash; ' .. draw(high)
+        end
+        rate[one.internal] = {
+            chance = span(chances, function(v)
+                return '{{Chancedisplay|' .. string.format('%.10g', v) .. '}}'
+            end),
+            quantity = span(amounts, function(v)
+                return string.format('%.10g', v)
+            end),
+        }
+        known[one.internal] = #mine > 0 or #theirs > 0
+        if #out > SUMMARY_MOST then
+            local kept = {}
+            for at = 1, SUMMARY_MOST do kept[at] = out[at] end
+            kept[#kept + 1] = "''and more''"
+            out = kept
+        end
+        said[one.internal] = table.concat(out, ', ')
+    end
+    return said, known, seasonal, dungeon, rate
+end
+
+--- The Source cell for a row of a list, as `{{#invoke:ItemSources|line|...}}`.
+--
+-- `p.summary` takes its two arguments directly, which is how `Module:ItemBox`
+-- calls it. An `#invoke` hands over a frame instead, so a list needs this to
+-- reach the same answer.
+--
+-- @param 1 the item's internal name
+-- @param 2 the item's name, for the sources an editor wrote
+function p.line(frame)
+    return p.summary(frame.args[1] or '', frame.args[2] or '')
+end
+
 function p.render(frame)
     local given = frame.args[1] or frame.args.item or ''
     local one, problem = Lookup.one(given)
@@ -300,18 +461,14 @@ function p.render(frame)
         -- than the wiki's.
         return "''No source recorded.''"
     end
-    local parts = {}
     local spare = {}
     for _, said in ipairs(hand) do
         if not seen[said] then spare[#spare + 1] = said end
     end
-    for _, part in ipairs({ drops(dropped, name), others(rest, name, spare) }) do
-        if part ~= '' then parts[#parts + 1] = part end
-    end
     -- Wrapped so the infobox's Source row has somewhere to send a reader when
     -- there are more sources than a line can hold.
     return frame:preprocess('<div id="' .. ANCHOR .. '">\n' ..
-                            table.concat(parts, '\n') .. '\n</div>')
+                            sources(dropped, rest, spare, name) .. '\n</div>')
 end
 
 return p

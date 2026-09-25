@@ -15,8 +15,6 @@ in the Slab.
 ! Parameter !! Notes
 |-
 | <code>1</code> || The item's internal name. Only needed where the page's title is not an item's, or where no candidate is in the Slab.
-|-
-| <code>notes</code> || Wikitext to place under the box. Whatever the page's editor wrote; the bot never fills it.
 |}
 
 === What it draws ===
@@ -33,7 +31,12 @@ The '''source''' names up to six, then links the tables below the box.
 A '''statue''', '''cape''', '''nametag''' and '''chat ring''' draw a gallery
 rather than one picture.
 
+=== Notes are not a parameter ===
+What an editor writes about an item is text on the page, under this call. It was
+a parameter of [[Template:InfoItem]], which put prose inside a template call
+where it could not be edited in place.
+
 === It stores nothing ===
 The <code>Items</code> table is [[Template:InfoItem]]'s. This fills no Cargo
 table of its own.
-</noinclude><includeonly>{{#invoke:ItemBox|render|{{{1|}}}|notes={{{notes|}}}}}</includeonly>
+</noinclude><includeonly>{{#invoke:ItemBox|render|{{{1|}}}}}</includeonly>

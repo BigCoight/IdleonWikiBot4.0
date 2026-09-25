@@ -14,9 +14,15 @@ same text, and every ``{{Sources/datarow}}`` call and ``notes=`` it holds is
 still in the new text. A page failing any of those is reported and left alone,
 and the rest of the run continues.
 
-**Nothing is created.** These are articles people wrote. A title with no page
-behind it is a page this command will not bring into existence. ``--pages``
-holds a run to a list somebody has read, and ``--limit`` to a tranche of it.
+**Nothing is created unless ``--create`` says so.** These are articles people
+wrote, and a title with no page behind it is not one this brings into existence
+by accident. With the flag it will, for an item in the Slab that has no article:
+the Slab is the game's own list of what a player collects, and an item on it
+with no page is a gap rather than a decision. A page it creates holds the blocks
+and nothing else -- there is no prose to lose and none is invented.
+
+``--pages`` holds a run to a list somebody has read, and ``--limit`` to a
+tranche of it.
 
 **No marker is written.** The marker promises the next run replaces the page,
 which would be a lie: the bot has no more claim on an article after this than
@@ -35,7 +41,7 @@ import html as H
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_api, api_for, fail
-from idleonwikibot.core.wiki import client, item_page, upload
+from idleonwikibot.core.wiki import client, item_page, upload, written_source
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 
 #: What the edit summary says, on somebody else's page.
@@ -82,6 +88,11 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="The edit summary. Says why on somebody else's page.",
     )
     migrate.add_argument(
+        "--create", action="store_true",
+        help="Also create a page for an item that is in the Slab and has none. "
+        "Off by default: this command edits articles, it does not invent them.",
+    )
+    migrate.add_argument(
         "--diff", action="store_true",
         help="Show what would change on each page, not just that it would.",
     )
@@ -112,6 +123,41 @@ def _items(wiki: Wiki) -> dict[str, list[dict[str, str]]]:
         at += len(rows)
         if len(rows) < 500:
             return found
+
+
+def _written(wiki: Wiki, items: dict[str, list[dict[str, str]]]
+             ) -> dict[str, list[written_source.Written]]:
+    """Every hand-written source, by the item it is about.
+
+    Two feeds, both a person's word rather than the game's: `ExtraSourceData`,
+    which the wiki's hub pages fill, and the bot's own `custom_sources.toml`.
+    The hub pages are not touched -- they keep their calls, and the old table
+    goes on holding what it holds.
+
+    The table is read rather than the pages: `{{Skilling/row}}` makes a call for
+    every mining, fishing, choppin and catching node, so about a hundred rows
+    are in no page's wikitext at all.
+    """
+    found: dict[str, list[written_source.Written]] = {}
+    rows, at = [], 0
+    while True:
+        got = wiki._call({
+            "action": "cargoquery", "format": "json", "tables": "ExtraSourceData",
+            "fields": "Item,Source,Link,SpecialText,Category,EventRules",
+            "limit": "500", "offset": str(at),
+        })
+        page = [one["title"] for one in got.get("cargoquery", [])]
+        rows += page
+        at += len(page)
+        if len(page) < 500:
+            break
+    for row in written_source.from_table(rows):
+        found.setdefault(row.item, []).append(row)
+    named = {one["InternalName"]: name
+             for name, rivals in items.items() for one in rivals}
+    for row in written_source.from_override(named):
+        found.setdefault(row.item, []).append(row)
+    return found
 
 
 def _argument_for(title: str, items: dict[str, list[dict[str, str]]]) -> str:
@@ -153,22 +199,33 @@ def _titles(wiki: Wiki, given: Path | None) -> list[str]:
     return sorted(set(found))
 
 
-def _check(title: str, current: str | None, items, ) -> tuple[str | None, str]:
+def _check(title: str, current: str | None, items, written=None, create=False
+           ) -> tuple[str | None, str]:
     """One page's new text, or None and why it is being left alone."""
     if current is None:
-        return None, "not on the wiki -- this command creates nothing"
+        if not create:
+            return None, "not on the wiki -- pass --create to make it"
+        if title not in items:
+            return None, "no item is called this, so there is nothing to write"
+        if not any(one["SlabOrder"] is not None for one in items[title]):
+            return None, "not in the Slab -- the wiki does not give it a page"
+        current = ""
     if upload.is_ours(current):
         return None, "carries the generated marker; it is not an article"
     arg = _argument_for(title, items)
-    built = item_page.build(current, arg, has_item=title in items)
+    block = written_source.block((written or {}).get(title, []))
+    built = item_page.build(current, arg, has_item=title in items, written=block)
     if built.text is None:
         return None, built.note
-    if built.text == current:
+    # Compared without the trailing newline: the wiki strips it on save, so a
+    # page that already says this reads one byte shorter than what is built,
+    # and every run would rewrite every page to change nothing.
+    if built.text.rstrip("\n") == current.rstrip("\n"):
         return None, "already says exactly this"
     lost = item_page.kept(current, built.text)
     if lost:
         return None, "WOULD LOSE " + "; ".join(lost)
-    if not item_page.stable(current, arg):
+    if item_page.build(built.text, arg, written=block).text != built.text:
         return None, "building it twice does not give the same page"
     return built.text, built.note
 
@@ -178,12 +235,15 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
     try:
         items = _items(wiki)
         titles = _titles(wiki, args.pages)
+        written = _written(wiki, items)
     except (WikiError, OSError) as error:
         return fail(error)
     if not titles:
         return fail("no pages to consider")
 
-    print(f"{len(titles)} item articles; {len(items)} items the game defines")
+    print(f"{len(titles)} item articles; {len(items)} items the game defines; "
+          f"{sum(len(one) for one in written.values())} hand-written sources "
+          f"over {len(written)} items")
     writing: list[tuple[str, str, str]] = []
     left: dict[str, list[str]] = {}
     # Read in batches rather than one page at a time: 2,000 separate round trips
@@ -198,7 +258,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
             continue
         for title in batch:
             current = got.get(title)
-            wanted, why = _check(title, current, items)
+            wanted, why = _check(title, current, items, written, args.create)
             if wanted is None:
                 left.setdefault(why, []).append(title)
                 continue
@@ -209,7 +269,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
 
     for why, which in sorted(left.items(), key=lambda kv: -len(kv[1])):
         print(f"  {len(which):>5}  left alone: {why}")
-        if why.startswith("WOULD LOSE") or len(which) <= 6:
+        if why.startswith("WOULD LOSE") or "twice" in why or len(which) <= 6:
             for one in which[:6]:
                 print(f"            {one}")
     print(f"\n  {len(writing):>5}  would be rewritten")
@@ -265,7 +325,7 @@ def run_wiki_item_migrate(args: argparse.Namespace) -> int:
         except WikiError as error:
             print(f"  skipped {title}: could not re-read it ({error})")
             continue
-        again, why = _check(title, now, items)
+        again, why = _check(title, now, items, written, args.create)
         if again is None:
             print(f"  skipped {title}: {why}")
             continue

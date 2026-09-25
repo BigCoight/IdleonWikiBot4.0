@@ -1,0 +1,15 @@
+Shirts	scratch\lists\Shirts.wiki
+Pants	scratch\lists\Pants.wiki
+Shoes	scratch\lists\Shoes.wiki
+Pendants	scratch\lists\Pendants.wiki
+Trophies	scratch\lists\Trophies.wiki
+Keychains	scratch\lists\Keychains.wiki
+Trapping	scratch\lists\Trapping.wiki
+Worship	scratch\lists\Worship.wiki
+Breeding	scratch\lists\Breeding.wiki
+Resources	scratch\lists\Resources.wiki
+Food	scratch\lists\Food.wiki
+Consumables	scratch\lists\Consumables.wiki
+Misc Items	scratch\lists\Misc_Items.wiki
+Statues	scratch\lists\Statues.wiki
+Upgrades	scratch\lists\Upgrades.wiki

@@ -1,0 +1,459 @@
+226 item articles; 2344 items the game defines; 1534 hand-written sources over 832 items
+  read 50/226  read 100/226  read 150/226  read 200/226  read 226/226
+
+
+    226  would be rewritten
+    Armor Enhancer  0 -> 79 (+79)
+    Aurion  0 -> 79 (+79)
+    Bandage Wraps I  0 -> 79 (+79)
+    Bandage Wraps II  0 -> 79 (+79)
+    Bandage Wraps III  0 -> 79 (+79)
+    Bandage Wraps IV  0 -> 79 (+79)
+    Bandage Wraps V  0 -> 79 (+79)
+    Basement Cube  0 -> 190 (+190)
+    Beginner Recipe  0 -> 79 (+79)
+    Big Cake  0 -> 79 (+79)
+    Birch Longbow I  0 -> 79 (+79)
+    Birch Longbow II  0 -> 79 (+79)
+    Birch Longbow III  0 -> 79 (+79)
+    Birch Longbow IV  0 -> 79 (+79)
+    Birch Longbow V  0 -> 79 (+79)
+    Blackhole Bow I  0 -> 79 (+79)
+    Blackhole Bow II  0 -> 79 (+79)
+    Blackhole Bow III  0 -> 79 (+79)
+    Blackhole Bow IV  0 -> 79 (+79)
+    Blackhole Bow V  0 -> 79 (+79)
+    Bladed Rucksack  0 -> 79 (+79)
+    Blizzard Bow I  0 -> 79 (+79)
+    Blizzard Bow II  0 -> 79 (+79)
+    Blizzard Bow III  0 -> 79 (+79)
+    Blizzard Bow IV  0 -> 79 (+79)
+    Blizzard Bow V  0 -> 79 (+79)
+    Bludon  0 -> 79 (+79)
+    Blue Stripe Tee  0 -> 79 (+79)
+    Booger Ring  0 -> 79 (+79)
+    Boring Jeans  0 -> 79 (+79)
+    Bottle  0 -> 79 (+79)
+    Bovinae  0 -> 79 (+79)
+    Boxing Gloves I  0 -> 79 (+79)
+    Boxing Gloves II  0 -> 79 (+79)
+    Boxing Gloves III  0 -> 79 (+79)
+    Boxing Gloves IV  0 -> 79 (+79)
+    Boxing Gloves V  0 -> 79 (+79)
+    Camo Jeans  0 -> 79 (+79)
+    Clam Pearl  0 -> 79 (+79)
+    Cold Fusion Rock Ring  0 -> 79 (+79)
+    Commemorative Coin  0 -> 79 (+79)
+    Common RNG Item  0 -> 79 (+79)
+    Cooldust  0 -> 79 (+79)
+    Cranium  0 -> 79 (+79)
+    Creeper Peeper Ring  0 -> 79 (+79)
+    Crows Nest I  0 -> 79 (+79)
+    Crows Nest II  0 -> 79 (+79)
+    Crows Nest III  0 -> 79 (+79)
+    Crows Nest IV  0 -> 79 (+79)
+    Crows Nest V  0 -> 79 (+79)
+    Crystal Crescent  0 -> 79 (+79)
+    Deuscythe I  0 -> 79 (+79)
+    Deuscythe II  0 -> 79 (+79)
+    Deuscythe III  0 -> 79 (+79)
+    Deuscythe IV  0 -> 79 (+79)
+    Deuscythe V  0 -> 79 (+79)
+    Doubulon  0 -> 79 (+79)
+    Dull Flops  0 -> 79 (+79)
+    Dungeon Credits Flurbo Edition  0 -> 79 (+79)
+    Eclectic Ordeal I  0 -> 79 (+79)
+    Eclectic Ordeal II  0 -> 79 (+79)
+    Eclectic Ordeal III  0 -> 79 (+79)
+    Eclectic Ordeal IV  0 -> 79 (+79)
+    Eclectic Ordeal IX  0 -> 79 (+79)
+    Eclectic Ordeal V  0 -> 79 (+79)
+    Eclectic Ordeal VI  0 -> 79 (+79)
+    Eclectic Ordeal VII  0 -> 79 (+79)
+    Eclectic Ordeal VIII  0 -> 79 (+79)
+    Eclectic Ordeal X  0 -> 79 (+79)
+    Eldritch Ripcage  0 -> 79 (+79)
+    Enforced Slasher I  0 -> 79 (+79)
+    Enforced Slasher II  0 -> 79 (+79)
+    Enforced Slasher III  0 -> 79 (+79)
+    Enforced Slasher IV  0 -> 79 (+79)
+    Enforced Slasher V  0 -> 79 (+79)
+    Epic RNG Item  0 -> 79 (+79)
+    Femur  0 -> 79 (+79)
+    Field Brim  0 -> 79 (+79)
+    Flap Flops (Dungeon)  0 -> 79 (+79)
+    Flipper Snapper Slipper Floppers  0 -> 79 (+79)
+    Floop Floops  0 -> 79 (+79)
+    Fluppo Wuppos  0 -> 79 (+79)
+    Frosty Marble  0 -> 79 (+79)
+    Fudd Hat  0 -> 79 (+79)
+    Funny 2hr Fishy  0 -> 79 (+79)
+    Garbage  0 -> 79 (+79)
+    Gnarled Wand I  0 -> 79 (+79)
+    Gnarled Wand II  0 -> 79 (+79)
+    Gnarled Wand III  0 -> 79 (+79)
+    Gnarled Wand IV  0 -> 79 (+79)
+    Gnarled Wand V  0 -> 79 (+79)
+    Goldfish (Dungeon)  0 -> 195 (+195)
+    Gooey Heptagon  0 -> 79 (+79)
+    Gooey Hexagon  0 -> 79 (+79)
+    Gooey Nonagon  0 -> 79 (+79)
+    Gooey Pentagon  0 -> 79 (+79)
+    Gooey Square  0 -> 79 (+79)
+    Gooey Triangle  0 -> 79 (+79)
+    Grassy Brim  0 -> 79 (+79)
+    Grassy Gene Spiral  0 -> 79 (+79)
+    Green Shirt  0 -> 79 (+79)
+    Grey Gatsby I  0 -> 79 (+79)
+    Grey Gatsby II  0 -> 79 (+79)
+    Grey Gatsby III  0 -> 79 (+79)
+    Grey Gatsby IV  0 -> 79 (+79)
+    Grey Gatsby V  0 -> 79 (+79)
+    Hotdog  0 -> 79 (+79)
+    Jellyfish (Dungeon)  0 -> 196 (+196)
+    Jewelry Enhancer  0 -> 79 (+79)
+    Jewels of the Setting Sun  0 -> 79 (+79)
+    Journeyman Recipe  0 -> 79 (+79)
+    Lava Diamond Double Pendant  0 -> 79 (+79)
+    Leafy Marble  0 -> 79 (+79)
+    Legendary RNG Item  0 -> 79 (+79)
+    Maegatia Pendant  0 -> 79 (+79)
+    Maize Brim  0 -> 79 (+79)
+    Massivon  0 -> 79 (+79)
+    Master Recipe  0 -> 79 (+79)
+    Moondust  0 -> 79 (+79)
+    Nebulous Gene Spiral  0 -> 79 (+79)
+    Nomwich (Dungeon)  0 -> 79 (+79)
+    Novadust  0 -> 79 (+79)
+    Novice Recipe  0 -> 79 (+79)
+    Orblet  0 -> 79 (+79)
+    Parchment of Cease and Desist  0 -> 79 (+79)
+    Parchment of Enchantment  0 -> 79 (+79)
+    Pharoah Bow I  0 -> 79 (+79)
+    Pharoah Bow II  0 -> 79 (+79)
+    Pharoah Bow III  0 -> 79 (+79)
+    Pharoah Bow IV  0 -> 79 (+79)
+    Pharoah Bow V  0 -> 79 (+79)
+    Platinum Ore (Dungeon)  0 -> 199 (+199)
+    Pop Lock and Drop Jeans  0 -> 79 (+79)
+    Prisma Bubble  0 -> 79 (+79)
+    Pure Pearl  0 -> 79 (+79)
+    Purple Diagonal Striped Shirt  0 -> 79 (+79)
+    Quarterstaff I  0 -> 79 (+79)
+    Quarterstaff II  0 -> 79 (+79)
+    Quarterstaff III  0 -> 79 (+79)
+    Quarterstaff IV  0 -> 79 (+79)
+    Quarterstaff V  0 -> 79 (+79)
+    Quartz Brillagon  0 -> 79 (+79)
+    Quartz Cubigon  0 -> 79 (+79)
+    Quartz Nullagon  0 -> 79 (+79)
+    Quartz Octergon  0 -> 79 (+79)
+    Quartz Pendant (Dungeon)  0 -> 79 (+79)
+    Quartz Pointagon  0 -> 79 (+79)
+    Quartz Prismagon  0 -> 79 (+79)
+    Rare RNG Item  0 -> 79 (+79)
+    Ribcage  0 -> 79 (+79)
+    Rift Tear  0 -> 79 (+79)
+    Royal Bayonet I  0 -> 79 (+79)
+    Royal Bayonet II  0 -> 79 (+79)
+    Royal Bayonet III  0 -> 79 (+79)
+    Royal Bayonet IV  0 -> 79 (+79)
+    Royal Bayonet V  0 -> 79 (+79)
+    Royale Jeans  0 -> 79 (+79)
+    Sandblasted Jeans  0 -> 79 (+79)
+    Sandy Marble  0 -> 79 (+79)
+    Shruck Stone Pendant  0 -> 79 (+79)
+    Silver Ring  0 -> 79 (+79)
+    Singed Nametag  0 -> 79 (+79)
+    Singulon  0 -> 79 (+79)
+    Skull  0 -> 79 (+79)
+    Skydive Pendant  0 -> 79 (+79)
+    Solar Shirt  0 -> 79 (+79)
+    Solardust  0 -> 79 (+79)
+    Sparkly Marble  0 -> 79 (+79)
+    Spiked Menace I  0 -> 79 (+79)
+    Spiked Menace II  0 -> 79 (+79)
+    Spiked Menace III  0 -> 79 (+79)
+    Spiked Menace IV  0 -> 79 (+79)
+    Spiked Menace V  0 -> 79 (+79)
+    Spriggly Storm I  0 -> 79 (+79)
+    Spriggly Storm II  0 -> 79 (+79)
+    Spriggly Storm III  0 -> 79 (+79)
+    Spriggly Storm IV  0 -> 79 (+79)
+    Spriggly Storm V  0 -> 79 (+79)
+    Stardust  0 -> 79 (+79)
+    Starlight I  0 -> 79 (+79)
+    Starlight II  0 -> 79 (+79)
+    Starlight III  0 -> 79 (+79)
+    Starlight IV  0 -> 79 (+79)
+    Starlight V  0 -> 79 (+79)
+    Steel Axe I  0 -> 79 (+79)
+    Steel Axe II  0 -> 79 (+79)
+    Steel Axe III  0 -> 79 (+79)
+    Steel Axe IV  0 -> 79 (+79)
+    Steel Axe V  0 -> 79 (+79)
+    The Crow Perch (Dungeon)  0 -> 79 (+79)
+    The Ice Breaker I  0 -> 79 (+79)
+    The Ice Breaker II  0 -> 79 (+79)
+    The Ice Breaker III  0 -> 79 (+79)
+    The Ice Breaker IV  0 -> 79 (+79)
+    The Ice Breaker V  0 -> 79 (+79)
+    The Stingers I  0 -> 79 (+79)
+    The Stingers II  0 -> 79 (+79)
+    The Stingers III  0 -> 79 (+79)
+    The Stingers IV  0 -> 79 (+79)
+    The Stingers V  0 -> 79 (+79)
+    Toasty Marble  0 -> 79 (+79)
+    Tundric Gene Spiral  0 -> 79 (+79)
+    Uncommon RNG Item  0 -> 79 (+79)
+    Uninflated Glove I  0 -> 79 (+79)
+    Uninflated Glove II  0 -> 79 (+79)
+    Uninflated Glove III  0 -> 79 (+79)
+    Uninflated Glove IV  0 -> 79 (+79)
+    Uninflated Glove V  0 -> 79 (+79)
+    Verdon  0 -> 79 (+79)
+    Virtuoso Recipe  0 -> 79 (+79)
+    Weapon Enhancer  0 -> 79 (+79)
+    White Tee  0 -> 79 (+79)
+    Winter Brim  0 -> 79 (+79)
+    Wispy Marble  0 -> 79 (+79)
+    Wispy Tree Log  0 -> 191 (+191)
+    Wooden Bow I  0 -> 79 (+79)
+    Wooden Bow II  0 -> 79 (+79)
+    Wooden Bow III  0 -> 79 (+79)
+    Wooden Bow IV  0 -> 79 (+79)
+    Wooden Bow V  0 -> 79 (+79)
+    Wooden Spear I  0 -> 79 (+79)
+    Wooden Spear II  0 -> 79 (+79)
+    Wooden Spear III  0 -> 79 (+79)
+    Wooden Spear IV  0 -> 79 (+79)
+    Wooden Spear V  0 -> 79 (+79)
+    YumYumy Gene Spiral  0 -> 79 (+79)
+  edited Armor Enhancer
+  edited Aurion
+  edited Bandage Wraps I
+  edited Bandage Wraps II
+  edited Bandage Wraps III
+  edited Bandage Wraps IV
+  edited Bandage Wraps V
+  edited Basement Cube
+  edited Beginner Recipe
+  edited Big Cake
+  edited Birch Longbow I
+  edited Birch Longbow II
+  edited Birch Longbow III
+  edited Birch Longbow IV
+  edited Birch Longbow V
+  edited Blackhole Bow I
+  edited Blackhole Bow II
+  edited Blackhole Bow III
+  edited Blackhole Bow IV
+  edited Blackhole Bow V
+  edited Bladed Rucksack
+  edited Blizzard Bow I
+  edited Blizzard Bow II
+  edited Blizzard Bow III
+  edited Blizzard Bow IV
+  edited Blizzard Bow V
+  edited Bludon
+  edited Blue Stripe Tee
+  edited Booger Ring
+  edited Boring Jeans
+  edited Bottle
+  edited Bovinae
+  edited Boxing Gloves I
+  edited Boxing Gloves II
+  edited Boxing Gloves III
+  edited Boxing Gloves IV
+  edited Boxing Gloves V
+  edited Camo Jeans
+  edited Clam Pearl
+  edited Cold Fusion Rock Ring
+  edited Commemorative Coin
+  edited Common RNG Item
+  edited Cooldust
+  edited Cranium
+  edited Creeper Peeper Ring
+  edited Crows Nest I
+  edited Crows Nest II
+  edited Crows Nest III
+  edited Crows Nest IV
+  edited Crows Nest V
+  edited Crystal Crescent
+  edited Deuscythe I
+  edited Deuscythe II
+  edited Deuscythe III
+  edited Deuscythe IV
+  edited Deuscythe V
+  edited Doubulon
+  edited Dull Flops
+  edited Dungeon Credits Flurbo Edition
+  edited Eclectic Ordeal I
+  edited Eclectic Ordeal II
+  edited Eclectic Ordeal III
+  edited Eclectic Ordeal IV
+  edited Eclectic Ordeal IX
+  edited Eclectic Ordeal V
+  edited Eclectic Ordeal VI
+  edited Eclectic Ordeal VII
+  edited Eclectic Ordeal VIII
+  edited Eclectic Ordeal X
+  edited Eldritch Ripcage
+  edited Enforced Slasher I
+  edited Enforced Slasher II
+  edited Enforced Slasher III
+  edited Enforced Slasher IV
+  edited Enforced Slasher V
+  edited Epic RNG Item
+  edited Femur
+  edited Field Brim
+  edited Flap Flops (Dungeon)
+  edited Flipper Snapper Slipper Floppers
+  edited Floop Floops
+  edited Fluppo Wuppos
+  edited Frosty Marble
+  edited Fudd Hat
+  edited Funny 2hr Fishy
+  edited Garbage
+  edited Gnarled Wand I
+  edited Gnarled Wand II
+  edited Gnarled Wand III
+  edited Gnarled Wand IV
+  edited Gnarled Wand V
+  edited Goldfish (Dungeon)
+  edited Gooey Heptagon
+  edited Gooey Hexagon
+  edited Gooey Nonagon
+  edited Gooey Pentagon
+  edited Gooey Square
+  edited Gooey Triangle
+  edited Grassy Brim
+  edited Grassy Gene Spiral
+  edited Green Shirt
+  edited Grey Gatsby I
+  edited Grey Gatsby II
+  edited Grey Gatsby III
+  edited Grey Gatsby IV
+  edited Grey Gatsby V
+  edited Hotdog
+  edited Jellyfish (Dungeon)
+  edited Jewelry Enhancer
+  edited Jewels of the Setting Sun
+  edited Journeyman Recipe
+  edited Lava Diamond Double Pendant
+  edited Leafy Marble
+  edited Legendary RNG Item
+  edited Maegatia Pendant
+  edited Maize Brim
+  edited Massivon
+  edited Master Recipe
+  edited Moondust
+  edited Nebulous Gene Spiral
+  edited Nomwich (Dungeon)
+  edited Novadust
+  edited Novice Recipe
+  edited Orblet
+  edited Parchment of Cease and Desist
+  edited Parchment of Enchantment
+  edited Pharoah Bow I
+  edited Pharoah Bow II
+  edited Pharoah Bow III
+  edited Pharoah Bow IV
+  edited Pharoah Bow V
+  edited Platinum Ore (Dungeon)
+  edited Pop Lock and Drop Jeans
+  edited Prisma Bubble
+  edited Pure Pearl
+  edited Purple Diagonal Striped Shirt
+  edited Quarterstaff I
+  edited Quarterstaff II
+  edited Quarterstaff III
+  edited Quarterstaff IV
+  edited Quarterstaff V
+  edited Quartz Brillagon
+  edited Quartz Cubigon
+  edited Quartz Nullagon
+  edited Quartz Octergon
+  edited Quartz Pendant (Dungeon)
+  edited Quartz Pointagon
+  edited Quartz Prismagon
+  edited Rare RNG Item
+  edited Ribcage
+  edited Rift Tear
+  edited Royal Bayonet I
+  edited Royal Bayonet II
+  edited Royal Bayonet III
+  edited Royal Bayonet IV
+  edited Royal Bayonet V
+  edited Royale Jeans
+  edited Sandblasted Jeans
+  edited Sandy Marble
+  edited Shruck Stone Pendant
+  edited Silver Ring
+  edited Singed Nametag
+  edited Singulon
+  edited Skull
+  edited Skydive Pendant
+  edited Solar Shirt
+  edited Solardust
+  edited Sparkly Marble
+  edited Spiked Menace I
+  edited Spiked Menace II
+  edited Spiked Menace III
+  edited Spiked Menace IV
+  edited Spiked Menace V
+  edited Spriggly Storm I
+  edited Spriggly Storm II
+  edited Spriggly Storm III
+  edited Spriggly Storm IV
+  edited Spriggly Storm V
+  edited Stardust
+  edited Starlight I
+  edited Starlight II
+  edited Starlight III
+  edited Starlight IV
+  edited Starlight V
+  edited Steel Axe I
+  edited Steel Axe II
+  edited Steel Axe III
+  edited Steel Axe IV
+  edited Steel Axe V
+  edited The Crow Perch (Dungeon)
+  edited The Ice Breaker I
+  edited The Ice Breaker II
+  edited The Ice Breaker III
+  edited The Ice Breaker IV
+  edited The Ice Breaker V
+  edited The Stingers I
+  edited The Stingers II
+  edited The Stingers III
+  edited The Stingers IV
+  edited The Stingers V
+  edited Toasty Marble
+  edited Tundric Gene Spiral
+  edited Uncommon RNG Item
+  edited Uninflated Glove I
+  edited Uninflated Glove II
+  edited Uninflated Glove III
+  edited Uninflated Glove IV
+  edited Uninflated Glove V
+  edited Verdon
+  edited Virtuoso Recipe
+  edited Weapon Enhancer
+  edited White Tee
+  edited Winter Brim
+  edited Wispy Marble
+  edited Wispy Tree Log
+  edited Wooden Bow I
+  edited Wooden Bow II
+  edited Wooden Bow III
+  edited Wooden Bow IV
+  edited Wooden Bow V
+  edited Wooden Spear I
+  edited Wooden Spear II
+  edited Wooden Spear III
+  edited Wooden Spear IV
+  edited Wooden Spear V
+  edited YumYumy Gene Spiral
+
+226 page(s) edited.

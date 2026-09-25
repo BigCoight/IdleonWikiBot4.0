@@ -168,6 +168,10 @@
   "title": "Module:ItemSources"
  },
  {
+  "file": "Module_ItemTable.lua",
+  "title": "Module:ItemTable"
+ },
+ {
   "file": "Module_ItemUsedIn.lua",
   "title": "Module:ItemUsedIn"
  },
@@ -356,6 +360,10 @@
   "title": "Template:ItemStatueBonus"
  },
  {
+  "file": "Template_ItemTable.wiki",
+  "title": "Template:ItemTable"
+ },
+ {
   "file": "Template_ItemTrapRow.wiki",
   "title": "Template:ItemTrapRow"
  },
@@ -370,6 +378,14 @@
  {
   "file": "Template_ItemUsesStore.wiki",
   "title": "Template:ItemUsesStore"
+ },
+ {
+  "file": "Template_ItemWeaponRow.wiki",
+  "title": "Template:ItemWeaponRow"
+ },
+ {
+  "file": "Template_ItemWrittenSourceStore.wiki",
+  "title": "Template:ItemWrittenSourceStore"
  },
  {
   "file": "Template_NPCDialogueTable.wiki",
