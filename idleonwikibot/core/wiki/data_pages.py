@@ -1479,6 +1479,8 @@ SOURCE_FIELDS: tuple[str, ...] = (
     "page",
     "quantity",
     "chance",
+    "table",
+    "rolls",
     "namedBy",
     "origin",
     "runtime",
@@ -1763,7 +1765,8 @@ def item_extras_data(source: Source, version: str) -> DataPage:
         for joined in source.repo(ItemSetRepo).for_item(item):
             membership = joined.model_dump(by_alias=True)
             row: dict[str, Any] = {"item": item}
-            for field in ("setName", "slot", "members", "bonus", "effect"):
+            for field in ("setName", "slot", "members", "toolsNeeded",
+                          "weaponsNeeded", "bonus", "effect"):
                 row.update(_item_field(field, membership.get(field)))
             sets.append(row)
 

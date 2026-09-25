@@ -17,19 +17,18 @@ SLOTS = ("Armour", "Tool", "Weapon")
 #: What the game writes where a group is empty. Not an item id.
 EMPTY = "none"
 
-#: The set's own row, after the three groups. Only three of its five entries
-#: are published: the bonus and the two spellings of the effect, which say the
-#: same words and differ only in where they break the line.
+#: The set's own row, after the three groups: tools needed, weapons needed,
+#: the bonus, and the effect twice. The two effects say the same words and
+#: differ only in where they break the line.
+#:
+#: The game's set screen prints ``*2_Tools`` from the first entry and counts
+#: the worn tools against it, and requires one weapon from the weapon group
+#: where the second is above 0. Its parts total is the armour plus both.
 DETAIL = 3
+TOOLS_NEEDED = 0
+WEAPONS_NEEDED = 1
 BONUS = 2
 EFFECT = 4
-
-#: The first of the detail row's five entries, which is **not published and not
-#: understood**. It is non-zero exactly when a set has tools -- 19 of 19 -- but
-#: runs 1 to 6 rather than being a flag, so it is a tier or a world and this
-#: cannot tell which. The second entry is plainly whether the set has weapons,
-#: checked on all 19, and is not published either: the groups say it.
-UNREAD = 0
 
 
 class ItemSetRepo(Repository[ItemSet]):
@@ -83,6 +82,8 @@ class ItemSetRepo(Repository[ItemSet]):
                             set_name=name,
                             slot=slot,
                             members=members,
+                            tools_needed=self._number(detail, TOOLS_NEEDED),
+                            weapons_needed=self._number(detail, WEAPONS_NEEDED),
                             bonus=self._number(detail, BONUS),
                             effect=self._said(detail, EFFECT),
                         ),

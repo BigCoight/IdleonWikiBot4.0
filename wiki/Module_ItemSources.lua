@@ -58,6 +58,24 @@ local ANCHOR = 'ItemSources'
 --
 -- `Page` is the only column that promises to be a page title, so it wins
 -- wherever it is filled.
+--- Which shared table the monster rolled to reach this item, and how often.
+--
+-- Tells apart the rows of a monster that reaches one item through several
+-- tables. The roll count is drawn only where it is not 1.
+--
+-- The rate already accounts for it -- `1 - (1 - chance)^rolls` -- so this
+-- explains the number rather than correcting it.
+local function route(one)
+    local table_name = one.SharedTable or ''
+    if table_name == '' then return '' end
+    local rolls = tonumber(one.Rolls)
+    local said = 'via ' .. table_name
+    if rolls ~= nil and rolls ~= 1 then
+        said = said .. ', ' .. string.format('%.10g', rolls) .. ' rolls'
+    end
+    return " <small>''(" .. said .. ")''</small>"
+end
+
 local function cell(one)
     local name = one.SourceName or ''
     -- A row an editor wrote carries its own link already.
@@ -87,6 +105,28 @@ end
 local function number(text)
     if text == nil or text == '' then return '' end
     return text
+end
+
+--- The chance to draw, or '' where there is none to draw.
+--
+-- Zero is not a rate. It marks a drop whose odds the game's tables do not
+-- carry, and `{{Chancedisplay|0}}` draws that as `1 in INF`.
+local function measured(text)
+    if text == nil or text == '' then return '' end
+    local value = tonumber(text)
+    if value == nil or value == 0 then return '' end
+    return text
+end
+
+--- A drop the game gives odds of zero, which is no source to draw.
+--
+-- The row says the item falls from something at a rate that cannot happen. It
+-- is not the same as a drop carrying no rate at all -- a fishing pool has no
+-- chance field and is a source -- so the test is that a rate is stated and is
+-- zero.
+local function impossible(row)
+    return row.Kind == 'Drop' and (row.Chance or '') ~= ''
+        and tonumber(row.Chance) == 0
 end
 
 -- An apostrophe cannot reach a Cargo query: Cargo strips backslashes before
@@ -176,12 +216,12 @@ local function sources(dropped, rest, hand, name)
     if #dropped == 0 and #rest == 0 and #hand == 0 then return '' end
     local out = { '{{ItemDropHead|Sources for ' .. name .. '}}' }
     for _, one in ipairs(dropped) do
-        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. '|' ..
+        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. '|' ..
             (KIND[one.Kind] or one.Kind or '') .. '|' ..
-            number(one.Chance) .. '|' .. number(one.Quantity) .. '}}'
+            measured(one.Chance) .. '|' .. number(one.Quantity) .. '}}'
     end
     for _, one in ipairs(rest) do
-        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. '|' ..
+        out[#out + 1] = '{{ItemDropRow|' .. cell(one) .. route(one) .. '|' ..
             (KIND[one.Kind] or one.Kind or '') .. '||' ..
             number(one.Quantity) .. '}}'
     end
@@ -189,7 +229,7 @@ local function sources(dropped, rest, hand, name)
         -- A written row states its own rate where somebody has measured one.
         -- Left out it draws a dash, which says less than a guess.
         out[#out + 1] = '{{ItemDropRow|' .. written_cell(said) .. '|' ..
-            written_kind(said) .. '|' .. number(said.Chance) .. '|' ..
+            written_kind(said) .. '|' .. measured(said.Chance) .. '|' ..
             number(said.Quantity) .. '}}'
     end
     out[#out + 1] = '|}'
@@ -227,7 +267,11 @@ function p.summary(internal, name)
                 break
             end
         end
-        if mine ~= nil then
+        -- A written rate turns an impossible row back into a source; without
+        -- one there is nothing to name here either.
+        if impossible(row) and not (mine ~= nil and measured(mine.Chance) ~= '') then
+            mine = nil -- and the written row, if any, is drawn on its own below
+        elseif mine ~= nil then
             seen[mine] = true
             put(written_cell(mine))
         else
@@ -327,18 +371,23 @@ function p.bulk(wanted)
             end
         end
         local out, seen = {}, {}
+        local shown = 0
         for _, row in ipairs(mine) do
-            local text = cell(row)
-            -- A source with no name of its own is named by its kind: a recipe's
-            -- source is the anvil, and `cell` draws a dash rather than repeat
-            -- the item's own name. The item page has a Type column to say so
-            -- and a list has only this one, so the kind goes in it.
-            if text == '' or text == '&mdash;' then
-                text = KIND[row.Kind] or row.Kind or ''
-            end
-            if text ~= '' and not seen[text] then
-                seen[text] = true
-                out[#out + 1] = text
+            if not impossible(row) then
+                shown = shown + 1
+                local text = cell(row)
+                -- A source with no name of its own is named by its kind: a
+                -- recipe's source is the anvil, and `cell` draws a dash rather
+                -- than repeat the item's own name. The item page has a Type
+                -- column to say so and a list has only this one, so the kind
+                -- goes in it.
+                if text == '' or text == '&mdash;' then
+                    text = KIND[row.Kind] or row.Kind or ''
+                end
+                if text ~= '' and not seen[text] then
+                    seen[text] = true
+                    out[#out + 1] = text
+                end
             end
         end
         for _, row in ipairs(theirs) do
@@ -353,18 +402,18 @@ function p.bulk(wanted)
         -- cover: one value where they agree, and the two ends where they do
         -- not. Picking one of them would say a rate the item does not have.
         local chances, amounts = {}, {}
-        for _, row in ipairs(mine) do
-            local c = tonumber(row.Chance)
-            if c ~= nil then chances[#chances + 1] = c end
-            local q = tonumber(row.Quantity)
-            if q ~= nil then amounts[#amounts + 1] = q end
+        local function gather(rows)
+            for _, row in ipairs(rows) do
+                -- A zero is the game holding no rate, not a rate of zero, and
+                -- one in the span would drag the low end to `1 in INF`.
+                local c = tonumber(measured(row.Chance))
+                if c ~= nil then chances[#chances + 1] = c end
+                local q = tonumber(row.Quantity)
+                if q ~= nil then amounts[#amounts + 1] = q end
+            end
         end
-        for _, row in ipairs(theirs) do
-            local c = tonumber(row.Chance)
-            if c ~= nil then chances[#chances + 1] = c end
-            local q = tonumber(row.Quantity)
-            if q ~= nil then amounts[#amounts + 1] = q end
-        end
+        gather(mine)
+        gather(theirs)
         local function span(values, draw)
             if #values == 0 then return '' end
             local low, high = values[1], values[1]
@@ -383,7 +432,10 @@ function p.bulk(wanted)
                 return string.format('%.10g', v)
             end),
         }
-        known[one.internal] = #mine > 0 or #theirs > 0
+        -- Obtainable means a source a reader can be shown. A row the game
+        -- gives odds of zero is not one, so an item holding only those is as
+        -- unobtainable as an item holding none.
+        known[one.internal] = shown > 0 or #theirs > 0
         if #out > SUMMARY_MOST then
             local kept = {}
             for at = 1, SUMMARY_MOST do kept[at] = out[at] end
@@ -413,7 +465,7 @@ function p.render(frame)
     if problem then return problem end
     local rows = mw.ext.cargo.query(
         'ItemSourceData',
-        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy',
+        'Kind,Reference,SourceName,Page,Quantity,Chance,NamedBy,SharedTable,Rolls',
         {
             where = 'Item="' .. one.InternalName .. '"',
             orderBy = 'Ordering',
@@ -440,16 +492,23 @@ function p.render(frame)
             end
         end
         if mine ~= nil then
-            -- The label only. The written link and blurb replace the read name;
-            -- the chance and quantity stay, and the row stays in the table that
-            -- has a Chance column.
+            -- The written link and blurb replace the read name, and a written
+            -- Chance or Quantity replaces the read one. The row stays one row.
             row = {
-                Kind = row.Kind, Chance = row.Chance, Quantity = row.Quantity,
+                Kind = row.Kind,
+                SharedTable = row.SharedTable,
+                Rolls = row.Rolls,
+                Chance = measured(mine.Chance) ~= '' and mine.Chance or row.Chance,
+                Quantity = (mine.Quantity or '') ~= '' and mine.Quantity
+                    or row.Quantity,
                 SourceName = written_cell(mine), Page = '', Written = true,
             }
             seen[mine] = true
         end
-        if row.Kind == 'Drop' and (row.Chance or '') ~= '' then
+        -- Tested after the written row is applied, so a written rate keeps
+        -- the row.
+        if impossible(row) then -- nothing to draw
+        elseif row.Kind == 'Drop' and measured(row.Chance) ~= '' then
             dropped[#dropped + 1] = row
         else
             rest[#rest + 1] = row

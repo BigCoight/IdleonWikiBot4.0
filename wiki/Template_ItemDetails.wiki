@@ -1,0 +1,18 @@
+<noinclude>
+An item's tooltip: the details [[Template:ItemDetails/tooltipbox]] draws, read
+from '''ItemData''', '''CardData''', '''StampData''' and '''FishingToolkits''' in
+one query by [[Module:ItemDetails]]. [[Template:ItemDisplay]] calls it inside a
+<code>data-simple-tooltip</code> attribute.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>1</code> || The item's name or page title. A title with a qualifier, <code>Snowman (Premium Helmet)</code>, is matched by the qualifier naming the item's type.
+|}
+
+A name matching no single item draws nothing.
+
+=== Usage ===
+<pre>{{ItemDetails|Copper Ore}}</pre>
+</noinclude><includeonly>{{#invoke:ItemDetails|tooltip|{{{1|}}}}}</includeonly>

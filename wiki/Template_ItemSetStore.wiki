@@ -31,6 +31,8 @@ Run '''Create data''' after changing the declaration: [[Special:RecreateCargoDat
  |SetName=String
  |Slot=String
  |Members=Integer
+ |ToolsNeeded=Integer
+ |WeaponsNeeded=Integer
  |Bonus=Float
  |Effect=String
 }}</noinclude><includeonly>{{#cargo_store:_table=ItemSets
@@ -38,6 +40,8 @@ Run '''Create data''' after changing the declaration: [[Special:RecreateCargoDat
  |SetName={{{setName|}}}
  |Slot={{{slot|}}}
  |Members={{{members|}}}
+ |ToolsNeeded={{{toolsNeeded|}}}
+ |WeaponsNeeded={{{weaponsNeeded|}}}
  |Bonus={{{bonus|}}}
  |Effect={{{effect|}}}
 }}</includeonly>

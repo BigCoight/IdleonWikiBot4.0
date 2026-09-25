@@ -22,26 +22,21 @@ upgraded bonus, no upgraded power and no upgrade cost.
 
 {| class="wikitable sortable"
 ! Companion !! Page !! Note !! Source !! Image !! Colour !! + released
-{{CompanionNote|Boomy Mine|note=Embargoed (w7b). No sprite in the 1.20d build either.|image=World 7 Embargo.gif}}
-{{CompanionNote|Dreadnaught Captain|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
-{{CompanionNote|Eggroll|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
-{{CompanionNote|Glimbo|note=Embargoed (w7b). A picture is already on the wiki; this row hides it.|image=World 7 Embargo.gif}}
-{{CompanionNote|Jellofish|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
-{{CompanionNote|Koi Fish|note=Embargoed (w7b). A picture is already on the wiki; this row hides it.|image=World 7 Embargo.gif}}
-{{CompanionNote|Mantaray|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
-{{CompanionNote|Neonscale|note=Embargoed (w7b). A picture is already on the wiki; this row hides it.|image=World 7 Embargo.gif}}
-{{CompanionNote|Pirate Deckhand|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
 {{CompanionNote|Abacus Frog|hasUpgrade=y}}
+{{CompanionNote|Ancient Golem|hasUpgrade=y}}
 {{CompanionNote|Bloque|hasUpgrade=y}}
 {{CompanionNote|Bored Bean|hasUpgrade=y}}
 {{CompanionNote|Bubba the Seal|hasUpgrade=y}}
 {{CompanionNote|Clammie|hasUpgrade=y}}
+{{CompanionNote|Cool Bird|hasUpgrade=y}}
 {{CompanionNote|Crystal Custard|hasUpgrade=y}}
 {{CompanionNote|Crystal Glunko|hasUpgrade=y}}
 {{CompanionNote|Dedotated Ram|hasUpgrade=y}}
 {{CompanionNote|Frog|hasUpgrade=y}}
+{{CompanionNote|Gelatinous Cuboid|hasUpgrade=y}}
 {{CompanionNote|Glunko Supreme|colour=Blue}}
 {{CompanionNote|King Doot|hasUpgrade=y}}
+{{CompanionNote|Leek Spirit|hasUpgrade=y}}
 {{CompanionNote|Molti|hasUpgrade=y}}
 {{CompanionNote|Mr Pig|hasUpgrade=y}}
 {{CompanionNote|Pufferblob|hasUpgrade=y}}
@@ -51,4 +46,5 @@ upgraded bonus, no upgraded power and no upgrade cost.
 {{CompanionNote|Santa Snake|hasUpgrade=y}}
 {{CompanionNote|Smoke Devil|hasUpgrade=y}}
 {{CompanionNote|Squirrel|hasUpgrade=y}}
+{{CompanionNote|Valenslime|hasUpgrade=y}}
 |}

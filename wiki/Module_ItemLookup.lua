@@ -15,9 +15,7 @@ end
 -- shop services.
 local ROOM = '30'
 
--- `SlabOrder` is `0` on the first item in the Slab, which is a place like any
--- other, so this compares against the empty string rather than testing
--- truthiness.
+-- An item is in the Slab when it has a `SlabOrder` at all.
 local function in_slab(row)
     return row.SlabOrder ~= nil and row.SlabOrder ~= ''
 end
@@ -72,6 +70,51 @@ function p.one(given, fields)
         ': ' .. table.concat(names, ', ') ..
         '. Pass one as the first argument.</strong>' ..
         '[[Category:Item pages with no data]]'
+end
+
+--- The one row a name stands for, or nil. Nothing is printed on a miss.
+--
+-- For a template drawing some other item than the page's own, such as a
+-- tooltip. A shared name is settled by the Slab, as `p.one` settles a title.
+-- A title carrying a qualifier, `Snowman (Premium Helmet)`, is tried without
+-- it and settled by the qualifier naming the item's type.
+--
+-- @param name the item's display name, or its page title
+-- @param tables the tables to query, `ItemData` first
+-- @param fields the columns to select; `ItemData.SlabOrder` and
+--        `ItemData.Type` are added as `SlabOrder` and `Type`
+-- @param join the join, for more than one table
+function p.named(name, tables, fields, join)
+    name = mw.text.trim(name or '')
+    if name == '' then return nil end
+    local columns = 'ItemData.SlabOrder=SlabOrder,ItemData.Type=Type'
+    if fields and fields ~= '' then columns = columns .. ',' .. fields end
+
+    local function query(said)
+        return mw.ext.cargo.query(tables, columns, {
+            where = 'ItemData.NameKey="' .. nameKey(said) .. '"',
+            join = join,
+            limit = ROOM,
+        })
+    end
+
+    local function settle(found, kind)
+        if #found == 1 then return found[1] end
+        local kept = {}
+        for _, one in ipairs(found) do
+            local fits = kind == nil or
+                mw.ustring.lower(one.Type or '') == mw.ustring.lower(kind)
+            if fits and (kind ~= nil or in_slab(one)) then kept[#kept + 1] = one end
+        end
+        if #kept == 1 then return kept[1] end
+        return nil
+    end
+
+    local found = query(name)
+    if #found > 0 then return settle(found, nil) end
+    local bare, kind = mw.ustring.match(name, '^(.-)%s*%((.-)%)$')
+    if bare == nil then return nil end
+    return settle(query(bare), kind)
 end
 
 return p

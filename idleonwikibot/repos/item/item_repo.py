@@ -66,6 +66,8 @@ class ItemRepo(Repository[Item]):
                     recipe=self.recipes.get(name),
                     sources=found.sources if found else [],
                     item_set=in_set,
-                    slab_order=place.order if place else None,
+                    # The Slab numbers its items from 1; the section's
+                    # position counts from 0.
+                    slab_order=place.order + 1 if place else None,
                 ),
             )

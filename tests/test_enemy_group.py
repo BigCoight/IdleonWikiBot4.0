@@ -185,9 +185,9 @@ class TestSubTables:
             MonsterDrops={"mushG": [["DropTable1", "0.02", "3", "N/A"]]},
         )
         mega = SubTableRepo.load(version).require("SuperDropTable1")
-        assert [(s.name, s.chance, s.quantity) for s in mega.sources] == [
-            ("mushG", 0.01, 6)
-        ]
+        # Chances multiply, and so do rolls: three rolls of DropTable1, each
+        # reaching SuperDropTable1 twice, is six rolls of the mega-rare table.
+        assert [(s.name, s.chance, s.rolls) for s in mega.sources] == [("mushG", 0.01, 6)]
 
     def test_a_rare_table_feeding_another_is_reported_not_guessed(
         self, build: BuildVersion
@@ -207,18 +207,44 @@ class TestSubTables:
         assert repo.get("DropTable2") is None
         assert any("mega-rare" in problem for problem in version.warnings)
 
-
-class TestDetDrops:
-    def test_a_table_drop_multiplies_through_to_the_monster(
+    def test_a_chain_three_tables_long_is_reported_not_guessed(
         self, build: BuildVersion
     ) -> None:
+        # Carrying sources through is one pass, so a mega-rare table feeding a
+        # third would be carried or not depending on which table the section
+        # listed first. No such link exists in 1.19 or 1.21; saying so beats an
+        # answer that depends on the file's order.
+        version = build(
+            DropTables={
+                "DropTable1": [["SuperDropTable1", "0.5", "1", "N/A"]],
+                "SuperDropTable1": [["SuperDropTable2", "0.5", "1", "N/A"]],
+                "SuperDropTable2": [["Copper", "1", "1", "N/A"]],
+            },
+            MonsterDrops={"mushG": [["DropTable1", "0.02", "1", "N/A"]]},
+        )
+        repo = SubTableRepo.load(version)
+        assert repo.get("SuperDropTable2") is None
+        assert any("chain this long" in problem for problem in version.warnings)
+
+
+class TestDetDrops:
+    def test_a_table_drop_compounds_its_rolls_into_the_chance(
+        self, build: BuildVersion
+    ) -> None:
+        # The monster's `3` is how many times it rolls DropTable1, which the
+        # game spends as three tries at the table rather than three copies of
+        # what falls out. So the quantity is the table's own two Copper, and the
+        # chance is the odds of at least one hit in three tries at 50% --
+        # 0.02 * (1 - 0.5**3) -- not 0.02 * 0.5.
         version = build(
             DropTables={"DropTable1": [["Copper", "0.5", "2", "N/A"]]},
             MonsterDrops={"mushG": [["DropTable1", "0.02", "3", "N/A"]]},
             **{"scripts__MonsterDefinitions": {"mushG": monster("Green_Mushroom")}},
         )
         sources = DetDropsRepo.load(version).require("Copper").sources
-        assert [(s.source, s.chance, s.quantity) for s in sources] == [("mushG", 0.01, 6)]
+        assert [(s.source, s.chance, s.quantity, s.rolls) for s in sources] == [
+            ("mushG", 0.0175, 2, 3)
+        ]
 
     def test_an_ignored_enemy_is_never_a_source(self, build: BuildVersion) -> None:
         # `ForgeA` is furniture, not a monster a player farms. Without the
