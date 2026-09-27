@@ -157,6 +157,10 @@ font glyph.**
 - The Cove's upgrades, Cosmo's majiks, Bolaia's studies, the Gambit's bonuses
   and the monuments' rewards are drawn in-game as text with no per-row icon,
   so their tables have no picture column.
+- Every currency picture (beside a price, a cost or a requirement) is 24px,
+  one `CURRENCY_SIZE` in `Module:Caverns`; a row's own picture keeps its
+  size. The maintainer's instruction. The Fountain's currencies are
+  `HoleFountainCoin<n>`, the sprite the game draws for currency `n`.
 
 ## Store modules
 
