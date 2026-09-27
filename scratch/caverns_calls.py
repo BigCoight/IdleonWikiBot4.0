@@ -36,7 +36,9 @@ def rows_of(table: str) -> list[list[str]]:
     for block in re.split(r"\n\|-[^\n]*", "\n" + body):
         spans = [line for line in block.split("\n") if line.startswith("!") and "colspan" in line]
         if spans:
-            out.append([spans[0].split("|")[-1].strip()])
+            # `!colspan="3"|text`: the attributes end at the first pipe, and
+            # the text may hold links with pipes of their own.
+            out.append([re.sub(r"^!\s*[^|\[]*\|", "", spans[0]).strip()])
             continue
         lines = [line for line in block.split("\n") if line.strip() and not line.startswith(("|+", "!", "|}"))]
         if not lines:
@@ -44,7 +46,9 @@ def rows_of(table: str) -> list[list[str]]:
         cells: list[str] = []
         for line in lines:
             if line.startswith("|"):
-                cells.extend(part.strip() for part in line[1:].split("||"))
+                # A line opening with `||` starts one cell, as MediaWiki reads it.
+                start = 2 if line.startswith("||") else 1
+                cells.extend(part.strip() for part in line[start:].split("||"))
             elif cells:
                 cells[-1] += "\n" + line
         out.append([re.sub(r"^\s*rowspan\s*=\s*\"?\d+\"?\s*\|", "", c) for c in cells])
@@ -114,19 +118,21 @@ def lamp(table: str) -> str:
 
 
 def collectibles(table: str) -> str:
-    """The Page column, the pictures and the divider row are the wiki's."""
-    args = {"caption": "Collectibles", "extra": "Page@3"}
-    k = 0
+    """The Page column, the pictures and the divider row are the wiki's, by name."""
+    args = {"caption": "Collectibles"}
+    divider = ""
     for row in rows_of(table):
         if len(row) == 1:
-            args[f"before{k + 1}"] = _escape(row[0].lstrip("!").split("|")[-1].strip())
+            divider = _escape(row[0])
             continue
-        k += 1
+        name = re.sub(r"\[\[File:[^\]]*\]\]", "", row[0]).strip()
+        if divider:
+            args[f"before:{name}"], divider = divider, ""
         if len(row) >= 3:
-            args[f"Page:{k}"] = _escape(row[2])
+            args[f"page:{name}"] = _escape(row[2])
         picture = re.search(r"\[\[File:([^|\]]+?)\.png", row[0])
         if picture:
-            args[f"image{k}"] = picture[1]
+            args[f"image:{name}"] = picture[1]
     return _call("collectibles", args)
 
 
@@ -156,6 +162,25 @@ def harp_strings(game: list[str]) -> Builder:
     return build
 
 
+def with_heads(build: Builder) -> Builder:
+    """The same call, with each article heading that holds a tooltip carried as head<i>=."""
+    def wrapped(table: str) -> str:
+        call = build(table)
+        lines = table.splitlines()
+        heading = next((line for line in lines if line.startswith("!") and "!!" in line), "")
+        extra = ""
+        for i, cell in enumerate(heading[1:].split("!!"), 1):
+            if "{{Tooltip" in cell:
+                extra += f"|head{i}={_escape(cell.strip())}"
+        return call[:-2] + extra + "}}"
+    return wrapped
+
+
+def fixed(call: str) -> Builder:
+    """A call that needs nothing from the article but its headings."""
+    return lambda _table: call
+
+
 def unlocks(monument: int) -> str:
     return _call("monumentUnlocks", {"monument": str(monument), "caption": "Monument Unlocks by Hours"})
 
@@ -175,7 +200,7 @@ SUBJECT: dict[str, list[tuple[str, str | Builder]]] = {
         ("|+ Sediments", _call("sediments", {"caption": "Sediments"})),
         ("|+ Amplifiers", _call("amplifiers", {"caption": "Amplifiers"})),
         ("|+ Monument Unlocks by Hours", unlocks(0)),
-        (f"|+ {CHEST} Rewards from Fighting", rewards(0, f"{CHEST} Rewards from Fighting")),
+        (f"|+ {CHEST} Rewards from Fighting", with_heads(rewards(0, f"{CHEST} Rewards from Fighting"))),
         ("|+ Bravery Monument Defeat Dialogue",
          _call("braveryLines", {"part": "defeat", "caption": "Bravery Monument Defeat Dialogue"})),
         ("|+ Bravery Monument Running Away Dialogue",
@@ -188,14 +213,14 @@ SUBJECT: dict[str, list[tuple[str, str | Builder]]] = {
         ("|+ Notes", _call("harpNotes", {"caption": "Notes"})),
         ("|+ Wishes", lamp),
         ("|+ Monument Unlocks by Hours", unlocks(1)),
-        (f"|+ {CHEST}Rewards from Judging", rewards(1, f"{CHEST}Rewards from Judging")),
+        (f"|+ {CHEST}Rewards from Judging", with_heads(rewards(1, f"{CHEST}Rewards from Judging"))),
     ],
     f"{HUB}/Underground Overgrowth": [
-        ("|+ Rupie Types", _call("rupies", {"caption": "Rupie Types"})),
+        ("|+ Rupie Types", with_heads(fixed(_call("rupies", {"caption": "Rupie Types"})))),
         ("|+ Jar Types", _call("jars", {"caption": "Jar Types"})),
-        ("|+ Collectibles", collectibles),
+        ("|+ Collectibles", with_heads(collectibles)),
         ("|+ Monument Unlocks by Hours", unlocks(2)),
-        (f"|+ {CHEST} Bonuses from Thinking", rewards(2, f"{CHEST} Bonuses from Thinking")),
+        (f"|+ {CHEST} Bonuses from Thinking", with_heads(rewards(2, f"{CHEST} Bonuses from Thinking"))),
         ("|+ [[File:King_Piece_Icon.png|32px]] Bonuses",
          _call("gambitBonuses", {"caption": "[[File:King_Piece_Icon.png|32px]] Bonuses"})),
     ],

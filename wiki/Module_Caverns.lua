@@ -361,11 +361,21 @@ local function withExtras(frame, cells, k, heads)
     return cells
 end
 
+-- Column headings, with the wiki's own heading (a tooltip, say) where head<i>=
+-- gives one for column i.
+local function headed(frame, head)
+    for i = 1, #head do
+        local own = frame.args['head' .. i]
+        if own and own ~= '' then head[i] = own end
+    end
+    return head
+end
+
 -- A table from rows of cells: head is the column names, rows a list of cells.
 local function drawn(frame, class, caption, head, rows)
     local out = { '{| class="' .. class .. '"' }
     if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!' .. table.concat(withExtras(frame, head, 0, true), '!!')
+    out[#out + 1] = '!' .. table.concat(headed(frame, withExtras(frame, head, 0, true)), '!!')
     local width = #head + #extras(frame)
     for k, cells in ipairs(rows) do
         local before = frame.args['before' .. k]
@@ -404,6 +414,10 @@ function p.sediments(frame)
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Sediment', 'Rocks to Unlock' }, rows)
 end
+
+-- How many measurements have a picture on the wiki (Measure 1 Icon to Measure
+-- 15 Icon; the first is drawn as an opal). Editors raise it as they upload.
+local MEASURE_PICTURES = 16
 
 -- How many schematics have a picture on the wiki (Schematic0 to Schematic93).
 -- Editors raise it as pictures are uploaded.
@@ -460,7 +474,7 @@ function p.measurements(frame)
     local rows = {}
     for _, one in ipairs(data.measurements) do
         local image = one.position == 0 and picture('Opal', 32)
-            or picture('Measure ' .. one.position .. ' Icon')
+            or (one.position < MEASURE_PICTURES and picture('Measure ' .. one.position .. ' Icon') or '')
         rows[#rows + 1] = {
             tostring(one.position + 1), image, titled(said(one.bonus, nil, true)),
             STATS[one.statIndex] or titled(one.stat), resource(one.currency),
@@ -593,7 +607,7 @@ end
 function p.rupies(frame)
     local out = { '{| class="' .. classOf(frame, 'wikitable mw-collapsible') .. '"' }
     if frame.args.caption then out[#out + 1] = '|+ ' .. frame.args.caption end
-    out[#out + 1] = '!Type!!Rupie!!Req!!Source'
+    out[#out + 1] = '!' .. table.concat(headed(frame, { 'Type', 'Rupie', 'Req', 'Source' }), '!!')
     local rupies = list(data.jars.rupies)
     local at = 1
     while at <= #rupies do
@@ -635,14 +649,26 @@ end
 
 function p.collectibles(frame)
     local rows = {}
-    -- A collectible's picture is the wiki's file; image<k>= names it where it
-    -- is not the collectible's name.
-    for k, one in ipairs(data.jars.collectibles) do
+    -- The picture and the page are the wiki's, given by the collectible's name
+    -- (image:<Name>=, page:<Name>=): the article need not list them in the
+    -- game's order. A divider row before a collectible is before:<Name>=.
+    local out = { '{| class="' .. classOf(frame, 'wikitable mw-collapsible') .. '"' }
+    if frame.args.caption then out[#out + 1] = '|+ ' .. frame.args.caption end
+    out[#out + 1] = '!' .. table.concat(headed(frame, { 'Name', 'Bonus', 'Page' }), '!!')
+    for _, one in ipairs(data.jars.collectibles) do
         local name = titled(one.name)
-        local file = frame.args['image' .. k] or (name:gsub(' ', '_'))
-        rows[#rows + 1] = { picture(file) .. ' ' .. name, said(one.bonus, one.value) }
+        local before = frame.args['before:' .. name]
+        if before and before ~= '' then
+            out[#out + 1] = '|-'
+            out[#out + 1] = '!colspan="3"|' .. before
+        end
+        local file = frame.args['image:' .. name] or (name:gsub(' ', '_'))
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. picture(file) .. ' ' .. name .. '||' .. said(one.bonus, one.value)
+            .. '||' .. (frame.args['page:' .. name] or '')
     end
-    return drawn(frame, classOf(frame, 'wikitable mw-collapsible'), frame.args.caption, { 'Name', 'Bonus' }, rows)
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
 end
 
 function p.gambitBonuses(frame)
