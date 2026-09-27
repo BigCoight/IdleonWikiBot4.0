@@ -422,10 +422,10 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     named = {key: source.item_name(key) for key, _ in source.repo(ItemRepo).items()}
     rows: list[dict[str, Any]] = []
     order = 0
-    for key, one in source.repo(GemShopRepo).items():
+    for _key, one in source.repo(GemShopRepo).items():
         if not one.sold:
             continue
-        name = _shop_name(key)
+        name = _shop_name(str(one.shop_name))
         order += 1
         rows.append(
             {

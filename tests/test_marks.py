@@ -242,6 +242,22 @@ def test_a_column_reading_stops_covering_a_column_that_grew(
     assert any("may not reach the new ones" in one for one in _problems(built))
 
 
+def test_a_column_reading_covers_an_older_capture_with_fewer_rows(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # `covers` is the newest capture's count. An older one with fewer rows
+    # carrying the mark has no row the reading fails to reach; refusing it
+    # would report the newest count as a problem on every earlier capture.
+    newer = READOUTS.replace("covers = 2", "covers = 3")
+    built = next(_built(tmp_path, monkeypatch, newer))
+    assert built.says("SpelunkChapters", 0, "0:1") != {}
+    assert not any("may not reach" in one for one in _problems(built))
+    # What is published is this capture's count, not the declaration's: an
+    # older capture does not claim a row it never shipped.
+    covers = [one.covers for each in built.as_list for one in each.readings if one.covers]
+    assert covers == [2]
+
+
 def test_a_renamed_row_is_refused(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

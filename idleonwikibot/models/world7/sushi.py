@@ -61,9 +61,10 @@ class SushiStationUpgrade(Model):
     saying a 9999 means no limit at all.
 
     **`MineheadUPG` shares this model and its own rules say the same three
-    things**, against `save.Research[8]` rather than `save.Sushi[2]`. Sharing a
-    model means sharing a claim about what the columns mean, so the second
-    table is evidenced rather than assumed to match.
+    things**, against `save.Research[8]` rather than `save.Sushi[2]`, and so
+    do `JellyUPG`'s, against `save.Research[17]`. Sharing a model means sharing
+    a claim about what the columns mean, so each table is evidenced rather than
+    assumed to match.
     """
 
     name: DisplayText = at(0)
@@ -76,7 +77,9 @@ class SushiStationUpgrade(Model):
     cost_multiplier: Numeric = at(4)
     description: DisplayText = at(5)
 
-    #: Where the interface lists it, from `Research[32]`.
+    #: Where the interface lists it: `Research[32]` for the sushi station,
+    #: `Research[44]` for the Jelly Operation. -1 where the order gives the row
+    #: no place, and 0 for a table that has no order at all.
     display_order: Count = 0
 
     class Meta:

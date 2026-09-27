@@ -104,6 +104,7 @@ class TestWhereATableReadPoints:
         found = crossref.repositories_by_section(frozenset({"Research"}))
         assert found["Research"] == [
             "ButtonTaskRepo",
+            "JellyUpgradeRepo",
             "ReadoutRepo",
             "SushiRepo",
             "SushiStationUpgradeRepo",

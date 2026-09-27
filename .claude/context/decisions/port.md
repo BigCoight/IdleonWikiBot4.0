@@ -464,3 +464,54 @@ removing that one iteration, on a model with a single field holding a list.
 4.0 states it over the *lines* rather than over the models, because by the time
 a wrapper is drawn its other fields may have gone for reasons the model cannot
 see -- see `diff.changelog._collapsed`.
+
+## Jelly Operation, and the two declarations 1.22 left stale
+
+Settled by the maintainer 2026-09-27. Unnumbered: numbers are assigned at merge.
+
+**`JellyUPG` is read by the sushi station's model.** The Jelly rules make the
+same four claims about the six columns that `SushiUPG`'s do: `CanWeBuyUpg`
+compares `save.Research[17][e]` to column 1 with a `> 998` arm, `UpgCost` raises
+column 2 to the level and falls back to 1 where column 4 is 0, and `UpgradeQTY`
+multiplies column 3 by the level. Sharing the model is sharing that claim, and
+here it is evidenced.
+
+**`Research[44]` is `JellyUpgradeOrder`, evidence `rule`.** `UpgCost` and
+`CanWeBuyUpg` both read it, and `CanWeBuyUpg` allows position *t* only once the
+upgrade at position *t-1* has a level -- an order, proved by a rule. The rule's
+own name, `UpgCost`, was rejected: it names what reads the entry, which is what
+the developer's note corrected on `Research[32]`. `Research[47]` is
+`RoG_BonusQTY` and `Research[50]` is `SlotUnlocked`, the names of the rules that
+read them, neither a misnomer.
+
+**The order is read from the entries that point into the table.** `Research[44]`
+is 100 long against 40 rows: a permutation of 0-39, then 40-99 each at its own
+position. A length check copied from the sushi repository adds a problem for
+padding. So every row must get exactly one position, and an entry past the
+table is a problem only where it is not its own position. Measured on 1.22: 40
+positions, no problem.
+
+**`Research` 45, 46, 48, 49 and 51 go to the developer list.** No rule reads
+any of them. 46 holds 72 bonus sentences and 47, which a rule reads, holds 72
+numbers; pairing them rests on a width, which is not evidence. The derived sweep
+takes only all-number entries, so they are one written question, and the report
+is regenerated on 1.22.
+
+**A reading's `covers` is a ceiling, not an equality**, for a column and for a transposed purpose alike. The check exists
+for rows a reading may not reach, and a patch that adds rows carrying the mark
+raises the count. A capture with fewer rows carrying it -- 1.21's 19 against
+`ResGridSquares[5]`'s 21 -- has nothing the reading fails to reach. Equality
+made every older capture report the newest count as a problem, so no single
+number could serve 1.21 and 1.22 at once. Per-version counts were rejected: each
+patch would add an entry to every reading.
+
+**`GemShopRepo` is keyed by position: `<tab>/<section>/<slot>`.** The shop's
+own names are not unique -- `INSTA OPERATION` twice on 1.22, `2 HOUR LANTERN`
+five times on 1.14 -- and keying by name dropped the later row from the keyed
+view and from `Data:Gem shop`, which read that view. A list the interface draws
+nothing for has no section name and is keyed by its 1-based place in the tab.
+Rejected: keying only the later duplicate by `x1`, and a hand-written
+`INSTA OPERATION (FREEBIE)`. A page takes the purchase's name from
+`shop_name`, never from the key.
+
+**No Jelly wiki page from this task.** Wiki pages are the wiki worker's.

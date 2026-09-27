@@ -4,11 +4,19 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.gem_shop_item import GemShopItem
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import is_placeholder, load
 
 
 class GemShopRepo(Repository[GemShopItem]):
-    """`MTXinfo`, keyed by the shop's own name for the purchase.
+    """`MTXinfo`, keyed by where the shop draws the purchase: `<tab>/<section>/<slot>`.
+
+    **The shop's own names are not a key.** Two purchases can share one --
+    `INSTA OPERATION` is sold twice in one section, at 1 gem and at 200 -- and a
+    name key keeps the first and drops the other from every consumer of the
+    keyed view. A place in the grid is unique by construction. A list
+    `gem_shop.toml` leaves unnamed is keyed by its 1-based place in the tab, and
+    a group with no tab by its 1-based group number. What the purchase is called
+    is `shop_name`, never the key.
 
     Three groups of six lists of eight slots, 144 in all. Which section a
     purchase belongs to is its place in that grid, so the names are positional
@@ -56,4 +64,14 @@ class GemShopRepo(Repository[GemShopItem]):
                             f"{item.shop_name!r} and gem_shop.toml names no "
                             f"section for it"
                         )
-                    self.add(str(item.shop_name), item)
+                    self.add(
+                        f"{tab or group + 1}/{label or position + 1}/{index + 1}", item
+                    )
+
+    def is_placeholder(self, key: str, value: GemShopItem) -> bool:
+        """Whether a slot is the shop's padding, which the key cannot say.
+
+        The key is a place in the grid and every place is one; `NAME OF ITEM` is
+        in the purchase's name.
+        """
+        return is_placeholder(str(value.shop_name))

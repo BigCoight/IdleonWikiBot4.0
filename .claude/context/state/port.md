@@ -267,3 +267,39 @@ joined it, from the gem shop's unwritten rows.
 **Widening `types.BLANK_WORDS` is a measured change of its own** (decision 157) —
 every model in the tree shares it, and four of those sections are read by
 repositories that already export.
+
+---
+
+## Jelly Operation and the 1.22 declarations
+
+Measured 2026-09-27 on the 1.22 capture, `49a106e5ea60`, Steam build 25394689.
+
+**`JellyUpgradeRepo`: 40 rows, all keyed, `Research[44]` placing every one.**
+`Research[44]` is 100 entries: 0-39 permuted, then 40-99 each at its own
+position. 25 of the 40 descriptions carry a substitution mark.
+
+**`Research` went 44 -> 52 entries.** A rule reads 44 (`CanWeBuyUpg`, `UpgCost`),
+47 (`RoG_BonusQTY`) and 50 (`SlotUnlocked`), all in `JellyOperation`; nothing
+reads 45, 46, 48, 49 or 51, which are one written developer question.
+
+| Capture | Problems before | Problems after |
+| --- | ---: | ---: |
+| 1.22 | 58 | **56** |
+| 1.21 | 56 | **56**, the same 56 lines |
+
+The two cleared: `GemShopRepo: duplicate key 'INSTA OPERATION'`, and
+`ResGridSquares[5]` `}` on 19 rows against 21. The two new `}` rows are 185
+`Cellular_Warfare` and 187 `Jelly_Operator_Linguistics`, read by
+`JellyOperation.CellDMG` and `CurrencyMulti` as `1 + Grid_Bonus(t) / 100`; both
+were `Name`/`desc` placeholders on 1.21. `covers` is a ceiling, and a held
+reading carries its own capture's count -- 19 on 1.21, 21 on 1.22.
+
+**`GemShopRepo`'s keyed export: 110 -> 111 entries, no key in common** with the
+name-keyed one; every field unchanged. The row it adds is the 200-gem
+`INSTA OPERATION`, which `Data:Gem shop` also gains. The 1.21 -> 1.22 comparison
+of the keyed view reads **8 slots changed**, where the name keys read 6 added, 7
+removed and 1 changed: a purchase moving between slots is now a change to both.
+
+**Developer report regenerated on 1.22**: 69 save containers with a numbered
+slot (was 59 on 1.21), 102 ids with no display name, 67 unreached ragged
+entries, 7 written questions. `Research` save slots 16-18 are new there.

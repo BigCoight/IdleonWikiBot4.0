@@ -5,75 +5,85 @@ the data suggests an answer it is offered as a guess -- confirming or
 correcting one is quicker than explaining from scratch.
 
 Section and index names are the game's own. All measurements are from build
-`1.21`.
+`1.22`.
 
 ---
 
 ## 1. What does each numbered save slot hold?
 
-**59** attributes are read at a literal slot number somewhere in the game's own formulas, **56** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **2254** call sites in total.
+**69** attributes are read at a literal slot number somewhere in the game's own formulas, **66** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **2730** call sites in total.
 
-- `PixelHelperActor` -- 0-9, 11, 21-27
-- `OptionsListAccount` -- 187 slots between 15 and 668
+- `PixelHelperActor` -- 0-9, 11-12, 14, 18-19, 21-27
+- `OptionsListAccount` -- 179 slots between 10 and 668
 - `Holes` -- 0-1, 3, 5, 7-9, 11-19, 21-24, 26, 28, 30-32
 - `Lv0` -- 0-4, 6-20
-- `DummyList` -- 1-2
-- `Spelunk` -- 0-2, 4-9, 11, 13-18, 44-47
 - `UserInfo` -- 0
-- `GemItemsPurchased` -- 32 slots between 2 and 139
+- `DummyList` -- 0-2
+- `Spelunk` -- 0-2, 4-9, 11, 13-18, 44-47
 - `Tasks` -- 0-5
+- `GemItemsPurchased` -- 32 slots between 2 and 139
+- `EquipmentOrder` -- 0-2
 - `Sailing` -- 1-3
 - `Bubba` -- 0-5
+- `NONdummies` -- 8, 10, 14-21, 24, 32, 42, 46, 54-55, 60, 67-68
 - `Gaming` -- 0-5, 7-8, 10, 12
-- `GamingSprout` -- 27-29, 32-33
 - `PostOfficeInfo` -- 0-3
+- `OptionsList` -- 7, 9, 11, 13, 18, 20, 22, 30
+- `GamingSprout` -- 27-29, 32-33
+- `RoyalG` -- 0-3, 5, 22-23
 - `AnvilPAstats` -- 1-5
 - `Sushi` -- 0-5, 7
-- `RoyalG` -- 0-3, 5, 22-23
-- `EquipmentOrder` -- 0-2
 - `Ninja` -- 100, 102-103, 105-107
-- `Rift` -- 0-2
-- `NONdummies` -- 8, 14-21, 24, 42, 46, 55, 60, 67-68
+- `Cards` -- 0-3
+- `SkillLevelsMAX` -- 10-12, 23, 75, 79, 86-87, 266-267, 446-447, 625, 658
+- `DummyList3` -- 0-3, 8
+- `CauldronInfo` -- 0-4, 8, 10
+- `EquipmentQuantity` -- 2
 - `Breeding` -- 0-3
 - `Summon` -- 0-3
-- `Compass` -- 0-4
-- `CauldronInfo` -- 0-2, 4, 8, 10
+- `dummyActor` -- 0-1
+- `PlayerStuff` -- 0-1
+- `Rift` -- 0, 2
 - `DungUpg` -- 0-2, 4-5
-- `Cards` -- 0-1
+- `Compass` -- 0-4
+- `Divinity` -- 24-25, 39
 - `CauldronP2W` -- 0-4
 - `SailChests` -- 0
-- `Divinity` -- 24-25, 39
-- `CookMaster` -- 0-2
-- `FarmRank` -- 0, 2
-- `PlayerMoveMaps` -- 0-2
-- `Dream` -- 0, 2, 6-8, 10-11, 13-14
-- `TotemInfo` -- 0
-- `Lab` -- 0, 14, 16
-- `UpgVault` -- 60
-- `CauldronJobs` -- 0-1
 - `Meals` -- 0, 2
-- `StatueLevels` -- 2, 6, 8-9, 15-16, 29
-- `AchieveReg` -- 34, 42, 102, 118, 173, 183
+- `CookMaster` -- 0-2
+- `PlayerMoveMaps` -- 0-2
+- `FarmRank` -- 0, 2
+- `Dream` -- 0, 2, 6-8, 10-11, 13-14
+- `Lab` -- 0, 14, 16
+- `CauldronJobs` -- 0-1
+- `TotemInfo` -- 0
+- `UpgVault` -- 60
+- `EquipmentMap` -- 0-1
+- `MapMonstersList` -- 0
+- `KillsLeft2Advance` -- 50, 100-101, 150, 250
+- `FurnaceLevels` -- 0-5
 - `ExpReq0` -- 0
-- `KillsLeft2Advance` -- 50, 101, 250
-- `EquipmentMap` -- 0
+- `BugInfo` -- 0-1
 - `FarmUpg` -- 2, 10
+- `_Queue` -- 0
 - `Atoms` -- 5-7
 - `Exp0` -- 0, 11
-- `MapMonstersList` -- 0
-- `EquipmentQuantity` -- 2
+- `Refinery` -- 0
+- `DummyListDMGpixel` -- 0
+- `ObolEquippedOrder` -- 0
+- `ObolEquippedMap` -- 0
 - `PetsStored` -- 0
 - `Tess` -- 0
-- `OptionsList` -- 22
+- `SkillLevels` -- 640
+- `GuildTasks` -- 0
 - `StampLevel` -- 2
 - `Ribbon` -- 92
 - `GetPlayersUsernames` -- 0
-- `PlayerStuff` -- 1
 
 Three of these also happen to share a name with a table the game ships. Their slots mostly land inside that table's row count, but not always, so the table is not assumed to be the answer -- a slot number and a table row are two different kinds of thing that happen to look alike:
 
 - `DungItems` -- 46; the shipped table has 48 rows, and 1 of 1 slots land inside that count
-- `Research` -- 0-2, 4-5, 7-9, 11-12; the shipped table has 44 rows, and 10 of 10 slots land inside that count
+- `Research` -- 0-2, 4-5, 7-9, 11-12, 16-18; the shipped table has 52 rows, and 13 of 13 slots land inside that count
 - `TowerInfo` -- 1-2, 5-6, 8, 62; the shipped table has 27 rows, and 5 of 6 slots land inside that count
 
 ## 2. What is at these ragged-section indices?
@@ -157,9 +167,9 @@ the number of values in that entry.
 
 ## 4. What are these called?
 
-**103** internal ids are used by the game's tables but have no display name in the item or monster definitions, so nothing in the data says what a player sees for them. Some are certainly unused slots; the ones that are not are the question.
+**102** internal ids are used by the game's tables but have no display name in the item or monster definitions, so nothing in the data says what a player sees for them. Some are certainly unused slots; the ones that are not are the question.
 
-### Used as an item -- 88 id(s)
+### Used as an item -- 87 id(s)
 
 - `EquipmentStatues`
 - `Fishing Twine` -- in `FishToolkitInfo`
@@ -174,12 +184,12 @@ the number of values in that entry.
 - `GemP3`
 - `GemP31`
 - `GemP32`
-- `GemP39`
 - `GemP4`
 - `GemP40`
 - `GemP41`
 - `GemP42`
 - `GemP43`
+- `GemP44`
 - `GemP48`
 - `GemP49`
 - `GemP5`
@@ -195,7 +205,7 @@ the number of values in that entry.
 - `GemP7`
 - `GemP8`
 - `GemQ18`
-- `GemQ19`
+- `GemQ20`
 - `InvBag10` -- in `PlayerCapacities`
 - `InvBag11` -- in `PlayerCapacities`
 - `InvBag12` -- in `PlayerCapacities`
@@ -210,7 +220,6 @@ the number of values in that entry.
 - `Pdaily1`
 - `Quest116`
 - `Quest2`
-- `RibbonBig16`
 - `TaskSa1`
 - `TaskSa2`
 - `TaskSa3`
@@ -292,12 +301,16 @@ They look like they are written by the server rather than by the client. A sente
 
 ## 6. What is each of these runs of save slots?
 
-**2** attributes have a run of consecutive slots that the game's own code only ever reads inside a loop, all together, never one at a time. Because no single slot is ever read on its own, nothing in the game attaches a word to any of them, and the run's meaning cannot be worked out from the code at all.
+**6** attributes have a run of consecutive slots that the game's own code only ever reads inside a loop, all together, never one at a time. Because no single slot is ever read on its own, nothing in the game attaches a word to any of them, and the run's meaning cannot be worked out from the code at all.
 
 A few words on what each run is would settle them:
 
 - `CogOrder` -- slots 228 to 251 (24 of them, read by 1 formula)
+- `Cooking` -- slots 0 to 9 (10 of them, read by 1 formula)
+- `Lv0` -- slots 1 to 9 (9 of them, read by 2 formulas)
 - `Ninja` -- slots 60 to 99 (40 of them, read by 1 formula)
+- `Refinery` -- slots 3 to 8 (6 of them, read by 1 formula)
+- `Ribbon` -- slots 28 to 101 (74 of them, read by 1 formula)
 
 ---
 
@@ -315,14 +328,14 @@ One word each would settle them:
 
 ## 8. Which picture is each thing on a map meant to show?
 
-A map file lists everything standing on it: what kind of thing it is, where it stands, how big it is and which layer it is on. It does not say which of that kind's pictures the thing shows, and neither does anything else in the packaged files -- so every one of the 373 things placed across the maps can only be drawn as its kind's first picture.
+A map file lists everything standing on it: what kind of thing it is, where it stands, how big it is and which layer it is on. It does not say which of that kind's pictures the thing shows, and neither does anything else in the packaged files -- so every one of the 374 things placed across the maps can only be drawn as its kind's first picture.
 
 A sentence on where that choice is made would settle every map at once:
 
 - `Scenery` -- 176 placed across 47 maps, with 56 pictures to choose between
-- `NPCs` -- 103 placed across 75 maps, with 122 pictures to choose between
+- `NPCs` -- 103 placed across 75 maps, with 123 pictures to choose between
 - `Scenery2` -- 53 placed across 12 maps, with 93 pictures to choose between
-- `Scenery3` -- 39 placed across 23 maps, with 56 pictures to choose between
+- `Scenery3` -- 40 placed across 24 maps, with 57 pictures to choose between
 - `Portal` -- 2 placed across 1 map, with 9 pictures to choose between
 
 
@@ -435,7 +448,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**6** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**7** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -476,6 +489,14 @@ Why this one is written out rather than found: the same shape as the GuildBonuse
 These four tables are stored the other way up from the rest: the table is a list of purposes and each purpose is a whole list of sentences, so `NinjaInfo[38]` is 35 bonuses and `NinjaInfo[38][0]` is one of their descriptions. Six of the twenty purposes that carry a substitution mark are identified from the rule that reads them -- `NinjaInfo[38]` is read by `VotingBonusz`, `NinjaInfo[41]` by `MeritocBonusz`, `Research[34]` by `KnowledgeBonusTOT`, `Spelunky[18]` by `BigFishCost`, `Spelunky[20]` by `LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses. The fourteen listed here are read by no rule anywhere in the game. Between them they hold 61 of the 151 marks in these four tables.
 
 Why this one is written out rather than found: an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking.
+
+### What does each of Research 45, 46, 48, 49 and 51 hold, and what in the Jelly Operation reads it?
+
+*About `Research`.*
+
+All five arrived with the Jelly Operation, and no rule anywhere in the game reads them. Their neighbours are read: `Research[44]` is the order the `JellyUPG` upgrades are bought in (`CanWeBuyUpg`, `UpgCost`), `Research[47]` the 72 values `RoG_BonusQTY` returns, and `Research[50]` the 40 slot regions `SlotUnlocked` opens, each a start, a width and a height on a grid 18 wide. `[45]` holds 72 names, `Longbone`, `Jawbone`, `Spine` through `Eloquent_Rapier` and `Centurion_Helmet`. `[46]` holds 72 bonus sentences, the first `}x_multiplier_to_Research_EXP_gain_@_Also,_+2_Jelly_Operator_slots!`; that is the same count as `[47]`'s values, which by itself does not say they belong together. `[48]` holds 9 single characters. `[49]` holds 9 lists of offsets -- `0`, `0,1`, `0,18,36`, `0,1,-1,18,-18`, `0,1,18,19`, `0`, a 4 by 4 block, a 13-cell diamond and `0` -- which, read against the grid 18 wide, look like the cells a unit covers. `[51]` holds 9 triples: `0,0,15`, `1,0,13`, `0,2,13`, `0,0,20`, `1,1,15`, `0,0,15`, `3,3,60`, `0,0,40`, `0,0,0`. Nine is the number of cells `MainAtkCD` and `MainAtkDMG` list values for.
+
+Why this one is written out rather than found: an entry is normally named from the rule that reads it, and no rule reads these. The entries holding only numbers are asked about on their own; these hold names, sentences, single characters and comma-joined lists, so nothing asks about them unless it is written here.
 
 ### What takes the Clown off GrasslandaTown, given that nothing on the map does?
 
