@@ -14,11 +14,10 @@ class NpcHead(Model):
     `overrides/tables/npc_heads.toml` and are the wiki's, because the game says
     neither.
 
-    **The three joke fields are not the game's and are not the wiki's either.**
-    Nothing in the bundle holds a star sign, a maiden name or a birth weight,
-    and no code makes one; they are assigned at random. `NpcHeadRepo` rolls all
-    three from the NPC's own name, so they are stable without being a record of
-    anything.
+    **The three joke fields are the wiki's, not the game's.** Nothing in the
+    bundle holds a star sign, a maiden name or a birth weight. The values the
+    wiki's pages carry are recorded in `overrides/tables/npc_heads.toml`; an
+    NPC with none recorded has them rolled from its own name.
     """
 
     #: The world the NPC belongs to, or empty where no list names it.
@@ -28,7 +27,8 @@ class NpcHead(Model):
     #: `Secret`, `Event`, `PC`. Empty for an ordinary NPC.
     kind: str = ""
 
-    #: The running joke, rolled from the NPC's name. Not a fact about anything.
+    #: The running joke: the wiki's value, or rolled from the NPC's name where
+    #: the wiki has none. Not a fact about anything. The weight is in kg.
     birth_weight: Numeric = 0
     star_sign: str = ""
     mothers_maiden_name: str = ""

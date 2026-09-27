@@ -173,3 +173,6 @@ EXP = "Experience"
 
 # An NPC and an item share the name. The NPC takes the suffix.
 "npc:Dog_Bone" = "Dog Bone (NPC)"
+
+# The game abbreviates the NPC's name; the wiki's page spells it out.
+"npc:D._Coral" = "Dancing Coral"

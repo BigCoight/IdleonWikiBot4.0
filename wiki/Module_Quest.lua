@@ -4,7 +4,7 @@
 -- game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store   emits one {{QuestStore}} per quest. Data:Quests calls this, and
+-- p.store   emits one QuestStore per quest. Data:Quests calls this, and
 --           that is what fills the QuestData table.
 -- p.count   how many quests the data holds, for a page that wants to say.
 
@@ -17,28 +17,31 @@ local function value(one)
 end
 
 function p.store(frame)
+    -- `expandTemplate` passes each value as it is: a reward's `{{ItemDisplay}}`
+    -- is stored as wikitext and expanded when the quest table draws it, not
+    -- here for every quest at once.
     local out = {}
     for _, one in ipairs(data.quests) do
-        out[#out + 1] = table.concat({
-            '{{QuestStore',
-            '|npc=', value(one.npc),
-            '|npcKey=', value(one.npcKey),
-            '|name=', value(one.name),
-            '|nameKey=', value(one.nameKey),
-            '|internal=', value(one.internalName),
-            '|number=', value(one.order),
-            '|text=', value(one.text),
-            '|difficulty=', value(one.difficulty),
-            '|requirements=', value(one.requirements),
-            '|consumed=', value(one.consumed),
-            '|rewards=', value(one.rewards),
-            '|accountWide=', value(one.accountWide),
-            '|reclaimable=', value(one.reclaimable),
-            '}}',
-        })
+        out[#out + 1] = frame:expandTemplate {
+            title = 'QuestStore',
+            args = {
+                npc = value(one.npc),
+                npcKey = value(one.npcKey),
+                name = value(one.name),
+                nameKey = value(one.nameKey),
+                internal = value(one.internalName),
+                number = value(one.order),
+                text = value(one.text),
+                difficulty = value(one.difficulty),
+                requirements = value(one.requirements),
+                consumed = value(one.consumed),
+                rewards = value(one.rewards),
+                accountWide = value(one.accountWide),
+                reclaimable = value(one.reclaimable),
+            },
+        }
     end
-    -- preprocess, or the calls are returned as text and nothing is ever stored.
-    return frame:preprocess(table.concat(out, '\n'))
+    return table.concat(out, '\n')
 end
 
 function p.count()

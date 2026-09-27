@@ -7,19 +7,27 @@ and the difference between a note nobody wrote and a note that is empty.
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki import template
+import json
+from collections.abc import Callable
+from types import SimpleNamespace
+
+from idleonwikibot.core.wiki import data_pages, template
 from idleonwikibot.core.wiki.compare import Kind, classify, compare_page
 from idleonwikibot.core.wiki.npc import (
+    FILLER,
     _said,
     _summary,
     dialogue_row,
     infobox,
     quest_row,
+    spoken,
 )
 from idleonwikibot.core.wiki.prose import Prose
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.npc.dialogue import DialogueLine, Quest
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_head import NpcHead
+from idleonwikibot.repos.version import Version
 
 #: An NPC whose page has not been read, so nothing is known about its prose --
 #: `notes=None` rather than `""`, which would say the page carries the parameter
@@ -57,7 +65,26 @@ def test_a_lead_parameter_shares_the_opening_line() -> None:
 
 
 def test_the_games_line_break_becomes_the_wikis() -> None:
-    assert _said("First @ Second") == "First <br> Second"
+    assert _said("First @ Second") == "First<br>Second"
+
+
+def test_a_run_of_breaks_is_one_break() -> None:
+    # The game pads a box with runs of them; the run is one line break.
+    assert _said("the boost! @ @ @ @ You can view") == "the boost!<br>You can view"
+
+
+def test_a_break_at_either_end_is_dropped() -> None:
+    assert _said("@ First @") == "First"
+
+
+def test_the_filler_line_is_not_dialogue() -> None:
+    # The game gives it to totems, stations and buttons it registers as NPCs.
+    npc = SimpleNamespace(dialogue=[
+        SimpleNamespace(text="Hello."),
+        SimpleNamespace(text=FILLER),
+        SimpleNamespace(text="Goodbye."),
+    ])
+    assert [(at, str(one.text)) for at, one in spoken(npc)] == [(1, "Hello."), (3, "Goodbye.")]
 
 
 def test_a_quests_summary_is_the_words_after_the_marker() -> None:
@@ -185,3 +212,18 @@ def test_comparing_a_page_reports_one_difference_per_line() -> None:
     assert [(one.kind, one.reference, one.ours) for one in found] == [
         (Kind.VALUE, "|location=B", "|location=C")
     ]
+
+
+def test_an_npc_is_published_under_its_pages_title(extracted: Callable[[str], Version]) -> None:
+    # `wiki_names` gives `Dog_Bone` the page `Dog Bone (NPC)`, since an item
+    # holds the name, and `D._Coral` the page `Dancing Coral`. Every row that
+    # names an NPC links to it, so every row carries the page's title.
+    source = Source.for_version(extracted("1.22"))
+    names = {row["name"] for row in data_pages.npc_rows(source)}
+    assert {"Dog Bone (NPC)", "Dancing Coral"} <= names
+    assert not {"Dog Bone", "D. Coral"} & names
+    assert {row["npc"] for row in data_pages.quest_rows(source)} >= {"Dog Bone (NPC)"}
+    sources = json.loads(data_pages.item_source_data(source, "1.22").text)["sources"]
+    assert "Dog Bone" not in {row.get("reference") for row in sources if row.get("kind") == "Quest"}
+    uses = json.loads(data_pages.item_uses_data(source, "1.22").text)["uses"]
+    assert not [row for row in uses if str(row.get("key")).startswith("Dog Bone: ")]

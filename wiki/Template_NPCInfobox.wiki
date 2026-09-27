@@ -17,7 +17,7 @@ The note goes in its own call, so it can sit wherever reads best:
 <pre>{{NPCNote|note=Scripticus is the first NPC after the tutorial.}}</pre>
 
 Elsewhere, or where the page title is not the NPC's name:
-<pre>{{NPCInfobox|npc=Dog Bone}}</pre>
+<pre>{{NPCInfobox|npc=Scripticus}}</pre>
 
 === Parameters ===
 {| class="wikitable"
