@@ -23,8 +23,10 @@ renderer: false
 - **No store module stores a blank row.** Twelve modules name their store
   templates without braces in comments; rows stored under a `Module:` title
   across all 63 Cargo tables: 10 → 0.
-- 84 pictures from the game's sprites were uploaded by the maintainer for the
-  Fountain upgrades, the Cove's shapes and schematics 94-105.
+- 85 pictures from the game's files were uploaded by the maintainer for the
+  Fountain upgrades, the Cove's shapes, schematics 94-105 and the 17th
+  measurement (a glyph of `font-324`). Rupies carry names the wiki keeps in
+  `Module:Caverns`.
 - A slow test holds every ported rule to the text it was copied from (28
   rules), so a patch that changes one fails the suite.
 

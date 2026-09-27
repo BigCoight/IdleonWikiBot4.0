@@ -100,6 +100,21 @@ the pictures its tables draw.** The maintainer's instruction.
   `Schematic94`-`105`, where `Schematic<position>` is the sprite of the row at
   that position (`HoleUIbuildUpg<HolesInfo[40][position]>`).
 
+**284. Rupies carry names the wiki keeps, and a measurement's picture is its
+font glyph.**
+- `Module:Caverns`'s `RUPIE_NAMES`, by the game's rupie number: 0-8 Basic Red,
+  Basic Green, Basic Blue, Decent Yellow, Decent Purple, Decent Green, Elegant
+  Orange, Elegant Blue, Elegant Purple; 9 Master; 10 White; 11 Dark. The
+  maintainer's names; the game names none. Every table that shows a rupie
+  draws its picture and this name.
+- A measurement's icon is `HolesInfo[51][i]` drawn in `font-324`; `Measure
+  <i> Icon.png` is that glyph (checked on 1, 6 and 15). `HolesInfo[49]` is the
+  unit label (INCHES, METERS, ...), not the icon. `Measure 16 Icon.png` was cut
+  so and uploaded by the maintainer.
+- The Cove's upgrades, Cosmo's majiks, Bolaia's studies, the Gambit's bonuses
+  and the monuments' rewards are drawn in-game as text with no per-row icon,
+  so their tables have no picture column.
+
 ## Changelog 0.1.20
 
 **268. `Changelog/0.1.20/Items` is out of scope.** The maintainer's choice. It
