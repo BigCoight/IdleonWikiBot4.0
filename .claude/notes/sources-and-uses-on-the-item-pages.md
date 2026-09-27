@@ -188,6 +188,6 @@ a handful of pages rather than a second wiki.
 
 ## Reproducing the survey
 
-`scratch/fetch_wiki_sources.py` pulls all 5,951 rows of the six tables into
-`scratch/wiki_tables/`, paged 500 at a time. The dump itself is not committed:
+`.claude/scratch/fetch_wiki_sources.py` pulls all 5,951 rows of the six tables into
+`.claude/scratch/wiki_tables/`, paged 500 at a time. The dump itself is not committed:
 it is a snapshot, and the script re-takes it in about a minute.

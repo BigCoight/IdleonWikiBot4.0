@@ -13,7 +13,7 @@
 
 **Why this effort.** `high`: two findings are open (the order Sushi Station draws in, and whether the game holds the Pet Mart price), and every wiki write needs a live-built diff and a render check. The code itself is small: two repositories exist, and the Armory's order list is already named.
 
-**Where it runs.** Wiki work lives on the branch `item-templates-of-our-own`, which is ahead of `main` in `wiki/` and `scratch/`. The worker branches from it, not from `main`. The board, the guide and the brief are on `main`, so the worker reads them in the main checkout by absolute path.
+**Where it runs.** Wiki work lives on the branch `item-templates-of-our-own`, which is ahead of `main` in `wiki/` and `.claude/scratch/`. The worker branches from it, not from `main`. The board, the guide and the brief are on `main`, so the worker reads them in the main checkout by absolute path.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim.

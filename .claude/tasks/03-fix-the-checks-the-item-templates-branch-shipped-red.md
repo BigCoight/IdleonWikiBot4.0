@@ -9,8 +9,7 @@
 
 | | errors | where |
 | --- | ---: | --- |
-| `ruff` | **76** | `scratch/` (155 committed files) |
-| `ruff` | 1 | outside `scratch/` |
+| `ruff` | 1 | `core/wiki/data_pages.py` or `repos/item/uses_repo.py` — re-take it |
 | `mypy` | **45** | `tests/test_wiki_item_page.py` — missing `-> None`, and `str \| None` used unchecked |
 | `mypy` | **28** | `tests/test_wiki_written_source.py` — the same shape |
 | `mypy` | 3 | `core/wiki/item_page.py:139`, `:142`, `:172` |
@@ -19,7 +18,8 @@
 | `mypy` | 1 | `core/cli/wiki_item_migrate.py:202` — a parameter unannotated |
 
 Re-measured 2026-09-27 on `main` after the third wiki merge, at `5926c3a`: `ruff`
-77, `mypy` 80 in 7 files. `mypy`'s configuration already leaves `scratch/` out.
+77, `mypy` 80 in 7 files. **Re-measured the same day after `scratch/` moved to
+`.claude/scratch/` and out of `ruff`: `ruff` 1.**
 
 ## One of them is a real defect, not style
 
@@ -33,21 +33,12 @@ unpacked immediately and the name reused. It is one variable doing two jobs, and
 `mypy --strict` is right to refuse it. **Give the second one its own name**
 rather than widening the annotation.
 
-## The question that is not mine to answer
+## `scratch/` is settled
 
-**76 of the 77 `ruff` errors are in `scratch/`**, which the branch commits: 155
-files of audit scripts and reports, with its own `.gitignore` excluding
-`*.json`, `*.wiki` and `*.tsv` so only the code and the notes are kept.
-
-Three answers and the maintainer picks:
-
-- **Keep and lint it** -- fix the 76, and scratch code is held to the standard.
-- **Keep and exclude it** -- add `scratch/` to `ruff` and `mypy` config, on the
-  ground that working material is not shipped code.
-- **Do not commit it** -- `.gitignore` the directory; the audits are
-  reproducible from the commands that wrote them.
-
-**Do not choose this alone.** Ask, with the count either way.
+The maintainer, 2026-09-27: move it under `.claude/`. It is `.claude/scratch/`,
+155 files, and `pyproject.toml` excludes `.claude` from `ruff`; `mypy` never
+read it. The scripts' working-directory paths were rewritten to match. **Nothing
+in it is this task's.**
 
 ## A second collapsed distinction, in the same shape
 
@@ -65,8 +56,7 @@ two, and say `refused as a page name` for the absent case.
 
 ## Acceptance
 
-- **`ruff` and `mypy` clean**, by whichever route the maintainer picks for
-  `scratch/`.
+- **`ruff` and `mypy` clean.**
 - **`item_page.py`'s two names separated**, and a test that exercises both
   branches -- the bug is invisible at runtime today and would stay invisible.
 - **The wiki tests typed.** `test_wiki_item_page.py`, `test_wiki_written_source.py`,

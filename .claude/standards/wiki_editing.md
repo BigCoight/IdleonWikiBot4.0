@@ -98,7 +98,7 @@ w.edit(title, new, summary)
   save, then purge.
 - Changing a `#cargo_declare` needs **Recreate data**, which empties the table.
   The maintainer runs it. Then null-edit every page that calls the store
-  (`scratch/refill_written.py`, `scratch/null_edit_items.py`).
+  (`.claude/scratch/refill_written.py`, `.claude/scratch/null_edit_items.py`).
 - **A module page is re-parsed by Cargo.** A `{{XStore}}` written in a Lua
   comment is taken as a call and stores a blank row. In module comments, name a
   store template without braces.
@@ -175,7 +175,7 @@ w.edit(title, new, summary)
   `User:.../sandbox/<Subject>`. Pages there get no categories, because of the
   namespace guard above.
 - **After publishing:** purge every page that transcludes the changed template
-  or module (`scratch/purge_embedding.py "Template:X" --go`). Then parse a
+  or module (`.claude/scratch/purge_embedding.py "Template:X" --go`). Then parse a
   sample and report measured counts: rows drawn, errors found, links resolved.
 
 ## Where the work is
@@ -189,7 +189,7 @@ w.edit(title, new, summary)
   presentation pages, once), `wiki-edit-once` (one article, one edit, no marker),
   `wiki-item-migrate`, `wiki-upload`, `wiki-changes`. Every one prints its plan
   and sends nothing without `--upload`.
-- Scripts in `scratch/`: `purge_embedding.py`, `null_edit_items.py`,
+- Scripts in `.claude/scratch/`: `purge_embedding.py`, `null_edit_items.py`,
   `refill_written.py`, and `npc_migrate.py`, the model for an article migration:
   notes carried word for word, store calls counted before and after, text
   between rows refused, idempotence checked, and the page re-read at write time.

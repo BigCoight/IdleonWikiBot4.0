@@ -35,7 +35,7 @@ obtainable, and `known` is what puts it in that table.
    empties the table,
 3. every page calling the template is null-edited to refill it.
 
-Step 3 is the expensive one and is already solved: `scratch/refill_written.py`
+Step 3 is the expensive one and is already solved: `.claude/scratch/refill_written.py`
 null-edits the pages a rebuild left empty. Measured 2026-09-13 on the
 `Chance`/`Quantity` columns: the rebuild left 757 of 1,472 rows, the script put
 back the rest over **808 pages in about 20 minutes**, and made no revision --

@@ -608,7 +608,7 @@ exists.
 **So the page-creation list is 229.** Measured against the live wiki,
 2026-09-11: 1,927 Slab items hold 1,927 distinct titles -- one each, none shared
 -- of which 1,698 exist and **229 do not**. That is the number of item pages
-this rule has somebody create. `scratch/pages_to_create.py` prints it and writes
+this rule has somebody create. `.claude/scratch/pages_to_create.py` prints it and writes
 the list.
 
 Of the 229: **161 are `Dung*` families** across 35 of them, and 68 are elsewhere
@@ -814,7 +814,7 @@ This also depends on the weekly shop fix above. Re-kinding those 53 out of
 ## The drop comparison, which is the one that adjudicates
 
 Names could not settle anything. Monster and item can, and a rate is a number
-both sides computed from the same game. `scratch/drops.py`.
+both sides computed from the same game. `.claude/scratch/drops.py`.
 
 Direct drops only, which is the shape both sides hold -- the wiki keeps a
 sub-table as its own `{{DropTable/append}}` row rather than flattening it, and
@@ -855,7 +855,7 @@ only we describe.
 ## Where the two sides disagree, measured
 
 The other half of the question: not what we are missing, but what we say that
-they do not. `scratch/disagree.py` and `disagree2.py` hold it.
+they do not. `.claude/scratch/disagree.py` and `disagree2.py` hold it.
 
 **1,493 items are described by both sides.** Compared on names alone, 800 look
 like disagreements. **They are mostly not.** Two systematic differences of

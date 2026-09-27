@@ -19,6 +19,8 @@ renderer_version = 8
 [tool.ruff]
 line-length = 90
 target-version = "py313"
+# .claude/scratch holds one-off audit scripts, kept for their record, not shipped.
+extend-exclude = [".claude"]
 
 [tool.ruff.lint]
 select = [

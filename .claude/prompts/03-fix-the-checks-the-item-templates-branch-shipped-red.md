@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`low`** — `/effort low` |
 | **Size** | **S** |
-| **Status** | **Handed to the wiki agent**, whose branch wrote every error. Waiting on the maintainer's `scratch/` call and on the items being up. |
+| **Status** | **Handed to the wiki agent**, whose branch wrote every error. `scratch/` is settled; waiting only on the items being up. |
 
 **Why this model.** Opus 5.5 at `low` instead of Sonnet, as the measurement: Anthropic's guidance is to try the stronger model at lower effort before mixing models, and Sonnet 5 costs half as much per token. Record tokens and time in the report so the board can decide the next mechanical task's model on a number.
 

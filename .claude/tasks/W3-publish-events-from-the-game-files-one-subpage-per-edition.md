@@ -49,5 +49,5 @@ Valentslimes Day (a second spelling), iOS Release.
 - Each event's shop, drops and minigame odds published from the game, with a
   test per event on the build it is read from.
 - Edition subpages created with the wiki's facts carried word for word: the
-  migration checks, as in `scratch/npc_migrate.py`.
+  migration checks, as in `.claude/scratch/npc_migrate.py`.
 - A Cropfall page.
