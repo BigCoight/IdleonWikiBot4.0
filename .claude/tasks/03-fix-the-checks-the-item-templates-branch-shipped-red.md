@@ -54,6 +54,22 @@ reason. Default runs take their titles from the wiki's own `embeddedin`
 listing and cannot carry a malformed one -- a `--pages` file can. Separate the
 two, and say `refused as a page name` for the absent case.
 
+## Two `pytest` failures the NPC merge shipped
+
+`5926c3a` rewrote `repos/npc/npc_head_repo.py`, and `tests/test_npc_placement.py`
+fails twice on `main`; it passes at `5926c3a^1`. Found 2026-09-27 at Task 1's
+merge.
+
+- `test_the_placement_never_writes_the_declared_location`: on 1.20d, NPCs placed
+  on a map with no declared location go **26 -> 6**.
+- `test_the_five_disagreements_are_on_the_page`: the 1.20d NPC placement report
+  no longer carries `## The 5 disagreements`.
+
+**Say which it is before changing either test.** Twenty more declared locations
+is a correct outcome if `NpcHeadRepo`'s new rows (99 -> 116) declare them from the
+game's own data. It is a regression if a derived placement now fills the declared
+field, which is the property the first test is named for.
+
 ## Acceptance
 
 - **`ruff` and `mypy` clean.**
@@ -63,7 +79,8 @@ two, and say `refused as a page name` for the absent case.
   `test_wiki_npc.py` and `test_wiki_npc_store.py`, 75 errors between them.
 - **The batch reader's two absences separated**, with a test for a title
   the wiki refuses.
-- **`pytest` still 3,569 or more**, and no test weakened to pass.
+- **`test_npc_placement.py` green**, with the answer to the question above.
+- **`pytest` still 3,590 or more**, and no test weakened to pass.
 
 ## If you need more
 
