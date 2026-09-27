@@ -1,0 +1,217 @@
+# Editing idleon.wiki
+
+Every rule for changing the wiki: what may be written, how an edit is built and
+checked, and how Cargo, Scribunto and MediaWiki behave on this wiki. **Read it
+whole before a wiki task.** A wiki task is numbered in series **W** on the board.
+
+## Permission
+
+- **Nothing is written without the maintainer's go, per change.** Show the plan
+  first: every page, what changes on it, and the diff. A go covers the pages it
+  names and nothing after them.
+- **Only through `api.php`** (`https://idleon.wiki/api.php`). Never open the wiki
+  in a browser, to read or to write.
+- **The credentials file is the maintainer's.** It sits beside the checkout
+  (`upload.credentials_home()`). Never open, print, quote, copy or move it; log in
+  with `upload.credentials(None, None)` and `Wiki.log_in`, which read it without
+  showing it.
+- **What the bot may write:**
+  1. `Module:X/data.json` — the bot's rows, rewritten every run.
+  2. `Module:X`, `Data:X`, `Template:XStore`, `Template:XTable` — presentation
+     pages, created by the bot and then shared with editors.
+  3. **Articles — one-off edits only**, to replace a hand-written table or
+     block with a call to a generated template, or a migration the maintainer
+     has approved page set by page set. The article stays the editors'.
+- **Never `--adopt` an article.** It stamps the bot's marker, and a marked page
+  is rewritten forever.
+- **New page titles are Title Case**: `Data:Gem Shop Notes`. An acronym keeps
+  the wiki's spelling: `Data:NPCNotes`. Ask before moving an older sentence-case
+  page; a move breaks every link and query until they follow.
+- **Check a title is free before proposing it.** Count its transclusions
+  (`list=embeddedin`). `Template:QuestTable` was taken, so the new one is
+  `NPCQuestTable`.
+- The bot publishes **what the game says**; everything else is the wiki's and
+  stays on the wiki. A sentinel (`9999`, `DONTFILL`, `Unknown`) is not a value.
+  Extractable is not publishable: an embargoed image stays embargoed.
+
+## Other editors fix the bot's pages
+
+Editors change modules, templates, `Data:` pages and even `data.json` pages
+directly, some with their own copy of the bot. **The local file under `wiki/` is
+not the page.**
+
+- **Build every edit on the live text.** Read the page, apply the change as a
+  scripted replacement that asserts each target occurs exactly once, and save
+  that. Never upload the local file over an existing page.
+- **Guard the revision.** Take the revid when reading; re-read it immediately
+  before saving and refuse if it moved.
+- **Look at the last editor.** If it is not the bot's account, show the
+  maintainer what they changed before touching the page, and bring it into the
+  local file.
+- **After saving, write the saved text back to the local file** (`wiki/_pages.json`
+  maps each title to its file), so the next edit starts from the truth.
+- `wiki-pages --overwrite` uploads local files. Use it only for a page nobody
+  else has edited, and never hide its diff.
+
+The pattern, for any page:
+
+```python
+w = Wiki(DEFAULT_API)
+def revid(title):
+    got = w._call({"action": "query", "format": "json", "prop": "revisions",
+                   "titles": title, "rvprop": "ids|user", "rvlimit": "1"})
+    return next(iter(got["query"]["pages"].values()))["revisions"][0]
+base = revid(title)                       # also shows the last editor
+live = w.read(title)
+assert live.count(old) == 1
+new = live.replace(old, replacement, 1)
+# dry run stops here and prints the diff
+w.log_in(*upload.credentials(None, None))
+if revid(title)["revid"] != base["revid"]:
+    raise SystemExit(f"{title} moved")
+w.edit(title, new, summary)
+```
+
+## `data.json` pages
+
+- **Regenerate with `wiki-data --only <subject>`**, dry first. Check
+  `_generated.from` on the live page: a subject may still be on an older build,
+  and republishing it from a newer one publishes that build's rows too. Moving a
+  subject to a new build is its own decision.
+- **The wiki re-lays out JSON on save** — tabs for indentation, `-1.0` becomes
+  `-1`. Compare parsed values, never text. To change a few rows on a page you are
+  not regenerating, patch the live text in place and assert that the patched
+  text parses to exactly the intended rows.
+- **Guard what changes.** Before saving, diff the live rows against the new ones
+  and refuse if anything differs beyond the fields the change is meant to touch.
+- A `data.json` page stores nothing. Its `Data:` page stores it: **null-edit the
+  `Data:` page** afterwards (`Data:NPCs`, `Data:ItemSource 1` … `4`, and so on).
+
+## Cargo
+
+**Storing**
+
+- A row is stored when the page calling the store is **saved**. A null edit
+  (`Wiki.null_edit`) re-stores and makes no revision. **A purge does not
+  re-store.**
+- A page's own queries do not see the rows it stored until it is parsed again:
+  save, then purge.
+- Changing a `#cargo_declare` needs **Recreate data**, which empties the table.
+  The maintainer runs it. Then null-edit every page that calls the store
+  (`scratch/refill_written.py`, `scratch/null_edit_items.py`).
+- **A module page is re-parsed by Cargo.** A `{{XStore}}` written in a Lua
+  comment is taken as a call and stores a blank row. In module comments, name a
+  store template without braces.
+- Build a new table **beside** the old one, never in its place. Before an old
+  table empties, find every reader: search for `tables=X`, `tables = 'X'` and
+  `cargo.query('X'`, then count the transclusions of each hit. Point them at the
+  new table before or with the change.
+
+**Querying**
+
+- `join on` is a LEFT JOIN.
+- Querying a column the table does not declare is an error, and in Lua it stops
+  the module.
+- `format=template` hands stored values to the row template **as plain text**:
+  a template stored inside a value is not expanded. Expand it in the row with
+  `{{#invoke:Wikitext|expand|{{{Field|}}}}}`.
+- **A `#cargo_query` result is a strip marker.** It cannot be compared
+  (`#ifeq`, `#ifexpr`, `#switch`), put in a link or a `[[File:]]`, or read by a
+  portable infobox's `source=`. For a count, use
+  `{{#invoke:CargoCount|count|table=X|where=...}}`, which returns a number.
+- Guards on every lookup: `more results text=` (otherwise a **More...** link
+  is appended), `default=`, and `AND Field LIKE '_%'` where an empty field is
+  not a match.
+- **Apostrophes.** Stored text holds `&#039;`. A `where` on a name uses a key
+  column published without apostrophes (`NpcKey`, `NameKey`), and a template
+  strips both `'` and `&#39;` from what it is passed. In Lua, match stored text
+  with `name:gsub("'", "&#039;")`.
+- `LIKE`'s `_` matches any one character. A condition passed through a template
+  parameter cannot hold `|` or `}}`; write `'%ItemDisplay_Gem}%'`.
+- `HOLDS` works on list columns only.
+- **The API's `cargoquery` refuses a field alias starting with `_`**
+  (`_pageName=page` is fine, `x=_pageName` is not). Use it to check a query
+  before a module runs it.
+
+## Scribunto and templates
+
+- **Post-expand include size is capped at 2,097,152 bytes.** A page making
+  hundreds of template calls hits it and stops rendering the rest; it lands in
+  `Category:Pages where template include size is exceeded`. Draw repeated rows
+  from one module call. A module that stores rows calls
+  `frame:expandTemplate` per row rather than preprocessing one big string.
+- `frame:expandTemplate` passes arguments verbatim; nothing in them is expanded.
+- `frame:callParserFunction('#seo', {'', image = ...})` needs the empty unnamed
+  argument.
+- `#ifexist` is expensive: 100 a page, counting every call.
+- **Parser functions trim whitespace** at the ends of a branch. A space that must
+  survive is `&#32;`.
+- **A `{{#if}}` cannot hold wikitable markup** (`{|`, `|-`, `||`). Tables inside
+  a condition, and rows from a Cargo query, are HTML: `<table>`, `<tr><td>`.
+  Cargo joins `format=template` rows with nothing between them, and a `|-` counts
+  only at the start of a line.
+- **Categories are added to articles only**:
+  `{{#ifeq:{{NAMESPACE}}||[[Category:X]]}}`, so a sandbox is not categorised.
+- The search thumbnail (PageImages, WikiSEO) is recorded when a page is saved.
+  After changing what sets it, null-edit the pages.
+- PortableInfobox hides a missing image, but the page still records a broken
+  file link.
+- The game's `@` is a line break: `<br>`, with a run of them collapsed to one and
+  any at either end dropped.
+- The wiki refuses to save a module with a Lua syntax error. Build Lua and
+  wikitext in script files, not in shell heredocs, where escaping breaks both.
+
+## Checking before and after
+
+- **Render before handing over.** `action=parse` with `text=` renders against
+  the live wiki and saves nothing. Reproduce the caller exactly: fill a
+  template's parameters as the real call would, and join rows as Cargo does.
+- **Scan the render for `class="error"` and `scribunto-error`.** A Lua error is
+  not the only kind: `#ifexpr` reports `Expression error` the same way.
+- **Load a draft module without saving it:** `action=scribunto-console` with
+  `title`, `content` (the draft), `question` and a CSRF token (needs a login;
+  saves nothing).
+- **Test in the maintainer's sandbox**: a subpage of the logged-in account's
+  `User:.../sandbox/<Subject>`. Pages there get no categories, because of the
+  namespace guard above.
+- **After publishing:** purge every page that transcludes the changed template
+  or module (`scratch/purge_embedding.py "Template:X" --go`). Then parse a
+  sample and report measured counts: rows drawn, errors found, links resolved.
+
+## Where the work is
+
+- Wiki work is on the branch **`item-templates-of-our-own`**, in the worktree
+  `wt-sources` beside this checkout, until the maintainer merges it. `wiki/`
+  holds the local copies of the bot's pages, and `wiki/_pages.json` maps titles
+  to files. `idleonwikibot/core/wiki/client.py` is the API client: `read`,
+  `read_many`, `edit`, `null_edit`, `log_in`.
+- Commands: `wiki-data` (the `data.json` pages), `wiki-pages` (create
+  presentation pages, once), `wiki-edit-once` (one article, one edit, no marker),
+  `wiki-item-migrate`, `wiki-upload`, `wiki-changes`. Every one prints its plan
+  and sends nothing without `--upload`.
+- Scripts in `scratch/`: `purge_embedding.py`, `null_edit_items.py`,
+  `refill_written.py`, and `npc_migrate.py`, the model for an article migration:
+  notes carried word for word, store calls counted before and after, text
+  between rows refused, idempotence checked, and the page re-read at write time.
+- **Use the default archive root.** A relative `--archive-root` loses the
+  version labels.
+- The game's code is `N.js`: `idleonwikibot.core.extract.source.load_bundle()`
+  returns it, and `archive/bundles/` holds every build's. **Display order is
+  often an order list, not table order**: the Royal Armory draws `ArmoryUpg`
+  through `CustomLists.Research[43]`. Find the index expression the screen uses
+  before trusting a table's order.
+- Commit only when the maintainer asks. Never push, and never edit
+  `RELEASES.md`.
+
+## Open on the wiki
+
+- Nine store modules (`ItemData`, `ItemSourceData`, `Companions`, `ArcadeShop`,
+  `AutolinkTerms`, `SpelunkingRocks`, `SpelunkingTunnels`, `Talents`,
+  `TalentTabs`, `Tome`) still name `{{XStore}}` in a comment and store a blank
+  row when re-parsed. The fix is comment-only, built on live, and waits on the
+  maintainer.
+- `Module:ItemSource/data.json` and `Module:ItemUses/data.json` are 1.21 on the
+  wiki; the other subjects are 1.22.
+- The old NPC tables: `NPCs` holds 4 rows, from pages whose NPC the game does
+  not hold (Architect Toucan, Killroy, Mobile Phone, Portale Peacock). `Quests`
+  is empty and nothing reads it.

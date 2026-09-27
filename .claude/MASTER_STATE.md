@@ -3,6 +3,11 @@
 Control hub. Read this, then `standards/`, then `context/`, before dispatching
 anything.
 
+**A worker touching idleon.wiki reads [`standards/wiki_editing.md`](standards/wiki_editing.md)
+whole first.** It holds what may be written, how an edit is built on the live
+page and checked, and every Cargo, Scribunto and MediaWiki behaviour the wiki
+work has met. Wiki tasks are series **W** on the [wiki task board](#wiki-task-board).
+
 **A worker touching game data reads [`context/game/systems.md`](context/game/systems.md)
 first.** It says what each of the game's systems is, **what it is not**, and
 which repositories hold it. It exists because two systems sharing a word is the
@@ -72,6 +77,22 @@ is always the current series. When this series is retired it becomes B.
 | 2 | [Re-derive the saved corpora, split the files over the cap, and render an assignment used as an expression](tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | [dispatch](prompts/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | **Opus** | **medium** + `ultrathink` | L | — **READY.** `1.21/logic/_rules.json` holds **1,499 rules**; deciphering the same build today gives **1,678** — 112's chained dispatch and 115's hundred whole functions are both absent, and its `engine-namespace` residue reads 5 against the corpus's 28. **Anything reading a saved corpus is reading an extractor that no longer exists.** Plus **61 of 713 files are over the 400-line cap**, six past 1,300 and accounting for 9,099 lines — take the six, then judge the rest. **Plus the renderer dropping the parentheses round an assignment used as an expression** — `if null == r = temp = e = 0:`, 6 lines in one rule and 271 across 40 side-effect functions | `core/logic/`, `idleonwikibot/` |
 | 3 | [Fix the checks the item-templates branch shipped red](tasks/03-fix-the-checks-the-item-templates-branch-shipped-red.md) | [dispatch](prompts/03-fix-the-checks-the-item-templates-branch-shipped-red.md) | **Opus** | **low** | S | — **Waiting on the maintainer**: the `scratch/` call, and the items on the wiki first. The wiki branch merged with `pytest` green at **3,547** and both `ruff` and `mypy` failing — **67 and 77** after the second merge. **65 of 67 `ruff` errors are in `scratch/`**, which the branch commits — 151 files the maintainer must decide to lint, exclude or not commit. **One is a real defect**: `item_page.py:139` binds a `Match` to a name already typed as a tuple and calls `.start()` on it, which works only because the branches never overlap. **A second collapsed distinction** rides in with the batch reader: `read_many` returns *absent* for a title the wiki refuses and *None* for a page that does not exist, and `got.get(title)` makes both None, so a malformed title is reported as `not on the wiki` — the wrong reason, though nothing is created either way | `core/wiki/item_page.py`, `scratch/` |
 | 4 | [The coverage loops](tasks/04-port-gap.md) | [dispatch](prompts/04-port-gap.md) | **Opus** | **high** | L | ⏸️ **blocked on the developer** — 130/159 ported; **24 of the 29 outstanding read a ragged index nobody has named**, and the logic cannot name them. Its unblocked halves moved to A47 | `repos/`, `models/`, `overrides/` |
+
+
+## Wiki task board
+
+Tasks that change idleon.wiki, numbered **W1, W2, …** in their own series. A
+number is never reused. Each brief opens by pointing at
+[`standards/wiki_editing.md`](standards/wiki_editing.md). A worker branches
+from `item-templates-of-our-own`, where the wiki work is, and asks its brief's
+open questions before writing code.
+
+| # | Task | Prompt | Model | Effort | Size | Status | Files |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| W1 | [Publish the Royal Armory, Sushi Station and Pet Mart tables](tasks/W1-publish-the-royal-armory-sushi-station-and-pet-mart-tables.md) | [dispatch](prompts/W1-publish-the-royal-armory-sushi-station-and-pet-mart-tables.md) | **Opus** | **high** | M | 🔄 **Dispatched 2026-09-27**, on a branch from `item-templates-of-our-own`; the worker asks the brief's questions first. The Armory's order is found: the game draws `ArmoryUpg` through `Research[43]` (`ArmoryUpgradeOrder`), **69 of 83 rows**, and the bot lists table order. Sushi and Sushi Upgrades from the two existing repos. A Pet Mart crystal price on the Pets table; **whether the game holds the price decides who fills it** | `repos/misc/upgrades/`, `repos/world7/`, `wiki/` |
+| W2 | [Bring Sailing and Changelog 0.1.20 under the include limit, and split The Caverns](tasks/W2-bring-oversized-pages-under-the-include-limit-and-split-the-caverns.md) | — | **Opus** | — | M | — **Questions open.** Both pages hit the **2,097,152-byte** cap: Sailing through 302 `Sailing/shipsrow` calls, the changelog through 2,026 `patchnote`. The Caverns is **140,825 bytes** in nine sections, five villagers and four biomes. Also the blank rows nine store modules store from a braced name in a comment | `wiki/`, three articles |
+| W3 | [Publish events from the game files, one subpage per edition, and create Cropfall](tasks/W3-publish-events-from-the-game-files-one-subpage-per-edition.md) | — | **Opus** | — | L | — **Questions open; research first.** No extracted section is an event's: shops, drops and minigame odds are in `N.js`. Editions as `Events/Giftmas/2025`, Cropfall created, wiki-only facts such as Daily Dig kept | new `repos/`, `core/wiki/`, `Events/` pages |
+| W4 | [Let a wiki editor remove a source the bot read](tasks/W4-let-a-wiki-editor-remove-a-source-the-bot-read.md) | — | **Opus** | — | M | ⏸️ **Parked** by the maintainer. A `Remove=yes` on `ItemWrittenSourceStore`, a new column, Recreate data and a refill | `wiki/Module_ItemSources.lua` |
 
 
 Effort: S under an hour, M a session, L more than one session.
