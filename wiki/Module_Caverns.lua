@@ -62,7 +62,7 @@ function p.villagerExp(frame)
     local heads = {}
     for _ = 1, COLUMNS do heads[#heads + 1] = 'Level!!Xp required' end
     local out = {
-        '{| class="wikitable mw-collapsible mw-collapsed"',
+        '{| class="wikitable mw-collapsible"',
         '|+ EXP Requirements',
         '!' .. table.concat(heads, '!!'),
     }
@@ -122,7 +122,7 @@ end
 
 -- One rule-per-step table: grid=<name in the data's grids>, heads=<the
 -- column headings of one group, comma-separated, the step's first>,
--- groups=<how many groups side by side>, caption=, collapsed=yes.
+-- groups=<how many groups side by side>, caption=, collapsible=yes.
 function p.grid(frame)
     local rows = data.grids[frame.args.grid or '']
     local heads = mw.text.split(frame.args.heads or '', ',', true)
@@ -136,7 +136,7 @@ function p.grid(frame)
     local head = {}
     for _ = 1, groups do head[#head + 1] = table.concat(heads, '!!') end
     local class = 'wikitable'
-    if frame.args.collapsed == 'yes' then class = class .. ' mw-collapsible mw-collapsed' end
+    if frame.args.collapsible == 'yes' then class = class .. ' mw-collapsible' end
     local out = { '{| class="' .. class .. '"' }
     local caption = frame.args.caption
     if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
@@ -419,9 +419,9 @@ end
 -- 15 Icon; the first is drawn as an opal). Editors raise it as they upload.
 local MEASURE_PICTURES = 16
 
--- How many schematics have a picture on the wiki (Schematic0 to Schematic93).
+-- How many schematics have a picture on the wiki (Schematic0 to Schematic105).
 -- Editors raise it as pictures are uploaded.
-local SCHEMATIC_PICTURES = 94
+local SCHEMATIC_PICTURES = 106
 
 function p.schematics(frame)
     local rows, last = {}, false
@@ -439,7 +439,7 @@ function p.schematics(frame)
         last = level
         rows[#rows + 1] = row
     end
-    return drawn(frame, classOf(frame, 'wikitable mw-collapsible mw-collapsed'), frame.args.caption,
+    return drawn(frame, classOf(frame, 'wikitable mw-collapsible'), frame.args.caption,
         { 'level', 'Image', 'Name', 'Cost', 'Bonus' }, rows)
 end
 
@@ -457,17 +457,38 @@ function p.majiks(frame)
 end
 
 function p.fountain(frame)
-    local water = data.fountain[(tonumber(frame.args.water) or 0) + 1]
+    local number = tonumber(frame.args.water) or 0
+    local water = data.fountain[number + 1]
     if water == nil then return '<span class="error">Caverns fountain needs water=0, 1 or 2</span>' end
     local rows = {}
     for _, one in ipairs(water) do
         rows[#rows + 1] = {
+            picture('HoleFountainUpg' .. number .. '_' .. one.index),
             one.name, resource(one.currency), figure(one.baseCost), figure(one.costScaling),
             perLevel(one.description, one.perLevel),
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption,
-        { 'Name', 'Currency', 'Base Cost', 'Cost Scaling', 'Bonus/Description' }, rows)
+        { 'Image', 'Name', 'Currency', 'Base Cost', 'Cost Scaling', 'Bonus/Description' }, rows)
+end
+
+-- The Cove's upgrades on one page: page=0 Crystal, page=1 Jeweled. A level
+-- costs base^LV + LV of the upgrade's shape, five times that on every second
+-- upgrade, before the discounts a save gives.
+function p.cove(frame)
+    local page = tonumber(frame.args.page) or 0
+    local rows = {}
+    for _, one in ipairs(data.cove) do
+        if one.page == page then
+            local cost = written(one.costBase) .. '<sup>LV</sup> + LV'
+            if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
+            rows[#rows + 1] = {
+                one.name, perLevel(one.description, one.perLevel),
+                picture(one.shape, 32) .. ' [[' .. one.shape .. ']]', cost,
+            }
+        end
+    end
+    return drawn(frame, classOf(frame), frame.args.caption, { 'Name', 'Bonus', 'Currency', 'Cost' }, rows)
 end
 
 function p.measurements(frame)

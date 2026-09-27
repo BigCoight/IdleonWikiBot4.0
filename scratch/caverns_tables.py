@@ -59,9 +59,9 @@ SUBJECTS: dict[str, dict[str, list[tuple[str, str]]]] = {
     "grids": {
         f"{HUB}/Shallow Caverns": [
             ("|+ Cost of Opals in Gravel", "{{#invoke:Caverns|grid|grid=wellOpals|heads=Opal,Cost|groups=2|caption=Cost of Opals in Gravel}}"),
-            ("|+ Score Requirements", "{{#invoke:Caverns|grid|grid=houndOpals|heads=Opal,Score Req|groups=2|caption=Score Requirements|collapsed=yes}}"),
-            ("|+ HP of Each Wave", "{{#invoke:Caverns|grid|grid=braveryWaves|heads=Wave,HP|groups=4|caption=HP of Each Wave|collapsed=yes}}"),
-            ("|+ Cost for each Ping", "{{#invoke:Caverns|grid|grid=bellPings|heads=Opals gotten so far,Cost|groups=3|caption=Cost for each Ping|collapsed=yes}}"),
+            ("|+ Score Requirements", "{{#invoke:Caverns|grid|grid=houndOpals|heads=Opal,Score Req|groups=2|caption=Score Requirements|collapsible=yes}}"),
+            ("|+ HP of Each Wave", "{{#invoke:Caverns|grid|grid=braveryWaves|heads=Wave,HP|groups=4|caption=HP of Each Wave|collapsible=yes}}"),
+            ("|+ Cost for each Ping", "{{#invoke:Caverns|grid|grid=bellPings|heads=Opals gotten so far,Cost|groups=3|caption=Cost for each Ping|collapsible=yes}}"),
         ],
         f"{HUB}/Glowshroom Tunnels": [
             ("|+ Kills Required and Monarch HP", "{{#invoke:Caverns|grid|grid=gloomieOpals|heads=Opals Obtained,Kills,Monarch HP|caption=Kills Required and Monarch HP}}"),
@@ -69,6 +69,8 @@ SUBJECTS: dict[str, dict[str, list[tuple[str, str]]]] = {
     },
 }
 SUBJECTS["tables"] = TABLES  # type: ignore[assignment]
+#: A class that starts a table collapsed.
+COLLAPSED = re.compile(r"[ \t]*\bmw-collapsed\b")
 SUMMARY = "Table drawn from the game's own data by IdleonWikiBot ({module}); text around it unchanged"
 
 w = Wiki(DEFAULT_API)
@@ -167,6 +169,9 @@ def main() -> None:
         base = revision(title)
         live = w.read(title) or ""
         new, old, calls = rebuilt(live, tables)
+        # Every table on these pages starts expanded; each stays collapsible.
+        expanded = len(COLLAPSED.findall(new))
+        new = COLLAPSED.sub("", new)
         before = render(title, "\n\n".join(old))
         after = render(title, "\n\n".join(expand(call) for call in calls))
         a, b = cells(str(before["html"])), cells(str(after["html"]))
@@ -179,7 +184,7 @@ def main() -> None:
               f"{len(new.encode())} bytes; include {page_before['include']} -> "
               f"{page_after['include']}; errors {page_after['errors']}, bad numbers "
               f"{page_after['bad']}; table rows {len(a)} -> {len(b)}, rows reading "
-              f"differently {len(differ) + abs(len(a) - len(b))}")
+              f"differently {len(differ) + abs(len(a) - len(b))}; collapsed tables expanded {expanded}")
         for x, y in differ if "--every-row" in sys.argv else differ[:5]:
             print(f"    was {x}\n    now {y}")
         for line in list(difflib.unified_diff(live.split("\n"), new.split("\n"), lineterm="", n=0))[2:]:

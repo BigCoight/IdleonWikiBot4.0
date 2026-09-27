@@ -24,7 +24,7 @@ def caverns_data(source: Source, version: str) -> DataPage:
     - ``layers``: each layered cavern's efficiency and resource per layer;
     - ``grids``: each rule-per-step table, by name, a row per step;
     - ``measurements``, ``studies``, ``sediments``: the villagers' own tables;
-    - ``schematics``, ``majiks``, ``fountain``: the shops;
+    - ``schematics``, ``majiks``, ``fountain``, ``cove``: the shops;
     - ``monuments``, ``braveryLines``, ``amplifiers``;
     - ``harp``, ``lamp``, ``jars``, ``gambit``, ``bellMethods``: the buff caverns.
     """
@@ -48,6 +48,7 @@ def caverns_data(source: Source, version: str) -> DataPage:
         "schematics": workshop.schematic_rows(source),
         "majiks": workshop.majik_rows(source),
         "fountain": workshop.fountain_rows(source),
+        "cove": workshop.cove_rows(source),
         "monuments": monuments.monument_rows(source),
         "braveryLines": monuments.bravery_lines(source),
         "amplifiers": monuments.amplifier_rows(source),

@@ -148,6 +148,8 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
 
     An upgrade unlocks when the one named by column 1 reaches level 10; the
     first of each water has none. Listed by that upgrade, then by position.
+    ``index`` is the position, which names the upgrade's picture
+    (``HoleFountainUpg<water>_<index>``).
     """
     groups: list[list[FountainUpgrade]] = [[], [], []]
     for upgrade in source.repo(FountainUpgradeRepo).as_list:
@@ -156,6 +158,7 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
     return [
         [
             {
+                "index": int(one.index),
                 "name": said(one.name),
                 "currency": FOUNTAIN_CURRENCIES + int(one.currency),
                 "baseCost": number(one.base_cost),
@@ -167,3 +170,41 @@ def fountain_rows(source: Source) -> list[list[dict[str, Any]]]:
         ]
         for group in groups
     ]
+
+
+#: The Cove's upgrades in `RandoListo2`: names, descriptions, the bonus a
+#: level gives (``Cglunko_upgBon``) and the base of the cost curve
+#: (``Cglunko_upgCost``).
+COVE_NAMES, COVE_TEXT, COVE_BONUS, COVE_COST = 11, 12, 13, 14
+#: Upgrades on each of the Cove's two pages, Crystal then Jeweled.
+COVE_PAGE = 12
+#: The name the game gives a Cove upgrade it has not made.
+UNMADE_COVE = "IDK_Broh"
+
+
+def cove_rows(source: Source) -> list[dict[str, Any]]:
+    """The Cove's upgrades, Crystal (page 0) then Jeweled (page 1).
+
+    ``Cglunko_upgCost(t)`` is ``base ** level + level``, five times that for an
+    odd ``t``, floored below a million; discounts that read a save are left
+    out. Upgrade ``i`` of page ``p`` is paid in shape ``floor(i / 2) + 6p``, the
+    item ``HoleGshape<shape>`` (the screen reads ``OptionsListAccount[654 +
+    floor(i / 2) + 6p]``); ``shape`` is that item's name.
+    """
+    lists = source.version.section("RandoListo2")
+    rows = []
+    for at, name in enumerate(lists[COVE_NAMES]):
+        if name == UNMADE_COVE:
+            continue
+        page, i = divmod(at, COVE_PAGE)
+        rows.append({
+            "upgrade": at,
+            "page": page,
+            "name": said(name),
+            "description": said(lists[COVE_TEXT][at]),
+            "perLevel": number(lists[COVE_BONUS][at]),
+            "costBase": number(lists[COVE_COST][at]),
+            "costTimes": 5 if at % 2 == 1 else 1,
+            "shape": source.item_name(f"HoleGshape{i // 2 + 6 * page}"),
+        })
+    return rows

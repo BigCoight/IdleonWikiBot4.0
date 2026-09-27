@@ -61,6 +61,33 @@ page cap (the villagers' EXP is 42,865). The code is
 Caverns change republishes every Caverns table. `Module:HoleVillagers`,
 published before this and used by no page, is retired.
 
+**280. A Caverns table shows the game's text, and the wiki keeps what it wrote.**
+- A description is the game's, with its markers drawn: `@` a line break, `|`
+  a space, `{` and `}` the per-level value or `(v per lvl)` /
+  `(1 + v/100 per lvl)`, any other mark X. The icon font's glyphs are drawn as
+  what they stand for (`访` &, `而` x; three with no word are dropped).
+- A line after the first that reads the save back to the player ("Total
+  Bonus: +$%", "This will happen in #") is left out: it holds no fact about
+  the game.
+- A column or note only the wiki writes (Buff Type, Can Appear At, the Lamp's
+  Buff and Notes, collectible pages and pictures, the King Doot note, the
+  harp's "(1/4 of C)", a heading's tooltip) is carried from the live article
+  into the table call's arguments. Where the article's order can differ from
+  the game's, by name; otherwise by row.
+- Names the game draws as pictures and never writes (villagers, sediments,
+  harp notes, rupies, Fountain currencies, jars, strings) are the wiki's, kept
+  in `Module:Caverns` for editors.
+
+**281. Five Caverns tables stay hand-written.** The Justice interactions (their
+outcome cells explain effects the game applies outside the table), the
+Justice ending lines and the Gambit challenges (in no extracted table), the
+Bell actions (the project's overrides, not the game's) and the Justice
+credits.
+
+**282. Every table on the Caverns subpages starts expanded, and stays
+collapsible.** The maintainer's instruction. `mw-collapsed` is dropped from
+the module's tables and from the hand-written tables left on the pages.
+
 ## Changelog 0.1.20
 
 **268. `Changelog/0.1.20/Items` is out of scope.** The maintainer's choice. It
