@@ -6,16 +6,17 @@
 --
 -- p.store  emits one RoyalArmoryStore per upgrade. Data:Royal Armory calls
 --          this, and that is what fills the RoyalArmory Cargo table.
--- p.table  draws the Armory's shelves in the game's order, and the upgrades on
---          no shelf in a collapsed table beneath.
+-- p.table  draws the Armory's shelves in the game's order. The upgrades on no
+--          shelf are stored but not drawn.
 -- p.count  how many upgrades the data holds.
 
 local data = mw.loadJsonData('Module:RoyalArmory/data.json')
 local p = {}
 
 -- What the wiki calls each royal resource, by the game's index. The game names
--- none of them: its screens draw File:RGres<N>.png and an amount. Editors fill
--- this in, one line per resource: [0] = 'Name',
+-- none of them: its screens draw File:RGres<N>.png and an amount, ten to a world
+-- page. A resource with no entry here is shown as World W Resource R. Editors
+-- fill this in, one line per resource: [0] = 'Name',
 local RESOURCES = {
 }
 
@@ -84,30 +85,28 @@ end
 local function resource(index)
     if index == nil or tostring(index) == '' then return '&mdash;' end
     local at = tonumber(index)
-    local name = RESOURCES[at] or ('Resource ' .. tostring(at))
+    local name = RESOURCES[at] or ('World ' .. tostring(math.floor(at / 10) + 1) ..
+        ' Resource ' .. tostring(at % 10 + 1))
     return '[[File:RGres' .. tostring(at) .. '.png|24px|link=]] ' .. name
 end
 
 
-local FIELDS = 'Shelf,RowIndex,Name,Description,Resource,Requires,BaseCost,' ..
+local FIELDS = 'Shelf,RowIndex,Name,Description,Resource,Requires,' ..
     'CostScaling,BonusPerLevel,MaxLevel,FirstCost,CostToMax'
 
--- The shelves, in the game's order, with the upgrades on no shelf in a
--- collapsed table beneath them.
+-- The shelves, in the game's order. An upgrade on no shelf is left out, as the
+-- game leaves it out.
 function p.table(frame)
     local ok, rows = pcall(mw.ext.cargo.query, 'RoyalArmory', FIELDS,
         { orderBy = 'Shelf, RowIndex', limit = '500' })
     if not ok or not rows or #rows == 0 then return '' end
 
-    local shelved, unshelved = {}, {}
+    local shelved = {}
     for _, row in ipairs(rows) do
         -- A row with no name is the blank one a module save leaves behind.
-        if row.Name ~= nil and tostring(row.Name) ~= '' then
-            if row.Shelf ~= nil and tostring(row.Shelf) ~= '' then
-                shelved[#shelved + 1] = row
-            else
-                unshelved[#unshelved + 1] = row
-            end
+        if row.Name ~= nil and tostring(row.Name) ~= ''
+                and row.Shelf ~= nil and tostring(row.Shelf) ~= '' then
+            shelved[#shelved + 1] = row
         end
     end
     table.sort(shelved, function(a, b)
@@ -139,24 +138,6 @@ function p.table(frame)
     end
     out[#out + 1] = '|}'
 
-    if #unshelved > 0 then
-        out[#out + 1] = '{| class="wikitable mw-collapsible mw-collapsed"'
-        out[#out + 1] = '|+ In the game\'s files, on no shelf'
-        out[#out + 1] = '! Name !! Bonus !! Bonus per Lv !! Max Lv !! ' ..
-            'Base Cost !! Cost Scaling'
-        for _, row in ipairs(unshelved) do
-            out[#out + 1] = '|-'
-            out[#out + 1] = table.concat({
-                "| '''", tostring(row.Name), "'''",
-                ' || ', said(row.Description),
-                ' || ', amount(row.BonusPerLevel),
-                ' || ', amount(row.MaxLevel),
-                ' || ', amount(row.BaseCost),
-                ' || ', amount(row.CostScaling),
-            })
-        end
-        out[#out + 1] = '|}'
-    end
     return frame:preprocess(table.concat(out, '\n'))
 end
 

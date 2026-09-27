@@ -23,9 +23,10 @@ shelf rather than to the upgrade on it.**
 - `Research[43]` holds 69 distinct rows; the live wiki's 44 shelves follow it
   exactly.
 
-**259. The 14 upgrades on no shelf are published without a shelf and drawn in a
-collapsed table beneath the 69.** The maintainer's choice over leaving them
-undrawn. The `8800` on shelves 70–83 is a sentinel and is not published.
+**259. The 14 upgrades on no shelf are published without a shelf and not
+drawn.** *(Revised: first drawn in a collapsed table beneath the 69.)* They stay
+in `data.json` and the `RoyalArmory` table. The `8800` on shelves 70–83 is a
+sentinel and is not published.
 
 **260. Costs: the raw columns, and the game's first price and cost to max
 beside them.** *(Revised: first chosen as raw columns only.)*
@@ -44,7 +45,10 @@ beside them.** *(Revised: first chosen as raw columns only.)*
 no royal resource: the resource panel draws `RGres{N}.png` and an amount, ten
 to a world page, and no string in the bundle names one. The bot publishes the
 index. `Module:RoyalArmory` holds an editor-kept index → name map, and the table
-draws `File:RGres{N}.png`. The maintainer uploads the icons (80 in the 1.22
+draws `File:RGres{N}.png`. A resource the map does not name is labelled by
+world, ten to a world as the resource panel pages them: index *i* is World
+⌊i/10⌋+1 Resource (i mod 10)+1, so 0 is World 1 Resource 1 and 13 is World 2
+Resource 4. The maintainer uploads the icons (80 in the 1.22
 capture).
 
 ## Sushi Station
