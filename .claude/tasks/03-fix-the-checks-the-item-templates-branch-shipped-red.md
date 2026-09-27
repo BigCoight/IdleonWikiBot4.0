@@ -9,14 +9,17 @@
 
 | | errors | where |
 | --- | ---: | --- |
-| `ruff` | **65** | `scratch/` |
-| `ruff` | 2 | `core/wiki/data_pages.py` (import order), `repos/item/uses_repo.py` (Yoda condition) |
+| `ruff` | **76** | `scratch/` (155 committed files) |
+| `ruff` | 1 | outside `scratch/` |
 | `mypy` | **45** | `tests/test_wiki_item_page.py` — missing `-> None`, and `str \| None` used unchecked |
-| `mypy` | **28** | `tests/test_wiki_written_source.py` — merged 2026-09-26, the same shape |
+| `mypy` | **28** | `tests/test_wiki_written_source.py` — the same shape |
 | `mypy` | 3 | `core/wiki/item_page.py:139`, `:142`, `:172` |
+| `mypy` | 2 | `tests/test_wiki_npc.py:87` (a `SimpleNamespace` passed as `Npc`), `tests/test_wiki_npc_store.py:39` |
+| `mypy` | 1 | `repos/item/source_repo.py:116` — returns `Any` where `float` is declared |
 | `mypy` | 1 | `core/cli/wiki_item_migrate.py:202` — a parameter unannotated |
 
-Re-measured 2026-09-26 on `main` after the second wiki merge, at `7218aaf`.
+Re-measured 2026-09-27 on `main` after the third wiki merge, at `5926c3a`: `ruff`
+77, `mypy` 80 in 7 files. `mypy`'s configuration already leaves `scratch/` out.
 
 ## One of them is a real defect, not style
 
@@ -32,13 +35,13 @@ rather than widening the annotation.
 
 ## The question that is not mine to answer
 
-**65 of the 67 `ruff` errors are in `scratch/`**, which the branch commits: 151
-files, 0.9 MB of audit scripts and reports, with its own `.gitignore` excluding
+**76 of the 77 `ruff` errors are in `scratch/`**, which the branch commits: 155
+files of audit scripts and reports, with its own `.gitignore` excluding
 `*.json`, `*.wiki` and `*.tsv` so only the code and the notes are kept.
 
 Three answers and the maintainer picks:
 
-- **Keep and lint it** -- fix the 65, and scratch code is held to the standard.
+- **Keep and lint it** -- fix the 76, and scratch code is held to the standard.
 - **Keep and exclude it** -- add `scratch/` to `ruff` and `mypy` config, on the
   ground that working material is not shipped code.
 - **Do not commit it** -- `.gitignore` the directory; the audits are
@@ -66,11 +69,11 @@ two, and say `refused as a page name` for the absent case.
   `scratch/`.
 - **`item_page.py`'s two names separated**, and a test that exercises both
   branches -- the bug is invisible at runtime today and would stay invisible.
-- **Both wiki test files typed.** `test_wiki_item_page.py` and
-  `test_wiki_written_source.py`, 73 errors between them.
+- **The wiki tests typed.** `test_wiki_item_page.py`, `test_wiki_written_source.py`,
+  `test_wiki_npc.py` and `test_wiki_npc_store.py`, 75 errors between them.
 - **The batch reader's two absences separated**, with a test for a title
   the wiki refuses.
-- **`pytest` still 3,568 or more**, and no test weakened to pass.
+- **`pytest` still 3,569 or more**, and no test weakened to pass.
 
 ## If you need more
 
