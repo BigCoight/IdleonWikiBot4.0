@@ -226,6 +226,7 @@ def test_a_missing_row_is_reported_rather_than_crashing(project: Path) -> None:
         "Our proposal loop reviews twenty a round.",
         "Fixed by decision 65 of this project.",
         "Task 03 gathered the diffs.",
+        "Task A116 stripped the narrative.",
     ],
 )
 def test_project_vocabulary_is_caught(text: str) -> None:

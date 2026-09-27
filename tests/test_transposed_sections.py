@@ -6,7 +6,7 @@ An ordinary section is a list of rows and a row is a list of columns, so column
 sentences, so there is no column to key a reading on and the unit a reading
 covers is the purpose.
 
-**The 39 upright sections must not move.** That is the property task 105 built
+**The 39 upright sections must not move.** That is the property task A105 built
 its counts for, and it is what makes adding four more safe.
 """
 
@@ -29,7 +29,7 @@ BUILD = "1.21"
 #: The four, and what each carries. Measured on 1.21: 20 purposes, 151 marks.
 TRANSPOSED = {"NinjaInfo": 43, "Research": 62, "Spelunky": 39, "EmperorBon": 7}
 
-#: What the 39 upright sections carry, unchanged from what task 105 settled.
+#: What the 39 upright sections carry, unchanged from what task A105 settled.
 UPRIGHT_MARKS = 681
 
 
@@ -104,7 +104,7 @@ def test_no_mark_in_a_transposed_section_can_be_said_from_its_own_row(
 def test_the_thirty_nine_upright_sections_have_not_moved(
     extracted: Callable[[str], Version],
 ) -> None:
-    # The check task 105 built for exactly this. 681 marks over 39 sections,
+    # The check task A105 built for exactly this. 681 marks over 39 sections,
     # and adding four transposed ones must not touch one of them.
     repo = ReadoutRepo.load(extracted(BUILD))
     upright = [held for held in repo.as_list if held.section not in TRANSPOSED]

@@ -20,8 +20,8 @@ lesson.
 - **What it cost:** a junction from a throwaway git worktree pointed at
   `archive/`, and `git worktree remove --force` followed it. Seven captures, both
   bundles, both paks, 16,646 blobs. Only the installed build survived.
-- **1.19's bundle is gone permanently** — overwritten before Task 16 archived
-  inputs, the exact scenario Task 16 existed to prevent (and did prevent for
+- **1.19's bundle is gone permanently** — overwritten before Task A16 archived
+  inputs, the exact scenario Task A16 existed to prevent (and did prevent for
   1.20a).
 - Cost ~48 MB per capture and git never forgets; ~575 MB/year at a dozen patches.
   **The paks are in Git LFS.**
@@ -173,7 +173,7 @@ that says so.** *(The field was `version`; it is `extracted_as`.)*
 **220. A renderer version is declared per release, and a changelog spanning one
 re-derives without being asked.**
 - **The hole 96 left.** `format_version` tracks the *shape of the exported data*
-  and is declared by hand. A rewrite rule alters no exported key, so Tasks 33 and
+  and is declared by hand. A rewrite rule alters no exported key, so Tasks A33 and
   37 both shipped `format: false` and the warning never fired — it fired on
   1.20b→1.20c only because something unrelated had moved the counter. The report
   then said **247 changed rules against a true 20**, and more than one reader
@@ -229,7 +229,7 @@ re-derives without being asked.**
 
 **90. A capture is what our code produced at the time. Old ones are re-derived from the archived inputs when a comparison needs it.**
 - **The defect behind it:** 1.19→1.20 reported `CardRepo: +1 ~272` with
-  `category: null -> Blunder Hills`. The game did not change 272 cards — Task 09
+  `category: null -> Blunder Hills`. The game did not change 272 cards — Task 4
   added `category` and `order` *after* 1.19 was archived. Every model change does
   this to the next changelog.
 - Rejected alternative — **normalised**, rewriting old artefacts on every model
@@ -429,7 +429,7 @@ everything else under `_other/`.
 
 ---
 
-## Recovering builds from Steam (Task 32)
+## Recovering builds from Steam (Task A32)
 
 **85's premise — a lost bundle cannot be re-fetched — is disproved.** 49 builds
 came back, 1.00 to 1.20b, every one with bundle and pak.
@@ -583,9 +583,9 @@ and it raises instead.
 
 ---
 
-## What else is decoded out of a capture (Task 60)
+## What else is decoded out of a capture (Task A60)
 
-**Unnumbered: Task 57 was running alongside and both branches append here.**
+**Unnumbered: Task A57 was running alongside and both branches append here.**
 
 **Two sections are added, and one pass writes both.**
 - `_maps.json` holds every one of the 161 map files -- the map's size, its
@@ -643,7 +643,7 @@ and it raises instead.
 
 ---
 
-## The resource table, read through the declarations (Task 61)
+## The resource table, read through the declarations (Task A61)
 
 **Unnumbered: another branch is open on this file's neighbours.**
 
@@ -722,10 +722,10 @@ that change, made on purpose.)*
   together. That is a task, and the docstrings that asserted the opposite are
   corrected rather than left standing.
 
-## A capture older than its reader says so (Task 75)
+## A capture older than its reader says so (Task A75)
 
 **A section written by an older extractor is refused, named and left alone.**
-`_resources` before Task 61 carries no `type` on a row and no `id` on an
+`_resources` before Task A61 carries no `type` on a row and no `id` on an
 animation. It parses perfectly, and answers wrongly: `AssetRepo` fell back to
 the typecode beside the row, the typecode is a position in that build's own type
 list, and what came back out was each record's own id read as text -- `'f'` where
@@ -743,7 +743,7 @@ It is written by:
 ```
 
 **Why there is no compatibility reader.** The typecode fallback was one, written
-in Task 61 to keep old captures naming something, and it is what produced the
+in Task A61 to keep old captures naming something, and it is what produced the
 wrong names above. Two readers of one section is a standing cost: every later
 change to the table has to keep both working, for captures that are brought
 current one command at a time, on demand. The maintainer's policy is that a
@@ -771,13 +771,13 @@ capture that can be read at all the export is byte-for-byte what it was: 17,908
 `AssetRepo` rows, **0 added, 0 removed, 0 changed**. Re-extracting one capture
 with this branch's code reproduces 319 of its 320 section files byte-identically,
 including `_manifest.json`; the one that differs is `_resources.json`, which is
-Task 61's change and already declared.
+Task A61's change and already declared.
 
 ## A repository's own problem is read off the problem, never off a count
 
 **`test_every_registered_repository_builds` counted how far the warning list
 moved across a `load`, and the count stopped measuring anything.** A repository
-is built once per version and cached, and `BonusRepo` -- new in Task 73 -- sweeps
+is built once per version and cached, and `BonusRepo` -- new in Task A73 -- sweeps
 the loader and builds every other repository before the sweep reaches any of
 them. By then the work is done and the count stands still.
 

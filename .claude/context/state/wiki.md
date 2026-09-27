@@ -250,7 +250,7 @@ the argument for the data-table route rather than page ownership.
 
 **Measured 2026-09-04.** The `_changes/` reference is read from
 `../IdleonWikiBot3.0`; the entity pages are still compared against
-`-master`, which is what Task 65 established for the export.
+`-master`, which is what Task A65 established for the export.
 
 ## The two 3.0 trees hold the same reference
 
@@ -377,7 +377,7 @@ the report. None of the seven is excluded; none was judged.
 
 ---
 
-# The entity pages have drifted since Task 66 measured them
+# The entity pages have drifted since Task A66 measured them
 
 **Measured 2026-09-04 at 1.20d against `-master`, and reproduced identically on
 `main` and in this worktree**, so it is not this task's doing.
@@ -389,9 +389,9 @@ the report. None of the seven is excluded; none was judged.
 | agree once the reference's own damage is set aside | 107 | 816 |
 | unclassified `value` lines | 1,610 | 2,583 |
 
-Nothing in Task 76 touches what an entity page renders, and running the same
+Nothing in Task A76 touches what an entity page renders, and running the same
 command on both trees gives the same numbers to the line. **What moved is
-between 2026-09-01 and now**, across Tasks 61, 70, 73, 74, 75 and 77 and the
+between 2026-09-01 and now**, across Tasks A61, A70, A73, A74, A75 and A77 and the
 format-12 re-derive, and it is not diagnosed here.
 
 ## The unclassified class, settled against the archive

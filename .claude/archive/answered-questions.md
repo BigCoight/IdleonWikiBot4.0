@@ -5,15 +5,15 @@ it exists so `MASTER_STATE.md` stays small enough to load cheaply. An answer
 here is binding; a decision that needed reasoning is in
 `.claude/context/decisions/`.
 
-**None blocking.** The nine questions that blocked Tasks 01 and 05 were put to the maintainer
+**None blocking.** The nine questions that blocked Tasks A01 and A05 were put to the maintainer
 on 2026-08-24 and all nine were answered, along with a tenth that surfaced while
-checking them, and six more during Task 01's implementation. They are recorded
+checking them, and six more during Task A01's implementation. They are recorded
 with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` and
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
 
 
-### Raised 2026-09-07, by Task 114 — not blocking
+### Raised 2026-09-07, by Task A114 — not blocking
 
 - **Two members of the question tool are read by nothing.**
   `question_renderers._section_block` renders a block that
@@ -29,7 +29,7 @@ to is misreading the brief.
   since, with a test asserting it covers nothing.
   `tasks/the-logic-state-note-counts-a-corpus-that-has-grown.md`.
 
-### Raised 2026-09-07, by Task 113 — not blocking
+### Raised 2026-09-07, by Task A113 — not blocking
 
 - **The wiki-only override files are in two folders.** `overrides/` gained
   `wiki/` for `number_templates.toml`, whose claim is about the wiki rather than
@@ -46,7 +46,7 @@ to is misreading the brief.
   that refuses the whole document sits 1,400 lines from most of what it guards.
   `tasks/the-questions-tool-is-sixteen-hundred-lines.md`.
 
-### Raised 2026-09-07, by Task 99 — not blocking
+### Raised 2026-09-07, by Task A99 — not blocking
 
 - **Two runs still do one capture's work twice.** The entry is safe now: each
   run builds beside it and the last to finish renames its own directory into
@@ -62,7 +62,7 @@ to is misreading the brief.
   one thing derivation is not a pure function of.
   `tasks/a-manifest-records-the-path-it-was-read-from.md`.
 
-### Raised 2026-09-06, by Task 91 — not blocking
+### Raised 2026-09-06, by Task A91 — not blocking
 
 - **A half-extracted build reads as present.** `conftest.extracted` and
   `test_export._archived_labels` both decide "on disk" with `is_dir()`, so a
@@ -72,7 +72,7 @@ to is misreading the brief.
   interrupted run leaves exactly that shape. The manifest is already there to
   check against. `tasks/a-half-extracted-build-reads-as-present.md`.
 
-### Raised 2026-09-06, by Task 88 — not blocking
+### Raised 2026-09-06, by Task A88 — not blocking
 
 - **One rule of 1,497 is not reproducible.** Three re-derivations of 1.20d by
   one unchanged code gave two different `rules.json`, and the odd one out is
@@ -90,12 +90,12 @@ to is misreading the brief.
 - **1.21's label row is not committed**, so no fresh checkout or worktree can
   name that capture — the build resolves as `47a60ba994e6`. The capture, its
   bundle and its pak are all committed; one line of `versions.toml` is not.
-  `tasks/1-21s-label-is-not-committed.md`.
+  `tasks/done/the-1-21-label-is-not-committed.md`.
 - **The 755.1 MB of superseded cache entries stay**, on the maintainer's call of
   2026-09-06. `archive rederived --prune` removes them whenever it is wanted;
   nothing accumulates further, because a rebuild now clears what it replaces.
 
-### Raised 2026-09-01, by Task 70 — not blocking, not acted on
+### Raised 2026-09-01, by Task A70 — not blocking, not acted on
 
 - **The wiki writes `|notes=` and leaves it blank; we write no parameter at
   all.** Of the pages read, **1,674 of 1,755 item pages, 109 of 138 monsters and
@@ -120,7 +120,7 @@ to is misreading the brief.
   share a page title, so `EnemyRepo`'s page would be written over an item's.
   The prose read only reports it; which page wins is the uploader's problem.
 
-### Raised 2026-09-01, by Task 57 — not blocking, not acted on
+### Raised 2026-09-01, by Task A57 — not blocking, not acted on
 
 - **`/review` raises rather than answering when a captured build has no
   extracted sections.** It needs the archived bundle *and*
@@ -138,29 +138,29 @@ to is misreading the brief.
   above it still claims 480, 624, 138, 44 and 53 entries, and nothing checked
   those. They may be right.
 
-### Raised 2026-09-01, by Task 62 -- not blocking, not acted on
+### Raised 2026-09-01, by Task A62 -- not blocking, not acted on
 
 - **`MapSceneRepo` publishes `mainNpc: "Z"` on 159 rows**, which is the game's
   own map padding rather than an NPC. `MapNameRepo` recognises `Z` as padding
   and drops those rows; `MapSceneRepo._one` only treats `_` as blank, so the
   padding survives into the export. Harmless where the row is read by index --
   the padded slots have no map either -- but a reader joining the two tables
-  meets 159 rows naming an NPC that is not one. Not touched: it is Task 60's
-  file and no placement in Task 62 comes from those rows.
+  meets 159 rows naming an NPC that is not one. Not touched: it is Task A60's
+  file and no placement in Task A62 comes from those rows.
 - **`overrides/tables/npc_heads.toml` is the only record of the wiki scrape and
-  nothing checks it against the game any more.** The join Task 62 built is now
+  nothing checks it against the game any more.** The join Task A62 built is now
   in a position to: 5 declared locations disagree with the map the NPC stands
   in and are the developer's own, but a sixth kind of disagreement -- a
   declaration that is simply stale -- would look identical and nothing
   distinguishes them. Left alone deliberately; deciding would need the wiki,
   and decision 3 dropped wiki-reading repositories.
 - **Whether the 17 NPCs placed only by `MapMainNPC` should also get art.** Task
-  60 wrote 121 NPC GIFs from the resource table, and these 17 -- every Soul, and
+  A60 wrote 121 NPC GIFs from the resource table, and these 17 -- every Soul, and
   the World 7 aQua NPCs -- are drawn by something other than an `NPCs` actor on
   a map. Not investigated; noted because it is the same question one hop further
   on.
 
-### Answered 2026-08-30, during Task 50
+### Answered 2026-08-30, during Task A50
 
 Four put to the maintainer with every option shown as real rows from the corpus;
 the reasoning is in `context/decisions/identification.md`. Do not reopen them.
@@ -184,7 +184,7 @@ second copy. `builds/` reads as builds of the package, so `idleon_builds/` was
 the maintainer's suggestion. **Both names are the cleanup task's to settle** --
 this one and the root directory -- rather than half of the rename landing here.
 
-### Answered 2026-08-29, during Task 40
+### Answered 2026-08-29, during Task A40
 
 Fifteen put to the maintainer across four rounds, all answered; the reasoning is
 decisions 169-183 in `context/decisions/app.md`. Do not reopen them. The three
@@ -206,7 +206,7 @@ before this layout and was updated only where it named a path that moved. It is
 the largest hand-written document in the tree and nobody has re-read it whole
 against what the code now does. That is a task, not a gap in this one.
 
-### Answered 2026-08-27, during Task 22
+### Answered 2026-08-27, during Task A22
 
 Four put to the maintainer, all answered; the reasoning is decisions 162-167.
 **No new question goes to the developer:** every one this task raised was
@@ -219,10 +219,10 @@ settled by the game's own data or by the maintainer.
 | How does a row learn which field names it? | **`Meta.title` on the model**, applying wherever declared. Deriving it from `name` would head 13,059 asset rows with a file stem |
 | What length should a rule line be wrapped at? | **None.** *One read of the game's data or the player's save per line* -- content, not length |
 
-### Answered 2026-08-27, during Task 24
+### Answered 2026-08-27, during Task A24
 
 Four put to the maintainer, all answered; the reasoning is in
-`context/decisions/identification.md` under "Task 24's decisions".
+`context/decisions/identification.md` under "Task A24's decisions".
 
 | Question | Answer |
 | --- | --- |
@@ -238,10 +238,10 @@ an entry is what puts the name into the deciphered logic. 15 of the
 transcriptions name something the write-inference does not, and those are listed
 for a person rather than resolved.
 
-### Answered 2026-08-26, during Task 11
+### Answered 2026-08-26, during Task A11
 
 Five put to the maintainer, all answered; the reasoning is in
-`context/decisions/logic.md` under "Task 11's decisions, awaiting numbers".
+`context/decisions/logic.md` under "Task A11's decisions, awaiting numbers".
 
 | Question | Answer |
 | --- | --- |
@@ -279,7 +279,7 @@ Eleven questions closed in one sitting; decisions 90–94 carry the reasoning.
 **The round-1 asset-family report oversold itself.** It offered *"the 20
 best-evidenced"* families; measured, **19 of the 20 carry `repo = "?"` and
 `evidence = "?"`** — they are questions, not proposals. Exactly one, `Titan`,
-proposed a binding, and it is now confirmed (23 families, up from 22). Task 10's
+proposed a binding, and it is now confirmed (23 families, up from 22). Task A10's
 next round must be judged on **answers produced, not rows printed**, and the
 generator should say how many of each it found rather than counting both as
 proposals.
@@ -290,19 +290,19 @@ Still open, and none of them blocking.
   **Resolved 2026-08-26**, and better than proposed. Not a commit hash, which says
   the code differed without saying whether it differed in a way that matters — a
   **format version** (decision 96), bumped only when the shape of the exported
-  data changes. **Built and shipped 2026-08-26 by Task 16.** Every capture is
+  data changes. **Built and shipped 2026-08-26 by Task A16.** Every capture is
   stamped, and a comparison across two different stamps warns in its header and
   points at `--rederive`.
 
-- **Four of Task 07's decisions have no number yet.** Answered 2026-08-26 with
-  full reasoning in "Task 07 is done" above and in `tasks/done/07-local-app.md`;
-  not filed in `decisions/app.md` because another worker (Task 09) was live in
+- **Four of Task A07's decisions have no number yet.** Answered 2026-08-26 with
+  full reasoning in "Task A07 is done" above and in `tasks/done/A07-local-app.md`;
+  not filed in `decisions/app.md` because another worker (Task 4) was live in
   the tree at the same time, and `decisions_log.md`'s own instruction for that
   case is to report rather than claim a number.
-- ~~**Tasks 06, 09 and 10 are uncommitted.**~~ **Resolved.** `git log` now shows
+- ~~**Tasks A06, 4 and A10 are uncommitted.**~~ **Resolved.** `git log` now shows
   one commit per task (06, 09, 10, plus documentation-only commits), HEAD is
   `8dffdcc`, and `git status` is clean apart from a task actively in flight.
-  Verified 2026-08-25 while closing out Task 04.
+  Verified 2026-08-25 while closing out Task A04.
 - **Why is the archive local?** Decision 50 records what the maintainer chose on 2026-08-24
   and what it costs, but not the reason, and the reasoning is the half of a
   decision that stops it being reopened. One line from the maintainer completes it.
@@ -318,31 +318,31 @@ Still open, and none of them blocking.
 - **Back-filling the 93 historical bundles** in `codefiles/`, back to May 2021.
   Possible, never cheaper than now, and its own task (decision 37).
 - **`tests/test_residue.py`'s two corpus regressions are red at HEAD**, and they
-  belong to the logic pipeline, not to Task 09. Found 2026-08-26 while verifying
+  belong to the logic pipeline, not to Task 4. Found 2026-08-26 while verifying
   the item batch. The fixture computes the corpus live through
   `logic.rules.rules_of(Decipherer("1.19"))`, and that now returns **1,070
   rules where the test asserts 997**, with residue at **276** against a band of
   255-275. `sections/1.19/` is untouched and `exported/1.19/logic/_rules.json`
   on disk still holds 997, so the change is in the code: `logic/rules.py` and
-  `logic/markdown.py` are Task 07's, committed in `40a6e1f`, and Task 09
+  `logic/markdown.py` are Task A07's, committed in `40a6e1f`, and Task 4
   modified nothing under `logic/`. Either 1,070 is right and the two numbers
   need re-baselining with the reason recorded, or `rules_of` is now returning
   something it should not -- and which it is, is a question for whoever owns
   the rewriter, because the comment on that test says the number is meant to be
   looked at rather than silently moved.
-- ~~**The exported JSON has moved under Task 09's item batch.**~~ **Closed
+- ~~**The exported JSON has moved under Task 4's item batch.**~~ **Closed
   2026-08-26.** 1.19's `data.json` was re-derived by hand the same day
-  (61 repositories/23,998 rows → 68/27,204) and Task 16 folded that record from
+  (61 repositories/23,998 rows → 68/27,204) and Task A16 folded that record from
   `archive/1.19/PROVENANCE.md` into `index.json`, where every reader looks. The
   general case now has machinery: `changelog --rederive`.
 
 - **The format version does not catch an overrides edit, and one is already
-  pending.** Found by Task 16 while re-deriving 1.20 from its archived inputs and
+  pending.** Found by Task A16 while re-deriving 1.20 from its archived inputs and
   comparing against its own at-capture artefacts, with the game held constant:
   `rules.json` was byte-identical, `manifest.json` differed only in provenance
   strings, `assets.json` only by the new `imageHash` key — and `data.json`
   differed in **`Misc/AssetRepo` alone, 35 rows, no field added or removed.**
-  Those 35 are every `Titan*` asset gaining a `displayName`, because Task 10
+  Those 35 are every `Titan*` asset gaining a `displayName`, because Task A10
   confirmed the `Titan` family binding *after* 1.20 was captured.
 
   So the next 1.20 → 1.21 report will show 35 assets gaining names as though the
@@ -353,14 +353,14 @@ Still open, and none of them blocking.
   the commit-hash proposal in the first place.
 - **`repos/overrides.py` is not repository code** and now has to be imported
   from `models/`. `models/item/specific/tables.py` is the single seam holding
-  that import so the move is one line when Task 08 gets to it; nothing else
+  that import so the move is one line when Task A08 gets to it; nothing else
   under `models/` imports from `repos/`.
 - **A subclass of a positional model inherits no `column()` bindings.**
   `Model.__pydantic_init_subclass__` pops each marker off the shared
   `FieldInfo`, so the parent consumes them. Nothing in the tree relies on it, so
   it is recorded rather than fixed.
-- ~~**Task 05: anything beyond the changelog** — browsing assets, searching
-  rules? Ask before adding.~~ **Resolved by Task 07.** Rule and data browsers,
+- ~~**Task A05: anything beyond the changelog** — browsing assets, searching
+  rules? Ask before adding.~~ **Resolved by Task A07.** Rule and data browsers,
   both searchable; no asset browser (decision 43).
 - **The three off-by-ones are deferred, not answered.** the maintainer on 2026-08-25: "leave
   them for now, lets come back to it". `Spelunky[34] = SmokeMeat_Multi`,
@@ -378,7 +378,7 @@ Still open, and none of them blocking.
   beside `IdleonWikiBot3.0` would settle it. Related: the local 3.0 tree is 45
   repositories behind the fork — is it still wanted for anything besides
   `NpcHead`'s three fields?
-- **`NpcHeadRepo`'s random MMM / starsign assignment** (Task 09, not blocking
+- **`NpcHeadRepo`'s random MMM / starsign assignment** (Task 4, not blocking
   until the NPC batch). Decision 4 says "seeded from the NPC's name so it is
   stable". Measured, 3.0 does **not** do that: `doMMM` and `doStarsign` call
   `random.choice` on an unseeded global, once, for NPCs that have no wiki page —
@@ -392,32 +392,32 @@ Still open, and none of them blocking.
   assignment from the NPC's name as decision 4 describes, which changes every
   value the wiki currently shows. Not a question about a PRNG.
 - **The `format_version` on a capture is stale, so decision 96's warning never
-  fires** (a `store` question, found by Task 19). The archived 1.20 capture holds
+  fires** (a `store` question, found by Task A19). The archived 1.20 capture holds
   68 repositories and 1.20a holds 78, and the asset model gained a `frames`
   field between them -- yet both record `format 0`, so `Changelog.format_warning`
   says nothing and 17,405 asset rows report themselves changed. The mechanism is
-  right and the number was not bumped when the enemy group and Task 18 landed.
+  right and the number was not bumped when the enemy group and Task A18 landed.
   The changelog now *counts and names* those rows (decision 147), which makes the
   report honest but does not fix the version.
 
-- **Re-capture 1.19 after Task 06** (a `store` action, not a question). Task 06
+- **Re-capture 1.19 after Task A06** (a `store` action, not a question). Task A06
   regenerated `exported/1.19/logic/` in the simplified form, but the archive's
   copy of 1.19 -- which the changelog reads -- is still the old-format one from
-  Task 01. The next `update` compares the new build against that last capture, so
+  Task A01. The next `update` compares the new build against that last capture, so
   re-capturing 1.19 from the regenerated export spares that one comparison its
   260 structural false-changes. Only 1.19 can be re-captured; the other bundles
   are gone. Detail in decision 52.
 
-  **Task 10 adds a second reason and a reason to wait.** The archived 1.19
+  **Task A10 adds a second reason and a reason to wait.** The archived 1.19
   manifest has 307 sections and no `_scenes`, and its `data.json` has the old
   4,580-named `AssetRepo` rather than 4,898 — so the next `changelog` would
   report `_scenes` as a new section and 318 assets as newly named, both of which
-  are this repository changing rather than the game. Task 10 deliberately did
-  **not** re-capture: Task 09 is adding repositories to the export right now, and
+  are this repository changing rather than the game. Task A10 deliberately did
+  **not** re-capture: Task 4 is adding repositories to the export right now, and
   a capture taken mid-port would bake a half-ported `data.json` into the one
   artefact that cannot be regenerated. Re-capture once 09 has landed, not before.
 
-  **That wait is over, for now.** Task 09's first pass added no repositories — it
+  **That wait is over, for now.** Task 4's first pass added no repositories — it
   delivered the triage and the tracker and stopped for sign-off, and the export is
   still 61 repositories with the same 12 problems. So the re-capture is unblocked
   *until the first porting batch starts*, and is best done before it rather than

@@ -57,7 +57,7 @@ programmers.**
   simplify), and returning a structured statement list (cleanest model, largest
   blast radius on every caller of a stable contract).
 
-**Task 11 A. The transform goes wherever the question can be answered, which is not always where the shape is.**
+**Task A11 A. The transform goes wherever the question can be answered, which is not always where the shape is.**
 - `hasOwnProperty` went to `simplify.py` against the pattern, **measured rather
   than aesthetic**: the compiler parks the container in a temporary, so at the
   tree the guard reads `hasOwnProperty(e, "K")` and **there is no way to tell a
@@ -118,7 +118,7 @@ no way to tell a finished pass from one the next patch outgrew. **Failing the
 build above a threshold was rejected: a new pattern is nobody's fault and patch
 day is the worst time to be blocked by one.**
 
-**61. Task 11 closed `has-own-property` and `index-search` only.**
+**61. Task A11 closed `has-own-property` and `index-search` only.**
 - **`engine-cast` is deliberately left despite being the largest category at
   134** — `__cast(expr, Type)` collapses only if the cast never changes the
   value, **and that is a thing to prove rather than assume.**
@@ -156,7 +156,7 @@ means.
 - **The two spellings are not unified.** Nothing available proves `DNSM` and
   `DummyNumbersStatManager` are one attribute rather than two.
 
-**Task 37 kept the site's own spelling**, the maintainer overruling the brief's
+**Task A37 kept the site's own spelling**, the maintainer overruling the brief's
 recommendation to render both as `cache.DNSM`. 132 sites in 7 rules use the long
 one. **The cost, stated so it is not rediscovered:** where a rule writes under one
 name and reads under the other, one slot is counted as two — **but both sides pay
@@ -226,7 +226,7 @@ All 17 pass against 1.20a and **not one asserts a 1.19 value.**
 
 ## Spans and computed indices
 
-**Task 27. Seven tenths of the "loop variables" are the rule's own inputs.** Of
+**Task A27. Seven tenths of the "loop variables" are the rule's own inputs.** Of
 698 `save.` subscripts with that shape: **504 (72%) are the rule's own input**,
 109 assigned earlier, **62 (9%) a loop variable with a derivable bound**, 18
 free, 5 a counter the range idiom never converted.
@@ -240,7 +240,7 @@ free, 5 a counter the range idiom never converted.
 `range(N)` is `0..N-1`, so the upper end is `offset + N - 1` and **never one slot
 wider than the loop.**
 
-**Task 29. A span goes on the loop's header, not on the read.**
+**Task A29. A span goes on the loop's header, not on the read.**
 
 ```
 for s in range(9):    # walks save.TowerInfo[9..17]
@@ -257,7 +257,7 @@ for s in range(9):    # walks save.TowerInfo[9..17]
 - **A span belongs to the loop whose variable proved it**, not the loop it sits
   in. Two reads of the same slots are one fact: 24 sites → **11 notes**.
 
-**Task 27 D. The minified engine classes name themselves, so nothing is inferred.**
+**Task A27 D. The minified engine classes name themselves, so nothing is inferred.**
 The bundle carries `X.__name__ = "fully.qualified.Name"` for **1,075 classes, and
 not one minified letter is bound to two of them.** `new l()` is
 `haxe.ds.StringMap` **because the bundle says so.**
@@ -281,7 +281,7 @@ not one minified letter is bound to two of them.** `new l()` is
   `me.getWidth(s) = me.getWidth(s)`.
 - **The inliner never refused a value carrying `++`.** `h = t[u++]` chains onto
   one increment, so substituting stepped the counter twice. The peephole has
-  refused this since Task 06; the inliner got away with it **only because the
+  refused this since Task A06; the inliner got away with it **only because the
   stale map usually left the name behind.**
 - After: the corpus is **order-independent** — 0 rules differ between two decipher
   orders, from 2 before.
@@ -373,7 +373,7 @@ fragment does not know its neighbours.
 
 ---
 
-## Readability (Task 33)
+## Readability (Task A33)
 
 *"I want you to critically look at every single output logic file and tell me if
 you think its human readable."*
@@ -442,7 +442,7 @@ in that branch's own rendered text: **0 missing of each, across all 1,070 rules.
 
 ---
 
-## The value check (Task 37)
+## The value check (Task A37)
 
 **All six decisions are about one read having one name.** The check draws a random
 value per read, so a read spelled one way on the page and another in the bundle
@@ -496,10 +496,10 @@ which side the operator sits on decides what the *expression* is worth, so
 
 ---
 
-## Naming a read the rule spells over and over (Task 49, 2026-08-30)
+## Naming a read the rule spells over and over (Task A49, 2026-08-30)
 
 **207. The threshold is characters saved, and it is scaled to the name.**
-*(Revises Task 33's `_LONG_READ = 40`.)*
+*(Revises Task A33's `_LONG_READ = 40`.)*
 - A length threshold is **true of one occurrence and false of forty-seven**:
   `save.UserInfo[0]` is 17 characters and `ArbitraryCode.AddChatMessage` spends
   799 of them on it. **197 of the repeated reads in the corpus sat below 40**, and
@@ -515,7 +515,7 @@ which side the operator sits on decides what the *expression* is worth, so
   was refused outright by a bar that scaled with the read.
 
 **208. A name goes to the top of the scope where the read is the same read.**
-*(Extends Task 33's refusal, which was right and too narrow.)*
+*(Extends Task A33's refusal, which was right and too narrow.)*
 - Lifting `save.Sailing[3][floor(cache.DNSM.SailzDN + index)]` **above** the loop
   really would be one value standing for many. **Inside the body it is one
   value**: `index` is fixed for the iteration and the read is the same read every
@@ -576,7 +576,7 @@ name is long: `Holes2.Cost_FountainUPG` (two), `Holes2.Fountain_UpgUnlocked`,
 
 ---
 
-## A rendering that keeps every token and means something else (Task 51, 2026-08-31)
+## A rendering that keeps every token and means something else (Task A51, 2026-08-31)
 
 *(Unnumbered: another worker was live in the tree. The architect assigns the
 numbers.)*
@@ -631,7 +631,7 @@ refuses, the rule reads `t = ...` above the loop, which is what the game wrote.
 ### An alias is a place in time
 
 **A value goes where a value is wanted, never into an assignment's target.**
-Task 29 established that in statement position; in *expression* position the
+Task A29 established that in statement position; in *expression* position the
 de-aliaser rewrites a whole block header, and a comma sequence there carries an
 assignment along with the reads. That produced `save.AFKtarget = save.AFKtarget`,
 and also `save.PlayerDATABASE = 0` in `Labb.Dist` and
@@ -747,9 +747,9 @@ here so the trade can be taken back.
 
 ---
 
-## The shapes a dispatch chain reaches the bundle in (Task 74, 2026-09-03)
+## The shapes a dispatch chain reaches the bundle in (Task A74, 2026-09-03)
 
-**Unnumbered: task 71 was in flight when these were taken. Number them on merge.**
+**Unnumbered: task A71 was in flight when these were taken. Number them on merge.**
 
 ### A branch is looked for at any depth, in an `if` or a ternary
 
@@ -832,12 +832,12 @@ was worth acting on only while the extractor saw everything. Any naming route
 that turns on a row having no reader wants re-running now.
 
 `.claude/context/decisions/identification.md` still carries the figure of one.
-**It is not corrected here**: task 71 has that file open, and a stale number is
+**It is not corrected here**: task A71 has that file open, and a stale number is
 cheaper than a merge conflict in somebody else's tree.
 
 ---
 
-## A function with no chain in it (Task 115, 2026-09-07)
+## A function with no chain in it (Task A115, 2026-09-07)
 
 **251. A function that dispatches on nothing is one rule, and the rule is the
 function.** Measured on 1.21 (`47a60ba994e6`): the bundle holds **236 distinct
@@ -911,7 +911,7 @@ is the dead link this task is about, moved rather than closed. A branch is
 untouched: its function and key are what every saved rule and every archived
 capture is keyed by.
 
-## What an event definition is, measured (Task 115, 2026-09-07)
+## What an event definition is, measured (Task A115, 2026-09-07)
 
 **255. An event definition returns no value, and the dispatch walk finds nothing
 in one.** The bundle holds **1,391 event definitions spelling 631 distinct
@@ -944,7 +944,7 @@ has it rendered without anybody noticing the gap first.
 **Only the handlers, of 7,663 property functions.** The rest are the engine's
 own, and four of them do dispatch on strings; see decision 252.
 
-## Where the corpus stops: a function that returns nothing (Task 117, 2026-09-08)
+## Where the corpus stops: a function that returns nothing (Task A117, 2026-09-08)
 
 **257. A function that computes no answer is not a rule, and the corpus stops
 there. That line is now a decision rather than an accident of what `scan`

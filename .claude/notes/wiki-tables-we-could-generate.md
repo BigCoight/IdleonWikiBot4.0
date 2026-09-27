@@ -122,7 +122,7 @@ article**, 21 are redirects, and 108 have no page at all.
 `Template:InfoEnemy` — so it is behind the defence figure on every enemy article.
 
 **I have not confirmed we hold this.** It is `AttackVal`/`DefenseVal`/
-`CrystalDefense`, which reads like a curve rather than a table, and task 83 has
+`CrystalDefense`, which reads like a curve rather than a table, and task A83 has
 just moved curves into `models/common/scaling.py`. Worth ten minutes before it
 goes on a list as ready.
 

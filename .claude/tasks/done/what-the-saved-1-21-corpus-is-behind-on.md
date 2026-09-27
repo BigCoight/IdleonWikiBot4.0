@@ -1,12 +1,12 @@
 # Three things this checkout's saved 1.21 corpus is behind on
 
-**Seen 2026-09-08 while doing task 118.**
+**Seen 2026-09-08 while doing task A118.**
 
 ## The saved corpus for 1.21 is two builds of the extractor old
 
 `generated/exported/1.21/logic/_rules.json` holds **1,499 rules**. Deciphering
-the same build today gives **1,678**: task 112's chained and minified dispatch
-and task 115's hundred whole functions are both absent from it, and its
+the same build today gives **1,678**: task A112's chained and minified dispatch
+and task A115's hundred whole functions are both absent from it, and its
 `engine-namespace` residue reads 5 where the corpus's is 28.
 
 Everything that reads the *saved* corpus rather than deciphering one is
@@ -25,7 +25,7 @@ exactly like a current one, which is the same fault the residue table in
 
 ## `index_atlas.ROOT` is the third dead constant of the same shape
 
-Task 118 removed `question_finders.ROOT` -- `paths.REPO_ROOT` under another name,
+Task A118 removed `question_finders.ROOT` -- `paths.REPO_ROOT` under another name,
 read by nothing. `core/tools/reports/index_atlas.py:36` is the same line in the
 same shape and is also read by nothing. Left because the task named two members
 and this is a third in a module it does not otherwise touch.
@@ -33,7 +33,7 @@ and this is a third in a module it does not otherwise touch.
 ## The value check's ceiling is still measured on 1,497 rules
 
 `context/state/logic.md` says *"The ceiling: 524 rules the value check cannot run
-(1.20d, 1,497 rules)"*. Task 118 re-took the residue table beside it and did not
+(1.20d, 1,497 rules)"*. Task A118 re-took the residue table beside it and did not
 re-take this, because re-taking it means running the value check over the whole
 corpus rather than reading a number off `_residue.json`. It names its own build,
 so it does not read as current -- which is why it was left rather than deleted.

@@ -1,6 +1,6 @@
 # Two runs still do one capture's work twice
 
-**Seen 2026-09-07** while fixing task 99, and not caused by it. Task 99 made the
+**Seen 2026-09-07** while fixing task A99, and not caused by it. Task A99 made the
 *entry* safe; it did nothing about the *work*.
 
 A `changelog` typed in a terminal and the app's own run take no lock in common:
@@ -24,7 +24,7 @@ the second 200 seconds and the second 124 MB are spent and then thrown away.
 * It is also the last place the two initiators disagree about what is going on.
   Everything else the app does goes through `runner.claim`.
 
-## Two shapes, and neither is the entry lock task 97 ruled out
+## Two shapes, and neither is the entry lock task A97 ruled out
 
 97's refusal was about locking the *entry directory*, where the second run would
 have to wait five minutes or refuse and refusing is what the page exists not to

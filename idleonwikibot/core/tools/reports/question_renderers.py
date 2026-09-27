@@ -72,7 +72,7 @@ FORBIDDEN = (
     re.compile(r"_rules\.json"),
     re.compile(r"\bcli\.py"),
     re.compile(r"\bdecision \d+"),
-    re.compile(r"\bTask \d+"),
+    re.compile(r"\bTask [A-Z]?\d+"),
     re.compile(r"\bwe (prefix|read|generate|port|export|track|propose)\b", re.I),
     re.compile(r"\bour \w+", re.I),
 )

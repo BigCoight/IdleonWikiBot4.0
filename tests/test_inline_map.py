@@ -139,7 +139,7 @@ class TestAnInlinedValueKeepsItsArithmetic:
         # `Ninja.door`. `o = 1 + Ninja(…) / 100` dropped into `i * o * (…)`
         # read `i * 1 + Ninja(…) / 100 * (…)` -- every token kept and a
         # different sum. The value check could not run this rule at all until
-        # Task 51, and found it the moment it could.
+        # Task A51, and found it the moment it could.
         rendered = rewrite("o = 1 + t.getX() / 100; return i * o * 2;")
         assert rendered == "return i * (1 + t.getX() / 100) * 2"
 

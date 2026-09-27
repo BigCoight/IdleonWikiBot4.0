@@ -307,7 +307,7 @@ lookups read by one repository.
 
 ## The export a consumer can still read
 
-*Unnumbered: Task 63 is running in a worktree of its own and may record
+*Unnumbered: Task A63 is running in a worktree of its own and may record
 decisions of its own. The numbers are the architect's to assign at the sweep.*
 
 **The baseline is the consumer's own vendored copy, and the report stamps which tree it read.**

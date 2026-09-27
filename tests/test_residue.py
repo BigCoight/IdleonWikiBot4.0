@@ -72,7 +72,7 @@ def rules(real_decipherer: Decipherer) -> dict[str, str]:
 def _is_whole(name: str) -> bool:
     """Whether a rule is a whole function rather than one arm of a dispatch.
 
-    A rule is keyed ``function.key``, and task 115 files a function with no
+    A rule is keyed ``function.key``, and task A115 files a function with no
     dispatch in it under its own name twice. No branch key in the corpus equals
     its own function's name, so the key says which kind a rule is and nothing
     had to be saved to tell them apart.
@@ -164,8 +164,8 @@ class TestTheRealCorpus:
         # takes in another function. A single bound over both cannot say which
         # happened, and reports the corpus growing as this category leaking.
         #
-        # 5 rules on the last corpus before task 112 and 22 on the one after,
-        # unmoved by task 115's hundred whole functions. The receiver is the
+        # 5 rules on the last corpus before task A112 and A22 on the one after,
+        # unmoved by task A115's hundred whole functions. The receiver is the
         # enclosing function's own parameter in 20 of the 22 -- `AdjustImgInst(t,
         # i)` calls `t.set_scaleX`, `GrowImgInstREAL(e, ...)` calls `e.get_width`
         # on the image it was handed -- is assigned in the rule body in

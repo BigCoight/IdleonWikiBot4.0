@@ -8,7 +8,7 @@ side by side on 1.20d**, with the second copy renamed over and thrown away.
 What is tested here is that following is *weaker* than a lock in exactly the
 ways it has to be. It never refuses, it never waits on a run that has stopped,
 and it never waits on itself. Each of those is the failure a lock would have
-had, and each is why Task 99 rejected one.
+had, and each is why Task A99 rejected one.
 """
 
 from __future__ import annotations

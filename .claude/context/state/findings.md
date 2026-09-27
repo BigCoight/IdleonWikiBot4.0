@@ -122,7 +122,7 @@ is **111 fork repositories, not 78.**
 
 **`ItemRepo` is ~30 repositories away, not ten.** Measured through the closure.
 
-**Task 24's headline figures were reproduced exactly, from a different pass** —
+**Task A24's headline figures were reproduced exactly, from a different pass** —
 949 distinct written slots, and 22 writes inside a named dispatch branch, arrived
 at by intersecting AST write sites with the dispatch table. **That the two agree
 is the check that the counting is sound.**
@@ -161,14 +161,14 @@ them**, which is one reason reading by hand was right.
 is read as a podium count *and* as a boolean unlock, **seven lines apart in one
 file.** Left out rather than bound to either.
 
-**Task 35: the save does not buy the coverage the brief expected, and the brief's
+**Task A35: the save does not buy the coverage the brief expected, and the brief's
 reason was wrong.** It said a random environment cannot run a loop because "a
 made-up length walks slots that do not exist". Measured: **868 rules run with a
 small drawn `len()` and 865 with the real save.** A bound only has to be *small*
 to terminate, not real. **What a real save is for is the values being real**,
 which is the absurdity sweep's business, not this comparison's.
 
-**Task 37: the brief's largest group was two groups.** It counted 41 rules whose
+**Task A37: the brief's largest group was two groups.** It counted 41 rules whose
 loop is "not over a range" and called them a rendering job. Ten were counted loops
 the page had **annotated**, and the annotation stopped the header ending in the
 colon the reader finds it by — a checker fix. Of the 31 real ones, `while`
@@ -309,7 +309,7 @@ during the live experiments, once with the debugger attached and once without.
 Windows logged no Application Error either time — only its memory-*growth*
 diagnostic, on a machine with 36 GB free. **Neither exit was the debugging port.**
 
-### Task 39, and the two defects only it could find
+### Task A39, and the two defects only it could find
 
 **Every check before it put two of *our* readings of the bundle against each
 other, so a mistake shared by both was invisible to all of them.**
@@ -357,7 +357,7 @@ dependency in the tree.
 
 ---
 
-## Task 40, 2026-08-29
+## Task A40, 2026-08-29
 
 **The bundle states its own version, in every capture there is.** `RANDOlist`
 carries the release banner and the banner names the version. Re-measured across
@@ -376,7 +376,7 @@ bundle says `1.20` exactly as `1.20`'s does.
 
 **The app's browsers had been opening on the oldest build in the archive.**
 `views._default_version` read `reversed(archive.entries())`, which is capture
-order -- and since Task 32 re-captured 48 builds in one afternoon, capture order
+order -- and since Task A32 re-captured 48 builds in one afternoon, capture order
 runs newest-first, so `reversed()` yielded `1.00`. Both browsers defaulted to
 1.00 while the picker beside them listed 1.20b at the top. `in_build_order`
 existed for exactly this and the changelog already used it; the app was missed.
@@ -396,7 +396,7 @@ generations of one tool -- names, constants, operators, evaluated values, each
 docstring naming what the one before it cannot see. Not consolidated.
 
 **One reference was already dead before this task**, and is left alone because it
-lives in the historical record: `.claude/tasks/done/38-our-own-oracle.md` names
+lives in the historical record: `.claude/tasks/done/A38-our-own-oracle.md` names
 `idleonwikibot.tools.live_oracle`, a module that exists nowhere in the tree.
 
 **A JavaScript syntax error that only a browser could find.** The command page's

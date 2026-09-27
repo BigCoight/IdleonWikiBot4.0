@@ -13,7 +13,7 @@ score behind it; the review view writes one decision at a time. **An entry
 already in a file is never touched** -- not its name, not its verdict, not its
 evidence -- so a regeneration cannot lose a word you typed, and where you and a
 route disagree what stands is what you wrote. (This paragraph said nothing in
-the project wrote these files at all, which was true until Task 55.)
+the project wrote these files at all, which was true until Task A55.)
 
 `save.OptionsListAccount[369]` is a number the shipped data cannot explain --
 it is a slot in the player's cloud save, not a row of a table. Two routes
@@ -123,7 +123,7 @@ the whole row: the same file reads `holeData[11][37]` as owned jars, `[28]` as
 gloomie kills, `[63]` as golem kills, `[8]` as a dawg-den best score, `[73]`,
 `[74]` and `[75]` as monument rounds, `[index + 65]` as a challenge time and
 `[index * 2 (+ 1)]` as a cavren's layer and resource. No single name belongs on
-the row, so the entry was removed (Task 27, 2026-08-27) rather than left to
+the row, so the entry was removed (Task A27, 2026-08-27) rather than left to
 print over nine different things.
 
 `Holes[9]` was narrowed for the same reason and to a lesser degree: it holds
@@ -137,7 +137,7 @@ way -- behind `logic --with-proposals`, and marked `[369 ?Emperor kills]` with
 a `?` rather than an `=` so a reader can see nobody has agreed to it. Default
 output does not show it, and `archive capture` reads the default output, so a
 proposal never reaches a capture. (This paragraph said a proposal "never
-reaches the deciphered logic" until 2026-08-28; Task 25 made that untrue and
+reaches the deciphered logic" until 2026-08-28; Task A25 made that untrue and
 the file went on asserting it.)
 
 Confirming one is a one-word edit, and until somebody makes it the formulas

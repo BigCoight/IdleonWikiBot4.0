@@ -1324,7 +1324,7 @@ def test_an_item_picture_is_filed_under_the_items_own_type(tmp_path: Path) -> No
 def test_the_renderer_counter_moves_only_when_a_fragment_says_so(
     tmp_path: Path,
 ) -> None:
-    # The hole this counter fills: Tasks 33 and 37 changed how every rule is
+    # The hole this counter fills: Tasks A33 and A37 changed how every rule is
     # written and changed no exported key, so both shipped `format: false` and
     # the shape warning never fired. The next changelog reported 247 changed
     # rules against a true 20 and a reader carried the 247 forward as the

@@ -1,6 +1,6 @@
 # Two columns nobody has identified, and the sentence needs them
 
-Task 105 settled 681 marks. Two are recorded as unsayable for a reason that is
+Task A105 settled 681 marks. Two are recorded as unsayable for a reason that is
 not *the save has it* -- they are numbers sitting in the row, and nothing says
 which column.
 

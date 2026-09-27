@@ -3,7 +3,7 @@
 **Measured, not estimated. Re-measure before trusting it.** Numbers move under
 you; this file keeps the newest measurement of each thing, not the series.
 
-**Last full re-measure: 2026-08-30 at 4.43.1, on 1.20c's patch day (Task 43).**
+**Last full re-measure: 2026-08-30 at 4.43.1, on 1.20c's patch day (Task A43).**
 
 | | |
 | --- | ---: |
@@ -43,7 +43,7 @@ no install step, because `-m` puts the working directory on `sys.path`.
 `generated/` holds the regenerable trees; `archive/` stays a sibling of it. Root
 is 12 entries, from 26.
 
-**Since Task 40 the package top level is the three folders a person adds to** —
+**Since Task A40 the package top level is the three folders a person adds to** —
 `models/`, `repos/`, `overrides/` — plus `reports/` for what the tools write and
 `core/` for all the machinery (decision 169). `docs/` is the manual and nothing
 else. `python -m idleonwikibot commands` prints every command and what it needs;
@@ -129,7 +129,7 @@ The last is the first real test the corpus has had. It found two evaluator
 defects: `asNumber` belonged in the arithmetic and not in the read, and `==` is
 JavaScript's rather than Python's.
 
-**The game's own functions run without the game** (Task 38). `harness/` evaluates
+**The game's own functions run without the game** (Task A38). `harness/` evaluates
 `N.js` in Node with a stub DOM, splices one `eval` accessor into the module
 scope, and answers `getGameAttribute` from a real save and the extracted
 sections. **237 rule functions reachable**, against the 57 the corpus covers;
@@ -150,7 +150,7 @@ not.
 
 The archive was destroyed on 2026-08-28 — a junction into it was followed by
 `git worktree remove --force`, taking seven captures, both bundles, both paks and
-16,646 blobs. **Task 32 then recovered more than was lost** by asking Steam for
+16,646 blobs. **Task A32 then recovered more than was lost** by asking Steam for
 old manifests, which disproved decision 85's premise that a lost bundle cannot be
 re-fetched. **1.19, which could never have come back any other way, is among
 them** — though its *pre-loss* derived artefacts are still frozen as old-code
@@ -166,7 +166,7 @@ output (see `archive/1.19/PROVENANCE.md`).
 ## A fifth input
 
 **Four real cloud saves and 431 of the game's own recorded answers**, committed
-under `outside_data/` (Task 35). A save is read through the game's own key table
+under `outside_data/` (Task A35). A save is read through the game's own key table
 — **775 of the newest one's 797 keys placed** — and tied to a build by the
 `GameVERSION` that build refuses to start against, which **across all 49 archived
 builds rises strictly with the hand-assigned labels.** That is an independent
@@ -195,7 +195,7 @@ and 848 are read and never written, which is the ceiling nothing moves.**
 Only a `confirmed` entry is printed in the logic, so no formula has changed yet.
 
 **The statement language.** The value check runs 865 of 1,070; the remaining 205
-are Task 37, grouped by cause.
+are Task A37, grouped by cause.
 
 **Three suspected fork off-by-ones** — `Spelunky[34]`, `Spelunky[37]`,
 `HolesInfo[52]` — deferred by the maintainer on 2026-08-25: *"leave them for

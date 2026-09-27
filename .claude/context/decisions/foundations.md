@@ -119,7 +119,7 @@ is overwhelming."*
   `capture` anyway, so it was never purely hand-maintained.)
 
 **169-171 took the same move one level down**, and are recorded in
-`decisions/app.md` with the rest of Task 40. The short version: the machinery is
+`decisions/app.md` with the rest of Task A40. The short version: the machinery is
 in `idleonwikibot/core/` and only `models/`, `repos/` and `overrides/` -- the
 three folders a person adds to -- stay at the top. `tools/` groups into five
 subpackages. The generated reports leave `docs/` for `idleonwikibot/reports/`,
@@ -148,7 +148,7 @@ so `docs/` is the manual and nothing else.
 
 **215 / 216 / 217. Length is counted in code, depth is counted with `elif`
 flattened, and the reason for a long function is stated by kind.**
-2026-08-31, from the re-measurement Task 48 opened with.
+2026-08-31, from the re-measurement Task A48 opened with.
 
 - **215. The depth problem was a measurement artefact and nothing moved for it.**
   In Python's syntax tree an `elif` is an `if` inside the previous `else`, so a
@@ -219,7 +219,7 @@ manual.**
 **89 / 68. Every task works on its own branch, commits its own work, and merges to `main` when green.**
 - `main` must stay releasable at every moment, because **a capture taken from it
   goes into an archive that cannot be regenerated.** Before branching, a capture
-  taken during Task 09's port baked a half-ported export into the archive, which
+  taken during Task 4's port baked a half-ported export into the archive, which
   then had to be hand-removed from `index.json`.
 - **The branch is what makes *stopping* safe.** Before it, a worker that failed
   verification had nowhere to leave the work but the shared tree, so "leave it and
@@ -240,7 +240,7 @@ in both halves.)*
 - **There is one working tree.** Parallel tasks were never parallel: both agents
   edit the same checkout, and `git switch` carries uncommitted work across, so a
   second worker's branch change moves the first worker's files. It happened to
-  Tasks 16 and 09, and three times to the architect, in one day.
+  Tasks A16 and 4, and three times to the architect, in one day.
 - Step 4 waits until `git status --porcelain` and
   `git branch --list 'task-*' --no-merged main` are both empty, polling and saying
   what it waits for. **Re-check after waking** — several may be queued and one wins.
@@ -275,9 +275,9 @@ in both halves.)*
 **A worktree carries no `generated/`, so a green suite in one proves less.**
 `archive/` is committed and materialises with the checkout; `generated/sections/`
 is not, and every test that parametrises over the captures therefore has nothing
-to parametrise over. **This has now misled two readings of the suite.** Task 61's
+to parametrise over. **This has now misled two readings of the suite.** Task A61's
 was green in its worktree at 36 tests in 9 seconds, and the same files on `main`
-were 64 tests in 32 seconds and red. Task 75's own fix, verified in a worktree
+were 64 tests in 32 seconds and red. Task A75's own fix, verified in a worktree
 alone, would have reported the 46 failures it exists to remove as already gone.
 
 - **A count is the check.** A worktree run that collects fewer tests than `main`
@@ -317,7 +317,7 @@ Cost: **~2.9 GB per worktree**, and `generated/` starts with only `latest/`
 tracked, so a worker needing extracted sections runs the pipeline first.
 
 **138. Commit as you go, and never touch a file that is not yours.**
-- Task 25 found untracked files belonging to Task 26, stashed them with an honest
+- Task A25 found untracked files belonging to Task A26, stashed them with an honest
   message, and **swept its own uncommitted work in with them** — then merged and
   released 4.27.0 without `cli/logic.py`, `tests/test_cli.py`, a decision and an
   unconsumed release fragment. All green; all stranded in a stash nobody would
@@ -359,7 +359,7 @@ tracked, so a worker needing extracted sections runs the pipeline first.
 
 **137. `format: true` is measured, not judged.**
 - 96 built `format_version` so a comparison across a change of shape could warn.
-  Task 19 found it stuck at **0 on both the 1.20 and 1.20a captures**, though one
+  Task A19 found it stuck at **0 on both the 1.20 and 1.20a captures**, though one
   holds 68 repositories and the other 150 — so `format_warning()` had never fired
   on the pair that most needs it. **The mechanism was right and nothing was
   feeding it.**
@@ -506,6 +506,22 @@ forever… no point running the full suite 10s of times."*
 
 ---
 
+**The dispatch template's compaction, 2026-08-26.** 1,470 -> 931 tokens per prompt. The prompt is pasted into every worker, so its size
+is a per-spawn cost, which is exactly what decision 94 is about.
+
+What was cut, and why it was safe:
+
+| Cut | Because |
+| --- | --- |
+| Six coding-standard bullets in step 4 | Verbatim duplication. *Fail loudly and fast*, *never emit a plausible-looking value*, *reads as one voice*, *comments explain why this and not the obvious alternative*, *no new dependencies without asking* are all in `standards/coding_style.md`, which is line 1 of every reading list. |
+| Three war stories told in full | Replaced by the decision number that holds them -- 89, 96, and "number 46 was claimed twice". The worker reads those files. |
+| Step 1's paragraph on why the list is short | Two lines. |
+
+**What was deliberately kept.** *"Measure before you believe anything. Plausible
+assumptions about this game's data have been wrong repeatedly, and confidently."*
+That one is not duplication -- it is the sentence that changes what a worker
+does first, and it has paid for itself more than once.
+
 ## The test suite
 
 **A session-scoped fixture parses the real bundle once.** Five tests reparsed the
@@ -604,7 +620,7 @@ a patch note.
 
 ## Consolidating repositories -- decisions awaiting numbers
 
-Task 68. **Unnumbered because another task branch was open when these were
+Task A68. **Unnumbered because another task branch was open when these were
 written**, and two workers numbering at once is how the collision this directory
 avoids gets back in.
 
@@ -901,7 +917,7 @@ its `bonus` and `description` are 800 lines that live nowhere else, and
 - **Sharing keys is not sharing content**, which is why the 11 whole-key subsets
   are *not* excluded: `SlabItemSortRepo`'s keys are all item names and its
   `order` field is on no other row, and the reference published that page.
-- `ActiveTalentRepo` stays, on the rule Task 68 kept it by: `TalentRepo` carries
+- `ActiveTalentRepo` stays, on the rule Task A68 kept it by: `TalentRepo` carries
   92 of its 93.
 - **A name in the file that no repository has is refused**, because a repository
   renamed in the tree and not in the file starts publishing again in silence.
@@ -960,7 +976,7 @@ meant to be one.
 ## The largest class is counted, and most of it cannot be attributed
 
 `wiki-diff` named four mechanical reasons a reference line differs and refused
-to classify the rest; Task 66 called those "the game moved" **by reading a
+to classify the rest; Task A66 called those "the game moved" **by reading a
 sample**. `wiki.settle` asks the archive instead: a value that differs between
 two builds we hold was moved by the game, and one that is the same in all of
 them has no evidence either way.
@@ -1532,7 +1548,7 @@ silently.
 
 ## A curve and its two arguments are one field, wherever the game writes them
 
-Task 79 did this for `Bubble`; task 83 did the other six. **326 rows across six
+Task A79 did this for `Bubble`; task A83 did the other six. **326 rows across six
 repositories** whose function `formula.is_known` reads: `SpecificItemRepo` 128,
 `ArcadeBonusRepo` 72, `PostOfficeUpgradesRepo` 72, `ChapterRepo` 20,
 `GuildBonusRepo` 18, `DungeonPassiveRepo` 16. Every count is the same before and
@@ -1571,7 +1587,7 @@ model, said in one line* and the two answer different questions. `formula`'s
 
 ## `Meta.leaf` is not declared on `Scaling`, because the key does nothing
 
-Task 83 was asked to settle whether a changed curve should print as one line
+Task A83 was asked to settle whether a changed curve should print as one line
 rather than three. It already does, and not because of this key: `SAID` in
 `core/diff/subjects.py` gives `Scaling` a sentence, so the line reads
 `approaches 60, half of it at level 100 (decay)`.
@@ -1822,7 +1838,7 @@ means anything: in a table of one row every column is constant.
 
 ## A test names its build once, in one place, however many things it reads
 
-Task 77's rule -- *"tests are fine if they pin a specific version, but any
+Task A77's rule -- *"tests are fine if they pin a specific version, but any
 version is a no; these tests should skip if that version isn't on disk"* --
 swept 170 tests that named no build. It did not reach a test that names a build
 in **one of its two halves**, which is the harder shape to find and the worse
@@ -1981,7 +1997,7 @@ is the exception.
 ## Derivation is a pure function, and nothing in the project said so
 
 **Re-deriving one bundle twice gives the same four artefacts, and there is now a
-standing test that says it.** Task 88 made every surface re-derive on demand and
+standing test that says it.** Task A88 made every surface re-derive on demand and
 all of it rested on this; nothing stated it, so the same class of defect was
 found twice in two different passes -- once in the GIFs, traced to an unseeded
 `randrange`, and once in rule rendering -- and treated both times as belonging to
@@ -2093,7 +2109,7 @@ the visible text says nothing happened.
 
 Measured over every pair: **50 of 1,548 changed numeric lines**, and every one is
 a price or a level -- 32 sell prices, 17 recipe sell prices, one `Max level`.
-All three are written plainly for that reason, which is the answer task 108
+All three are written plainly for that reason, which is the answer task A108
 reached for the arcade shop from the other direction: right for a bonus you read
 past, wrong for a price you save up for.
 
@@ -2104,7 +2120,7 @@ together carries any meaning -- the strings it returns are not the wiki's text.
 
 ## A negative exponent is the one thing a number template refuses outright
 
-Re-measured after task 108 rewrote `Module:NumberFormater` from the game's own
+Re-measured after task A108 rewrote `Module:NumberFormater` from the game's own
 display code, `{{Numdisplay}}` no longer destroys small numbers: `0.001` renders
 `0.001` and `0.000000002` renders `2 E-9`. What it will not take is scientific
 notation with a negative exponent, or a negative mantissa with any exponent --

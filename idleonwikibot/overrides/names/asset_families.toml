@@ -158,7 +158,7 @@ key = "Z{index}"
 evidence = "code"
 
 
-# The other half of the same thing, added by Task 18. The game builds the card
+# The other half of the same thing, added by Task A18. The game builds the card
 # face the same way -- `addImgInst("Cards" + GenINFO[36][n][1] + ".png")`, where
 # column 1 is again the card id -- so `CardsA0.png` is the Green Mushroom card.
 # It went unnamed for a different reason than the rest: the item table *does*

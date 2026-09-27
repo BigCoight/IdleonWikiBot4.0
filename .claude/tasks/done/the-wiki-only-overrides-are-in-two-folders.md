@@ -1,6 +1,6 @@
 # The wiki-only override files are in two folders
 
-**Seen 2026-09-07 while doing task 113, and half caused by it.**
+**Seen 2026-09-07 while doing task A113, and half caused by it.**
 
 `overrides/` gained a sixth folder, `wiki/`, holding `number_templates.toml` --
 which template a published number goes through. The claim a file there makes is

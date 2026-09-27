@@ -136,7 +136,7 @@ def test_the_collision_model_is_the_template_s_own_arithmetic() -> None:
 
 
 def test_a_price_is_not_abbreviated() -> None:
-    # Task 108 reached this from the arcade shop: right for a bonus you read
+    # Task A108 reached this from the arcade shop: right for a bonus you read
     # past, wrong for a price you save up for. The changelog reaches it from the
     # collision above, and the two answers have to agree or one page abbreviates
     # a price the other writes out.

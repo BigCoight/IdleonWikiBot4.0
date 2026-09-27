@@ -1,6 +1,6 @@
 # A rule that is not the same twice
 
-Found while measuring task 102's `renderer` flag, which is what the measurement
+Found while measuring task A102's `renderer` flag, which is what the measurement
 is for. **`DungAction` renders differently on two runs of identical code.**
 
 Measured 2026-09-06 on 1.21, `logic --version 1.21 --all`:
@@ -41,7 +41,7 @@ same length and save the same number of characters, so they tie exactly.
 `_rules.json` is what `archive capture` files verbatim and what the logic diff
 compares, so **a rule that differs from itself reports as the game changing
 it**. It is one rule of 1,499 rather than 590 files of 590, which is why this is
-a task and not an emergency -- but it is the same defect as task 53 in a second
+a task and not an emergency -- but it is the same defect as task A53 in a second
 place, and the changelog's whole design rests on telling "the game changed" from
 "the build differs".
 

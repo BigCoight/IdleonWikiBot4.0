@@ -16,23 +16,23 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-31 after Task 52: **165 repositories**, **41,919 rows**, **2,375 tests** all passing in **35 seconds**, `ruff` clean and `mypy --strict` clean over **683 source files**. Rows are counted the way `archive/<hash>/data.json` counts them -- the keyed export -- but off a fresh `export --version 1.20c`, because 1.20c's capture predates Task 47's 15 repositories and holds the earlier 150 and 41,354. The test count grows by one per capture because `test_export.py` parametrises over archived labels.
+**Build state: working and clean.** Re-measured 2026-08-31 after Task A52: **165 repositories**, **41,919 rows**, **2,375 tests** all passing in **35 seconds**, `ruff` clean and `mypy --strict` clean over **683 source files**. Rows are counted the way `archive/<hash>/data.json` counts them -- the keyed export -- but off a fresh `export --version 1.20c`, because 1.20c's capture predates Task A47's 15 repositories and holds the earlier 150 and 41,354. The test count grows by one per capture because `test_export.py` parametrises over archived labels.
 
 **Running the tests.** Bare `pytest` is everything, across every core, and it is the merge gate. While iterating: `pytest tests/test_<what you touched>.py -n0` for one file, or `pytest -m "not archive and not slow"` for 2,350 of the 2,375 in ~15 seconds. Nothing is deselected by default.
 
-**53 captures**, 1.00 to **1.22**, every one with its bundle and its pak. The archive was destroyed on 2026-08-28 and Task 32 recovered more than was lost by asking Steam for old manifests. It is tracked in git (decision 140) -- **372 files** -- with the paks in LFS. Every capture's manifest now records the directory it was extracted into under `extracted_as` rather than a field called `version` that held a hash 46 times out of 51 as it then stood (decision 218), and **53 of 53 resolve to a label through `versions.toml`**.
+**53 captures**, 1.00 to **1.22**, every one with its bundle and its pak. The archive was destroyed on 2026-08-28 and Task A32 recovered more than was lost by asking Steam for old manifests. It is tracked in git (decision 140) -- **372 files** -- with the paks in LFS. Every capture's manifest now records the directory it was extracted into under `extracted_as` rather than a field called `version` that held a hash 46 times out of 51 as it then stood (decision 218), and **53 of 53 resolve to a label through `versions.toml`**.
 
-Counters, re-measured on 1.20c: porting **130 of 159 (82%)**; **tables the game ships that nothing reads 136 of 310**, from 149; asset families **36 of 305**, with **4 answered outright** and awaiting confirmation; save-slot atlas **227 entries across 22 of the reference's 23 literal-index keys**, from 143 across 5; the page-against-bundle value check **973 of 1,070 rules, 0 disagreements** (Task 37 took it from 865).
+Counters, re-measured on 1.20c: porting **130 of 159 (82%)**; **tables the game ships that nothing reads 136 of 310**, from 149; asset families **36 of 305**, with **4 answered outright** and awaiting confirmation; save-slot atlas **227 entries across 22 of the reference's 23 literal-index keys**, from 143 across 5; the page-against-bundle value check **973 of 1,070 rules, 0 disagreements** (Task A37 took it from 865).
 
-**Everything the game does not name now carries a verdict** (Task 50; re-measured after Task 52 on 1.20c): **4,103 rows** across save slots, section indexes, slot spans, rule inputs, asset families, dispatch functions and unread tables — **179 confirmed, 2,004 proposed, 0 rejected, 1,920 reached by no route at all**, and the last of those is the ceiling rather than a silence. Confidence is derived from which independent routes agree: **0.9 x 132, 0.7 x 175, 0.4 x 14, 0.2 x 1,675**. `python -m idleonwikibot naming --report`.
+**Everything the game does not name now carries a verdict** (Task A50; re-measured after Task A52 on 1.20c): **4,103 rows** across save slots, section indexes, slot spans, rule inputs, asset families, dispatch functions and unread tables — **179 confirmed, 2,004 proposed, 0 rejected, 1,920 reached by no route at all**, and the last of those is the ceiling rather than a silence. Confidence is derived from which independent routes agree: **0.9 x 132, 0.7 x 175, 0.4 x 14, 0.2 x 1,675**. `python -m idleonwikibot naming --report`.
 
-On 1.20c: **314 sections**, **18,390 assets** (5,258 named), **1,069 rules** across 57 logic functions, **32 export problems** (the same 32 as 1.20b, list-identical, and the same 32 after Task 47's 15 new repositories), **`_customBlock_` 57 of 237 covered**, images **17,517 catalogued / 14,988 written** into 8 top-level folders, sprites **216 of 219 sheets cut, 590 GIFs, 3 unresolved** -- the three unresolved are *not* new, 1.20b measures the same.
+On 1.20c: **314 sections**, **18,390 assets** (5,258 named), **1,069 rules** across 57 logic functions, **32 export problems** (the same 32 as 1.20b, list-identical, and the same 32 after Task A47's 15 new repositories), **`_customBlock_` 57 of 237 covered**, images **17,517 catalogued / 14,988 written** into 8 top-level folders, sprites **216 of 219 sheets cut, 590 GIFs, 3 unresolved** -- the three unresolved are *not* new, 1.20b measures the same.
 
-**The game's own code now runs offline** (Task 38). `harness/` evaluates `N.js` in Node over a real save -- **237 rule functions**, against the 57 the deciphered corpus covers -- and reproduces **130 of 353** answers recorded from a live client exactly. Task 39 then put our deciphered rules against those functions: **1,527 agree and 14 differ**, across 337 rules, which is the first real test the corpus has ever had.
+**The game's own code now runs offline** (Task A38). `harness/` evaluates `N.js` in Node over a real save -- **237 rule functions**, against the 57 the deciphered corpus covers -- and reproduces **130 of 353** answers recorded from a live client exactly. Task A39 then put our deciphered rules against those functions: **1,527 agree and 14 differ**, across 337 rules, which is the first real test the corpus has ever had.
 
-**Four real cloud saves are committed** under `outside_data/`, months apart, with 431 of the game's own recorded answers beside them. Task 35 turned on them and is done.
+**Four real cloud saves are committed** under `outside_data/`, months apart, with 431 of the game's own recorded answers beside them. Task A35 turned on them and is done.
 
-**The archive was destroyed and is now larger than it ever was.** A junction into it was followed by `git worktree remove --force`; seven captures went. Task 32 then recovered **49 builds from Steam**, every one with its bundle *and* its pak — 2.8 GB on disk, tracked in git (decision 140). 1.19, which could never have come back any other way, is among them.
+**The archive was destroyed and is now larger than it ever was.** A junction into it was followed by `git worktree remove --force`; seven captures went. Task A32 then recovered **49 builds from Steam**, every one with its bundle *and* its pak — 2.8 GB on disk, tracked in git (decision 140). 1.19, which could never have come back any other way, is among them.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
@@ -52,7 +52,7 @@ which subset it meant would be inventing a number.
 worked, but three of their four inputs were gitignored, and Steam overwrites the
 game bundle in place. Old builds cannot be re-fetched, so every patch that landed
 before the archive existed permanently destroyed the ability to compare against
-it. Task 01 went first, ahead of the refactor, and is **done**: `python -m idleonwikibot
+it. Task A01 went first, ahead of the refactor, and is **done**: `python -m idleonwikibot
 update --label <n>` now reads the installed build, runs the pipeline, files the
 capture, and prints what changed since the last one.
 
@@ -61,17 +61,17 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 
 ## Active task board
 
-| # | Task | Prompt | Model | Effort | Blocked | Files |
-| --- | --- | --- | --- | --- | --- | --- |
-| 09 | [The coverage loops](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | ⏸️ **blocked on the developer** — 130/159 ported; **24 of the 29 outstanding read a ragged index nobody has named**, and the logic cannot name them. Its unblocked halves moved to 47 | `repos/`, `models/`, `overrides/` |
-| 63 | [Where an actor stands](tasks/done/63-where-an-actor-stands.md) | [dispatch](prompts/done/63-where-an-actor-stands.md) | **Opus** | M | ✅ **done — the rule holds on the four towns it had never seen, and the per-layer offset does not exist.** Of 34 actors a template search finds across the seven screenshots, **31 land within 2 pixels and 24 within 1**, with the camera measured off the painted ground and **nothing else fitted at all**; scored the old way, one constant per shot removed, the shipped rule is **2.4 px mean against 7.3** for the next candidate and 27.5 for the bare corner. **The three that miss are the two things a picture must not follow** — `GrasslandaTown`'s anvil is one of two animations its `init` offers so the screenshot shows the other, and `wLavaaTown`'s three volcanoes are stopped on a frame by a handler that is not `init`, whose plume is the same shape 25 px higher and matches at a score of **0.0**. **The per-layer residual was never between layers**: `Scenery`, `Scenery2` and `Scenery3` are actor *types*, 122 of the 125 actors are on layer 4 and the other 3 are NPCs on layer 5, so the old `(19,-19)` against `(29.5,29.5)` was two types on one layer — and under the shipped rule the absolute residual is a pixel, leaving nothing for a 19-to-29 px term to explain. **The call table is re-taken and is larger than the brief's**: 1,496 calls on a literal `getActor(n)` across 161 behaviours, spread over **25 calls rather than 10**; twelve are read and the other thirteen say nothing a still picture can show. **The 10 hue filters are drawn** and named on the page; **`setZIndex` gives a number nowhere in the game** — nine are `<actor>.getZIndex()+1`, three naming an actor of the same map, which are honoured as an order, and five naming the player, who is not on the map, which are written down; **one actor missing from its map is back**, from an `init` that hides it and shows it again unconditionally, moving the actors a map takes out from 55 to **54**. **The changelog gains a fifth comparison, the maps** — each changed map named with what moved and drawn twice with a difference pane, reading the merged export rather than an artefact of its own because a capture keeps that and not the sections; a patch that changed no map prints `No map changed between these two builds.`, and 1.20d → 1.21 is **1 of 161**, `uAquaaTown` gaining `NPCs 18`, 7,050 pixels. `format: true` measured (`actors.tintedFromCode` and `actors.besideFromCode` gained, nothing lost); `renderer: false` measured (the deciphering path imports 35 modules and none is one this task changed). **And the sky never tiles**: `StaticBG` slides its picture by 240 across a map and 135 down it, which is exactly the slack of a 1200x675 picture over the 960x540 view, so it covers every camera and repeats at none — repeating it put the picture's first column where the game puts its **147th** at x 1200 on `uAquaaTown`. The horizontal term is measured to a tenth of a pixel on the three towns whose search fits; the vertical is **9 px out on both tall maps and is written down rather than fudged**. A still of a whole map now says which camera it is drawn for. Only `StaticBG` parallaxes: all 530 layers across 161 maps are scrollFactor 1.0. Tests **3,487 → 3,519**; the two `test_residue` failures are pre-existing on `main` at `38d5bbb` | `core/extract/scene_code.py`, `core/tools/scenes/map_picture.py`, `core/tools/scenes/map_diff.py`, `core/store/report.py`, `core/cli/changelog.py`, `core/extract/mbs_pass.py`, `models/misc/map_layout.py`, `repos/misc/map_layout_repo.py`, `overrides/tables/written_questions.toml` |
-| 81 | [A test that survives its own project](tasks/done/81-a-test-that-survives-its-own-project.md) | [dispatch](prompts/done/81-a-test-that-survives-its-own-project.md) | **Opus** | M | — **READY, and it unblocks `main`.** `test_export_differences` has gone red four times and never because the export was wrong — each time because this project renamed its own fields. **Naming an unnamed column costs two red complaints** (`gone x5` and `changed x5 no longer differs`), and naming unnamed columns is decision 22, the main activity. 185 hand-written entries, 52 of them cross-references; 6 of the 9 commits that touched the file are Task 68 alone. Also: `GemShopRepo` is 109 rows against the fork's 125, so `section` reads as 125 disagreements when it is **one misalignment**. **The guard must not get weaker** — a field that keeps its name and changes meaning must still go red | `tests/test_export_differences.py`, `core/tools/port/ts_values.py`, `overrides/names/export_differences.toml` |
-| 116 | [Strip narrative from comments and docstrings, and clean up](tasks/done/116-strip-narrative-from-comments-and-clean-up-the-codebase.md) | — | **Opus** | L | ✅ **done — the history is out and the rules are still in, across 110 files.** First person **155 → 2**, past-tense discovery **45 → 16**, `decision N` **13 → 0**, `Task N` **3 → 0**, on the brief's own words. **The prose did not shrink and was not meant to** — 32,790 lines of docstring and comment against 32,766, because the standard says *formal is the target, not short* and a reason rewritten in the present tense is the same length as the story it replaces. **Every decision number is replaced by the rule it stood for**: *"decision 76's exact failure"* now reads *"the shipped namesake naming the player's slots"*, which is what a reader meeting the line needs and does not send them to a second file. The heaviest eight went first and carry **3,999 of the 32,790** prose lines. **Ten members nothing reads at all are removed**, each named with what it was for — `ANONYMOUS`, `PLATFORM_IMAGE`, `BACKGROUND_IMAGE`, `CLICK_CURVES`, `ENGINE`, `NO_PREREQUISITE`, `confirmed_save_indexes`, `is_term`, `render_index`, `unextractable_of`; **not** the two the question tool carries, which are 118's. **Three facts that lived only in a docstring moved first**, two of them to `context/decisions/port.md`. **No behaviour changed, and the proof is stronger than a comparison**: stripped of docstrings, **101 of the 110 files parse to the identical syntax tree**, and the nine that differ are the removals. Exporting 1.21 either side is **803 files and `diff -r` reports nothing**; the corpus is 1,678 rules and 906,771 characters. **`tests/` is untouched by this task.** **61 files are over the 400-line cap**, reported and not fixed. The three red tests are the two `test_residue` ones 118 owns and `test_wiki_titles`, which is an untracked file in this checkout | `idleonwikibot/` |
-| 117 | [Decide whether the 683 side-effect functions are rendered](tasks/done/117-decide-whether-side-effect-functions-are-rendered.md) | — | **Opus** | M | ✅ **done — they stay out, and the boundary is now a decision rather than an accident of what `scan` finds** (257). 697 functions return no value and **14 are already rendered because they hold a string chain**, which is a separate test. Three things the brief did not say, each measured: **the name is not the unit** — 631 handler names are **1,391 definitions**, `_event_Updating` written 37 times with 36 different bodies, and matching each against its prototype's `__name__` names all 1,391 across 212 classes with no collisions, making the honest volume **1,443 documents and 9,147,826 characters, 7.0× the 1,298,372 the corpus is cut from**; **115's argument is not here** — 49 functions from 908 sites, reached by 356 rules, became **17 of the 683 from 39 sites**, reached by 24 of 1,678; and **the output is not fit to publish** — all 683 render in 189s without a failure but **498 carry the compiler's temporaries raw** and **271 lines across 40 are malformed**, `if null == g = 59:`. The constraint that blocks and handlers go together **holds**: `_event_KILL` is 211 lines of drop logic that also calls `MonsterKill`. Reopening it needs a renderer that renders a statement | `core/logic/dispatch.py`, `tests/test_logic.py` |
-| 118 | [Place the 28 leaked namespaces, restate the residue table, remove two dead members, explain the nine pixels](tasks/done/118-place-the-28-leaked-namespaces-restate-the-residue-table-remove-dead-members-explain-the-nine-pixels.md) | — | **Opus** | M | ✅ **done, four parts, and `main` is green.** **Part 1**: all 28 read and placed. The 22 task 114 placed are unchanged; the **6 new ones are every one a whole-function rule task 115 added**, and each receiver is the function's own parameter -- `IsPointInPolygon(e, t)` splits both strings it was handed -- or a local the body assigns. So the bound is **two numbers, 22 branch and 6 whole**, because they move for different reasons: one when a dispatching function gains arms, the other when the corpus takes in another function, and a single number reports the second as this category leaking. **The verification hole is shut**: the skip no longer lies -- a checkout with the game and no sections said "game bundle not available", untrue in both halves -- and a run that skipped them prints `THE REAL CORPUS WAS NOT CHECKED` with the count. A fragment now states where the suite ran. **Part 2**: the residue table is re-taken -- **297 of 1,678 against the 215 of 1,070** it claimed -- split branch against whole function, dated, and it names the one command that re-takes it. `engine-cast` had said **136** for a category closed since. **Part 3**: `_section_block` and `question_finders.ROOT` removed, both documents byte-identical across it. **Part 4**: **the nine was the window's title bar, not the game.** Re-measured on all seven towns; four have their sky in view and **all four are 0 pixels out**, across three `_YinitialBG` values and three cameras. A screenshot's row 0 is 32 above the engine's `getScreenY()`, which cancels wherever an actor is drawn at `y - camera` and survives here as `32 * 135 / (height - 540)` = **8.9 pixels on a map 1024 tall**. The measured cameras are the old ones plus exactly 32, and `uAquaaTown`'s 484 is the clamp `1024 - 540`, which 452 is not. Nothing was added to cancel anything. Tests 3,471 -> 3,472 | `tests/test_residue.py`, `tests/conftest.py`, `core/tools/reports/question_finders.py`, `core/tools/reports/question_renderers.py`, `core/tools/scenes/map_picture.py`, `context/state/logic.md`, `context/decisions/identification.md` |
-| 119 | [Re-derive the saved 1.21 corpus, and split the files over the cap](tasks/119-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | — | **Opus** | M | — **READY.** `1.21/logic/_rules.json` holds **1,499 rules**; deciphering the same build today gives **1,678** — 112's chained dispatch and 115's hundred whole functions are both absent, and its `engine-namespace` residue reads 5 against the corpus's 28. **Anything reading a saved corpus is reading an extractor that no longer exists.** Plus **61 of 713 files are over the 400-line cap**, six past 1,300 and accounting for 9,099 lines — take the six, then judge the rest | `core/logic/`, `idleonwikibot/` |
-| 120 | [Fix the checks the item-templates branch shipped red](tasks/120-fix-the-checks-the-item-templates-branch-shipped-red.md) | — | **Sonnet** | S | — **READY, and `main` is red on it.** The wiki branch merged with `pytest` green at **3,547** and both `ruff` and `mypy` failing — **67 and 77** after the second merge. **65 of 67 `ruff` errors are in `scratch/`**, which the branch commits — 151 files the maintainer must decide to lint, exclude or not commit. **One is a real defect**: `item_page.py:139` binds a `Match` to a name already typed as a tuple and calls `.start()` on it, which works only because the branches never overlap. **A second collapsed distinction** rides in with the batch reader: `read_many` returns *absent* for a title the wiki refuses and *None* for a page that does not exist, and `got.get(title)` makes both None, so a malformed title is reported as `not on the wiki` — the wrong reason, though nothing is created either way | `core/wiki/item_page.py`, `scratch/` |
-| 121 | [Port Jelly Operation, and clear the two problems 1.22 added](tasks/121-port-jelly-operation-and-clear-the-two-problems-1-22-added.md) | — | **Opus** | L | — **READY.** Build 25394689 ships a cell-battler saved under `save.Research`. **`JellyOperation` arrived deciphered — 40 rules, taken whole with no help — and nothing reads `JellyUPG`'s 40 rows.** The columns are settled by the rules rather than guessed, and `Research` went 44 → 52 with every new index Jelly's; `Research[44]` is proved as the slot→upgrade map. Also the two problems the patch added, **56 → 58 on identical code**, both stale declarations: `readouts.toml` says the grid bonus's running total is on 19 `ResGridSquares` rows and 21 carry it, and the gem shop's 6 added / 7 removed left `INSTA OPERATION` duplicated | `repos/world7/`, `overrides/names/`, `overrides/tables/readouts.toml` |
+**Numbering.** Live tasks are numbered from 1, and a number is never reused in its
+series. Every task before 2026-09-27 is **series A**: Task 116 is `A116`, its brief
+`tasks/done/A116-<slug>.md`, its fragment `changes/A116-<slug>.md`. A bare number
+is always the current series. When this series is retired it becomes B.
+
+| # | Task | Prompt | Model | Effort | Size | Status | Files |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [Port Jelly Operation, and clear the two problems 1.22 added](tasks/01-port-jelly-operation-and-clear-the-two-problems-1-22-added.md) | [dispatch](prompts/01-port-jelly-operation-and-clear-the-two-problems-1-22-added.md) | **Opus** | **high** | L | — **READY.** Build 25394689 ships a cell-battler saved under `save.Research`. **`JellyOperation` arrived deciphered — 40 rules, taken whole with no help — and nothing reads `JellyUPG`'s 40 rows.** The columns are settled by the rules rather than guessed, and `Research` went 44 → 52 with every new index Jelly's; `Research[44]` is proved as the slot→upgrade map. Also the two problems the patch added, **56 → 58 on identical code**, both stale declarations: `readouts.toml` says the grid bonus's running total is on 19 `ResGridSquares` rows and 21 carry it, and the gem shop's 6 added / 7 removed left `INSTA OPERATION` duplicated | `repos/world7/`, `overrides/names/`, `overrides/tables/readouts.toml` |
+| 2 | [Re-derive the saved corpora, split the files over the cap, and render an assignment used as an expression](tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | [dispatch](prompts/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) | **Opus** | **medium** + `ultrathink` | L | — **READY.** `1.21/logic/_rules.json` holds **1,499 rules**; deciphering the same build today gives **1,678** — 112's chained dispatch and 115's hundred whole functions are both absent, and its `engine-namespace` residue reads 5 against the corpus's 28. **Anything reading a saved corpus is reading an extractor that no longer exists.** Plus **61 of 713 files are over the 400-line cap**, six past 1,300 and accounting for 9,099 lines — take the six, then judge the rest. **Plus the renderer dropping the parentheses round an assignment used as an expression** — `if null == r = temp = e = 0:`, 6 lines in one rule and 271 across 40 side-effect functions | `core/logic/`, `idleonwikibot/` |
+| 3 | [Fix the checks the item-templates branch shipped red](tasks/03-fix-the-checks-the-item-templates-branch-shipped-red.md) | [dispatch](prompts/03-fix-the-checks-the-item-templates-branch-shipped-red.md) | **Opus** | **low** | S | — **Waiting on the maintainer**: the `scratch/` call, and the items on the wiki first. The wiki branch merged with `pytest` green at **3,547** and both `ruff` and `mypy` failing — **67 and 77** after the second merge. **65 of 67 `ruff` errors are in `scratch/`**, which the branch commits — 151 files the maintainer must decide to lint, exclude or not commit. **One is a real defect**: `item_page.py:139` binds a `Match` to a name already typed as a tuple and calls `.start()` on it, which works only because the branches never overlap. **A second collapsed distinction** rides in with the batch reader: `read_many` returns *absent* for a title the wiki refuses and *None* for a page that does not exist, and `got.get(title)` makes both None, so a malformed title is reported as `not on the wiki` — the wrong reason, though nothing is created either way | `core/wiki/item_page.py`, `scratch/` |
+| 4 | [The coverage loops](tasks/04-port-gap.md) | [dispatch](prompts/04-port-gap.md) | **Opus** | **high** | L | ⏸️ **blocked on the developer** — 130/159 ported; **24 of the 29 outstanding read a ragged index nobody has named**, and the logic cannot name them. Its unblocked halves moved to A47 | `repos/`, `models/`, `overrides/` |
 
 
 Effort: S under an hour, M a session, L more than one session.
@@ -81,7 +81,7 @@ redone if attempted first. 04 is independent and can run in parallel. 05 produce
 the renderer 07 serves. 07 is the app the maintainer asked for on 2026-08-24, and
 is now done.
 
-### Task 07 is done
+### Task A07 is done
 
 Built `app/` (a stdlib `http.server` app: `build_status.py`, `crossref.py`,
 `views.py`, `server.py`) and `core/app/templates/` (jinja2), wired in as
@@ -100,10 +100,10 @@ anticipated, both approved the same day: `logic.rules.RuleRecord` replaces
 because Uses/Reads/Inputs were never actually persisted (only ever rendered to
 markdown prose); and `jinja2`, declared in `requirements.txt` but imported
 nowhere until now, is used as originally planned rather than swapped for
-something else. Full reasoning for all four in `tasks/done/07-local-app.md`'s
+something else. Full reasoning for all four in `tasks/done/A07-local-app.md`'s
 "Open questions" section.
 
-**Not yet numbered.** Another worker (Task 09, porting) was live in the tree at
+**Not yet numbered.** Another worker (Task 4, porting) was live in the tree at
 the same time these were decided; `decisions_log.md`'s own instruction for that
 case is to report rather than claim a number, so they are not yet in
 `decisions/app.md`.
@@ -113,20 +113,20 @@ archived `rules.json` still predates `RuleRecord` (it was captured before this
 task ran), so the rule browser currently shows "This capture predates
 Uses/Reads/Inputs" for it -- handled gracefully, not a bug, but re-running
 `logic --markdown` and re-capturing 1.19 would show the new fields. Folds into
-the existing "re-capture 1.19" item below, which was already waiting on Task 09
+the existing "re-capture 1.19" item below, which was already waiting on Task 4
 landing its first porting batch.
 
 **Ordering hazard, resolved.** 03 and 06 both touched `logic/diff.py`; 06
 landed first (decision 49) and taught it to normalise both sides so its
 reformat cannot masquerade as a game change (decision 40), then 03 moved the
 *finished* module -- canonicaliser and all -- into `diff/logic.py` and
-`diff/canonical.py`. The `_residue.json` sidecar Task 07's rule browser reads
+`diff/canonical.py`. The `_residue.json` sidecar Task A07's rule browser reads
 is untouched by either.
 
 **07 is not blocked on 06, but is much less useful before it.** The rule
 browser's residue filter has nothing to filter on until 06 lands (06 is done).
 
-### Task 01 is done
+### Task A01 is done
 
 The three things the 2026-08-24 review found outstanding have been closed, and
 the review was right about all three.
@@ -165,7 +165,7 @@ makes it a separate task rather than a clause in this one.
 
 ### The port gap is measured now: 82% ported, and the rest is blocked
 
-**Task 09's porting is finished, in the only sense it can be**: every
+**Task 4's porting is finished, in the only sense it can be**: every
 repository that can be ported from the fork is ported, and the 29 that remain
 each wait on something nobody has answered. 130 of 159 -- 82% -- from 75 (47%)
 when the task started.
@@ -258,7 +258,7 @@ says so on the row.
 Audited every task against its actual state rather than its board row. What the
 runners left behind:
 
-**Done, and the board now says so.** Tasks 01 and 06 both still carried
+**Done, and the board now says so.** Tasks A01 and A06 both still carried
 "Status: unblocked" in their briefs. Fixed, with what each left behind.
 
 **Blockers that had already cleared.** 02, 03 and 05 were still marked "after 01";
@@ -274,14 +274,14 @@ deserve a board row, but it is not only style: `core/tools/port/port.py` matched
 module stems and those doubled-up files made it report three ported repositories
 as outstanding.
 
-**One stale number killed.** Task 07's brief still described "4,683 rows". The
+**One stale number killed.** Task A07's brief still described "4,683 rows". The
 executive summary already recorded that figure as irreconcilable with anything the
 export prints and dropped it; the brief had not caught up.
 
 **Nothing left in the code.** No `TODO`, `FIXME`, `XXX` or `HACK` anywhere in the
 tree. Tests, ruff and mypy all clean.
 
-**The one thing a worker cannot fix.** Tasks 06, 09 and 10 are **entirely
+**The one thing a worker cannot fix.** Tasks A06, 4 and A10 are **entirely
 uncommitted** — 49 changed or new files in the working tree, against three commits
 in `git log`. `archive/` is gitignored and has no second copy, so the working tree
 is currently the only copy of three tasks' work. See the questions below.
@@ -291,8 +291,8 @@ is currently the only copy of three tasks' work. See the questions below.
 Work out overlap from the **import graph**, not the Files column. Two tasks that
 name different files still collide if one is rewriting an API the other builds on.
 
-**Task 06 landed on 2026-08-25**, so the restriction below has lifted; it is
-kept because **Task 11** inherits it almost exactly. While a `logic/` task is in
+**Task A06 landed on 2026-08-25**, so the restriction below has lifted; it is
+kept because **Task A11** inherits it almost exactly. While a `logic/` task is in
 flight it owns all of `logic/` — `diff.py`, `rewrite.py`,
 `report.py`, the new `simplify.py` and `residue.py`, and `tests/test_logic.py`. The
 consumers that matter:
@@ -305,7 +305,7 @@ logic/markdown.py-> logic.rules.rules_of, .write_rules
 tools/*.py       -> logic.dispatch.branches_of
 ```
 
-**Rewritten after Task 03.** All four comparisons now live in `diff/`, and the
+**Rewritten after Task A03.** All four comparisons now live in `diff/`, and the
 `_rules.json` reader and writer moved to `logic/rules.py` rather than to
 `store/` -- measured, `store/` only ever wanted the filename and the comparison,
 while `logic/markdown.py` writes the file as part of the pipeline's own output.
@@ -323,10 +323,10 @@ while `logic/markdown.py` writes the file as part of the pipeline's own output.
 Among 04, 09 and 10 themselves: 09 and 10 touch different files inside `tools/`
 and `docs/`, which is fine.
 
-**The 04/10 seam hit exactly as predicted, and was caught in time.** Task 10
+**The 04/10 seam hit exactly as predicted, and was caught in time.** Task A10
 committed a fourth pass (`_extract_scenes`, using its new `extract/scenes.py` and
-`extract/pak.py`'s `scene_table()`) to `extract/runner.py` on `main` while Task 04
-was already mid-flight, working from a read of the pre-Task-10 file. Task 04's
+`extract/pak.py`'s `scene_table()`) to `extract/runner.py` on `main` while Task A04
+was already mid-flight, working from a read of the pre-Task-10 file. Task A04's
 worker caught the drift via `git status`/`git log` before writing anything to
 disk that would have overwritten it, and redid the split against the
 post-Task-10 file: four passes now, `extract/scene_pass.py` alongside
@@ -337,7 +337,7 @@ the pre-split code in a scratch worktree. The near-miss is worth naming for
 whoever runs the next parallel pair: the warning in this file said the seam was
 coming and it still needed a live `git status` to actually catch it.
 
-**Tasks 11 and 12.** 11 owns `logic/simplify.py`, `logic/rewrite.py` and
+**Tasks A11 and A12.** 11 owns `logic/simplify.py`, `logic/rewrite.py` and
 `logic/residue.py`, so it conflicts with anything else in `logic/` -- which
 `diff/canonical.py`'s `normalise`/`unbracketed` now sit outside of, since 03
 moved them out of `logic/diff.py`. 11's output change still has to keep
@@ -345,11 +345,11 @@ passing that canonicalisation, wherever it lives; the file just moved. 12 is
 disjoint *unless* its open question 1 is answered "rewrite the bodies", which
 would put it in `logic/` too. **Run 11 before 12.** Both are safe alongside 09.
 
-### Task 03's diff-package split
+### Task A03's diff-package split
 
-Done 2026-08-25, and it hit the same seam-detection story Task 04 did, in the
+Done 2026-08-25, and it hit the same seam-detection story Task A04 did, in the
 other direction: `logic/diff.py` had grown from the 374 lines the brief quoted
-to 600 by the time this task ran, because Task 06 (which had to land first,
+to 600 by the time this task ran, because Task A06 (which had to land first,
 decision 49) added a ~250-line notation canonicaliser. The brief's own
 `tokens.py` rationale -- self-contained, fiddly, reusable -- was extended to a
 second new module, `diff/canonical.py`, to keep every file in the package
@@ -358,7 +358,7 @@ new `logic/rules.py` rather than `diff/` or `store/`, the brief's two guesses:
 measured by grep, only `logic/markdown.py` calls the writer, and `store/`
 wants only a filename constant and the actual comparison. Full reasoning for
 all three findings, plus the render-signature question the brief explicitly
-asked the worker to decide, is in `decisions_log.md`, "Task 03 — the diff
+asked the worker to decide, is in `decisions_log.md`, "Task A03 — the diff
 package, worker's findings".
 
 **One thing this task found and did not fix.** `logic-diff 1.18 1.19` now
@@ -369,7 +369,7 @@ post-Task-06 rule format, 1.18's is not, so the 260 structurally-reformatted
 rules read as changed until both sides are re-run through the current
 pipeline. 1.18's bundle is not gone -- `idleon1.18.txt` is in the 3.0 fork's
 `codefiles/` -- so re-capturing it is possible; it just was not this task's
-job. Sharpens the existing "Re-capture 1.19 after Task 06" item below: it is
+job. Sharpens the existing "Re-capture 1.19 after Task A06" item below: it is
 now visibly wrong in a command output, not only in the archive's stored form.
 
 #### The hazard that has already bitten us
@@ -389,28 +389,28 @@ clearly marked heading rather than claiming a number.
   method per syntax node — long because the grammar is, cohesive, readable top to
   bottom. Splitting them spreads one subject across files for no gain.
 - ~~`core/tools/port/port.py`~~ — **no longer out of scope, and `survey` is no longer the
-  worst function in the tree.** Task 09 split it into `candidates` / `_spec` /
+  worst function in the tree.** Task 4 split it into `candidates` / `_spec` /
   `_only_section` / `_model_of` / `_mapping` / `_key`: **104 lines and 37 branches
-  became 52 and 7**, and decision 55 answers Task 08's first open question — it is
+  became 52 and 7**, and decision 55 answers Task A08's first open question — it is
   not throwaway. `tools` is now in mypy's `files` list, closing the gap decision 36
   left open (241 files, clean).
 
   Two long functions remain there and are **deliberately** left, both flat
   template-writers rather than logic: `emit` (81 lines, 16 branches, unchanged) and
-  `port_coverage.render` (76 lines, 7 branches). Task 08 may disagree; the
+  `port_coverage.render` (76 lines, 7 branches). Task A08 may disagree; the
   measurement is here so it does not have to re-take it.
 
 **The following are no longer out of scope.** the maintainer put them on the board on
 2026-08-25:
 
-- The unported repositories — **Task 09**, and there are far more than 39.
+- The unported repositories — **Task 4**, and there are far more than 39.
 - 325 unidentified asset families, 24 unknown ragged indices, ~~`scenes.mbs`~~
   (done, 318 files named) and the three suspected fork off-by-ones (deferred by
-  the maintainer, still open) — **Task 10**.
+  the maintainer, still open) — **Task A10**.
 
-## Found on patch day -- both fixed by Task 45
+## Found on patch day -- both fixed by Task A45
 
-Task 43 turned these up and left them, because a patch day that also changes the
+Task A43 turned these up and left them, because a patch day that also changes the
 code cannot say which of the two moved a number. Both are fixed on `main`.
 
 **Bare `logic` did not honour Rule 4.** `bundle_for` skipped its own resolver
@@ -467,7 +467,7 @@ fetches what it hits rather than reading what it might.
 | Quotes framing a request | The instruction itself, in one line |
 
 **The duplication this fixes is mine.** Decision 102's rejected-routes table was
-written into both the decision and Task 08's brief, in the same sitting. The
+written into both the decision and Task A08's brief, in the same sitting. The
 worker reads both. That is the same mistake as the dispatch prompt restating
 `standards/coding_style.md`, one layer up.
 
@@ -490,7 +490,7 @@ the architect enforces on merge:
 
 - **No number.** The file is `<slug>.md` and the architect numbers and renames
   it. Decision 95's hazard is the reason -- a live worker cannot know what is
-  free, and 46 was claimed twice. **Task 60 numbered its own 61 and got away with
+  free, and 46 was claimed twice. **Task A60 numbered its own 61 and got away with
   it**, which is the near-miss rather than the precedent.
 - **A measurement, not a hunch.** 60's residue brief carried 551 of 691 and
   63 of 63; that is why it was worth keeping. The architect declines one that
@@ -512,7 +512,7 @@ Measured 2026-08-26: decisions 1-24 average **188 characters**; 85-102 average
 **1,301**. A monotonic 7x slide, so this is drift, not one bad batch, and the
 recent end of it is the architect's own writing.
 
-Decisions are **58% of a worker's context** -- 29,852 of Task 11's 51,501
+Decisions are **58% of a worker's context** -- 29,852 of Task A11's 51,501
 context characters. They are the largest single cost in the read-in.
 
 ### A decision has a lifecycle
@@ -552,7 +552,7 @@ reopened, and the second answer will disagree with the first.
 Landed decisions back toward the 1-24 norm: **one tight paragraph, 300-500
 characters.** Open ones stay long for as long as they are open.
 
-Projected: ~60,000 characters of decisions -> ~25,000, and a Task 11-shaped
+Projected: ~60,000 characters of decisions -> ~25,000, and a Task A11-shaped
 read-in from ~18,500 tokens to roughly 9,000.
 
 ### Where a worker's context actually goes
@@ -562,7 +562,7 @@ Measured 2026-08-26, after tasks were reported reaching 100k:
 | | ~Tokens |
 | --- | ---: |
 | Documentation read-in (standards, decisions, state, brief) | 16,300 |
-| Task 11's source and tests, if opened whole | **32,600** |
+| Task A11's source and tests, if opened whole | **32,600** |
 | The whole codebase | 293,000 |
 | `tests/` alone | 64,000 (22%) |
 | `logic/rewrite.py`, one Read | 10,468 |
@@ -575,9 +575,9 @@ prompt against tens of thousands of reading.
 Second lever: **the briefs name spans, not files.** A filename is an invitation
 to open 10,000 tokens; `simplify.py:120-260` is an instruction.
 
-Third: **oversized modules are a context cost, not just a style one.** Task 08
+Third: **oversized modules are a context cost, not just a style one.** Task A08
 capped `cli/` (decision 105) but `logic/rewrite.py` is 947 lines in one class of
-54 methods, and Task 11 has to work inside it -- so splitting it is that task's
+54 methods, and Task A11 has to work inside it -- so splitting it is that task's
 phase 0.
 
 ## Standardised sub-agent prompt template
@@ -585,7 +585,7 @@ phase 0.
 **Prompts are written to files, not composed at dispatch time.** Every task has
 `prompts/<NN>-<slug>.md`, linked from the Prompt column above. Each of those files
 opens with dispatch metadata — the brief it belongs to, the model, the effort, the
-blocking status, and *why* that model and that effort — and then carries the
+size, the blocking status, and *why* that model and that effort — and then carries the
 filled template in a single fenced block to be pasted verbatim.
 
 The reasoning is the point, the same way it is in `context/decisions_log.md`. A
@@ -596,26 +596,34 @@ what makes the task hard, or state that nothing does.
 Keep a prompt file in step with its brief. If a brief changes materially, the
 prompt file's status and reasoning are part of that change, not a follow-up.
 
-Effort is the board's scale: S under an hour, M a session, L more than one session.
+**Size** is the board's scale of work: S under an hour, M a session, L more than
+one session.
+
+**Effort** is the Claude Code effort level the session runs at: `/effort <level>`
+before pasting, or `claude --effort <level>`. It controls how much the model
+thinks, and so what the task costs. `opus` resolves to Opus 5.5, whose default is
+`medium`, and whose `medium` matches Opus 5 at `high` on coding work.
+
+| Effort | When |
+| --- | --- |
+| `low` | Mechanical work with a fixed acceptance check: lint, annotations, a known edit |
+| `medium` | The default. Most porting, fixing and refactoring |
+| `high` | Judgement runs through the whole task: naming, triage, deciding what data means |
+| `xhigh`, `max` | Only after a measured gain over `high` |
+
+**`ultrathink` raises effort for one turn.** Where the hard part is the first
+turn — reading, and forming the question round — and the rest is mechanical,
+dispatch at `medium` and make `ultrathink` the prompt's first line. To make a
+worker think less, lower its effort; a "think less" instruction is the weaker
+lever.
+
+**Opus at `low` before Sonnet.** A cheaper model is tried only after the stronger
+one at lower effort. Sonnet 5 is half Opus 5.5's price per token; Task 3 measures
+whether Opus 5.5 at `low` costs less per finished task.
 
 To fill the template by hand, fill the two bracketed fields — task number and
-title, and task file. Do not remove any step.
-
-**Compacted 2026-08-26, decision 94.** 1,470 -> 931 tokens per prompt. The prompt is pasted into every worker, so its size
-is a per-spawn cost, which is exactly what decision 94 is about.
-
-What was cut, and why it was safe:
-
-| Cut | Because |
-| --- | --- |
-| Six coding-standard bullets in step 4 | Verbatim duplication. *Fail loudly and fast*, *never emit a plausible-looking value*, *reads as one voice*, *comments explain why this and not the obvious alternative*, *no new dependencies without asking* are all in `standards/coding_style.md`, which is line 1 of every reading list. |
-| Three war stories told in full | Replaced by the decision number that holds them -- 89, 96, and "number 46 was claimed twice". The worker reads those files. |
-| Step 1's paragraph on why the list is short | Two lines. |
-
-**What was deliberately kept.** *"Measure before you believe anything. Plausible
-assumptions about this game's data have been wrong repeatedly, and confidently."*
-That one is not duplication -- it is the sentence that changes what a worker
-does first, and it has paid for itself more than once.
+title, and task file. Where the dispatch sets `ultrathink`, it is the first line.
+Do not remove any step.
 
 **Do not re-expand this by adding rules that already live in `standards/`.** The
 prompt says what to do and in what order; the standards say how to write code.
@@ -694,6 +702,12 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
    - **In a worktree you cannot merge and must not try.** Commit, report, stop.
    - **Never push. Never upload. Never merge a red branch.**
 
+TURNS. Two stops are wanted: step 2's question round, and a blocker only the
+maintainer can clear, named. A message with no tool call ends your work, so do
+not end a turn on a summary that announces the next step, an offer to carry on,
+or a list of decisions none of which blocks the rest. Put status in the same
+message as your next tool call.
+
 REPORT, and everything else you write: **formal, not narrative.** What was done,
 what was not done, what was measured. Present tense about the code as it is; no
 first person, no account of how a finding was arrived at. A reason is not
@@ -722,7 +736,7 @@ narrative and stays. **Titles never narrate** -- a residue brief is
   A worker leaves a finding in `.claude/tasks/<slug>.md` with no number, and
   sometimes in `.claude/notes/` when the maintainer asked for a note rather than
   a brief. **Check both**, plus any file the diff adds under `.claude/` that is
-  not the change note. Task 79's survey of curves across the models sat in
+  not the change note. Task A79's survey of curves across the models sat in
   `notes/` and was missed at merge because only `tasks/` was checked.
 - **A task updates the tests its own change breaks.** A task that renames a
   field, moves a repository or changes what is emitted owns every test and every
@@ -743,7 +757,7 @@ narrative and stays. **Titles never narrate** -- a residue brief is
   on 2026-09-01 after merging 63, 65 and 66: five captures rebuilt at format 8,
   then the release bumped to 9, and the whole rebuild had to be repeated. The
   earlier version of this mistake was subtler and worse -- the re-derivation cache
-  is keyed on the counters, so before Task 54 it served entries written under a
+  is keyed on the counters, so before Task A54 it served entries written under a
   different renderer while printing that it had re-derived.
   - **A capture's `formatVersion` should equal `pyproject.toml`'s.** One command
     checks it, and it is the last thing to run before pushing.

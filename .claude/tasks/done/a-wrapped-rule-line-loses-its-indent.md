@@ -1,6 +1,6 @@
 # A wrapped rule line loses its indent
 
-Found while reading the rules Task 112 added; **it is not from that task**, and
+Found while reading the rules Task A112 added; **it is not from that task**, and
 it is in the console view only.
 
 `logic/report.py:_wrap_line` keeps a line's indentation in the continuations it
@@ -39,7 +39,7 @@ unwrapped, `_rules.json` holds that, and `logic/markdown.py` folds with
 `logic --function X --key Y` prints in a terminal.
 
 It has been invisible because the rules that wrap are the long ones, and the
-long ones are the ones nobody reads in a terminal. Task 112 made it visible by
+long ones are the ones nobody reads in a terminal. Task A112 made it visible by
 rendering `AFKgains`, whose branches are 33 KB of nested statements.
 
 ## What to do

@@ -393,7 +393,7 @@ everything else read through `getGameAttribute` gets the prefix.
 
 **Read the rest of this section first: it is still correct, and it is still the
 protection.** What changed is the last paragraph's route, which had been guessed
-at rather than measured. The reopening is Task 24; the results are below it.
+at rather than measured. The reopening is Task A24; the results are below it.
 
 Recorded on 2026-08-25 as a settled limit rather than outstanding work, so it
 stops being re-raised as a backlog item that might one day close.
@@ -422,7 +422,7 @@ here, not from the assumption that the tables can be matched up by name.
 
 #### What the writes turned out to hold
 
-Task 24, 2026-08-27. The sentence above was right about the route and wrong about
+Task A24, 2026-08-27. The sentence above was right about the route and wrong about
 its size, and the difference is why nobody had followed it: the deciphered rules
 corpus holds **22** indexed writes, because it holds formulas, which read. A pass
 over the whole bundle finds **8,077**, across **949 distinct slots**. Anyone
@@ -471,7 +471,7 @@ does.
 
 #### What a real save added, and what it did not
 
-Task 35, 2026-08-29. Four cloud saves of one account and 431 answers recorded
+Task A35, 2026-08-29. Four cloud saves of one account and 431 answers recorded
 from a running client are committed under `outside_data/`, and the section above
 had already said what they could be worth: the 848 slots the game reads and never
 writes are beyond the code entirely, because the value arrived from the server.

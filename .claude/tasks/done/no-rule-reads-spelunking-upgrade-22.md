@@ -13,5 +13,5 @@ would be a hole in the export and not a fact about the game**, which is why this
 is worth an hour: an upgrade the game sells and no rule reads is the shape a
 missing rule has.
 
-Task 104 recorded the mark as unsayable on exactly this evidence, and named the
+Task A104 recorded the mark as unsayable on exactly this evidence, and named the
 search in the entry's `from`. If a rule turns up, that entry becomes a `says`.

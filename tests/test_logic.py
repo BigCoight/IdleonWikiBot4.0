@@ -377,7 +377,7 @@ class TestAGuardIsSettledAgainstTheKey:
     def test_a_guard_that_assigns_before_it_tests_keeps_the_assignment(self) -> None:
         # The assignment runs before the branch does, so it is carried on the
         # branch and rendered in front of the formula. **This test said the
-        # opposite until Task 112**: the branch was refused, on the same worry
+        # opposite until Task A112**: the branch was refused, on the same worry
         # -- that taking it would drop the assignment and leave the rule quietly
         # wrong. Refusing cost 33 branches in seven functions that then rendered
         # nothing at all, `AFKgains`'s MINING and CHOPPIN among them, and a

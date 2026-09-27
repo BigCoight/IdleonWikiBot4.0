@@ -24,7 +24,7 @@
 [[container]]
 name = "DNSM"
 verdict = "cache"
-evidence = """the maintainer, 2026-08-25: a scratch cache of calculated values, not save state. `DNSM` expands to `DummyNumbersStatManager`, and 1,040 of its 262 keys end in `DN` or `zDN`, which reads as a "do not save" convention. Rendered with a `cache.` prefix since 2026-08-26 (Task 11), so nothing claims it is the player's progress."""
+evidence = """the maintainer, 2026-08-25: a scratch cache of calculated values, not save state. `DNSM` expands to `DummyNumbersStatManager`, and 1,040 of its 262 keys end in `DN` or `zDN`, which reads as a "do not save" convention. Rendered with a `cache.` prefix since 2026-08-26 (Task A11), so nothing claims it is the player's progress."""
 
 [[container]]
 name = "DummyNumbersStatManager"

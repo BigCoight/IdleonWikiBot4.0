@@ -242,7 +242,7 @@ def test_a_false_flag_does_not_take_a_line_on_a_new_row() -> None:
 
 
 # ----------------------------------------------------------------------
-# what task 76 guaranteed, still true
+# what task A76 guaranteed, still true
 # ----------------------------------------------------------------------
 
 
@@ -261,7 +261,7 @@ def test_a_container_line_does_not_print_what_its_own_children_repeat() -> None:
 
 
 def test_no_page_carries_an_ellipsis_when_nothing_limits_a_value() -> None:
-    # Task 76's guarantee. An elision on a page is a value that looks like a
+    # Task A76's guarantee. An elision on a page is a value that looks like a
     # value and is not one, and no amount of hiding is allowed to bring one back.
     style = style_of_model(ItemSources, "Source")
     body = json.loads(

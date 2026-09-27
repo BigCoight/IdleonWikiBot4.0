@@ -1,7 +1,7 @@
 # Two mark lists in the tree, and they disagree
 
 `core/bonuses/text.py` has held `MARKERS = "{}$^~[]"` since the bonus index was
-written, for taking marks *out* of a line before matching it. Task 104 added
+written, for taking marks *out* of a line before matching it. Task A104 added
 `core/bonuses/marks.py`, which says what each mark *is*, for putting a number in.
 
 **They are not the same eight characters.** `text.py` omits `#`, which

@@ -1,6 +1,6 @@
 # A section stored the other way up has no column to address
 
-Task 105 read 39 sections and left four. They are not hard; they are stored
+Task A105 read 39 sections and left four. They are not hard; they are stored
 transposed, and the addressing every reading uses does not reach them.
 
 An ordinary section is a list of rows and a row is a list of columns, so

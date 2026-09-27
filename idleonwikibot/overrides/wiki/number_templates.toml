@@ -42,7 +42,7 @@
 # of the captures that is **50 of 1,548 changed numeric lines**: 32 on
 # `Sell price`, 17 on a recipe's `Sell price`, and one on `Max level`, where
 # 10,000 and 9,999 are both `10 K`. All three are `plain` below, which is the
-# answer task 108 reached for the arcade shop from the other direction -- and
+# answer task A108 reached for the arcade shop from the other direction -- and
 # **no field on `numdisplay` has a single one**.
 #
 # WHAT THE TEMPLATES DO, re-measured 2026-09-07 through `action=expandtemplates`
@@ -206,7 +206,7 @@ from = "the same field inside a sub-table"
 name = "Sell price"
 repository = "ItemRepo"
 template = "plain"
-from = "a price, and the measured collision: 909 values to 1.5e12, and 32 changed lines whose two sides both come out `262 K` under three significant figures. Task 108 reached the same answer for the arcade shop -- right for a bonus you read past, wrong for a price you save up for"
+from = "a price, and the measured collision: 909 values to 1.5e12, and 32 changed lines whose two sides both come out `262 K` under three significant figures. Task A108 reached the same answer for the arcade shop -- right for a bonus you read past, wrong for a price you save up for"
 
 [[field]]
 name = "Sell price"

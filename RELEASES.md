@@ -110,7 +110,7 @@ would move the dead link rather than close it.
 **A page with one rule on it says "1 rule".** It said "1 rules" on 13 pages
 before and would now say it on 113.
 **`.claude/MASTER_STATE.md` is untouched here, deliberately.** Row 115 does not
-exist on `main`: it arrives with `ad07f48`, which is on task 114's branch and
+exist on `main`: it arrives with `ad07f48`, which is on task A114's branch and
 unmerged, and that commit also carries 114's `overrides/tables` to
 `overrides/wiki` move -- so basing this work on it would have pulled another
 task's file moves into this branch. Writing the row from `main` instead would
@@ -272,7 +272,7 @@ changed what they were about:
   `DefenseList` and `Achievements` each have a written proposal with the
   measurement behind it, in `.claude/notes/the-one-page-cargo-tables.md`.
   Nothing was uploaded and no generator was written.
-**The trap task 107 was written to avoid is gone**: `{{Numdisplay}}` renders
+**The trap task A107 was written to avoid is gone**: `{{Numdisplay}}` renders
 `0.001` as `0.001` and `0.000000002` as `2 E-9`, where it used to render both
 as `0`. What replaced it is that a negative exponent gives `<BAD NUMBER>` and
 files the page under two maintenance categories with no message shown, so every
@@ -345,7 +345,7 @@ side, identical -- `_wrap` is called only from `Deciphered.render()`, and
 - **Both figures in the Cost column say what they are.** They are the price with
   nobody behind them, so they read `Base unlock` and `Base level 1`, and the
   column says what a real player's discounts do to them.
-- **`p.store` never passed `filled`.** Task 104 publishes it, the store template
+- **`p.store` never passed `filled`.** Task A104 publishes it, the store template
   declares and stores it, and `p.shop` reads it — but nothing carried it between
   the data page and the template, so **every mark on the page was still the
   placeholder**. 104's work was reaching the wiki and stopping one hop short.
@@ -471,7 +471,7 @@ recorded as unsayable.
 
 - **The game's author's own notes are transcribed onto the models, and question 3
   falls from 171 columns across 47 tables to 103 across 33.** Sixty-eight
-  columns answered: 66 from the document and 2 from what task 98 had already
+  columns answered: 66 from the document and 2 from what task A98 had already
   read but never named.
 - **Question 10 falls from 68 rows to 11.** The author writes out `exponent`,
   `linear` and `step` as formulas, so `models/formula.py` knows them and
@@ -605,7 +605,7 @@ recorded as unsayable.
   this checkout's own data**, **35 name a build and do not follow the archive**,
   **1** parametrises over every archived capture and names each in its own test
   id (`test_export.py`'s registry check, deliberate and marked `archive`), and
-  **1** did both -- this one. **There is no second instance.** Task 77 swept 170
+  **1** did both -- this one. **There is no second instance.** Task A77 swept 170
   tests that named *no* build; a test naming one in half of itself is the shape
   that sweep could not see.
 - **Measured 2026-09-06**, all four pairings of the two builds. 1.21's sheet has
@@ -625,7 +625,7 @@ recorded as unsayable.
   same pair produced 13 and overwrote those, leaving 11. They were `Bubble` (all
   232 rows), `Card` (all 273), `Item` (400), `Talent Tree`, `Arcade Bonus`,
   `Guild Bonus`, `Post Office Upgrades`, `Chapter`, `Bonus`, `Gem Shop` and
-  `Dungeon Passive` — **precisely the repositories tasks 79 and 83 converted.**
+  `Dungeon Passive` — **precisely the repositories tasks A79 and A83 converted.**
   This project's own model work, wearing the game's clothes.
 - `changes.empty(root)` takes every page and the directories they sat in before
   the run writes, and **returns what it took so the run says so**. `_pair.json`
@@ -676,7 +676,7 @@ recorded as unsayable.
   `PostOfficeUpgradesRepo` 72, `ChapterRepo` 20, `GuildBonusRepo` 18,
   `DungeonPassiveRepo` 16 -- **326 rows**, every one a function
   `formula.is_known` reads, and every count identical before and after.
-  `BubbleRepo`'s 232 were task 79's.
+  `BubbleRepo`'s 232 were task A79's.
 - **`held()` gathers several columns into one nested field.** `column(n)` binds
   one field to one position; `held(x1=1, x2=2, func=3)` binds a held model to
   the positions its own fields come from, `from_row` assembles it, and
@@ -1316,7 +1316,7 @@ export comparison above is the measurement that does not depend on it.
 **Two of the brief's three faults were already gone.** The parent row that
 printed its own children's JSON was fixed by commit `6ade7db`; re-rendered
 today, a container line carries no value and no page in either pair holds an
-ellipsis. The engine symbols in `Reference` were fixed at the source by task 80
+ellipsis. The engine symbols in `Reference` were fixed at the source by task A80
 -- they still appear on a page because the changelog compares *archived*
 artefacts and every capture predates the format 13 bump, so they clear on the
 next capture rather than needing anything here.
@@ -1758,8 +1758,8 @@ is touched.
 - A capture that cannot answer **skips** with the refusal as its reason, rather
   than failing. The corpus being old is not a fault in the code under test.
 **319 of its 320 section files byte-for-byte**, `_manifest.json` among them. The
-one that differs is `_resources.json`, which is Task 61's change and is declared
-in Task 61's fragment.
+one that differs is `_resources.json`, which is Task A61's change and is declared
+in Task A61's fragment.
 - **A test names the build it is about.** 170 tests across 8 files asked the
   archive for whatever capture was newest, which made each assertion a claim
   about an unknown corpus: the same line meant one build today and another after
@@ -2807,19 +2807,19 @@ rule page, `_rules.json` and `_residue.json` are unchanged, and the archived
 - **The changelog previews things that are not pictures.** Of 30 redrawn assets
   on 1.20b → 1.20c, **11 are not images** — 6 fonts and 5 `.mbs` — and all 11
   are queued for an `<img>` preview that renders *"not decodable yet (archived as
-  gzip -- Task 14)"*.
-- That message is wrong three times: **Task 14 does not exist** (absorbed into 16
+  gzip -- Task A14)"*.
+- That message is wrong three times: **Task A14 does not exist** (absorbed into 16
   by decision 86), the stated reason is not the reason (`_viewable` fails because
   they are not pictures), and *"yet"* promises a fix that is not coming.
 - **And it loses news.** `scene-3.mbs` and `scene-78.mbs` changed in 1.20c — two
   maps changed — shown as two broken image slots. A change in `resources.mbs` is
   how a monster's sheet mapping moves, and that too was rendered as a failure.
-- Task 51 also gains click-to-zoom on a redrawn image, in the app, with no
+- Task A51 also gains click-to-zoom on a redrawn image, in the app, with no
   lightbox dependency. It is M → L at six parts.
 
 ## 4.48.3 — 2026-08-30
 
-- Task 50 gains the rule browser's dropdown. **The unit is the logic function,
+- Task A50 gains the rule browser's dropdown. **The unit is the logic function,
   not the rule**: 57 functions against the 1,069 rules, and against the **165**
   repositories the data browser's dropdown already carries — so the shape is
   proven at more than twice the size.
@@ -2831,11 +2831,11 @@ rule page, `_rules.json` and `_residue.json` are unchanged, and the archived
 
 ## 4.48.2 — 2026-08-30
 
-- **Task 48 runs last and alone**, and not only for ordering. Its check is that
+- **Task A48 runs last and alone**, and not only for ordering. Its check is that
   the export comes out byte-identical against a tree kept from before — **any
   other task merging mid-flight moves that baseline**, and the one guarantee the
   task rests on stops meaning anything. No worktree; nothing else in flight.
-- **Task 51 gains Part D.** `new/` collects new sections and never prints them,
+- **Task A51 gains Part D.** `new/` collects new sections and never prints them,
   while sprite sheets — also empty — answers in full. One empty group explains
   itself and the other is silent, so a reader cannot tell "no new sections" from
   "not tracked".
@@ -2846,7 +2846,7 @@ rule page, `_rules.json` and `_residue.json` are unchanged, and the archived
 
 ## 4.48.1 — 2026-08-30
 
-- Task 50 gains the overrides reorganisation: **30 flat TOML files into five
+- Task A50 gains the overrides reorganisation: **30 flat TOML files into five
   folders** — `names/` (8 files, 3,128 entries), `tables/` (15, 1,780),
   `sprites/` (3, 702), `layout/` (3, 74), `archive/` (1, 262). All 30 placed,
   nothing left over.
@@ -2872,7 +2872,7 @@ rule page, `_rules.json` and `_residue.json` are unchanged, and the archived
   checked out in the primary tree, so `git switch main` refuses. Decision 95's
   queue-of-one stops being a convention and becomes a property.
 - Three rules: only where the brief says so, never `--force`, and the worker
-  never removes its own worktree. Tasks 48, 50 and 51 are marked eligible;
+  never removes its own worktree. Tasks A48, A50 and A51 are marked eligible;
   anything writing to `archive/` is not.
 
 ## 4.47.3 — 2026-08-30
@@ -2912,13 +2912,13 @@ rule page, `_rules.json` and `_residue.json` are unchanged, and the archived
   then reassigns `s` on the next line, so the bound changes every iteration. The
   game binds `t` once before the loop and the bound is fixed.
 - The inliner substituted a value whose base is reassigned inside the scope it
-  landed in — Task 29's family, and a member of it that survived because 29's
+  landed in — Task A29's family, and a member of it that survived because 29's
   fix was scoped to statement position.
 - **Nothing in the project can see this.** Every check is a *drop* check or a
   *value* check: `against_bare` counts calls, reads and strings and a compiler
   temporary is none of them; the value check cannot run the rule; and
   `rules_against_the_game` needs a `_customBlock_` counterpart it has not got.
-  Task 51's first deliverable is **how many rules are checked by nothing.**
+  Task A51's first deliverable is **how many rules are checked by nothing.**
 
 ## 4.47.0 — 2026-08-30
 
@@ -2964,7 +2964,7 @@ rule page, `_rules.json` and `_residue.json` are unchanged, and the archived
   the container's name where the read offers nothing.
 **five hoists the old pass made are now refused**, each clearing fewer characters
 than its own name is long.
-- Added Task 50, the largest on the board. It **inverts the naming default**:
+- Added Task A50, the largest on the board. It **inverts the naming default**:
   every unknown row gets a proposal weighted by evidence, instead of nothing
   being named until proven. **Decision 22 is untouched** — it governs what
   *binds*, and only `confirmed` still does.
@@ -2978,7 +2978,7 @@ than its own name is long.
 
 ## 4.46.5 — 2026-08-30
 
-- Task 49 gains a kind: **a name this project invented.** `RANDOlist_entry` and
+- Task A49 gains a kind: **a name this project invented.** `RANDOlist_entry` and
   `index` render in the same colour as the game's own `i` and `s` today —
   **691 sites** across the corpus, and the same distinction `then` already gets.
 - On inferring a better name: **2 of 20 hoists can be improved without inferring
@@ -2990,7 +2990,7 @@ than its own name is long.
 
 ## 4.46.4 — 2026-08-30
 
-- Task 49's palette is closed. Of the three things put up as defects, **one was**:
+- Task A49's palette is closed. Of the three things put up as defects, **one was**:
   `is not set` splitting across two keywords and a word of ours. The comment
   lines and the `?annotation` both stay — the annotation renders as number,
   marker and words because those *are* three different things.
@@ -3001,7 +3001,7 @@ than its own name is long.
 
 ## 4.46.3 — 2026-08-30
 
-- Task 49 settled four ways: **no `python` fence anywhere** (the pages are read
+- Task A49 settled four ways: **no `python` fence anywhere** (the pages are read
   locally, so the one argument for it is gone); **`save.`, `cache.` and shipped
   tables are three colours**, which is decision 65 made visible; **`is not set`
   becomes one phrase**; **the comment lines stay**.
@@ -3015,7 +3015,7 @@ than its own name is long.
 
 ## 4.46.2 — 2026-08-30
 
-- Task 49's colour engine is ours, and it is smaller than it sounds:
+- Task A49's colour engine is ours, and it is smaller than it sounds:
   `core/logic/tokens.py` already tokenises a rendered rule and six modules import
   it. Tested — a dotted container path comes out as **one token**, a quoted
   string comes out whole, and `then` is a token, so unlike a Python lexer ours
@@ -3029,9 +3029,9 @@ than its own name is long.
 
 ## 4.46.1 — 2026-08-30
 
-- Task 49 gains a second half: **250 units repeated three or more times in one
+- Task A49 gains a second half: **250 units repeated three or more times in one
   rule, across 40 of 57 logic files, spending 39,500 characters.**
-- The mechanism already exists — Task 33 built it — and three things stop it
+- The mechanism already exists — Task A33 built it — and three things stop it
   firing. Its threshold is on the read's **length** (`_LONG_READ = 40`), which is
   true of one occurrence and false of forty-seven: `save.UserInfo[0]` is 17
   characters and spends 799. It counts the read without its pure call, so it
@@ -3090,19 +3090,19 @@ The families loop stopped where the evidence did: four are answered outright and
 the maintainer confirms them, which this branch does not do. The save sweep
 covered 22 of the reference's 23 literal-index keys; the twenty-third,
 `Territory`, is read as a column of every row and no literal path can express it.
-- Added Task 49: syntax highlighting for the logic output. **541 of 1,069 rules
+- Added Task A49: syntax highlighting for the logic output. **541 of 1,069 rules
   parse as Python** — but highlighters are lexers, not parsers, so the bar is
   lower: **~530 of 5,971 lines** carry a non-Python construct and **24% of
   identifier tokens are Python keywords or builtins**.
 - The rule pages fence with no language tag, so ```` ```python ```` is a one-word
   change with no dependency.
-- **The changelog cannot have both.** Task 45 put it in a `<pre>` because a fence
+- **The changelog cannot have both.** Task A45 put it in a `<pre>` because a fence
   renders no emphasis, and a fence would colour the code while destroying every
   mark. That is the decision in the task.
 
 ## 4.45.3 — 2026-08-30
 
-- Added Task 48. A health check found the readability trend has reversed:
+- Added Task A48. A health check found the readability trend has reversed:
   functions over 40 lines went **2.6% to 6.4%** (43 of 1,661 to 133 of 2,065),
   `core/logic/simplify.py` grew 337 to **1,048** past a cap this project wrote
   down, and `store/sprites.py:write_report` at **177 lines** is the longest
@@ -3119,12 +3119,12 @@ covered 22 of the reference's 23 literal-index keys; the twenty-third,
   directory records what *Krome* changed. Krome Studios has nothing to do with
   this game; the bundle names `Lava_Flame2` and the game's own source comment
   reads *"Lava needs to fix this"*. Corrected to "the game's developer".
-- Added Task 47, taking Task 09's unblocked halves: asset families, the
+- Added Task A47, taking Task 4's unblocked halves: asset families, the
   save-slot atlas, and **149 of 310 tables the game ships that nothing reads**.
   140 of those were never within 3.0's reach, **so the repositories still to
   gain are not in 3.0 at all** — the port's denominator is nearly exhausted and
   the game's is not.
-- Task 09 is marked blocked on the developer rather than open: 24 of its 29
+- Task 4 is marked blocked on the developer rather than open: 24 of its 29
   outstanding repositories read a ragged index nothing can name.
 
 ## 4.45.1 — 2026-08-30
@@ -3170,7 +3170,7 @@ covered 22 of the reference's 23 literal-index keys; the twenty-third,
   `latest/`'s own copy already skips any folder called `images`, and `.gitignore`
   now says so too. `index.md` and `new.json` travel with every name, count and
   size.
-- **Two defects Task 43 found are fixed.** Bare `logic` resolved the installed
+- **Two defects Task A43 found are fixed.** Bare `logic` resolved the installed
   build instead of the newest capture and then hunted `sections/<hash>`; its
   error suggested a command that would have made that permanent. And
   `sections-diff 1.20b 1.20c` printed `1.20a -> 1.20c`, reading its labels out of
@@ -3180,7 +3180,7 @@ covered 22 of the reference's 23 literal-index keys; the twenty-third,
 - **`format: false`, measured not judged.** Nothing under `models/`, `repos/` or
   `core/export/` was touched, and the archived `_rules.json` on both sides of the
   pair is byte-identical — `archive/` is committed and `git status` is clean.
-- **Task 46 folds into Task 44** (decision 94), because they collide rather than
+- **Task A46 folds into Task A44** (decision 94), because they collide rather than
   because both are tidying: **49 of the 80 files in `tests/` carry the narrative**
   the docstring sweep strips, and the suite half restructures `tests/`.
 - Measured for the suite half: **2,173 tests take 213s and 1,931 of them take
@@ -3196,12 +3196,12 @@ covered 22 of the reference's 23 literal-index keys; the twenty-third,
 
 ## 4.44.1 — 2026-08-30
 
-- Task 45 absorbs the two defects Task 43 found and was told not to fix: bare
+- Task A45 absorbs the two defects Task A43 found and was told not to fix: bare
   `logic` resolves the installed build by hash instead of the newest capture, so
   Rule 4 is implemented in five commands of six; and `sections-diff 1.20b 1.20c`
   prints `1.20a -> 1.20c`, the right comparison under the wrong name.
 - Board tidied: the value check reads **973 of 1,070**, not the 865 it carried
-  from before Task 37; a duplicated counters line removed; Task 44 unblocked.
+  from before Task A37; a duplicated counters line removed; Task A44 unblocked.
 
 ## 4.44.0 — 2026-08-30
 
@@ -3230,7 +3230,7 @@ covered 22 of the reference's 23 literal-index keys; the twenty-third,
 - Counters re-measured on 1.20c: **41,354 rows** across 150 repositories, 314
   sections, 18,390 assets (5,258 named), 1,069 rules across 57 logic functions,
   32 export problems, `_customBlock_` 57 of 237 covered, 2,165 tests passing.
-- Added Task 44: the package narrates its own history where it should state its
+- Added Task A44: the package narrates its own history where it should state its
   own behaviour. 6,808 comment lines carry 292 `decision N` references, 51 task
   numbers, 40 dates and 34 mentions of the maintainer.
 - The constraint that makes it safe: **nothing is deleted until it exists
@@ -3239,7 +3239,7 @@ covered 22 of the reference's 23 literal-index keys; the twenty-third,
 - `standards/coding_style.md` changes in the same task. Its current wording --
   *"a comment that records a rejected option is worth its lines"* -- is what
   wrote all 292, and leaving it means the narrative regrows.
-- Added Task 45. On 1.20b -> 1.20c the changelog produced 12 edit bullets across
+- Added Task A45. On 1.20b -> 1.20c the changelog produced 12 edit bullets across
   8 logic pages and **not one** of them says where the change is; the diff-fence
   colour path, which already works, fired **0 times**.
 - `Sailing.BoatUpgCostQty` reports an edit *"9 times"* where the game made
@@ -3250,14 +3250,14 @@ covered 22 of the reference's 23 literal-index keys; the twenty-third,
 
 ## 4.43.1 — 2026-08-30
 
-- Added Task 43: the first patch since the layout move, the CLI rules and the
+- Added Task A43: the first patch since the layout move, the CLI rules and the
   logic rewrites. Measured first -- the new build states `v1.20`, so Rule 3
   should name it `1.20c` with nothing typed, and the worker has an answer to be
   wrong against.
 - Named the trap: every capture is `formatVersion 3` and the code is `5`, so
   this is decision 96's first real firing and a plain changelog will report
-  Tasks 33 and 37's own rewrites as the game's.
-- Task 42 gets a board row. It was raised and run without a brief, so the row is
+  Tasks A33 and A37's own rewrites as the game's.
+- Task A42 gets a board row. It was raised and run without a brief, so the row is
   the only record it happened.
 
 ## 4.43.0 — 2026-08-30
@@ -3333,20 +3333,20 @@ confirms nothing else did either.
 
 ## 4.41.2 — 2026-08-29
 
-- The last three context files compacted, held back while Task 37 was writing to
+- The last three context files compacted, held back while Task A37 was writing to
   them. `context/` is **443,405 -> 217,734 bytes**, 51% off, roughly 56,000
   tokens a worker no longer reads.
 
 ## 4.41.1 — 2026-08-29
 
-- **Task 41 folds into Task 40** (decision 94). Both are cleanup and both move or
+- **Task A41 folds into Task A40** (decision 94). Both are cleanup and both move or
   rewrite `cli/`, `app/`, `tools/` and `logic/`; a rename colliding with an edit
   is the worst merge this repository can produce, so they could never have run in
   parallel. Three parts now, ordered layout -> CLI -> app, because the move is
   mechanical and doing it first means every later edit happens once.
 - `context/decisions/logic.md` compacted, 65,341 -> 26,988 bytes. Chains that
   moved more than once are stated as chains -- 46 refined by 51, 163 corrected by
-  Task 26 -- because the movement is the lesson.
+  Task A26 -- because the movement is the lesson.
 
 ## 4.41.0 — 2026-08-29
 
@@ -3375,19 +3375,19 @@ confirms nothing else did either.
 
 ## 4.40.2 — 2026-08-29
 
-- Task 37 has a dispatch prompt. It was raised by Task 35 as a brief only, and
+- Task A37 has a dispatch prompt. It was raised by Task A35 as a brief only, and
   a brief without a prompt cannot be dispatched.
-- Task 40's prompt body was Task 35's, copied and never retailored: it told a
+- Task A40's prompt body was Task A35's, copied and never retailored: it told a
   GUI worker to read `docs/save-slots.md` and not to commit the account's save.
   Rewritten against the app.
 
 ## 4.40.1 — 2026-08-29
 
-- **Two tasks were numbered 37.** Task 35 raised "the rest of the statement
+- **Two tasks were numbered 37.** Task A35 raised "the rest of the statement
   language" as 37 while the GUI brief was being written under the same number;
   neither worker could see the other. The statement-language task landed first
   and keeps 37, and the GUI task becomes **40**.
-- Tasks 35, 36, 38 and 39 filed to `done/`, and the board's links follow them.
+- Tasks A35, A36, A38 and A39 filed to `done/`, and the board's links follow them.
 - Build state re-measured at 4.40.0: **2,092 tests** passing, `ruff` clean,
   `mypy --strict` clean over 534 source files.
 
@@ -3419,7 +3419,7 @@ confirms nothing else did either.
 
 ## 4.39.1 — 2026-08-29
 
-- Added Task 37: the app's whole styling is 68 lines and it shows. Progress bars
+- Added Task A37: the app's whole styling is 68 lines and it shows. Progress bars
   only where a real count exists, and six named awkwardnesses.
 
 ## 4.39.0 — 2026-08-29
@@ -3453,12 +3453,12 @@ confirms nothing else did either.
 
 ## 4.38.2 — 2026-08-29
 
-- Task 35 Part C gains the oracle: 431 of the game's own `callFunction` answers
+- Task A35 Part C gains the oracle: 431 of the game's own `callFunction` answers
   already on disk, 283 checkable against rules we have.
 
 ## 4.38.1 — 2026-08-29
 
-- Tasks 35 and 36 merged: one save loader, one question round, three parts.
+- Tasks A35 and A36 merged: one save loader, one question round, three parts.
 - Three of their open questions answered by measuring the saves.
 
 ## 4.38.0 — 2026-08-29
@@ -3523,7 +3523,7 @@ regenerated -- `tools.index_atlas` needs a 3.0 tree this machine does not have,
 so the 41 slot labels this branch stopped printing will appear on its next run;
 the code path is pinned by tests instead.
 - Branches cleaned, board remeasured at 4.37.0, finished briefs archived.
-- Tasks 35 and 36 unblocked: four real cloud saves exist and their location and
+- Tasks A35 and A36 unblocked: four real cloud saves exist and their location and
   discriminating power are written into both briefs.
 
 ## 4.37.0 — 2026-08-29
@@ -3651,7 +3651,7 @@ the code path is pinned by tests instead.
 
 ## 4.35.1 — 2026-08-28
 
-- Board refreshed at 4.35.0: Tasks 31 and 32 done and archived, 49 captures
+- Board refreshed at 4.35.0: Tasks A31 and A32 done and archived, 49 captures
   recovered, twelve merged branches deleted.
 
 ## 4.35.0 — 2026-08-28
@@ -3816,12 +3816,12 @@ the code path is pinned by tests instead.
 
 ## 4.29.2 — 2026-08-28
 
-- Task 26 Part B now covers `update` refreshing the committed
+- Task A26 Part B now covers `update` refreshing the committed
   `exported/latest/` — copied, not linked, and without `images/`.
 
 ## 4.29.1 — 2026-08-28
 
-- Added Task 32: recover the lost builds from Steam by manifest, identified by
+- Added Task A32: recover the lost builds from Steam by manifest, identified by
   hash and by the version the game states in `RANDOlist`.
 
 ## 4.29.0 — 2026-08-28
@@ -3831,7 +3831,7 @@ the code path is pinned by tests instead.
 
 ## 4.28.8 — 2026-08-28
 
-- **A span now sits on the loop it describes, not on the read.** Task 27
+- **A span now sits on the loop it describes, not on the read.** Task A27
   resolved a computed index to the slots a loop walks and wrote it onto the
   read, so `save.TowerInfo[9..17]` claimed a line reads nine slots when at one
   iteration it reads one. Measured: **all 24 span sites are inside a loop body
@@ -3839,7 +3839,7 @@ the code path is pinned by tests instead.
   only place it was wrong. The read is left as the compiler wrote it and the
   loop header carries `# walks save.TowerInfo[9..17]` -- 24 sites become 11
   notes across 10 rules. `#` appears nowhere else in the 1,070 rules.
-- **The atlas records that two routes reached the same slot.** Task 24's write
+- **The atlas records that two routes reached the same slot.** Task A24's write
   inference and its transcription agree on **106 of the 143 recorded slots**,
   disagree on 11, and 26 are never written at all -- computed on every report
   run and written down nowhere. Each entry now carries `corroborated_by`,
@@ -3852,7 +3852,7 @@ the code path is pinned by tests instead.
   names are the *container the value was read from*, so `save.UserInfo[0]` --
   the player's username -- would have been printed `?OptionsList`.
 - `overrides/save_indexes.toml` stopped claiming a proposed entry "never reaches
-  the deciphered logic". Task 25 made that untrue; the header now says behind
+  the deciphered logic". Task A25 made that untrue; the header now says behind
   the flag only, marked only, and never in a capture.
 - **One rule's temporaries no longer leak into the next.** The rewriter cleared
   its inline map with the assignment that filled it, so every candidate value
@@ -3879,7 +3879,7 @@ the code path is pinned by tests instead.
 
 ## 4.28.6 — 2026-08-28
 
-- Task 29 gains part C: 595 write-derived save-slot proposals never reached the
+- Task A29 gains part C: 595 write-derived save-slot proposals never reached the
   overrides file, so `--with-proposals` shows only the 143 transcribed ones.
 
 ## 4.28.5 — 2026-08-28
@@ -3890,18 +3890,18 @@ the code path is pinned by tests instead.
 
 ## 4.28.4 — 2026-08-28
 
-- Task 09 gains a third counter: the save-slot atlas covers 5 of the 28 save
+- Task 4 gains a third counter: the save-slot atlas covers 5 of the 28 save
   keys `idleon-efficiency` names, leaving roughly 53 names untranscribed.
 
 ## 4.28.3 — 2026-08-28
 
-- Task 29 gains part B: a span rendered inside a loop body says a rule reads
+- Task A29 gains part B: a span rendered inside a loop body says a rule reads
   nine slots when it reads one. All 15 spans are inside loop bodies.
-- Task 27 archived to done/; prompt written for 29.
+- Task A27 archived to done/; prompt written for 29.
 
 ## 4.28.2 — 2026-08-28
 
-- Corrected a finding Task 27 recorded a wrong diagnosis for, and raised it as
+- Corrected a finding Task A27 recorded a wrong diagnosis for, and raised it as
   its own task. The rewriter carries **one rule's temporaries into the next**:
   `rewrite()` clears its inline map with the very assignment that fills it, so
   `_collect_inlinable` renders every candidate value through the *previous*
@@ -3917,8 +3917,8 @@ the code path is pinned by tests instead.
 - `logic --markdown` deciphered the whole corpus **twice** -- once for the pages
   and again for `_rules.json` -- while the comment above that call said
   "Deciphered once, then written three ways". Every per-run count a decipherer
-  carries was therefore exactly double: the indexed-read counts Task 27 added,
-  and Task 25's save-slot count, which is why `526 proposals` was recorded for a
+  carries was therefore exactly double: the indexed-read counts Task A27 added,
+  and Task A25's save-slot count, which is why `526 proposals` was recorded for a
   file holding 263. The records are now built from the rules the page loop
   already deciphered. The 60 pages, `_rules.json` and `_residue.json` are
   byte-identical before and after; only the reported numbers move, to the true
@@ -3983,28 +3983,28 @@ the code path is pinned by tests instead.
 
 ## 4.27.6 — 2026-08-27
 
-- Tasks 27 and 28 merged into one logic overhaul: five parts, ordered
+- Tasks A27 and A28 merged into one logic overhaul: five parts, ordered
   cheapest-and-safest first, with the loop-header transform last and alone.
 
 ## 4.27.5 — 2026-08-27
 
-- Added Task 28: engine identifiers leaking into the rendered logic (673 sites,
+- Added Task A28: engine identifiers leaking into the rendered logic (673 sites,
   most untracked by the residue count), and the mangled loop headers that make a
   rule unreadable even when every name in it is right (182 across 121 rules).
 
 ## 4.27.4 — 2026-08-27
 
-- Task 27 also covers two-dimensional slots: 1,012 reads the atlas cannot key,
+- Task A27 also covers two-dimensional slots: 1,012 reads the atlas cannot key,
   and a check that the 16 existing `Holes` entries are not naming a row as a slot.
 
 ## 4.27.3 — 2026-08-27
 
-- Task 27 also extends `--with-proposals` to input names: Task 25's flag reaches
+- Task A27 also extends `--with-proposals` to input names: Task A25's flag reaches
   save slots only, so 20 proposed input names had no way to appear.
 
 ## 4.27.2 — 2026-08-27
 
-- Task 27 scoped to every computed save index: all 539 classified into four
+- Task A27 scoped to every computed save index: all 539 classified into four
   groups, each with its own rendering.
 - Corrected the count from 943 to 539 — the earlier pass swept in 263 literals
   carrying proposed names and double-counted nested brackets.
@@ -4039,13 +4039,13 @@ the code path is pinned by tests instead.
 
 ## 4.26.2 — 2026-08-27
 
-- Added Task 25: an opt-in flag to render proposed save-slot names with every
+- Added Task A25: an opt-in flag to render proposed save-slot names with every
   one visibly marked, and a session-scoped bundle fixture plus a slow marker to
   take the suite from 63 seconds to about 25.
 
 ## 4.26.1 — 2026-08-27
 
-- Board swept at 4.26.0: Tasks 22 and 24 done and archived, branches deleted.
+- Board swept at 4.26.0: Tasks A22 and A24 done and archived, branches deleted.
 - Verified both against their acceptance criteria rather than their commits.
 
 ## 4.26.0 — 2026-08-27
@@ -4108,37 +4108,37 @@ the code path is pinned by tests instead.
 ## 4.25.7 — 2026-08-27
 
 - Recorded express permission to use `idleon-efficiency`'s source, and that its
-  author maintained WikiBot 3.0. Task 24 harvests the atlas with attribution;
+  author maintained WikiBot 3.0. Task A24 harvests the atlas with attribution;
   the corroboration rule stands, because permission settles what may be copied
   and not whether a name is right.
 
 ## 4.25.6 — 2026-08-27
 
-- Task 24 gains `idleon-efficiency` as a second opinion: 170 named save-index
+- Task A24 gains `idleon-efficiency` as a second opinion: 170 named save-index
   bindings, the `OptLacc` to `OptionsListAccount` key mapping, and the rule that
   it corroborates rather than sources. Decision 76c.
 
 ## 4.25.5 — 2026-08-27
 
-- Added Task 24: infer the numbered save slots from the game's writes.
+- Added Task A24: infer the numbered save slots from the game's writes.
 - Reopened decision 76 as 76b, on two stated grounds — the developer has no
   documentation, and 76's own proposed route was mis-measured.
 
 ## 4.25.4 — 2026-08-27
 
-- Task 23 folded into Task 22, and Task 22 gained a third part: the changelog
+- Task A23 folded into Task A22, and Task A22 gained a third part: the changelog
   showing a new row's data, diffing inside lists and nested objects, and heading
   a row by its display name rather than its internal number.
 
 ## 4.25.3 — 2026-08-27
 
-- Added Task 23: a whole rule shown as one 1,800-character line still hides the
+- Added Task A23: a whole rule shown as one 1,800-character line still hides the
   change. Measured on `KillPerKill` — 80 characters changed of 3,580 shown.
 
 ## 4.25.2 — 2026-08-27
 
 - Board swept and re-measured at 4.25.1: porting 130/159, naming 36/304.
-- Tasks 11, 19, 20 and 21 archived to `done/`; Task 10's brief archived as
+- Tasks A11, A19, A20 and A21 archived to `done/`; Task A10's brief archived as
   folded into 09. Twenty-one merged branches deleted.
 
 ## 4.25.1 — 2026-08-27
@@ -4404,7 +4404,7 @@ Nothing else on 1.20a is affected: the only other such pair is
 
 ## 4.7.1 — 2026-08-26
 
-- Board: Task 18 done at 4.7.0; executive summary re-measured.
+- Board: Task A18 done at 4.7.0; executive summary re-measured.
 
 ## 4.7.0 — 2026-08-26
 
@@ -4429,9 +4429,9 @@ Nothing else on 1.20a is affected: the only other such pair is
 
 ## 4.6.4 — 2026-08-26
 
-- Added Task 19: the 80 placeholder columns go to the developer question list,
+- Added Task A19: the 80 placeholder columns go to the developer question list,
   the changelog gains wiki-style tables, and the logic diff renders prose.
-- Board: Task 18 marked done at 4.6.3; its brief and prompt archived.
+- Board: Task A18 marked done at 4.6.3; its brief and prompt archived.
 
 ## 4.6.3 — 2026-08-26
 
@@ -4572,11 +4572,11 @@ Nothing else on 1.20a is affected: the only other such pair is
 - The game's patch notes move to `generated/exported/<version>/changelog.md`,
   beside the rest of that build's output, and `overrides/` moves inside the
   package. The repository root is down to 11 entries.
-- Added Task 18: multi-hop name linking, images filed by repository with
+- Added Task A18: multi-hop name linking, images filed by repository with
   `_other/` for the rest, a naming sweep, and sprite GIFs.
 - Recorded that 631 of 962 sprite atlases are catalogued but absent from the
   image export, while the export's own count reconciles.
-- Board: Tasks 09, 10 and 11 marked done.
+- Board: Tasks 4, A10 and A11 marked done.
 
 ## 4.3.0 — 2026-08-26
 
@@ -4646,14 +4646,14 @@ Nothing else on 1.20a is affected: the only other such pair is
 
 - Archived twelve done briefs and their prompts to `done/`; the live board is
   three tasks, not seventeen.
-- Folded Tasks 12 and 17 into Task 11 as one brief, and compressed it.
+- Folded Tasks A12 and A17 into Task A11 as one brief, and compressed it.
 - Compressed the decision log's fattest entries; recorded decisions 107 and 108
   on how briefs and decisions are written.
 - Corrected the read-in figure quoted since 2026-08-25: it was ~9,500 tokens and
   is measured at 14,800-17,900.
 - Recorded decision 109: internal ids resolve to shipped display names, a lookup
-  rather than a proposal, folded into Task 10.
-- Noted in Task 11 that `logic --version` reads the installed game, not the
+  rather than a proposal, folded into Task A10.
+- Noted in Task A11 that `logic --version` reads the installed game, not the
   version named.
 
 ## 4.1.2 — 2026-08-26
@@ -4798,7 +4798,7 @@ actually be fixed, because 1.20's bundle and pak are archived.
 ### Known, and deliberately carried
 
 - Archived images are gzip streams with a `.png` extension and do not open.
-  Fixed while rebuilding the cache in Task 16.
+  Fixed while rebuilding the cache in Task A16.
 - 1.19's non-data artefacts are frozen as old-code output, permanently.
 - 41% of 3.0's item data is ported; the rest is tracked in
   `docs/still-to-port.md`.

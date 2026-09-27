@@ -37,7 +37,7 @@ a bracket or a line break.
 
 **The two are independent, and assuming otherwise is what this field exists to
 stop.** A rewrite rule changes every rule's text and no exported key, so it is
-`format: false` and `renderer: true`. Tasks 33 and 37 were exactly that, both
+`format: false` and `renderer: true`. Tasks A33 and A37 were exactly that, both
 declared `format: false`, and the next changelog reported **247 changed rules
 against a true 20** -- our own reformatting, read and carried forward as the
 game's. The archive stores rendered text, so nothing else can see it.
@@ -59,7 +59,7 @@ one. Measure both.
 the pass count alone: a checkout that holds no extracted build skips every check
 against the real corpus and still prints a number that reads as green.
 
-Task 115 is what this is for. It grew the logic corpus by a hundred rules, took
+Task A115 is what this is for. It grew the logic corpus by a hundred rules, took
 the engine-namespace residue from 22 to 28 past a bound of 22, and shipped on a
 worktree run of `3346 passed, 90 skipped`. The two checks that would have caught
 it were among the ninety, and `main` was red for three tasks.

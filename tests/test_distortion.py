@@ -25,7 +25,7 @@ def _body(raw: bytes, function: str = "_customBlock_Demo"):  # type: ignore[no-u
 
 class TestALoopBoundTheBodyMoves:
     def test_a_bound_reading_a_name_the_body_rebinds_is_found(self) -> None:
-        # `ArbitraryCode.CardChanceDaily` as it read before Task 51: the page
+        # `ArbitraryCode.CardChanceDaily` as it read before Task A51: the page
         # indexes an item from the second iteration where the game indexes the
         # map, and every token is still there, so no drop check can see it.
         formula = (

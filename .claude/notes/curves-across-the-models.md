@@ -7,12 +7,12 @@ Architect should write it as one."* It carries the measurements so whoever
 writes the task does not have to take them again.
 
 Everything below was measured on 2026-09-05 against
-`generated/exported/latest/repo`, 165 repositories, on the branch for task 79.
+`generated/exported/latest/repo`, 165 repositories, on the branch for task A79.
 
-## What task 79 did, and why
+## What task A79 did, and why
 
 `Bubble` held three columns — `x1`, `x2` and a `scaling` naming the game's own
-function. They are one fact. Task 79 replaced them with a single
+function. They are one fact. Task A79 replaced them with a single
 `scaling: Scaling | None`, `Scaling` moving out of `talent_detail.py` into
 `models/common/scaling.py` where anything can hold it.
 

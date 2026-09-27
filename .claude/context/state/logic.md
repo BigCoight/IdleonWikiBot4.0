@@ -9,7 +9,7 @@ moved is kept.
 
 **Current: 1,678 rules on 1.21**, over 187 functions. It was 1,069 until the
 extractor started reading chained and minified dispatch (see *Which branches the
-bundle holds*), 1,578 after that, and task 115 added the 100 functions that
+bundle holds*), 1,578 after that, and task A115 added the 100 functions that
 dispatch on nothing and are one rule whole.
 
 ---
@@ -124,7 +124,7 @@ is visibly closed rather than merely absent.
 **The two columns are counted apart because they move for different reasons.** A
 branch rule is one arm of a dispatch, and its count moves when a dispatching
 function gains arms; a whole function is a rule with no dispatch in it, and that
-count moves when the corpus takes in another function. Task 115 added 100 of the
+count moves when the corpus takes in another function. Task A115 added 100 of the
 second and not one of the first, and a single column would have reported that as
 five categories leaking.
 
@@ -289,7 +289,7 @@ what the collapse would fold.
 Terms on one rendered change line, counted on the maths with the assignment
 target excluded.
 
-| Terms | Task 22 | Task 26 | Task 33 |
+| Terms | Task A22 | Task A26 | Task A33 |
 | --- | ---: | ---: | ---: |
 | 1 — correct | 53 | 84 | 74 |
 | 2 | 15 | 5 | 3 |
@@ -299,7 +299,7 @@ target excluded.
 The worst two lines were **22 terms and 953 characters** — whole `return`
 statements. Neither survives.
 
-### After Task 45, on 1.20b -> 1.20c re-derived
+### After Task A45, on 1.20b -> 1.20c re-derived
 
 The bar is unchanged; what changed is that the rule now prints under the bullets,
 so a count is checkable rather than asserted.
@@ -459,7 +459,7 @@ halves. All 17 pass against the newer build and **none asserts a 1.19 value.**
 - `Spelunk.ShopUpgBonus` opens `if (save.PlayerDATABASE == 1)` where the bundle
   says `if (1 == i)` — the inliner substituting an input.
 
-## Colour and repeated reads (Task 49, measured on 1.20c)
+## Colour and repeated reads (Task A49, measured on 1.20c)
 
 **The corpus the highlighter sees.** 1,069 rules, **13,744 rendered lines** at the
 88-column per-read layout -- not the 5,971 the brief carried, which predates that
@@ -481,7 +481,7 @@ punctuation 34,092 · number 19,044 · operator 16,859 · call 8,339 · keyword 
 · annotation 486 · marker 470 · comment 12.
 
 **Names this project invented: 1,132 sites**, not the 691 the brief counted --
-`index` 560, `temp` 301 (Task 33's scratch rename, uncounted), `index2..4` 120,
+`index` 560, `temp` 301 (Task A33's scratch rename, uncounted), `index2..4` 120,
 and `*_entry` 151.
 
 **What renders plain**, and should: `t` 1,907 sites, `i` 604, `s` 592, `r` 297,
@@ -502,7 +502,7 @@ locals **23 -> 62**, four inside a body. 43 rules change. The brief's 250 units 
 39,500 characters were counted without widening the unit over its pure call and on
 an older corpus.
 
-## Known and not fixed (Task 49)
+## Known and not fixed (Task A49)
 
 - **The `SPAN` kind never fires on real output.** All seven span lines sit inside
   a comment, and decision 29 is why -- a span goes on the loop's header, which is
@@ -515,13 +515,13 @@ an older corpus.
   output; `cli/logic.py` already warns about exactly this.
 - **`Refinery.FuelCalc` disagrees with the bundle** in the value check
   (-10.169174 against 0.0), on 1.20c and before this task. Its text is byte
-  identical either side of Task 49.
+  identical either side of Task A49.
 
-## What a renderer change does to a changelog (Task 52, 2026-08-31)
+## What a renderer change does to a changelog (Task A52, 2026-08-31)
 
 **The archive stores the deciphered logic as text, so our own rewriting reads as
 the game changing.** The recorded case is 1.20b -> 1.20c: **247 changed rules by
-default against 20 with `--rederive`**, with Tasks 33, 45 and 48 in between. Five
+default against 20 with `--rederive`**, with Tasks A33, A45 and A48 in between. Five
 of Sailing's six were `if (len(x) > 0):` losing a bracket and
 `return if X then A else B` unfolding into `if`/`else` -- both ours.
 
@@ -688,7 +688,7 @@ product three times in each of three branches.
 **182 of the corpus's 227 range loops are renamed to `index`; 45 keep the
 compiler's letter**, up from 34 -- a counter the body writes keeps its letter,
 because `index` is a promise the next line breaks.
-## Everything named, and what nothing reaches (Task 50, measured on 1.20c)
+## Everything named, and what nothing reaches (Task A50, measured on 1.20c)
 
 **One schema over seven backlogs**, so "how much of this game is named" is a
 question that can be asked. `python -m idleonwikibot naming --report`.

@@ -54,7 +54,7 @@ below only where a decision turns on it.
 - `Spelunky[34]`, `Spelunky[37]`, `HolesInfo[52]` keep `evidence = "rule"`.
   Maintainer: *"leave them for now."* Deferred, not missed.
 
-### The save-key table (Task 24)
+### The save-key table (Task A24)
 
 **The mapping is extracted, not inferred.** The game's own serialiser calls
 `addSaveEntryList("OptLacc", getGameAttribute("OptionsListAccount"))`.
@@ -92,7 +92,7 @@ below only where a decision turns on it.
   test is deliberately weak; most of what it raises is compatible, because the
   container is often the *system* a slot belongs to rather than its meaning.
 
-### Depth (Task 27)
+### Depth (Task A27)
 
 **A slot is keyed by a path of any depth; `index = N` still means `path = [N]`.**
 - `save.Breeding[2][4]` was previously inexpressible, and the annotator put
@@ -119,7 +119,7 @@ was invisible.
 `Breeding` has deep writes but not at `(2,4)`. So `save.Breeding[2][4]` became
 *expressible* without becoming *known*.
 
-### Corroboration, not names (Task 29)
+### Corroboration, not names (Task A29)
 
 **The write inference has no name to write down; the atlas records its agreement instead.**
 - Of **813** write-derived proposals: **508 have no name at all**; of the 305
@@ -136,9 +136,9 @@ was invisible.
   unblended** — it says where the *name* came from.
 
 **The file's header no longer claims a proposal cannot reach the logic.** It said
-so for a fortnight after Task 25 made it untrue.
+so for a fortnight after Task A25 made it untrue.
 
-### What a real save is worth (Task 35)
+### What a real save is worth (Task A35)
 
 **A save value refutes on its own. It supports only beside something the code already said.**
 - Measured: the saves refute **148** slots (138 called flags that hold something
@@ -175,7 +175,7 @@ so for a fortnight after Task 25 made it untrue.
 
 **Nothing was promoted to `confirmed`.** That stays the maintainer's edit.
 
-### The game's own code as oracle (Task 38)
+### The game's own code as oracle (Task A38)
 
 **The live client is not the oracle. The game's own code, run offline, is.**
 - The CDP route was built and deleted: it needs the account logged in, claims the
@@ -460,7 +460,7 @@ decision rather than necessity.
 
 **Read the whole chain before touching these. Two counts agreeing is not proof; the bundle is.**
 
-**142 → 161 → Task 26.** Final position, sourced in `ActorEvents_1`:
+**142 → 161 → Task A26.** Final position, sourced in `ActorEvents_1`:
 
 ```
 walking: getCurrentFrame() < _MovingFrame || getCurrentFrame() > _DeathFrame - 2
@@ -473,7 +473,7 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
   (161 reversed 142's "last frame of the idle" reading.)
 - **Frame `DeathFrame - 1` belongs to nothing.** A walking monster shows
   `MovingFrame .. DeathFrame - 2`; a dying one starts **at** `DeathFrame`.
-  (Task 26; 161 had not read the `- 2` in the clause beside it.)
+  (Task A26; 161 had not read the `- 2` in the clause beside it.)
 - It is not a frame lost: **on 170 of 219 sheets it is pixel-identical to frame
   `MovingFrame`** — the strip closing its loop. Including it played the same pose
   twice at the seam, which is the stutter the maintainer saw.
@@ -526,7 +526,7 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
 - Six placeholders sit on models no repository owns; counted in the internal notes
   rather than given an invented address.
 
-**Task 15's rules that outlived the build:**
+**Task A15's rules that outlived the build:**
 - Generates the save-slot and ragged-index sections only.
 - Verdicts persist in `overrides/names/save_containers.toml` and
   `overrides/names/section_indexes/`, read live rather than trusting a report.
@@ -536,7 +536,7 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
 - The public document is checked for this project's vocabulary **at generation,
   and the check is a test.**
 
-**Task 25: a proposed save-slot name is opt-in, per-index, and marked in the rendering.**
+**Task A25: a proposed save-slot name is opt-in, per-index, and marked in the rendering.**
 - `save.OptionsListAccount[71 ?Dungeon XP]` against confirmed `[71 = Dungeon XP]`.
   The `?` is plain text so it survives a copy-paste; colour alone would not.
 - Off by default — verified byte-identical over 60 pages plus `_rules.json` and
@@ -626,7 +626,7 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
 
 ---
 
-## Everything carries a verdict (Task 50)
+## Everything carries a verdict (Task A50)
 
 **These are unnumbered on purpose: a second worktree was open while they were
 written, so the architect assigns the numbers at merge.**
@@ -843,7 +843,7 @@ holds it.
 
 ---
 
-## Every proposal is written down (Task 55)
+## Every proposal is written down (Task A55)
 
 **224. A proposal that carries a name is written into the file that can print it; one that carries no name is not.**
 - The complaint was that `--with-proposals` had almost nothing to show. Measured
@@ -900,7 +900,7 @@ holds it.
   outlived its claim, and the correction says what a person needs before typing:
   code appends, code never edits, what you wrote stands.
 
-## Every way the game reaches a slot (Task 55)
+## Every way the game reaches a slot (Task A55)
 
 **227. A slot number a loop fixes is arithmetic, and it is followed; anything else is declined with its reason and its count.**
 - Measured on 1.20d: **38,961 of 49,536 subscripts on a save container are a
@@ -966,7 +966,7 @@ holds it.
   container on a real slot number. A use *before* every binding is attributed to
   nothing.
 
-## The paired index (Task 55)
+## The paired index (Task A55)
 
 **233. A save slot the game reads beside a shipped row, at the same index in one expression, is indexed by that table's rows.** *New evidence class.*
 - **What it claims:** the container is indexed by that table's rows -- not that
@@ -1036,7 +1036,7 @@ holds it.
   proposal is not an answer, and the question list is where what cannot be
   settled is asked. Decision 22 is why that is right rather than an oversight.
 
-## What a run of slots is for (Task 56)
+## What a run of slots is for (Task A56)
 
 **238. A save slot the game measures against a block it named, at the same index in one expression, is measured against that quantity.** *New evidence class.*
 - **What it claims:** the slot at `offset + i` is on the same scale as
@@ -1163,9 +1163,9 @@ holds it.
 
 ---
 
-## What the `.mbs` files hold (Task 60)
+## What the `.mbs` files hold (Task A60)
 
-**These six are unnumbered on purpose.** Task 57 was running alongside and both
+**These six are unnumbered on purpose.** Task A57 was running alongside and both
 branches append here; the numbers are the architect's to assign at merge.
 
 **The format describes itself, and the description is read rather than written down.**
@@ -1257,7 +1257,7 @@ branches append here; the numbers are the architect's to assign at merge.
 **`game.mbs` corroborates the container universe and its lengths are starting values.**
 - The game's own attribute list declares 254 attributes, and **all 122 of the 122
   containers the bundle indexes are among them**. That is the universe confirmed
-  from outside the JavaScript, independent of every route Tasks 50, 55 and 56
+  from outside the JavaScript, independent of every route Tasks A50, A55 and A56
   built -- and it names nothing inside any container.
 - **A declared length is not an extent.** `MonsterRespawnTime` is declared 12 long
   and the bundle indexes slot 468 of it; `NodeLength` is declared 31 and reaches
@@ -1676,7 +1676,7 @@ worth measuring before calling the remainder hard.**
 
 ## Where an item comes from
 
-**Unnumbered on purpose. Task 70 is in flight and may be taking numbers in this
+**Unnumbered on purpose. Task A70 is in flight and may be taking numbers in this
 directory; the architect assigns these on merge.** Nothing below depends on a
 number, and each is written to stand where it is put.
 

@@ -20,7 +20,7 @@
 # repository nobody reads still tells you when the game changed it.
 #
 # WHAT THIS IS NOT. It is not a claim that the repository should not exist.
-# Task 68 settled that separately and removed nothing: a consumer imports the
+# Task A68 settled that separately and removed nothing: a consumer imports the
 # exported files by name, and deleting one breaks it. A repository stays, is
 # exported, and simply does not get a page.
 #

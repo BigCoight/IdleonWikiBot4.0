@@ -1,6 +1,6 @@
 # Sixty-one files are over the four-hundred-line cap
 
-Measured over `idleonwikibot/` after Task 116, which was asked to report these
+Measured over `idleonwikibot/` after Task A116, which was asked to report these
 rather than fix them.
 
 `.claude/standards/coding_style.md`, under *Length and depth*:
@@ -26,7 +26,7 @@ The other 55 run from 866 (`core/tools/reports/repo_overlap.py`) down to 403
 
 ## What this is not
 
-**It is not a request to split all 61.** Task 114 split
+**It is not a request to split all 61.** Task A114 split
 `core/tools/reports/questions.py` from 1,643 lines to three modules of 786, 584
 and 381, and recorded that two of the three stop over the cap on purpose --
 `context/decisions/foundations.md`, *"The question list is three modules and one
@@ -34,7 +34,7 @@ of them is the document"*. The same question has to be asked of each of these,
 and for several of them the answer will be the same: the file is one document
 and the split would be arbitrary.
 
-**Prose is not the reason any of them is long.** Task 116 measured it: the six
+**Prose is not the reason any of them is long.** Task A116 measured it: the six
 worst carry 3,370 lines of docstring and comment between 9,099 lines of file,
 and the prose is specification rather than narrative after that task. Splitting
 on the docstrings would move the prose and leave the code where it is.
@@ -49,6 +49,6 @@ and could be one module per subject. `overrides.py` is one reader per override
 file and the folder taxonomy is already the grouping. `views.py` is one context
 builder per page of the app.
 
-The check that makes any of them safe is the one Task 114 used: **the generated
+The check that makes any of them safe is the one Task A114 used: **the generated
 artefact is byte-identical either way**, and for `views.py` and `changelog.py`
 that is a rendered page rather than a file, so the check is the test suite.

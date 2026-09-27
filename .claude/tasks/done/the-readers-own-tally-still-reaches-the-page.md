@@ -12,12 +12,12 @@ separately as `totalBonus`. It splits exactly two shapes: a part beginning
     54-56    "which is currently ^!"
 
 Those are a count of the reader's own, which is what `^` and `#` always are, and
-the page has no reader. They render `?` since task 104 -- *"You've found ? of
+the page has no reader. They render `?` since task A104 -- *"You've found ? of
 these so far"* -- where before they rendered `x`. Both are noise; neither is
 wrong in a way that misleads.
 
 **Why this was left alone.** `_says` decides what `Description` holds, and
-`Description` is a published Cargo field whose bytes task 104 was required not
+`Description` is a published Cargo field whose bytes task A104 was required not
 to move. Widening the split changes it for every row it fires on, which is a
 measurement and a decision of its own: whether a clause the game writes without
 parentheses is a readout, or whether the rule should be *any clause holding a

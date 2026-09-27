@@ -40,7 +40,7 @@ defeats delta compression and costs its full size forever.
 
 ## Per-patch churn
 
-**1.20b → 1.20c** (2026-08-30, the first patch taken live since Task 32):
+**1.20b → 1.20c** (2026-08-30, the first patch taken live since Task A32):
 
 | | |
 | --- | ---: |
@@ -75,7 +75,7 @@ rather than trusted.**
 ## `archive/blobs/` is frozen, and it had to be
 
 Decision 86 demoted it to a cache because *"with the paks kept they are
-recoverable"*. **Measured while implementing Task 16, that was not yet true**:
+recoverable"*. **Measured while implementing Task A16, that was not yet true**:
 only 1.20's pak was archived, and **76 blobs totalling 2.5 MB were referenced by
 1.19 and by nothing else** — the *before* half of redrawn art. Deleting the
 directory would have destroyed them.
@@ -110,8 +110,8 @@ warning that points at re-derivation will not fire.
 ## The format warning fired, and what it was right and wrong about
 
 **2026-08-30, 1.20b (fmt 3) → 1.20c (fmt 5): decision 96's warning fired for the
-first time on a pair that mattered.** Task 19 had found it stuck at 0 on both
-sides; Task 43 is the first comparison to cross a real boundary. Quoted:
+first time on a pair that mattered.** Task A19 had found it stuck at 0 on both
+sides; Task A43 is the first comparison to cross a real boundary. Quoted:
 
 > These two captures were written by different shapes of exported data -- format
 > version 3 against 5. Fields our own models gained or lost between them will be
@@ -128,7 +128,7 @@ than the warning's own wording:**
 | LOGIC | **247 changed rules → 20** |
 
 **The whole contamination was in the logic and none of it was in the data.**
-Formats 4 and 5 were Tasks 33 and 37 changing how the logic *renders* -- `s` to
+Formats 4 and 5 were Tasks A33 and A37 changing how the logic *renders* -- `s` to
 `index`, `for (b < d)` to `while b < d`, `n.__cast(...)` unwrapped -- and no
 model's shape moved. **227 of the 247 changed rules were ours.**
 

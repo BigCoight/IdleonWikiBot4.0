@@ -176,7 +176,7 @@ because the shape decides how the score is computed.
 
 ## What the fork called the columns nobody has named
 
-**Moved here from the model docstrings, 2026-08-30 (Task 44).** These were the
+**Moved here from the model docstrings, 2026-08-30 (Task A44).** These were the
 only record of them. A fork's field name is **weak evidence** — it is one reader's
 guess, made from the same data and with no more of the game's own word behind it
 than ours — but it is evidence, and the columns it names are the ones on
@@ -192,7 +192,7 @@ developer can be checked against what somebody else concluded.
 | `PetStats`, five unnamed | `petId`, `x1`–`x4`, `unlockOrder` | the same neutral names |
 | `DropTable`'s own key | `subTable` | `name` — the relationship, not the thing |
 
-**A second reader's names, recorded on the same footing** (2026-08-30, Task 47).
+**A second reader's names, recorded on the same footing** (2026-08-30, Task A47).
 `idleon-efficiency` ships generated repositories for four of the tables ported in
 the third batch. It is decision 76c's second opinion, and about a *shipped
 table's columns* it has no more of the game's word behind it than the fork does,

@@ -177,11 +177,11 @@ capture button.
 - The number stays beside the name — `Castle Convene  (225)` — because a rule
   reading `Talent(1, 225)` must stay findable. **The other 22 numeric-keyed
   repositories are left alone**: they have no name to show, which is a naming gap
-  for Task 09, not a rendering one.
+  for Task 4, not a rendering one.
 - `RowStyle` carries the field and applies 22's guard: **a name that is the key
   spelled back is not a name.**
 
-**Many rows saying one thing are said once, and counted.** (Task 33)
+**Many rows saying one thing are said once, and counted.** (Task A33)
 - `SlabItemSortRepo` reported **1,514 changed rows** on 1.19→1.20, every one
   `Order` rising by 1, 4, 5, 13 or 14 — fourteen items inserted into the ordering
   and every later item shifted. `ItemRepo` is 1,509 of 1,518 the same way.
@@ -252,7 +252,7 @@ them something that has gone wrong:
 
 ---
 
-## One way in (Task 40, 2026-08-29)
+## One way in (Task A40, 2026-08-29)
 
 **169. The machinery lives in `idleonwikibot/core/`; only the three folders a person adds to stay at the top.**
 - Decision 102 collapsed the root from 26 entries to 12 and measured why: *"the
@@ -322,7 +322,7 @@ them something that has gone wrong:
 
 ---
 
-## The argument scheme (Task 40, the maintainer's, 2026-08-29)
+## The argument scheme (Task A40, the maintainer's, 2026-08-29)
 
 *"Clean up and unify the cli... we need to make all the cli arguments uniform."*
 Then: *"I actually want you to decide the CLI arguments... I want the GUI to
@@ -370,7 +370,7 @@ follow."* Five rules, signed off before implementation.
   ```
 
   No bundle has two rows matching the pattern, so the single answer is never a
-  coin toss. `store/stated_version.py` was built by Task 32 for the recovery
+  coin toss. `store/stated_version.py` was built by Task A32 for the recovery
   sweep and **nothing else used it.**
 - **So the CLI's standing claim was false.** `extract --version`'s help said
   *"Not stored in the bundle -- the game reads it from the server -- so it must
@@ -527,9 +527,9 @@ writing to without being able to be pointed at.
 
 ---
 
-## The visual pass (Task 42, 2026-08-30)
+## The visual pass (Task A42, 2026-08-30)
 
-Task 40 fixed the seven awkwardnesses its brief listed and stopped there. Asked
+Task A40 fixed the seven awkwardnesses its brief listed and stopped there. Asked
 whether the result looked like a modern application, the honest answer was no:
 the structure was right and the styling was thin. This is the design pass, and
 six things were settled before any of it was written.
@@ -618,7 +618,7 @@ six things were settled before any of it was written.
 
 ---
 
-## The rule is the address (Task 45, 2026-08-30)
+## The rule is the address (Task A45, 2026-08-30)
 
 **The rule itself is printed under the edit bullets, marked in place.** The
 maintainer, reading `exported/1.20c/changelog/logic/Sailing.md`: *"This changelog
@@ -753,7 +753,7 @@ functions, new images, new sprites, whatever is new in the patch."*
 
 ---
 
-## The pseudocode is drawn in its kinds (Task 49, 2026-08-30)
+## The pseudocode is drawn in its kinds (Task A49, 2026-08-30)
 
 **201. One classifier, three renderers.** `logic/highlight.py` answers *what is
 this token* and nothing about how it is drawn; the written pages, the changelog
@@ -778,7 +778,7 @@ terminal consumes them as ANSI.
 ` ``` ` fence to a `<pre>`, which is what the changelog already used.
 - A fence renders nothing inside it, so a fenced rule can be code or it can be
   highlighted and **not both** -- and making the same choice on the changelog
-  would have cost Task 45's marking, which is the content there.
+  would have cost Task A45's marking, which is the content there.
 - `<pre>` escapes `<`, `>` and `&` and leaves the build's own text alone, so
   nothing reopens the escaping the fence was avoiding.
 - The maintainer reads these locally, so the one argument for a fence -- that
@@ -904,7 +904,7 @@ toggle but keeps its `<pre>`.** *(Extends 213.)*
 
 ---
 
-## The app is worth reading (Task 57, 2026-09-01)
+## The app is worth reading (Task A57, 2026-09-01)
 
 Six phases in one pass: two corrections that survive any layout, the
 rearrangement, two that decorate the new structure, and the page that writes it
@@ -1061,7 +1061,7 @@ that cannot be generated.
   against a sixth copy of a fact.
 - **`overrides/README.md`'s `WRITTEN BY CODE` table had gone stale and is
   corrected here.** It said *"Three places say yes"*; measured 2026-09-01,
-  **93 of 93 files carry the header and 69 say yes** -- Tasks 55 and 56 added
+  **93 of 93 files carry the header and 69 say yes** -- Tasks A55 and A56 added
   `naming --write-proposals` writers to `save_indexes/` (37),
   `section_indexes/` (28), `asset_families` and `logic_inputs` after it was
   written.

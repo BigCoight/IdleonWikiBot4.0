@@ -1,6 +1,6 @@
 # The logic state note counts a corpus two hundred rules ago
 
-**Seen 2026-09-07 while doing task 114.**
+**Seen 2026-09-07 while doing task A114.**
 
 `.claude/context/state/logic.md` carries a residue table -- "**any residue** 215
 of 1,070" -- and every figure in it is from a build with 1,070 rules. The corpus

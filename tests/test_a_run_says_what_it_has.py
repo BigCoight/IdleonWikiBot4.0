@@ -10,7 +10,7 @@ eight and wrote 24 pages, every one of them correct.
 
 And a test decided a build was present with `is_dir()`, so **a half-extracted
 directory passed**. The tests then ran against data that is not there and failed
-as though the data were wrong -- the opposite of what Task 77's skip is for.
+as though the data were wrong -- the opposite of what Task A77's skip is for.
 
 Both survived because no test had either shape.
 """

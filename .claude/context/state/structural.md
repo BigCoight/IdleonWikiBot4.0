@@ -2,7 +2,7 @@
 
 **Measured, not estimated. Re-measure before trusting it.**
 
-## The narrative, removed 2026-08-30 (Task 44)
+## The narrative, removed 2026-08-30 (Task A44)
 
 **Measured before:** 411 marker occurrences across 159 of 546 package files --
 `decision N` 295, `Task N` 52, `2026-` 44, `the maintainer` 39 -- plus **221
@@ -32,7 +32,7 @@ the specification.
 exported from 1.20c before the first edit and again after the last, diff empty.
 That is the check that says Part One moved no behaviour.
 
-## The suite, 2026-08-30 (Task 44)
+## The suite, 2026-08-30 (Task A44)
 
 | Run | Wall | Tests |
 | --- | ---: | ---: |
@@ -75,7 +75,7 @@ outside_data/   saves and recorded answers -- evidence we cannot produce again
 tests/ docs/
 ```
 
-**Measured 2026-08-29, after Task 40:**
+**Measured 2026-08-29, after Task A40:**
 
 | | Files | Lines | |
 | --- | ---: | ---: | --- |
@@ -129,7 +129,7 @@ remembering because neither would have failed a test:
 
 ## The trend, not the series
 
-| | 2026-08-23 | 2026-08-26 | 2026-08-31 (Task 48) |
+| | 2026-08-23 | 2026-08-26 | 2026-08-31 (Task A48) |
 | --- | ---: | ---: | ---: |
 | Python files | 225 | 359 | **683 checked** |
 | Functions over 40 lines *of code* | 20 of 530 (3.8%) | 43 of 1,661 (2.6%) | **60 of 2,285 (2.6%)** |
@@ -182,7 +182,7 @@ says less about whether a person can read it than a function's does.
 
 **`tests/test_imports.py` is one parametrised case per module**, and exists
 because **`mypy --strict` does not execute anything and therefore cannot see a
-circular import** — Task 08 wrote one and only found it by running the tool.
+circular import** — Task A08 wrote one and only found it by running the tool.
 
 ## Conventions that are enforced, not just stated
 
@@ -210,7 +210,7 @@ above. `sprites/transparent_gif.py` invented the transparency colour with
 **unseeded `randrange`**, and `_adjust_palette` filled every unused slot of the
 256-entry table with it. The only unseeded RNG in the package.
 
-**Fixed by Task 52, and the interesting part is the constraint nobody had
+**Fixed by Task A52, and the interesting part is the constraint nobody had
 named.** A deterministic colour derived from the palette is byte-stable and
 *wrong*: Pillow's writer drops a frame whose bytes match its predecessor and does
 **not** give its duration to the frame it kept, so two identical frames become
@@ -245,7 +245,7 @@ reason for:
   `AssetRepo._resource_names`, which reads the same table **and additionally
   explains the actor/sprite distinction.**
 
-## What 168 repositories actually describe (Task 68, 1.20d, 2026-09-01)
+## What 168 repositories actually describe (Task A68, 1.20d, 2026-09-01)
 
 **Every figure re-measured from a fresh export off the 1.20d capture.** The
 committed `generated/exported/latest` was stale at the time -- 165 repositories,
@@ -386,7 +386,7 @@ through 15. Refusing numeric values takes it to 33.
 **A parent is added and nothing is ever taken away.** The maintainer's call,
 after this task had spent five commits retiring files: every table a parent joins
 stays published exactly as it was, because a reader holding one key wants that
-table and a consumer importing it by name has to keep working. Task 68's first
+table and a consumer importing it by name has to keep working. Task A68's first
 pass removed seven exported files; all seven are back.
 
 **170 repositories**, from 168. Two parents added -- `MapRepo`, joining the four
@@ -439,7 +439,7 @@ repository publishes in full -- so these totals differ from the keyed counts
 elsewhere in the report, and the report says so rather than leaving a reader to
 find `MapDataRepo` at 327 in one table and 116 in another.
 
-## Where every item comes from (Task 71, 1.20d, 2026-09-02)
+## Where every item comes from (Task A71, 1.20d, 2026-09-02)
 
 **Fifty repositories name an item id and half of them are not saying where it
 comes from.** The verdicts live in `overrides/names/item_routes.toml`; the live
@@ -501,7 +501,7 @@ Two shapes found and not mined: `InventoryOrder[i] = "<item>"` (9) and
 `GiveItem`.** Thirteen families were recovered from a literal head and one --
 `EquipmentNametag` -- refused, because its numbering skips 6, 38, 39 and 40.
 
-## What improves a stat (Task 73, 1.20d, 2026-09-03)
+## What improves a stat (Task A73, 1.20d, 2026-09-03)
 
 **Re-measured, and four of the brief's figures did not hold.**
 
@@ -601,7 +601,7 @@ bare word puts twenty-odd Trapping rows on a Breeding page and the page looks
 more complete for it. The phrases are `shiny mob`, `shiny pet` and `shiny breed`,
 and Shiny Critter Chance is a bonus of its own.
 
-## Where an item comes from (Task 80, 1.20d, 2026-09-04)
+## Where an item comes from (Task A80, 1.20d, 2026-09-04)
 
 Measured against the main checkout's `generated/sections`, since a worktree holds
 almost none of it. Every figure the brief carried held exactly: 1,971 items,

@@ -233,7 +233,7 @@ them were still wrong.
 | original | walk began one frame early on all 219 sheets |
 | decision 142 | `movingFrame` is the *last* idle frame — **reversed by 161** |
 | decision 161 | both markers are counts — right at the idle end |
-| Task 26 | frame `DeathFrame - 1` belongs to **nothing** — the `- 2` in the clause beside it |
+| Task A26 | frame `DeathFrame - 1` belongs to **nothing** — the `- 2` in the clause beside it |
 
 **Sourced in the bundle, not fitted to a frame count**, because two counts
 agreeing is not proof.

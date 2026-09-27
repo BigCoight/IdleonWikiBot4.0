@@ -166,7 +166,7 @@ def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
     things and still reports success.
 
     **The corpus line is separate because a passing run without it is not a
-    passing run**, and the count alone does not say so. Task 115 grew the corpus
+    passing run**, and the count alone does not say so. Task A115 grew the corpus
     by a hundred rules, took the engine-namespace residue from 22 to 28, and
     shipped on a worktree run of ``3346 passed, 90 skipped`` -- the two checks
     that would have caught it were among the ninety.

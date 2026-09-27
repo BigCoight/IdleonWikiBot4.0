@@ -73,6 +73,6 @@ find a re-included child (decision 141).
 | `D:/Projects/GIT/IdleonSprite/` | the sprite-to-GIF tool this project replaced |
 
 The fork also holds `codefiles/idleon*.txt`, prettified bundles back to 1.04.
-**They were once believed to be the only source of historical versions; Task 32
+**They were once believed to be the only source of historical versions; Task A32
 disproved that** by recovering 49 builds from Steam — with their paks, which the
 codefiles have never had.

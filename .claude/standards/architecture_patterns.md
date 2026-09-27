@@ -107,7 +107,7 @@ Two conventions carry a lot of weight here:
 
 ## Stage 4 — comparison
 
-Four diffs, gathered into one package (Task 03, done 2026-08-25).
+Four diffs, gathered into one package (Task A03, done 2026-08-25).
 
 | What | Module | Reads |
 | --- | --- | --- |
@@ -170,7 +170,7 @@ scheme must key on the hash and treat the label as an annotation, not an
 identity (decisions 27 and 88).
 
 **The bundle does state its own version, and this document said otherwise until
-Task 40 measured it.** `RANDOlist` carries the release banner and the banner
+Task A40 measured it.** `RANDOlist` carries the release banner and the banner
 names the version — `Summer_Event_v1.19`. Across the whole archive, **49 of 49
 captures state one: 21 match their label exactly, 28 agree via a hotfix suffix,
 none state nothing, and none are ambiguous.** What the bundle does *not* carry is
