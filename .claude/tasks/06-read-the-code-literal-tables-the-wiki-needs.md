@@ -1,9 +1,9 @@
-# Task 6 — Read the code-literal tables the wiki needs
+# Task 6 — Review Task 5's repositories, fill its gaps, and read the code-literal tables the wiki needs
 
 **Model:** Opus · **Effort:** `high` · **Size:** L · **Touches:** `core/extract/` or
 `core/logic/` (the pass), new repositories, `repos/world6/ninja_upgrade_repo.py`
-· **Starts after Task 5 merges** — its mapping,
-`.claude/context/state/wiki-table-sources.md`, is on Task 5's branch.
+· **Runs in `../wt-06`**, whose branch holds Task 5's merge and its mapping,
+`.claude/context/state/wiki-table-sources.md`.
 
 ## What and why
 
@@ -13,6 +13,35 @@ tables** with no repository. Task 5 took the custom-list group. What is left for
 the bot is the group `new-repo` cannot reach: **values written as literals in the
 game's code**, not in a list. The wiki agent asked for them in this order, by rows
 waiting.
+
+## Part 0 — Review Task 5 first
+
+**Task 5 was not dispatched by the maintainer.** An inventory worker built it
+unasked — three background subagents, one commit, `a272a6a` — and nobody checked
+it before this branch took its merge (`00bf19b`). Everything after builds on it,
+so it is reviewed first, as work nobody has read.
+
+- **Its 34 new repositories.** For each: are the columns proved — by a rule that
+  reads them, or by the data — or guessed from position? Decision 22 applies to
+  every name it gave. A verdict per repository: kept, fixed, or removed, with
+  the evidence.
+- **Its 7 changed repositories**, and the three defects it says it fixed —
+  `GameClassRepo` pairing each class's family bonus with the next class's name,
+  `Owlz` column 4 moved off the Orion and Poppy upgrades, and the pet arena's
+  wave-2 `Mob3`. Confirm each against the game.
+- **What it missed.** The mapping proposed 46 new repositories; Task 5 made 32,
+  plus `OrionBonusRepo` and `PoppyBonusRepo`, which the mapping did not propose.
+  **The 14 it left are every `HolesInfo` (Caverns) list** — `Sediment`,
+  `DenAmplifier`, `MonumentUnlock`, `MonumentReward`, `BraveryEnemy`,
+  `BraveryLine`, `HarpString`, `Measurement`, `BellMethod`, `JusticeCase`,
+  `JarType`, `JarCollectible`, `BolaiaStudy`, `GambitBonus` — skipped on purpose,
+  because the wiki side reads `HolesInfo` directly in
+  `core/wiki/subjects/caverns/`. **Put this to the maintainer in the question
+  round:** wiki code reading raw sections keeps that data out of the export.
+  Build the 14 only on a yes. Also missing: `NinjaUpgradeRepo`'s unlock levels
+  (row 6 below).
+- **`tests/test_task05_part_c.py`** is named for a task, not for what it tests.
+  Rename it.
 
 ## What to build
 
@@ -45,6 +74,9 @@ width that matches is not evidence. The wiki side takes formula tables and
 presentation; none of that is this task's.
 
 ## Acceptance
+
+- **A verdict on each of Task 5's 41 repositories**, new and changed, with the
+  evidence, and the maintainer's answer on the 14 Caverns lists.
 
 - **Each family's rows traced to the code site** that holds them, per value.
 - **Each repository's rows against the wiki's hand-kept rows**, from the

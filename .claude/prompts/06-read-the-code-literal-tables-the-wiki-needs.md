@@ -2,14 +2,14 @@
 
 | | |
 | --- | --- |
-| **Task** | 6 — Read the code-literal tables the wiki needs |
+| **Task** | 6 — Review Task 5's repositories, fill its gaps, and read the code-literal tables the wiki needs |
 | **Brief** | [`.claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md`](../tasks/06-read-the-code-literal-tables-the-wiki-needs.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
 | **Status** | **Ready now.** Worktree `../wt-06` exists on branch `task-06-code-literals`, which already carries Task 5's merge (`00bf19b`). |
 
-**Why this model.** Reading values out of code is new to this project, and the costly mistake is a plausible value from the wrong place: `_GenINFO` is a scratch list reused across actors, so an index that looks right can belong to another writer. The pass's shape is also a design question that has to be put to the maintainer well.
+**Why this model.** It first reviews 41 repositories nobody has read, where the failure is a column named by its position. Then reading values out of code is new to this project, and the costly mistake is a plausible value from the wrong place: `_GenINFO` is a scratch list reused across actors, so an index that looks right can belong to another writer. The pass's shape is also a design question that has to be put to the maintainer well.
 
 **Why this effort.** `high`: the judgement recurs per family — which function writes the values, and what proves it — rather than sitting in the first turn. **Size L**: a new extraction pass and five families, the largest 655 rows across 44 tables.
 
@@ -23,7 +23,7 @@ Template from `MASTER_STATE.md` with its fields filled and no step removed.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 6 — Read the code-literal tables the wiki needs
+TASK: 6 — Review Task 5's repositories, fill its gaps, and read the code-literal tables the wiki needs
 BRIEF: .claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md
 
 1. READ your brief and the files it names. That list is complete.
