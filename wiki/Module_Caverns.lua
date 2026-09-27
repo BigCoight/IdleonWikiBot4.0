@@ -200,7 +200,29 @@ local RESOURCES = {
     [37] = { text = 'Shilling Stack' },
     [38] = { text = 'Greane Stack' },
 }
-for rupie = 0, 9 do RESOURCES[20 + rupie] = { file = 'Rupie' .. rupie } end
+-- What the wiki calls each rupie, by the game's number. The game draws them
+-- and names none. Editors keep this, one line per rupie.
+local RUPIE_NAMES = {
+    [0] = 'Basic Red Rupie',
+    [1] = 'Basic Green Rupie',
+    [2] = 'Basic Blue Rupie',
+    [3] = 'Decent Yellow Rupie',
+    [4] = 'Decent Purple Rupie',
+    [5] = 'Decent Green Rupie',
+    [6] = 'Elegant Orange Rupie',
+    [7] = 'Elegant Blue Rupie',
+    [8] = 'Elegant Purple Rupie',
+    [9] = 'Master Rupie',
+    [10] = 'White Rupie',
+    [11] = 'Dark Rupie',
+}
+-- Rupies 0 to 9 are also resources 20 to 29, drawn with their picture and name.
+for rupie = 0, 9 do RESOURCES[20 + rupie] = { file = 'Rupie' .. rupie, text = RUPIE_NAMES[rupie] } end
+
+-- A rupie with its picture and the wiki's name for it.
+local function rupie(number)
+    return '[[File:Rupie' .. number .. '.png|link=]] ' .. (RUPIE_NAMES[number] or ('Rupie ' .. number))
+end
 
 -- What the wiki shows for each measurement's stat, by the stat's index in the
 -- game's list (GLOOMIE_KILLS, CROPS_FOUND, ...). A stat not listed shows the
@@ -239,7 +261,7 @@ local METHOD_COSTS = {
     [2] = '[[File:Bits.png|32px|link=]] [[Bits]]',
     [3] = '[[File:Harp Note4.png|link=]] Eighth Note',
     [4] = '[[File:Atoms.png|32px|link=]][[Atom Collider|Atoms]]',
-    [5] = '[[File:Rupie5.png|link=]] Turqoise Rupie',
+    [5] = rupie(5),
 }
 
 -- A number as written, never in exponent notation: whole numbers in full,
@@ -416,8 +438,8 @@ function p.sediments(frame)
 end
 
 -- How many measurements have a picture on the wiki (Measure 1 Icon to Measure
--- 15 Icon; the first is drawn as an opal). Editors raise it as they upload.
-local MEASURE_PICTURES = 16
+-- 16 Icon; the first is drawn as an opal). Editors raise it as they upload.
+local MEASURE_PICTURES = 17
 
 -- How many schematics have a picture on the wiki (Schematic0 to Schematic105).
 -- Editors raise it as pictures are uploaded.
@@ -640,8 +662,8 @@ function p.rupies(frame)
                 local lead = span > 1 and ('rowspan="' .. span .. '"|') or ''
                 cells[#cells + 1] = lead .. (RUPIE_KINDS[jar] or '')
             end
-            cells[#cells + 1] = picture('rupie' .. one.rupie)
-            cells[#cells + 1] = one.needs and (figure(one.needs[2]) .. ' ' .. picture('rupie' .. one.needs[1])) or 'NA'
+            cells[#cells + 1] = rupie(one.rupie)
+            cells[#cells + 1] = one.needs and (figure(one.needs[2]) .. ' ' .. rupie(one.needs[1])) or 'NA'
             if k == at then
                 local lead = span > 1 and ('rowspan="' .. span .. '"|') or ''
                 cells[#cells + 1] = lead .. picture('HoleJar' .. jar) .. '<br>' .. (JARS[jar] or '')
@@ -661,7 +683,7 @@ function p.jars(frame)
         rows[#rows + 1] = {
             picture('HoleJar' .. one.jar) .. '<br>' .. (JARS[one.jar] or ''),
             said(one.bonus, nil, true),
-            one.cost and (figure(one.cost) .. picture('rupie' .. (one.jar - 1))) or 'Unlocked from start',
+            one.cost and (figure(one.cost) .. ' ' .. rupie(one.jar - 1)) or 'Unlocked from start',
         }
     end
     return drawn(frame, classOf(frame, 'wikitable mw-collapsible'), frame.args.caption,
