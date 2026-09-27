@@ -3,19 +3,21 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
+from typing import Any
 
 import pytest
 
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
-from idleonwikibot.core.wiki.subjects.caverns import villagers
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.caverns import layers, villagers
 from idleonwikibot.core.wiki.subjects.caverns.page import caverns_data
+from idleonwikibot.repos.version import Version
 
 
 def _exp(villager: int, reaching: int) -> int:
-    page = caverns_data(None, "1.22")  # type: ignore[arg-type]
-    rows = json.loads(page.text)["villagers"]
-    return int(rows[villager]["exp"][reaching - 2])
+    return int(villagers.villager_rows()[villager]["exp"][reaching - 2])
 
 
 def test_each_villager_matches_the_article_it_replaces() -> None:
@@ -36,14 +38,13 @@ def test_polonai_takes_the_late_multiplier_from_level_13() -> None:
 
 
 def test_every_villager_is_published_to_the_same_level() -> None:
-    page = caverns_data(None, "1.22")  # type: ignore[arg-type]
-    rows = json.loads(page.text)["villagers"]
+    rows = villagers.villager_rows()
     assert [row["villager"] for row in rows] == [0, 1, 2, 3, 4]
     assert {len(row["exp"]) for row in rows} == {villagers.MOST_LEVEL - 1}
 
 
-def test_the_page_is_json_data_the_bot_may_send() -> None:
-    page = caverns_data(None, "1.22")  # type: ignore[arg-type]
+def test_the_page_is_json_data_the_bot_may_send(extracted: Callable[[str], Version]) -> None:
+    page = caverns_data(Source.for_version(extracted("1.22")), "1.22")
     assert data_pages.only_data([page]) == [page]
     assert page.title == "Module:Caverns/data.json"
 
@@ -73,9 +74,7 @@ def test_the_rule_is_the_one_ported(real_decipherer: Decipherer) -> None:
 
 
 def _layer(cavern: int, layer: int) -> dict[str, int]:
-    page = caverns_data(None, "1.22")  # type: ignore[arg-type]
-    rows = json.loads(page.text)["layers"][cavern]["layers"]
-    found: dict[str, int] = rows[layer - 1]
+    found: dict[str, int] = layers.layer_rows()[cavern]["layers"][layer - 1]
     return found
 
 
@@ -109,3 +108,92 @@ class TestTheLayerRules:
             "return (1 + 99 * floor(t / 3)) * (200 * pow(2.2, 1 + "
             "save.Holes[11][round(1 + 2 * t)]) / (1 + ("
         )
+
+
+@pytest.fixture(scope="module")
+def page(extracted: Callable[[str], Version]) -> dict[str, Any]:
+    """Build 1.22's Caverns page once for the section tests below."""
+    built: dict[str, Any] = json.loads(caverns_data(Source.for_version(extracted("1.22")), "1.22").text)
+    return built
+
+
+def test_schematics_follow_the_order_kaipu_lists_them_in(page: dict[str, Any]) -> None:
+    # `BuildCost(t)` reads `HolesInfo[40][t]` as the row at position t. Read the
+    # other way, position 2 would take the 3rd Bucket's flat 850.
+    first = page["schematics"][:3]
+    assert [(s["name"], s["cost"], s["currency"], s["level"]) for s in first] == [
+        ("Opal Dividends", 6, 0, 1),
+        ("Better Buckets", 8, 0, 1),
+        ("Loadin' some 'Lode", 12, 0, 1),
+    ]
+    assert len(page["schematics"]) == 106
+
+
+def test_a_schematic_past_the_first_tier_takes_its_curve(page: dict[str, Any]) -> None:
+    # The article's price for DNA Rock Tumbler, position 7: 50 * 1.28 ** (7 + 2).
+    assert page["schematics"][7]["cost"] == 461
+
+
+def test_majiks_leave_out_the_unmade_and_carry_their_cap(page: dict[str, Any]) -> None:
+    hole, village, idleon = page["majiks"]
+    assert [m["maxLevel"] for m in hole] == [4, 5, 3, 5, 5]
+    assert all(m["name"] != "Confused Bonus" for m in village + idleon)
+    assert idleon[1]["compounds"] == 3
+
+
+def test_fountain_upgrades_are_listed_in_unlock_order(page: dict[str, Any]) -> None:
+    regular = page["fountain"][0]
+    assert regular[0]["name"] == "Fountain Filling"
+    assert (regular[0]["currency"], regular[0]["baseCost"], regular[0]["costScaling"]) == (30, 1, 1.1)
+
+
+def test_measurements_name_their_stat_and_currency(page: dict[str, Any]) -> None:
+    first = page["measurements"][0]
+    assert (first["stat"], first["currency"]) == ("TOME SCORE", 3)
+
+
+def test_monument_rewards_decay_from_thirty(page: dict[str, Any]) -> None:
+    bravery = page["monuments"][0]["rewards"]
+    assert [r["decays"] for r in bravery].count(True) == 2
+    assert bravery[9]["value"] == 250
+
+
+def test_jar_and_note_prices_follow_their_rules(page: dict[str, Any]) -> None:
+    assert [j["cost"] for j in page["jars"]["jars"][:3]] == [None, 50, 679]
+    assert [n["cost"] for n in page["harp"]["notes"][:3]] == [None, 150.0, 1909.19]
+    assert [g["points"] for g in page["gambit"][:2]] == [3000, 5024]
+
+
+#: Rule -> text its port copies, which the game's rule must still hold.
+PORTED = {
+    ("Holes", "SchematicsAvailable"): "min(min(105, round(1 + 3 * save.Holes[1][1] + floor(save.Holes[1][1] / 5)))",
+    ("Holes", "BuildCost"): "return 50 * max(0.01, pow(0.85, save.Holes[21][5])) * pow(1.28, t + floor(t / 2.7))",
+    ("Holes", "CosmoUpgCoded"): "return if t == 0 then 5 else 7",
+    ("Holes", "CosmoBonusQTY"): "if t == 2 and i == 1 then floor(max(1, pow(3,",
+    ("Holes", "EnhanceMaxLV"): "return CustomLists.HolesInfo[round(56 + t)][floor(i)]",
+    ("Holes", "AmpStoneMAX"): "if t == 2:\n    return 20\nelif t == 4:\n    return 30",
+    ("Holes", "AmpMulti"): "(11 * save.Holes[12][0] + (9 * save.Holes[12][1] + (8 * save.Holes[12][2]",
+    ("Holes", "MonumentROGbonuses"): "MonumentROGbonuses_entry < 30",
+    ("Holes", "HarpNewNote_Cost"): "return 150 * pow(1 + save.Holes[11][20], 1.5) * pow(4.5, save.Holes[11][20])",
+    ("Holes", "JarNewJar_Cost"): "return 50 * pow(1 + save.Holes[11][37",
+    ("Holes", "LampWishCost"): "floor(Holes_entry * CustomLists.LampWishes[floor(t)][2] + CustomLists.LampWishes[floor(t)][1])",
+    ("Holes", "LampBonuses"): '"25,10,8;15,40,10;20,35,12;5,1,1;2,2,2"',
+    ("Holes", "WellOpal_cost"): "pow(3.5 + save.Holes[11][9] / 10, save.Holes[11][9])",
+    ("Holes", "HoundNextOpalScoreReq"): "return 12 * (150 + (30 + save.Holes[7][2]) * save.Holes[7][2]) * pow(1.5, save.Holes[7][2])",
+    ("Holes", "Bravery_MonsterHP"): "pow(1.3, save.PixelHelperActor[25].ActorEvents_670._GenINFO[76])",
+    ("Holes", "BellEXPreq"): "return (10 + (10 * save.Holes[18][3] + pow(save.Holes[18][3], 2.5)))",
+    ("Holes", "MushKillsLeft"): "return max(0, 5000 * pow(3.4, save.Holes[11][26]) - save.Holes[11][27])",
+    ("Holes", "MonarchHP"): "return 100000000000 * pow(7.5, save.Holes[11][26])",
+    ("Holes2", "GambitPtsREQ"): "return 2000 + 1000 * (t + 1) * (1 + t / 5) * pow(1.26, t)",
+    ("Holes2", "StudyBolaiaBonuses"): "min(32, 12 + Holes_entry * CustomLists.HolesInfo[70",
+    ("Holes2", "JarRupieTypeGiven"): "if save.Holes[9][24] >= 500000 then randomInt(3, 5)",
+}
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize(("function", "rule"), sorted(PORTED))
+def test_each_ported_rule_still_reads_as_copied(
+    real_decipherer: Decipherer, function: str, rule: str
+) -> None:
+    # A patch that changes one of these fails here, before the old numbers reach the wiki.
+    assert PORTED[(function, rule)] in real_decipherer.decipher(function, rule).formula

@@ -15,8 +15,29 @@ import re
 
 from idleonwikibot.core.wiki.client import Wiki
 
-#: A call to expand: the function and its named arguments.
-CALL = re.compile(r"\{\{#invoke:(\w+)\|(\w+)((?:\|[^|}]*)*)\}\}")
+#: A call to expand: the module and the rest, split below.
+CALL = re.compile(r"\{\{#invoke:(\w+)\|(.*)\}\}", re.S)
+
+
+def split_args(text: str) -> list[str]:
+    """``text`` split at the pipes outside links and template calls."""
+    parts, depth, start, at = [], 0, 0, 0
+    while at < len(text):
+        pair = text[at : at + 2]
+        if pair in ("[[", "{{"):
+            depth += 1
+            at += 2
+            continue
+        if pair in ("]]", "}}"):
+            depth -= 1
+            at += 2
+            continue
+        if text[at] == "|" and depth == 0:
+            parts.append(text[start:at])
+            start = at + 1
+        at += 1
+    parts.append(text[start:])
+    return parts
 
 
 class Draft:
@@ -39,12 +60,13 @@ class Draft:
         m = CALL.fullmatch(call.strip())
         if m is None:
             raise ValueError(f"not a module call: {call}")
+        function, *rest = split_args(m[2])
         args = {}
-        for part in m[3].split("|")[1:]:
+        for part in rest:
             key, _, value = part.partition("=")
-            args[key.strip()] = value
-        lua_args = ", ".join(f"[{key!r}] = {value!r}" for key, value in args.items())
-        question = (f"=p.{m[2]}(mw.getCurrentFrame():newChild{{title = 'Draft', "
+            args[key.strip()] = value.replace("{{!}}", "|")
+        lua_args = ", ".join(f"[ {_lua(key)} ] = {_lua(value)}" for key, value in args.items())
+        question = (f"=p.{function}(mw.getCurrentFrame():newChild{{title = 'Draft', "
                     f"args = {{{lua_args}}}}})")
         if not self.token:
             got = self.wiki._call({"action": "query", "format": "json", "meta": "tokens"})
@@ -57,3 +79,11 @@ class Draft:
         if got.get("type") != "normal":
             raise RuntimeError(f"{call}: {got.get('message') or got}")
         return str(got["print"] + got["return"])
+
+
+def _lua(text: str) -> str:
+    """A Lua long-bracket string holding ``text`` exactly."""
+    level = 0
+    while f"]{'=' * level}]" in text:
+        level += 1
+    return f"[{'=' * level}[{text}]{'=' * level}]"

@@ -30,8 +30,14 @@ sys.path.insert(0, "../IdleonWikiBot4.0")
 sys.path.insert(0, ".")
 from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
+from idleonwikibot.core.wiki.source import Source  # noqa: E402
 from idleonwikibot.core.wiki.subjects.caverns.page import caverns_data  # noqa: E402
+from idleonwikibot.repos.version import Version  # noqa: E402
+from scratch.caverns_calls import SUBJECT as TABLES  # noqa: E402
 from scratch.draft_module import Draft  # noqa: E402
+
+#: The extracted sections the draft data is built from.
+SECTIONS = pathlib.Path("../IdleonWikiBot4.0/generated/sections")
 
 HUB = "The Caverns"
 SANDBOX = "User:BigCoight/sandbox/"
@@ -62,6 +68,7 @@ SUBJECTS: dict[str, dict[str, list[tuple[str, str]]]] = {
         ],
     },
 }
+SUBJECTS["tables"] = TABLES  # type: ignore[assignment]
 SUMMARY = "Table drawn from the game's own data by IdleonWikiBot ({module}); text around it unchanged"
 
 w = Wiki(DEFAULT_API)
@@ -76,10 +83,16 @@ def revision(title: str) -> dict[str, object]:
 def table_span(text: str, caption: str) -> tuple[int, int]:
     """Where the table holding `caption` starts and ends, `|}` included."""
     lines = text.split("\n")
-    at = [i for i, line in enumerate(lines) if line.strip() == caption]
-    if len(at) != 1:
-        raise SystemExit(f"{caption!r} found {len(at)} times")
-    start = at[0] - 1
+    if caption.startswith("after:"):
+        heads = [i for i, line in enumerate(lines) if line.strip() == caption[6:]]
+        if len(heads) != 1:
+            raise SystemExit(f"{caption!r} found {len(heads)} times")
+        start = next(i for i in range(heads[0], len(lines)) if lines[i].startswith("{|"))
+    else:
+        at = [i for i, line in enumerate(lines) if line.strip() == caption]
+        if len(at) != 1:
+            raise SystemExit(f"{caption!r} found {len(at)} times")
+        start = at[0] - 1
     if not lines[start].startswith("{|"):
         raise SystemExit(f"{caption!r} does not follow a table's opening")
     depth, end = 0, start
@@ -95,14 +108,20 @@ def table_span(text: str, caption: str) -> tuple[int, int]:
     return offset, stop
 
 
-def rebuilt(text: str, tables: list[tuple[str, str]]) -> tuple[str, list[str]]:
-    """The page with each table replaced, and the old tables' text."""
-    old = []
-    for caption, call in tables:
+def rebuilt(text: str, tables: list) -> tuple[str, list[str], list[str]]:  # type: ignore[type-arg]
+    """The page with each table replaced, the old tables' text, and the calls.
+
+    A builder is given the old table's text and returns the call.
+    """
+    old, calls = [], []
+    for caption, spec in tables:
         start, stop = table_span(text, caption)
-        old.append(text[start:stop])
+        table = text[start:stop]
+        call = spec(table) if callable(spec) else spec
+        old.append(table)
+        calls.append(call)
         text = text[:start] + call + text[stop:]
-    return text, old
+    return text, old, calls
 
 
 def cells(rendered: str) -> list[list[str]]:
@@ -137,20 +156,21 @@ def main() -> None:
         if go:
             raise SystemExit("--draft only compares; it writes nothing")
         w.log_in(*upload.credentials(None, None))
+        source = Source.for_version(Version("1.22", SECTIONS))
         draft = Draft(w, "Module:Caverns", pathlib.Path("wiki/Module_Caverns.lua").read_text("utf-8"),
-                      caverns_data(None, "draft").text)  # type: ignore[arg-type]
+                      caverns_data(source, "draft").text)
         expand = draft.expand
     plans = {}
     for title, tables in pages.items():
         base = revision(title)
         live = w.read(title) or ""
-        new, old = rebuilt(live, tables)
+        new, old, calls = rebuilt(live, tables)
         before = render(title, "\n\n".join(old))
-        after = render(title, "\n\n".join(expand(call) for _, call in tables))
+        after = render(title, "\n\n".join(expand(call) for call in calls))
         a, b = cells(str(before["html"])), cells(str(after["html"]))
         differ = [(x, y) for x, y in zip(a, b, strict=False) if x != y]
         shown = new
-        for _, call in tables:
+        for call in calls:
             shown = shown.replace(call, expand(call), 1)
         page_before, page_after = render(title, live), render(title, shown)
         print(f"{title}: rev {base['revid']} by {base['user']}; {len(live.encode())} -> "
@@ -158,7 +178,7 @@ def main() -> None:
               f"{page_after['include']}; errors {page_after['errors']}, bad numbers "
               f"{page_after['bad']}; table rows {len(a)} -> {len(b)}, rows reading "
               f"differently {len(differ) + abs(len(a) - len(b))}")
-        for x, y in differ[:5]:
+        for x, y in differ if "--every-row" in sys.argv else differ[:5]:
             print(f"    was {x}\n    now {y}")
         for line in list(difflib.unified_diff(live.split("\n"), new.split("\n"), lineterm="", n=0))[2:]:
             if line.startswith(("+", "@@")) or not line.startswith("-|"):
