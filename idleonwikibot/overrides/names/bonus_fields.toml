@@ -1225,6 +1225,15 @@ marked = 2
 reason = "what the reef upgrade grants"
 
 [[field]]
+repository = "JellyUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 40
+marked = 25
+reason = "what the Jelly Operation upgrade grants"
+
+[[field]]
 repository = "LegendTalentRepo"
 path = "bonus"
 verdict = "Label"

@@ -132,3 +132,22 @@ index = 43
 name = "ArmoryUpgradeOrder"
 evidence = "developer"
 note = "The developer's own notes: `/43 - Royal Armory order of upgrades/`. It was `ArmoryUpgCost`, the rule that reads it. 69 entries, all distinct, the largest 82, into an `ArmoryUpg` of 83 rows."
+
+[[entry]]
+section = "Research"
+index = 44
+name = "JellyUpgradeOrder"
+evidence = "rule"
+note = "`CanWeBuyUpg` lets position t be bought only when `save.Research[17][Research[44][t-1]] >= 1`, and `UpgCost` prices position t by `JellyUPG[Research[44][t]]`: the order the Jelly upgrades are bought in. Not named `UpgCost`, the rule that reads it, for the reason `Research[32]` is not. 100 entries: a permutation of 0 to 39 against a `JellyUPG` of 40 rows, then 40 to 99 each at its own position."
+
+[[entry]]
+section = "Research"
+index = 47
+name = "RoG_BonusQTY"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 50
+name = "SlotUnlocked"
+evidence = "rule"

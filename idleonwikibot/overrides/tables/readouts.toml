@@ -48,7 +48,9 @@
 # **A column reading is checked, not asserted.** `covers` is how many rows of
 # that column carry the mark, and the repository counts them. A patch that adds
 # rows carrying it moves the number and the reading is refused -- which is the
-# signal to go and read the new rows, not to raise the count.
+# signal to go and read the new rows, not to raise the count. The count is a
+# ceiling: an older capture with fewer rows carrying the mark is read as it is,
+# so `covers` is always the newest capture's count.
 #
 # A row entry carries `row` (and `group`, in a depth-2 section), `named`, and
 # `occurrence`: which one of that mark in the row's text, counting from 1.
@@ -615,8 +617,8 @@ name_column = 0
 column = 5
 mark = "}"
 unsayable = "the grid bonus's running total, which reads the square's level out of the save"
-from = 'ResearchStuff("Grid_Bonus", t) = CustomLists.ResGridSquares[t][2] * save.Research[0][t] * ..., with eight indices adjusted further -- 31, 67, 68, 94, 107, 112, 151, 168'
-covers = 19
+from = 'ResearchStuff("Grid_Bonus", t) = CustomLists.ResGridSquares[t][2] * save.Research[0][t] * ..., with eight indices adjusted further -- 31, 67, 68, 94, 107, 112, 151, 168. On 1.22, rows 185 Cellular_Warfare and 187 Jelly_Operator_Linguistics carry it too: JellyOperation CellDMG and CurrencyMulti read them as 1 + Grid_Bonus(t) / 100'
+covers = 21
 
 [[section.reading]]
 column = 5

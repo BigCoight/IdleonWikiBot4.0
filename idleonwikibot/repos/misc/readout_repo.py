@@ -44,7 +44,10 @@ class ReadoutRepo(Repository[Readout]):
     **A column's reading carries the number of rows it covers, and that number
     is counted here.** A patch that adds rows carrying the mark moves it, which
     is the signal that somebody should read the new rows rather than assume the
-    old reading reaches them.
+    old reading reaches them. **The number is a ceiling, not an equality**: an
+    older capture with fewer rows carrying the mark has no row the reading fails
+    to reach, and refusing it would make every capture but the newest report the
+    count as a problem.
 
     **A row's reading whose row no longer carries its name is refused**, the way
     `AmberRepo` refuses a tier whose upgrade stops naming a colour, and so is
@@ -185,14 +188,14 @@ class ReadoutRepo(Repository[Readout]):
             counted = sum(
                 1 for row in rows.values() if reading.mark in _cell(row, column)
             )
-            if counted != int(reading.covers):
+            if counted > int(reading.covers):
                 self.version.problem(
                     f"readouts.toml says {name}[{column}] carries "
                     f"{reading.mark!r} on {int(reading.covers)} row(s) and it is "
                     f"now on {counted}; the reading may not reach the new ones"
                 )
                 continue
-            self._hold(f"{name}[{column}]", name, column, reading)
+            self._hold(f"{name}[{column}]", name, column, _counted(reading, counted))
 
     def _purposes(self, block: dict[str, Any], name: str, rows: dict[str, Any]) -> None:
         """The readings that cover a whole purpose of a transposed section.
@@ -215,14 +218,16 @@ class ReadoutRepo(Repository[Readout]):
                 if at.partition(":")[0] == index
                 for mark, _at in marks.readings(_cell(row, 0))
             )
-            if counted != int(reading.covers):
+            if counted > int(reading.covers):
                 self.version.problem(
                     f"readouts.toml says {name}[{index}] carries "
                     f"{reading.mark!r} {int(reading.covers)} time(s) and it is "
                     f"now {counted}; the reading may not reach the new ones"
                 )
                 continue
-            self._hold(f"{name}[{index}]", name, 0, reading, index)
+            self._hold(
+                f"{name}[{index}]", name, 0, _counted(reading, counted), index
+            )
 
     def _rows(
         self,
@@ -398,3 +403,13 @@ def _resolved(reading: MarkReading, at: int) -> dict[tuple[str, int], str]:
     if reading.verdict in KEPT:
         return {(reading.mark, at): reading.mark}
     return {}
+
+
+def _counted(reading: MarkReading, counted: int) -> MarkReading:
+    """A column or purpose reading as this capture holds it.
+
+    The declaration's `covers` is the newest capture's count and a ceiling on
+    every other; what a held reading carries is how many rows *this* capture
+    has, so an older capture does not claim rows it never shipped.
+    """
+    return reading.model_copy(update={"covers": counted})

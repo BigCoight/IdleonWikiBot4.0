@@ -6,66 +6,76 @@ affect. Computed from the same pass over the deciphered logic, so the two
 documents cannot drift apart. Not for the developer -- this names this
 project's own repositories.
 
-Build `1.21`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
+Build `1.22`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
 
 ## Save containers still open
 
-- `PixelHelperActor`: 441 sites, 18 slots
-- `OptionsListAccount`: 360 sites, 187 slots
+- `PixelHelperActor`: 591 sites, 22 slots
+- `OptionsListAccount`: 357 sites, 179 slots
 - `Holes`: 239 sites, 25 slots
-- `Lv0`: 138 sites, 20 slots
-- `DummyList`: 96 sites, 2 slots
-- `Spelunk`: 95 sites, 20 slots
-- `UserInfo`: 90 sites, 1 slots
-- `GemItemsPurchased`: 59 sites, 32 slots
-- `Tasks`: 54 sites, 6 slots
+- `Lv0`: 176 sites, 20 slots
+- `UserInfo`: 120 sites, 1 slots
+- `DummyList`: 97 sites, 3 slots
+- `Spelunk`: 96 sites, 20 slots
+- `Tasks`: 64 sites, 6 slots
+- `GemItemsPurchased`: 60 sites, 32 slots
+- `EquipmentOrder`: 56 sites, 3 slots
 - `Sailing`: 43 sites, 3 slots
 - `Bubba`: 40 sites, 6 slots
+- `NONdummies`: 35 sites, 19 slots
 - `Gaming`: 35 sites, 10 slots
+- `PostOfficeInfo`: 35 sites, 4 slots
+- `OptionsList`: 33 sites, 8 slots
 - `GamingSprout`: 33 sites, 5 slots
-- `PostOfficeInfo`: 33 sites, 4 slots
+- `RoyalG`: 32 sites, 7 slots
 - `AnvilPAstats`: 32 sites, 5 slots
 - `Sushi`: 32 sites, 7 slots
-- `RoyalG`: 31 sites, 7 slots
-- `EquipmentOrder`: 30 sites, 3 slots
-- `Ninja`: 28 sites, 6 slots
-- `Rift`: 27 sites, 3 slots
-- `NONdummies`: 27 sites, 16 slots
+- `Ninja`: 30 sites, 6 slots
+- `Cards`: 29 sites, 4 slots
+- `SkillLevelsMAX`: 28 sites, 14 slots
+- `DummyList3`: 27 sites, 5 slots
+- `CauldronInfo`: 26 sites, 7 slots
+- `EquipmentQuantity`: 24 sites, 1 slots
 - `Breeding`: 23 sites, 4 slots
-- `Summon`: 20 sites, 4 slots
-- `Compass`: 17 sites, 5 slots
-- `CauldronInfo`: 16 sites, 6 slots
-- `DungUpg`: 16 sites, 5 slots
-- `Cards`: 15 sites, 2 slots
+- `Summon`: 22 sites, 4 slots
+- `dummyActor`: 22 sites, 2 slots
+- `PlayerStuff`: 21 sites, 2 slots
+- `Rift`: 21 sites, 2 slots
+- `DungUpg`: 20 sites, 5 slots
+- `Compass`: 18 sites, 5 slots
+- `Divinity`: 14 sites, 3 slots
 - `CauldronP2W`: 14 sites, 5 slots
 - `SailChests`: 14 sites, 1 slots
-- `Divinity`: 13 sites, 3 slots
+- `Meals`: 13 sites, 2 slots
 - `CookMaster`: 13 sites, 3 slots
+- `PlayerMoveMaps`: 12 sites, 3 slots
 - `FarmRank`: 12 sites, 2 slots
-- `PlayerMoveMaps`: 11 sites, 3 slots
 - `Dream`: 11 sites, 9 slots
+- `Lab`: 10 sites, 3 slots
+- `CauldronJobs`: 10 sites, 2 slots
 - `TotemInfo`: 10 sites, 1 slots
-- `Lab`: 9 sites, 3 slots
 - `UpgVault`: 9 sites, 1 slots
-- `CauldronJobs`: 8 sites, 2 slots
-- `Meals`: 7 sites, 2 slots
-- `StatueLevels`: 7 sites, 7 slots
-- `AchieveReg`: 6 sites, 6 slots
+- `EquipmentMap`: 8 sites, 2 slots
+- `MapMonstersList`: 7 sites, 1 slots
+- `KillsLeft2Advance`: 7 sites, 5 slots
+- `FurnaceLevels`: 7 sites, 6 slots
 - `ExpReq0`: 6 sites, 1 slots
-- `KillsLeft2Advance`: 5 sites, 3 slots
-- `EquipmentMap`: 4 sites, 1 slots
+- `BugInfo`: 4 sites, 2 slots
 - `FarmUpg`: 4 sites, 2 slots
+- `_Queue`: 4 sites, 1 slots
 - `Atoms`: 4 sites, 3 slots
 - `Exp0`: 3 sites, 2 slots
-- `MapMonstersList`: 3 sites, 1 slots
-- `EquipmentQuantity`: 2 sites, 1 slots
+- `Refinery`: 2 sites, 1 slots
+- `DummyListDMGpixel`: 2 sites, 1 slots
+- `ObolEquippedOrder`: 2 sites, 1 slots
+- `ObolEquippedMap`: 2 sites, 1 slots
 - `PetsStored`: 2 sites, 1 slots
 - `Tess`: 2 sites, 1 slots
-- `OptionsList`: 1 sites, 1 slots
+- `SkillLevels`: 1 sites, 1 slots
+- `GuildTasks`: 1 sites, 1 slots
 - `StampLevel`: 1 sites, 1 slots
 - `Ribbon`: 1 sites, 1 slots
 - `GetPlayersUsernames`: 1 sites, 1 slots
-- `PlayerStuff`: 1 sites, 1 slots
 
 ## Ragged indices still open
 

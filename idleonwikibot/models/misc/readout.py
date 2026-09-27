@@ -51,9 +51,10 @@ class MarkReading(Model):
     #: Which occurrence of the mark in the row's text, from 1. Only on a
     #: reading that is about one row; a section's reading covers every one.
     occurrence: Count = 0
-    #: How many rows of the column carry this mark, where the reading covers a
-    #: whole column. Checked against the section, so a patch that adds rows
-    #: carrying the mark is caught rather than quietly covered.
+    #: How many rows of the column carry this mark in this capture, where the
+    #: reading covers a whole column. The declaration's number is a ceiling
+    #: checked against the section, so a patch that adds rows carrying the mark
+    #: is caught rather than quietly covered; an older capture carries fewer.
     covers: Count = 0
 
     class Meta:
