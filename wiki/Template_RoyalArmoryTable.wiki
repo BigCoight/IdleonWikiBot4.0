@@ -17,6 +17,10 @@ The game names no royal resource. [[Module:RoyalArmory]] holds the wiki's
 names in its <code>RESOURCES</code> list, by the game's index; a resource with
 no entry shows as ''Resource N''.
 
+=== Costs ===
+'''First Cost''' and '''Cost to Max''' are the game's own prices before the
+discounts that read a save. An upgrade with no max level has no cost to max.
+
 === X in a description ===
 Stands for a number the game fills in from a save.
 </noinclude><includeonly>{{#invoke:RoyalArmory|table}}</includeonly>

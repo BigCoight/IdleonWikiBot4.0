@@ -185,3 +185,37 @@ def test_the_module_passes_every_parameter_the_store_takes(
 def test_every_declared_column_is_stored(module: str, template: str, store: str) -> None:
     _takes, declared, stores = _template(template)
     assert declared == stores
+
+
+class TestThePrices:
+    def test_a_price_is_whole_above_a_hundred_and_to_the_cent_below(self) -> None:
+        from fractions import Fraction
+
+        assert data_pages._price(Fraction(2051)) == "2051"
+        assert data_pages._price(Fraction(1049, 100)) == "10.49"
+        assert data_pages._price(Fraction(205, 2)) == "103"
+        assert data_pages._price(Fraction(8)) == "8"
+
+    def test_a_geometric_run_sums_every_level(self) -> None:
+        from fractions import Fraction
+
+        assert data_pages._geometric(Fraction(2), Fraction(3), 3) == 2 + 6 + 18
+        assert data_pages._geometric(Fraction(5), Fraction(1), 4) == 20
+
+    def test_the_first_station_prices_follow_the_game(self) -> None:
+        firsts = [data_pages._sushi_costs(slot, 0, 1.1, 1)[0] for slot in range(6)]
+        assert firsts == ["5", "6", "8", "12", "18", "42.25"]
+
+    def test_a_station_upgrade_nobody_can_buy_has_no_price(self) -> None:
+        assert data_pages._sushi_costs(45, 0, 1.1, 0) == (None, None)
+
+
+def test_the_armorys_flat_opening_prices_are_applied(
+    extracted: Callable[[str], Version],
+) -> None:
+    rows = data_pages.royal_armory_rows(Source.for_version(extracted("1.22")))
+    by_name = {row["name"]: row for row in rows}
+    assert by_name["Royal Talent Points I"]["firstCost"] == "2"
+    assert by_name["Solo Militia Status"]["firstCost"] == "3"
+    assert by_name["Blunder Outpost PTS"]["costToMax"] is None
+    assert by_name["Kingdom Expansion 5"]["firstCost"] is None

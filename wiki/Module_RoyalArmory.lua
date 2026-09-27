@@ -43,6 +43,8 @@ function p.store(frame)
                 costScaling = value(one.costScaling),
                 bonusPerLevel = value(one.bonusPerLevel),
                 maxLevel = value(one.maxLevel),
+                firstCost = value(one.firstCost),
+                costToMax = value(one.costToMax),
             },
         }
     end
@@ -84,6 +86,14 @@ local function said(text)
     return out
 end
 
+-- Prices are drawn in the game's own notation, the exact figure on hover.
+local Numbers = require('Module:NumberFormater')
+
+local function price(text)
+    if text == nil or tostring(text) == '' then return '&mdash;' end
+    return Numbers.formatnumberwithtootip(tostring(text))
+end
+
 local function resource(index)
     if index == nil or tostring(index) == '' then return '&mdash;' end
     local at = tonumber(index)
@@ -96,8 +106,14 @@ local function most(level)
     return number(level)
 end
 
+-- The cost to max, or an infinity where the upgrade has no limit.
+local function total(row)
+    if row.MaxLevel == nil or tostring(row.MaxLevel) == '' then return '&infin;' end
+    return price(row.CostToMax)
+end
+
 local FIELDS = 'Shelf,RowIndex,Name,Description,Resource,Requires,BaseCost,' ..
-    'CostScaling,BonusPerLevel,MaxLevel'
+    'CostScaling,BonusPerLevel,MaxLevel,FirstCost,CostToMax'
 
 -- The shelves, in the game's order, with the upgrades on no shelf in a
 -- collapsed table beneath them.
@@ -125,7 +141,7 @@ function p.table(frame)
         '{| class="wikitable"',
         '|+ Royal Armory',
         '! Shelf !! Image !! Name !! Bonus !! Bonus per Lv !! Resource ' ..
-            '!! Unlocks at !! Max Lv !! Base Cost !! Cost Scaling',
+            '!! Unlocks at !! Max Lv !! First Cost !! Cost Scaling !! Cost to Max',
     }
     for _, row in ipairs(shelved) do
         out[#out + 1] = '|-'
@@ -139,8 +155,9 @@ function p.table(frame)
             ' || ', resource(row.Resource),
             ' || ', number(row.Requires),
             ' || ', most(row.MaxLevel),
-            ' || ', number(row.BaseCost),
+            ' || ', price(row.FirstCost),
             ' || ', number(row.CostScaling),
+            ' || ', total(row),
         })
     end
     out[#out + 1] = '|}'

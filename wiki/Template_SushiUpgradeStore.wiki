@@ -28,9 +28,13 @@ where it is listed.
 Empty where the game writes its "no limit" number.
 
 === CostExponent and CostMultiplier ===
-The game's own two columns. A multiplier of 0 is read by the game as 1. The
-price it charges also grows with where the upgrade is listed and reads a save,
-and neither is here.
+The game's own two columns. A multiplier of 0 is read by the game as 1.
+
+=== FirstCost and CostToMax ===
+What the first level costs and what every level costs together, from the game's
+own price rule, before the discounts that read a save. Written out in full as
+text, because the largest is past 1e60. <code>CostToMax</code> is empty where
+there is no limit, and both are empty for an upgrade that cannot be bought.
 
 === Cargo Declare ===
 {{#cargo_declare:_table=SushiUpgrades
@@ -44,6 +48,8 @@ and neither is here.
  |MaxLevel=Integer
  |CostExponent=Float
  |CostMultiplier=Float
+ |FirstCost=String
+ |CostToMax=String
 }}</noinclude><includeonly>{{#cargo_store:_table=SushiUpgrades
  |Ordering={{{order|}}}
  |RowIndex={{{row|}}}
@@ -55,4 +61,6 @@ and neither is here.
  |MaxLevel={{{maxLevel|}}}
  |CostExponent={{{costExponent|}}}
  |CostMultiplier={{{costMultiplier|}}}
+ |FirstCost={{{firstCost|}}}
+ |CostToMax={{{costToMax|}}}
 }}</includeonly>

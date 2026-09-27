@@ -27,8 +27,13 @@ the game's index; the game names no resource and draws
 upgrades bought at which the shelf opens.
 
 === BaseCost and CostScaling ===
-The game's own two columns. The price it charges also grows with the shelf and
-reads a save, and neither is here.
+The game's own two columns.
+
+=== FirstCost and CostToMax ===
+What the first level costs and what every level costs together, from the game's
+own price rule, before the discounts that read a save. Written out in full as
+text, because the largest is past 1e60. <code>CostToMax</code> is empty where
+there is no limit.
 
 === MaxLevel ===
 Empty where the game writes its "no limit" number.
@@ -46,6 +51,8 @@ Empty where the game writes its "no limit" number.
  |CostScaling=Float
  |BonusPerLevel=Float
  |MaxLevel=Integer
+ |FirstCost=String
+ |CostToMax=String
 }}</noinclude><includeonly>{{#cargo_store:_table=RoyalArmory
  |Shelf={{{shelf|}}}
  |RowIndex={{{row|}}}
@@ -58,4 +65,6 @@ Empty where the game writes its "no limit" number.
  |CostScaling={{{costScaling|}}}
  |BonusPerLevel={{{bonusPerLevel|}}}
  |MaxLevel={{{maxLevel|}}}
+ |FirstCost={{{firstCost|}}}
+ |CostToMax={{{costToMax|}}}
 }}</includeonly>

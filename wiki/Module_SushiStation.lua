@@ -51,6 +51,8 @@ function p.store(frame)
                 maxLevel = value(one.maxLevel),
                 costExponent = value(one.costExponent),
                 costMultiplier = value(one.costMultiplier),
+                firstCost = value(one.firstCost),
+                costToMax = value(one.costToMax),
             },
         }
     end
@@ -82,6 +84,14 @@ local function said(text)
     out = (out:gsub('@', '<br>'))
     out = (out:gsub('[{}%$%^~]', 'X'))
     return out
+end
+
+-- Prices are drawn in the game's own notation, the exact figure on hover.
+local Numbers = require('Module:NumberFormater')
+
+local function price(text)
+    if text == nil or tostring(text) == '' then return '&mdash;' end
+    return Numbers.formatnumberwithtootip(tostring(text))
 end
 
 local function named(row)
@@ -122,19 +132,23 @@ end
 function p.upgrades(frame)
     local ok, rows = pcall(mw.ext.cargo.query, 'SushiUpgrades',
         'Ordering,RowIndex,Name,Description,ResearchLevel,BonusPerLevel,' ..
-            'MaxLevel,CostExponent',
+            'MaxLevel,CostExponent,FirstCost,CostToMax',
         { orderBy = 'Ordering', limit = '500' })
     if not ok or not rows or #rows == 0 then return '' end
 
     local out = {
         '{| class="wikitable"',
         '! Image !! Research Lv !! Upgrade !! Bonus !! Bonus per Lv !! ' ..
-            'Max Lv !! Cost Mult',
+            'Max Lv !! First Cost !! Cost Mult !! Cost to Max',
     }
     for _, row in ipairs(rows) do
         if named(row) then
             local most = tostring(row.MaxLevel or '')
-            if most == '' then most = '&infin;' end
+            local total = price(row.CostToMax)
+            if most == '' then
+                most = '&infin;'
+                total = '&infin;'
+            end
             out[#out + 1] = '|-'
             out[#out + 1] = table.concat({
                 '| [[File:SushiUpg', tostring(row.RowIndex), '.png|link=]]',
@@ -143,7 +157,9 @@ function p.upgrades(frame)
                 ' || ', said(row.Description),
                 ' || ', number(row.BonusPerLevel),
                 ' || ', most,
+                ' || ', price(row.FirstCost),
                 ' || ', number(row.CostExponent),
+                ' || ', total,
             })
         end
     end

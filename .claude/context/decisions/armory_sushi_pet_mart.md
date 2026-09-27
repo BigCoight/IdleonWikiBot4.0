@@ -27,18 +27,25 @@ shelf rather than to the upgrade on it.**
 collapsed table beneath the 69.** The maintainer's choice over leaving them
 undrawn. The `8800` on shelves 70–83 is a sentinel and is not published.
 
-**260. Costs are the table's raw columns.** The maintainer's choice over a
-computed first-level price. Published: base cost (column 1) and cost scaling
-(column 2) for the Armory. The game's price also carries a slot term,
-`25 × 1.24^k × (3+5k)`, discounts read from a save, and fixed opening prices on
-two upgrades; none of that is published.
+**260. Costs: the raw columns, and the game's first price and cost to max
+beside them.** *(Revised: first chosen as raw columns only.)*
+- Raw: base cost and cost scaling (Armory), cost exponent and cost multiplier
+  (station, where `0` means 1).
+- Computed from the game's price rules, before every discount that reads a
+  save: Armory `25 × 1.24^k × (3+5k) × base × scaling^level`, with upgrades 46
+  and 58 priced flat (2 and 3) for their first 3 and 1 levels; station
+  `max(0.1, mult or 1) × (5+k+max(0,k−1)²) × (1.5+max(0,k−3)/16)^max(0,k−4) ×
+  1.3^max(0,k−20) × exponent^level`.
+- Published as exact strings (the largest passes 1e60) and drawn through
+  `Module:NumberFormater`, exact figure on hover. No cost to max where there is
+  no limit; no price at all for an upgrade on no shelf or with a max of 0.
 
 **261. Resource names are the wiki's; the icons are the game's.** The game names
 no royal resource: the resource panel draws `RGres{N}.png` and an amount, ten
 to a world page, and no string in the bundle names one. The bot publishes the
 index. `Module:RoyalArmory` holds an editor-kept index → name map, and the table
-draws `File:RGres{N}.png`, which is uploaded from the 1.22 capture (80 files)
-under its own go.
+draws `File:RGres{N}.png`. The maintainer uploads the icons (80 in the 1.22
+capture).
 
 ## Sushi Station
 
@@ -65,5 +72,13 @@ labels them with it. The maintainer's choice over leaving them empty.
   `getMyStars()`.
 - Pet Mart+ is priced by `CompanionDB[8]`, already published as `upgradeCost`.
 - Two columns on `CompanionNotes`, in the style of `hasUpgrade`: `inPetMart`
-  (String, any value is yes) and a price (Integer). The Pets table shows the
-  price or a dash.
+  (String, any value is yes) and `petMartPrice` (Integer). The Pets table shows
+  the price in Pet Crystals, the maintainer's name for the currency, or a dash.
+
+## Display
+
+**265. A max level of 99999 or more (Armory) or above 998 (station) is drawn
+as ∞.** The maintainer's choice over the literal numbers. The station's
+`CanWeBuyUpg` lets any row above 998 through, so ∞ is exact there; the
+Armory's check is a plain `level < 999999`, so there ∞ follows the developer's
+note `Max LV (99999 = infinite)` rather than the check.

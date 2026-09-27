@@ -1363,6 +1363,69 @@ def arcade_data(source: Source, version: str) -> DataPage:
 ARMORY_NO_LIMIT = 99999
 
 
+def _price(value: Fraction) -> str:
+    """A price as a string a page formats exactly.
+
+    Whole above a hundred, two decimals below it. Kept as a string, as the
+    spelunking shop's are: the largest is past 1e60, which no float holds to
+    the unit.
+    """
+    if value >= 100:
+        return str(math.floor(value + Fraction(1, 2)))
+    cents = math.floor(value * 100 + Fraction(1, 2))
+    whole, part = divmod(cents, 100)
+    return str(whole) if part == 0 else f"{whole}.{part:02d}"
+
+
+def _geometric(first: Fraction, ratio: Fraction, count: int) -> Fraction:
+    """``first * ratio**level`` summed over levels 0 to ``count - 1``."""
+    if count <= 0:
+        return Fraction(0)
+    if ratio == 1:
+        return first * count
+    return first * (ratio**count - 1) / (ratio - 1)
+
+
+#: `ArmoryUpgCost`'s factor for the shelf an upgrade is on: 25 * 1.24**k * (3 + 5k).
+_ARMORY_SHELF_STEP = Fraction(124, 100)
+
+#: The two upgrades `ArmoryUpgCost` prices flat for their first levels, by row:
+#: (levels priced flat, the flat price).
+_ARMORY_FLAT = {46: (3, 2), 58: (1, 3)}
+
+
+def _armory_costs(
+    one: ArmoryUpgrade, row: int, most: int | None
+) -> tuple[str | None, str | None]:
+    """What the first level and every level cost, before discounts read from a save.
+
+    From the game's ``ArmoryUpgCost``: the shelf's factor times the base cost
+    times the scaling to the power of the level, with two upgrades priced flat
+    for their first levels. Left out: the masterclass cost reduction and the
+    Jelly bonuses on the first five and ten shelves, which read a save.
+
+    None for an upgrade on no shelf, which the game never prices; the second is
+    None where the upgrade has no limit.
+    """
+    if one.shelf is None:
+        return None, None
+    shelf = int(one.shelf)
+    step = (
+        25 * _ARMORY_SHELF_STEP**shelf * (3 + 5 * shelf)
+        * Fraction(str(float(one.base_cost)))
+    )
+    scaling = Fraction(str(float(one.cost_scaling)))
+    flat_levels, flat_price = _ARMORY_FLAT.get(row, (0, 0))
+    first = Fraction(flat_price) if flat_levels else step
+    if most is None:
+        return _price(first), None
+    flat = min(flat_levels, most)
+    total = flat * flat_price + _geometric(
+        step * scaling**flat, scaling, most - flat
+    )
+    return _price(first), _price(total)
+
+
 def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     """Every upgrade the Armory holds: the 69 on shelves in shelf order, then the rest.
 
@@ -1371,9 +1434,9 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     what it is paid in and the total upgrades at which it opens. A shelf past
     the last upgrade carries a requirement of 8800, and none is published.
 
-    ``baseCost`` and ``costScaling`` are the table's own columns. The price the
-    game charges also scales with the shelf and reads a save, and neither is
-    published.
+    ``baseCost`` and ``costScaling`` are the table's own columns. ``firstCost``
+    and ``costToMax`` are the game's prices from them, before discounts read
+    from a save (see :func:`_armory_costs`).
 
     ``maxLevel`` is None where the game writes its "no limit" number.
     """
@@ -1382,7 +1445,8 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     for at, one in enumerate(upgrades):
         assert isinstance(one, ArmoryUpgrade)
         name = str(one.name)
-        most = int(one.max_level)
+        most = None if int(one.max_level) >= ARMORY_NO_LIMIT else int(one.max_level)
+        first, total = _armory_costs(one, at, most)
         rows.append(
             {
                 "shelf": one.shelf + 1 if one.shelf is not None else None,
@@ -1395,7 +1459,9 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
                 "baseCost": _whole(one.base_cost),
                 "costScaling": _whole(one.cost_scaling),
                 "bonusPerLevel": _whole(one.value),
-                "maxLevel": None if most >= ARMORY_NO_LIMIT else most,
+                "maxLevel": most,
+                "firstCost": first,
+                "costToMax": total,
             }
         )
     rows.sort(
@@ -1497,6 +1563,37 @@ def _sushi_research_level(slot: int) -> int:
     )
 
 
+def _sushi_costs(
+    slot: int, multiplier: float, exponent: float, most: int | None
+) -> tuple[str | None, str | None]:
+    """What the first level and every level cost, before discounts read from a save.
+
+    From the game's sushi ``UpgCost``, which prices by where the upgrade is
+    listed::
+
+        max(0.1, multiplier or 1) * (5 + k + max(0, k-1)**2)
+            * (1.5 + max(0, k-3)/16)**max(0, k-4) * 1.3**max(0, k-20)
+            * exponent**level
+
+    Left out: the upgrade, knowledge, Jelly and Royal Guardian discounts, which
+    read a save. None for an upgrade the game never lets be bought (a max of 0);
+    the second is None where the upgrade has no limit.
+    """
+    if most == 0:
+        return None, None
+    scale = Fraction(str(multiplier)) if multiplier else Fraction(1)
+    first = (
+        max(Fraction(1, 10), scale)
+        * (5 + slot + max(0, slot - 1) ** 2)
+        * (Fraction(3, 2) + Fraction(max(0, slot - 3), 16)) ** max(0, slot - 4)
+        * Fraction(13, 10) ** max(0, slot - 20)
+    )
+    if most is None:
+        return _price(first), None
+    ratio = Fraction(str(exponent))
+    return _price(first), _price(_geometric(first, ratio, most))
+
+
 def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     """Every upgrade to the station, in the order the Upgrades screen lists them.
 
@@ -1504,13 +1601,21 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     wiki names the pictures by: ``SushiUpg41.png`` is Hourly Wage Meter, listed
     first. ``maxLevel`` is None where the game writes its "no limit" number.
     ``costExponent`` and ``costMultiplier`` are the table's own columns; a
-    multiplier of 0 is read by the game as 1.
+    multiplier of 0 is read by the game as 1. ``firstCost`` and ``costToMax``
+    are the game's prices from them (see :func:`_sushi_costs`).
     """
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(source.repo(SushiStationUpgradeRepo).as_list):
         name = str(one.name)
         slot = int(one.display_order)
-        most = int(one.max_level)
+        most = None if int(one.max_level) > SUSHI_NO_LIMIT else int(one.max_level)
+        first, total = (
+            _sushi_costs(
+                slot, float(one.cost_multiplier), float(one.cost_exponent), most
+            )
+            if slot >= 0
+            else (None, None)
+        )
         rows.append(
             {
                 "order": slot + 1 if slot >= 0 else None,
@@ -1520,9 +1625,11 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "description": str(one.description),
                 "researchLevel": _sushi_research_level(slot) if slot >= 0 else None,
                 "bonusPerLevel": _whole(one.bonus_per_level),
-                "maxLevel": None if most > SUSHI_NO_LIMIT else most,
+                "maxLevel": most,
                 "costExponent": _whole(one.cost_exponent),
                 "costMultiplier": _whole(one.cost_multiplier),
+                "firstCost": first,
+                "costToMax": total,
             }
         )
     rows.sort(key=lambda row: (row["order"] is None, row["order"] or 0, row["row"]))
