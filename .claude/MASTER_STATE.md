@@ -66,7 +66,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 
 ## Active task board
 
-**Two masters (2026-09-27).** This board is the **bot side**: extraction, repositories, models, export, logic, the pipeline. The **wiki side** — templates, modules, Cargo, pages, publishing — belongs to the wiki agent in `wt-sources` on branch `item-templates-of-our-own`, which is merged here but not removed. Its briefs are not numbered on this board; `tasks/let-a-wiki-editor-remove-a-source-the-bot-read.md` is one. Where its branch changes bot-side code, the bot side reviews it at merge.
+**Two masters (2026-09-27).** This board is the **bot side**: extraction, repositories, models, export, logic, the pipeline. The **wiki side** — templates, modules, Cargo, pages, publishing — belongs to the wiki agent in `wt-sources` on branch `item-templates-of-our-own`, which is merged here but not removed. Its tasks are series **W** on the [wiki task board](#wiki-task-board) below. Where its branch changes bot-side code, the bot side reviews it at merge.
 
 **Numbering.** Live tasks are numbered from 1, and a number is never reused in its
 series. Every task before 2026-09-27 is **series A**: Task 116 is `A116`, its brief
