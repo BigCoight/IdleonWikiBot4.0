@@ -59,20 +59,6 @@ function p.count()
     return found
 end
 
--- A number with thousands separators, and no trailing `.0`.
-local function number(text)
-    local said = tostring(text or '')
-    if said == '' then return '' end
-    local whole, rest = said:match('^(%-?%d+)(%.?%d*)$')
-    if whole == nil then return said end
-    if rest == '.0' then rest = '' end
-    local more
-    repeat
-        whole, more = whole:gsub('^(%-?%d+)(%d%d%d)', '%1,%2')
-    until more == 0
-    return whole .. rest
-end
-
 -- The game's description as a page shows it. `@` is the game's line break: a
 -- run of them is one break, and one at either end is dropped. Every other mark
 -- stands for a number the game fills from a save, and is shown as X.
@@ -86,10 +72,11 @@ local function said(text)
     return out
 end
 
--- Prices are drawn in the game's own notation, the exact figure on hover.
+-- Every amount is drawn as {{Numdisplay}} draws it: the game's own notation,
+-- the exact figure on hover. Called directly rather than through the template.
 local Numbers = require('Module:NumberFormater')
 
-local function price(text)
+local function amount(text)
     if text == nil or tostring(text) == '' then return '&mdash;' end
     return Numbers.formatnumberwithtootip(tostring(text))
 end
@@ -141,13 +128,13 @@ function p.table(frame)
             '.png|link=]]',
             " || '''", tostring(row.Name), "'''",
             ' || ', said(row.Description),
-            ' || ', number(row.BonusPerLevel),
+            ' || ', amount(row.BonusPerLevel),
             ' || ', resource(row.Resource),
-            ' || ', number(row.Requires),
-            ' || ', number(row.MaxLevel),
-            ' || ', price(row.FirstCost),
-            ' || ', number(row.CostScaling),
-            ' || ', price(row.CostToMax),
+            ' || ', amount(row.Requires),
+            ' || ', amount(row.MaxLevel),
+            ' || ', amount(row.FirstCost),
+            ' || ', amount(row.CostScaling),
+            ' || ', amount(row.CostToMax),
         })
     end
     out[#out + 1] = '|}'
@@ -162,10 +149,10 @@ function p.table(frame)
             out[#out + 1] = table.concat({
                 "| '''", tostring(row.Name), "'''",
                 ' || ', said(row.Description),
-                ' || ', number(row.BonusPerLevel),
-                ' || ', number(row.MaxLevel),
-                ' || ', number(row.BaseCost),
-                ' || ', number(row.CostScaling),
+                ' || ', amount(row.BonusPerLevel),
+                ' || ', amount(row.MaxLevel),
+                ' || ', amount(row.BaseCost),
+                ' || ', amount(row.CostScaling),
             })
         end
         out[#out + 1] = '|}'
