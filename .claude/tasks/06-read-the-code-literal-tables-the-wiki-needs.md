@@ -87,6 +87,11 @@ presentation; none of that is this task's.
   evidence.
 - **The 14 Caverns repositories built**, and the raw-read -> repository table
   written to `.claude/context/state/wiki-reads-repositories.md` for the wiki agent.
+- **Every value the wiki reads today comes through its repository unchanged.**
+  The wiki agent's W9 switches to these repositories and requires its pages
+  byte-identical, so a value the repository reshapes — a rounding, a parsed
+  string, a dropped row — surfaces there as a defect. Check each raw read against
+  its repository field on 1.22 before handing the table over.
 
 - **Each family's rows traced to the code site** that holds them, per value.
 - **Each repository's rows against the wiki's hand-kept rows**, from the
