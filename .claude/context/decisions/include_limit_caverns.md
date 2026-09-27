@@ -88,6 +88,18 @@ credits.
 collapsible.** The maintainer's instruction. `mw-collapsed` is dropped from
 the module's tables and from the hand-written tables left on the pages.
 
+**283. The Cove gains the upgrade tables its tab lacked, and the bot supplies
+the pictures its tables draw.** The maintainer's instruction.
+- The Cove's 23 upgrades are `RandoListo2[11..14]`, drawn in two tables,
+  Crystal and Jeweled, after the tab's introduction. The Cove's own icons are
+  glyphs of the game's icon font and have no file.
+- A picture a generated table needs and the wiki lacks is taken from the
+  game's sprites, named as the table draws it, and handed to the maintainer to
+  upload with MsUpload; the module draws it once it is up. 84 so far:
+  `HoleFountainUpg<water>_<n>`, the 12 Gooey and Quartz shapes, and
+  `Schematic94`-`105`, where `Schematic<position>` is the sprite of the row at
+  that position (`HoleUIbuildUpg<HolesInfo[40][position]>`).
+
 ## Changelog 0.1.20
 
 **268. `Changelog/0.1.20/Items` is out of scope.** The maintainer's choice. It
