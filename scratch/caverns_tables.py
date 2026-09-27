@@ -146,9 +146,11 @@ def render(title: str, text: str) -> dict[str, object]:
 
 def main() -> None:
     subject = sys.argv[1]
-    pages = SUBJECTS[subject] if subject != "all" else {
-        title: [t for one in SUBJECTS.values() for t in one.get(title, [])]
-        for title in dict.fromkeys(t for one in SUBJECTS.values() for t in one)
+    # Several subjects, comma-separated, are written together, a page's tables at once.
+    chosen = [SUBJECTS[name] for name in subject.split(",")]
+    pages = {
+        title: [t for one in chosen for t in one.get(title, [])]
+        for title in dict.fromkeys(t for one in chosen for t in one)
     }
     go = "--go" in sys.argv
     expand = lambda call: call  # noqa: E731
