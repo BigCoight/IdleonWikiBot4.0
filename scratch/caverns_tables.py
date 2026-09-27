@@ -11,6 +11,8 @@ differently is printed; the maintainer decides whether the game or the article
 was right before anything is written.
 
     python scratch/caverns_tables.py <subject>          dry run
+    python scratch/caverns_tables.py <subject> --draft  dry run on the local module and data,
+                                                        unpublished (scribunto-console)
     python scratch/caverns_tables.py <subject> --sandbox --go   write the drafts under the sandbox
     python scratch/caverns_tables.py <subject> --go     write the pages
 """
@@ -19,6 +21,7 @@ from __future__ import annotations
 
 import difflib
 import html
+import pathlib
 import re
 import sys
 import time
@@ -27,6 +30,8 @@ sys.path.insert(0, "../IdleonWikiBot4.0")
 sys.path.insert(0, ".")
 from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
+from idleonwikibot.core.wiki.subjects.caverns.page import caverns_data  # noqa: E402
+from scratch.draft_module import Draft  # noqa: E402
 
 HUB = "The Caverns"
 SANDBOX = "User:BigCoight/sandbox/"
@@ -44,6 +49,17 @@ SUBJECTS: dict[str, dict[str, list[tuple[str, str]]]] = {
         f"{HUB}/Shallow Caverns": [("|+ Efficiency and Ore needed per layer", "{{#invoke:Caverns|layers|cavern=0|to=40|resource=Ore|caption=Efficiency and Ore needed per layer}}")],
         f"{HUB}/Glowshroom Tunnels": [("|+ Efficiency and Flies needed per layer", "{{#invoke:Caverns|layers|cavern=1|to=40|resource=Fly|caption=Efficiency and Flies needed per layer}}")],
         f"{HUB}/Underground Overgrowth": [("|+ Efficiency and Wood needed per layer", "{{#invoke:Caverns|layers|cavern=2|to=40|resource=Wood|caption=Efficiency and Wood needed per layer}}")],
+    },
+    "grids": {
+        f"{HUB}/Shallow Caverns": [
+            ("|+ Cost of Opals in Gravel", "{{#invoke:Caverns|grid|grid=wellOpals|heads=Opal,Cost|groups=2|caption=Cost of Opals in Gravel}}"),
+            ("|+ Score Requirements", "{{#invoke:Caverns|grid|grid=houndOpals|heads=Opal,Score Req|groups=2|caption=Score Requirements|collapsed=yes}}"),
+            ("|+ HP of Each Wave", "{{#invoke:Caverns|grid|grid=braveryWaves|heads=Wave,HP|groups=4|caption=HP of Each Wave|collapsed=yes}}"),
+            ("|+ Cost for each Ping", "{{#invoke:Caverns|grid|grid=bellPings|heads=Opals gotten so far,Cost|groups=3|caption=Cost for each Ping|collapsed=yes}}"),
+        ],
+        f"{HUB}/Glowshroom Tunnels": [
+            ("|+ Kills Required and Monarch HP", "{{#invoke:Caverns|grid|grid=gloomieOpals|heads=Opals Obtained,Kills,Monarch HP|caption=Kills Required and Monarch HP}}"),
+        ],
     },
 }
 SUMMARY = "Table drawn from the game's own data by IdleonWikiBot ({module}); text around it unchanged"
@@ -111,18 +127,32 @@ def render(title: str, text: str) -> dict[str, object]:
 
 def main() -> None:
     subject = sys.argv[1]
-    pages = SUBJECTS[subject]
+    pages = SUBJECTS[subject] if subject != "all" else {
+        title: [t for one in SUBJECTS.values() for t in one.get(title, [])]
+        for title in dict.fromkeys(t for one in SUBJECTS.values() for t in one)
+    }
     go = "--go" in sys.argv
+    expand = lambda call: call  # noqa: E731
+    if "--draft" in sys.argv:
+        if go:
+            raise SystemExit("--draft only compares; it writes nothing")
+        w.log_in(*upload.credentials(None, None))
+        draft = Draft(w, "Module:Caverns", pathlib.Path("wiki/Module_Caverns.lua").read_text("utf-8"),
+                      caverns_data(None, "draft").text)  # type: ignore[arg-type]
+        expand = draft.expand
     plans = {}
     for title, tables in pages.items():
         base = revision(title)
         live = w.read(title) or ""
         new, old = rebuilt(live, tables)
         before = render(title, "\n\n".join(old))
-        after = render(title, "\n\n".join(call for _, call in tables))
+        after = render(title, "\n\n".join(expand(call) for _, call in tables))
         a, b = cells(str(before["html"])), cells(str(after["html"]))
         differ = [(x, y) for x, y in zip(a, b, strict=False) if x != y]
-        page_before, page_after = render(title, live), render(title, new)
+        shown = new
+        for _, call in tables:
+            shown = shown.replace(call, expand(call), 1)
+        page_before, page_after = render(title, live), render(title, shown)
         print(f"{title}: rev {base['revid']} by {base['user']}; {len(live.encode())} -> "
               f"{len(new.encode())} bytes; include {page_before['include']} -> "
               f"{page_after['include']}; errors {page_after['errors']}, bad numbers "

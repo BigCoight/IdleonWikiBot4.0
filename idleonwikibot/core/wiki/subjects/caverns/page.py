@@ -7,6 +7,7 @@ import json
 from idleonwikibot.core.wiki.data_pages import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.caverns.layers import MOST_LAYER, layer_rows
+from idleonwikibot.core.wiki.subjects.caverns.scaling import grid_rows
 from idleonwikibot.core.wiki.subjects.caverns.villagers import MOST_LEVEL, villager_rows
 
 
@@ -16,7 +17,8 @@ def caverns_data(source: Source, version: str) -> DataPage:
     - ``villagers``: the EXP each villager's levels take, levels 2 to
       ``MOST_LEVEL``;
     - ``layers``: each layered cavern's efficiency and resource per layer,
-      layers 1 to ``MOST_LAYER``.
+      layers 1 to ``MOST_LAYER``;
+    - ``grids``: each rule-per-step table, by name, a row per step.
     """
     del source
     villagers, layers = villager_rows(), layer_rows()
@@ -32,6 +34,7 @@ def caverns_data(source: Source, version: str) -> DataPage:
         },
         "villagers": villagers,
         "layers": layers,
+        "grids": grid_rows(),
     }
     return DataPage(
         title="Module:Caverns/data.json",

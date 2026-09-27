@@ -120,4 +120,42 @@ function p.layers(frame)
     return table.concat(out, '\n')
 end
 
+-- One rule-per-step table: grid=<name in the data's grids>, heads=<the
+-- column headings of one group, comma-separated, the step's first>,
+-- groups=<how many groups side by side>, caption=, collapsed=yes.
+function p.grid(frame)
+    local rows = data.grids[frame.args.grid or '']
+    local heads = mw.text.split(frame.args.heads or '', ',', true)
+    local groups = tonumber(frame.args.groups) or 1
+    if rows == nil or #heads < 2 then
+        return '<span class="error">Caverns grid needs grid= and heads=</span>'
+    end
+    local list = {}
+    for _, row in ipairs(rows) do list[#list + 1] = row end
+    local per = math.ceil(#list / groups)
+    local head = {}
+    for _ = 1, groups do head[#head + 1] = table.concat(heads, '!!') end
+    local class = 'wikitable'
+    if frame.args.collapsed == 'yes' then class = class .. ' mw-collapsible mw-collapsed' end
+    local out = { '{| class="' .. class .. '"' }
+    local caption = frame.args.caption
+    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
+    out[#out + 1] = '!' .. table.concat(head, '!!')
+    for at = 1, per do
+        local cells = {}
+        for group = 0, groups - 1 do
+            local row = list[at + group * per]
+            if row then
+                local one = { tostring(row.at) }
+                for _, value in ipairs(row.values) do one[#one + 1] = amount(value) end
+                cells[#cells + 1] = table.concat(one, '||')
+            end
+        end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. table.concat(cells, '||')
+    end
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
+end
+
 return p
