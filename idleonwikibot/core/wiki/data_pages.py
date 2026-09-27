@@ -1438,15 +1438,18 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     and ``costToMax`` are the game's prices from them, before discounts read
     from a save (see :func:`_armory_costs`).
 
-    ``maxLevel`` is None where the game writes its "no limit" number.
+    ``maxLevel`` is the game's own number, 999999 included; such a row has no
+    ``costToMax``.
     """
     upgrades = source.repo(ArmoryUpgradeRepo).as_list
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(upgrades):
         assert isinstance(one, ArmoryUpgrade)
         name = str(one.name)
-        most = None if int(one.max_level) >= ARMORY_NO_LIMIT else int(one.max_level)
-        first, total = _armory_costs(one, at, most)
+        most = int(one.max_level)
+        first, total = _armory_costs(
+            one, at, None if most >= ARMORY_NO_LIMIT else most
+        )
         rows.append(
             {
                 "shelf": one.shelf + 1 if one.shelf is not None else None,
@@ -1599,7 +1602,8 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
 
     ``order`` counts from 1. ``row`` is the game's own row, which is what the
     wiki names the pictures by: ``SushiUpg41.png`` is Hourly Wage Meter, listed
-    first. ``maxLevel`` is None where the game writes its "no limit" number.
+    first. ``maxLevel`` is the game's own number; a row above 998, which the
+    game never stops, has no ``costToMax``.
     ``costExponent`` and ``costMultiplier`` are the table's own columns; a
     multiplier of 0 is read by the game as 1. ``firstCost`` and ``costToMax``
     are the game's prices from them (see :func:`_sushi_costs`).
@@ -1608,10 +1612,13 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     for at, one in enumerate(source.repo(SushiStationUpgradeRepo).as_list):
         name = str(one.name)
         slot = int(one.display_order)
-        most = None if int(one.max_level) > SUSHI_NO_LIMIT else int(one.max_level)
+        most = int(one.max_level)
         first, total = (
             _sushi_costs(
-                slot, float(one.cost_multiplier), float(one.cost_exponent), most
+                slot,
+                float(one.cost_multiplier),
+                float(one.cost_exponent),
+                None if most > SUSHI_NO_LIMIT else most,
             )
             if slot >= 0
             else (None, None)

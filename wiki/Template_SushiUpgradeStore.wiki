@@ -25,7 +25,9 @@ The Research level the game requires before the upgrade can be bought, from
 where it is listed.
 
 === MaxLevel ===
-Empty where the game writes its "no limit" number.
+The game's own number. The game lets any upgrade whose max is above 998 go on
+being bought, so a 9999 is no limit, and such a row has no
+<code>CostToMax</code>.
 
 === CostExponent and CostMultiplier ===
 The game's own two columns. A multiplier of 0 is read by the game as 1.

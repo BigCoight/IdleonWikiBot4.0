@@ -36,7 +36,8 @@ text, because the largest is past 1e60. <code>CostToMax</code> is empty where
 there is no limit.
 
 === MaxLevel ===
-Empty where the game writes its "no limit" number.
+The game's own number. 999999 is what it writes for an upgrade meant to have
+no limit, and such a row has no <code>CostToMax</code>.
 
 === Cargo Declare ===
 {{#cargo_declare:_table=RoyalArmory

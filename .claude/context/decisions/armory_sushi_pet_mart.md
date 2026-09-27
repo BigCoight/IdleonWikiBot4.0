@@ -77,8 +77,8 @@ labels them with it. The maintainer's choice over leaving them empty.
 
 ## Display
 
-**265. A max level of 99999 or more (Armory) or above 998 (station) is drawn
-as ∞.** The maintainer's choice over the literal numbers. The station's
-`CanWeBuyUpg` lets any row above 998 through, so ∞ is exact there; the
-Armory's check is a plain `level < 999999`, so there ∞ follows the developer's
-note `Max LV (99999 = infinite)` rather than the check.
+**265. Max levels are the game's own numbers: 999999 on the Armory, 9999 at
+the station.** *(Revised twice by the maintainer: first ∞, then the numbers.)*
+Those rows carry no cost to max, drawn as a dash: the station's `CanWeBuyUpg`
+lets any row above 998 through, so 9999 is no stop; the Armory's check is a
+plain `level < 999999`, and the total to 999999 runs to about 176,000 digits.

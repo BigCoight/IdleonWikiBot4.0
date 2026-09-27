@@ -101,16 +101,6 @@ local function resource(index)
     return '[[File:RGres' .. tostring(at) .. '.png|24px|link=]] ' .. name
 end
 
-local function most(level)
-    if level == nil or tostring(level) == '' then return '&infin;' end
-    return number(level)
-end
-
--- The cost to max, or an infinity where the upgrade has no limit.
-local function total(row)
-    if row.MaxLevel == nil or tostring(row.MaxLevel) == '' then return '&infin;' end
-    return price(row.CostToMax)
-end
 
 local FIELDS = 'Shelf,RowIndex,Name,Description,Resource,Requires,BaseCost,' ..
     'CostScaling,BonusPerLevel,MaxLevel,FirstCost,CostToMax'
@@ -154,10 +144,10 @@ function p.table(frame)
             ' || ', number(row.BonusPerLevel),
             ' || ', resource(row.Resource),
             ' || ', number(row.Requires),
-            ' || ', most(row.MaxLevel),
+            ' || ', number(row.MaxLevel),
             ' || ', price(row.FirstCost),
             ' || ', number(row.CostScaling),
-            ' || ', total(row),
+            ' || ', price(row.CostToMax),
         })
     end
     out[#out + 1] = '|}'
@@ -173,7 +163,7 @@ function p.table(frame)
                 "| '''", tostring(row.Name), "'''",
                 ' || ', said(row.Description),
                 ' || ', number(row.BonusPerLevel),
-                ' || ', most(row.MaxLevel),
+                ' || ', number(row.MaxLevel),
                 ' || ', number(row.BaseCost),
                 ' || ', number(row.CostScaling),
             })

@@ -143,12 +143,6 @@ function p.upgrades(frame)
     }
     for _, row in ipairs(rows) do
         if named(row) then
-            local most = tostring(row.MaxLevel or '')
-            local total = price(row.CostToMax)
-            if most == '' then
-                most = '&infin;'
-                total = '&infin;'
-            end
             out[#out + 1] = '|-'
             out[#out + 1] = table.concat({
                 '| [[File:SushiUpg', tostring(row.RowIndex), '.png|link=]]',
@@ -156,10 +150,10 @@ function p.upgrades(frame)
                 " || '''", tostring(row.Name), "'''",
                 ' || ', said(row.Description),
                 ' || ', number(row.BonusPerLevel),
-                ' || ', most,
+                ' || ', number(row.MaxLevel),
                 ' || ', price(row.FirstCost),
                 ' || ', number(row.CostExponent),
-                ' || ', total,
+                ' || ', price(row.CostToMax),
             })
         end
     end
