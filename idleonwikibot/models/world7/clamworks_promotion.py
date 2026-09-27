@@ -1,0 +1,25 @@
+"""One promotion bonus of the Clamworks."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count, DisplayText
+
+
+class ClamworksPromotion(Model):
+    """A bonus the Clamworks grants at a Worker Class level.
+
+    Entry 30 of the composite ``Spelunky`` list. Entry *i* is granted once the
+    Worker Class level is past *i*, so the level that grants it is the index
+    plus one.
+    """
+
+    #: The position in ``Spelunky[30]``, from 0.
+    index: Count
+    bonus: DisplayText
+
+    class Meta:
+        match_on = "index"
+
+    def render(self) -> str:
+        return str(self.bonus)

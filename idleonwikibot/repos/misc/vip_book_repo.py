@@ -1,0 +1,57 @@
+"""The Talent Book Library's VIP shelf."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.misc.vip_book import VipBook
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+
+#: The `RANDOlist` entry holding each book's membership threshold, by its name
+#: in `overrides/tables/randolist.toml`.
+THRESHOLDS = "vip_membership_star_talent"
+
+#: The shelf's size. The `VIPlibbooksowned` rule counts at most this many, so
+#: an eighth value is never a book.
+BOOKS = 7
+
+#: `TalentOrder` position of the first book's talent.
+FIRST_TALENT = 641
+
+
+class VipBookRepo(Repository[VipBook]):
+    """`RANDOlist[57]` with `TalentOrder[641 + i]`, keyed by the talent's name."""
+
+    randolist: RandoListRepo
+    sections = ("TalentOrder", "TalentIconNames")
+    columns_from = "TalentOrder"
+    category = "Misc"
+
+    def build(self) -> None:
+        thresholds = self.randolist.elements(THRESHOLDS)
+        order = self.section("TalentOrder")
+        names = self.section("TalentIconNames")
+        for index, required in enumerate(thresholds[:BOOKS]):
+            position = FIRST_TALENT + index
+            if position >= len(order):
+                self.version.problem(
+                    f"TalentOrder has no position {position} for VIP book {index}"
+                )
+                continue
+            talent = int(order[position])
+            if talent >= len(names):
+                self.version.problem(
+                    f"TalentOrder[{position}] is talent {talent}, past the end of "
+                    f"TalentIconNames"
+                )
+                continue
+            try:
+                entry = VipBook(
+                    index=index,
+                    talent_id=talent,
+                    talent_name=names[talent],
+                    membership_required=float(required),
+                )
+            except ValueError as error:
+                self.version.problem(f"VIP book {index}: {error}")
+                continue
+            self.add(str(entry.talent_name), entry)

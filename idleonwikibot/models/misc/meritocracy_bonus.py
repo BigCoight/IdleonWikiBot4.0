@@ -1,0 +1,30 @@
+"""One bonus Multi Meritocracy can elect."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.base import column as at
+from idleonwikibot.models.types import Count, DisplayText, Numeric
+
+
+class MeritocracyBonus(Model):
+    """One triple of `NinjaInfo[41]`: what the elected bonus gives.
+
+    The `MeritocBonusz` rule returns `bonus` times the meritocracy multiplier
+    for the triple the account has elected. The text carries `}` where the game
+    writes the resulting multiplier, which is `1 + bonus / 100`. Triple 0,
+    "Multiplies everything in the game by 1.00x", is the neutral entry. The
+    third value of each triple is `0` throughout and read nowhere; it is not
+    modelled, and is asked of the developer.
+    """
+
+    index: Count
+    description: DisplayText = at(0)
+    bonus: Numeric = at(1)
+
+    class Meta:
+        width = 3
+        match_on = "index"
+
+    def render(self) -> str:
+        return str(self.description)
