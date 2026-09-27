@@ -31,7 +31,7 @@ other, so the join keeps working whatever the page calls a metric.
 {{TomeNote|Best Pure Memory Round Reached|note=Yea nah I aint snitchin'. This is a SECRET mode.}}
 {{TomeNote|Best Spiketrap Surprise round|display=Best [[Secrets#Spikes_Minigame|Spiketrap Surprise]] round}}
 {{TomeNote|Best Windwalker Max Damage in Tempest Mode|note=Windwalker is the Beast Masters's Master Class, given by Masterius NPC in World 6. You need to open your Compass to register damage.}}
-{{TomeNote|Best Wisdom Monument Round|display=Best [[The_Caverns#tabber-tabpanel-Monument_Of_Wisdom-2|Wisdom]] Monument Round|note=Wisdom Monument is the 13th Cavern in The Hole.}}
+{{TomeNote|Best Wisdom Monument Round|display=Best [[The Caverns/Underground Overgrowth#tabber-tabpanel-Monument_Of_Wisdom-2|Wisdom]] Monument Round|note=Wisdom Monument is the 13th Cavern in The Hole.}}
 {{TomeNote|Biggest Haul in a single Delve|note=This is for the Spelunking skill, it's just the most amount of Amber you've gotten in a single attempt.}}
 {{TomeNote|Button Presses|display=[[The_Button|Button]] Presses|note=This is referring to THE BUTTON, found in the Mantaray map in World 7! This map is the 12th map away from town, to give you an idea of where this map is.}}
 {{TomeNote|Cards Total LV|display=[[Cards]] Total LV}}
