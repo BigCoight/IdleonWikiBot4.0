@@ -200,22 +200,18 @@ local RESOURCES = {
     [37] = { file = 'HoleFountainCoin7', text = 'Shilling Stack' },
     [38] = { file = 'HoleFountainCoin8', text = 'Greane Stack' },
 }
--- A currency picture (beside a price, a cost or a requirement), drawn at its
--- own size. Module:Caverns/styles.css caps it with max-width: 24px, and 16px
--- for a harp note. A size given here would be a fixed width, and MediaWiki
--- scales a smaller picture up to it.
-local CURRENCY, NOTE = 'caverns-currency', 'caverns-currency caverns-note'
+-- A currency picture (beside a price, a cost or a requirement), drawn by
+-- Module:CurrencyIcon: at its own size, no wider than 24px, or 16px for a
+-- harp note. Each table that draws one loads the stylesheet once.
+local Icon = require('Module:CurrencyIcon')
+local CURRENCY, NOTE = 24, 16
 
-local function currency(file, class, extension)
-    return '<span class="' .. class .. '">[[File:' .. file .. '.' .. (extension or 'png')
-        .. '|link=]]</span>'
+local function currency(file, max, extension)
+    return Icon.icon(file, { max = max, extension = extension })
 end
 
--- The stylesheet, loaded by every table that draws a currency. TemplateStyles
--- writes it once a page however many tables ask.
 local function styled(text)
-    return mw.getCurrentFrame():extensionTag('templatestyles', '', { src = 'Module:Caverns/styles.css' })
-        .. text
+    return Icon.styles() .. text
 end
 
 -- What the wiki calls each rupie, by the game's number. The game draws them

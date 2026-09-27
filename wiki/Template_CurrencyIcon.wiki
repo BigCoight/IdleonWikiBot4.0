@@ -1,0 +1,14 @@
+<includeonly>{{#invoke:CurrencyIcon|main}}</includeonly><noinclude>
+A currency picture beside a price, a cost or a requirement, drawn at its own size and never wider than a cap (24px unless asked). A picture smaller than the cap keeps its own size.
+<pre>
+{{CurrencyIcon
+ |File name, without .png
+ |text= Optional text after the picture
+ |link= Optional page the picture and the text link to
+ |max= Optional cap: 16, 24 (default) or 32
+ |ext= Optional extension, when the file is not a .png (gif)
+}}</pre>
+Examples: {{CurrencyIcon|Gravel|text=Gravel}} · {{CurrencyIcon|Harp Note4|max=16|text=Eighth Note}} · {{CurrencyIcon|Coins|ext=gif|link=Coins|text=Coins}}
+
+Modules call <code>require('Module:CurrencyIcon').icon(file, { text = ..., max = ... })</code> and add <code>.styles()</code> once for the table. The caps are in [[Template:CurrencyIcon/styles.css]].
+</noinclude>

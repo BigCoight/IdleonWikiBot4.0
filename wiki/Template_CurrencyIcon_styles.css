@@ -1,0 +1,18 @@
+/* Template:CurrencyIcon and Module:CurrencyIcon. Loaded through TemplateStyles;
+   safe to edit.
+
+   A currency picture is drawn at its own size and capped here, so a small
+   picture is never scaled up. 24px unless the call asks for another cap. */
+.currency-icon img {
+	max-width: 24px;
+	height: auto;
+	vertical-align: middle;
+}
+
+.currency-icon-16 img {
+	max-width: 16px;
+}
+
+.currency-icon-32 img {
+	max-width: 32px;
+}
