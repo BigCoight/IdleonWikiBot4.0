@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | 6 — Review Task 5's repositories, fill its gaps, and read the code-literal tables the wiki needs |
+| **Task** | 6 — Review Task 5's repositories, build the Caverns repositories, and read the code-literal tables the wiki needs |
 | **Brief** | [`.claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md`](../tasks/06-read-the-code-literal-tables-the-wiki-needs.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
@@ -23,7 +23,7 @@ Template from `MASTER_STATE.md` with its fields filled and no step removed.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 6 — Review Task 5's repositories, fill its gaps, and read the code-literal tables the wiki needs
+TASK: 6 — Review Task 5's repositories, build the Caverns repositories, and read the code-literal tables the wiki needs
 BRIEF: .claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md
 
 1. READ your brief and the files it names. That list is complete.

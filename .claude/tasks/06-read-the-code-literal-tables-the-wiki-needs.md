@@ -1,4 +1,4 @@
-# Task 6 — Review Task 5's repositories, fill its gaps, and read the code-literal tables the wiki needs
+# Task 6 — Review Task 5's repositories, build the Caverns repositories, and read the code-literal tables the wiki needs
 
 **Model:** Opus · **Effort:** `high` · **Size:** L · **Touches:** `core/extract/` or
 `core/logic/` (the pass), new repositories, `repos/world6/ninja_upgrade_repo.py`
@@ -36,10 +36,18 @@ so it is reviewed first, as work nobody has read.
   `BraveryLine`, `HarpString`, `Measurement`, `BellMethod`, `JusticeCase`,
   `JarType`, `JarCollectible`, `BolaiaStudy`, `GambitBonus` — skipped on purpose,
   because the wiki side reads `HolesInfo` directly in
-  `core/wiki/subjects/caverns/`. **Put this to the maintainer in the question
-  round:** wiki code reading raw sections keeps that data out of the export.
-  Build the 14 only on a yes. Also missing: `NinjaUpgradeRepo`'s unlock levels
-  (row 6 below).
+  `core/wiki/subjects/caverns/`. **The maintainer ruled 2026-09-28: build all
+  14** — repositories first, and the wiki reads repositories (decision in
+  `context/decisions/foundations.md`, *Repositories first*). Also missing:
+  `NinjaUpgradeRepo`'s unlock levels (row 6 below).
+- **Every raw read the wiki makes gets a repository to read instead.** Beyond
+  the 14: `HolesBuildings` and `RandoListo2` in
+  `core/wiki/subjects/caverns/workshop.py` (their repositories exist; add what
+  the page reads and they lack), and `QuestsToRECLAIM`, read raw through
+  `NpcRepo` in `core/wiki/data_pages.py`. The wiki modules are on branch
+  `item-templates-of-our-own`; read them there, change none of them — **the
+  switch is the wiki agent's.** Hand it a table: each raw read, and the
+  repository and field that now carries it.
 - **`tests/test_task05_part_c.py`** is named for a task, not for what it tests.
   Rename it.
 
@@ -76,7 +84,9 @@ presentation; none of that is this task's.
 ## Acceptance
 
 - **A verdict on each of Task 5's 41 repositories**, new and changed, with the
-  evidence, and the maintainer's answer on the 14 Caverns lists.
+  evidence.
+- **The 14 Caverns repositories built**, and the raw-read -> repository table
+  written to `.claude/context/state/wiki-reads-repositories.md` for the wiki agent.
 
 - **Each family's rows traced to the code site** that holds them, per value.
 - **Each repository's rows against the wiki's hand-kept rows**, from the
