@@ -148,6 +148,10 @@
   "title": "Module:Gemshop"
  },
  {
+  "file": "Module_HoleVillagers.lua",
+  "title": "Module:HoleVillagers"
+ },
+ {
   "file": "Module_Item.lua",
   "title": "Module:Item"
  },

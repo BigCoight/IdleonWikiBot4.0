@@ -1,0 +1,146 @@
+"""Replace hand-written tables on The Caverns' subpages with generated ones.
+
+One subject at a time. A subject lists, per page, each table to replace -- found
+by its caption line, which must occur once -- and the module call that draws it
+instead. The span replaced runs from the `{|` opening that table to the `|}`
+closing it, and nothing else on the page changes.
+
+The dry run renders every page before and after and compares each replaced
+table's cells as a reader sees them (tooltips dropped). A cell that reads
+differently is printed; the maintainer decides whether the game or the article
+was right before anything is written.
+
+    python scratch/caverns_tables.py <subject>          dry run
+    python scratch/caverns_tables.py <subject> --go     write the pages
+"""
+
+from __future__ import annotations
+
+import difflib
+import html
+import re
+import sys
+import time
+
+sys.path.insert(0, "../IdleonWikiBot4.0")
+sys.path.insert(0, ".")
+from idleonwikibot.core.wiki import upload  # noqa: E402
+from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
+
+HUB = "The Caverns"
+
+#: Subject -> page -> [(caption line, module call)].
+SUBJECTS: dict[str, dict[str, list[tuple[str, str]]]] = {
+    "villager-exp": {
+        f"{HUB}/Polonai": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Polonai|from=2|to=31}}")],
+        f"{HUB}/Kaipu": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Kaipu|from=2|to=61}}")],
+        f"{HUB}/Cosmo": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Cosmo|from=2|to=91}}")],
+        f"{HUB}/Minau": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Minau|from=2|to=43}}")],
+        f"{HUB}/Bolaia": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Bolaia|from=2|to=181}}")],
+    },
+}
+SUMMARY = "Table drawn from the game's own data by IdleonWikiBot ({module}); text around it unchanged"
+
+w = Wiki(DEFAULT_API)
+
+
+def revision(title: str) -> dict[str, object]:
+    got = w._call({"action": "query", "format": "json", "prop": "revisions",
+                   "titles": title, "rvprop": "ids|user", "rvlimit": "1"})
+    return dict(next(iter(got["query"]["pages"].values()))["revisions"][0])
+
+
+def table_span(text: str, caption: str) -> tuple[int, int]:
+    """Where the table holding `caption` starts and ends, `|}` included."""
+    lines = text.split("\n")
+    at = [i for i, line in enumerate(lines) if line.strip() == caption]
+    if len(at) != 1:
+        raise SystemExit(f"{caption!r} found {len(at)} times")
+    start = at[0] - 1
+    if not lines[start].startswith("{|"):
+        raise SystemExit(f"{caption!r} does not follow a table's opening")
+    depth, end = 0, start
+    for end in range(start, len(lines)):
+        if lines[end].startswith("{|"):
+            depth += 1
+        if lines[end].startswith("|}"):
+            depth -= 1
+            if depth == 0:
+                break
+    offset = sum(len(line) + 1 for line in lines[:start])
+    stop = offset + sum(len(line) + 1 for line in lines[start : end + 1]) - 1
+    return offset, stop
+
+
+def rebuilt(text: str, tables: list[tuple[str, str]]) -> tuple[str, list[str]]:
+    """The page with each table replaced, and the old tables' text."""
+    old = []
+    for caption, call in tables:
+        start, stop = table_span(text, caption)
+        old.append(text[start:stop])
+        text = text[:start] + call + text[stop:]
+    return text, old
+
+
+def cells(rendered: str) -> list[list[str]]:
+    """Every table in rendered HTML, as rows of visible cell text."""
+    body = re.sub(r'<span class="simple-tooltip[^>]*data-simple-tooltip="[^"]*"', "<span", rendered)
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
+        found = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)
+        out.append([" ".join(html.unescape(re.sub(r"<[^>]+>", "", c)).split()) for c in found])
+    return out
+
+
+def render(title: str, text: str) -> dict[str, object]:
+    got = w._call({"action": "parse", "format": "json", "title": title, "text": text,
+                   "contentmodel": "wikitext", "prop": "text|limitreportdata"}, post=True)
+    body = got["parse"]["text"]["*"]
+    limits = {d["name"]: d.get("0") for d in got["parse"]["limitreportdata"]}
+    return {"include": limits.get("limitreport-postexpandincludesize"),
+            "errors": body.count('class="error') + body.count("scribunto-error"),
+            "bad": body.count("BAD NUMBER") + body.count("1 in INF"), "html": body}
+
+
+def main() -> None:
+    subject = sys.argv[1]
+    pages = SUBJECTS[subject]
+    go = "--go" in sys.argv
+    plans = {}
+    for title, tables in pages.items():
+        base = revision(title)
+        live = w.read(title) or ""
+        new, old = rebuilt(live, tables)
+        before = render(title, "\n\n".join(old))
+        after = render(title, "\n\n".join(call for _, call in tables))
+        a, b = cells(str(before["html"])), cells(str(after["html"]))
+        differ = [(x, y) for x, y in zip(a, b, strict=False) if x != y]
+        page_before, page_after = render(title, live), render(title, new)
+        print(f"{title}: rev {base['revid']} by {base['user']}; {len(live.encode())} -> "
+              f"{len(new.encode())} bytes; include {page_before['include']} -> "
+              f"{page_after['include']}; errors {page_after['errors']}, bad numbers "
+              f"{page_after['bad']}; table rows {len(a)} -> {len(b)}, rows reading "
+              f"differently {len(differ) + abs(len(a) - len(b))}")
+        for x, y in differ[:5]:
+            print(f"    was {x}\n    now {y}")
+        for line in list(difflib.unified_diff(live.split("\n"), new.split("\n"), lineterm="", n=0))[2:]:
+            if line.startswith(("+", "@@")) or not line.startswith("-|"):
+                print("   ", line[:150])
+        plans[title] = (base, live, new)
+    if not go:
+        print("nothing written. Pass --go to write.")
+        return
+    w.log_in(*upload.credentials(None, None))
+    for title, (base, _live, new) in plans.items():
+        if revision(title)["revid"] != base["revid"]:
+            print(f"  skipped {title}: moved since read")
+            continue
+        module = re.search(r"#invoke:(\w+)", new)
+        w.edit(title, new, SUMMARY.format(module=f"Module:{module[1]}" if module else "a module"))
+        assert (w.read(title) or "") == new
+        print(f"  wrote {title}")
+        time.sleep(0.5)
+
+
+if __name__ == "__main__":
+    main()
