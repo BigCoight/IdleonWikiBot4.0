@@ -8,7 +8,9 @@
 -- p.icon(file, options)  for other modules: options.text (drawn beside the
 --                        picture), options.link, options.max (16, 24 or 32;
 --                        24 when left out), options.extension ('png').
--- p.styles()             the stylesheet, once for a whole table of icons.
+-- p.styles()             the stylesheet, once for a whole table of icons. After
+--                        a wikitext table, on a new line: before it, the `{|`
+--                        no longer starts a line and the table is not drawn.
 -- p.main(frame)          for Template:CurrencyIcon: 1=file, text=, link=,
 --                        max=, ext=. It loads the stylesheet itself.
 

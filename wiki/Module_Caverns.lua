@@ -210,8 +210,10 @@ local function currency(file, max, extension)
     return Icon.icon(file, { max = max, extension = extension })
 end
 
+-- The stylesheet follows the table on a line of its own: a table's `{|` opens
+-- one only at the start of a line.
 local function styled(text)
-    return Icon.styles() .. text
+    return text .. '\n' .. Icon.styles()
 end
 
 -- What the wiki calls each rupie, by the game's number. The game draws them
