@@ -88,7 +88,7 @@ query's result is a strip marker: it cannot be compared with
 </td><td>
 {{#if:{{#cargo_query:tables=CompanionNotes|fields=HasUpgrade|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND HasUpgrade LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#if:{{{UpgradeCost|}}}|{{{UpgradeCost}}} {{ItemDisplay|Pet Crystal}}s|&mdash;}}|&mdash;}}
 </td><td>
-{{#if:{{#cargo_query:tables=CompanionNotes|fields=PetMartPrice|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND InPetMart LIKE '_%' AND PetMartPrice IS NOT NULL|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=CompanionNotes|fields=PetMartPrice|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND InPetMart LIKE '_%' AND PetMartPrice IS NOT NULL|order by=Page DESC|limit=1|format=list|more results text=|default=}}|&mdash;}}
+{{#if:{{#cargo_query:tables=CompanionNotes|fields=PetMartPrice|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND InPetMart LIKE '_%' AND PetMartPrice IS NOT NULL|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=CompanionNotes|fields=PetMartPrice|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND InPetMart LIKE '_%' AND PetMartPrice IS NOT NULL|order by=Page DESC|limit=1|format=list|more results text=|default=}} {{ItemDisplay|Pet Crystal}}s|&mdash;}}
 </td><td>
 {{#if:{{{RecycleCrystals|}}}|{{{RecycleCrystals}}} {{ItemDisplay|Pet Crystal}}s|&mdash;}}
 </td></tr></includeonly>
