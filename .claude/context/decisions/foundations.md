@@ -522,6 +522,21 @@ assumptions about this game's data have been wrong repeatedly, and confidently."
 That one is not duplication -- it is the sentence that changes what a worker
 does first, and it has paid for itself more than once.
 
+## Repositories first; the wiki reads repositories
+
+**Settled by the maintainer, 2026-09-28: game data reaches the wiki through a
+repository, never from a raw section.** A table the wiki needs gets a
+repository on the bot side first; the wiki side then reads that repository.
+Wiki code does not call `version.section(...)` for game data.
+
+- **Why:** a section the wiki reads raw is data the export never carries, and a
+  reading that lives in wiki code is invisible to the bot's checks — problems,
+  residue, `format` — so a patch that moves the section breaks a page silently.
+- **Applies to:** the 14 `HolesInfo` lists the Caverns pages read in
+  `core/wiki/subjects/caverns/` (Task 6 builds them), `HolesBuildings` and
+  `RandoListo2` read raw in `workshop.py`, and `QuestsToRECLAIM` in
+  `data_pages.py`. Formula-derived tables are a separate question.
+
 ## The test suite
 
 **A session-scoped fixture parses the real bundle once.** Five tests reparsed the
