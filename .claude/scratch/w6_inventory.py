@@ -1010,11 +1010,17 @@ def row_columns(row: Row) -> list[str]:
     return row.cells
 
 
+DONE_IN_W2 = "done in W2"
+
+
 def scope_of(title: str) -> str | None:
+    # W2 is done: Module:Caverns draws every Caverns table the game holds, and
+    # Module:SailingShips draws Sailing's ship tables. What stays typed there is
+    # kept by choice and is not part of the sweep.
     if title == "The Caverns" or title.startswith("The Caverns/"):
-        return "W2"
+        return DONE_IN_W2
     if title == "Sailing" or title.startswith("Sailing/"):
-        return "W2"
+        return DONE_IN_W2
     if title.startswith("Events/") or title == "Events":
         return "W3"
     if title in ("Royal Armory", "Sushi Station", "Pets", "Pet Mart"):
@@ -1279,7 +1285,7 @@ OVERRIDES = {
     "Killroy's Slaughterhouse": [
         J(1, "skull shop", repo="SkullShopRepo", where=r"Skull Shop"),
         J(1, "room upgrades", needs="Killroy room upgrades", where=r"Room Upgrades"),
-        J(1, "Killroy Prime", needs=FORMULA, where=r"Killroy Prime"),
+        J(1, "Killroy Prime", needs=FORMULA, where=r"Killroy Prime", index=3),
     ],
     "Masterius": [J(1, "Masterius tasks", needs="Masterius tasks")],
     "Massive Troll": [J(1, "boss dialogue", needs="boss dialogue")],
@@ -1652,8 +1658,8 @@ def repo_coverage(records: list[dict[str, Any]], articles: dict[str, Any],
 FAMILIES: list[tuple[str, str]] = [
     (r"^Changelog", "Changelog (patch notes)"),
     (r"^Events(/|$)", "Events (W3)"),
-    (r"^The Caverns(/|$)", "The Caverns (W2)"),
-    (r"^Sailing$", "Sailing (W2)"),
+    (r"^The Caverns(/|$)", "The Caverns (done in W2)"),
+    (r"^Sailing$", "Sailing (done in W2)"),
     (r"^Tasks(/|$)", "Tasks and merit shops"),
     (r"Achievements$", "Achievements"),
     (r"^Alchemy(/|$)", "Alchemy"),
@@ -1819,6 +1825,15 @@ def headline(records: list[dict[str, Any]], patch_notes: dict[str, Any],
         "articles_with_kind_1_or_2": len({r["article"] for r in records if r["kind"] in (1, 2)}),
         "articles_with_kind_1_or_2_outside_w2_w3": len(
             {r["article"] for r in records if r["kind"] in (1, 2) and not r["scope"]}),
+        "done_in_w2": {
+            "articles": len({r["article"] for r in records if r["scope"] == DONE_IN_W2}),
+            "tables": sum(1 for r in records if r["scope"] == DONE_IN_W2),
+            "rows": sum(r["rows"] for r in records if r["scope"] == DONE_IN_W2),
+            "kind_1_or_2_tables": sum(1 for r in records
+                                      if r["scope"] == DONE_IN_W2 and r["kind"] in (1, 2)),
+            "kind_1_or_2_rows": sum(r["rows"] for r in records
+                                    if r["scope"] == DONE_IN_W2 and r["kind"] in (1, 2)),
+        },
         "tables": len(records),
         "patch_note_tables": sum(p["tables"] for p in patch_notes.values()),
         "patch_note_rows": sum(p["rows"] for p in patch_notes.values()),
@@ -1933,6 +1948,11 @@ def write_md(res: dict[str, Any], path: Path) -> None:
     add(f"| Articles holding a table of kind 1, 2 or 3 | {c['articles_with_a_data_table']:,} | |")
     add(f"| Articles holding a table of kind 1 or 2 | {c['articles_with_kind_1_or_2']:,} | {BRIEF['articles_with_tables']:,} |")
     add(f"| … outside W2 and W3 | {c['articles_with_kind_1_or_2_outside_w2_w3']:,} | |")
+    d = c["done_in_w2"]
+    add(f"| Done in W2 (The Caverns and its subpages, Sailing): articles / tables / rows | "
+        f"{d['articles']} / {d['tables']} / {d['rows']:,} | |")
+    add(f"| … of which kind 1 or 2, still typed: tables / rows | "
+        f"{d['kind_1_or_2_tables']} / {d['kind_1_or_2_rows']:,} | |")
     add(f"| Tables, patch notes excluded | {c['tables']:,} | |")
     add(f"| Typed wikitables (`{{\\|` with class `wikitable`) and their typed rows | {c['wikitables_typed']:,} / {c['rows_in_typed_wikitables']:,} | {BRIEF['wikitables']:,} / {BRIEF['wikitable_rows']:,} |")
     add(f"| Rows typed as row-template calls | {c['row_template_calls']:,} | {BRIEF['row_template_calls']:,} |")

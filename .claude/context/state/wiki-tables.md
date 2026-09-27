@@ -28,21 +28,25 @@ closes a family's gaps wherever it falls. Page size is W2's measure.
 | 10 | Maps and mechanics | 120 | 561 | 0 | 112,406 | 465 | Portal Requirements (113 rows, `MapPortalsRepo`) first. Worlds' 481 rows need an area-features repository, and each of its 133 tables stores one `AreaData` row whose hand-placed map coordinates `Module:Area` (334 pages) and `Module:AreaMapDisplay` (338) read: kind 2 inside a kind-3 store. |
 | 11 | The rest with a repository held | 672 | 887 | 2 | | | World 3 skills 138, Boss and NPC dialogue 122 (`NpcRepo`, `QuestNameRepo`, both already published), Gem Shop 144 (`GemShopRepo`, already published), Item pages 65 (`DetDropsRepo`, with the sources-and-drops job), Items/cards/obols 50, Post Office 48, Colosseum 48, World 5 skills 37, World 1–2 skills 20. |
 
-Outside this order: Events (W3: 657 kind-1 rows, 60 kind-2), The Caverns and
-Sailing (W2: 296 held, 453 needed, 18 absent), stat sources across systems
-(188 kind-2 rows, after question 2 is settled), and kinds 3 and 4.
+Outside this order: Events (W3: 657 kind-1 rows, 60 kind-2); stat sources
+across systems (188 kind-2 rows, after question 2 is settled); kinds 3 and 4;
+and **The Caverns and Sailing, done in W2**. On 2026-09-27 their pages held 47
+tables and 749 rows; W2 draws 33 of those tables (536 rows) from game data
+through `Module:Caverns` and `Module:SailingShips`. 14 tables and 213 rows stay
+typed: 5 Caverns tables the game does not hold, and 9 Sailing tables other than
+the ship tables (Artifacts 74 rows, islands 16, captains 8, chests 6 and five
+smaller). They are kept in the inventory, marked *done in W2*.
 
 ### Families that need a repository the bot does not have
 
-Kind-1 rows with no repository, 4,049 in 407 tables, under 76 needs. The
-largest:
+Kind-1 rows with no repository, 3,696 in 382 tables, under 76 needs. The
+largest (W2's pages excluded):
 
 | Need | Rows | Tables | Articles |
 | --- | ---: | ---: | ---: |
 | Events (W3) | 655 | 44 | 11 |
 | Area features: stations and NPCs per area (Worlds) | 481 | 133 | 1 |
-| The Caverns (W2) | 437 | 28 | 5 |
-| Tables derived from a game formula (costs and levels by step) | 333 | 22 | 15 |
+| Tables derived from a game formula (costs and levels by step) | 322 | 21 | 15 |
 | Crops (Farming) | 330 | 7 | 1 |
 | Skill mastery bonuses (The Rift), one table on each skill page | 171 | 24 | 21 |
 | Colosseum waves | 141 | 6 | 6 |
@@ -63,16 +67,15 @@ The first five families by each measure, from the inventory:
 
 | Rank | By rows absent against the game | By page size | By readers (articles linking) | By kind-1 rows held by hand, repository ready |
 | ---: | --- | --- | --- | --- |
-| 1 | The Caverns, 13 (W2) | World 4 skills, 155,128 | World 1–2 skills, 1,003 | Tasks and merit shops, 775 |
-| 2 | World 4 skills, 9 | World 6 skills, 149,271 | Items, cards and obols, 659 | World 7 systems, 708 |
-| 3 | World 6 skills, 6 | Events, 137,026 (W3) | Classes and class systems, 511 | World 4 skills, 402 |
-| 4 | Classes, 5; Sailing, 5 (W2) | Account upgrades, 132,761 | Maps and mechanics, 465 | Account upgrades, 390 |
-| 5 | Dungeons, 4 | World 7 systems, 130,762 | World 3 skills, 418 | World 6 skills, 326 |
+| 1 | World 4 skills, 9 | World 4 skills, 155,128 | World 1–2 skills, 1,003 | Tasks and merit shops, 775 |
+| 2 | World 6 skills, 6 | World 6 skills, 149,271 | Items, cards and obols, 659 | World 7 systems, 708 |
+| 3 | Classes and class systems, 5 | Events, 137,026 (W3) | Classes and class systems, 511 | World 4 skills, 402 |
+| 4 | Dungeons, 4 | Account upgrades, 132,761 | Maps and mechanics, 465 | Account upgrades, 390 |
+| 5 | Tasks and merit shops, 2 | World 7 systems, 130,762 | World 3 skills, 418 | World 6 skills, 326 |
 
 - **Absent rows** no longer separate the families: the prior sweep's leader,
   Spelunking (31 absent on 1.21), now draws its tables from `Module:Spelunking`
-  and Cargo and keeps two typed tables, of 6 and 7 rows. By this measure W2's pages come first, and they are out of
-  scope.
+  and Cargo and keeps two typed tables, of 6 and 7 rows.
 - **Page size** ranks the pages W2's include limit concerns, not the work W6
   finishes.
 - **Readers** put World 1–2 skills first on 20 held rows: Smithing's 514 links
@@ -146,20 +149,22 @@ The same real row in each form: Gem Shop/Limited Specials, table "September 18,
   queries and `AchievementRepo` holds all 268: it converts like kind 1.
 
 <!-- generated:start -->
-Measured 2026-09-27 on the live wiki through `api.php`, against build 1.22, by `.claude/scratch/w6_inventory.py`. Every main-namespace article that is not a redirect was read.
+Measured 2026-09-28 on the live wiki through `api.php`, against build 1.22, by `.claude/scratch/w6_inventory.py`. Every main-namespace article that is not a redirect was read.
 
 ## Counts
 
 | Measure | Count | Brief (2026-09-27) |
 | --- | ---: | ---: |
 | Main-namespace articles, not redirects | 4,023 (all read) | 4,014 |
-| Articles holding any table (patch notes included) | 1,311 | |
+| Articles holding any table (patch notes included) | 1,306 | |
 | … of which only patch notes | 847 | |
-| Articles holding a table of kind 1, 2 or 3 | 456 | |
-| Articles holding a table of kind 1 or 2 | 176 | 174 |
+| Articles holding a table of kind 1, 2 or 3 | 451 | |
+| Articles holding a table of kind 1 or 2 | 171 | 174 |
 | … outside W2 and W3 | 155 | |
-| Tables, patch notes excluded | 1,299 | |
-| Typed wikitables (`{\|` with class `wikitable`) and their typed rows | 459 / 5,418 | 543 / 6,380 |
+| Done in W2 (The Caverns and its subpages, Sailing): articles / tables / rows | 4 / 14 / 213 | |
+| … of which kind 1 or 2, still typed: tables / rows | 13 / 213 | |
+| Tables, patch notes excluded | 1,266 | |
+| Typed wikitables (`{\|` with class `wikitable`) and their typed rows | 426 / 4,882 | 543 / 6,380 |
 | Rows typed as row-template calls | 6,813 | 4,686 |
 | Patch-note tables and rows (kind 4, counted apart) | 6,261 / 138,059 | |
 | Unclassified tables | 0 | |
@@ -170,12 +175,12 @@ Differences from the brief follow from the definitions here: a table is any `{|`
 
 | Kind | Tables | Rows | Typed rows | Row-template rows |
 | --- | ---: | ---: | ---: | ---: |
-| 1 the game holds it | 742 | 8,634 | 5,227 | 3,407 |
+| 1 the game holds it | 708 | 8,087 | 4,691 | 3,396 |
 | 2 the game does not | 66 | 485 | 465 | 20 |
-| 3 already data | 403 | 3,437 | 51 | 3,386 |
+| 3 already data | 404 | 3,448 | 51 | 3,397 |
 | 4 not data | 88 | 187 | 187 | 0 |
 
-Kind 1 splits into **335 tables, 4,585 rows** whose repository the bot has, and **407 tables, 4,049 rows** that need one first.
+Kind 1 splits into **326 tables, 4,391 rows** whose repository the bot has, and **382 tables, 3,696 rows** that need one first.
 
 Rules of classification, in order: patch notes and `Changelog/` pages are kind 4; a table whose every row is drawn by a query, module or DPL is kind 3; a judgement naming the table (heading, columns or position) decides it; a table with no data rows is kind 4; rows that call a Cargo store template are kind 3; rows that call a judged row template take that template's kind; a table without the `wikitable` class is layout unless a repository names three of its rows; a column naming the rows of a repository makes it kind 1; a judgement for every other table on the page decides the rest. Judgements are `OVERRIDES`, `TEMPLATE_RULES`, `GLOBAL_RULES` and `PREFIX_RULES` in the script.
 
@@ -192,8 +197,7 @@ Rows kept by hand per family, kinds 1 and 2; *absent* is game rows missing from 
 | Tasks and merit shops | 9 | 775 | 0 | 0 | 0 | 2 | 86,422 | 90 |  |
 | Events (W3) | 12 | 0 | 657 | 60 | 405 | 0 | 137,026 | 295 | W3 |
 | Maps and mechanics | 11 | 120 | 561 | 7 | 47 | 0 | 112,406 | 465 |  |
-| Account upgrades and minigame shops | 12 | 390 | 258 | 17 | 49 | 0 | 132,761 | 247 |  |
-| The Caverns (W2) | 8 | 198 | 437 | 0 | 0 | 13 | 118,636 | 42 | W2 |
+| Account upgrades and minigame shops | 12 | 390 | 247 | 17 | 60 | 0 | 132,761 | 247 |  |
 | World 4 skills | 4 | 402 | 153 | 2 | 0 | 9 | 155,128 | 231 |  |
 | Classes and class systems | 8 | 314 | 112 | 0 | 9 | 5 | 95,741 | 511 |  |
 | Gem Shop | 2 | 144 | 52 | 136 | 0 | 0 | 64,040 | 239 |  |
@@ -207,7 +211,8 @@ Rows kept by hand per family, kinds 1 and 2; *absent* is game rows missing from 
 | Post Office | 2 | 48 | 126 | 0 | 88 | 0 | 22,234 | 154 |  |
 | World 1-2 skills | 6 | 20 | 142 | 4 | 55 | 0 | 41,202 | 1,003 |  |
 | Star signs | 2 | 155 | 6 | 0 | 0 | 0 | 18,712 | 48 |  |
-| Sailing (W2) | 1 | 98 | 16 | 0 | 0 | 5 | 28,787 | 48 | W2 |
+| Sailing (done in W2) | 1 | 98 | 16 | 0 | 0 | 5 | 28,787 | 48 | done in W2 |
+| The Caverns (done in W2) | 3 | 4 | 95 | 0 | 0 | 0 | 57,010 | 18 | done in W2 |
 | Items, cards and obols | 13 | 50 | 39 | 0 | 244 | 1 | 71,469 | 659 | W1 |
 | Item pages: enemies that drop them | 21 | 65 | 0 | 0 | 0 | 0 | 8,458 | 184 |  |
 | Drop tables on enemy pages | 254 | 0 | 0 | 0 | 1,416 | 0 | 162,015 | 0 |  |
@@ -235,8 +240,6 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 195 | 7 | 195 | 0 | 0 | 0 | Wind Walker | Classes and class systems | 29,538 | 2026-09-12 | M8theone | 144 |  |
 | 191 | 19 | 160 | 1 | 30 | 0 | Alchemy | Alchemy | 41,375 | 2026-09-08 | Ye Basteurd | 140 |  |
 | 184 | 13 | 184 | 0 | 0 | 0 | Sneaking | World 6 skills | 62,552 | 2026-03-01 | Acecow | 54 |  |
-| 168 | 13 | 168 | 0 | 0 | 0 | The Caverns/Shallow Caverns | The Caverns (W2) | 21,521 | 2026-09-27 | BigCoight | 5 | W2 |
-| 158 | 9 | 158 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels | The Caverns (W2) | 40,671 | 2026-09-27 | BigCoight | 7 | W2 |
 | 155 | 10 | 6 | 0 | 149 | 0 | Vendors | Items, cards and obols | 17,475 | 2026-09-18 | Acecow | 31 |  |
 | 147 | 4 | 147 | 0 | 0 | 0 | Star Signs | Star signs | 15,369 | 2025-11-22 | WhallamusDream | 41 |  |
 | 134 | 9 | 70 | 11 | 53 | 0 | Events/Valenslimes Day | Events (W3) | 18,827 | 2026-03-26 | Crimsonfox | 5 | W3 |
@@ -244,11 +247,10 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 123 | 6 | 122 | 1 | 0 | 0 | Cooking | World 4 skills | 64,341 | 2026-09-02 | M8theone | 46 |  |
 | 122 | 16 | 119 | 0 | 3 | 3 | Gaming | World 5 skills | 41,201 | 2026-08-06 | Rpgmakeracevx | 48 |  |
 | 115 | 10 | 115 | 0 | 0 | 0 | Tasks/Blunder Hills | Tasks and merit shops | 17,482 | 2025-11-25 | NineOfStars | 10 |  |
-| 114 | 9 | 114 | 0 | 0 | 0 | Sailing | Sailing (W2) | 28,787 | 2026-09-27 | BigCoight | 48 | W2 |
+| 114 | 9 | 114 | 0 | 0 | 0 | Sailing | Sailing (done in W2) | 28,787 | 2026-09-27 | BigCoight | 48 | done in W2 |
 | 113 | 9 | 113 | 0 | 0 | 0 | Portal Requirements | Maps and mechanics | 17,213 | 2026-06-22 | WhallamusDream | 3 |  |
 | 109 | 2 | 109 | 0 | 0 | 0 | Arcane Cultist | Classes and class systems | 16,228 | 2026-09-03 | BigCoight | 143 |  |
 | 106 | 10 | 106 | 0 | 0 | 0 | Tasks/Yum Yum Desert | Tasks and merit shops | 13,775 | 2025-11-26 | Eleven | 22 |  |
-| 106 | 7 | 106 | 0 | 0 | 0 | The Caverns/Underground Overgrowth | The Caverns (W2) | 19,000 | 2026-09-27 | BigCoight | 8 | W2 |
 | 104 | 10 | 104 | 0 | 0 | 0 | Tasks/Frostbite Tundra | Tasks and merit shops | 10,807 | 2025-02-26 | Kiokurashi | 20 |  |
 | 102 | 10 | 77 | 0 | 25 | 0 | Arcade | Account upgrades and minigame shops | 12,927 | 2026-09-24 | Eleven | 71 |  |
 | 101 | 4 | 101 | 0 | 0 | 0 | Equinox | Account upgrades and minigame shops | 16,152 | 2026-09-27 | BigCoight | 17 |  |
@@ -257,9 +259,9 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 98 | 3 | 98 | 0 | 0 | 3 | Upgrade Vault | Account upgrades and minigame shops | 33,976 | 2026-09-08 | DUmbardacil | 12 |  |
 | 97 | 2 | 13 | 0 | 84 | 0 | Alchemy/Vials | Alchemy | 17,125 | 2025-12-02 | Ye Basteurd | 115 |  |
 | 97 | 10 | 97 | 0 | 0 | 6 | Dungeons | Dungeons | 14,424 | 2025-03-10 | Ye Basteurd | 104 |  |
-| 94 | 1 | 94 | 0 | 0 | 0 | The Caverns/Kaipu | The Caverns (W2) | 18,203 | 2026-09-27 | BigCoight | 7 | W2 |
 | 94 | 4 | 94 | 0 | 0 | 0 | The Rift | World 4 skills | 19,739 | 2026-09-25 | Eleven | 42 |  |
 | 89 | 10 | 89 | 0 | 0 | 0 | Tasks/Hyperion Nebula | Tasks and merit shops | 8,983 | 2025-02-12 | Kiokurashi | 7 |  |
+| 89 | 3 | 89 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels | The Caverns (done in W2) | 35,919 | 2026-09-27 | BigCoight | 6 | done in W2 |
 | 88 | 8 | 78 | 10 | 0 | 2 | Divinity | World 5 skills | 23,905 | 2026-09-26 | Acecow | 42 |  |
 | 88 | 10 | 88 | 0 | 0 | 0 | Tasks/Smolderin' Plateau | Tasks and merit shops | 8,520 | 2025-02-12 | Kiokurashi | 8 |  |
 | 86 | 6 | 59 | 0 | 27 | 1 | Colosseum/Whimsical | Colosseum | 6,273 | 2025-08-28 | Drakedragon | 7 |  |
@@ -270,7 +272,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 82 | 10 | 70 | 4 | 8 | 0 | Worship | World 3 skills | 15,442 | 2026-09-22 | Swix | 62 |  |
 | 81 | 12 | 0 | 81 | 0 | 0 | Gem Shop/Limited Specials | Gem Shop | 20,340 | 2026-09-24 | Eleven | 1 |  |
 | 77 | 5 | 58 | 0 | 19 | 0 | Guilds | Account upgrades and minigame shops | 9,645 | 2025-04-08 | Kiokurashi | 9 |  |
-| 77 | 5 | 72 | 0 | 5 | 0 | Killroy's Slaughterhouse | Account upgrades and minigame shops | 17,460 | 2026-08-26 | M8theone | 32 |  |
+| 77 | 5 | 61 | 0 | 16 | 0 | Killroy's Slaughterhouse | Account upgrades and minigame shops | 17,460 | 2026-08-26 | M8theone | 32 |  |
 | 76 | 12 | 0 | 74 | 2 | 0 | Drop Rate | Stat sources across systems | 14,046 | 2026-09-27 | BigCoight | 3 |  |
 | 75 | 5 | 74 | 1 | 0 | 0 | Laboratory | World 4 skills | 21,160 | 2026-03-23 | Acecow | 91 |  |
 | 74 | 8 | 74 | 0 | 0 | 0 | Weekly Battles | Account upgrades and minigame shops | 10,669 | 2026-04-10 | Hanakocz | 16 |  |
@@ -279,7 +281,6 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 65 | 9 | 39 | 0 | 26 | 0 | Massive Troll | Boss and NPC dialogue | 7,216 | 2025-11-23 | Eleven | 55 |  |
 | 62 | 6 | 34 | 0 | 28 | 1 | Colosseum/Molten | Colosseum | 4,886 | 2025-11-26 | Eleven | 7 |  |
 | 62 | 2 | 62 | 0 | 0 | 0 | Mr Minehead's Depth Charge | World 7 systems | 9,959 | 2026-09-02 | M8theone | 3 |  |
-| 60 | 3 | 60 | 0 | 0 | 0 | The Caverns/Sentinel Passages | The Caverns (W2) | 11,872 | 2026-09-27 | BigCoight | 1 | W2 |
 | 60 | 5 | 48 | 1 | 11 | 0 | Trapping | World 3 skills | 12,133 | 2026-09-13 | BigCoight | 77 |  |
 | 59 | 9 | 59 | 0 | 0 | 0 | Tasks/Shimmerfin Deep | Tasks and merit shops | 5,753 | 2026-09-07 | Eleven | 2 |  |
 | 55 | 6 | 24 | 0 | 31 | 1 | Colosseum/Sandstone | Colosseum | 4,775 | 2025-08-28 | Drakedragon | 10 |  |
@@ -335,11 +336,8 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 18 | 1 | 18 | 0 | 0 | 0 | Guild Bonuses | Account upgrades and minigame shops | 2,755 | 2025-03-04 | Kiokurashi | 16 |  |
 | 18 | 2 | 9 | 0 | 9 | 0 | Journeyman | Classes and class systems | 3,520 | 2026-09-03 | BigCoight | 25 |  |
 | 18 | 1 | 18 | 0 | 0 | 0 | Set Bonuses | Items, cards and obols | 4,171 | 2025-05-31 | Yairzzz | 0 |  |
-| 18 | 3 | 18 | 0 | 0 | 0 | The Caverns/Cosmo | The Caverns (W2) | 2,643 | 2026-09-27 | BigCoight | 5 | W2 |
 | 17 | 5 | 15 | 0 | 2 | 0 | Minigames | Maps and mechanics | 2,283 | 2026-07-15 | M8theone | 4 |  |
 | 17 | 5 | 17 | 0 | 0 | 0 | The Gallery | World 7 systems | 2,442 | 2026-01-21 | NineOfStars | 9 |  |
-| 16 | 1 | 16 | 0 | 0 | 0 | The Caverns/Minau | The Caverns (W2) | 2,320 | 2026-09-27 | BigCoight | 4 | W2 |
-| 15 | 1 | 15 | 0 | 0 | 0 | The Caverns/Bolaia | The Caverns (W2) | 2,406 | 2026-09-27 | BigCoight | 5 | W2 |
 | 14 | 2 | 14 | 0 | 0 | 0 | Automation Arm | World 3 skills | 2,177 | 2025-05-13 | Acecow | 10 |  |
 | 14 | 4 | 14 | 0 | 0 | 0 | Character Creation | Star signs | 3,343 | 2026-05-30 | Eleven | 7 |  |
 | 14 | 2 | 7 | 7 | 0 | 0 | Talent Book Library | Stat sources across systems | 5,006 | 2026-03-22 | Eleven | 7 |  |
@@ -365,6 +363,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 6 | 1 | 6 | 0 | 0 | 0 | Forbidden Traps | World 3 skills | 1,758 | 2026-03-06 | Rpgmakeracevx | 13 |  |
 | 6 | 2 | 3 | 0 | 3 | 0 | Grandfrogger | Dungeons | 492 | 2025-02-12 | Kiokurashi | 5 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | Prehistoric Traps | World 3 skills | 2,101 | 2026-03-06 | Rpgmakeracevx | 10 |  |
+| 6 | 1 | 6 | 0 | 0 | 0 | The Caverns/Underground Overgrowth | The Caverns (done in W2) | 12,279 | 2026-09-27 | BigCoight | 7 | done in W2 |
 | 6 | 1 | 6 | 0 | 0 | 0 | Valve Patented Circle Thingies | Item pages: enemies that drop them | 526 | 2025-07-07 | Rpgmakeracevx | 12 |  |
 | 6 | 1 | 6 | 0 | 0 | 0 | World Crystals | Items, cards and obols | 602 | 2026-03-19 | Crimsonfox | 1 |  |
 | 5 | 1 | 5 | 0 | 0 | 0 | Silkskin Traps | World 3 skills | 660 | 2025-07-07 | Rpgmakeracevx | 9 |  |
@@ -377,6 +376,7 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | 4 | 1 | 4 | 0 | 0 | 0 | RNG Items (Purple) | Dungeons | 1,177 | 2025-03-10 | Kiokurashi | 0 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Steel Traps | World 3 skills | 981 | 2026-03-06 | Rpgmakeracevx | 22 |  |
 | 4 | 1 | 4 | 0 | 0 | 0 | Storage | Items, cards and obols | 2,443 | 2026-09-20 | BigCoight | 5 |  |
+| 4 | 1 | 4 | 0 | 0 | 0 | The Caverns/Shallow Caverns | The Caverns (done in W2) | 8,812 | 2026-09-27 | BigCoight | 5 | done in W2 |
 | 4 | 1 | 4 | 0 | 0 | 0 | Valentslime Card | Item pages: enemies that drop them | 318 | 2025-07-07 | Rpgmakeracevx | 6 |  |
 | 4 | 2 | 1 | 0 | 3 | 0 | Vengeful Grandfrogger | Dungeons | 444 | 2025-02-12 | Kiokurashi | 5 |  |
 | 3 | 1 | 3 | 0 | 0 | 0 | Dualhook Prongs | Item pages: enemies that drop them | 457 | 2025-07-07 | Rpgmakeracevx | 9 |  |
@@ -405,7 +405,6 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | `CompassUpgradeRepo` | 172 | 159 | 92% | names | 2 | 11 | 0 | 0 | Wind Walker (159) |
 | `BubbleRepo` | 229 | 141 | 62% | names | 1 | 0 | 0 | 1 | Alchemy/High-IQ Cauldron (33), Alchemy/Kazam Cauldron (33), Alchemy/Power Cauldron (33), Alchemy/Quicc Cauldron (33) |
-| `HoleBuildingRepo` | 106 | 94 | 89% | names | 12 | 0 | 0 | 0 | The Caverns/Kaipu (94) |
 | `UpgradeVaultRepo` | 90 | 90 | 100% | names | 0 | 0 | 0 | 0 | Upgrade Vault (90), Glimbo's Swap Meet (22) |
 | `StarSignRepo` | 81 | 81 | 100% | names | 0 | 0 | 0 | 0 | Star Signs (81), Character Creation (4) |
 | `QuestNameRepo` | 348 | 78 | 22% | words | not claimed |  |  | 0 | Quests/dialogue (78) |
@@ -416,7 +415,6 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | `MealRepo` | 74 | 71 | 96% | names | 2 | 0 | 0 | 0 | Cooking (71) |
 | `ItemRepo` | 2323 | 64 | 3% | names | not claimed |  |  | 0 | Storage (43), Forging (7), World Crystals (7), Character Creation (4) |
 | `ExoticMarketRepo` | 60 | 60 | 100% | names | 0 | 0 | 0 | 0 | Farming (60) |
-| `FountainUpgradeRepo` | 60 | 60 | 100% | names | 0 | 0 | 0 | 0 | The Caverns/Sentinel Passages (60) |
 | `TesseractUpgradeRepo` | 60 | 58 | 97% | names | 2 | 0 | 0 | 0 | Arcane Cultist (58) |
 | `ButtonTaskRepo` | 57 | 57 | 100% | words | 0 | 0 | 0 | 0 | The Button (57) |
 | `RiftMonsterRepo` | 60 | 57 | 95% | names | 3 | 0 | 0 | 0 | The Rift (57) |
@@ -448,13 +446,11 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | `GuildBonusRepo` | 18 | 18 | 100% | names | 0 | 0 | 0 | 0 | Guild Bonuses (18) |
 | `LabBonusRepo` | 18 | 18 | 100% | names | 0 | 0 | 0 | 0 | Laboratory (18) |
 | `SkullShopRepo` | 20 | 18 | 90% | words | 0 | 0 | 2 | 0 | Killroy's Slaughterhouse (18) |
-| `CosmoUpgradeRepo` | 18 | 17 | 94% | names | 1 | 0 | 0 | 0 | The Caverns/Cosmo (17) |
 | `ArenaBonusRepo` | 16 | 16 | 100% | words | 0 | 0 | 0 | 0 | Breeding (16) |
 | `AtomColliderRepo` | 16 | 16 | 100% | names | 0 | 0 | 0 | 0 | Atom Collider (16) |
 | `IslandInfoRepo` | 17 | 16 | 94% | names | 1 | 0 | 0 | 0 | Sailing (16) |
 | `DreamUpgradeRepo` | 14 | 13 | 93% | names | 0 | 0 | 0 | 0 | Equinox (13) |
 | `DungeonEnemyRepo` | 48 | 13 | 27% | words | not claimed |  |  | 0 | Dungeons/Crypt of Snakenhotep (6), Dungeons/Grandfrog's Gazebo (5), Dungeons/Glacial Basement (2) |
-| `LampWishRepo` | 12 | 12 | 100% | names | 0 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels (12) |
 | `RiftBonusRepo` | 13 | 12 | 92% | names | 1 | 0 | 0 | 0 | The Rift (12) |
 | `CardSetRepo` | 13 | 11 | 85% | words | 0 | 0 | 0 | 0 | Cards (11) |
 | `GamingSuperbitsRepo` | 67 | 11 | 16% | names | 0 | 0 | 0 | 0 | Gaming (11) |
@@ -462,7 +458,6 @@ Every article holding a table of kind 1 or 2, by rows of kinds 1 to 3.
 | `DungeonEnhancementRepo` | 14 | 10 | 71% | words | 0 | 0 | 1 | 0 | Dungeons (10) |
 | `FlurboShopRepo` | 15 | 10 | 67% | names | 4 | 0 | 0 | 0 | Dungeons (10) |
 | `GodInfoRepo` | 10 | 10 | 100% | names | 0 | 0 | 0 | 0 | Divinity (10) |
-| `HarpNotesRepo` | 10 | 10 | 100% | names | 0 | 0 | 0 | 0 | The Caverns/Glowshroom Tunnels (10) |
 | `ResearchGridBonusRepo` | 60 | 10 | 17% | names | not claimed |  |  | 0 | Research (10) |
 | `ZenithMarketRepo` | 11 | 10 | 91% | names | 1 | 0 | 0 | 0 | Zenith Market (10) |
 | `BuildingRepo` | 27 | 9 | 33% | names | not claimed |  |  | 0 | Worship (9) |
@@ -490,11 +485,9 @@ Game rows named nowhere in the text of the articles holding the repository, each
 - `ArtifactRepo` (4, by names): Fang of the Gods (closest *and 1 of them world*, 0.686); Nomenclature (closest *enclave*, 0.632); Me First Dollar (closest *the first one*, 0.643); Enigma Fragment (closest *garage*, 0.571)
 - `BubbleRepo` (1, by names): ROYAL RICHES (closest *of all kitchen*, 0.615)
 - `CompassUpgradeRepo` (2, by names): Stop Drop and Roll (closest *stone drop all*, 0.75); Grumblo's Guarantee (closest *be granted*, 0.571)
-- `CosmoUpgradeRepo` (1, by names): Confused Bonus (closest *of bonuses*, 0.667)
 - `EquipmentSetRepo` (1, by names): PREHISTORIC SET (closest *emperor geta*, 0.519)
 - `FlurboShopRepo` (4, by names): Mini Keychain (closest *animal keychain*, 0.786); Average Keychain (closest *animal keychain*, 0.71); Deluxe Keychain (closest *1 keychain*, 0.72); The Emperor King's Black Opal (closest *the emperors opal this*, 0.68)
 - `GrimoireUpgradeRepo` (1, by names): Ripped Page (closest *wiki page*, 0.6)
-- `HoleBuildingRepo` (12, by names): Trench ~ Coin Synergy (closest *rupie synergy*, 0.625); Size DOES Matter (closest *it doesnt*, 0.56); Monument Mogmaxing (closest *monument afk gain*, 0.743); Triple Decker Extender (closest *string plucked*, 0.5); Trench Trickledown (closest *trickledown*, 0.759); 2nd Billion Dollar Grant (closest *schematic90 billion dollar grant*, 0.75); Glunko Conglomeration (closest *your collection*, 0.556); More Goo (closest *more for*, 0.75); Justin Opal (closest *schematic0 opal*, 0.615); Even More Goo (closest *give more*, 0.636); Anotha One (closest *another*, 0.706); Increasingly More Goo (closest *increasing the*, 0.686)
 - `IslandInfoRepo` (1, by names): Island 16 (closest *end 16*, 0.667)
 - `JadeUpgradeRepo` (2, by names): Depth Charge Disposal (closest *the charming symbols*, 0.585); Optimal Optometry (closest *final outcome to*, 0.606)
 - `MealRepo` (2, by names): Turkey of Thank (closest *turkey a la thank*, 0.812); Burned Mello (closest *burned marshmallow*, 0.733)
@@ -915,42 +908,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 11 | 644 | Sneaking Bonuses | 4 | Sneaking Bonuses |  | 0 | 0 / 0 |  |  |
 | 12 | 648 | Skill Mastery | 1 | skill mastery bonuses | skill mastery bonuses (The Rift) | 7 | 7 / 0 |  |  |
 
-### The Caverns/Shallow Caverns
-
-21,521 bytes; last edited 2026-09-27 by BigCoight; linked from 5 articles; in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 19 | Shallow Caverns | 1 | cavern data | caverns (W2) | 10 | 10 / 0 |  |  |
-| 1 | 43 | Shallow Caverns | 1 | cavern data | caverns (W2) | 9 | 9 / 0 |  |  |
-| 2 | 90 | Shallow Caverns | 1 | cavern data | caverns (W2) | 8 | 8 / 0 |  |  |
-| 3 | 110 | Shallow Caverns | 1 | cavern data | caverns (W2) | 25 | 25 / 0 |  |  |
-| 4 | 179 | Shallow Caverns | 1 | cavern data | caverns (W2) | 8 | 8 / 0 |  |  |
-| 5 | 207 | Shallow Caverns | 1 | cavern data | caverns (W2) | 11 | 11 / 0 |  |  |
-| 6 | 234 | Shallow Caverns | 1 | cavern data | caverns (W2) | 25 | 25 / 0 |  |  |
-| 7 | 289 | Shallow Caverns | 1 | cavern data | caverns (W2) | 10 | 10 / 0 |  |  |
-| 8 | 312 | Shallow Caverns | 1 | cavern data | caverns (W2) | 17 | 17 / 0 |  |  |
-| 9 | 349 | Shallow Caverns | 1 | cavern data | caverns (W2) | 25 | 25 / 0 |  |  |
-| 10 | 414 | Shallow Caverns | 1 | Shallow Caverns | `BellActionRepo` | 4 | 4 / 0 | 4 | 0 |
-| 11 | 426 | Shallow Caverns | 1 | cavern data | caverns (W2) | 6 | 6 / 0 |  |  |
-| 12 | 442 | Shallow Caverns | 1 | cavern data | caverns (W2) | 10 | 10 / 0 |  |  |
-
-### The Caverns/Glowshroom Tunnels
-
-40,671 bytes; last edited 2026-09-27 by BigCoight; linked from 7 articles; in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 7 | 7 / 0 |  |  |
-| 1 | 29 | Glowshroom Tunnels | 1 | Glowshroom Tunnels | `HarpNotesRepo` | 10 | 10 / 0 | 10 | 0 |
-| 2 | 64 | Glowshroom Tunnels | 1 | Glowshroom Tunnels | `LampWishRepo` | 12 | 12 / 0 | 12 | 0 |
-| 3 | 113 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 21 | 21 / 0 |  |  |
-| 4 | 168 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 8 | 8 / 0 |  |  |
-| 5 | 189 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
-| 6 | 213 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 85 | 85 / 0 |  |  |
-| 7 | 387 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
-| 8 | 401 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 11 | 11 / 0 |  |  |
-
 ### Vendors
 
 17,475 bytes; last edited 2026-09-18 by Acecow; linked from 31 articles.
@@ -1063,7 +1020,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 
 ### Sailing
 
-28,787 bytes; last edited 2026-09-27 by BigCoight; linked from 48 articles; in W2's scope.
+28,787 bytes; last edited 2026-09-27 by BigCoight; linked from 48 articles; in done in W2's scope.
 
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
@@ -1118,20 +1075,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 7 | 103 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
 | 8 | 116 |  | 1 | tasks | `TaskDescriptionRepo` | 18 | 0 / Tasks/row 18 | 17 | 1 |
 | 9 | 137 |  | 1 | merit shop | `TaskShopDescRepo` | 8 | 0 / Meritshop/row 8 | 13 | 2 |
-
-### The Caverns/Underground Overgrowth
-
-19,000 bytes; last edited 2026-09-27 by BigCoight; linked from 8 articles; in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 15 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 12 | 12 / 0 |  |  |
-| 1 | 44 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 10 | 10 / 0 |  |  |
-| 2 | 70 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 40 | 40 / 0 |  |  |
-| 3 | 317 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 8 | 8 / 0 |  |  |
-| 4 | 343 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 11 | 11 / 0 |  |  |
-| 5 | 385 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 6 | 6 / 0 |  |  |
-| 6 | 401 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 19 | 19 / 0 |  |  |
 
 ### Tasks/Frostbite Tundra
 
@@ -1259,14 +1202,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 8 | 264 | Equipment Enhancers | 1 | equipment enhancers | `DungeonEnhancementRepo` | 14 | 14 / 0 | 10 | 6 |
 | 9 | 303 | Icons | 4 | dungeon rank icons |  | 6 | 6 / 0 |  |  |
 
-### The Caverns/Kaipu
-
-18,203 bytes; last edited 2026-09-27 by BigCoight; linked from 7 articles; in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 5 | Schematics | 1 | Schematics | `HoleBuildingRepo` | 94 | 94 / 0 | 94 | 0 |
-
 ### The Rift
 
 19,739 bytes; last edited 2026-09-25 by Eleven; linked from 42 articles.
@@ -1294,6 +1229,16 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 7 | 96 |  | 1 | tasks | `TaskDescriptionRepo` | 10 | 0 / Tasks/row 10 | 1 | 9 |
 | 8 | 108 |  | 1 | tasks | `TaskDescriptionRepo` | 2 | 0 / Tasks/row 2 | 2 | 0 |
 | 9 | 112 |  | 1 | merit shop | `TaskShopDescRepo` | 7 | 0 / Meritshop/row 7 | 2 | 5 |
+
+### The Caverns/Glowshroom Tunnels
+
+35,919 bytes; last edited 2026-09-27 by BigCoight; linked from 6 articles; in done in W2's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 57 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
+| 1 | 81 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 85 | 85 / 0 |  |  |
+| 2 | 255 | Glowshroom Tunnels | 1 | cavern data | caverns (W2) | 2 | 2 / 0 |  |  |
 
 ### Divinity
 
@@ -1478,7 +1423,7 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 1 | 22 | Skull Shop | 1 | skull shop | `SkullShopRepo` | 4 | 4 / 0 | 18 | 0 |
 | 2 | 58 | Room Upgrades | 1 | room upgrades | Killroy room upgrades | 6 | 6 / 0 |  |  |
 | 3 | 94 | Killroy Prime | 1 | Killroy Prime | the game's formula (a derived table) | 51 | 51 / 0 |  |  |
-| 4 | 203 | Killroy Prime | 1 | Killroy Prime | the game's formula (a derived table) | 11 | 0 / Sources/datarow 11 |  |  |
+| 4 | 203 | Killroy Prime | 3 | Killroy Prime | store: ExtraSourceData | 11 | 0 / Sources/datarow 11 |  |  |
 
 ### Drop Rate
 
@@ -1586,16 +1531,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 9 | Opponents & Bonuses | 1 | Minehead opponents | Minehead opponents | 32 | 0 / Minehead/row 32 |  |  |
 | 1 | 48 | Upgrades | 1 | Upgrades | `MineheadUpgradeRepo` | 30 | 30 / 0 | 30 | 0 |
-
-### The Caverns/Sentinel Passages
-
-11,872 bytes; last edited 2026-09-27 by BigCoight; linked from 1 articles; in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 14 | Sentinel Passages | 1 | Sentinel Passages | `FountainUpgradeRepo` | 20 | 20 / 0 | 20 | 0 |
-| 1 | 58 | Sentinel Passages | 1 | Sentinel Passages | `FountainUpgradeRepo` | 20 | 20 / 0 | 20 | 0 |
-| 2 | 102 | Sentinel Passages | 1 | Sentinel Passages | `FountainUpgradeRepo` | 20 | 20 / 0 | 20 | 0 |
 
 ### Trapping
 
@@ -2170,16 +2105,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 5 | The Sets | 1 | The Sets | `EquipmentSetRepo` | 18 | 18 / 0 | 18 | 0 |
 
-### The Caverns/Cosmo
-
-2,643 bytes; last edited 2026-09-27 by BigCoight; linked from 5 articles; in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 13 | Hole Majik | 1 | Hole Majik | `CosmoUpgradeRepo` | 5 | 5 / 0 | 5 | 0 |
-| 1 | 30 | Village Majik | 1 | Village Majik | `CosmoUpgradeRepo` | 6 | 6 / 0 | 6 | 0 |
-| 2 | 47 | Idleon Majik | 1 | Idleon Majik | `CosmoUpgradeRepo` | 7 | 7 / 0 | 6 | 1 |
-
 ### Minigames
 
 2,283 bytes; last edited 2026-07-15 by M8theone; linked from 4 articles.
@@ -2203,22 +2128,6 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | 2 | 36 | Trophies | 1 | gallery trophies and nametags | gallery | 3 | 3 / 0 |  |  |
 | 3 | 54 | Trophies | 1 | gallery trophies and nametags | gallery | 3 | 3 / 0 |  |  |
 | 4 | 75 | Nametags | 1 | gallery trophies and nametags | gallery | 6 | 6 / 0 |  |  |
-
-### The Caverns/Minau
-
-2,320 bytes; last edited 2026-09-27 by BigCoight; linked from 4 articles; in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 8 | Measurements | 1 | cavern data | caverns (W2) | 16 | 16 / 0 |  |  |
-
-### The Caverns/Bolaia
-
-2,406 bytes; last edited 2026-09-27 by BigCoight; linked from 5 articles; in W2's scope.
-
-| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
-| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| 0 | 11 | Bolaia, Student of Cavern Lore | 1 | cavern data | caverns (W2) | 15 | 15 / 0 |  |  |
 
 ### Automation Arm
 
@@ -2448,6 +2357,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 16 | Trap Data | 1 | trap boxes | `TrapBoxRepo` | 6 | 0 / Traps/row 6 |  |  |
 
+### The Caverns/Underground Overgrowth
+
+12,279 bytes; last edited 2026-09-27 by BigCoight; linked from 7 articles; in done in W2's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 124 | Underground Overgrowth | 1 | cavern data | caverns (W2) | 6 | 6 / 0 |  |  |
+
 ### Valve Patented Circle Thingies
 
 526 bytes; last edited 2025-07-07 by Rpgmakeracevx; linked from 12 articles.
@@ -2544,6 +2461,14 @@ Kind 1 and 2 articles, every table. *Paired* is game rows found on the table; *n
 | # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
 | ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
 | 0 | 24 | Storage Chests | 1 | storage chests | `ItemRepo` | 4 | 4 / 0 | 43 | 3 |
+
+### The Caverns/Shallow Caverns
+
+8,812 bytes; last edited 2026-09-27 by BigCoight; linked from 5 articles; in done in W2's scope.
+
+| # | Line | Heading | Kind | Subject | Repository or need | Rows | Typed / calls | Paired | Not in game |
+| ---: | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
+| 0 | 87 | Shallow Caverns | 1 | Shallow Caverns | `BellActionRepo` | 4 | 4 / 0 | 4 | 0 |
 
 ### Valentslime Card
 

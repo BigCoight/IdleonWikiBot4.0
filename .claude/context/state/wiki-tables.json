@@ -1,54 +1,61 @@
 {
- "measured": "2026-09-27",
+ "measured": "2026-09-28",
  "build": "1.22",
  "counts": {
   "articles_listed": 4023,
   "articles_read": 4023,
-  "articles_with_a_table": 1311,
+  "articles_with_a_table": 1306,
   "articles_with_patch_notes_only": 847,
-  "articles_with_a_data_table": 456,
-  "articles_with_kind_1_or_2": 176,
+  "articles_with_a_data_table": 451,
+  "articles_with_kind_1_or_2": 171,
   "articles_with_kind_1_or_2_outside_w2_w3": 155,
-  "tables": 1299,
+  "done_in_w2": {
+   "articles": 4,
+   "tables": 14,
+   "rows": 213,
+   "kind_1_or_2_tables": 13,
+   "kind_1_or_2_rows": 213
+  },
+  "tables": 1266,
   "patch_note_tables": 6261,
   "patch_note_rows": 138059,
   "tables_by_kind": {
-   "1": 742,
+   "1": 708,
    "2": 66,
-   "3": 403,
+   "3": 404,
    "4": 88,
    "None": 0
   },
   "rows_by_kind": {
-   "1": 8634,
+   "1": 8087,
    "2": 485,
-   "3": 3437,
+   "3": 3448,
    "4": 187,
    "None": 0
   },
   "typed_rows_by_kind": {
-   "1": 5227,
+   "1": 4691,
    "2": 465,
    "3": 51,
    "4": 187,
    "None": 0
   },
   "template_rows_by_kind": {
-   "1": 3407,
+   "1": 3396,
    "2": 20,
-   "3": 3386,
+   "3": 3397,
    "4": 0,
    "None": 0
   },
-  "kind_1_tables_with_repository": 335,
-  "kind_1_tables_needing_repository": 407,
-  "kind_1_rows_with_repository": 4585,
-  "kind_1_rows_needing_repository": 4049,
+  "kind_1_tables_with_repository": 326,
+  "kind_1_tables_needing_repository": 382,
+  "kind_1_rows_with_repository": 4391,
+  "kind_1_rows_needing_repository": 3696,
   "unclassified_tables": 0,
-  "wikitables_typed": 459,
-  "rows_in_typed_wikitables": 5418,
+  "wikitables_typed": 426,
+  "rows_in_typed_wikitables": 4882,
   "row_template_calls": 6813,
-  "tables_typed_or_opened_on_page": 607
+  "tables_typed_or_opened_on_page": 574
  },
  "articles": {
   "3D Printer": {
@@ -4808,13 +4815,13 @@
    "revid": 93686,
    "tables": 5,
    "tables_by_kind": {
-    "3": 1,
-    "1": 4
+    "3": 2,
+    "1": 3
    },
    "rows": 77,
    "rows_by_kind": {
-    "1": 72,
-    "3": 5
+    "1": 61,
+    "3": 16
    },
    "readers": {
     "linked_from": 32,
@@ -6524,8 +6531,8 @@
    "readers": null
   },
   "Sailing": {
-   "family": "Sailing (W2)",
-   "scope": "W2",
+   "family": "Sailing (done in W2)",
+   "scope": "done in W2",
    "size": 28787,
    "last_editor": "BigCoight",
    "last_edited": "2026-09-27",
@@ -7800,140 +7807,40 @@
     "transcluded_in": 0
    }
   },
-  "The Caverns/Bolaia": {
-   "family": "The Caverns (W2)",
-   "scope": "W2",
-   "size": 2406,
-   "last_editor": "BigCoight",
-   "last_edited": "2026-09-27",
-   "revid": 98014,
-   "tables": 1,
-   "tables_by_kind": {
-    "1": 1
-   },
-   "rows": 15,
-   "rows_by_kind": {
-    "1": 15
-   },
-   "readers": {
-    "linked_from": 5,
-    "transcluded_in": 0
-   }
-  },
-  "The Caverns/Cosmo": {
-   "family": "The Caverns (W2)",
-   "scope": "W2",
-   "size": 2643,
-   "last_editor": "BigCoight",
-   "last_edited": "2026-09-27",
-   "revid": 98012,
-   "tables": 3,
-   "tables_by_kind": {
-    "1": 3
-   },
-   "rows": 18,
-   "rows_by_kind": {
-    "1": 18
-   },
-   "readers": {
-    "linked_from": 5,
-    "transcluded_in": 0
-   }
-  },
   "The Caverns/Glowshroom Tunnels": {
-   "family": "The Caverns (W2)",
-   "scope": "W2",
-   "size": 40671,
+   "family": "The Caverns (done in W2)",
+   "scope": "done in W2",
+   "size": 35919,
    "last_editor": "BigCoight",
    "last_edited": "2026-09-27",
-   "revid": 98022,
-   "tables": 9,
-   "tables_by_kind": {
-    "1": 9
-   },
-   "rows": 158,
-   "rows_by_kind": {
-    "1": 158
-   },
-   "readers": {
-    "linked_from": 7,
-    "transcluded_in": 0
-   }
-  },
-  "The Caverns/Kaipu": {
-   "family": "The Caverns (W2)",
-   "scope": "W2",
-   "size": 18203,
-   "last_editor": "BigCoight",
-   "last_edited": "2026-09-27",
-   "revid": 98011,
-   "tables": 1,
-   "tables_by_kind": {
-    "1": 1
-   },
-   "rows": 94,
-   "rows_by_kind": {
-    "1": 94
-   },
-   "readers": {
-    "linked_from": 7,
-    "transcluded_in": 0
-   }
-  },
-  "The Caverns/Minau": {
-   "family": "The Caverns (W2)",
-   "scope": "W2",
-   "size": 2320,
-   "last_editor": "BigCoight",
-   "last_edited": "2026-09-27",
-   "revid": 98013,
-   "tables": 1,
-   "tables_by_kind": {
-    "1": 1
-   },
-   "rows": 16,
-   "rows_by_kind": {
-    "1": 16
-   },
-   "readers": {
-    "linked_from": 4,
-    "transcluded_in": 0
-   }
-  },
-  "The Caverns/Sentinel Passages": {
-   "family": "The Caverns (W2)",
-   "scope": "W2",
-   "size": 11872,
-   "last_editor": "BigCoight",
-   "last_edited": "2026-09-27",
-   "revid": 97972,
+   "revid": 98036,
    "tables": 3,
    "tables_by_kind": {
     "1": 3
    },
-   "rows": 60,
+   "rows": 89,
    "rows_by_kind": {
-    "1": 60
+    "1": 89
    },
    "readers": {
-    "linked_from": 1,
+    "linked_from": 6,
     "transcluded_in": 0
    }
   },
   "The Caverns/Shallow Caverns": {
-   "family": "The Caverns (W2)",
-   "scope": "W2",
-   "size": 21521,
+   "family": "The Caverns (done in W2)",
+   "scope": "done in W2",
+   "size": 8812,
    "last_editor": "BigCoight",
    "last_edited": "2026-09-27",
-   "revid": 98021,
-   "tables": 13,
+   "revid": 98035,
+   "tables": 1,
    "tables_by_kind": {
-    "1": 13
+    "1": 1
    },
-   "rows": 168,
+   "rows": 4,
    "rows_by_kind": {
-    "1": 168
+    "1": 4
    },
    "readers": {
     "linked_from": 5,
@@ -7941,22 +7848,22 @@
    }
   },
   "The Caverns/Underground Overgrowth": {
-   "family": "The Caverns (W2)",
-   "scope": "W2",
-   "size": 19000,
+   "family": "The Caverns (done in W2)",
+   "scope": "done in W2",
+   "size": 12279,
    "last_editor": "BigCoight",
    "last_edited": "2026-09-27",
-   "revid": 98023,
-   "tables": 7,
+   "revid": 98041,
+   "tables": 1,
    "tables_by_kind": {
-    "1": 7
+    "1": 1
    },
-   "rows": 106,
+   "rows": 6,
    "rows_by_kind": {
-    "1": 106
+    "1": 6
    },
    "readers": {
-    "linked_from": 8,
+    "linked_from": 7,
     "transcluded_in": 0
    }
   },
@@ -20050,34 +19957,6 @@
     "Blue..."
    ]
   },
-  "CosmoUpgradeRepo": {
-   "game_rows": 18,
-   "articles": {
-    "The Caverns/Cosmo": 17
-   },
-   "articles_checked": [
-    "The Caverns/Cosmo"
-   ],
-   "held_in_tables": 17,
-   "coverage": 0.944,
-   "method": "names",
-   "groups": {
-    "0": "5/6",
-    "1": "6/6",
-    "2": "6/6"
-   },
-   "outside_tables": [],
-   "spelt_otherwise": [],
-   "absent": [
-    {
-     "game": "Confused Bonus",
-     "closest": "of bonuses",
-     "similarity": 0.667
-    }
-   ],
-   "in_comments_only": [],
-   "unpaired_by_words": []
-  },
   "DetDropsRepo": {
    "game_rows": 826,
    "articles": {
@@ -20350,28 +20229,6 @@
    "in_comments_only": [],
    "unpaired_by_words": []
   },
-  "FountainUpgradeRepo": {
-   "game_rows": 60,
-   "articles": {
-    "The Caverns/Sentinel Passages": 60
-   },
-   "articles_checked": [
-    "The Caverns/Sentinel Passages"
-   ],
-   "held_in_tables": 60,
-   "coverage": 1.0,
-   "method": "names",
-   "groups": {
-    "0": "20/20",
-    "1": "20/20",
-    "2": "20/20"
-   },
-   "outside_tables": [],
-   "spelt_otherwise": [],
-   "absent": [],
-   "in_comments_only": [],
-   "unpaired_by_words": []
-  },
   "GameClassRepo": {
    "game_rows": 29,
    "articles": {
@@ -20517,103 +20374,6 @@
    "in_comments_only": [],
    "unpaired_by_words": []
   },
-  "HarpNotesRepo": {
-   "game_rows": 10,
-   "articles": {
-    "The Caverns/Glowshroom Tunnels": 10
-   },
-   "articles_checked": [
-    "The Caverns/Glowshroom Tunnels"
-   ],
-   "held_in_tables": 10,
-   "coverage": 1.0,
-   "method": "names",
-   "groups": null,
-   "outside_tables": [],
-   "spelt_otherwise": [],
-   "absent": [],
-   "in_comments_only": [],
-   "unpaired_by_words": []
-  },
-  "HoleBuildingRepo": {
-   "game_rows": 106,
-   "articles": {
-    "The Caverns/Kaipu": 94
-   },
-   "articles_checked": [
-    "The Caverns/Kaipu"
-   ],
-   "held_in_tables": 94,
-   "coverage": 0.887,
-   "method": "names",
-   "groups": null,
-   "outside_tables": [],
-   "spelt_otherwise": [],
-   "absent": [
-    {
-     "game": "Trench ~ Coin Synergy",
-     "closest": "rupie synergy",
-     "similarity": 0.625
-    },
-    {
-     "game": "Size DOES Matter",
-     "closest": "it doesnt",
-     "similarity": 0.56
-    },
-    {
-     "game": "Monument Mogmaxing",
-     "closest": "monument afk gain",
-     "similarity": 0.743
-    },
-    {
-     "game": "Triple Decker Extender",
-     "closest": "string plucked",
-     "similarity": 0.5
-    },
-    {
-     "game": "Trench Trickledown",
-     "closest": "trickledown",
-     "similarity": 0.759
-    },
-    {
-     "game": "2nd Billion Dollar Grant",
-     "closest": "schematic90 billion dollar grant",
-     "similarity": 0.75
-    },
-    {
-     "game": "Glunko Conglomeration",
-     "closest": "your collection",
-     "similarity": 0.556
-    },
-    {
-     "game": "More Goo",
-     "closest": "more for",
-     "similarity": 0.75
-    },
-    {
-     "game": "Justin Opal",
-     "closest": "schematic0 opal",
-     "similarity": 0.615
-    },
-    {
-     "game": "Even More Goo",
-     "closest": "give more",
-     "similarity": 0.636
-    },
-    {
-     "game": "Anotha One",
-     "closest": "another",
-     "similarity": 0.706
-    },
-    {
-     "game": "Increasingly More Goo",
-     "closest": "increasing the",
-     "similarity": 0.686
-    }
-   ],
-   "in_comments_only": [],
-   "unpaired_by_words": []
-  },
   "IslandInfoRepo": {
    "game_rows": 17,
    "articles": {
@@ -20735,24 +20495,6 @@
     "Laboratory"
    ],
    "held_in_tables": 18,
-   "coverage": 1.0,
-   "method": "names",
-   "groups": null,
-   "outside_tables": [],
-   "spelt_otherwise": [],
-   "absent": [],
-   "in_comments_only": [],
-   "unpaired_by_words": []
-  },
-  "LampWishRepo": {
-   "game_rows": 12,
-   "articles": {
-    "The Caverns/Glowshroom Tunnels": 12
-   },
-   "articles_checked": [
-    "The Caverns/Glowshroom Tunnels"
-   ],
-   "held_in_tables": 12,
    "coverage": 1.0,
    "method": "names",
    "groups": null,
@@ -21877,7 +21619,7 @@
    "queried_by": {
     "Module:CardTable": 2473,
     "Module:ItemBox": 2472,
-    "Module:ItemLookup": 3357,
+    "Module:ItemLookup": 3355,
     "Module:ItemRecipeTable": 2475,
     "Module:ItemSections": 2475,
     "Module:ItemTable": 33,
@@ -53756,8 +53498,8 @@
    "opened_by": "{{Sources/datarow}}",
    "inside_template": null,
    "class": "",
-   "kind": 1,
-   "reason": "judged: heading, columns or position",
+   "kind": 3,
+   "reason": "rows are calls to a store template",
    "subject": "Killroy Prime",
    "repository": null,
    "store": {
@@ -53786,7 +53528,6 @@
     "reference": true,
     "game_rows_named": 9
    },
-   "needs": "the game's formula (a derived table)",
    "scope": null,
    "family": "Account upgrades and minigame shops",
    "game_rows_on_table": null
@@ -64839,8 +64580,8 @@
    "store": null,
    "match": null,
    "needs": "the game's formula (a derived table)",
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": null
   },
   {
@@ -64876,8 +64617,8 @@
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
    "repository_rows": 5,
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": null
   },
   {
@@ -64911,8 +64652,8 @@
     "The Endercaptain has account-wide +25% Loot Multi and Artifact Find Chance"
    ],
    "repository_rows": 5,
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": 5
   },
   {
@@ -64943,8 +64684,8 @@
    "store": null,
    "match": null,
    "needs": "ship tiers",
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": null
   },
   {
@@ -64972,8 +64713,8 @@
    "store": null,
    "match": null,
    "needs": "sailing chests",
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": null
   },
   {
@@ -65017,8 +64758,8 @@
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
    "repository_rows": 17,
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": 16
   },
   {
@@ -65096,8 +64837,8 @@
     "+1% Research AFK gains rate!"
    ],
    "repository_rows": 41,
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": 37
   },
   {
@@ -65119,8 +64860,8 @@
    "repository": null,
    "store": null,
    "match": null,
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": null
   },
   {
@@ -65153,8 +64894,8 @@
     "game_rows_named": 4
    },
    "needs": "skill mastery bonuses (The Rift)",
-   "scope": "W2",
-   "family": "Sailing (W2)",
+   "scope": "done in W2",
+   "family": "Sailing (done in W2)",
    "game_rows_on_table": null
   },
   {
@@ -74273,316 +74014,9 @@
    "game_rows_on_table": 57
   },
   {
-   "article": "The Caverns/Bolaia",
-   "index": 0,
-   "line": 11,
-   "heading": "Bolaia, Student of Cavern Lore",
-   "caption": "Bolaia Bonuses",
-   "columns": [
-    "Cavern",
-    "Bonus"
-   ],
-   "rows": 15,
-   "rows_typed": 15,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-uncollapsed\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Cosmo",
-   "index": 0,
-   "line": 13,
-   "heading": "Hole Majik",
-   "caption": "",
-   "columns": [
-    "Name",
-    "Bonus",
-    "Max Level"
-   ],
-   "rows": 5,
-   "rows_typed": 5,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Hole Majik",
-   "repository": "CosmoUpgradeRepo",
-   "store": null,
-   "match": {
-    "repository": "CosmoUpgradeRepo",
-    "column": 0,
-    "rows_named": 5,
-    "reference": false,
-    "game_rows_named": 5
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [],
-   "rows_not_in_game": [],
-   "repository_rows": 18,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 5
-  },
-  {
-   "article": "The Caverns/Cosmo",
-   "index": 1,
-   "line": 30,
-   "heading": "Village Majik",
-   "caption": "",
-   "columns": [
-    "Name",
-    "Bonus",
-    "Max Level"
-   ],
-   "rows": 6,
-   "rows_typed": 6,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Village Majik",
-   "repository": "CosmoUpgradeRepo",
-   "store": null,
-   "match": {
-    "repository": "CosmoUpgradeRepo",
-    "column": 0,
-    "rows_named": 6,
-    "reference": false,
-    "game_rows_named": 6
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [],
-   "rows_not_in_game": [],
-   "repository_rows": 18,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 6
-  },
-  {
-   "article": "The Caverns/Cosmo",
-   "index": 2,
-   "line": 47,
-   "heading": "Idleon Majik",
-   "caption": "",
-   "columns": [
-    "Name",
-    "Bonus",
-    "Max Level"
-   ],
-   "rows": 7,
-   "rows_typed": 7,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Idleon Majik",
-   "repository": "CosmoUpgradeRepo",
-   "store": null,
-   "match": {
-    "repository": "CosmoUpgradeRepo",
-    "column": 0,
-    "rows_named": 6,
-    "reference": false,
-    "game_rows_named": 6
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [],
-   "rows_not_in_game": [
-    "if you do have King Doot pet +(15 per lvl)% All stat"
-   ],
-   "repository_rows": 18,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 6
-  },
-  {
    "article": "The Caverns/Glowshroom Tunnels",
    "index": 0,
-   "line": 11,
-   "heading": "Glowshroom Tunnels",
-   "caption": "Letter Strings",
-   "columns": [
-    "Letter",
-    "Name",
-    "Strum Effect",
-    "LV Bonus"
-   ],
-   "rows": 7,
-   "rows_typed": 7,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Glowshroom Tunnels",
-   "index": 1,
-   "line": 29,
-   "heading": "Glowshroom Tunnels",
-   "caption": "Notes",
-   "columns": [
-    "Image",
-    "Name",
-    "Cost to unlock"
-   ],
-   "rows": 10,
-   "rows_typed": 10,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Glowshroom Tunnels",
-   "repository": "HarpNotesRepo",
-   "store": null,
-   "match": {
-    "repository": "HarpNotesRepo",
-    "column": 1,
-    "rows_named": 10,
-    "reference": false,
-    "game_rows_named": 10
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [],
-   "rows_not_in_game": [],
-   "repository_rows": 10,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 10
-  },
-  {
-   "article": "The Caverns/Glowshroom Tunnels",
-   "index": 2,
-   "line": 64,
-   "heading": "Glowshroom Tunnels",
-   "caption": "Wishes",
-   "columns": [
-    "Image",
-    "Name",
-    "Unlock Cost",
-    "Buff",
-    "Cost per Upgrade",
-    "Notes"
-   ],
-   "rows": 12,
-   "rows_typed": 12,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Glowshroom Tunnels",
-   "repository": "LampWishRepo",
-   "store": null,
-   "match": {
-    "repository": "LampWishRepo",
-    "column": 1,
-    "rows_named": 11,
-    "reference": false,
-    "game_rows_named": 11
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [
-    {
-     "wiki": "Knowledge of the Future",
-     "game": "Knowledge of Future",
-     "similarity": 0.905
-    }
-   ],
-   "rows_not_in_game": [],
-   "repository_rows": 12,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 12
-  },
-  {
-   "article": "The Caverns/Glowshroom Tunnels",
-   "index": 3,
-   "line": 113,
-   "heading": "Glowshroom Tunnels",
-   "caption": "Kills Required and Monarch HP",
-   "columns": [
-    "Opals Obtained",
-    "Kills",
-    "Monarch HP"
-   ],
-   "rows": 21,
-   "rows_typed": 21,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Glowshroom Tunnels",
-   "index": 4,
-   "line": 168,
-   "heading": "Glowshroom Tunnels",
-   "caption": "Monument Unlocks by Hours",
-   "columns": [
-    "Hours",
-    "Bonus"
-   ],
-   "rows": 8,
-   "rows_typed": 8,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Glowshroom Tunnels",
-   "index": 5,
-   "line": 189,
+   "line": 57,
    "heading": "Glowshroom Tunnels",
    "caption": "Justice Monument Dialogue",
    "columns": [
@@ -74594,7 +74028,7 @@
    "rows_by_template": {},
    "opened_by": "{|",
    "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
+   "class": "class=\"wikitable mw-collapsible\"",
    "kind": 1,
    "reason": "judged: every other table on the page",
    "subject": "cavern data",
@@ -74602,14 +74036,14 @@
    "store": null,
    "match": null,
    "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
+   "scope": "done in W2",
+   "family": "The Caverns (done in W2)",
    "game_rows_on_table": null
   },
   {
    "article": "The Caverns/Glowshroom Tunnels",
-   "index": 6,
-   "line": 213,
+   "index": 1,
+   "line": 81,
    "heading": "Glowshroom Tunnels",
    "caption": "List of all NPC interactions",
    "columns": [
@@ -74625,7 +74059,7 @@
    "rows_by_template": {},
    "opened_by": "{|",
    "inside_template": null,
-   "class": "class=\"wikitable wikitable-sortable mw-collapsible mw-collapsed\" data-sortable-options=\"Name=Little Timmy, Name=Reanimated Hand, Name=Head Honcho of Big Biz LLC\"",
+   "class": "class=\"wikitable wikitable-sortable mw-collapsible\" data-sortable-options=\"Name=Little Timmy, Name=Reanimated Hand, Name=Head Honcho of Big Biz LLC\"",
    "kind": 1,
    "reason": "judged: every other table on the page",
    "subject": "cavern data",
@@ -74633,14 +74067,14 @@
    "store": null,
    "match": null,
    "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
+   "scope": "done in W2",
+   "family": "The Caverns (done in W2)",
    "game_rows_on_table": null
   },
   {
    "article": "The Caverns/Glowshroom Tunnels",
-   "index": 7,
-   "line": 387,
+   "index": 2,
+   "line": 255,
    "heading": "Glowshroom Tunnels",
    "caption": "",
    "columns": [
@@ -74651,7 +74085,7 @@
    "rows_by_template": {},
    "opened_by": "{|",
    "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
+   "class": "class=\"wikitable mw-collapsible\"",
    "kind": 1,
    "reason": "judged: every other table on the page",
    "subject": "cavern data",
@@ -74659,510 +74093,14 @@
    "store": null,
    "match": null,
    "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
+   "scope": "done in W2",
+   "family": "The Caverns (done in W2)",
    "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Glowshroom Tunnels",
-   "index": 8,
-   "line": 401,
-   "heading": "Glowshroom Tunnels",
-   "caption": "Rewards from Judging",
-   "columns": [
-    "Bonus",
-    "Buff Type",
-    "Can Appear At",
-    "Scale Type",
-    "Cap Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount *"
-   ],
-   "rows": 11,
-   "rows_typed": 11,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Kaipu",
-   "index": 0,
-   "line": 5,
-   "heading": "Schematics",
-   "caption": "All Schematics",
-   "columns": [
-    "level",
-    "Image",
-    "Name",
-    "Cost",
-    "Bonus"
-   ],
-   "rows": 94,
-   "rows_typed": 94,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Schematics",
-   "repository": "HoleBuildingRepo",
-   "store": null,
-   "match": {
-    "repository": "HoleBuildingRepo",
-    "column": 1,
-    "rows_named": 94,
-    "reference": false,
-    "game_rows_named": 94
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [],
-   "rows_not_in_game": [],
-   "repository_rows": 106,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 94
-  },
-  {
-   "article": "The Caverns/Minau",
-   "index": 0,
-   "line": 8,
-   "heading": "Measurements",
-   "caption": "",
-   "columns": [
-    "Level",
-    "Image",
-    "Bonus",
-    "Multi Stat",
-    "Cost"
-   ],
-   "rows": 16,
-   "rows_typed": 16,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Sentinel Passages",
-   "index": 0,
-   "line": 14,
-   "heading": "Sentinel Passages",
-   "caption": "Regular Water Upgrades",
-   "columns": [
-    "Name",
-    "Currency",
-    "Base Cost",
-    "Cost Scaling",
-    "Bonus/Description"
-   ],
-   "rows": 20,
-   "rows_typed": 20,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Sentinel Passages",
-   "repository": "FountainUpgradeRepo",
-   "store": null,
-   "match": {
-    "repository": "FountainUpgradeRepo",
-    "column": 0,
-    "rows_named": 20,
-    "reference": false,
-    "game_rows_named": 20
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [],
-   "rows_not_in_game": [],
-   "repository_rows": 60,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 20
-  },
-  {
-   "article": "The Caverns/Sentinel Passages",
-   "index": 1,
-   "line": 58,
-   "heading": "Sentinel Passages",
-   "caption": "Yellow Water Upgrades",
-   "columns": [
-    "Name",
-    "Currency",
-    "Base Cost",
-    "Cost Scaling",
-    "Bonus/Description"
-   ],
-   "rows": 20,
-   "rows_typed": 20,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Sentinel Passages",
-   "repository": "FountainUpgradeRepo",
-   "store": null,
-   "match": {
-    "repository": "FountainUpgradeRepo",
-    "column": 0,
-    "rows_named": 20,
-    "reference": false,
-    "game_rows_named": 20
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [],
-   "rows_not_in_game": [],
-   "repository_rows": 60,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 20
-  },
-  {
-   "article": "The Caverns/Sentinel Passages",
-   "index": 2,
-   "line": 102,
-   "heading": "Sentinel Passages",
-   "caption": "Green Water Upgrades",
-   "columns": [
-    "Name",
-    "Currency",
-    "Base Cost",
-    "Cost Scaling",
-    "Bonus/Description"
-   ],
-   "rows": 20,
-   "rows_typed": 20,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "a column names the repository's rows",
-   "subject": "Sentinel Passages",
-   "repository": "FountainUpgradeRepo",
-   "store": null,
-   "match": {
-    "repository": "FountainUpgradeRepo",
-    "column": 0,
-    "rows_named": 20,
-    "reference": false,
-    "game_rows_named": 20
-   },
-   "method": "names",
-   "rows_spelt_otherwise": [],
-   "rows_not_in_game": [],
-   "repository_rows": 60,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": 20
   },
   {
    "article": "The Caverns/Shallow Caverns",
    "index": 0,
-   "line": 19,
-   "heading": "Shallow Caverns",
-   "caption": "Sediments",
-   "columns": [
-    "Sediment",
-    "Rocks to Unlock"
-   ],
-   "rows": 10,
-   "rows_typed": 10,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 1,
-   "line": 43,
-   "heading": "Shallow Caverns",
-   "caption": "Cost of Opals in Gravel",
-   "columns": [
-    "Opal",
-    "Cost",
-    "Opal",
-    "Cost"
-   ],
-   "rows": 9,
-   "rows_typed": 9,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 2,
-   "line": 90,
-   "heading": "Shallow Caverns",
-   "caption": "Amplifiers",
-   "columns": [
-    "Image",
-    "Name",
-    "Buff",
-    "Score",
-    "Max Level"
-   ],
-   "rows": 8,
-   "rows_typed": 8,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 3,
-   "line": 110,
-   "heading": "Shallow Caverns",
-   "caption": "Score Requirements",
-   "columns": [
-    "Opal",
-    "Score Req",
-    "Opal",
-    "Score Req"
-   ],
-   "rows": 25,
-   "rows_typed": 25,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 4,
-   "line": 179,
-   "heading": "Shallow Caverns",
-   "caption": "Monument Unlocks by Hours",
-   "columns": [
-    "Hours",
-    "Bonus"
-   ],
-   "rows": 8,
-   "rows_typed": 8,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 5,
-   "line": 207,
-   "heading": "Shallow Caverns",
-   "caption": "Rewards from Fighting",
-   "columns": [
-    "Bonus",
-    "Buff Type",
-    "Can Appear At",
-    "Scale Type",
-    "Cap Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount *"
-   ],
-   "rows": 11,
-   "rows_typed": 11,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 6,
-   "line": 234,
-   "heading": "Shallow Caverns",
-   "caption": "HP of Each Wave",
-   "columns": [
-    "Wave",
-    "HP",
-    "Wave",
-    "HP",
-    "Wave",
-    "HP",
-    "Wave",
-    "HP"
-   ],
-   "rows": 25,
-   "rows_typed": 25,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 7,
-   "line": 289,
-   "heading": "Shallow Caverns",
-   "caption": "Bravery Monument Defeat Dialogue",
-   "columns": [],
-   "rows": 10,
-   "rows_typed": 10,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 8,
-   "line": 312,
-   "heading": "Shallow Caverns",
-   "caption": "Bravery Monument Running Away Dialogue",
-   "columns": [],
-   "rows": 17,
-   "rows_typed": 17,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 9,
-   "line": 349,
-   "heading": "Shallow Caverns",
-   "caption": "Bravery Monument Enemy Dialogue",
-   "columns": [
-    "Enemy",
-    "DIalogue"
-   ],
-   "rows": 25,
-   "rows_typed": 25,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 10,
-   "line": 414,
+   "line": 87,
    "heading": "Shallow Caverns",
    "caption": "Bell Actions",
    "columns": [
@@ -75191,214 +74129,14 @@
    "rows_spelt_otherwise": [],
    "rows_not_in_game": [],
    "repository_rows": 4,
-   "scope": "W2",
-   "family": "The Caverns (W2)",
+   "scope": "done in W2",
+   "family": "The Caverns (done in W2)",
    "game_rows_on_table": 4
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 11,
-   "line": 426,
-   "heading": "Shallow Caverns",
-   "caption": "Improvement Methods",
-   "columns": [
-    "Method",
-    "Cost"
-   ],
-   "rows": 6,
-   "rows_typed": 6,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Shallow Caverns",
-   "index": 12,
-   "line": 442,
-   "heading": "Shallow Caverns",
-   "caption": "Cost for each Ping",
-   "columns": [
-    "Opals gotten so far",
-    "Cost",
-    "Opals gotten so far",
-    "Cost",
-    "Opals gotten so far",
-    "Cost"
-   ],
-   "rows": 10,
-   "rows_typed": 10,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=\"wikitable mw-collapsible mw-collapsed\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
   },
   {
    "article": "The Caverns/Underground Overgrowth",
    "index": 0,
-   "line": 15,
-   "heading": "Underground Overgrowth",
-   "caption": "Rupie Types",
-   "columns": [
-    "Type",
-    "Rupie",
-    "Req In order to obtain the listed rupie, this amount must be held *",
-    "Source"
-   ],
-   "rows": 12,
-   "rows_typed": 12,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class= \"wikitable mw-collapsible\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Underground Overgrowth",
-   "index": 1,
-   "line": 44,
-   "heading": "Underground Overgrowth",
-   "caption": "Jar Types",
-   "columns": [
-    "Name",
-    "Bonus",
-    "Cost To Unlock"
-   ],
-   "rows": 10,
-   "rows_typed": 10,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class= \"wikitable mw-collapsible\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Underground Overgrowth",
-   "index": 2,
-   "line": 70,
-   "heading": "Underground Overgrowth",
-   "caption": "Collectibles",
-   "columns": [
-    "Name",
-    "Bonus Bonuses scale linearly *",
-    "Page"
-   ],
-   "rows": 40,
-   "rows_typed": 40,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class= \"wikitable mw-collapsible\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Underground Overgrowth",
-   "index": 3,
-   "line": 317,
-   "heading": "Underground Overgrowth",
-   "caption": "Monument Unlocks by Hours",
-   "columns": [
-    "Hours",
-    "Bonus"
-   ],
-   "rows": 8,
-   "rows_typed": 8,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Underground Overgrowth",
-   "index": 4,
-   "line": 343,
-   "heading": "Underground Overgrowth",
-   "caption": "Bonuses from Thinking",
-   "columns": [
-    "Bonus",
-    "Buff Type",
-    "Can Appear At",
-    "Scale Type",
-    "Cap Bonuses that multiply the bonuses from monuments such as Cosmo or the bonuses Multis will in turn also raise the cap by the same amount *"
-   ],
-   "rows": 11,
-   "rows_typed": 11,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class=wikitable",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Underground Overgrowth",
-   "index": 5,
-   "line": 385,
+   "line": 124,
    "heading": "Underground Overgrowth",
    "caption": "Challenges",
    "columns": [
@@ -75419,36 +74157,8 @@
    "store": null,
    "match": null,
    "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
-   "game_rows_on_table": null
-  },
-  {
-   "article": "The Caverns/Underground Overgrowth",
-   "index": 6,
-   "line": 401,
-   "heading": "Underground Overgrowth",
-   "caption": "Bonuses",
-   "columns": [
-    "Points",
-    "Bonus",
-    "Note"
-   ],
-   "rows": 19,
-   "rows_typed": 19,
-   "rows_by_template": {},
-   "opened_by": "{|",
-   "inside_template": null,
-   "class": "class= \"wikitable\"",
-   "kind": 1,
-   "reason": "judged: every other table on the page",
-   "subject": "cavern data",
-   "repository": null,
-   "store": null,
-   "match": null,
-   "needs": "caverns (W2)",
-   "scope": "W2",
-   "family": "The Caverns (W2)",
+   "scope": "done in W2",
+   "family": "The Caverns (done in W2)",
    "game_rows_on_table": null
   },
   {
