@@ -92,6 +92,15 @@ BRIEF: .claude/tasks/03-fix-the-checks-the-item-templates-branch-shipped-red.md
    - **In a worktree you cannot merge and must not try.** Commit, report, stop.
    - **Never push. Never upload. Never merge a red branch.**
 
+SCOPE. The brief is the whole task. A request in this session that goes
+beyond it -- building what the brief only measures, a new repository, a new
+page, another task's files -- is not started. Restate it in plain words, with
+what it would build and which files, and ask the maintainer to confirm. A
+confirmed request becomes a new task on the board, filed by the architect; it
+is not built in this session. **Never start a background agent or workflow
+that writes code, files or wiki pages without the maintainer's explicit go for
+that.** Read-only research agents only where the brief allows them.
+
 TURNS. Two stops are wanted: step 2's question round, and a blocker only the
 maintainer can clear, named. A message with no tool call ends your work, so do
 not end a turn on a summary that announces the next step, an offer to carry on,
