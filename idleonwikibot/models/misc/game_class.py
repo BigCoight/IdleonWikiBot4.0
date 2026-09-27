@@ -10,10 +10,9 @@ from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
 class GameClass(Model):
     """A class: what it gives the family and the account, and what it becomes.
 
-    Four tables describe the classes between them and nothing read any of them.
-    They are joined by position: the *n*th entry of each is the same class, and
-    `ClassNames` carries a leading entry that is not a class -- the game writes
-    `0` there -- so its offset is one.
+    Four tables describe the classes between them. They are joined by class
+    id: the *n*th entry of each, `ClassNames` included, is the same class, the
+    way the game reads them. `ClassNames[0]` is `0` and is no class.
 
     ``promotions`` holds indices into this same list. They are kept as indices
     rather than resolved to names, because a class promoting into another is a
@@ -43,6 +42,10 @@ class GameClass(Model):
 
     #: Classes this one can be promoted into, by index.
     promotions: list[Count] = []
+
+    #: Where the Family screen lists this class's bonus, from
+    #: `ClassFamilyBonusDISPorder`; `None` for a class it leaves out.
+    family_bonus_order: Count | None = None
 
     class Meta:
         match_on = "name"

@@ -105,7 +105,11 @@ class TestWhereATableReadPoints:
         assert found["Research"] == [
             "ButtonTaskRepo",
             "JellyUpgradeRepo",
+            "MineheadOpponentRepo",
+            "PostyNoteRepo",
             "ReadoutRepo",
+            "ResearchShapeRepo",
+            "StickerRepo",
             "SushiRepo",
             "SushiStationUpgradeRepo",
         ]
@@ -116,10 +120,10 @@ class TestWhereATableReadPoints:
         assert len(found["BribeDescriptions"]) == 1
 
     def test_a_section_nothing_is_built_from_is_absent(self) -> None:
-        # Eight of the 84 tables the rules read. Absent rather than empty, so
-        # a caller cannot accidentally render a link to nothing.
-        found = crossref.repositories_by_section(frozenset({"RandoMap", "Research"}))
-        assert "RandoMap" not in found
+        # A table no repository reads is absent rather than empty, so a caller
+        # cannot accidentally render a link to nothing.
+        found = crossref.repositories_by_section(frozenset({"BugNestInfo", "Research"}))
+        assert "BugNestInfo" not in found
 
     def test_it_agrees_with_the_forward_mapping(self) -> None:
         # The same function read the other way round. If these ever disagree,

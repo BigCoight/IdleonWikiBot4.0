@@ -21,9 +21,15 @@ BLANK = "Blank"
 
 NAME, X1, X2, SCALING, DESCRIPTION = 0, 1, 2, 3, 9
 
-#: Which group of `AlchemyDescription` holds the vials. The cauldrons come
-#: first; `overrides/tables/cauldrons.toml` has the order.
+#: Which group of `AlchemyDescription` holds the vials, and which the Liquid
+#: Shop. The cauldrons come first; `overrides/tables/cauldrons.toml` has the
+#: order.
 VIALS = 4
+LIQUID_SHOP = 5
+
+#: The Liquid Shop's column holding the price growth per purchase. Read on that
+#: group only: the cost rule reads it there and nowhere else.
+COST_GROWTH = 4
 
 #: This table's own padding vocabulary, on top of the shared list. A bubble
 #: called `BUBBLE` is the game keeping a slot warm; the word is only a
@@ -86,6 +92,7 @@ class BubbleRepo(Repository[Bubble]):
                         bonus_key=str(row[-1]),
                         requirements=self._ingredients(cauldron, index, row),
                         chance=chances.get((cauldron, index)),
+                        cost_growth=row[COST_GROWTH] if group == LIQUID_SHOP else None,
                     ),
                 )
 

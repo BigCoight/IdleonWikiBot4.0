@@ -88,7 +88,7 @@ underived = "the same shape as the GuildBonuses row above: nothing reads the tab
 
 [[question]]
 about = "NinjaInfo, Research, Spelunky and EmperorBon"
-ask = "What is each of these entries a list of? NinjaInfo 31; Research 4, 19, 24 and 40; Spelunky 2, 23, 25, 27, 30, 35, 38 and 40; EmperorBon 0."
+ask = "What is each of these entries a list of? NinjaInfo 31; Research 19 and 40; Spelunky 2, 35 and 38; EmperorBon 0."
 known = """These four tables are stored the other way up from the rest: the
 table is a list of purposes and each purpose is a whole list of sentences, so
 `NinjaInfo[38]` is 35 bonuses and `NinjaInfo[38][0]` is one of their
@@ -96,9 +96,13 @@ descriptions. Six of the twenty purposes that carry a substitution mark are
 identified from the rule that reads them -- `NinjaInfo[38]` is read by
 `VotingBonusz`, `NinjaInfo[41]` by `MeritocBonusz`, `Research[34]` by
 `KnowledgeBonusTOT`, `Spelunky[18]` by `BigFishCost`, `Spelunky[20]` by
-`LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses. The
-fourteen listed here are read by no rule anywhere in the game. Between them
-they hold 61 of the 151 marks in these four tables."""
+`LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses.
+Seven more are identified from the screens that draw them: `Research[4]` is the
+research shapes' effects, `Research[24]` the stickers', `Spelunky[23]` the
+Dancing Coral's, `Spelunky[25]` the Coral Kid's upgrades, `Spelunky[27]` and
+`Spelunky[30]` the Clamworks upgrades and promotions, and `Spelunky[40]` Bubba's
+gifts. The eight listed here are read by no rule and were matched to no
+screen."""
 underived = "an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking"
 
 [[question]]
@@ -135,3 +139,130 @@ show it. So one of the two is taken away by something that is not the map, and
 the likeliest reading is that it stands in for the arcade until `zDesertaTown`
 is reached."""
 underived = "the map's own code is the only thing that says what a map holds, and here it says the actor is there. Nothing in the shipped tables or in any map's code names it again, so there is no reader to ask"
+
+[[question]]
+about = "SummonEnemies"
+ask = "What does SummonEnemies entry 3 do for each opponent, and what difficulty does opponent 20, Bob and his Boops of Death, have?"
+known = """Entries 1 and 2 are subtracted from the enemy picture's x and y when a
+battle unit is drawn. Entry 3 (samples 8, 9, 10) is pushed onto each spawned
+unit's list after its position values, and its use from there was not traced.
+In entry 8, the difficulty, opponent 20 holds `_` where every other named
+opponent holds a number; it sits inside the run of yellow opponents 20-31."""
+underived = "entry 3 is carried along with a spawned unit, not read by a formula, so no reader names it; and a missing difficulty is a gap in the data rather than a column to ask about"
+
+[[question]]
+about = "NinjaInfo"
+ask = "What are NinjaInfo entry 0, entries 4 and 5, and the third value of each Multi Meritocracy triple in entry 41 for?"
+known = """Entry 0 holds one value per sneaking floor, `0` on all twelve, and no
+read of it was found. Entries 4 and 5 hold 106 values each (`0, 0, 0`, and -1
+from position 16; `0, 0, -1`): they are the x and y offsets of a picture on a
+ninja actor, indexed by its current animation frame. In entry 41 each bonus is
+three values -- text, amount, and a third that is `0` in all 28 and read
+nowhere. In entry 38, the Bonus Ballot's, the third value (0, 3, 4, 5 or 6) is
+the threshold below which the bonus gives nothing; the account value compared
+against it is `PixelHelperActor[3]`, read through a screen's `_GenINFO[58]`, and
+its nonzero thresholds appear to follow the skill's world (Refinery 3, Sailing 5,
+Sneaking 6)."""
+underived = "entry 0 and the meritocracy value are read by nothing; entries 4 and 5 are read only as drawing offsets; and the ballot threshold is named, but what the save value it is compared with counts is not in the data"
+
+[[question]]
+about = "Research"
+ask = "What do Research entries 12 and 17 choose for each Minehead opponent?"
+known = """Both are indexed by the opponent's id. Entry 12 (values 0-4) selects an
+entry of Research 13 (image scale 200, 170, 100 ...), 14 and 21 (offsets) when
+the head is drawn, which reads as a head shape or size class. Entry 17 (samples
+0, 0, 2) selects a colour set from Research 18 (`255,236,223;228,176,146;96,64,52`)
+and Research 22 for the name letters and the head. The name `Brainhead` is
+opponents 20 and 21 alike."""
+underived = "both are read only by the drawing code, which chooses a picture with them; nothing states what the classes are called"
+
+[[question]]
+about = "Owlz"
+ask = "What does the counter on the eighth line of Orion's panel count, and what are the bonuses in column 4 of Owlz rows 21-24?"
+known = """Orion's side panel shows eight lines: line 0 is the feather rate, lines
+1-6 are his bonuses (column 4 of rows 1-6), and line 7 is row 7's `{` filled from
+`OptionsListAccount[264]` in comma notation. Poppy's panel reads column 4 of rows
+10-16 and stops at 16. Rows 21-24 hold `+{%_Accuracy`, `+{%_Total_DMG`,
+`+{%_AFK_Gains` and `+{%_Cash` in column 4, and nothing reads that column of
+those rows; their columns 0, 1, 2, 5 and 6 are read."""
+underived = "one is a save slot's meaning and the other is text no screen shows yet; neither is a column of a table something reads"
+
+[[question]]
+about = "MapDetails"
+ask = "What is value 2 of the third element of each MapDetails row?"
+known = """The third element of a MapDetails row is the map's label on the world
+map: its first two values are the label's x and y (`9999` on maps without a
+label). Value 2 is 0 on 151 maps and 1 on 176, and it is pushed into the world
+map's draw list beside the label position."""
+underived = "the value sits inside a nested list rather than in a column of the row, so the question about unnamed columns cannot address it"
+
+[[question]]
+about = "RandoListo2"
+ask = "Why are RandoListo2 entries 6 and 7 read at min(round, 9) and min(round, 12) in the Bog Log?"
+known = """Entry 6 (`1, 1, 1, ...`) and entry 7 (`1, 1, 2, ...`) are read per guess
+round of the Bog Log game, clamped at 9 and 12. Entry 6 reads as the number of
+death cards among 10, drawn with `randomInt(0,9)`, and entry 7 as the hours won.
+Both lists change up to round 12."""
+underived = "the question is why two clamps differ, which is design intent rather than data"
+
+[[question]]
+about = "WorshipInfo"
+ask = "What does each value of position 3 of a WorshipInfo wave mean, and what is 5?"
+known = """Each Worship trial is 30 waves, each wave a group of values. Position 3
+takes values 0-5; 24 waves hold 5. The wave readout gives values 1-4 their own
+fonts (315, 475, 137, 223) and anything else the default (316)."""
+underived = "the value chooses a font and nothing else, so no formula reads it and no reader names it"
+
+[[question]]
+about = "CogMatrices"
+ask = "Which CogMatrices entry belongs to which boost cog?"
+known = """CogMatrices holds 11 entries of relative grid positions, for example
+`[[0,1],[0,-1],[1,0],[-1,0]]` for entry 0. Entries 6 and 7 are `[[0,0]]`, and
+entry 9 equals entry 0."""
+underived = "the cogs are chosen by a number computed from the cog's kind, and the mapping from kind to entry is not written as a table"
+
+[[question]]
+about = "NewCharLvReq"
+ask = "Which character slots do NewCharLvReq entries 23-37 gate?"
+known = """Entries 0-5 are 0, 8, 30, 70, 150 and 300, the class levels at which
+character slots open; `99999` marks a slot that never opens by level. Entries
+23-37 (6000, 7000, 8000, ...) are reached only when bought slots shift the
+index."""
+underived = "which purchase shifts the index, and by how much, is set by the account's purchases, not by the table"
+
+[[question]]
+about = "ObolXYcoords"
+ask = "What are ObolXYcoords entries 2 and 3 for?"
+known = """Entries 0 and 1 are the personal and family obol slots: position, shape
+and the level at which each opens. Entry 2 holds three groups like
+`[314,167,-1,0]` and entry 3 one, `[960,540,4,0]`. The obol level check does not
+read them."""
+underived = "nothing reads them, so there is no reader to name them by"
+
+[[question]]
+about = "ClassAccountBonus"
+ask = "What is the first value of a ClassAccountBonus row?"
+known = """For rows 0-5 it is bonus text (`%_Rare_Drop_Chance`); after that it looks
+like a class name, but it differs from `ClassNames` at 15 indices -- row 11 is
+`DEATH_BRINGER` where `ClassNames[11]` is `NOPE`, and row 31 is `WIZARD` where
+`ClassNames[31]` is `MAGE`. The rows are collected into `_ClassAccountBonuses`;
+the second value is the level offset the family bonus counts from."""
+underived = "the value is collected into a list whose use was not traced, and it disagrees with the class table it seems to copy"
+
+[[question]]
+about = "RANDOlist"
+ask = "Is the { inside each line of RANDOlist entry 101 a separator between the skill bonus and the account bonus, and which statistic does each value of entry 59 raise?"
+known = """Entry 101 holds the eight Sneak Mastery ranks, one line each, such as
+`Gemstone_Ninja_Knowledge_{_+30%_DROP_RATE`; the screen draws seven of the
+eight. Entry 59 holds the Pen Pals minigame bonuses (5, 5, 15, ...), awarded at
+scores of 25, 50, 75 and so on; the formulas that consume them were not
+traced."""
+underived = "the first is a question of text layout, and the second needs the consumer of each value, which is not a table"
+
+[[question]]
+about = "NinjaInfo, sneaking floors"
+ask = "Where does the game keep the boss of each sneaking floor?"
+known = """Each floor's detection, door strength, coin and experience gains and loot
+table are in `NinjaInfo` (entries 3 and 9-23). A boss per floor, such as the
+first floor's `Safe Room`, matched no list."""
+underived = "no list holds it, so there is nothing to sample"

@@ -1,0 +1,32 @@
+"""The Clamworks promotion bonuses."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world7.clamworks_promotion import ClamworksPromotion
+from idleonwikibot.repos.base import Repository
+
+#: Which entry of `Spelunky` holds the bonuses.
+SPELUNKY_ROW = 30
+
+
+class ClamworksPromotionRepo(Repository[ClamworksPromotion]):
+    """`Spelunky[30]`, keyed by the bonus's position."""
+
+    sections = ("Spelunky",)
+    category = "Worlds/7"
+
+    def build(self) -> None:
+        section = self.section()
+        if len(section) <= SPELUNKY_ROW:
+            self.version.problem(
+                f"Spelunky has {len(section)} entries; the Clamworks promotions were "
+                f"at {SPELUNKY_ROW}. The list's layout may have changed."
+            )
+            return
+        for index, text in enumerate(section[SPELUNKY_ROW]):
+            try:
+                promotion = ClamworksPromotion(index=index, bonus=text)
+            except ValueError as error:
+                self.version.problem(f"Spelunky[{SPELUNKY_ROW}][{index}]: {error}")
+                continue
+            self.add(str(index), promotion)

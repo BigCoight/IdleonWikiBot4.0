@@ -1,0 +1,44 @@
+"""The board areas Construction's boost cogs reach."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.models.world3.cog_boost_area import CogBoostArea
+from idleonwikibot.repos.base import Repository
+
+#: An offset is `[dx, dy]`.
+PAIR = 2
+
+
+class CogBoostAreaRepo(Repository[CogBoostArea]):
+    """`CogMatrices`, keyed by index.
+
+    An offset that is not a pair is refused rather than padded or cut: the
+    drawing code adds exactly two numbers to a cell.
+    """
+
+    sections = ("CogMatrices",)
+    category = "Worlds/3"
+
+    def build(self) -> None:
+        for index, offsets in enumerate(self.section()):
+            if not _pairs(offsets):
+                self.version.problem(
+                    f"CogMatrices[{index}] is {offsets!r}; expected a list of "
+                    f"[dx, dy] pairs"
+                )
+                continue
+            try:
+                entry = CogBoostArea(index=index, offsets=offsets)
+            except ValueError as error:
+                self.version.problem(f"CogMatrices[{index}]: {error}")
+                continue
+            self.add(str(index), entry)
+
+
+def _pairs(offsets: Any) -> bool:
+    """Whether an entry is a list of two-number lists."""
+    return isinstance(offsets, list) and all(
+        isinstance(one, list) and len(one) == PAIR for one in offsets
+    )

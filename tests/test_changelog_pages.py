@@ -627,12 +627,16 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # 232 rows. So the key is `Power Cauldron: ROYAL RICHES`, and a page that
     # groups by cauldron has already said the first half in its section
     # heading.
+    #
+    # `MineheadOpponentRepo` is keyed by position because a name is not
+    # unique: `Brainhead` is opponents 20 and 21.
     assert declared == [
         "BonusRepo",
         "BubbleRepo",
         "DreamUpgradeRepo",
         "HarpNotesRepo",
         "MapRepo",
+        "MineheadOpponentRepo",
         "OrionUpgradeRepo",
         "PoppyUpgradeRepo",
         "ResearchGridBonusRepo",

@@ -1,0 +1,26 @@
+"""One of the bonuses Orion grants."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count, DisplayText
+
+
+class OrionBonus(Model):
+    """A bonus of Orion's, as the side panel of his screen labels it.
+
+    ``Owlz`` rows 1 to 6, column 4. **That column is not the upgrade's own in
+    the same row**: the side panel draws column 4 of rows 0 to 7 as a list of
+    its own, and rows 1 to 6 are the six bonuses the game's ``OwlBonuses`` rule
+    computes, in order. The amounts are computed in code and are not carried.
+    """
+
+    #: Which of Orion's bonuses, from 0: ``Owlz`` row ``index + 1``.
+    index: Count
+    bonus: DisplayText
+
+    class Meta:
+        match_on = "index"
+
+    def render(self) -> str:
+        return str(self.bonus)

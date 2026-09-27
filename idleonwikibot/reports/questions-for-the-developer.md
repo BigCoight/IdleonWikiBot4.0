@@ -124,11 +124,11 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**103** columns across **33** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
+**112** columns across **37** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
 
-(108 readers, 103 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(117 readers, 112 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
 
-**21 of them hold the same value in every row**, and that is said in brackets below. A position that never varies is a different question from one that varies unreadably -- it is either reserved for something or left over from something -- and either answer is a word rather than an explanation.
+**23 of them hold the same value in every row**, and that is said in brackets below. A position that never varies is a different question from one that varies unreadably -- it is either reserved for something or left over from something -- and either answer is a word rather than an explanation.
 
 - `AccountWideQuests` -- columns 1, 2
 - `BubbaUpg` -- columns 1, 5 (`0` in all 28 rows), 6 (`0` in all 28 rows)
@@ -136,6 +136,8 @@ the number of values in that entry.
 - `CompanionDB` -- columns 3, 4, 5
 - `CompassUpg` -- columns 6 (`0` in all 173 rows), 7, 8, 9, 10
 - `DreamUpg` -- columns 2, 3
+- `DungPlatforms` -- columns 0, 1, 2, 3, 4, 7
+- `Dungeon3Jobs` -- column 2 (`0` in all 18 rows)
 - `GamingUpg` -- columns 1, 2
 - `GamingUpgrades` -- columns 1 (`1` in all 3 rows), 2 (`1` in all 3 rows), 3 (`1` in all 3 rows), 4 (`1` in all 3 rows)
 - `GrimoireUpg` -- columns 3, 7 (`0` in all 55 rows), 8 (`0` in all 55 rows)
@@ -151,6 +153,7 @@ the number of values in that entry.
 - `Owlz` -- column 6
 - `PetGenes` -- column 2
 - `ResGridSquares` -- columns 2, 3 (`0` in all 240 rows), 4 (`0` in all 240 rows), 5
+- `Research[2]`, comma-separated -- value 2
 - `RoyalResources` -- columns 0, 1, 2, 3
 - `SigilDesc` -- columns 7, 8, 9, 10, 11, 12
 - `SpelunkUpg` -- columns 5 (`1` in all 68 rows), 9
@@ -160,6 +163,7 @@ the number of values in that entry.
 - `TDtraits` -- columns 1, 2, 4, 5
 - `TaskDescriptions` -- columns 2, 3
 - `TaskShopDesc` -- columns 2, 3, 4, 5, 6, 9, 11
+- `TerritoryINF` -- column 20 (`0` in all 50 rows)
 - `Titans` -- columns 5 (`1` in all 35 rows), 6 (`1` in all 35 rows), 7 (`1` in all 35 rows), 8 (`1` in all 35 rows)
 - `TrappingInfo` -- columns 1, 3
 - `WorshipBASEinfos` -- columns 0, 1, 3, 4, 5, 6, 7, 8
@@ -448,7 +452,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**7** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**20** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -482,11 +486,11 @@ The sentence is "The Gallery gives +{% higher bonuses, @ and has +} more slots f
 
 Why this one is written out rather than found: the same shape as the GuildBonuses row above: nothing reads the table, so there is no reader to name the column by.
 
-### What is each of these entries a list of? NinjaInfo 31; Research 4, 19, 24 and 40; Spelunky 2, 23, 25, 27, 30, 35, 38 and 40; EmperorBon 0.
+### What is each of these entries a list of? NinjaInfo 31; Research 19 and 40; Spelunky 2, 35 and 38; EmperorBon 0.
 
 *About `NinjaInfo, Research, Spelunky and EmperorBon`.*
 
-These four tables are stored the other way up from the rest: the table is a list of purposes and each purpose is a whole list of sentences, so `NinjaInfo[38]` is 35 bonuses and `NinjaInfo[38][0]` is one of their descriptions. Six of the twenty purposes that carry a substitution mark are identified from the rule that reads them -- `NinjaInfo[38]` is read by `VotingBonusz`, `NinjaInfo[41]` by `MeritocBonusz`, `Research[34]` by `KnowledgeBonusTOT`, `Spelunky[18]` by `BigFishCost`, `Spelunky[20]` by `LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses. The fourteen listed here are read by no rule anywhere in the game. Between them they hold 61 of the 151 marks in these four tables.
+These four tables are stored the other way up from the rest: the table is a list of purposes and each purpose is a whole list of sentences, so `NinjaInfo[38]` is 35 bonuses and `NinjaInfo[38][0]` is one of their descriptions. Six of the twenty purposes that carry a substitution mark are identified from the rule that reads them -- `NinjaInfo[38]` is read by `VotingBonusz`, `NinjaInfo[41]` by `MeritocBonusz`, `Research[34]` by `KnowledgeBonusTOT`, `Spelunky[18]` by `BigFishCost`, `Spelunky[20]` by `LoreEpiBon`, and `Research[36]` names itself as the sushi unlock bonuses. Seven more are identified from the screens that draw them: `Research[4]` is the research shapes' effects, `Research[24]` the stickers', `Spelunky[23]` the Dancing Coral's, `Spelunky[25]` the Coral Kid's upgrades, `Spelunky[27]` and `Spelunky[30]` the Clamworks upgrades and promotions, and `Spelunky[40]` Bubba's gifts. The eight listed here are read by no rule and were matched to no screen.
 
 Why this one is written out rather than found: an entry is normally named from the rule that reads it. No rule reads any of these, so the sweep has nothing to name them by and reports them as unreachable rather than asking.
 
@@ -505,3 +509,107 @@ Why this one is written out rather than found: an entry is normally named from t
 `GrasslandaTown` places `NPCs 19` at (158, 280) and its own `init` gives it the picture `Clown`. Nothing anywhere in that map's code hides it, recycles it or asks a question about it -- it is set up and left alone -- and a screenshot of `GrasslandaTown` does not show it. `zDesertaTown` places the same picture as `NPCs 20`, its code says no more about that one than `GrasslandaTown`'s does about this one, and a screenshot of `zDesertaTown` does show it. So one of the two is taken away by something that is not the map, and the likeliest reading is that it stands in for the arcade until `zDesertaTown` is reached.
 
 Why this one is written out rather than found: the map's own code is the only thing that says what a map holds, and here it says the actor is there. Nothing in the shipped tables or in any map's code names it again, so there is no reader to ask.
+
+### What does SummonEnemies entry 3 do for each opponent, and what difficulty does opponent 20, Bob and his Boops of Death, have?
+
+*About `SummonEnemies`.*
+
+Entries 1 and 2 are subtracted from the enemy picture's x and y when a battle unit is drawn. Entry 3 (samples 8, 9, 10) is pushed onto each spawned unit's list after its position values, and its use from there was not traced. In entry 8, the difficulty, opponent 20 holds `_` where every other named opponent holds a number; it sits inside the run of yellow opponents 20-31.
+
+Why this one is written out rather than found: entry 3 is carried along with a spawned unit, not read by a formula, so no reader names it; and a missing difficulty is a gap in the data rather than a column to ask about.
+
+### What are NinjaInfo entry 0, entries 4 and 5, and the third value of each Multi Meritocracy triple in entry 41 for?
+
+*About `NinjaInfo`.*
+
+Entry 0 holds one value per sneaking floor, `0` on all twelve, and no read of it was found. Entries 4 and 5 hold 106 values each (`0, 0, 0`, and -1 from position 16; `0, 0, -1`): they are the x and y offsets of a picture on a ninja actor, indexed by its current animation frame. In entry 41 each bonus is three values -- text, amount, and a third that is `0` in all 28 and read nowhere. In entry 38, the Bonus Ballot's, the third value (0, 3, 4, 5 or 6) is the threshold below which the bonus gives nothing; the account value compared against it is `PixelHelperActor[3]`, read through a screen's `_GenINFO[58]`, and its nonzero thresholds appear to follow the skill's world (Refinery 3, Sailing 5, Sneaking 6).
+
+Why this one is written out rather than found: entry 0 and the meritocracy value are read by nothing; entries 4 and 5 are read only as drawing offsets; and the ballot threshold is named, but what the save value it is compared with counts is not in the data.
+
+### What do Research entries 12 and 17 choose for each Minehead opponent?
+
+*About `Research`.*
+
+Both are indexed by the opponent's id. Entry 12 (values 0-4) selects an entry of Research 13 (image scale 200, 170, 100 ...), 14 and 21 (offsets) when the head is drawn, which reads as a head shape or size class. Entry 17 (samples 0, 0, 2) selects a colour set from Research 18 (`255,236,223;228,176,146;96,64,52`) and Research 22 for the name letters and the head. The name `Brainhead` is opponents 20 and 21 alike.
+
+Why this one is written out rather than found: both are read only by the drawing code, which chooses a picture with them; nothing states what the classes are called.
+
+### What does the counter on the eighth line of Orion's panel count, and what are the bonuses in column 4 of Owlz rows 21-24?
+
+*About `Owlz`.*
+
+Orion's side panel shows eight lines: line 0 is the feather rate, lines 1-6 are his bonuses (column 4 of rows 1-6), and line 7 is row 7's `{` filled from `OptionsListAccount[264]` in comma notation. Poppy's panel reads column 4 of rows 10-16 and stops at 16. Rows 21-24 hold `+{%_Accuracy`, `+{%_Total_DMG`, `+{%_AFK_Gains` and `+{%_Cash` in column 4, and nothing reads that column of those rows; their columns 0, 1, 2, 5 and 6 are read.
+
+Why this one is written out rather than found: one is a save slot's meaning and the other is text no screen shows yet; neither is a column of a table something reads.
+
+### What is value 2 of the third element of each MapDetails row?
+
+*About `MapDetails`.*
+
+The third element of a MapDetails row is the map's label on the world map: its first two values are the label's x and y (`9999` on maps without a label). Value 2 is 0 on 151 maps and 1 on 176, and it is pushed into the world map's draw list beside the label position.
+
+Why this one is written out rather than found: the value sits inside a nested list rather than in a column of the row, so the question about unnamed columns cannot address it.
+
+### Why are RandoListo2 entries 6 and 7 read at min(round, 9) and min(round, 12) in the Bog Log?
+
+*About `RandoListo2`.*
+
+Entry 6 (`1, 1, 1, ...`) and entry 7 (`1, 1, 2, ...`) are read per guess round of the Bog Log game, clamped at 9 and 12. Entry 6 reads as the number of death cards among 10, drawn with `randomInt(0,9)`, and entry 7 as the hours won. Both lists change up to round 12.
+
+Why this one is written out rather than found: the question is why two clamps differ, which is design intent rather than data.
+
+### What does each value of position 3 of a WorshipInfo wave mean, and what is 5?
+
+*About `WorshipInfo`.*
+
+Each Worship trial is 30 waves, each wave a group of values. Position 3 takes values 0-5; 24 waves hold 5. The wave readout gives values 1-4 their own fonts (315, 475, 137, 223) and anything else the default (316).
+
+Why this one is written out rather than found: the value chooses a font and nothing else, so no formula reads it and no reader names it.
+
+### Which CogMatrices entry belongs to which boost cog?
+
+*About `CogMatrices`.*
+
+CogMatrices holds 11 entries of relative grid positions, for example `[[0,1],[0,-1],[1,0],[-1,0]]` for entry 0. Entries 6 and 7 are `[[0,0]]`, and entry 9 equals entry 0.
+
+Why this one is written out rather than found: the cogs are chosen by a number computed from the cog's kind, and the mapping from kind to entry is not written as a table.
+
+### Which character slots do NewCharLvReq entries 23-37 gate?
+
+*About `NewCharLvReq`.*
+
+Entries 0-5 are 0, 8, 30, 70, 150 and 300, the class levels at which character slots open; `99999` marks a slot that never opens by level. Entries 23-37 (6000, 7000, 8000, ...) are reached only when bought slots shift the index.
+
+Why this one is written out rather than found: which purchase shifts the index, and by how much, is set by the account's purchases, not by the table.
+
+### What are ObolXYcoords entries 2 and 3 for?
+
+*About `ObolXYcoords`.*
+
+Entries 0 and 1 are the personal and family obol slots: position, shape and the level at which each opens. Entry 2 holds three groups like `[314,167,-1,0]` and entry 3 one, `[960,540,4,0]`. The obol level check does not read them.
+
+Why this one is written out rather than found: nothing reads them, so there is no reader to name them by.
+
+### What is the first value of a ClassAccountBonus row?
+
+*About `ClassAccountBonus`.*
+
+For rows 0-5 it is bonus text (`%_Rare_Drop_Chance`); after that it looks like a class name, but it differs from `ClassNames` at 15 indices -- row 11 is `DEATH_BRINGER` where `ClassNames[11]` is `NOPE`, and row 31 is `WIZARD` where `ClassNames[31]` is `MAGE`. The rows are collected into `_ClassAccountBonuses`; the second value is the level offset the family bonus counts from.
+
+Why this one is written out rather than found: the value is collected into a list whose use was not traced, and it disagrees with the class table it seems to copy.
+
+### Is the { inside each line of RANDOlist entry 101 a separator between the skill bonus and the account bonus, and which statistic does each value of entry 59 raise?
+
+*About `RANDOlist`.*
+
+Entry 101 holds the eight Sneak Mastery ranks, one line each, such as `Gemstone_Ninja_Knowledge_{_+30%_DROP_RATE`; the screen draws seven of the eight. Entry 59 holds the Pen Pals minigame bonuses (5, 5, 15, ...), awarded at scores of 25, 50, 75 and so on; the formulas that consume them were not traced.
+
+Why this one is written out rather than found: the first is a question of text layout, and the second needs the consumer of each value, which is not a table.
+
+### Where does the game keep the boss of each sneaking floor?
+
+*About `NinjaInfo, sneaking floors`.*
+
+Each floor's detection, door strength, coin and experience gains and loot table are in `NinjaInfo` (entries 3 and 9-23). A boss per floor, such as the first floor's `Safe Room`, matched no list.
+
+Why this one is written out rather than found: no list holds it, so there is nothing to sample.

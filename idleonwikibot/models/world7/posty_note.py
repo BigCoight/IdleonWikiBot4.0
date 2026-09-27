@@ -1,0 +1,37 @@
+"""One Posty Note of the Research screen."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import Count, DisplayText, Numeric
+
+
+class PostyNote(Model):
+    """A Posty Note: what it unlocks, and where the screen draws it.
+
+    The text is ``Research[6]``; the positions are ``Research[2]``, one
+    comma-separated string per note, in step with it. The columns below are
+    that string's.
+
+    The Research level that unlocks note *i* is not in the data: the game's
+    ``PostyNotesOwned`` rule grants one note per ten Research levels.
+    """
+
+    #: The position in ``Research[6]``, from 0. The note's picture is
+    #: ``ResPosty<index>``.
+    index: Count
+    description: DisplayText
+    #: Where the note's picture is attached before it moves.
+    start_x: Numeric = column(0)
+    start_y: Numeric = column(1)
+    x1: Numeric = column(2)
+    #: Where the note's picture moves to.
+    x: Numeric = column(3)
+    y: Numeric = column(4)
+
+    class Meta:
+        width = 5
+        match_on = "index"
+
+    def render(self) -> str:
+        return str(self.description)
