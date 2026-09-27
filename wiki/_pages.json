@@ -140,6 +140,10 @@
   "title": "Module:Caverns"
  },
  {
+  "file": "Module_Caverns_styles.css",
+  "title": "Module:Caverns/styles.css"
+ },
+ {
   "file": "Module_Chancedisplay.lua",
   "title": "Module:Chancedisplay"
  },

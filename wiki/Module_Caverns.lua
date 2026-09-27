@@ -200,9 +200,23 @@ local RESOURCES = {
     [37] = { file = 'HoleFountainCoin7', text = 'Shilling Stack' },
     [38] = { file = 'HoleFountainCoin8', text = 'Greane Stack' },
 }
--- The size every currency picture is drawn at: beside a price, a cost or a
--- requirement.
-local CURRENCY_SIZE = 24
+-- A currency picture (beside a price, a cost or a requirement), drawn at its
+-- own size. Module:Caverns/styles.css caps it with max-width: 24px, and 16px
+-- for a harp note. A size given here would be a fixed width, and MediaWiki
+-- scales a smaller picture up to it.
+local CURRENCY, NOTE = 'caverns-currency', 'caverns-currency caverns-note'
+
+local function currency(file, class, extension)
+    return '<span class="' .. class .. '">[[File:' .. file .. '.' .. (extension or 'png')
+        .. '|link=]]</span>'
+end
+
+-- The stylesheet, loaded by every table that draws a currency. TemplateStyles
+-- writes it once a page however many tables ask.
+local function styled(text)
+    return mw.getCurrentFrame():extensionTag('templatestyles', '', { src = 'Module:Caverns/styles.css' })
+        .. text
+end
 
 -- What the wiki calls each rupie, by the game's number. The game draws them
 -- and names none. Editors keep this, one line per rupie.
@@ -225,7 +239,7 @@ for rupie = 0, 9 do RESOURCES[20 + rupie] = { file = 'Rupie' .. rupie, text = RU
 
 -- A rupie with its picture and the wiki's name for it.
 local function rupie(number)
-    return '[[File:Rupie' .. number .. '.png|' .. CURRENCY_SIZE .. 'px|link=]] '
+    return currency('Rupie' .. number, CURRENCY) .. ' '
         .. (RUPIE_NAMES[number] or ('Rupie ' .. number))
 end
 
@@ -261,12 +275,12 @@ local JARS = {
 }
 local RUPIE_KINDS = { [0] = 'Basic', [3] = 'Decent', [5] = 'White', [6] = 'Elegant', [8] = 'Dark', [9] = 'Master' }
 local METHOD_COSTS = {
-    [0] = '[[File:Coins.gif|' .. CURRENCY_SIZE .. 'px|link=]][[Coins]]',
-    [1] = '[[File:Mythril.png|' .. CURRENCY_SIZE .. 'px|link=]] Mythril',
-    [2] = '[[File:Bits.png|' .. CURRENCY_SIZE .. 'px|link=]] [[Bits]]',
-    [3] = '[[File:Harp Note4.png|' .. CURRENCY_SIZE .. 'px|link=]] Eighth Note',
-    [4] = '[[File:Atoms.png|' .. CURRENCY_SIZE .. 'px|link=]][[Atom Collider|Atoms]]',
-    [5] = rupie(5),
+    [0] = function () return currency('Coins', CURRENCY, 'gif') .. '[[Coins]]' end,
+    [1] = function () return currency('Mythril', CURRENCY) .. ' Mythril' end,
+    [2] = function () return currency('Bits', CURRENCY) .. ' [[Bits]]' end,
+    [3] = function () return currency('Harp Note4', NOTE) .. ' Eighth Note' end,
+    [4] = function () return currency('Atoms', CURRENCY) .. '[[Atom Collider|Atoms]]' end,
+    [5] = function () return rupie(5) end,
 }
 
 -- A number as written, never in exponent notation: whole numbers in full,
@@ -292,9 +306,10 @@ local function resource(index)
     local one = RESOURCES[index]
     if one == nil then return 'Resource ' .. tostring(index) end
     if one.file == nil then return one.text end
-    if one.text == nil then return picture(one.file, CURRENCY_SIZE) end
-    if one.plain then return picture(one.file, CURRENCY_SIZE) .. ' ' .. one.text end
-    return picture(one.file, CURRENCY_SIZE) .. '&nbsp;' .. one.text
+    local cap = one.file:find('^Harp Note') and NOTE or CURRENCY
+    if one.text == nil then return currency(one.file, cap) end
+    if one.plain then return currency(one.file, cap) .. ' ' .. one.text end
+    return currency(one.file, cap) .. '&nbsp;' .. one.text
 end
 
 -- Words the game writes in capitals that stay in capitals.
@@ -417,7 +432,7 @@ local function drawn(frame, class, caption, head, rows)
         out[#out + 1] = '|' .. table.concat(withExtras(frame, cells, k), '||')
     end
     out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    return styled(table.concat(out, '\n'))
 end
 
 local function list(rows)
@@ -436,7 +451,7 @@ function p.sediments(frame)
     local rows = {}
     for _, one in ipairs(data.sediments) do
         local needs = one.sediment == 0 and 'Unlocked from start'
-            or ('Clear ' .. figure(one.rocks) .. ' ' .. picture('Rock Layer', CURRENCY_SIZE))
+            or ('Clear ' .. figure(one.rocks) .. ' ' .. currency('Rock Layer', CURRENCY))
         rows[#rows + 1] = { resource(one.sediment), needs }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Sediment', 'Rocks to Unlock' }, rows)
@@ -511,7 +526,7 @@ function p.cove(frame)
             if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
             rows[#rows + 1] = {
                 one.name, perLevel(one.description, one.perLevel),
-                picture(one.shape, CURRENCY_SIZE) .. ' [[' .. one.shape .. ']]', cost,
+                currency(one.shape, CURRENCY) .. ' [[' .. one.shape .. ']]', cost,
             }
         end
     end
@@ -621,7 +636,7 @@ function p.harpNotes(frame)
     local rows = {}
     for _, one in ipairs(data.harp.notes) do
         local note = RESOURCES[10 + one.note]
-        local cost = one.cost and (figure(one.cost) .. ' ' .. picture('Harp Note' .. (one.note - 1), CURRENCY_SIZE))
+        local cost = one.cost and (figure(one.cost) .. ' ' .. currency('Harp Note' .. (one.note - 1), NOTE))
             or 'Unlocked From Start'
         rows[#rows + 1] = { picture(note.file, 36), note.text, cost }
     end
@@ -679,7 +694,7 @@ function p.rupies(frame)
         at = at + span
     end
     out[#out + 1] = '|}'
-    return table.concat(out, '\n')
+    return styled(table.concat(out, '\n'))
 end
 
 function p.jars(frame)
@@ -731,7 +746,7 @@ end
 function p.bellMethods(frame)
     local rows = {}
     for _, one in ipairs(data.bellMethods) do
-        rows[#rows + 1] = { ' ' .. said(one.text, nil, true), METHOD_COSTS[one.method] or '' }
+        rows[#rows + 1] = { ' ' .. said(one.text, nil, true), (METHOD_COSTS[one.method] and METHOD_COSTS[one.method]() or '') }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Method', 'Cost' }, rows)
 end
