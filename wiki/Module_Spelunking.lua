@@ -4,8 +4,8 @@
 -- the game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store   emits one {{SpelunkingStore}} per rock and one
---           {{SpelunkingTunnelStore}} per tunnel. Data:Spelunking calls this,
+-- p.store   emits one SpelunkingStore per rock and one
+--           SpelunkingTunnelStore per tunnel. Data:Spelunking calls this,
 --           and that is what fills the two Cargo tables. A rock is one thing
 --           and a tunnel is another, so each has its own table.
 -- p.count   how many rocks the data holds.

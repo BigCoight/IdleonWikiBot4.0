@@ -70,9 +70,14 @@ in all.**
 - Nine hold a blank row today, one row in each of ten tables: `Arcade`,
   `Autolink`, `Companion`, `Item`, `ItemSource`, `Spelunking` (two tables),
   `Talent`, `TalentTab`, `Tome`.
-- `Module:Autolink` names no store now; its row is from an earlier revision and
-  a null edit clears it.
+- `Module:Autolink`'s store is `AutolinkTerm`, not an `…Store`: its comment's
+  `{{AutolinkTerm|...}}` stored a row with `Term = "..."`. A search for
+  `\w+Store` alone misses it.
 - `Gemshop`, `ItemRecipe` and `ItemUses` name a store and hold no blank row yet;
   their next save would store one.
+- A store name opening a Lua string (`'{{ItemDataStore'`) stores nothing: a
+  line break comes before the first `|`, so the parser reads no template name.
+  Every blank row stored had every field empty, as a bare `{{XStore}}` gives.
 - The fix writes the store name without braces, built on the live text, then
-  null-edits each module.
+  null-edits each module. Measured after: 0 rows stored under a `Module:` title
+  in all 63 Cargo tables, from 10.
