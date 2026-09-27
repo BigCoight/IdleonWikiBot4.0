@@ -146,7 +146,7 @@ the pictures its tables draw.** The maintainer's instruction.
 **284. Rupies carry names the wiki keeps, and a measurement's picture is its
 font glyph.**
 - `Module:Caverns`'s `RUPIE_NAMES`, by the game's rupie number: 0-8 Basic Red,
-  Basic Green, Basic Blue, Decent Yellow, Decent Purple, Decent Green, Elegant
+  Basic Green, Basic Blue, Decent Yellow, Decent Pink, Decent Green, Elegant
   Orange, Elegant Blue, Elegant Purple; 9 Master; 10 White; 11 Dark. The
   maintainer's names; the game names none. Every table that shows a rupie
   draws its picture and this name.
