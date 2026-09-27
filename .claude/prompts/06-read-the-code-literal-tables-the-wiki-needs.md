@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Starts after Task 5 merges**; its mapping is on Task 5's branch. Take a worktree. |
+| **Status** | **Ready now.** Worktree `../wt-06` exists on branch `task-06-code-literals`, which already carries Task 5's merge (`00bf19b`). |
 
 **Why this model.** Reading values out of code is new to this project, and the costly mistake is a plausible value from the wrong place: `_GenINFO` is a scratch list reused across actors, so an index that looks right can belong to another writer. The pass's shape is also a design question that has to be put to the maintainer well.
 
@@ -42,15 +42,10 @@ BRIEF: .claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md
    the reasoning. Another worker live? Report decisions, do not number them.
    What the data cannot settle -> `reports/questions-for-the-developer.md`.
 
-4. TAKE A WORKTREE if your brief allows one:
-         git worktree add -b task-06-code-literals ../wt-06 HEAD
-         cd ../wt-06
+4. YOUR WORKTREE EXISTS: C:\Users\AJZul\Desktop\IdleonWork\wt-06, on branch
+   task-06-code-literals, which already holds Task 5's merge. cd there first.
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it.
-
-   Otherwise wait for the shared tree, then branch:
-         while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
-         git switch -c task-06-code-literals 2>/dev/null || git switch task-06-code-literals
 
 5. EXECUTE to `.claude/standards/coding_style.md`.
    - A behaviour-preserving move stays behaviour-preserving. A test that must
