@@ -40,6 +40,11 @@ SUBJECTS: dict[str, dict[str, list[tuple[str, str]]]] = {
         f"{HUB}/Minau": [("|+ EXP Requirements", "{{#invoke:Caverns|villagerExp|villager=Minau|from=2|to=43}}")],
         f"{HUB}/Bolaia": [("|+ EXP Requirements", "{{#invoke:Caverns|villagerExp|villager=Bolaia|from=2|to=181}}")],
     },
+    "layers": {
+        f"{HUB}/Shallow Caverns": [("|+ Efficiency and Ore needed per layer", "{{#invoke:Caverns|layers|cavern=0|to=40|resource=Ore|caption=Efficiency and Ore needed per layer}}")],
+        f"{HUB}/Glowshroom Tunnels": [("|+ Efficiency and Flies needed per layer", "{{#invoke:Caverns|layers|cavern=1|to=40|resource=Fly|caption=Efficiency and Flies needed per layer}}")],
+        f"{HUB}/Underground Overgrowth": [("|+ Efficiency and Wood needed per layer", "{{#invoke:Caverns|layers|cavern=2|to=40|resource=Wood|caption=Efficiency and Wood needed per layer}}")],
+    },
 }
 SUMMARY = "Table drawn from the game's own data by IdleonWikiBot ({module}); text around it unchanged"
 

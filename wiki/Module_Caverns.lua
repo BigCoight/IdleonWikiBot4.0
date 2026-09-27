@@ -7,6 +7,10 @@
 -- p.villagerExp  one villager's EXP table: villager=<name>, from=<first level>,
 --               to=<last level>. The EXP each level takes to finish, laid
 --               out in three column pairs as the villager pages have them.
+-- p.layers       one layered cavern's table: cavern=<0 Motherlode, 1 Undying
+--               Hive, 2 Evertree, 3 fishing>, to=<last layer>, resource=<the
+--               column's word>, caption=. The efficiency the screen shows and
+--               the resource each layer takes, in two column pairs.
 
 local data = mw.loadJsonData('Module:Caverns/data.json')
 local Numbers = require('Module:NumberFormater')
@@ -68,6 +72,45 @@ function p.villagerExp(frame)
             local level = first + column * per + row
             if level <= last then
                 cells[#cells + 1] = tostring(level) .. '||' .. amount(exp[level])
+            end
+        end
+        out[#out + 1] = '|-'
+        out[#out + 1] = '|' .. table.concat(cells, '||')
+    end
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
+end
+
+function p.layers(frame)
+    local wanted = tonumber(frame.args.cavern)
+    local last = tonumber(frame.args.to)
+    local resource = frame.args.resource or ''
+    local cavern
+    for _, one in ipairs(data.layers) do
+        if one.cavern == wanted then cavern = one end
+    end
+    if cavern == nil or last == nil or resource == '' then
+        return '<span class="error">Caverns layers needs cavern=, to= and resource=</span>'
+    end
+    local rows = {}
+    for _, row in ipairs(cavern.layers) do
+        if row.layer <= last then rows[row.layer] = row end
+    end
+    local pairs_ = 2
+    local per = math.ceil(last / pairs_)
+    local heads = {}
+    for _ = 1, pairs_ do heads[#heads + 1] = 'Layer!!Eff!!' .. resource end
+    local out = { '{| class="wikitable"' }
+    local caption = frame.args.caption
+    if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
+    out[#out + 1] = '!' .. table.concat(heads, '!!')
+    for at = 1, per do
+        local cells = {}
+        for column = 0, pairs_ - 1 do
+            local row = rows[at + column * per]
+            if row then
+                cells[#cells + 1] = tostring(row.layer) .. '||' .. amount(row.efficiency) ..
+                    '||' .. amount(row.required)
             end
         end
         out[#out + 1] = '|-'

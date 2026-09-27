@@ -70,3 +70,42 @@ def test_the_rule_is_the_one_ported(real_decipherer: Decipherer) -> None:
         "else:\n"
         "    return 10 * pow(10, 20)"
     )
+
+
+def _layer(cavern: int, layer: int) -> dict[str, int]:
+    page = caverns_data(None, "1.22")  # type: ignore[arg-type]
+    rows = json.loads(page.text)["layers"][cavern]["layers"]
+    found: dict[str, int] = rows[layer - 1]
+    return found
+
+
+def test_a_layer_shows_a_quarter_of_the_efficiency_rule() -> None:
+    # The Motherlode, Hive and Evertree tables all read 9,000 and 440 at layer
+    # 1: 0.25 * 20000 * 1.8 and 200 * 2.2. The screen draws `.25 *` the rule.
+    for cavern in (0, 1, 2):
+        assert _layer(cavern, 1) == {"layer": 1, "efficiency": 9000, "required": 440}
+    assert _layer(0, 21)["efficiency"] == 1147341259
+    assert _layer(0, 21)["required"] == 3103889794
+
+
+def test_the_fourth_cavern_takes_a_hundred_times_as_much() -> None:
+    assert _layer(3, 1) == {"layer": 1, "efficiency": 900000, "required": 44000}
+
+
+class TestTheLayerRules:
+    """The two rules `layers` ports, as the game writes them."""
+
+    pytestmark = pytest.mark.slow
+
+    def test_efficiency(self, real_decipherer: Decipherer) -> None:
+        assert real_decipherer.decipher("Holes", "MotherlodeEffBase").formula == (
+            "return 20000 * (1 + 99 * floor(t / 3)) * pow(1.8, 1 + "
+            "save.Holes[11][round(1 + 2 * t)])"
+        )
+
+    def test_resource(self, real_decipherer: Decipherer) -> None:
+        rule = real_decipherer.decipher("Holes", "TotalOreREQ").formula
+        assert rule.startswith(
+            "return (1 + 99 * floor(t / 3)) * (200 * pow(2.2, 1 + "
+            "save.Holes[11][round(1 + 2 * t)]) / (1 + ("
+        )
