@@ -1,0 +1,78 @@
+# Sailing's ship tables, The Caverns split, and the blank store rows
+
+Read for task W2. Numbers are global across this directory. Measured on the
+live wiki and build 1.22, 2026-09-27.
+
+---
+
+## Sailing
+
+**266. The ship upgrade tables are computed from the game's formulas, not
+carried from the article.**
+- Source: `_customBlock_Sailing`'s `BoatUpgCostType`, `BoatUpgCostQty`,
+  `BoatValue` and `BoatSpeed` branches, ported to Python beside
+  `models/formula.py` and guarded by the game's own expression text.
+- Cost at level `L` by cost type `k`: `k = 0` → `(5+4L)·(1.17−0.12L/(L+200))^L`;
+  odd `k` → `(5+2L)·(1.15−0.1L/(L+200))^L`; other → `(2+L)·(1.12−0.07L/(L+200))^L`;
+  floored below `1e6`, unfloored above. Every discount that reads a save is left
+  out (event shop 55 is `1/(1+0.43·owned)`).
+- Resulting value at level `L`: loot `5+(2+⌊L/8⌋²)·L`, speed
+  `10+(5+⌊L/7⌋²)·L`, before every bonus that reads a save.
+- The wiki rounds where the game floors: 796 of 3,020 loot cells and 888 of
+  3,020 speed cells differ by one. All 302 resulting values agree.
+- Chosen over keeping the article's numbers in one `#invoke`: the table then
+  follows the game.
+
+**267. Ship upgrade costs are drawn through `Module:NumberFormater`**, as the
+game draws them (`NotateNumber(…, "Big")`), the full figure on hover. The
+maintainer's choice over writing the price in full. One module call per table
+counts each tooltip once, about 110 bytes; the two tables measured 1,175,433
+and 1,104,394 bytes of include size as 302 template rows.
+
+## Changelog 0.1.20
+
+**268. `Changelog/0.1.20/Items` is out of scope.** The maintainer's choice. It
+stays over the include limit and in the category. It is the only one of the 116
+pages using `patchnote/item` over the limit; the next is
+`Changelog/1.52/Recipes` at 1,760,156.
+
+## The Caverns
+
+**269. Nine subpages with short titles, and a hub that keeps every heading.**
+- `The Caverns/Polonai`, `/Kaipu`, `/Cosmo`, `/Minau`, `/Bolaia`,
+  `/Shallow Caverns`, `/Glowshroom Tunnels`, `/Underground Overgrowth`,
+  `/Sentinel Passages`.
+- The hub keeps the introduction, `=Camp=`, `=The Caverns=`, each level-2
+  heading with its opening text and a link to the subpage, and
+  `=Hole Bonuses=`. A level-2 anchor keeps resolving on the hub.
+- Each section is carried word for word.
+
+**270. Links to a moved anchor are retargeted to the subpage.** One-off edits to
+the linking pages, the redirects and the page's own self-links. Links broken
+before the split (`#Bolaia the Cavern Scholar` and others) are listed, not
+repaired. Resolving links are counted before and after.
+
+**271. `{{PAGENAME}}` in moved text becomes `{{BASEPAGENAME}}`**, which renders
+`The Caverns` on a subpage (main namespace has subpages). `Template:InfoCavern`'s
+`[[Category:{{PAGENAME}}]]` becomes `{{BASEPAGENAME}}` for the same reason; its
+only other user is `User:Yairzzz/sandbox`.
+
+**272. Every Caverns table whose data the game holds becomes generated.** The
+maintainer's choice over splitting only. About 48 tables; seven subjects are
+already extracted (`HolesBuildings`, `CosmoUpgrades`, bell bonuses and actions,
+harp notes, `LampWishes`, `HoleFountUPG`). Each subject's shape is asked when
+reached.
+
+## Store modules
+
+**273. Every bot module that names a store template in braces is fixed, twelve
+in all.**
+- Nine hold a blank row today, one row in each of ten tables: `Arcade`,
+  `Autolink`, `Companion`, `Item`, `ItemSource`, `Spelunking` (two tables),
+  `Talent`, `TalentTab`, `Tome`.
+- `Module:Autolink` names no store now; its row is from an earlier revision and
+  a null edit clears it.
+- `Gemshop`, `ItemRecipe` and `ItemUses` name a store and hold no blank row yet;
+  their next save would store one.
+- The fix writes the store name without braces, built on the live text, then
+  null-edits each module.
