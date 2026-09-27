@@ -11,6 +11,7 @@ differently is printed; the maintainer decides whether the game or the article
 was right before anything is written.
 
     python scratch/caverns_tables.py <subject>          dry run
+    python scratch/caverns_tables.py <subject> --sandbox --go   write the drafts under the sandbox
     python scratch/caverns_tables.py <subject> --go     write the pages
 """
 
@@ -28,6 +29,7 @@ from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 HUB = "The Caverns"
+SANDBOX = "User:BigCoight/sandbox/"
 
 #: Subject -> page -> [(caption line, module call)].
 SUBJECTS: dict[str, dict[str, list[tuple[str, str]]]] = {
@@ -131,6 +133,11 @@ def main() -> None:
         print("nothing written. Pass --go to write.")
         return
     w.log_in(*upload.credentials(None, None))
+    if "--sandbox" in sys.argv:
+        for title, (_base, _live, new) in plans.items():
+            w.edit(SANDBOX + title, new, "Draft: " + title + " with its tables from the game's data")
+            print(f"  wrote {SANDBOX + title}")
+        return
     for title, (base, _live, new) in plans.items():
         if revision(title)["revid"] != base["revid"]:
             print(f"  skipped {title}: moved since read")
