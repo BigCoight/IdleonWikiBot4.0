@@ -11,7 +11,7 @@
 
 **Why this model.** It first reviews 41 repositories nobody has read, where the failure is a column named by its position. Then reading values out of code is new to this project, and the costly mistake is a plausible value from the wrong place: `_GenINFO` is a scratch list reused across actors, so an index that looks right can belong to another writer. The pass's shape is also a design question that has to be put to the maintainer well.
 
-**Why this effort.** `high`: the judgement recurs per family — which function writes the values, and what proves it — rather than sitting in the first turn. **Size L**: a new extraction pass and five families, the largest 655 rows across 44 tables.
+**Why this effort.** `high`: the judgement recurs through the whole task — whether each of Task 5's columns is proved, and which function writes each code-literal family — rather than sitting in the first turn. **Size L, at the top of it**: a review of 41 repositories, 14 new Caverns repositories and the fields the wiki reads raw, then a new extraction pass and six families, the largest 655 rows across 44 tables. If the review turns up more than fixes, the maintainer may split the literal pass into its own task.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim — the Standardised Sub-Agent Prompt
@@ -20,11 +20,13 @@ Template from `MASTER_STATE.md` with its fields filled and no step removed.
 ---
 
 ```
-You are a worker agent on IdleonWikiBot 4.0 at
-C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+You are a worker agent on IdleonWikiBot 4.0. Your working tree is
+C:\Users\AJZul\Desktop\IdleonWork\wt-06 -- cd there before reading anything.
+The main checkout, C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0, holds the
+archive and generated data you verify against; its copy of this brief is older.
 
 TASK: 6 — Review Task 5's repositories, build the Caverns repositories, and read the code-literal tables the wiki needs
-BRIEF: .claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md
+BRIEF: C:\Users\AJZul\Desktop\IdleonWork\wt-06\.claude\tasks\06-read-the-code-literal-tables-the-wiki-needs.md
 
 1. READ your brief and the files it names. That list is complete.
    - Measure before believing anything, including the brief's own numbers.
