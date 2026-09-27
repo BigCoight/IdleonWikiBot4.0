@@ -9,8 +9,8 @@ width the reader has, as the game's own Slab does.
 
 === Usage ===
 <pre>{{#cargo_query:tables=ItemData
-|fields=Name,CONCAT(SlabOrder+1)=Position
-|where=SlabOrder >= 0
+|fields=Name,SlabOrder=Position
+|where=SlabOrder >= 1
 |order by=SlabOrder
 |format=template
 |template=SlabGrid/Cell
@@ -19,11 +19,9 @@ width the reader has, as the game's own Slab does.
 }}</pre>
 
 === Position is the slab's own numbering, counted from 1 ===
-Drawn small in the cell's top corner. <code>SlabOrder</code> counts from '''0'''
-and a reader counts from 1, so the query adds one:
-<code>CONCAT(SlabOrder+1)=Position</code>. The <code>CONCAT</code> is required:
-Cargo refuses <code>SlabOrder+1</code> and <code>(SlabOrder+1)</code> as field
-names, and accepts the expression wrapped in a function.
+Drawn small in the cell's top corner. <code>SlabOrder</code> is the Slab's own
+number, counted from 1, so the query passes it through as
+<code>SlabOrder=Position</code>.
 
 A cell called without <code>Position</code> draws no number.
 

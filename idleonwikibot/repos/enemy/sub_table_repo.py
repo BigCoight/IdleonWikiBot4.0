@@ -41,8 +41,14 @@ class SubTableRepo(Repository[SubTable]):
             for drop in table.drops:
                 if drop.kind is DropKind.SubTable:
                     self._record(
-                        drop.item, monster, float(drop.chance), float(drop.quantity)
+                        drop.item,
+                        monster,
+                        float(drop.chance),
+                        float(drop.quantity),
+                        through=drop.item,
                     )
+                    # The row's third column is how many times the table is
+                    # rolled. `_record` takes it as such.
         self._propagate()
 
     def _propagate(self) -> None:
@@ -58,6 +64,16 @@ class SubTableRepo(Repository[SubTable]):
             for drop in table.drops:
                 if drop.kind is not DropKind.SubTable:
                     continue
+                if name.startswith(MEGA_PREFIX):
+                    # A mega-rare table feeding another table is a third level,
+                    # and this pass is one deep: whether it were carried through
+                    # would depend on which table the section listed first.
+                    # Measured: no such link exists in 1.19 or 1.21.
+                    self.version.problem(
+                        f"{name} is a mega-rare table and drops {drop.item!r}; "
+                        f"a chain this long is not carried through"
+                    )
+                    continue
                 if not drop.item.startswith(MEGA_PREFIX):
                     # Measured: all 38 table-to-table links in 1.19 point at a
                     # mega-rare table. A rare table feeding another rare one is
@@ -71,18 +87,24 @@ class SubTableRepo(Repository[SubTable]):
                     )
                     continue
                 for reached in list(source.sources):
+                    # Rolls multiply down the chain as chances do: a monster
+                    # rolling the rare table twice, each roll reaching the
+                    # mega-rare table once, rolls the mega-rare table twice.
                     self._record(
                         drop.item,
                         reached.name,
                         float(drop.chance) * reached.chance,
-                        float(drop.quantity) * reached.quantity,
+                        float(drop.quantity) * reached.rolls,
+                        through=str(reached.through) or name,
                     )
 
-    def _record(self, table: str, source: str, chance: float, quantity: float) -> None:
+    def _record(
+        self, table: str, source: str, chance: float, rolls: float, through: str
+    ) -> None:
         entry = self.get(table)
         if entry is None:
             entry = SubTable(name=table, sources=[])
             self.add(table, entry)
         entry.sources.append(
-            SubTableSource(name=source, chance=chance, quantity=quantity)
+            SubTableSource(name=source, chance=chance, rolls=rolls, through=through)
         )

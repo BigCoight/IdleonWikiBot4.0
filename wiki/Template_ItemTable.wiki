@@ -19,11 +19,17 @@ that feed them, which differ from each other only in the columns they name.
 |-
 | <code>caption</code> || What to call the two tables. Each gets ''obtainable'' or ''not obtainable'' after it.
 |-
-| <code>columns</code> || The columns to draw, comma separated, where the data should not decide. Name, Image and Source are always drawn.
+| <code>columns</code> || The columns to draw, comma separated, where the data should not decide. Only these are drawn. Name, Image and Source always are.
+|-
+| <code>sort</code> || Which column to order the list by, <code>Name</code> if not given. Add <code>desc</code> to reverse it, and separate several by commas: <code>sort=type, level desc</code>.
 |-
 | <code>groups</code> || Which tables to draw, comma separated. All of them if not given. Ask for one and it keeps the caption you gave it, for a page that puts each under its own heading.
 |-
-| <code>merge</code> || Anything non-empty draws the groups asked for as '''one''' table instead of several. The columns are then chosen across all of them together, so the rows line up.
+| <code>hidecolumn</code> || Columns to leave out, comma separated. A column named here is dropped however full it is, Name, Image and Source included. Name it by its own name or by the heading it draws: <code>hidecolumn=weaponpower</code> and <code>hidecolumn=WP</code> are the same.
+|-
+| <code>collapsed</code> || Anything non-empty starts the table folded away, for a page carrying several. Left out, the table is open.
+|-
+| <code>merge</code> || Anything non-empty draws the groups asked for as '''one''' table instead of several. It sorts as one list, so an event item sits among the plain ones rather than after them, and the columns are chosen across all the groups together, so the rows line up.
 |}
 
 === The tables ===
@@ -64,7 +70,29 @@ list. They are never listed.
 <code>skill</code>, <code>skillpower</code>, <code>charge</code>,
 <code>misc</code>, <code>misc2</code>, <code>upgrade</code>,
 <code>rarity</code>, <code>tier</code>, <code>family</code>,
-<code>description</code>, <code>sellprice</code>, <code>source</code>.
+<code>description</code>, <code>sellprice</code>, <code>source</code>,
+<code>chance</code>, <code>quantity</code>, <code>slab</code>.
+
+<code>slab</code> is the item's place in the [[Slab]], and is the one column the
+data never adds by itself &mdash; almost every item has one, and it would end up
+on every list. Name it in <code>columns</code> to draw it.
+
+=== Sorting ===
+The tables are sortable, so a reader can order them by any column that is drawn.
+<code>sort</code> is for the order the list ''arrives'' in, and can use a column
+the list does not draw:
+
+<pre>{{ItemTable|type=Helmet|caption=Helmets|sort=slab}}</pre>
+
+It takes the column names above, and three more that are not columns:
+<code>name</code>, <code>internal</code> (the game's own name for the item) and
+<code>order</code> (the order the game lists them in).
+
+Showing the slab number as well as sorting by it:
+<pre>{{ItemTable|type=Helmet|caption=Helmets|sort=slab|columns=slab,level,defence}}</pre>
+
+Highest level first, ties by name:
+<pre>{{ItemTable|type=Helmet|caption=Helmets|sort=level desc}}</pre>
 
 === Group names ===
 <code>main</code> (also <code>plain</code>, <code>normal</code>,
@@ -90,6 +118,9 @@ One call per heading, each table named by the heading above it:
 {{ItemTable|type=Bow, Wand|caption=Ranged weapons}}
 {{ItemTable|type=Boost Food|caption=Boost Food}}</pre>
 
+Folded away, without the columns a reader of this page does not need:
+<pre>{{ItemTable|type=Helmet|caption=Helmets|collapsed=yes|hidecolumn=rarity,sellprice}}</pre>
+
 Everything obtainable in one table, event items included:
 <pre>{{ItemTable|type=Premium Helmet|caption=Premium Helmets|groups=main,event|merge=yes}}</pre>
-</noinclude><includeonly>{{#invoke:ItemTable|render|type={{{type|}}}|where={{{where|}}}|caption={{{caption|}}}|columns={{{columns|}}}|groups={{{groups|}}}|merge={{{merge|}}}}}</includeonly>
+</noinclude><includeonly>{{#invoke:ItemTable|render|type={{{type|}}}|where={{{where|}}}|caption={{{caption|}}}|columns={{{columns|}}}|groups={{{groups|}}}|merge={{{merge|}}}|sort={{{sort|}}}|hidecolumn={{{hidecolumn|}}}|collapsed={{{collapsed|}}}}}</includeonly>

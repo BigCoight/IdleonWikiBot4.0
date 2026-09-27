@@ -51,6 +51,14 @@ class Source(Model):
     quantity: Numeric | None = None
     chance: Numeric | None = None
 
+    #: The shared drop table this source reached the item through, where it
+    #: reached it through one. Tells apart the rows of a monster that reaches
+    #: one item through several tables.
+    table: str = ""
+    #: How many times that table is rolled. Neither a chance nor a quantity; the
+    #: chance already accounts for it.
+    rolls: Numeric | None = None
+
     #: The repository this was read out of. **Every source names one**, so a
     #: wrong source is traced back to the route that produced it rather than
     #: argued about, and a route that starts producing nonsense can be found by

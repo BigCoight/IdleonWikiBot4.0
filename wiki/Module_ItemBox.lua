@@ -2,6 +2,7 @@ local p = {}
 
 local Lookup = require('Module:ItemLookup')
 local Sources = require('Module:ItemSources')
+local Cards = require('Module:CardTable')
 
 -- Draws an item's infobox from the bot's Cargo tables. Called by
 -- {{ItemInfobox}}.
@@ -39,6 +40,17 @@ local function unmarked(text)
     return (text:gsub('[{}@]', ''))
 end
 
+--- The game's text with its line breaks drawn.
+--
+-- `@` is how the game writes a new line, and it pads a box with runs of them
+-- -- `better the boost! @ @ @ @ @ @ @ @ @ You can view` is one line break in
+-- the game. A run, spaces and all, is one break here.
+local function lines(text)
+    if text == nil then return '' end
+    local said = mw.ustring.gsub(text, '%s*@[%s@]*', '<br>')
+    return (mw.ustring.gsub(said, '^<br>', ''))
+end
+
 local function blank(value)
     return value == nil or value == '' or value == '0'
 end
@@ -72,7 +84,9 @@ end
 local function picture(name, kind)
     local shots = GALLERY[kind]
     if shots == nil then
-        return '[[File:' .. name .. '.png|link=]]'
+        -- A file name, which PortableInfobox's <image> draws as the box's
+        -- image and links to the file.
+        return 'File:' .. name .. '.png'
     end
     local out = { '<gallery>' }
     for _, shot in ipairs(shots) do
@@ -128,6 +142,9 @@ local function filled(effect, bonus)
     return (said:gsub('}', string.format('%.10g', 1 + number / 100)))
 end
 
+-- `Module:SetTable` draws the same sentence for a whole set.
+p.filled = filled
+
 --- The Type row: a link to the type's page where it has one, the game's own
 --- word where it does not.
 --
@@ -175,38 +192,21 @@ end
 local TIER_HEADER = '{{Tooltip|Number of cards since unlocking previous tier ' ..
     'required to unlock indicated tier.|Tier Requirements<sup>*</sup>|nocolor=true}}'
 
--- Cards the game prices on its own curve rather than the usual one.
-local ODD_CARD = { ['Chaotic Chizoar Card'] = 1.5 }
-
---- What reaching each star costs, in cards found since the star before it.
+--- What reaching each star costs, down the side of the box.
 --
--- The game's own curve: a tier's total is
--- `ceil(requirement * (i + 1 + floor(i/3) + 16*floor(i/4) + 100*floor(i/5))^2)`,
--- and what a reader wants is the step from the tier before, so each total has
--- the one under it taken off. Chaotic Chizoar is priced `1.5 * (i + 1 +
--- floor(i/3))^2` instead.
+-- The curve is `Module:CardTable`'s, which draws the same numbers across a
+-- card list.
 --
 -- Not `stars`, which multiplies: this curve is not a multiple of anything, and
 -- drawing it as one said a 7-star Floofie cost 21 cards rather than 43,935.
 local function tier_costs(requirement, name, most)
-    local number = tonumber(requirement)
-    if number == nil or number == 0 then return '' end
-    local odd = ODD_CARD[name]
-
-    local function total(at)
-        if odd then
-            return math.ceil(odd * (at + 1 + math.floor(at / 3)) ^ 2)
-        end
-        return math.ceil(number * (at + 1 + math.floor(at / 3) +
-            16 * math.floor(at / 4) + 100 * math.floor(at / 5)) ^ 2)
-    end
-
+    local costs = Cards.costs(requirement, name, most)
+    if #costs == 0 then return '' end
     local out = { '<group layout="horizontal">' }
-    for at = 0, most - 1 do
-        local cost = total(at) - (at > 0 and total(at - 1) or 0)
-        out[#out + 1] = '<data><label>[[File:Star' .. (at + 1) ..
-            '.png|class=CardStar|link=]]</label><default>' ..
-            string.format('%d', cost) .. '</default></data>'
+    for at, cost in ipairs(costs) do
+        out[#out + 1] = '<data><label>[[File:Star' .. at ..
+            '.png|class=CardStar|link=]]</label><default>{{Numdisplay|' ..
+            string.format('%d', cost) .. '}}</default></data>'
     end
     out[#out + 1] = '</group>'
     return table.concat(out)
@@ -234,10 +234,9 @@ function p.render(frame)
         { where = 'Item="' .. internal .. '"', limit = '1' })
 
     local out = {}
-    -- Slab order 0 is a place in the Slab like any other, so it is compared
-    -- against the empty string rather than tested for truth.
+    -- `SlabOrder` is the Slab's own number, counted from 1.
     local slab = ''
-    if not blank(one.SlabOrder) or one.SlabOrder == '0' then
+    if not blank(one.SlabOrder) then
         slab = '<div class="SlabNum">[[File:The Slab Icon.png|28px|link=The Slab]]' ..
             '[[The Slab|<span>' .. one.SlabOrder .. '</span>]]</div> '
     end
@@ -245,7 +244,7 @@ function p.render(frame)
     out[#out + 1] = '<panel><section><image><default>' ..
         picture(name, kind) .. '</default>' ..
         (blank(one.Description) and ''
-            or ('<caption><default>' .. one.Description .. '</default></caption>')) ..
+            or ('<caption><default>' .. lines(one.Description) .. '</default></caption>')) ..
         '</image></section></panel>'
 
     if kind == 'Trophy' then
@@ -387,6 +386,16 @@ function p.render(frame)
     group(out, card and 'Other Details' or 'Other', rows_of(last))
     for _, one_part in ipairs(depicted) do out[#out + 1] = one_part end
 
+    -- WikiSEO sets the page's image and summary; PageImages uses that image as
+    -- the search thumbnail. An item icon is below the size PageImages picks on
+    -- its own, so the image is named here.
+    local summary = 'Type: ' .. kind
+    if not blank(one.Description) then
+        summary = summary .. ' ' .. mw.ustring.gsub(lines(one.Description), '<br>', ' ')
+    end
+    -- The empty first argument is `{{#seo: |image=...}}`'s: the function
+    -- refuses a call with no unnamed argument at all.
+    frame:callParserFunction('#seo', { '', image = name .. '.png', description = summary })
     return frame:preprocess('<infobox>' .. table.concat(out) .. '</infobox>')
 end
 

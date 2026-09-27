@@ -18,14 +18,29 @@ in the tables it draws, beside the sources the bot reads from the game.
 |-
 | <code>SpecialText</code> || no || A few words telling this source from another on the same page &mdash; ''World 3'', ''Any Difficulty''.
 |-
-| <code>Chance</code> || no || How often it drops, 0 to 1. <code>0.05</code> is drawn as ''1 in 20''. Left out where nobody has measured it, which shows a dash rather than a rate.
+| <code>Chance</code> || no || How often it drops, 0 to 1. <code>0.05</code> is drawn as ''1 in 20''. Replaces the rate on a source the bot already read. Left out where nobody has measured it, which shows a dash rather than a rate. Zero is not a rate and draws a dash.
 |-
-| <code>Quantity</code> || no || How many at a time.
+| <code>Quantity</code> || no || How many at a time. Replaces the count on a source the bot already read.
 |-
 | <code>Category</code> || no || What kind of source it is, e.g. ''Skilling''. Shown in the Type column. Two values also decide which table a list puts the item in: <code>Limited</code> for a source that is not always available, and <code>Dungeon</code> for one inside a dungeon.
 |-
 | <code>EventRules</code> || no || Anything non-empty marks a source that only drops during an event.
 |}
+
+=== It can correct a source the bot already read ===
+A call whose <code>Source</code> names something [[Template:ItemSourceStore|ItemSourceData]]
+already holds does not add a second row: it replaces that one's label, and its
+<code>Chance</code> and <code>Quantity</code> where they are given. The table
+keeps one row per source.
+
+A drop whose rate the game's tables do not carry stores a chance of zero and is
+not drawn. A written <code>Chance</code> gives it a rate, and it is drawn:
+<pre>{{ItemWrittenSourceStore|Item=Poopy Card|Source=Poop|Link=Poop|Chance=0.00025}}</pre>
+
+The <code>Source</code> is matched on its words, not letter for letter, so
+<code>Mining-Copper Vein</code> meets <code>Mining Copper</code>. Two labels
+sharing one short word are not a match. A call matching nothing draws its own
+row at the end of the table, as an editor's note.
 
 === Source and Link are required, and not taken from the page ===
 [[Template:Sources/datarow]] defaults both to <code><nowiki>{{PAGENAME}}</nowiki></code>,

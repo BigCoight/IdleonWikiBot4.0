@@ -3,17 +3,20 @@ One row of [[Template:NPCQuestTable]], called by its Cargo query.
 Presentation only; safe to edit.
 
 Draws what [[Template:quest/row]] drew, from stored data rather than from typed
-parameters. The daily and account-wide icons, the difficulty image, the
+parameters. The account-wide icon, the difficulty image, the
 Reclaimable tooltip and the column order are that template's, unchanged.
 
 === The note ===
 Looked up in '''QuestNotes''' on the NPC and the quest's number, which is what
-[[Template:QuestNote]] writes from the NPC's own page. A quest with no note
-shows an empty cell.
+[[Template:QuestNote]] writes from the NPC's own page. Requirements and rewards are stored as wikitext and drawn through
+[[Module:Wikitext]]: a stored value reaches this row as plain text.
 
-The daily flag comes from the same place. '''The game does not say which quests
-are daily''', so that is the wiki's to record; account-wide and reclaimable are
-the game's and arrive with the row.
+A quest with no note
+shows an empty cell. Account-wide and reclaimable are the game's and arrive
+with the row. A quest the game gives no text shows a dash.
+
+=== Listed ===
+Set by <code>where=</code> on the table: the quest's name is led by a link to its NPC.
 
 === It emits HTML rows ===
 <code><nowiki><tr></nowiki></code> rather than <code>{{!}}-</code>, because
@@ -25,11 +28,11 @@ own line and a row separator only counts at the start of one.
 * <code>AND <Field> LIKE '_%'</code> — a row that exists with an empty field is not the same as no row.
 * Joins on <code>Npc</code> and <code>QuestNumber</code>, both of which the bot writes.
 </noinclude><includeonly><tr>
-<td id="{{{Name|}}}">{{#if:{{#cargo_query:tables=QuestNotes|fields=Daily|where=Npc='{{{Npc|}}}' AND QuestNumber={{{QuestNumber|0}}} AND Daily LIKE '_%'|limit=1|format=list|more results text=|default=}}{{#ifeq:{{{AccountWide|}}}|Yes|x}}|{{#if:{{#cargo_query:tables=QuestNotes|fields=Daily|where=Npc='{{{Npc|}}}' AND QuestNumber={{{QuestNumber|0}}} AND Daily LIKE '_%'|limit=1|format=list|more results text=|default=}}|[[File:Daily icon.png|link=]]}}{{#ifeq:{{{AccountWide|}}}|Yes|[[File:Account Wide icon.png|link=]]}}<br/>}}{{{Name|}}}</td>
-<td>{{{Text|}}}</td>
+<td id="{{{Name|}}}">{{#ifeq:{{{AccountWide|}}}|Yes|[[File:Account Wide icon.png|link=]]<br/>}}{{#if:{{{Listed|}}}|[[{{{Listed}}}]] -&#32;}}{{{Name|}}}</td>
+<td>{{#if:{{{Text|}}}|{{{Text}}}|&mdash;}}</td>
 <td>[[File:Difficulty {{{Difficulty|10}}}.png]]</td>
-<td>{{{Requirements|}}}</td>
+<td>{{#invoke:Wikitext|expand|{{{Requirements|}}}}}</td>
 <td>{{{Consumed|}}}</td>
-<td>{{#ifeq:{{{Reclaimable|}}}|Yes|{{Tooltip|If, for some reason, you have lost an item, then find the necessary Quest and click on Reclaim Item.|Reclaimable|nospace=y}}<br>}}{{{Rewards|}}}</td>
+<td>{{#ifeq:{{{Reclaimable|}}}|Yes|{{Tooltip|If, for some reason, you have lost an item, then find the necessary Quest and click on Reclaim Item.|Reclaimable|nospace=y}}<br>}}{{#invoke:Wikitext|expand|{{{Rewards|}}}}}</td>
 <td>{{#cargo_query:tables=QuestNotes|fields=Note|where=Npc='{{{Npc|}}}' AND QuestNumber={{{QuestNumber|0}}} AND Note LIKE '_%'|limit=1|format=list|more results text=|default=}}</td>
 </tr></includeonly>

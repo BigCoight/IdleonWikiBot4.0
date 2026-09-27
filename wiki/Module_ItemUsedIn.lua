@@ -22,6 +22,16 @@ local KIND = {
 -- before a reader sees it.
 local BY_ITEM = { Recipe = true, Refinery = true }
 
+-- Where a vial is written up, and the picture the editors' vial rows use.
+local VIAL_PAGE = 'Alchemy/Vials'
+local VIAL_ICON = 'Vial-level-1'
+
+--- The game's upper-case name as the wiki titles it: `CANTEEN READ` is the
+--- `Canteen Read` section of the vials page.
+local function titled(text)
+    return (mw.ustring.gsub(mw.ustring.lower(text), '%f[%w]%w', mw.ustring.upper))
+end
+
 -- Kinds whose `Reference` is already a page title.
 local BY_NAME = { Building = true }
 
@@ -174,6 +184,13 @@ function p.render(frame)
             label, icon = '[[' .. shown .. ']]', shown
         elseif BY_NAME[row.Kind] and reference ~= '' then
             label = '[[' .. reference .. ']]'
+        elseif row.Kind == 'Vial' and reference ~= '' then
+            -- A vial links its section of the vials page, titled from the
+            -- game's upper-case name, with the editors' vial icon. A vial with
+            -- no section yet lands on the page.
+            shown = titled(reference)
+            label = '[[' .. VIAL_PAGE .. '#' .. shown .. '|' .. shown .. ']]'
+            icon = VIAL_ICON
         elseif row.Kind == 'Quest' then
             local who, what = reference:match('^(.-): (.*)$')
             if who then

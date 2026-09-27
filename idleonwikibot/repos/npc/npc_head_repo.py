@@ -53,9 +53,19 @@ class NpcHeadRepo(Repository[NpcHead]):
                     world=by_world.get(name, ""),
                     location=str(entry.get("location", "")),
                     kind=str(entry.get("type", "")),
-                    **self._joke(name),
+                    **self._joke(name, entry),
                 ),
             )
+
+    def for_npc(self, name: str) -> NpcHead:
+        """The head for an NPC: the one recorded, or only its rolled joke fields.
+
+        An NPC with no world and nothing recorded still has the running joke.
+        """
+        found = self.get(name)
+        if found is not None:
+            return found
+        return NpcHead(**self._joke(name, {}))
 
     def _worlds(self) -> dict[str, str]:
         """NPC name to world, from the seven lists the game groups them into."""
@@ -80,32 +90,30 @@ class NpcHeadRepo(Repository[NpcHead]):
                 found.setdefault(str(member).replace("_", " "), names[index])
         return found
 
-    def _joke(self, name: str) -> dict[str, Any]:
-        """The three joke fields, rolled from the NPC's own name.
+    def _joke(self, name: str, entry: dict[str, Any]) -> dict[str, Any]:
+        """The three joke fields: the wiki's recorded values, rolled where missing.
 
         **Nothing in the game says any of this.** There is no star sign, no
-        maiden name and no birth weight in the bundle, and no code that makes
-        one: it is the wiki's running joke, assigned at random. So there is
-        nothing to be faithful to, and the only property worth having is that
-        the answer never moves.
+        maiden name and no birth weight in the bundle. The values are the
+        wiki's running joke, and `overrides/tables/npc_heads.toml` records the
+        ones its pages carry.
 
-        Seeding on the name gives that. `random.Random` hashes a string seed
-        with SHA-512 rather than `hash()`, so the same NPC gets the same answer
-        on every run, every machine and every Python.
-
-        **These were held in a table until they were rolled here**, lifted from
-        3.0's published export because that export was the only record of an
-        unseeded roll nobody could reproduce. Keeping them meant carrying that
-        table's own damage -- 3.0 read the values through
-        ``str.strip("$$NEWLINE$$")``, which strips a *set* of characters, so 41
-        values beginning `$ N E W L I` had lost their first letter and had to be
-        repaired by hand. Rolling every NPC ends both the table and the repairs.
+        An NPC the table has no value for gets one rolled from its own name.
+        `random.Random` hashes a string seed with SHA-512 rather than `hash()`,
+        so the same NPC gets the same answer on every run, every machine and
+        every Python. Each field is rolled only where it is missing, and the
+        rolls are drawn in the same order whatever is recorded, so recording
+        one value never changes another.
         """
         table = load("npc_heads")
         roll = random.Random(name)
         low, high = int(table["birth_weight_min"]), int(table["birth_weight_max"])
-        return {
+        rolled = {
             "birth_weight": roll.randint(low, high) / 100,
             "star_sign": roll.choice(table["star_signs"]),
             "mothers_maiden_name": roll.choice(table["maiden_names"]),
+        }
+        return {
+            field: entry[field] if entry.get(field) not in (None, "") else value
+            for field, value in rolled.items()
         }

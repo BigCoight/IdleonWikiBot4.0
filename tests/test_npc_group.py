@@ -220,29 +220,29 @@ class TestNpcHeads:
         for name in list(names)[:20]:
             assert first.require(name).star_sign == second.require(name).star_sign
 
-    def test_every_joke_field_is_rolled_and_none_is_carried(
+    def test_a_recorded_joke_field_is_carried_and_a_missing_one_rolled(
         self, build: BuildVersion
     ) -> None:
-        # Nothing in the game holds a star sign, a maiden name or a birth
-        # weight, and no code makes one -- they are assigned at random. So
-        # there is no value to be faithful to, and the table carries none:
-        # every NPC's three are rolled from its name.
+        # The joke fields are the wiki's: the table records the values its
+        # pages carry, and an NPC with none recorded has them rolled.
         version = build(RANDOlist=[])
         heads = NpcHeadRepo.load(version)
-        assert heads.as_list
+        entries = {one["name"]: one for one in load("npc_heads").get("npc", [])}
+        bellows = heads.require("Bellows")
+        assert (bellows.star_sign, bellows.mothers_maiden_name) == ("Leo", "Lawless")
+        assert bellows.birth_weight == entries["Bellows"]["birth_weight"]
         for head in heads.as_list:
             assert head.star_sign
             assert head.mothers_maiden_name
             assert head.birth_weight
 
-        entries = load("npc_heads").get("npc", [])
-        assert entries, "the table should still name locations and types"
-        carried = [
-            one["name"]
-            for one in entries
-            if {"birth_weight", "star_sign", "mothers_maiden_name"} & set(one)
-        ]
-        assert not carried, f"the table still carries joke fields for {carried}"
+    def test_an_npc_nothing_records_still_has_the_joke(
+        self, build: BuildVersion
+    ) -> None:
+        heads = NpcHeadRepo.load(build(RANDOlist=[]))
+        stranger = heads.for_npc("Nobody Recorded This One")
+        assert stranger.star_sign and stranger.mothers_maiden_name and stranger.birth_weight
+        assert stranger == heads.for_npc("Nobody Recorded This One")
 
 
 def test_the_quest_order_names_the_same_quests_the_dialogue_does(

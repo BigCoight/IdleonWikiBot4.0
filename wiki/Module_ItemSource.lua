@@ -24,7 +24,7 @@ end
 -- arm.
 local FIELDS = {
     'item', 'ordering', 'kind', 'reference', 'name', 'page',
-    'quantity', 'chance', 'namedBy', 'origin', 'runtime',
+    'quantity', 'chance', 'table', 'rolls', 'namedBy', 'origin', 'runtime',
 }
 
 -- One slice of the rows, as {{ItemSourceStore}} calls.

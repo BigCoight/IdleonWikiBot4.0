@@ -20,12 +20,21 @@ have to survive being a Cargo strip marker inside a
 <code><nowiki>[[...]]</nowiki></code>, which is the one place strip markers
 reliably fail. Worth doing properly rather than half-doing; until then a wrong
 value is fixed in the bot.
+
+=== Search image and category ===
+The picture is the NPC's <code>''Name''.gif</code>, or
+<code>''Name'' (NPC).gif</code> where only that exists: the wiki's name for an
+NPC's file when the name is taken, as the item takes Dog Bone's.
+
+Sets the page's search thumbnail and summary through WikiSEO: that
+<code>.gif</code>, its location and its number of quests. Adds an article to
+[[:Category:NPC]]; a page in any other namespace, such as a sandbox, is left out.
 </noinclude><includeonly><infobox theme="npcinfo">
 	<title>
 		<default>{{{Name|{{PAGENAME}}}}}</default>
 	</title>
 	<image>
-		<default>[[File:{{{Name|{{PAGENAME}}}}}.gif]]</default>
+		<default>[[File:{{#ifexist:File:{{{Name|{{PAGENAME}}}}}.gif|{{{Name|{{PAGENAME}}}}}|{{{Name|{{PAGENAME}}}}} (NPC)}}.gif]]</default>
 	</image>
 	<header>Information</header>
 	<data source="World">
@@ -56,4 +65,7 @@ value is fixed in the bot.
 	<data source="MomsMaidenName">
 		<label>Mother's Maiden Name</label>
 	</data>
-</infobox></includeonly>
+</infobox>{{#seo:
+|image={{#ifexist:File:{{{Name|{{PAGENAME}}}}}.gif|{{{Name|{{PAGENAME}}}}}|{{{Name|{{PAGENAME}}}}} (NPC)}}.gif
+|description=Location: {{{MapLocation|}}}&#10;Number of Quests: {{{QuestCount|0}}}
+}}{{#ifeq:{{NAMESPACE}}||[[Category:NPC]]}}</includeonly>

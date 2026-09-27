@@ -15,6 +15,7 @@ local Sources = require('Module:ItemSources')
 -- `ItemData` column behind it; the ones without a field are built.
 local COLUMNS = {
     { key = 'name',        label = 'Name' },
+    { key = 'slab',        label = 'Slab #',      field = 'SlabOrder', asked_only = true },
     { key = 'image',       label = 'Image' },
     { key = 'type',        label = 'Type',        field = 'Type' },
     { key = 'class',       label = 'Class',       field = 'ItemClass' },
@@ -71,6 +72,10 @@ local CALLED = {
     unobtainable = 'none', missing = 'none',
 }
 
+-- What `sort=` may name, beside the column keys. A sort runs in the query, so
+-- it can order by a column the list does not draw.
+local SORT_ALSO = { name = 'Name', internal = 'InternalName', order = 'Ordering' }
+
 -- The game's own sentinel for a row that is not an item. Three carry it, and
 -- their `Type` falls through to the first one in the list.
 local NOT_AN_ITEM = 'NothingERROR'
@@ -83,14 +88,19 @@ local function blank(value)
 end
 
 --- Which columns have anything to show, in the order `COLUMNS` gives them.
-local function filled(rows, asked)
+--
+-- `hidden` wins over everything: a column named there is left out however full
+-- it is, and even where it is one a list always draws.
+local function filled(rows, asked, hidden)
     local out = {}
     for _, column in ipairs(COLUMNS) do
+      if hidden == nil or not hidden[column.key] then
         local keep = ALWAYS[column.key]
         if asked ~= nil then
-            keep = asked[column.key] or false
-        end
-        if not keep then
+            -- `columns=` says which columns the list draws. The ones it does
+            -- not name stay out, however full they are.
+            keep = keep or asked[column.key] or false
+        elseif not keep and not column.asked_only then
             for _, row in ipairs(rows) do
                 if not blank(row[column.key]) then
                     keep = true
@@ -99,14 +109,38 @@ local function filled(rows, asked)
             end
         end
         if keep then out[#out + 1] = column end
+      end
     end
     return out
 end
 
-local function draw(rows, columns, caption)
+--- The columns `hidecolumn=` names, by key.
+--
+-- Returns the set, or nil and the name it did not know. A column is named by
+-- its key or by the label it draws, so `weaponpower` and `WP` both work.
+local function hiding(said)
+    local known = {}
+    for _, column in ipairs(COLUMNS) do
+        known[column.key] = column.key
+        known[mw.ustring.lower(column.label)] = column.key
+    end
+    local out = {}
+    for one in mw.text.gsplit(said or '', ',') do
+        one = mw.text.trim(one)
+        if one ~= '' then
+            local key = known[mw.ustring.lower(one)]
+            if key == nil then return nil, one end
+            out[key] = true
+        end
+    end
+    return out
+end
+
+local function draw(rows, columns, caption, collapsed)
     if #rows == 0 then return '' end
     local out = {
-        '{| class="wikitable sortable"',
+        '{| class="wikitable sortable' ..
+            (collapsed and ' mw-collapsible mw-collapsed' or '') .. '"',
         '|+ ' .. caption,
     }
     local head = {}
@@ -132,6 +166,39 @@ local function draw(rows, columns, caption)
     return table.concat(out, '\n')
 end
 
+--- What to order the query by, from `sort=`.
+--
+-- Returns the clause, or nil and the name it did not know. A sort is a column
+-- key, optionally followed by `desc`, and several are separated by commas:
+-- `sort=type, level desc`. Name breaks a tie, so a list never comes back in
+-- whatever order the database held it in.
+local function ordering(said)
+    local fields = { name = 'Name' }
+    for _, column in ipairs(COLUMNS) do
+        if column.field then fields[column.key] = column.field end
+    end
+    for key, field in pairs(SORT_ALSO) do fields[key] = field end
+
+    local out = {}
+    for one in mw.text.gsplit(said or '', ',') do
+        one = mw.text.trim(one)
+        if one ~= '' then
+            local down = false
+            local key = mw.ustring.lower(one)
+            local bare, order = mw.ustring.match(key, '^(.-)%s+(%a+)$')
+            if order == 'desc' or order == 'asc' then
+                key, down = bare, order == 'desc'
+            end
+            local field = fields[key]
+            if field == nil then return nil, one end
+            out[#out + 1] = field .. (down and ' DESC' or '')
+        end
+    end
+    if #out == 0 then return 'Name' end
+    out[#out + 1] = 'Name'
+    return table.concat(out, ',')
+end
+
 --- The list.
 --
 -- @param type one or more `ItemData.Type` values, separated by commas
@@ -140,6 +207,9 @@ end
 -- @param caption what to call the tables
 -- @param groups which of them to draw, by name; all of them if not said
 -- @param merge draw the groups asked for as one table rather than several
+-- @param sort which column to order by, `Name` if not said
+-- @param hidecolumn columns to leave out, by name, whatever the data holds
+-- @param collapsed anything non-empty starts the table folded away
 function p.render(frame)
     local kinds = {}
     for one in mw.text.gsplit(frame.args.type or '', ',') do
@@ -158,8 +228,13 @@ function p.render(frame)
     for _, column in ipairs(COLUMNS) do
         if column.field then wanted = wanted .. ',' .. column.field end
     end
+    local by, unknown = ordering(frame.args.sort)
+    if by == nil then
+        return "'''Unknown sort column \"" .. unknown .. "\".'''"
+    end
+
     local got = mw.ext.cargo.query('ItemData', wanted,
-        { where = table.concat(where, ' AND '), orderBy = 'Name', limit = MOST })
+        { where = table.concat(where, ' AND '), orderBy = by, limit = MOST })
     if #got == 0 then
         return "''No item matches.''"
     end
@@ -179,6 +254,12 @@ function p.render(frame)
         asking[#asking + 1] = { internal = one.InternalName, name = one.Name or '' }
     end
     local said, known, seasonal, dungeon, rate = Sources.bulk(asking)
+
+    local hidden, unknown_column = hiding(frame.args.hidecolumn)
+    if hidden == nil then
+        return "'''Unknown column \"" .. unknown_column .. "\".'''"
+    end
+    local collapsed = not blank(frame.args.collapsed)
 
     local asked = nil
     if (frame.args.columns or '') ~= '' then
@@ -202,6 +283,9 @@ function p.render(frame)
 
     local kept = {}
     for _, group in ipairs(GROUPS) do kept[group.mark] = {} end
+    -- The rows again, in the order the query gave them rather than by group.
+    -- `merge` draws from this, so one table sorts as one list.
+    local ordered = {}
     for _, one in ipairs(got) do
         local name = one.Name or ''
         local row = {
@@ -225,27 +309,30 @@ function p.render(frame)
         elseif dungeon[one.InternalName] then
             put = 'dungeon'
         end
+        row._group = put
         table.insert(kept[put], row)
+        ordered[#ordered + 1] = row
     end
 
     local caption = frame.args.caption
     if caption == nil or caption == '' then caption = 'Items' end
     local parts = {}
 
-    -- `merge` puts every group asked for in one table, in the order GROUPS
-    -- gives them. The columns are then chosen across all of them together, so
-    -- the rows line up rather than each group picking its own.
+    -- `merge` puts every group asked for in one table, sorted as one list: a
+    -- merged table is one table, so an event item sits between the two plain
+    -- items it belongs between rather than after every one of them. The columns
+    -- are chosen across all the groups together, so the rows line up rather
+    -- than each group picking its own.
     if not blank(frame.args.merge) then
         local together = {}
-        for _, group in ipairs(GROUPS) do
-            if wanted_groups == nil or wanted_groups[group.mark] then
-                for _, row in ipairs(kept[group.mark]) do
-                    together[#together + 1] = row
-                end
+        for _, row in ipairs(ordered) do
+            if wanted_groups == nil or wanted_groups[row._group] then
+                together[#together + 1] = row
             end
         end
         if #together == 0 then return "''No item matches.''" end
-        return frame:preprocess(draw(together, filled(together, asked), caption))
+        return frame:preprocess(
+            draw(together, filled(together, asked, hidden), caption, collapsed))
     end
 
     for _, group in ipairs(GROUPS) do
@@ -255,7 +342,8 @@ function p.render(frame)
             -- One group asked for by name is a table a heading already
             -- introduces, so it keeps the caption it was given.
             local said = (how_many == 1) and caption or (caption .. group.suffix)
-            parts[#parts + 1] = draw(rows, filled(rows, asked), said)
+            parts[#parts + 1] =
+                draw(rows, filled(rows, asked, hidden), said, collapsed)
         end
     end
     if #parts == 0 and wanted_groups ~= nil then

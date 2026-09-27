@@ -120,6 +120,14 @@
   "title": "Module:Autolink"
  },
  {
+  "file": "Module_CardTable.lua",
+  "title": "Module:CardTable"
+ },
+ {
+  "file": "Module_CargoCount.lua",
+  "title": "Module:CargoCount"
+ },
+ {
   "file": "Module_Chancedisplay.lua",
   "title": "Module:Chancedisplay"
  },
@@ -138,6 +146,10 @@
  {
   "file": "Module_ItemBox.lua",
   "title": "Module:ItemBox"
+ },
+ {
+  "file": "Module_ItemDetails.lua",
+  "title": "Module:ItemDetails"
  },
  {
   "file": "Module_ItemExtras.lua",
@@ -196,6 +208,10 @@
   "title": "Module:Quest"
  },
  {
+  "file": "Module_SetTable.lua",
+  "title": "Module:SetTable"
+ },
+ {
   "file": "Module_Spelunking.lua",
   "title": "Module:Spelunking"
  },
@@ -210,6 +226,10 @@
  {
   "file": "Module_Tome.lua",
   "title": "Module:Tome"
+ },
+ {
+  "file": "Module_Wikitext.lua",
+  "title": "Module:Wikitext"
  },
  {
   "file": "Template_ArcadeShop.wiki",
@@ -234,6 +254,10 @@
  {
   "file": "Template_CardDataStore.wiki",
   "title": "Template:CardDataStore"
+ },
+ {
+  "file": "Template_CardTable.wiki",
+  "title": "Template:CardTable"
  },
  {
   "file": "Template_CompanionNote.wiki",
@@ -290,6 +314,10 @@
  {
   "file": "Template_ItemDataStore.wiki",
   "title": "Template:ItemDataStore"
+ },
+ {
+  "file": "Template_ItemDetails.wiki",
+  "title": "Template:ItemDetails"
  },
  {
   "file": "Template_ItemDropHead.wiki",
@@ -430,6 +458,10 @@
  {
   "file": "Template_QuestStore.wiki",
   "title": "Template:QuestStore"
+ },
+ {
+  "file": "Template_SetTable.wiki",
+  "title": "Template:SetTable"
  },
  {
   "file": "Template_SlabGrid_Cell.wiki",

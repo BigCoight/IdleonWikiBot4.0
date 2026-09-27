@@ -9,6 +9,7 @@ from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_table_repo import EnemyTableRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.enemy.sub_table_repo import SubTableRepo
+from idleonwikibot.repos.item.source_repo import rolled_chance
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import ignored_enemies
 
@@ -63,8 +64,13 @@ class DetDropsRepo(Repository[DetDrops]):
                         drop.item,
                         source.name,
                         DropRoute.SharedTable,
-                        float(source.chance) * float(drop.chance),
-                        float(source.quantity) * float(drop.quantity),
+                        float(source.chance)
+                        * rolled_chance(float(drop.chance), float(source.rolls)),
+                        # The item's own quantity: `source.rolls` counts rolls
+                        # of the table, not copies of what falls out of it.
+                        float(drop.quantity),
+                        table=str(source.through) or name,
+                        rolls=float(source.rolls),
                     )
 
     def _read_monsters(self, gathered: dict[str, DetDrops]) -> None:
@@ -89,11 +95,20 @@ class DetDropsRepo(Repository[DetDrops]):
         route: DropRoute,
         chance: float,
         quantity: float,
+        table: str = "",
+        rolls: float | None = None,
     ) -> None:
         entry = gathered.get(item)
         if entry is None:
             entry = DetDrops(item=item, sources=[])
             gathered[item] = entry
         entry.sources.append(
-            DetDrop(source=source, route=route, chance=chance, quantity=quantity)
+            DetDrop(
+                source=source,
+                route=route,
+                chance=chance,
+                quantity=quantity,
+                table=table,
+                rolls=rolls,
+            )
         )

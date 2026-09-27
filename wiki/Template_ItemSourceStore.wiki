@@ -40,6 +40,19 @@ Which part of the bot claimed the row &mdash; <code>DropTableRepo</code>,
 <code>NpcRepo</code>, <code>overrides/tables/custom_sources.toml</code>. The one
 column here not about the game.
 
+=== SharedTable and Rolls ===
+Set on a row the monster reaches through one of the game's shared drop tables
+rather than from its own list. <code>SharedTable</code> is which table, and
+<code>Rolls</code> is how many times that monster rolls it.
+
+They tell apart the rows of a monster that reaches one item through several
+tables &mdash; <code>DropTable1</code>, <code>DropTable2</code> and
+<code>DropTable3</code>, each at its own rate.
+
+'''<code>Rolls</code> is neither a chance nor a quantity.''' It is the game's
+third column on a row whose item is a table. <code>Chance</code> already
+accounts for it, as <code>1 - (1 - chance)^rolls</code>.
+
 === Quantity and Chance are Floats ===
 <code>Chance</code> runs 0 to 1 and is mostly fractional. <code>Quantity</code>
 reaches 9,000,000 and is fractional on a few rows. Cargo's <code>Integer</code>
@@ -61,6 +74,8 @@ than written as 0.
  |Page=String
  |Quantity=Float
  |Chance=Float
+ |SharedTable=String
+ |Rolls=Float
  |NamedBy=String
  |Origin=String
  |Runtime=Integer
@@ -73,6 +88,8 @@ than written as 0.
  |Page={{{page|}}}
  |Quantity={{{quantity|}}}
  |Chance={{{chance|}}}
+ |SharedTable={{{table|}}}
+ |Rolls={{{rolls|}}}
  |NamedBy={{{namedBy|}}}
  |Origin={{{origin|}}}
  |Runtime={{{runtime|}}}

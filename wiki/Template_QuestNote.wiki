@@ -15,7 +15,8 @@ a data page; [[Data:NPCNotes]] lists them all for review by querying them back.
 === Usage ===
 On the NPC's article:
 <pre>{{QuestNote|3|note=Doing the same quest on multiple players doesn't count for this.}}
-{{QuestNote|7|note=Reclaimable from the quest codex if you sold the string.}}</pre>
+{{QuestNote|7|note=Reclaimable from the quest codex if you sold the string.}}
+{{QuestNote|2|note=Daily: this quest can be done once a day.}}</pre>
 
 === Parameters ===
 {| class="wikitable"
@@ -24,8 +25,6 @@ On the NPC's article:
 | <code>1</code> or <code>number</code> || yes || '''The quest's number on this page''', counting from one, the same number the table shows.
 |-
 | <code>note</code> || no || Free text, shown in the quest's Notes column.
-|-
-| <code>daily</code> || no || Any value marks the quest daily. The game does not say which are.
 |-
 | <code>npc</code> || no || The NPC, if the note is not on that NPC's own page. Defaults to <code>{{PAGENAME}}</code>.
 |}
@@ -48,10 +47,8 @@ and never high. Worth checking after a patch that adds quests, all the same.
  |Npc=String
  |QuestNumber=Integer
  |Note=Wikitext
- |Daily=String
 }}</noinclude><includeonly>{{#cargo_store:_table=QuestNotes
  |Npc={{{npc|{{PAGENAME}}}}}
  |QuestNumber={{{1|{{{number|}}}}}}
  |Note={{{note|}}}
- |Daily={{{daily|}}}
 }}</includeonly>

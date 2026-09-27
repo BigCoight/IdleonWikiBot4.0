@@ -86,7 +86,7 @@ def _repo() -> SourceRepo:
     repo.sub_tables = _Rows(  # type: ignore[assignment]
         {
             "DropTable1": SimpleNamespace(
-                sources=[SimpleNamespace(name="mushG", chance=0.5, quantity=1)]
+                sources=[SimpleNamespace(name="mushG", chance=0.5, rolls=1, through="DropTable1")]
             )
         }
     )

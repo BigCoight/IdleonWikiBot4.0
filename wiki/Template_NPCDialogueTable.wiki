@@ -14,8 +14,7 @@ On the NPC's own page:
 <pre>{{NPCDialogueTable}}</pre>
 
 Elsewhere, or where the page title is not the NPC's name:
-<pre>{{NPCDialogueTable|npc=Dog Bone}}
-{{NPCDialogueTable|npc=Scripticus|description=What Scripticus says}}</pre>
+<pre>{{NPCDialogueTable|npc=Scripticus|description=What Scripticus says}}</pre>
 
 === Parameters ===
 {| class="wikitable"
@@ -32,10 +31,14 @@ Elsewhere, or where the page title is not the NPC's name:
 <code>Position</code> is where the line sits in the NPC's script, so the table
 reads in the order the game holds them rather than the order somebody typed
 them.
-</noinclude><includeonly>{|class="wikitable sortable mw-collapsible {{#if:{{{expanded|}}}||mw-collapsed}}" style="margin:1em auto;"
-|+class="nowrap" | {{#if:{{{description|}}}|{{{description}}}|Dialogue Table for {{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}
-! Dialogue Text
-! Quest
+
+=== Nothing when there is nothing ===
+An NPC with no dialogue draws no table: [[Module:CargoCount]] counts its rows first,
+and the table is drawn only above zero. The table is HTML rather than <code>{{!}</code>
+markup so that it can sit inside that condition.
+</noinclude><includeonly>{{#ifexpr:{{#invoke:CargoCount|count|table=NPCDialogue|where=NpcKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}' AND Text LIKE '_%'}} > 0|<table class="wikitable sortable mw-collapsible {{#if:{{{expanded|}}}||mw-collapsed}}" style="margin:1em auto;">
+<caption class="nowrap">{{#if:{{{description|}}}|{{{description}}}|Dialogue Table for {{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}</caption>
+<tr><th>Dialogue Text</th><th>Quest</th></tr>
 {{#cargo_query:tables=NPCDialogue
 |fields=Text,Quest
 |where=NpcKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}' AND Text LIKE '_%'
@@ -45,4 +48,4 @@ them.
 |template=NPCDialogueTable/Row
 |named args=yes
 }}
-|}</includeonly>
+</table>}}</includeonly>

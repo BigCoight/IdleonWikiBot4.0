@@ -4,7 +4,7 @@
 -- game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store   emits one {{NPCStore}} per NPC. Data:NPCs calls this, and that is
+-- p.store   emits one NPCStore per NPC. Data:NPCs calls this, and that is
 --           what fills the NPCData table.
 -- p.count   how many NPCs the data holds, for a page that wants to say.
 

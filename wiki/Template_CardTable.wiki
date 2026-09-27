@@ -1,0 +1,40 @@
+<noinclude>
+Lists the cards of a set, from the '''CardData''' Cargo table
+[[Template:CardDataStore|the bot fills]].
+
+Replaces [[Template:InfoCard/head]], [[Template:InfoCard/row]] and the
+<code>#cargo_query</code> between them.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>category</code> || One or more <code>CardData.Category</code> values, separated by commas. Required unless <code>where</code> is given.
+|-
+| <code>caption</code> || What to call the table. It is also the anchor a page links to, so <code>[[#Blunder Hills]]</code> needs <code>caption=Blunder Hills</code>. Defaults to the category.
+|-
+| <code>where</code> || An extra condition, for a table a category alone does not describe.
+|}
+
+=== The columns ===
+Name, Img, Effect, Base, one per star, Tier Requirements and Dropchance.
+
+'''Base and the star columns''' are the card's bonus once for every star it
+carries: a bonus of 3 is 3, 6, 9, 12, 15, 18, 21.
+
+'''Tier Requirements''' is what each star costs in cards found since the star
+before it, the game's own curve. Chaotic Chizoar is priced differently and is
+handled.
+
+'''Dropchance''' sorts by its number rather than by the words ''1 in 20''.
+
+=== Usage ===
+One set:
+<pre>{{CardTable|category=Blunder Hills}}</pre>
+
+A set whose table leaves a card out:
+<pre>{{CardTable|category=Event|caption=Events|where=ItemData.Name != "Ghost Card"}}</pre>
+
+Two sets in one table:
+<pre>{{CardTable|category=Easy Resources, Medium Resources|caption=Resources}}</pre>
+</noinclude><includeonly>{{#invoke:CardTable|render|category={{{category|}}}|caption={{{caption|}}}|where={{{where|}}}}}</includeonly>

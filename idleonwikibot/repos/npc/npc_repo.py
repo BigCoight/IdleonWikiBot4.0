@@ -209,7 +209,7 @@ class NpcRepo(Repository[Npc]):
         return Npc(
             internal_name=internal_name,
             name=name,
-            head=self.heads.get(name),
+            head=self.heads.for_npc(name),
             dialogue=dialogue,
             quests=quests,
             derived_maps=places,

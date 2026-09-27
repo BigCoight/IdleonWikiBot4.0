@@ -10,10 +10,14 @@ from idleonwikibot.models.types import Numeric, ShippedName
 class DetDrop(Model):
     """One monster that drops an item, and how often.
 
-    A monster reaching an item through a shared drop table has both numbers
+    A monster reaching an item through a shared drop table has its chance
     multiplied through the chain, so the chance reads as the odds of that
     monster dropping that item -- not the odds of the table dropping it once the
     monster has already rolled onto the table.
+
+    **The quantity is not multiplied through**, because the game does not
+    multiply it: `GenerateMonsterDrops` feeds the parent row's result in as the
+    number of attempts on the table and then takes each item's own quantity.
     """
 
     source: str
@@ -24,6 +28,13 @@ class DetDrop(Model):
     route: DropRoute
     chance: Numeric
     quantity: Numeric
+    #: The shared table the monster rolled to reach the item, where it reached
+    #: it through one. What tells two rows of the same monster apart.
+    table: str = ""
+    #: How many times the monster rolls that table. The game scales its attempts
+    #: on the table by this, so it multiplies the rate without touching either
+    #: the chance or the quantity -- `round(rolls * successes)` attempts.
+    rolls: Numeric | None = None
 
     class Meta:
         match_on = "source"

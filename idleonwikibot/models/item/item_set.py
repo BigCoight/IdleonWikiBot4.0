@@ -32,6 +32,11 @@ class ItemSet(Model):
     slot: str
     #: How many items the whole set holds, across all three groups.
     members: Numeric
+    #: How many of the set's tools must be worn with it, and how many of its
+    #: weapons. Every armour piece is always required. The game's own count of
+    #: parts is the armour plus these two.
+    tools_needed: Numeric = 0
+    weapons_needed: Numeric = 0
     #: The number the effect's mark stands for. 60 for Copper, and the sentence
     #: reads ``+{% Mining and Chopping Efficiency``.
     bonus: Numeric

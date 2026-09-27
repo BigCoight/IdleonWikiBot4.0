@@ -9,16 +9,27 @@ from idleonwikibot.models.types import Numeric
 class SubTableSource(Model):
     """One way into a shared drop table.
 
-    ``chance`` and ``quantity`` are that source's own -- a monster whose list
-    holds ``["DropTable1", "0.003", "1"]`` reaches the table three times in a
-    thousand. For a mega-rare table reached *through* a rare one, both are
-    already multiplied through the chain, so the number reads as the odds from
-    the monster rather than from the intermediate table.
+    ``chance`` is that source's own -- a monster whose list holds
+    ``["DropTable1", "0.003", "1"]`` reaches the table three times in a
+    thousand. For a mega-rare table reached *through* a rare one, it is already
+    multiplied through the chain, so the number reads as the odds from the
+    monster rather than from the intermediate table.
+
+    **``rolls`` is how many times the table is rolled, not a count of items.**
+    It is the column an item row uses for its quantity. `GenerateMonsterDrops`
+    passes `round(rolls * successes)` as the number of attempts on the table,
+    and each item the table gives keeps its own quantity, so it is never
+    multiplied into one. `Template:DropTable/append` names the same column
+    ``rolls``.
     """
 
     name: str
     chance: Numeric
-    quantity: Numeric
+    rolls: Numeric = 1
+    #: The table this source's own list names, which is the one it rolls. For a
+    #: mega-rare table reached through a rare one it is still the rare table:
+    #: that is what the monster does, and what tells its rows apart.
+    through: str = ""
 
     class Meta:
         match_on = "name"

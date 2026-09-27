@@ -43,6 +43,7 @@ from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models.enums.use_kind import UseKind
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -55,9 +56,9 @@ from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import load, placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
@@ -551,13 +552,14 @@ def quest_rows(source: Source) -> list[dict[str, Any]]:
     reclaimable = {str(one) for one in source.repo(NpcRepo).section("QuestsToRECLAIM")}
 
     rows: list[dict[str, Any]] = []
-    for npc_name, one in source.repo(NpcRepo).items():
+    for key, one in source.repo(NpcRepo).items():
+        npc_name = source.npc_name(str(key))
         for order, quest in enumerate(one.quests, start=1):
             name = str(quest.name)
             rows.append(
                 {
-                    "npc": str(npc_name),
-                    "npcKey": _name_key(str(npc_name)),
+                    "npc": npc_name,
+                    "npcKey": _name_key(npc_name),
                     "name": name,
                     "nameKey": _name_key(name),
                     "internalName": str(quest.internal_name),
@@ -588,26 +590,27 @@ def npc_rows(source: Source) -> list[dict[str, Any]]:
     entries grouping NPCs by world. Location and type are the wiki's, written
     down in `overrides/tables/npc_heads.toml` because the game says neither.
 
-    The three joke fields are nobody's: no section holds a star sign, a maiden
-    name or a birth weight and no rule makes one, so `NpcHeadRepo` rolls them
-    from the NPC's name. Stable, and not a record of anything.
+    The three joke fields are the wiki's: no section holds a star sign, a
+    maiden name or a birth weight. `NpcHeadRepo` takes the values recorded in
+    `npc_heads.toml` and rolls the rest from the NPC's name.
 
     **The note is not here.** It is written on the NPC's own article, which is
     where somebody adding one looks.
     """
     rows: list[dict[str, Any]] = []
-    for name, one in source.repo(NpcRepo).items():
+    for key, one in source.repo(NpcRepo).items():
         head = one.head
+        name = source.npc_name(str(key))
         rows.append(
             {
-                "name": str(name),
-                "nameKey": _name_key(str(name)),
+                "name": name,
+                "nameKey": _name_key(name),
                 "internalName": str(one.internal_name),
                 "world": str(getattr(head, "world", "") or ""),
                 "location": str(getattr(head, "location", "") or ""),
                 "kind": str(getattr(head, "kind", "") or ""),
                 "questCount": len(one.quests),
-                "dialogueLines": len(one.dialogue),
+                "dialogueLines": len(npc_module.spoken(one)),
                 "birthWeight": getattr(head, "birth_weight", None) if head else None,
                 "starSign": str(getattr(head, "star_sign", "") or ""),
                 "mothersMaidenName": str(getattr(head, "mothers_maiden_name", "") or ""),
@@ -645,12 +648,13 @@ def dialogue_rows(source: Source) -> list[dict[str, Any]]:
     which is why this table and the quest table are separate rather than joined.
     """
     rows: list[dict[str, Any]] = []
-    for name, one in source.repo(NpcRepo).items():
-        for position, line in enumerate(one.dialogue, start=1):
+    for key, one in source.repo(NpcRepo).items():
+        name = source.npc_name(str(key))
+        for position, line in npc_module.spoken(one):
             rows.append(
                 {
-                    "npc": str(name),
-                    "npcKey": _name_key(str(name)),
+                    "npc": name,
+                    "npcKey": _name_key(name),
                     "position": position,
                     "text": npc_module._said(str(line.text)),
                     "quest": str(line.name),
@@ -1479,6 +1483,8 @@ SOURCE_FIELDS: tuple[str, ...] = (
     "page",
     "quantity",
     "chance",
+    "table",
+    "rolls",
     "namedBy",
     "origin",
     "runtime",
@@ -1606,6 +1612,9 @@ def item_source_data(source: Source, version: str) -> DataPage:
         for at, one in enumerate(from_game, start=1):
             said = one.model_dump(by_alias=True)
             said["name"] = _source_name(source, one)
+            # A quest's reference is its NPC, linked by the page's title.
+            if one.kind == SourceKind.Quest and one.reference:
+                said["reference"] = source.npc_name(str(one.reference))
             # A skilling node's page, where the item has not already been given
             # one by hand: `custom_sources.toml` is a person's decision and
             # outranks a rule.
@@ -1648,6 +1657,10 @@ def item_uses_data(source: Source, version: str) -> DataPage:
     for item, held in source.repo(UsesRepo).items():
         for at, one in enumerate(held.uses, start=1):
             said = one.model_dump(by_alias=True)
+            # A quest's key is `NPC: quest`, and the NPC is linked by its page's title.
+            if one.kind == UseKind.Quest:
+                npc, _, quest = str(one.key).partition(": ")
+                said["key"] = f"{source.npc_name(npc)}: {quest}"
             row: dict[str, Any] = {"item": item, "ordering": at}
             for field in ("kind", "key", "repository", "quantity"):
                 row.update(_item_field(field, said.get(field)))
@@ -1763,7 +1776,8 @@ def item_extras_data(source: Source, version: str) -> DataPage:
         for joined in source.repo(ItemSetRepo).for_item(item):
             membership = joined.model_dump(by_alias=True)
             row: dict[str, Any] = {"item": item}
-            for field in ("setName", "slot", "members", "bonus", "effect"):
+            for field in ("setName", "slot", "members", "toolsNeeded",
+                          "weaponsNeeded", "bonus", "effect"):
                 row.update(_item_field(field, membership.get(field)))
             sets.append(row)
 

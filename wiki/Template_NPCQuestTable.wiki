@@ -30,8 +30,7 @@ On the NPC's own page:
 <pre>{{NPCQuestTable}}</pre>
 
 Somewhere else, or for a page whose title is not the NPC's name:
-<pre>{{NPCQuestTable|npc=Dog Bone}}
-{{NPCQuestTable|npc=Scripticus|collapsed}}
+<pre>{{NPCQuestTable|npc=Scripticus|collapsed}}
 {{NPCQuestTable|npc=Scripticus|caption=Scripticus's quests|collapsed=y}}</pre>
 
 === Parameters ===
@@ -51,25 +50,30 @@ the game's, published by the bot. '''Notes and the daily flag are not in the
 game''': they are written on this page with [[Template:QuestNote]], keyed on the
 quest's number.
 
-=== Dog Bone ===
-The page is <code>Dog Bone (NPC)</code> and the NPC is <code>Dog Bone</code>, so
-that page passes <code>npc=</code>. It is the only one.
-</noinclude><includeonly>{|class="wikitable sortable mw-collapsible {{#if:{{{collapsed|}}}{{#ifeq:{{{2|}}}|collapsed|y}}|mw-collapsed}}" style="margin:1em auto;"
-|+class="nowrap" | {{#if:{{{caption|}}}|{{{caption}}}|Quest Information for {{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}
-! Quest Name
-! Quest Text
-!style="width:10%"|Difficulty
-! Requirements
-!style="width:5%"|Consumed?
-!style="width:15%"|Rewards
-!style="width:20%"|Notes [[category:Quests]]
+=== The NPC's name ===
+The bot publishes an NPC under its page's title: <code>Dog Bone (NPC)</code>, whose
+name an item holds, and <code>Dancing Coral</code>, which the game abbreviates.
+
+=== Any quests: where= ===
+<code>where=</code> replaces the NPC with a Cargo condition on '''QuestData''', and each
+quest is named with its NPC, as <code><nowiki>{{NPCQuestTable|where=Rewards LIKE '%Mining Experience%'}}</nowiki></code>.
+The condition cannot hold <code>|</code> or <code>}}</code>; <code>_</code> matches any one
+character, as <code>'%ItemDisplay_Gem}%'</code> for the Gem item.
+
+=== Nothing when there is nothing ===
+An NPC with no quests draws no table: [[Module:CargoCount]] counts its rows first,
+and the table is drawn only above zero. The table is HTML rather than <code>{{!}</code>
+markup so that it can sit inside that condition.
+</noinclude><includeonly>{{#ifexpr:{{#invoke:CargoCount|count|table=QuestData|where={{#if:{{{where|}}}|({{{where}}})|NpcKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}'}} AND Name LIKE '_%'}} > 0|<table class="wikitable sortable mw-collapsible {{#if:{{{collapsed|}}}{{#ifeq:{{{2|}}}|collapsed|y}}|mw-collapsed}}" style="margin:1em auto;">
+<caption class="nowrap">{{#if:{{{caption|}}}|{{{caption}}}|{{#if:{{{where|}}}|Quests|Quest Information for {{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}}}</caption>
+<tr><th>Quest Name</th><th>Quest Text</th><th style="width:10%">Difficulty</th><th>Requirements</th><th style="width:5%">Consumed?</th><th style="width:15%">Rewards</th><th style="width:20%">Notes</th></tr>
 {{#cargo_query:tables=QuestData
-|fields=Npc,Name,QuestNumber,Text,Difficulty,Requirements,Consumed,Rewards,AccountWide,Reclaimable
-|where=NpcKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}' AND Name LIKE '_%'
-|order by=QuestNumber
-|limit=100
+|fields=Npc,Name,QuestNumber,Text,Difficulty,Requirements,Consumed,Rewards,AccountWide,Reclaimable{{#if:{{{where|}}}|,Npc=Listed}}
+|where={{#if:{{{where|}}}|({{{where}}})|NpcKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}'}} AND Name LIKE '_%'
+|order by={{#if:{{{where|}}}|Npc,}}QuestNumber
+|limit=500
 |format=template
 |template=NPCQuestTable/Row
 |named args=yes
 }}
-|}</includeonly>
+</table>{{#ifeq:{{NAMESPACE}}||[[Category:Quests]]}}}}</includeonly>

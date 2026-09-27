@@ -23,6 +23,8 @@ does and what MediaWiki stores.
 
 from __future__ import annotations
 
+import re
+
 from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.prose import Prose, for_npc
 from idleonwikibot.core.wiki.source import Source
@@ -39,8 +41,30 @@ BREAK = "@"
 #: What separates an NPC's spoken line from the quest summary inside it.
 QUEST_MARKER = "QUEST:"
 
+#: The line the game gives something it registers as an NPC but writes no
+#: dialogue for -- a worship totem, a station, a button. A placeholder, not
+#: something anybody says: 19 lines over 18 NPCs on 1.22, all identical.
+FILLER = (
+    "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making "
+    "you and I very dry."
+)
+
+#: A run of the game's breaks, and the spaces padding it: one line break.
+BREAKS = re.compile(r"\s*" + re.escape(BREAK) + r"[\s" + re.escape(BREAK) + r"]*")
+
+
 def _said(text: str) -> str:
-    return text.replace(BREAK, "<br>")
+    """The game's text with its line breaks drawn, a run of them as one."""
+    return BREAKS.sub("<br>", text).strip().removeprefix("<br>").removesuffix("<br>")
+
+
+def spoken(npc: Npc) -> list[tuple[int, DialogueLine]]:
+    """An NPC's lines with their place in its dialogue, the filler left out."""
+    return [
+        (position, line)
+        for position, line in enumerate(npc.dialogue, start=1)
+        if str(line.text) != FILLER
+    ]
 
 
 def _summary(text: str) -> str:
@@ -52,7 +76,7 @@ def _summary(text: str) -> str:
 def _number(value: float) -> str:
     """A birth weight as the page writes it, always with a decimal part.
 
-    The joke is a weight in pounds and the wiki shows two places, so a whole one
+    The joke is a weight in kg and the wiki shows two places, so a whole one
     reads ``12.0`` rather than ``12``. The one negative value is the marker for
     an NPC whose weight was never rolled, and it is passed through rather than
     hidden: it is visibly not a weight, which an omitted parameter would not be.
@@ -162,7 +186,7 @@ def page(npc: Npc, source: Source) -> str:
         "{{Quest/head}}\n", [quest_row(one, prose, source) for one in npc.quests]
     )
     script = template.table(
-        "{{dialogue/head}}\n", [dialogue_row(one) for one in npc.dialogue]
+        "{{dialogue/head}}\n", [dialogue_row(one) for _, one in spoken(npc)]
     )
     return (infobox(npc, prose) + quests + script).rstrip("\n")
 

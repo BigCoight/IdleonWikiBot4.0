@@ -53,7 +53,7 @@ class Item(Model):
     #: name does not say: how many items are in it, and so whether a patch put
     #: another one there.
     item_set: ItemSet | None = None
-    #: Where the Picture Book lists it.
+    #: Where the Picture Book lists it, numbered from 1 as the game numbers it.
     slab_order: Count | None = None
 
     class Meta:

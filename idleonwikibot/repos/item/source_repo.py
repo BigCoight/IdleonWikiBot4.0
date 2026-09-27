@@ -93,6 +93,29 @@ RESOURCES_SECTION = "_resources"
 SCENES_SECTION = "_scenes"
 
 
+def rolled_chance(per_roll: float, rolls: float) -> float:
+    """The odds of an item falling from one visit to a shared table.
+
+    `GenerateMonsterDrops` passes `round(rolls * successes)` as the number of
+    attempts on a table, so each roll is an independent try at the item.
+
+    The chance of at least one is `1 - (1 - p)^rolls`: about `rolls * p` at the
+    rates drops run at, exactly `p` at one roll, and never above 1. A plain
+    product is an expected count, not a chance, and exceeds 1 on 7 rows.
+
+    Fractional rolls interpolate: half a roll is about half the odds.
+    """
+    if per_roll <= 0 or rolls <= 0:
+        return 0.0
+    if rolls == 1:
+        # Exact, where `1 - (1 - p)` loses bits at small `p`.
+        return per_roll
+    if per_roll >= 1:
+        # Certain from one roll: more rolls add nothing, half a roll halves it.
+        return min(1.0, rolls)
+    return 1.0 - (1.0 - per_roll) ** rolls
+
+
 class SourceRepo(Repository[ItemSources]):
     """Every item, with every place it comes from, keyed by internal name.
 
@@ -328,8 +351,13 @@ class SourceRepo(Repository[ItemSources]):
                             name=shown,
                             named_by=named_by,
                             origin="DropTableRepo",
-                            quantity=float(source.quantity) * float(drop.quantity),
-                            chance=float(source.chance) * float(drop.chance),
+                            # The item's own quantity; `rolls` is not a
+                            # multiplier on it.
+                            quantity=float(drop.quantity),
+                            chance=float(source.chance)
+                            * rolled_chance(float(drop.chance), float(source.rolls)),
+                            table=str(source.through) or name,
+                            rolls=float(source.rolls),
                         )
                     )
 

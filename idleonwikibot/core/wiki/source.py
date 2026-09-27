@@ -112,6 +112,20 @@ class Source:
             return internal
         return found
 
+    def npc_name(self, name: str) -> str:
+        """What the wiki calls an NPC, from the spaced name `NpcRepo` keys it by.
+
+        The title of its page: `Dog Bone (NPC)` where an item holds the game's
+        name, `Dancing Coral` where the game abbreviates it.
+
+        Returns:
+            The name unchanged where no NPC has it.
+        """
+        npc = self.repo(NpcRepo).get(name)
+        if npc is None:
+            return name
+        return self.named(NameSource.NPC, str(npc.internal_name))
+
     def item_name(self, internal: str) -> str:
         """The name a reader knows an item by. A card's id works here too."""
         return self.named(NameSource.ITEM, internal)
@@ -162,7 +176,7 @@ class Source:
         """
         if self._quests is None:
             self._quests = {
-                str(quest.internal_name): (str(npc.name), str(quest.name))
+                str(quest.internal_name): (self.npc_name(str(npc.name)), str(quest.name))
                 for _key, npc in self.repo(NpcRepo).items()
                 for quest in npc.quests
                 if quest.name

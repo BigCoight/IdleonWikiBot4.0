@@ -1,0 +1,155 @@
+local p = {}
+
+-- Lists the cards of a set. Called by {{CardTable}}.
+--
+-- The columns are fixed, because a card list has one shape: the effect, what it
+-- is worth at each star, what each star costs, and how often the card drops.
+
+-- Cards the game prices on its own curve rather than the usual one.
+local ODD_CARD = { ['Chaotic Chizoar Card'] = 1.5 }
+
+-- How many stars a card can reach.
+local STARS = 6
+
+-- How many cards one set may hold.
+local MOST = '500'
+
+--- What reaching each star costs, in cards found since the star before it.
+--
+-- The game's own curve: a tier's total is
+-- `ceil(requirement * (i + 1 + floor(i/3) + 16*floor(i/4) + 100*floor(i/5))^2)`,
+-- and what a reader wants is the step from the tier before, so each total has
+-- the one under it taken off. Chaotic Chizoar is priced
+-- `1.5 * (i + 1 + floor(i/3))^2` instead.
+--
+-- Shared with `Module:ItemBox`, which draws the same numbers down the side of a
+-- card's infobox.
+--
+-- @param requirement the card's `TierRequirement`
+-- @param name the card's page name, for the one card priced differently
+-- @param most how many stars to price
+-- @return a list of numbers, empty where the card has no requirement
+function p.costs(requirement, name, most)
+    local number = tonumber(requirement)
+    if number == nil or number == 0 then return {} end
+    local odd = ODD_CARD[name]
+
+    local function total(at)
+        if odd then
+            return math.ceil(odd * (at + 1 + math.floor(at / 3)) ^ 2)
+        end
+        return math.ceil(number * (at + 1 + math.floor(at / 3) +
+            16 * math.floor(at / 4) + 100 * math.floor(at / 5)) ^ 2)
+    end
+
+    local out = {}
+    for at = 0, most - 1 do
+        out[#out + 1] = total(at) - (at > 0 and total(at - 1) or 0)
+    end
+    return out
+end
+
+--- A number as a reader writes it, whole where it is whole.
+local function figure(value)
+    if value == nil then return '' end
+    return string.format('%.10g', value)
+end
+
+-- The mark the game leaves where a number goes. `+{% Base HP` is the sentence
+-- and the columns beside it are the numbers, so the mark comes out.
+local function unmarked(text)
+    if text == nil then return '' end
+    return (text:gsub('[{}@]', ''))
+end
+
+--- The list.
+--
+-- @param category one or more `CardData.Category` values, separated by commas
+-- @param caption what to call the table, and the anchor a page links to
+-- @param where an extra condition, for a set a category alone does not describe
+function p.render(frame)
+    local kinds = {}
+    for one in mw.text.gsplit(frame.args.category or '', ',') do
+        one = mw.text.trim(one)
+        if one ~= '' then kinds[#kinds + 1] = '"' .. one .. '"' end
+    end
+
+    local where = {}
+    if #kinds > 0 then
+        where[#where + 1] = 'CardData.Category IN (' .. table.concat(kinds, ',') .. ')'
+    end
+    if (frame.args.where or '') ~= '' then
+        where[#where + 1] = '(' .. frame.args.where .. ')'
+    end
+    if #where == 0 then return "'''{{CardTable}} needs a category.'''" end
+
+    -- The card's own name comes from `ItemData`; everything else from
+    -- `CardData`. A card with no item row is a card with no page to link.
+    local rows = mw.ext.cargo.query('CardData,ItemData',
+        'ItemData.Name=Name,CardData.Effect=Effect,CardData.Bonus=Bonus,' ..
+        'CardData.TierRequirement=TierRequirement,' ..
+        'CardData.DropChance=DropChance,CardData.Category=Category',
+        {
+            join = 'CardData.Item=ItemData.InternalName',
+            where = table.concat(where, ' AND '),
+            orderBy = 'CardData.Ordering',
+            limit = MOST,
+        })
+    if #rows == 0 then return "''No card matches.''" end
+
+    local caption = frame.args.caption
+    if caption == nil or caption == '' then caption = rows[1].Category or 'Cards' end
+
+    local out = {
+        '{|class="wikitable sortable mw-collapsible"',
+        -- The anchor a page's navigation links to.
+        '|+class="nowrap" | <span id="' .. caption .. '">' .. caption .. '</span>',
+        '|-',
+        '! Name',
+        '! Img',
+        '!style="width:10%;"|Effect',
+        '!style="width:10%;"|Base',
+    }
+    for at = 1, STARS do
+        out[#out + 1] = '!style="width:10%;"|{{Icons|Star' .. at ..
+            (at == 1 and '|16' or '') .. '}}'
+    end
+    out[#out + 1] = '!style="width:10%;"|Tier Requirements'
+    out[#out + 1] = '!style="width:10%;"|Dropchance'
+
+    for _, row in ipairs(rows) do
+        local name = row.Name or ''
+        local bonus = tonumber(row.Bonus)
+        out[#out + 1] = '|-'
+        out[#out + 1] = '| align="center"|[[' .. name .. ']]'
+        out[#out + 1] = '| align="center"|[[File:' .. name .. '.png|center|50px]]'
+        out[#out + 1] = '| align="center"|' .. unmarked(row.Effect)
+        -- Base, then what the card is worth at each star: the bonus once more
+        -- for every star it carries.
+        for at = 0, STARS do
+            out[#out + 1] = '| align="center"|' ..
+                (bonus and figure(bonus * (at + 1)) or '')
+        end
+        -- `{{Numdisplay}}` for the far end of the curve: a seventh star can
+        -- cost six figures, and the tooltip still carries the exact number.
+        local costs, said = p.costs(row.TierRequirement, name, STARS), {}
+        for _, cost in ipairs(costs) do
+            said[#said + 1] = '{{Numdisplay|' .. figure(cost) .. '}}'
+        end
+        -- Sorted by what the card asks for, not by the six numbers as text.
+        out[#out + 1] = '| align="center" data-sort-value="' ..
+            figure(tonumber(row.TierRequirement) or 0) .. '"|' ..
+            table.concat(said, '/')
+        -- Sorted by the number, not by the words `1 in 20`. A rate of zero
+        -- is the game carrying none, and draws nothing rather than `1 in INF`.
+        local chance = tonumber(row.DropChance)
+        if chance == 0 then chance = nil end
+        out[#out + 1] = '| align="center" data-sort-value="' ..
+            (chance and figure(chance) or '0') .. '"|' ..
+            (chance and ('{{Chancedisplay|' .. figure(chance) .. '}}') or '')
+    end
+    out[#out + 1] = '|}'
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+return p

@@ -1,0 +1,37 @@
+<noinclude>
+Draws one equipment set from the '''ItemSets''' Cargo table
+[[Template:ItemSetStore|the bot fills]]: a collapsible block headed by the set,
+its members in the game's three groups, and its effect.
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>set</code> || The set's name, as <code>ItemSets.SetName</code> spells it: <code>Copper</code>, <code>Kattlekruk</code>. Required.
+|-
+| <code>image</code> || The item whose icon heads the block, without <code>.png</code>. Defaults to the set's first armour piece.
+|-
+| <code>collapsed</code> || Anything non-empty starts the block folded.
+|}
+
+=== What it draws ===
+Three columns &mdash; Armour, Weapons, Tools &mdash; in the game's own order,
+each headed by what the set asks for:
+
+{| class="wikitable"
+! Group !! Requirement
+|-
+| Armour || Every piece.
+|-
+| Tools || The number the set names, from <code>ToolsNeeded</code>.
+|-
+| Weapons || The number the set names, from <code>WeaponsNeeded</code>. One wherever a set has weapons.
+|}
+
+A group the set has no items in shows a dash. The effect is filled in from
+<code>Bonus</code>: <code>{</code> is the bonus and <code>}</code> the bonus as
+a multiplier.
+
+=== Usage ===
+<pre>{{SetTable|set=Dementia|image=Dementia Body|collapsed=y}}</pre>
+</noinclude><includeonly>{{#invoke:SetTable|render|set={{{set|}}}|image={{{image|}}}|collapsed={{{collapsed|}}}}}</includeonly>

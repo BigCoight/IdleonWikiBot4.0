@@ -29,7 +29,4 @@ stopped offering leaves the data entirely, so it cannot be given a note — see
 {| class="wikitable sortable"
 ! Purchase !! Page !! Note !! Source !! Image !! Hidden
 {{GemShopNote|Exalted Stamps|image=Exalted Stamp.png}}
-{{GemShopNote|Mob Storage|note=No picture on this wiki. The table looks for File:Mob Storage.png.}}
-{{GemShopNote|Professional Papers|note=No picture on this wiki. The table looks for File:Professional Papers.png.}}
-{{GemShopNote|Snehebatu Link|note=No picture on this wiki. The table looks for File:Snehebatu Link.png.}}
 |}
