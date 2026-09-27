@@ -29,6 +29,29 @@ maintainer's choice over writing the price in full. One module call per table
 counts each tooltip once, about 110 bytes; the two tables measured 1,175,433
 and 1,104,394 bytes of include size as 302 template rows.
 
+**274. New subjects live in `idleonwikibot/core/wiki/subjects/`, one module
+each**, listed by `data_pages.pages()`. `data_pages.py` is 2,216 lines against a
+400-line cap, and The Caverns adds many subjects.
+
+**275. A ported game rule is guarded by a test on the rule's own text.** A test
+marked `slow` deciphers the installed bundle and compares
+`Sailing.BoatUpgCostType`, `BoatUpgCostQty`, and the base terms of `BoatValue`
+and `BoatSpeed` with the text the port copies. A patch that changes a rule
+fails the suite rather than publishing the old numbers.
+
+**276. The ship tables are `Module:SailingShips/data.json` and
+`Module:SailingShips`, with no Cargo table.** Nothing else queries these
+numbers. One `#invoke` per table replaces the header and 151 rows.
+- The game builds exactly 20 boats (`Boats` is created by a loop to 20); the
+  table shows ship slots 1–20 and upgrades 0–150, as the article does.
+- `BoatUpgCostQty` reads `Boats[t][3+2i]`: `[3]` is the loot level, `[5]` the
+  speed level.
+
+**277. A cost at or above 1e6 is published to the nearest whole.** The game
+leaves it unfloored; NumberFormater draws three significant figures and a
+whole-number tooltip, so the fraction never shows. Below 1e6 the game floors,
+and so does the port.
+
 ## Changelog 0.1.20
 
 **268. `Changelog/0.1.20/Items` is out of scope.** The maintainer's choice. It
@@ -61,7 +84,16 @@ only other user is `User:Yairzzz/sandbox`.
 maintainer's choice over splitting only. About 48 tables; seven subjects are
 already extracted (`HolesBuildings`, `CosmoUpgrades`, bell bonuses and actions,
 harp notes, `LampWishes`, `HoleFountUPG`). Each subject's shape is asked when
-reached.
+reached. Confirmed in W2: all of them, one subject at a time, each with its own
+go.
+
+**278. A Caverns table is `Module:X/data.json` drawn by `Module:X`, with no
+Cargo table**, as the ship tables are. The maintainer's choice. No store
+template and no `Data:` page, unless another page comes to query the rows.
+- **Except where the table carries notes.** A row with an editor's note — text
+  the game does not hold — keeps that note on the wiki, stored beside the bot's
+  rows as `TomeNote` and `NPCNote` are, so that subject gets the Cargo
+  arrangement. Which tables carry notes is settled per subject.
 
 ## Store modules
 

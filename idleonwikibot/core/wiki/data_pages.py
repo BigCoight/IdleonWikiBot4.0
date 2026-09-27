@@ -2195,6 +2195,9 @@ def pages(source: Source, version: str) -> list[DataPage]:
     build, so they are not rewritten every run -- a page nothing has to say
     anything new about should not appear in a diff.
     """
+    # Imported here: a subject module builds on DataPage, which this module holds.
+    from idleonwikibot.core.wiki.subjects.sailing import sailing_ships_data
+
     return [
         companion_data(source, version),
         talent_data(source, version),
@@ -2213,4 +2216,5 @@ def pages(source: Source, version: str) -> list[DataPage]:
         item_uses_data(source, version),
         item_recipe_data(source, version),
         item_extras_data(source, version),
+        sailing_ships_data(source, version),
     ]

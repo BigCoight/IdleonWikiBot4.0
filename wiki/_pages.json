@@ -220,6 +220,10 @@
   "title": "Module:RoyalArmory"
  },
  {
+  "file": "Module_SailingShips.lua",
+  "title": "Module:SailingShips"
+ },
+ {
   "file": "Module_SetTable.lua",
   "title": "Module:SetTable"
  },
