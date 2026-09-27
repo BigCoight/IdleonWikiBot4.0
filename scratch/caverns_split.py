@@ -299,7 +299,10 @@ def main() -> None:
 
     w.log_in(*upload.credentials(None, None))
     if sandbox:
-        for title, text in {HUB: hub, **subpages}.items():
+        # A sandbox page is not filed: the hub's categories stay off its copy.
+        for title, text in {HUB: hub.replace(HUB_CATEGORIES + "\n", ""), **subpages}.items():
+            if "--only-hub" in sys.argv and title != HUB:
+                continue
             w.edit(SANDBOX + title, text, "Draft of the split of The Caverns")
             print(f"  wrote {SANDBOX + title}")
         return
