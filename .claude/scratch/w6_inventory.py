@@ -1011,6 +1011,8 @@ def row_columns(row: Row) -> list[str]:
 
 
 DONE_IN_W2 = "done in W2"
+#: Out of the sweep by the maintainer's decision (2026-09-28).
+EXCLUDED = "excluded by the maintainer"
 
 
 def scope_of(title: str) -> str | None:
@@ -1021,6 +1023,8 @@ def scope_of(title: str) -> str | None:
         return DONE_IN_W2
     if title == "Sailing" or title.startswith("Sailing/"):
         return DONE_IN_W2
+    if title == "Changelog/0.1.20/Items":
+        return EXCLUDED
     if title.startswith("Events/") or title == "Events":
         return "W3"
     if title in ("Royal Armory", "Sushi Station", "Pets", "Pet Mart"):
@@ -1792,7 +1796,7 @@ def measure(version: str, sections: Path, refresh: bool) -> dict[str, Any]:
     for a, pn in patch_notes.items():
         if a not in art_out:
             p = pages[a]
-            art_out[a] = {"family": "Changelog (patch notes)", "scope": None,
+            art_out[a] = {"family": "Changelog (patch notes)", "scope": scope_of(a),
                           "size": p["size"], "last_editor": p["user"],
                           "last_edited": p["timestamp"][:10], "revid": p["revid"],
                           "tables": 0, "rows": 0, "readers": None}

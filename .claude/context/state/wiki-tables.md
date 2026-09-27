@@ -35,7 +35,9 @@ tables and 749 rows; W2 draws 33 of those tables (536 rows) from game data
 through `Module:Caverns` and `Module:SailingShips`. 14 tables and 213 rows stay
 typed: 5 Caverns tables the game does not hold, and 9 Sailing tables other than
 the ship tables (Artifacts 74 rows, islands 16, captains 8, chests 6 and five
-smaller). They are kept in the inventory, marked *done in W2*.
+smaller). They are kept in the inventory, marked *done in W2*. `Changelog/0.1.20/Items`
+is excluded by the maintainer's decision and marked so; its tables are patch
+notes (kind 4).
 
 ### Families that need a repository the bot does not have
 
@@ -219,7 +221,7 @@ Rows kept by hand per family, kinds 1 and 2; *absent* is game rows missing from 
 | Store rows on single pages | 13 | 0 | 0 | 0 | 445 | 0 | 107,860 | 0 |  |
 | Achievements | 6 | 0 | 0 | 0 | 268 | 0 | 51,363 | 0 |  |
 | Other pages | 1 | 0 | 0 | 0 | 0 | 0 | 54 | 0 |  |
-| Changelog (patch notes) | 847 | 0 | 0 | 0 | 0 | 0 | 5,719,885 | 0 |  |
+| Changelog (patch notes) | 847 | 0 | 0 | 0 | 0 | 0 | 5,719,885 | 0 | excluded by the maintainer |
 
 ## Articles ranked by rows
 
