@@ -184,7 +184,9 @@ them.
 - **`Numdisplay` takes positional numbers only.** `2e-09` or `-2e33` gives
   `<BAD NUMBER>` and files the page under `Category:Error Template
   NumberFormater`. Lua's `string.format('%.10g', v)` writes small values in that
-  notation: write them out in full before they reach `Numdisplay`.
+  notation: write them out in full before they reach `Numdisplay`. A value read
+  from a Cargo query arrives as the string it was stored as and is passed on as
+  written; the risk is a number the module computes.
 - **A chance of 0 is not drawn.** `{{Chancedisplay|0}}` writes `1 in INF`. A
   source with no chance shows a dash or is left out.
 - **An exact figure stays exact.** `Numdisplay` rounds, so `261,725` and
