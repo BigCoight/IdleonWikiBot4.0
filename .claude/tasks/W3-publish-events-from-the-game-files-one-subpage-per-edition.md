@@ -16,6 +16,21 @@ The event pages are hand-kept, every edition of an event is on one page, and
 - what the game files do not hold kept as the wiki has it, such as Daily Dig
   locations.
 
+## The maintainer's request, as given
+
+> Automate all events from game files and extract data for event minigame
+> plays (probability of winning prize tiers), event related drops, event shop
+> data, etc. | Additionally, split up event pages into subpages for each year or
+> edition of the event instead of having them all on the same page. For
+> example, instead of every year of Giftmas on one page, have
+> https://idleon.wiki/wiki/Events/Giftmas/2025 for the 2025 edition, and 2024,
+> 2023 etc. | Cropfall event is missing entirely and needs to be created. Claude
+> should also preserve info that's not found in the game files such as Daily
+> Dig location data.
+
+"etc." is read as every kind of event data the game holds, not only the three
+named.
+
 ## Research first
 
 **Most of this is in the game's code, not in tables.** On 1.22 the bundle names
@@ -33,6 +48,15 @@ event. Measure before designing:
 The current pages: Anniversary, Easter, Falloween, Giftmas, Goldrush, Idle
 Skilling Crossover, Shop, Spring Splendor, Summer Break, Valenslimes Day,
 Valentslimes Day (a second spelling), iOS Release.
+
+## The event sources are Task 6's
+
+The event minigame prizes and odds, the event box loot
+(`_customEvent_OpenEventBox`) and the event shop lineup (`scripts.ActorEvents_670`)
+are read by the bot-side **Task 6**, which starts after Task 5 merges; Task 5
+adds `EventShopRepo` (`NinjaInfo[39]`, 56 upgrades). W3's research finding
+builds on both and does not re-read those sources. The pages and editions are
+W3's.
 
 ## Open questions
 

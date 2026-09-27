@@ -9,6 +9,11 @@ whole before a wiki task.** A wiki task is numbered in series **W** on the board
 - **Nothing is written without the maintainer's go, per change.** Show the plan
   first: every page, what changes on it, and the diff. A go covers the pages it
   names and nothing after them.
+- **The brief is the whole task.** A request that goes beyond it is restated
+  to the maintainer with what it would build, and once confirmed becomes a
+  new task on the board; it is not built in the same session. No background
+  agent or workflow writes code, files or wiki pages without the
+  maintainer's explicit go.
 - **Only through `api.php`** (`https://idleon.wiki/api.php`). Never open the wiki
   in a browser, to read or to write.
 - **The credentials file is the maintainer's.** It sits beside the checkout
@@ -86,6 +91,35 @@ w.edit(title, new, summary)
   and refuse if anything differs beyond the fields the change is meant to touch.
 - A `data.json` page stores nothing. Its `Data:` page stores it: **null-edit the
   `Data:` page** afterwards (`Data:NPCs`, `Data:ItemSource 1` … `4`, and so on).
+
+## A module and its JSON first; Cargo when another page queries
+
+A table of data is drawn from data, and **the default is a module reading
+JSON**: `Module:X` loads `Module:X/data.json` with `mw.loadJsonData` and draws
+the table from one `{{#invoke:X|...}}`. It needs no store, no refill and no
+Recreate data, and one `#invoke` drawing many rows stays under the include-size
+cap.
+
+- **Game data is read from the bot's repositories, never from raw sections**
+  (`version.section(...)`, or a repository's `.section(...)`). A page that
+  needs data no repository holds goes to the Master Architect, and the
+  repository comes first. Recorded as "Repositories first" in
+  `context/decisions/foundations.md`.
+- **One Python module generates one `data.json` page**, under
+  `core/wiki/subjects/`, named after its subject: the page's builder, its row
+  builders and the helpers only it uses. A subject too large for one file
+  becomes a package that still builds one page (`subjects/caverns/`).
+  `data_pages.pages()` lists the subjects. A new page never goes into a
+  shared file.
+- **Add Cargo only where it earns its cost:** rows another page queries (an
+  item's sources and uses), rows stored from many pages (a note on each
+  entity's page), or a filter across subjects. Name the reader that needs it.
+- `mw.loadJsonData` returns a read-only proxy: `#rows` is 0. Iterate with
+  `ipairs` or `pairs`.
+- A page loads a JSON page once, however many times it invokes the module.
+- **A JSON page is capped at 2,097,152 bytes**, the wiki's maximum page size.
+  The largest today is `Module:ItemSource/data.json` at 1,401,346. A subject
+  that outgrows it is split across pages.
 
 ## Cargo
 
@@ -198,6 +232,30 @@ them.
   do). Otherwise call `require('Module:NumberFormater')` directly.
 - A row template wraps its cell: `{{#if:{{{Chance|}}}|{{Chancedisplay|{{{Chance}}}}}|&mdash;}}`.
 
+## Files
+
+- **An upload is a wiki write**: planned and shown first, sent only with the
+  maintainer's go. The bot's account holds `upload` and `reupload`; the wiki
+  takes `png`, `gif`, `jpg`, `jpeg`, `webp` and `svg`, up to 104,857,600 bytes.
+- **No duplicate.** Ask for the file's SHA-1 first
+  (`list=allimages&aisha1=`). An identical file under another name is used, not
+  uploaded again.
+- **No overwrite without a go per file.** A new version of an existing file
+  keeps the old one in its history, and a file another editor uploaded is shown
+  to the maintainer before it is replaced.
+- **Embargoes.** Extractable is not publishable: nothing listed on
+  `IdleOn:Embargoes` or its subpages is uploaded.
+
+## Deleting
+
+- **The bot deletes only subpages of its own account's `User:<account>/sandbox/`**,
+  a limit the client enforces. Nothing else is deleted by the bot; anything
+  else is the maintainer's to delete.
+- A sandbox page another account has edited, or one linked or transcluded from
+  outside the sandbox, is refused and listed.
+- The maintainer names each page to delete. A deletion is reversible:
+  `Special:Undelete` restores the page and its history.
+
 ## Checking before and after
 
 - **Render before handing over.** `action=parse` with `text=` renders against
@@ -226,8 +284,10 @@ them.
   presentation pages, once), `wiki-edit-once` (one article, one edit, no marker),
   `wiki-item-migrate`, `wiki-upload`, `wiki-changes`. Every one prints its plan
   and sends nothing without `--upload`.
-- Scripts in `.claude/scratch/`: `purge_embedding.py`, `null_edit_items.py`,
-  `refill_written.py`, and `npc_migrate.py`, the model for an article migration:
+- Scripts: in `scratch/` on the wiki branch, and in `.claude/scratch/` once it
+  is merged into `main` (the paths in this guide are `main`'s):
+  `purge_embedding.py`, `null_edit_items.py`, `refill_written.py`, and
+  `npc_migrate.py`, the model for an article migration:
   notes carried word for word, store calls counted before and after, text
   between rows refused, idempotence checked, and the page re-read at write time.
 - **Use the default archive root.** A relative `--archive-root` loses the
