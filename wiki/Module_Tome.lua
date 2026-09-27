@@ -4,7 +4,7 @@
 -- game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store   emits one {{TomeStore}} per line. Data:Tome calls this, and that
+-- p.store   emits one TomeStore per line. Data:Tome calls this, and that
 --           is what fills the Cargo table.
 -- p.count   how many lines the data holds, for a page that wants to say.
 

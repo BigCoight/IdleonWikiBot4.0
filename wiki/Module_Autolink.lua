@@ -6,7 +6,7 @@
 -- game's and the links stay the wiki's.
 --
 -- THE TERMS ARE NOT IN HERE. They are rows of the AutolinkTerms Cargo table,
--- written in plain wikitext on Data:Autolink with {{AutolinkTerm|...}}. Adding
+-- written in plain wikitext on Data:Autolink with AutolinkTerm calls. Adding
 -- a word is adding a line there; nobody has to edit Lua to change what links.
 -- This module is mechanism only.
 --

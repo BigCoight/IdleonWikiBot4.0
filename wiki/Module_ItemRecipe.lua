@@ -7,7 +7,7 @@
 -- One data page, two tables: the headers and the steps are one subject and a
 -- module may fill any number of tables from the page it reads.
 --
--- p.store  emits {{ItemRecipeStore}} per recipe and {{ItemRecipeStepStore}}
+-- p.store  emits ItemRecipeStore per recipe and ItemRecipeStepStore
 --          per step. Data:ItemRecipe calls this.
 -- p.count  how many recipes and steps the data holds.
 

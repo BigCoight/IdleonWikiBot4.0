@@ -4,7 +4,7 @@
 -- game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store  emits one {{ItemDataStore}} per item. Data:Item calls this, and that
+-- p.store  emits one ItemDataStore per item. Data:Item calls this, and that
 --          is what fills the ItemData Cargo table.
 -- p.count  how many items the data holds. For checking a run landed.
 
@@ -20,7 +20,7 @@ local function value(one)
     return tostring(one)
 end
 
--- The parameters {{ItemDataStore}} takes, in the order it declares them. Named
+-- The parameters ItemDataStore takes, in the order it declares them. Named
 -- once so the call below cannot drift from the template by a typo in one arm.
 local FIELDS = {
     'internalName', 'name', 'nameKey', 'slabOrder',
@@ -36,7 +36,7 @@ local FIELDS = {
 -- template takes it lowercase like every other parameter.
 local PARAMETER = { Type = 'type' }
 
--- One slice of the items, as {{ItemDataStore}} calls.
+-- One slice of the items, as ItemDataStore calls.
 --
 -- `from` and `to` count from 1 and are inclusive. The calling is split across
 -- several Data: pages; the JSON page holding the data is not. MediaWiki's

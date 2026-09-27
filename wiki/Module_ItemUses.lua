@@ -4,7 +4,7 @@
 -- the game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store  emits one {{ItemUsesStore}} per row. Data:ItemUses calls this.
+-- p.store  emits one ItemUsesStore per row. Data:ItemUses calls this.
 -- p.count  how many use rows the data holds. For checking a run landed.
 
 local data = mw.loadJsonData('Module:ItemUses/data.json')

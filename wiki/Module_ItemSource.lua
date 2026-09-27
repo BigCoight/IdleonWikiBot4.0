@@ -4,7 +4,7 @@
 -- the game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store  emits one {{ItemSourceStore}} per source row, for the slice asked
+-- p.store  emits one ItemSourceStore per source row, for the slice asked
 --          for. The Data:ItemSource pages call this, and that is what fills
 --          the ItemSourceData Cargo table.
 -- p.count  how many source rows the data holds. For checking a run landed.
@@ -19,7 +19,7 @@ local function value(one)
     return tostring(one)
 end
 
--- The parameters {{ItemSourceStore}} takes, in the order it declares them.
+-- The parameters ItemSourceStore takes, in the order it declares them.
 -- Named once so the call below cannot drift from the template by a typo in one
 -- arm.
 local FIELDS = {
@@ -27,7 +27,7 @@ local FIELDS = {
     'quantity', 'chance', 'table', 'rolls', 'namedBy', 'origin', 'runtime',
 }
 
--- One slice of the rows, as {{ItemSourceStore}} calls.
+-- One slice of the rows, as ItemSourceStore calls.
 --
 -- `from` and `to` count from 1 and are inclusive. The calling is split across
 -- several Data: pages; the JSON page holding the data is not. MediaWiki's

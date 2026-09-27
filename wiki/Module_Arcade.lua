@@ -4,7 +4,7 @@
 -- game's own files. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation and glue.
 --
--- p.store  emits one {{ArcadeShopStore}} per bonus. Data:Arcade calls this, and
+-- p.store  emits one ArcadeShopStore per bonus. Data:Arcade calls this, and
 --          that is what fills the ArcadeShop Cargo table.
 -- p.shop   draws a named set of bonuses as a grid, for a shop rotation.
 -- p.count  how many bonuses the shop holds.

@@ -3,7 +3,7 @@
 -- The data page is written by IdleonWikiBot from the game's files and must not
 -- be edited. This module is presentation and glue, and is safe to edit.
 --
---   p.store    one {{TalentStore}} per talent. Called by Data:Talents.
+--   p.store    one TalentStore per talent. Called by Data:Talents.
 --   p.talents  how many talents the data holds.
 --
 -- Tab membership is Module:TalentTab and Data:Talent tabs.
