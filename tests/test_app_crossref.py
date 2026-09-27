@@ -92,7 +92,7 @@ class TestWhereATableReadPoints:
     """The mapping backwards: which repositories are built from a section.
 
     A click on `CustomLists.Research` in a rule has to land somewhere always
-    correct, and `Research` is three repositories. So the destination is the
+    correct, and `Research` is five repositories. So the destination is the
     section and the page lists what it found -- picking one would be a
     confident wrong answer in the form a reader goes and checks.
     """
@@ -103,6 +103,7 @@ class TestWhereATableReadPoints:
         # like any other, so it belongs in the list like any other.
         found = crossref.repositories_by_section(frozenset({"Research"}))
         assert found["Research"] == [
+            "ArmoryUpgradeRepo",
             "ButtonTaskRepo",
             "ReadoutRepo",
             "SushiRepo",

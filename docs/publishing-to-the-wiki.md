@@ -257,7 +257,7 @@ account.
 
 ## What the bot maintains every patch
 
-**Ten pages, and nothing else.** These are the only pages any run writes, and
+**The pages in the table below, and nothing else.** They are the only pages any run writes, and
 every one of them is replaced whole from the game's own files. Everything else
 on the wiki — the modules, the store templates, the display templates, the notes
 pages, the articles — is written once and then belongs to whoever maintains the
@@ -286,7 +286,9 @@ checked rather than rewriting eight nobody has looked at.
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
 | `Module:Quest/data.json` | `QuestData` |
+| `Module:RoyalArmory/data.json` | `RoyalArmory` |
 | `Module:Spelunking/data.json` | `SpelunkingRocks`, `SpelunkingTunnels`, `SpelunkingShop`, `SpelunkingElixirs`, `SpelunkingHauls`, `SpelunkingAmber`, `SpelunkingChapters` |
+| `Module:SushiStation/data.json` | `Sushi`, `SushiUpgrades` |
 | `Module:Talent/data.json` | `Talents` |
 | `Module:TalentTab/data.json` | `TalentTabs` |
 | `Module:Tome/data.json` | `Tome` |

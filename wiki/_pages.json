@@ -84,12 +84,20 @@
   "title": "Data:Quests"
  },
  {
+  "file": "Data_Royal_Armory.wiki",
+  "title": "Data:Royal Armory"
+ },
+ {
   "file": "Data_Spelunking.wiki",
   "title": "Data:Spelunking"
  },
  {
   "file": "Data_Spelunking_Notes.wiki",
   "title": "Data:Spelunking Notes"
+ },
+ {
+  "file": "Data_Sushi_Station.wiki",
+  "title": "Data:Sushi Station"
  },
  {
   "file": "Data_Talent_notes.wiki",
@@ -208,12 +216,20 @@
   "title": "Module:Quest"
  },
  {
+  "file": "Module_RoyalArmory.lua",
+  "title": "Module:RoyalArmory"
+ },
+ {
   "file": "Module_SetTable.lua",
   "title": "Module:SetTable"
  },
  {
   "file": "Module_Spelunking.lua",
   "title": "Module:Spelunking"
+ },
+ {
+  "file": "Module_SushiStation.lua",
+  "title": "Module:SushiStation"
  },
  {
   "file": "Module_Talent.lua",
@@ -460,6 +476,14 @@
   "title": "Template:QuestStore"
  },
  {
+  "file": "Template_RoyalArmoryStore.wiki",
+  "title": "Template:RoyalArmoryStore"
+ },
+ {
+  "file": "Template_RoyalArmoryTable.wiki",
+  "title": "Template:RoyalArmoryTable"
+ },
+ {
   "file": "Template_SetTable.wiki",
   "title": "Template:SetTable"
  },
@@ -554,6 +578,22 @@
  {
   "file": "Template_StatueDataStore.wiki",
   "title": "Template:StatueDataStore"
+ },
+ {
+  "file": "Template_SushiStore.wiki",
+  "title": "Template:SushiStore"
+ },
+ {
+  "file": "Template_SushiTable.wiki",
+  "title": "Template:SushiTable"
+ },
+ {
+  "file": "Template_SushiUpgradeStore.wiki",
+  "title": "Template:SushiUpgradeStore"
+ },
+ {
+  "file": "Template_SushiUpgradeTable.wiki",
+  "title": "Template:SushiUpgradeTable"
  },
  {
   "file": "Template_TalentFromStore.wiki",

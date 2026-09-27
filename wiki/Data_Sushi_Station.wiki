@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores one row of the '''Sushi''' Cargo table per sushi and one row of the '''SushiUpgrades''' table per station upgrade, from the data [[Module:SushiStation/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:SushiTable]], [[Template:SushiUpgradeTable]] or [[Module:SushiStation]].<br/>Blanking this page empties both tables, and every page querying them goes blank with them.
+}}
+
+{{#invoke:SushiStation|store}}

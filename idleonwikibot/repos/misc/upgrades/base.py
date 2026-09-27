@@ -48,12 +48,16 @@ class TieredUpgradeRepo(Repository[TieredUpgrade]):
             name, has_tooltip = _strip_tooltip(row[0])
             try:
                 upgrade = self.row_model.from_row(
-                    [name, *row[1:]], has_tooltip=has_tooltip
+                    [name, *row[1:]], has_tooltip=has_tooltip, **self.placed(index)
                 )
             except ValueError as error:
                 self.version.problem(f"{self.sections[0]}[{index}]: {error}")
                 continue
             self.add(str(upgrade.name), upgrade)
+
+    def placed(self, index: int) -> dict[str, Any]:
+        """Fields row ``index`` takes from outside its own row. None by default."""
+        return {}
 
 
 def _strip_tooltip(raw: Any) -> tuple[str, bool]:

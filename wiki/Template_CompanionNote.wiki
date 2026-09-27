@@ -30,6 +30,10 @@ the table shown on [[Data:Companion notes]]. Entries belong on that page.
 |-
 | <code>hasUpgrade</code> || no || Any value shows this companion's upgraded bonus, upgraded power and upgrade cost. Nothing in the game marks which <code>+</code> versions are released, so this list is kept by hand.
 |-
+| <code>inPetMart</code> || no || Any value marks the companion as sold at the Pet Mart. The game's files hold no Pet Mart stock: the shop's daily stock comes from the game's server.
+|-
+| <code>petMartPrice</code> || no || What the Pet Mart charges, a whole number. Shown on the companion tables only where <code>inPetMart</code> is set.
+|-
 | <code>page</code> || no || Restricts the entry to one page. Omitted, it is stored against <code>*</code> and used everywhere.
 |}
 
@@ -57,6 +61,8 @@ template, and the bot never overwrites them.
  |Colour=String
  |ColourValue=String
  |HasUpgrade=String
+ |InPetMart=String
+ |PetMartPrice=Integer
 }}</noinclude><includeonly>{{#cargo_store:_table=CompanionNotes
  |CompanionName={{{1|{{{name|}}}}}}
  |NameKey={{#replace:{{#replace:{{{1|{{{name|}}}}}}|&#39;|}}|'|}}
@@ -66,6 +72,8 @@ template, and the bot never overwrites them.
  |Image={{{image|}}}
  |Colour={{{colour|{{{color|}}}}}}
  |HasUpgrade={{{hasUpgrade|}}}
+ |InPetMart={{{inPetMart|}}}
+ |PetMartPrice={{{petMartPrice|}}}
  |ColourValue={{#switch:{{{colour|{{{color|}}}}}}|Blue=rgba(108, 200, 254, 0.5)|Yellow=rgba(254, 222, 113, 0.5)|Purple=rgba(248, 192, 254, 0.5)|Green=rgba(100, 242, 94, 0.5)|#default={{{colour|{{{color|}}}}}}}}
 }}
 |-
@@ -75,4 +83,6 @@ template, and the bot never overwrites them.
 | {{{source|}}}
 | {{{image|}}}
 | {{{colour|{{{color|}}}}}}
-| {{{hasUpgrade|}}}</includeonly>
+| {{{hasUpgrade|}}}
+| {{{inPetMart|}}}
+| {{{petMartPrice|}}}</includeonly>

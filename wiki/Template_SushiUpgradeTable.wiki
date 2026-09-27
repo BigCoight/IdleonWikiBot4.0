@@ -1,0 +1,21 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''SushiUpgrades''' Cargo table, which [[Data:Sushi Station]] fills from [[Module:SushiStation/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
+}}
+
+Every upgrade to the Sushi Station, in the order the game lists them, with the
+Research level each needs.
+
+=== Usage ===
+<pre>{{SushiUpgradeTable}}</pre>
+
+=== Cost Mult ===
+What the price is multiplied by for each level already bought. The first price
+depends on where the upgrade is listed and on a save, so it is not shown.
+
+=== X in a bonus ===
+Stands for a number the game fills in from a save.
+</noinclude><includeonly>{{#invoke:SushiStation|upgrades}}</includeonly>

@@ -63,16 +63,38 @@ class TesseractUpgrade(TieredUpgrade):
 
 
 class ArmoryUpgrade(TieredUpgrade):
-    """`ArmoryUpg`'s rows, which name a cost type out of twenty-eight."""
+    """`ArmoryUpg`'s rows, and the shelf of the Armory each upgrade sits on.
 
-    #: The developer's notes: `Cost TYPE`. Twenty-eight values across the 83
-    #: rows, which is the kingdom's resources rather than a handful of
-    #: currencies.
+    **Two columns describe a shelf rather than the row's upgrade.** The upgrade
+    on shelf *k* is `ArmoryUpg[Research[43][k]]`, but the screen reads the
+    resource and the unlock threshold at `ArmoryUpg[k]`: *"Shelf #k+1 of the
+    Armory requires `ArmoryUpg[k][6]` - total more upgrades"*, beside
+    `RGres{ArmoryUpg[k][3]}.png`. So :attr:`cost_type` and
+    :attr:`unlock_requirement` are the shelf at this row's position, and
+    :attr:`shelf_cost_type` and :attr:`shelf_requires` are the shelf this
+    row's upgrade is on.
+    """
+
+    #: The developer's notes: `Cost TYPE`. The resource the shelf at this row's
+    #: position is paid in. Twenty-eight values across the 83 rows.
     cost_type: Count = at(3)
+    #: The total upgrades bought at which the shelf at this row's position
+    #: opens. Rises through the table: 0, 1, 4 … 2800, then `8800` on the last
+    #: 13 rows, which are past the last shelf.
+    unlock_requirement: Count = at(6)
     #: The developer's notes: `filler`. `0` on all 83 rows.
     filler_1: Numeric = at(7)
     #: The developer's notes: `filler`. `0` on all 83 rows.
     filler_2: Numeric = at(8)
+
+    #: The shelf holding this upgrade, counting from 0: its position in
+    #: `Research[43]`. None for the 14 upgrades the list leaves out, which the
+    #: game does not draw.
+    shelf: Count | None = None
+    #: The resource the shelf holding this upgrade is paid in.
+    shelf_cost_type: Count | None = None
+    #: The total upgrades bought at which the shelf holding this upgrade opens.
+    shelf_requires: Count | None = None
 
 
 class GrimoireUpgrade(TieredUpgrade):

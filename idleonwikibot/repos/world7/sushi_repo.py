@@ -13,12 +13,11 @@ NAMES, CATEGORY, LABEL, BASE, DESCRIPTION, BONUS = 30, 33, 34, 35, 36, 37
 class SushiRepo(Repository[Sushi]):
     """`Research`, read at six entries, keyed by the sushi's name.
 
-    They are not all parallel, and reading them as though they were is the trap.
-    Names, descriptions and bonuses are 63 long, one per sushi. The category row
-    is 58 -- one per sushi that has a knowledge type -- and each of its values
-    indexes an eleven-entry table of labels and base values. So a sushi's
-    knowledge takes two hops, and the five past the end of the category list
-    have none rather than borrowing another sushi's.
+    They are not all parallel. Names, descriptions and bonuses are one per
+    sushi, 64 on 1.22. The category row is 59, and each of its values indexes
+    an eleven-entry table of labels and base values, so a sushi's knowledge
+    takes two hops. A sushi past the end of the category row takes category 0,
+    which is what the game's `asNumber` makes of the missing entry.
     """
 
     sections = ("Research",)
@@ -51,15 +50,14 @@ class SushiRepo(Repository[Sushi]):
 
         known = min(len(labels), len(bases))
         for index, name in enumerate(names):
-            which: int | None = None
-            if index < len(categories):
-                which = int(str(categories[index]))
-                if not 0 <= which < known:
-                    self.version.problem(
-                        f"Sushi {name!r} names knowledge type {which}, which the "
-                        f"{known}-entry knowledge table has not got"
-                    )
-                    which = None
+            named = int(str(categories[index])) if index < len(categories) else 0
+            which: int | None = named
+            if not 0 <= named < known:
+                self.version.problem(
+                    f"Sushi {name!r} names knowledge type {named}, which the "
+                    f"{known}-entry knowledge table has not got"
+                )
+                which = None
             self.add(
                 str(name).replace("_", " ").strip(),
                 Sushi(

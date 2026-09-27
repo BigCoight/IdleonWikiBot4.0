@@ -1,0 +1,22 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''RoyalArmory''' Cargo table, which [[Data:Royal Armory]] fills from [[Module:RoyalArmory/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it.
+}}
+
+The Royal Armory's shelves in the order the game draws them, and the upgrades on
+no shelf in a collapsed table beneath.
+
+=== Usage ===
+<pre>{{RoyalArmoryTable}}</pre>
+
+=== Resource names ===
+The game names no royal resource. [[Module:RoyalArmory]] holds the wiki's
+names in its <code>RESOURCES</code> list, by the game's index; a resource with
+no entry shows as ''Resource N''.
+
+=== X in a description ===
+Stands for a number the game fills in from a save.
+</noinclude><includeonly>{{#invoke:RoyalArmory|table}}</includeonly>

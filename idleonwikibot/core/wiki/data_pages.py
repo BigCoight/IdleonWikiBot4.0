@@ -44,6 +44,7 @@ from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.use_kind import UseKind
+from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.repos.arcade.arcade_bonus_repo import ArcadeBonusRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
@@ -56,6 +57,7 @@ from idleonwikibot.repos.misc.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
+from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
@@ -69,6 +71,10 @@ from idleonwikibot.repos.world7.spelunking.elixir_repo import ElixirRepo
 from idleonwikibot.repos.world7.spelunking.haul_repo import HaulRepo
 from idleonwikibot.repos.world7.spelunking.tunnel_repo import TunnelRepo
 from idleonwikibot.repos.world7.spelunking.upgrade_repo import UpgradeRepo
+from idleonwikibot.repos.world7.sushi_repo import SushiRepo
+from idleonwikibot.repos.world7.sushi_station_upgrade_repo import (
+    SushiStationUpgradeRepo,
+)
 
 #: What the game writes as a companion's bonus for a row it has not released.
 #: The developer's own sentence, and a better answer than anything derived.
@@ -1352,6 +1358,200 @@ def arcade_data(source: Source, version: str) -> DataPage:
     )
 
 
+#: The smallest max level the levelled-upgrade tables write for "no limit". The
+#: developer's notes: `Max LV (99999 = infinite)`; the Armory writes 999999.
+ARMORY_NO_LIMIT = 99999
+
+
+def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
+    """Every upgrade the Armory holds: the 69 on shelves in shelf order, then the rest.
+
+    ``shelf`` counts from 1, as the game's own *"Shelf #N"* does, and is None
+    for an upgrade on no shelf. ``resource`` and ``requires`` are that shelf's:
+    what it is paid in and the total upgrades at which it opens. A shelf past
+    the last upgrade carries a requirement of 8800, and none is published.
+
+    ``baseCost`` and ``costScaling`` are the table's own columns. The price the
+    game charges also scales with the shelf and reads a save, and neither is
+    published.
+
+    ``maxLevel`` is None where the game writes its "no limit" number.
+    """
+    upgrades = source.repo(ArmoryUpgradeRepo).as_list
+    rows: list[dict[str, Any]] = []
+    for at, one in enumerate(upgrades):
+        assert isinstance(one, ArmoryUpgrade)
+        name = str(one.name)
+        most = int(one.max_level)
+        rows.append(
+            {
+                "shelf": one.shelf + 1 if one.shelf is not None else None,
+                "row": at,
+                "name": name,
+                "nameKey": _name_key(name),
+                "description": str(one.description),
+                "resource": one.shelf_cost_type,
+                "requires": one.shelf_requires,
+                "baseCost": _whole(one.base_cost),
+                "costScaling": _whole(one.cost_scaling),
+                "bonusPerLevel": _whole(one.value),
+                "maxLevel": None if most >= ARMORY_NO_LIMIT else most,
+            }
+        )
+    rows.sort(
+        key=lambda row: (row["shelf"] is None, row["shelf"] or 0, row["row"])
+    )
+    return rows
+
+
+def royal_armory_data(source: Source, version: str) -> DataPage:
+    """The Royal Armory's upgrades and the shelves they sit on."""
+    rows = royal_armory_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "upgrades": len(rows),
+            "shelves": sum(1 for row in rows if row["shelf"] is not None),
+        },
+        "upgrades": rows,
+    }
+    return DataPage(
+        title="Module:RoyalArmory/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="RoyalArmory-data.json",
+    )
+
+
+#: What the sushi station's upgrade table writes as a max level to mean none:
+#: `CanWeBuyUpg` lets any level through where the max is above this.
+SUSHI_NO_LIMIT = 998
+
+
+def _multiplier(value: float) -> str:
+    """A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it.
+
+    Two decimals always, a whole million shortened to ``M``: 2 is ``2.00``, 1.3
+    is ``1.30``. The game's trailing ``#`` is dropped, as the sushi screen drops
+    it.
+    """
+    if value > 1e6:
+        return f"{round(value / 1e6 * 100) / 100:.2f}M"
+    return f"{round(value * 100) / 100:.2f}"
+
+
+def _sushi_unlock(text: str, bonus: float) -> str:
+    """A sushi's unlock sentence with its number in, as the Bonus screen draws it.
+
+    ``{`` is the bonus, rounded. ``}`` is the multiplier ``1 + bonus/100``. Both
+    come from the game's own drawing of `Research[36]` against `Research[37]`.
+    """
+    return text.replace("{", str(round(bonus))).replace(
+        "}", _multiplier(1 + bonus / 100)
+    )
+
+
+def sushi_rows(source: Source) -> list[dict[str, Any]]:
+    """Every sushi, by tier.
+
+    ``tier`` counts from 1, which is what the wiki numbers the pictures by:
+    ``Sushi Station Sushi 1.png`` is Fish Eggs, the game's row 0.
+    ``unlockBonus`` is the sentence the Bonus screen draws, numbers filled in.
+    ``knowledge`` is the game's label, marks left in: the number in it reads a
+    save.
+    """
+    rows: list[dict[str, Any]] = []
+    for one in source.repo(SushiRepo).as_list:
+        name = str(one.name)
+        rows.append(
+            {
+                "tier": int(one.index) + 1,
+                "name": name,
+                "nameKey": _name_key(name),
+                "unlockBonus": _sushi_unlock(
+                    str(one.unlock_description), float(one.unlock_bonus)
+                ),
+                "bonus": _whole(one.unlock_bonus),
+                "knowledgeCategory": one.knowledge_category,
+                "knowledge": str(one.knowledge_label),
+                "knowledgeBase": _whole(one.knowledge_base),
+            }
+        )
+    rows.sort(key=lambda row: row["tier"])
+    return rows
+
+
+def _sushi_research_level(slot: int) -> int:
+    """The Research level the upgrade in ``slot`` needs: the game's ``UpgLvREQ``."""
+    return math.floor(
+        1
+        + min(2, slot)
+        + min(4, slot)
+        + 3 * slot
+        - max(0, slot - 4)
+        - max(0, slot - 8)
+        + slot // 6
+        + slot // 17
+    )
+
+
+def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
+    """Every upgrade to the station, in the order the Upgrades screen lists them.
+
+    ``order`` counts from 1. ``row`` is the game's own row, which is what the
+    wiki names the pictures by: ``SushiUpg41.png`` is Hourly Wage Meter, listed
+    first. ``maxLevel`` is None where the game writes its "no limit" number.
+    ``costExponent`` and ``costMultiplier`` are the table's own columns; a
+    multiplier of 0 is read by the game as 1.
+    """
+    rows: list[dict[str, Any]] = []
+    for at, one in enumerate(source.repo(SushiStationUpgradeRepo).as_list):
+        name = str(one.name)
+        slot = int(one.display_order)
+        most = int(one.max_level)
+        rows.append(
+            {
+                "order": slot + 1 if slot >= 0 else None,
+                "row": at,
+                "name": name,
+                "nameKey": _name_key(name),
+                "description": str(one.description),
+                "researchLevel": _sushi_research_level(slot) if slot >= 0 else None,
+                "bonusPerLevel": _whole(one.bonus_per_level),
+                "maxLevel": None if most > SUSHI_NO_LIMIT else most,
+                "costExponent": _whole(one.cost_exponent),
+                "costMultiplier": _whole(one.cost_multiplier),
+            }
+        )
+    rows.sort(key=lambda row: (row["order"] is None, row["order"] or 0, row["row"]))
+    return rows
+
+
+def sushi_station_data(source: Source, version: str) -> DataPage:
+    """The sushi and the station's upgrades."""
+    sushi = sushi_rows(source)
+    upgrades = sushi_upgrade_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "sushi": len(sushi),
+            "upgrades": len(upgrades),
+        },
+        "sushi": sushi,
+        "upgrades": upgrades,
+    }
+    return DataPage(
+        title="Module:SushiStation/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="SushiStation-data.json",
+    )
+
+
 #: The scalar fields an item's kind-specific block can hold, in the order the
 #: declaration lists them. **Only scalars**: Cargo has no nesting, so the seven
 #: blocks that are objects -- `cardData`, `stampData`, `statueData`,
@@ -1889,6 +2089,8 @@ def pages(source: Source, version: str) -> list[DataPage]:
         tome_data(source, version),
         spelunking_data(source, version),
         arcade_data(source, version),
+        royal_armory_data(source, version),
+        sushi_station_data(source, version),
         quest_data(source, version),
         npc_data(source, version),
         dialogue_data(source, version),

@@ -5,6 +5,11 @@ Presentation only; safe to edit.
 Tournament power comes from the game: <code>PetTournyPOW</code> reads one
 column for a companion and another for its upgraded copy.
 
+The Pet Mart column is kept by hand on [[Data:Companion notes]]: the game's
+files hold no Pet Mart stock or price, which come from the game's server. A
+companion shows its price where its note sets <code>inPetMart</code> and a
+<code>petMartPrice</code>, and a dash otherwise.
+
 The upgrade price is what Pet Mart+ charges. Seven companions the shop does not
 sell carry a sentinel in that column and publish no price.
 
@@ -82,6 +87,8 @@ query's result is a strip marker: it cannot be compared with
 {{#if:{{{TournamentPower|}}}|[[File:Tournament Power.png{{!}}link=]] {{{TournamentPower}}}{{#if:{{#cargo_query:tables=CompanionNotes|fields=HasUpgrade|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND HasUpgrade LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#if:{{{TournamentPowerPlus|}}}|<br/>'''Upgraded:''' [[File:Tournament Power.png{{!}}link=]] {{{TournamentPowerPlus}}}}}}}|&mdash;}}
 </td><td>
 {{#if:{{#cargo_query:tables=CompanionNotes|fields=HasUpgrade|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND HasUpgrade LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#if:{{{UpgradeCost|}}}|{{{UpgradeCost}}} {{ItemDisplay|Pet Crystal}}s|&mdash;}}|&mdash;}}
+</td><td>
+{{#if:{{#cargo_query:tables=CompanionNotes|fields=PetMartPrice|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND InPetMart LIKE '_%' AND PetMartPrice IS NOT NULL|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=CompanionNotes|fields=PetMartPrice|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND InPetMart LIKE '_%' AND PetMartPrice IS NOT NULL|order by=Page DESC|limit=1|format=list|more results text=|default=}}|&mdash;}}
 </td><td>
 {{#if:{{{RecycleCrystals|}}}|{{{RecycleCrystals}}} {{ItemDisplay|Pet Crystal}}s|&mdash;}}
 </td></tr></includeonly>

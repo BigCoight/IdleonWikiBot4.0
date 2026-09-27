@@ -1,0 +1,61 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:RoyalArmory/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''RoyalArmory''' table.
+}}
+
+Declares and fills the '''RoyalArmory''' Cargo table — every upgrade in the
+Royal Armory. [[Data:Royal Armory]] calls it once per upgrade.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+Run '''Create data''' after changing the declaration:
+[[Special:RecreateCargoData/RoyalArmoryStore]].
+
+=== Shelf ===
+Where the game draws the upgrade, counting from 1 as its own ''Shelf #N'' does.
+Empty for the upgrades the game's shelf order leaves out: they are in its files
+and on no shelf.
+
+=== Resource and Requires ===
+Both belong to the shelf. <code>Resource</code> is what the shelf is paid in, by
+the game's index; the game names no resource and draws
+<code>RGres''N''.png</code>. <code>Requires</code> is the total number of Armory
+upgrades bought at which the shelf opens.
+
+=== BaseCost and CostScaling ===
+The game's own two columns. The price it charges also grows with the shelf and
+reads a save, and neither is here.
+
+=== MaxLevel ===
+Empty where the game writes its "no limit" number.
+
+=== Cargo Declare ===
+{{#cargo_declare:_table=RoyalArmory
+ |Shelf=Integer
+ |RowIndex=Integer
+ |Name=String
+ |NameKey=String
+ |Description=Text
+ |Resource=Integer
+ |Requires=Integer
+ |BaseCost=Float
+ |CostScaling=Float
+ |BonusPerLevel=Float
+ |MaxLevel=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=RoyalArmory
+ |Shelf={{{shelf|}}}
+ |RowIndex={{{row|}}}
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |Description={{{description|}}}
+ |Resource={{{resource|}}}
+ |Requires={{{requires|}}}
+ |BaseCost={{{baseCost|}}}
+ |CostScaling={{{costScaling|}}}
+ |BonusPerLevel={{{bonusPerLevel|}}}
+ |MaxLevel={{{maxLevel|}}}
+}}</includeonly>
