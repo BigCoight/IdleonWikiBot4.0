@@ -4,7 +4,7 @@
 
 - `tasks/done/what-the-saved-1-21-corpus-is-behind-on.md` (from Task A118)
 - `tasks/done/sixty-one-files-are-over-the-four-hundred-line-cap.md` (from Task A116)
-- `tasks/render-an-assignment-used-as-an-expression-with-its-parentheses.md` (from Task A117)
+- `tasks/done/render-an-assignment-used-as-an-expression-with-its-parentheses.md` (from Task A117)
 
 Unrelated to each other, merged because a worker reloads the project's context
 on every spawn.
