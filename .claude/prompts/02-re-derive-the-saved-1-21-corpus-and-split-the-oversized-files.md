@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | 2 — Re-derive the saved corpora, split the files over the cap, and render an assignment used as an expression |
+| **Task** | 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots |
 | **Brief** | [`.claude/tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md`](../tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md) |
 | **Model** | **Opus** |
 | **Effort** | **`medium`**, with `ultrathink` as the prompt's first line — `/effort medium` |
@@ -25,7 +25,7 @@ ultrathink
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 2 — Re-derive the saved corpora, split the files over the cap, and render an assignment used as an expression
+TASK: 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots
 BRIEF: .claude/tasks/02-re-derive-the-saved-1-21-corpus-and-split-the-oversized-files.md
 
 1. READ your brief and the files it names. That list is complete.

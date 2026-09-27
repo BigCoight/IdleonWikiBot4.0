@@ -1,10 +1,11 @@
-# Task 2 — Re-derive the saved corpora, split the files over the cap, and render an assignment used as an expression
+# Task 2 — Re-derive the saved corpora, split the files over the cap, render an assignment used as an expression, and propose names for Jelly's save slots
 
-**Absorbs three residues**, each read in full:
+**Absorbs four residues**, each read in full:
 
 - `tasks/done/what-the-saved-1-21-corpus-is-behind-on.md` (from Task A118)
 - `tasks/done/sixty-one-files-are-over-the-four-hundred-line-cap.md` (from Task A116)
 - `tasks/done/render-an-assignment-used-as-an-expression-with-its-parentheses.md` (from Task A117)
+- `tasks/done/propose-names-for-the-jelly-operation-save-slots.md` (from Task 1)
 
 Unrelated to each other, merged because a worker reloads the project's context
 on every spawn.
@@ -76,7 +77,22 @@ The residue file names the two modules.
 
 ---
 
-## Across all three
+## Part 4 — Proposed names for Jelly Operation's save slots
+
+1.22 saves Jelly Operation under `save.Research`, and nothing names a slot of it.
+`[16]`, `[17]` and `[18]` are new on 1.22, every read of them a `JellyOperation`
+rule; `[7][9]` to `[7][14]` are read by the same rules. The residue's table
+gives each slot's rules. **Proposed, not confirmed**: a rule shows use, which
+ranks below the developer.
+
+**Acceptance.** A `proposed` entry for each slot a rule's arithmetic settles,
+quoting the rule; nothing for a slot it leaves open.
+`logic --with-proposals --version 1.22 JellyOperation UpgradeQTY` marks the
+proposal `?`; default output unchanged.
+
+---
+
+## Across all four
 
 Tests, `ruff`, `mypy --strict` clean; test count has not fallen. **Run the suite
 where the archive is, not in a worktree**, and say which you used — task A118
