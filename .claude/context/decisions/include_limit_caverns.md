@@ -157,9 +157,14 @@ font glyph.**
 - The Cove's upgrades, Cosmo's majiks, Bolaia's studies, the Gambit's bonuses
   and the monuments' rewards are drawn in-game as text with no per-row icon,
   so their tables have no picture column.
-- Every currency picture (beside a price, a cost or a requirement) is 24px,
-  one `CURRENCY_SIZE` in `Module:Caverns`; a row's own picture keeps its
-  size. The maintainer's instruction. The Fountain's currencies are
+- Every currency picture (beside a price, a cost or a requirement) is drawn
+  by the shared `Module:CurrencyIcon` / `Template:CurrencyIcon`: at its own
+  size, capped by CSS `max-width` in `Template:CurrencyIcon/styles.css`
+  (TemplateStyles), 24px unless the call asks for 16 or 32. A size in the file
+  link would be a fixed width, and MediaWiki scales a smaller picture up to
+  it. Harp notes are capped at 16px. A row's own picture keeps its size. The
+  maintainer's instruction, and the template is meant for currencies beyond
+  the Caverns. The Fountain's currencies are
   `HoleFountainCoin<n>`, the sprite the game draws for currency `n`.
 
 ## Store modules

@@ -27,6 +27,10 @@ renderer: false
   Fountain upgrades, the Cove's shapes, schematics 94-105 and the 17th
   measurement (a glyph of `font-324`). Rupies carry names the wiki keeps in
   `Module:Caverns`.
+- **`Template:CurrencyIcon`** (with `Module:CurrencyIcon` and its TemplateStyles
+  sheet) draws any currency picture at its own size, capped by CSS max-width
+  at 24px (16 or 32 on request); the Caverns tables use it. `wiki-pages`
+  creates a `.css` page as `sanitized-css`.
 - A slow test holds every ported rule to the text it was copied from (28
   rules), so a patch that changes one fails the suite.
 

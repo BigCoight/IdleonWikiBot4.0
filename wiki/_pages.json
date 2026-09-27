@@ -148,6 +148,10 @@
   "title": "Module:Companion"
  },
  {
+  "file": "Module_CurrencyIcon.lua",
+  "title": "Module:CurrencyIcon"
+ },
+ {
   "file": "Module_Gemshop.lua",
   "title": "Module:Gemshop"
  },
@@ -306,6 +310,14 @@
  {
   "file": "Template_CompanionTable_row.wiki",
   "title": "Template:CompanionTable/row"
+ },
+ {
+  "file": "Template_CurrencyIcon.wiki",
+  "title": "Template:CurrencyIcon"
+ },
+ {
+  "file": "Template_CurrencyIcon_styles.css",
+  "title": "Template:CurrencyIcon/styles.css"
  },
  {
   "file": "Template_DialogueStore.wiki",
