@@ -200,6 +200,10 @@ local RESOURCES = {
     [37] = { file = 'HoleFountainCoin7', text = 'Shilling Stack' },
     [38] = { file = 'HoleFountainCoin8', text = 'Greane Stack' },
 }
+-- The size every currency picture is drawn at: beside a price, a cost or a
+-- requirement.
+local CURRENCY_SIZE = 24
+
 -- What the wiki calls each rupie, by the game's number. The game draws them
 -- and names none. Editors keep this, one line per rupie.
 local RUPIE_NAMES = {
@@ -221,7 +225,8 @@ for rupie = 0, 9 do RESOURCES[20 + rupie] = { file = 'Rupie' .. rupie, text = RU
 
 -- A rupie with its picture and the wiki's name for it.
 local function rupie(number)
-    return '[[File:Rupie' .. number .. '.png|link=]] ' .. (RUPIE_NAMES[number] or ('Rupie ' .. number))
+    return '[[File:Rupie' .. number .. '.png|' .. CURRENCY_SIZE .. 'px|link=]] '
+        .. (RUPIE_NAMES[number] or ('Rupie ' .. number))
 end
 
 -- What the wiki shows for each measurement's stat, by the stat's index in the
@@ -256,11 +261,11 @@ local JARS = {
 }
 local RUPIE_KINDS = { [0] = 'Basic', [3] = 'Decent', [5] = 'White', [6] = 'Elegant', [8] = 'Dark', [9] = 'Master' }
 local METHOD_COSTS = {
-    [0] = '[[File:Coins.gif|32px|link=]][[Coins]]',
-    [1] = '[[File:Mythril.png|32px|link=]] Mythril',
-    [2] = '[[File:Bits.png|32px|link=]] [[Bits]]',
-    [3] = '[[File:Harp Note4.png|link=]] Eighth Note',
-    [4] = '[[File:Atoms.png|32px|link=]][[Atom Collider|Atoms]]',
+    [0] = '[[File:Coins.gif|' .. CURRENCY_SIZE .. 'px|link=]][[Coins]]',
+    [1] = '[[File:Mythril.png|' .. CURRENCY_SIZE .. 'px|link=]] Mythril',
+    [2] = '[[File:Bits.png|' .. CURRENCY_SIZE .. 'px|link=]] [[Bits]]',
+    [3] = '[[File:Harp Note4.png|' .. CURRENCY_SIZE .. 'px|link=]] Eighth Note',
+    [4] = '[[File:Atoms.png|' .. CURRENCY_SIZE .. 'px|link=]][[Atom Collider|Atoms]]',
     [5] = rupie(5),
 }
 
@@ -287,9 +292,9 @@ local function resource(index)
     local one = RESOURCES[index]
     if one == nil then return 'Resource ' .. tostring(index) end
     if one.file == nil then return one.text end
-    if one.text == nil then return picture(one.file, 36) end
-    if one.plain then return picture(one.file) .. ' ' .. one.text end
-    return picture(one.file, 36) .. '&nbsp;' .. one.text
+    if one.text == nil then return picture(one.file, CURRENCY_SIZE) end
+    if one.plain then return picture(one.file, CURRENCY_SIZE) .. ' ' .. one.text end
+    return picture(one.file, CURRENCY_SIZE) .. '&nbsp;' .. one.text
 end
 
 -- Words the game writes in capitals that stay in capitals.
@@ -431,7 +436,7 @@ function p.sediments(frame)
     local rows = {}
     for _, one in ipairs(data.sediments) do
         local needs = one.sediment == 0 and 'Unlocked from start'
-            or ('Clear ' .. figure(one.rocks) .. ' ' .. picture('Rock Layer', 36))
+            or ('Clear ' .. figure(one.rocks) .. ' ' .. picture('Rock Layer', CURRENCY_SIZE))
         rows[#rows + 1] = { resource(one.sediment), needs }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Sediment', 'Rocks to Unlock' }, rows)
@@ -506,7 +511,7 @@ function p.cove(frame)
             if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
             rows[#rows + 1] = {
                 one.name, perLevel(one.description, one.perLevel),
-                picture(one.shape, 32) .. ' [[' .. one.shape .. ']]', cost,
+                picture(one.shape, CURRENCY_SIZE) .. ' [[' .. one.shape .. ']]', cost,
             }
         end
     end
@@ -616,7 +621,7 @@ function p.harpNotes(frame)
     local rows = {}
     for _, one in ipairs(data.harp.notes) do
         local note = RESOURCES[10 + one.note]
-        local cost = one.cost and (figure(one.cost) .. ' ' .. picture('Harp Note' .. (one.note - 1)))
+        local cost = one.cost and (figure(one.cost) .. ' ' .. picture('Harp Note' .. (one.note - 1), CURRENCY_SIZE))
             or 'Unlocked From Start'
         rows[#rows + 1] = { picture(note.file, 36), note.text, cost }
     end
