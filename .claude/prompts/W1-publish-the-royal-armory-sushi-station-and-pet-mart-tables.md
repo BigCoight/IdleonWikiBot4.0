@@ -62,6 +62,10 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
 
 6. WIKI WRITES follow the guide, every one:
    - Built on the live page, revision-guarded, local copy synced after.
+   - **Numbers through the wiki's templates**: every amount through
+     `{{Numdisplay}}`, every probability through `{{Chancedisplay}}`,
+     chosen per field (the guide's Numbers section). An exact price is
+     written in full. No render may show `<BAD NUMBER>` or `1 in INF`.
    - **Nothing is written without the maintainer's go in this session**, per
      change: show every page, what changes on it, and the diff first.
    - Render with `action=parse` before asking; scan for `class="error"`.

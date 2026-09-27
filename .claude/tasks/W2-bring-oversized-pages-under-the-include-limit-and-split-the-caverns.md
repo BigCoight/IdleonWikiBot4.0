@@ -46,6 +46,10 @@ comments only, built on live, then re-parses. It waits on the maintainer's go.
 
 ## Acceptance
 
+- **Every number drawn through `{{Numdisplay}}` and every chance through
+  `{{Chancedisplay}}`**, chosen per field as the guide's Numbers section says;
+  an exact price written in full. A render shows no `<BAD NUMBER>` and no
+  `1 in INF`.
 - The include-size category is empty, and both pages render every row.
 - The Caverns hub and its subpages render with no errors, and every link to a
   moved section still resolves: count the links before and after.

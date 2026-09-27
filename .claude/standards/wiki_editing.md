@@ -161,6 +161,41 @@ w.edit(title, new, summary)
 - The wiki refuses to save a module with a Lua syntax error. Build Lua and
   wikitext in script files, not in shell heredocs, where escaping breaks both.
 
+## Numbers: `{{Numdisplay}}` and `{{Chancedisplay}}`
+
+**Every number a generated table shows goes through one of the wiki's two
+number templates.** They write numbers the way the game does
+(`Module:NumberFormater`: three significant figures, the K/M/B/T/Q/QQ ladder,
+the full figure in a tooltip), and every hand-written table on the wiki uses
+them.
+
+- **`{{Numdisplay|n}}`** — costs, bonuses, levels, quantities, requirements:
+  every value that is an amount. `3e35` → `3 E35`, `9999` → `10 K`, `999` →
+  `999`. `Lots` and `∞` pass through.
+- **`{{Chancedisplay|p}}`** — every probability, as a number from 0 to 1. It
+  draws `1 in N` with the percentage on hover: `0.00025` → `1 in 4 K`.
+  `raretip=1` adds the rare-table marker.
+- **Which one is a property of the field, never of the value.** A `0.5` that
+  means half a level sent to `Chancedisplay` publishes as `1 in 2`. A field that
+  says *chance* may not be a probability: `ArtifactRepo`'s `Base find chance`
+  runs to 1,500,000,000. Decide per field, from what the game does with it. The
+  changelog's choices are in `overrides/wiki/number_templates.toml`
+  (`core/wiki/numbers.py` applies them).
+- **`Numdisplay` takes positional numbers only.** `2e-09` or `-2e33` gives
+  `<BAD NUMBER>` and files the page under `Category:Error Template
+  NumberFormater`. Lua's `string.format('%.10g', v)` writes small values in that
+  notation: write them out in full before they reach `Numdisplay`.
+- **A chance of 0 is not drawn.** `{{Chancedisplay|0}}` writes `1 in INF`. A
+  source with no chance shows a dash or is left out.
+- **An exact figure stays exact.** `Numdisplay` rounds, so `261,725` and
+  `261,410` are both `262 K`. A price the reader pays or a count that is compared
+  exactly is written in full with separators (`Module:Arcade`'s `commas`), and
+  the field is recorded as `plain`.
+- **From Lua**, a module that returns `{{Numdisplay|..}}` as text must
+  `frame:preprocess` its output (as `Module:CardTable` and `Module:ItemSources`
+  do). Otherwise call `require('Module:NumberFormater')` directly.
+- A row template wraps its cell: `{{#if:{{{Chance|}}}|{{Chancedisplay|{{{Chance}}}}}|&mdash;}}`.
+
 ## Checking before and after
 
 - **Render before handing over.** `action=parse` with `text=` renders against

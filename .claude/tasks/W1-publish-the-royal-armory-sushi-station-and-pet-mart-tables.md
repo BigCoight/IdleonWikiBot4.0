@@ -66,6 +66,10 @@ data** (the maintainer runs it), then null-edit `Data:Companion notes`.
 
 ## Acceptance
 
+- **Every number drawn through `{{Numdisplay}}` and every chance through
+  `{{Chancedisplay}}`**, chosen per field as the guide's Numbers section says;
+  an exact price written in full. A render shows no `<BAD NUMBER>` and no
+  `1 in INF`.
 - The Armory table on Royal Guardian lists the 69 upgrades in the game's order.
   A test pins the order to `Research[43]` on 1.22.
 - Sushi and Sushi Upgrades are drawn from `data.json`, in the game's order.

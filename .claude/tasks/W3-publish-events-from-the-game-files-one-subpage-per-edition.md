@@ -45,6 +45,10 @@ Valentslimes Day (a second spelling), iOS Release.
 
 ## Acceptance
 
+- **Every number drawn through `{{Numdisplay}}` and every chance through
+  `{{Chancedisplay}}`**, chosen per field as the guide's Numbers section says;
+  an exact price written in full. A render shows no `<BAD NUMBER>` and no
+  `1 in INF`.
 - A written finding of where each event's data lives, before any code.
 - Each event's shop, drops and minigame odds published from the game, with a
   test per event on the build it is read from.
