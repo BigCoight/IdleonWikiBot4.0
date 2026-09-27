@@ -1,4 +1,4 @@
-"""The Hole villagers' EXP, and the game rule it is ported from."""
+"""The Caverns' data page, and the game rules it is ported from."""
 
 from __future__ import annotations
 
@@ -8,11 +8,12 @@ import pytest
 
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.wiki import data_pages
-from idleonwikibot.core.wiki.subjects import hole_villagers
+from idleonwikibot.core.wiki.subjects.caverns import villagers
+from idleonwikibot.core.wiki.subjects.caverns.page import caverns_data
 
 
 def _exp(villager: int, reaching: int) -> int:
-    page = hole_villagers.hole_villagers_data(None, "1.22")  # type: ignore[arg-type]
+    page = caverns_data(None, "1.22")  # type: ignore[arg-type]
     rows = json.loads(page.text)["villagers"]
     return int(rows[villager]["exp"][reaching - 2])
 
@@ -35,16 +36,16 @@ def test_polonai_takes_the_late_multiplier_from_level_13() -> None:
 
 
 def test_every_villager_is_published_to_the_same_level() -> None:
-    page = hole_villagers.hole_villagers_data(None, "1.22")  # type: ignore[arg-type]
+    page = caverns_data(None, "1.22")  # type: ignore[arg-type]
     rows = json.loads(page.text)["villagers"]
     assert [row["villager"] for row in rows] == [0, 1, 2, 3, 4]
-    assert {len(row["exp"]) for row in rows} == {hole_villagers.MOST_LEVEL - 1}
+    assert {len(row["exp"]) for row in rows} == {villagers.MOST_LEVEL - 1}
 
 
 def test_the_page_is_json_data_the_bot_may_send() -> None:
-    page = hole_villagers.hole_villagers_data(None, "1.22")  # type: ignore[arg-type]
+    page = caverns_data(None, "1.22")  # type: ignore[arg-type]
     assert data_pages.only_data([page]) == [page]
-    assert page.title == "Module:HoleVillagers/data.json"
+    assert page.title == "Module:Caverns/data.json"
 
 
 @pytest.mark.slow

@@ -52,6 +52,15 @@ leaves it unfloored; NumberFormater draws three significant figures and a
 whole-number tooltip, so the fraction never shows. Below 1e6 the game floors,
 and so does the port.
 
+**279. Every Caverns table is drawn from one page: `Module:Caverns/data.json`,
+a key per section, and `Module:Caverns`, a function per table.** The
+maintainer's choice over a module per subject. An article loads the page once
+however many tables it draws; the whole set is far under the 2,097,152-byte
+page cap (the villagers' EXP is 42,865). The code is
+`subjects/caverns/`, one module per section and `page.py` joining them; a
+Caverns change republishes every Caverns table. `Module:HoleVillagers`,
+published before this and used by no page, is retired.
+
 ## Changelog 0.1.20
 
 **268. `Changelog/0.1.20/Items` is out of scope.** The maintainer's choice. It

@@ -1,14 +1,14 @@
-"""The Hole's five villagers: the EXP each level takes.
+"""The Caverns' five villagers: the EXP each level takes.
 
 The numbers are not in a game table. They come from ``Holes.VillagerExpREQ(t)``,
 ported here and checked against the rule's own text by the suite
-(``tests/test_wiki_hole_villagers.py``). ``t`` is the villager, 0 to 4 in the
+(``tests/test_wiki_caverns.py``). ``t`` is the villager, 0 to 4 in the
 order the camp unlocks them; the rule reads the villager's level and returns
 the EXP that level takes to finish.
 
 The game names the villagers only by role (``HolesInfo[20]``: Explorer,
 Engineer, Conjuror, Measurer, Librarian). The names the wiki uses are the
-wiki's, and live in ``Module:HoleVillagers``.
+wiki's, and live in ``Module:Caverns``.
 
 **Polonai's rule reads the save**, and the part it reads is always on.
 From level 13 it multiplies by ``3.4 ** (switch * (level - 12))``, where
@@ -21,12 +21,8 @@ port takes it as 1.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from typing import Any
-
-from idleonwikibot.core.wiki.data_pages import JSON_MODEL, NOTICE, DataPage
-from idleonwikibot.core.wiki.source import Source
 
 #: The highest level the data gives the EXP for, for every villager. The rule
 #: has no cap; a page shows as many levels as it asks for, up to this.
@@ -77,27 +73,3 @@ def villager_rows() -> list[dict[str, Any]]:
         for villager in range(VILLAGERS)
     ]
 
-
-def hole_villagers_data(source: Source, version: str) -> DataPage:
-    """The EXP every villager's levels take.
-
-    ``source`` is not read: nothing here is in a game table. It is taken so
-    every data page is built the same way.
-    """
-    del source
-    payload = {
-        "_generated": {
-            "by": "IdleonWikiBot",
-            "from": version,
-            "notice": NOTICE,
-            "villagers": VILLAGERS,
-            "mostLevel": MOST_LEVEL,
-        },
-        "villagers": villager_rows(),
-    }
-    return DataPage(
-        title="Module:HoleVillagers/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="HoleVillagers-data.json",
-    )

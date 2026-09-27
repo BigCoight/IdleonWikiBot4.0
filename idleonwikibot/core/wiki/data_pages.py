@@ -2196,7 +2196,7 @@ def pages(source: Source, version: str) -> list[DataPage]:
     anything new about should not appear in a diff.
     """
     # Imported here: a subject module builds on DataPage, which this module holds.
-    from idleonwikibot.core.wiki.subjects.hole_villagers import hole_villagers_data
+    from idleonwikibot.core.wiki.subjects.caverns.page import caverns_data
     from idleonwikibot.core.wiki.subjects.sailing import sailing_ships_data
 
     return [
@@ -2218,5 +2218,5 @@ def pages(source: Source, version: str) -> list[DataPage]:
         item_recipe_data(source, version),
         item_extras_data(source, version),
         sailing_ships_data(source, version),
-        hole_villagers_data(source, version),
+        caverns_data(source, version),
     ]

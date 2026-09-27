@@ -32,11 +32,11 @@ HUB = "The Caverns"
 #: Subject -> page -> [(caption line, module call)].
 SUBJECTS: dict[str, dict[str, list[tuple[str, str]]]] = {
     "villager-exp": {
-        f"{HUB}/Polonai": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Polonai|from=2|to=31}}")],
-        f"{HUB}/Kaipu": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Kaipu|from=2|to=61}}")],
-        f"{HUB}/Cosmo": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Cosmo|from=2|to=91}}")],
-        f"{HUB}/Minau": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Minau|from=2|to=43}}")],
-        f"{HUB}/Bolaia": [("|+ EXP Requirements", "{{#invoke:HoleVillagers|exp|villager=Bolaia|from=2|to=181}}")],
+        f"{HUB}/Polonai": [("|+ EXP Requirements", "{{#invoke:Caverns|villagerExp|villager=Polonai|from=2|to=31}}")],
+        f"{HUB}/Kaipu": [("|+ EXP Requirements", "{{#invoke:Caverns|villagerExp|villager=Kaipu|from=2|to=61}}")],
+        f"{HUB}/Cosmo": [("|+ EXP Requirements", "{{#invoke:Caverns|villagerExp|villager=Cosmo|from=2|to=91}}")],
+        f"{HUB}/Minau": [("|+ EXP Requirements", "{{#invoke:Caverns|villagerExp|villager=Minau|from=2|to=43}}")],
+        f"{HUB}/Bolaia": [("|+ EXP Requirements", "{{#invoke:Caverns|villagerExp|villager=Bolaia|from=2|to=181}}")],
     },
 }
 SUMMARY = "Table drawn from the game's own data by IdleonWikiBot ({module}); text around it unchanged"

@@ -136,6 +136,10 @@
   "title": "Module:CargoCount"
  },
  {
+  "file": "Module_Caverns.lua",
+  "title": "Module:Caverns"
+ },
+ {
   "file": "Module_Chancedisplay.lua",
   "title": "Module:Chancedisplay"
  },
@@ -146,10 +150,6 @@
  {
   "file": "Module_Gemshop.lua",
   "title": "Module:Gemshop"
- },
- {
-  "file": "Module_HoleVillagers.lua",
-  "title": "Module:HoleVillagers"
  },
  {
   "file": "Module_Item.lua",

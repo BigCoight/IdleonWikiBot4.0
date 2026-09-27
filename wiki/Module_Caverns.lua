@@ -1,14 +1,14 @@
--- Draws the Hole villagers' tables from the data IdleonWikiBot publishes.
+-- Draws The Caverns' tables from the data IdleonWikiBot publishes.
 --
--- The data lives at Module:HoleVillagers/data.json and is written by the bot
+-- The data lives at Module:Caverns/data.json and is written by the bot
 -- from the game's own rules. Do not edit that page: the next run replaces it.
 -- This module is safe to edit -- it is presentation.
 --
--- p.exp  one villager's EXP table: villager=<name>, from=<first level>,
---        to=<last level>. The EXP each level takes to finish, laid out in
---        three column pairs as the villager pages have them.
+-- p.villagerExp  one villager's EXP table: villager=<name>, from=<first level>,
+--               to=<last level>. The EXP each level takes to finish, laid
+--               out in three column pairs as the villager pages have them.
 
-local data = mw.loadJsonData('Module:HoleVillagers/data.json')
+local data = mw.loadJsonData('Module:Caverns/data.json')
 local Numbers = require('Module:NumberFormater')
 local p = {}
 
@@ -43,12 +43,12 @@ local function villager(name)
     return nil
 end
 
-function p.exp(frame)
+function p.villagerExp(frame)
     local one = villager(frame.args.villager)
     local first = tonumber(frame.args.from) or 2
     local last = tonumber(frame.args.to)
     if one == nil or last == nil or last < first then
-        return '<span class="error">HoleVillagers needs villager=, from= and to=</span>'
+        return '<span class="error">Caverns villagerExp needs villager=, from= and to=</span>'
     end
     -- `exp[k]` finishes level k, so reaching level L takes `exp[L - 1]`.
     local exp = {}
