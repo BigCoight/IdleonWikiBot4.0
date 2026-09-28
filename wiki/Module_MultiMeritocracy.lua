@@ -17,7 +17,7 @@ function p.bonuses(frame)
     for _, one in ipairs(data.bonuses) do
         local number = string.format('%.0f', one.index)
         rows[#rows + 1] = { key = number, cells = {
-            image = '[[File:Meritocracy Bonus ' .. number .. '.png]]', buff = T.text(one.text, T.base(one.value)),
+            image = '[[File:Meritocracy Bonus ' .. number .. '.png|link=]]', buff = T.text(one.text, T.base(one.value)),
         } }
     end
     return T.draw(frame, { name = 'bonuses', notes = T.notes('Data:Multi Meritocracy Notes'),

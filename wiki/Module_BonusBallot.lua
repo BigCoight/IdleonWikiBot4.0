@@ -17,7 +17,7 @@ function p.bonuses(frame)
     for _, one in ipairs(data.bonuses) do
         local number = string.format('%.0f', one.index)
         rows[#rows + 1] = { key = number, cells = {
-            image = '[[File:Vote Bonus ' .. number .. '.png]]', buff = T.text(one.text, T.base(one.value)), type = '',
+            image = '[[File:Vote Bonus ' .. number .. '.png|link=]]', buff = T.text(one.text, T.base(one.value)), type = '',
         } }
     end
     return T.draw(frame, { name = 'bonuses', notes = T.notes('Data:Bonus Ballot Notes'),

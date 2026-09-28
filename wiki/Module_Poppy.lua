@@ -28,7 +28,7 @@ local function draw(frame, list, name, picture)
             fill['~'] = '100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))'
         end
         rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:' .. picture .. at .. '.png]]',
+            image = '[[File:' .. picture .. at .. '.png|link=]]',
             name = one.name,
             effect = T.text(one.text, fill),
         } }
@@ -68,7 +68,7 @@ function p.megas(frame)
         local fill = {}
         if one.repeatFirst then fill['{'] = T.amount(one.repeatFirst) end
         rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:Poppy Megafish ' .. at .. '.png]]',
+            image = '[[File:Poppy Megafish ' .. at .. '.png|link=]]',
             name = one.name,
             effect = T.text(one.text, fill),
         } }

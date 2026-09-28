@@ -109,9 +109,9 @@ local function filled(text, value, word)
 end
 
 local function rewards(world, points, merits)
-    local cell = '[[File:Unlockpoint.png|20px]] ' .. amount(points)
+    local cell = '[[File:Unlockpoint.png|20px|link=]] ' .. amount(points)
     if merits then
-        cell = cell .. '<br>[[File:' .. WORLDS[world] .. ' Merit.png|20px]] ' .. amount(merits)
+        cell = cell .. '<br>[[File:' .. WORLDS[world] .. ' Merit.png|20px|link=]] ' .. amount(merits)
     end
     return cell
 end
@@ -191,9 +191,9 @@ function p.shop(frame)
                 amount(one.requiredTier) .. ", one more for each purchase''</small>"
         end
         out[#out + 1] = '|-'
-        out[#out + 1] = '|align="center"|' .. (image ~= '' and ('[[File:' .. image .. '.png|50px]]') or '') ..
+        out[#out + 1] = '|align="center"|' .. (image ~= '' and ('[[File:' .. image .. '.png|50px|link=]]') or '') ..
             '\n|align="center"|' .. purchase_text(one) .. needs ..
-            '\n|align="center"|[[File:' .. WORLDS[world.world] .. ' Merit.png|20px]] ' .. amount(one.cost) ..
+            '\n|align="center"|[[File:' .. WORLDS[world.world] .. ' Merit.png|20px|link=]] ' .. amount(one.cost) ..
             '\n|align="center"|' .. amount(one.maxPurchases) ..
             '\n| ' .. given(note, 'note')
     end
@@ -219,9 +219,9 @@ function p.unlocks(frame)
         local cells = {}
         for _, opened in ipairs(tier.opens) do
             if opened.gems then
-                cells[#cells + 1] = '[[File:Gem.png|50px]] ' .. amount(opened.gems)
+                cells[#cells + 1] = '[[File:Gem.png|50px|link=]] ' .. amount(opened.gems)
             else
-                cells[#cells + 1] = '[[File:' .. opened.item .. '.png|50px]] [[' .. opened.item .. ']]'
+                cells[#cells + 1] = '[[File:' .. opened.item .. '.png|50px|link=]] [[' .. opened.item .. ']]'
             end
         end
         out[#out + 1] = '|-'

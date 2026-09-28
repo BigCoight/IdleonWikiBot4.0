@@ -51,7 +51,7 @@ function p.upgrades(frame)
     for _, one in ipairs(data.upgrades) do
         local per = T.perLevel(one.bonus)
         rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:BubbaUpgrade' .. (one.index + 1) .. '.png]]',
+            image = '[[File:BubbaUpgrade' .. (one.index + 1) .. '.png|link=]]',
             name = one.name,
             -- { is the bonus, } the bonus as a multiplier.
             effect = T.text(withoutTimers(one.text), { ['{'] = per,
@@ -69,7 +69,7 @@ function p.gifts(frame)
         local amount = string.format('%.10g', one.bonus)
         local multi = string.format('%.10g', 1 + one.bonus / 100)
         rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:Bubba Gift ' .. (one.index + 1) .. '.png]]',
+            image = '[[File:Bubba Gift ' .. (one.index + 1) .. '.png|link=]]',
             name = one.name,
             description = T.text(one.text, { ['{'] = amount, ['}'] = multi }),
         } }

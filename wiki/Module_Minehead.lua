@@ -18,7 +18,7 @@ function p.upgrades(frame)
     local rows = {}
     for at, one in ipairs(data.upgrades) do
         rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:Minehead Upgrade ' .. at .. '.png]]',
+            image = '[[File:Minehead Upgrade ' .. at .. '.png|link=]]',
             name = one.name,
             max = T.amount(one.maxLevel),
             -- { is the bonus, } the bonus as a multiplier.

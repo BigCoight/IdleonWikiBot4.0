@@ -23,7 +23,7 @@ function p.talents(frame)
         if one.index == 2 then fill['$'] = '(2 + ' .. T.perLevel(one.perLevel / 100) .. ')' end
         rows[#rows + 1] = { key = one.name, cells = {
             -- Pictures are numbered by the talent's place on the screen.
-            image = '[[File:Legend Talent ' .. ((one.position or (at - 1)) + 1) .. '.png]]',
+            image = '[[File:Legend Talent ' .. ((one.position or (at - 1)) + 1) .. '.png|link=]]',
             name = one.name,
             description = T.text(one.text, fill),
             max = T.amount(one.maxLevel),

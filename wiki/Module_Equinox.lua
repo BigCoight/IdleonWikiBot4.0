@@ -31,7 +31,7 @@ function p.upgrades(frame)
     local rows = {}
     for at, one in ipairs(data.upgrades) do
         rows[#rows + 1] = { key = one.name, cells = {
-            upgrade = '[[File:Dream Upgrade ' .. at .. '.png]]<br>' .. one.name,
+            upgrade = '[[File:Dream Upgrade ' .. at .. '.png|link=]]<br>' .. one.name,
             -- The Equinox font draws { as a plus sign; } is the level times perLevel.
             description = T.text(T.withoutTotals(one.text), { ['{'] = '+',
                 ['}'] = one.perLevel and one.perLevel ~= 0 and T.perLevel(one.perLevel) or nil }), unlocks = '',
