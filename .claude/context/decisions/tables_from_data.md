@@ -491,3 +491,12 @@ game's "no highest level", drawn empty; the bone and tachyon each upgrade
 costs are the editors' columns (no data names them); the game's `(#)` in a
 Grimoire name marks a count its screen shows and is left out. New in the game:
 Ripped Page (Grimoire), Universe Talent and Boundless Energy (Tesseract).
+
+**339. Batch 8's tables left typed, with why.** Wind Walker's Compass (171
+{{Compass/row}} calls in six path tables): the wiki's base cost is the game's
+times 3.1 (2 to 6.20, 30 to 93.00), a multiplier to be read from the code
+before it is drawn; the total cost is the editors' sum; which path table an
+upgrade sits in is not yet read from `CompassUpgrade.group`. The Abominations
+(the HP the wiki shows is `Titan.total_hp` scaled by a rule not yet read; the
+area and weakness need a map and attack-type naming). The Arcane Crystal's
+bonus by kills (a formula table).
