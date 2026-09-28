@@ -29,10 +29,11 @@ raise them again.
 {{AutolinkTerm|Statues}}
 {{AutolinkTerm|Palette}}
 {{AutolinkTerm|Gemshop}}
-{{AutolinkTerm|Exotic|hide=yes|note=Only ever appears inside "Exotic Market", which is not an article. Linking half a name is worse than linking none of it.}}
-{{AutolinkTerm|Royal|hide=yes|note=Only ever appears inside "Royal Guardians", which is linked.}}
-{{AutolinkTerm|Sigil|hide=yes|note=Appears in "Sigil Syrup", which is not the Sigils page.}}
-{{AutolinkTerm|Statue|hide=yes|note=The plural is linked; the singular appears in other senses.}}
-{{AutolinkTerm|Lore|hide=yes|note=Appears in "Lore Journal" and "Lore Boss", neither of which is that article.}}
-{{AutolinkTerm|Gallery|hide=yes|note=Matched once and reads like a false friend. Check before enabling.}}
+{{AutolinkTerm|Amarok}}
+{{AutolinkTerm|Efaunt}}
+{{AutolinkTerm|Chizoar}}
+{{AutolinkTerm|Troll|target=Massive Troll}}
+{{AutolinkTerm|Kattle|target=Kattlekruk}}
+{{AutolinkTerm|Emperor}}
+{{AutolinkTerm|Obols}}
 |}
