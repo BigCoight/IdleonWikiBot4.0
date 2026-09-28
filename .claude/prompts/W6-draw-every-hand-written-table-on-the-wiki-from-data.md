@@ -1,17 +1,17 @@
-# Dispatch prompt — Task W6
+# Dispatch prompt — Task W6, part 2: the conversion
 
 | | |
 | --- | --- |
-| **Task** | W6 — Draw every hand-written table on the wiki from data |
+| **Task** | W6 — Draw every hand-written table on the wiki from data. **Part 2: the data layer and the article swaps.** |
 | **Brief** | [`.claude/tasks/W6-draw-every-hand-written-table-on-the-wiki-from-data.md`](../tasks/W6-draw-every-hand-written-table-on-the-wiki-from-data.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready; inventory first.** The worker's first stop is the classified inventory of all 174 articles with a proposed order, shown with the brief's three questions before anything is converted. |
+| **Status** | **Ready.** Part 1's inventory is on `main`. The worker's first stop is the question round: a proposed order in subject families, and the brief's questions, before anything is built. |
 
 **Why this model.** Opus: the task touches more articles than any other, each owned by editors, and every batch pairs a data finding with a migration that must carry editor-written facts word for word.
 
-**Why this effort.** `high`: classifying 543 tables and 4,686 row-template rows by kind, matching each to a repository or deciding it is the wiki's own, and a migration per batch with the checks of `.claude/scratch/npc_migrate.py`.
+**Why this effort.** `high`: a data layer for 45 new repositories plus Sailing's and The Caverns' remaining tables, each matched column for column to the article table it replaces, and a migration per batch with the checks of `.claude/scratch/npc_migrate.py`.
 
 **Where it runs.** `main` holds the wiki work (the branch `item-templates-of-our-own` was merged into it at `32063b3`, with Tasks 5 and 6), so the worker branches from `main`, reads the guide and the brief there, and finds the wiki scripts in `.claude/scratch/`.
 
@@ -81,10 +81,14 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      table template, shown on the sandbox row for row against the live
      table) before its article is swapped. The 8 event repositories are
      W3 part 2's.
-   - **The inventory is a stop.** Write it to
-     `.claude/context/state/wiki-tables.md` on your branch: every table's
-     kind, subject, repository, rows present and missing, last editor,
-     readers. Show it with a proposed order before converting anything.
+   - **Start from part 1's inventory**, on `main`:
+     `.claude/context/state/wiki-tables.md` and `wiki-tables.json`. Rerun
+     `.claude/scratch/w6_inventory.py` for a fresh count before the first
+     batch, and before each later one.
+   - **The question round is the first stop**: a proposed order in subject
+     families with the reason for each in numbers, and the brief's questions
+     (grouping, order, where editor-kept data lives, the row templates),
+     each shown on real tables. Nothing is built before the answers.
    - **Each batch is its own go**, and its own commit. A batch converts one
      subject family; it never touches the event pages (W3). Sailing's 9
      typed tables and The Caverns' 5 are in scope (the brief's section on
