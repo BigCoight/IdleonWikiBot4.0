@@ -477,3 +477,10 @@ game's unlock requirements differ from the wiki's on most rows (Wicked Smart
 42, where the wiki had 36) and are drawn. `table_swap` now reads a table line
 by line with its depth: a table nested in a cell (the vault's Increasing Bonus
 table) stays in that cell, and a line opening with || starts a cell.
+
+**337. Batch 7's tables left typed, with why.** Killroy's Skull Shop (a grid
+of five offers to a row, with the editors' links and additions per offer) and
+Room Upgrades; Glimbo's Swap Meet (materials no repository pairs with the
+vault upgrades); the Arcade's bucket rewards and rare odds; the guild task
+tables and giftboxes; The Tome's bonuses (the page lists 23 rows against
+`TomeBonusRepo`'s 6); Island Expeditions (no repository).
