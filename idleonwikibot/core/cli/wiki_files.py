@@ -138,7 +138,7 @@ def run(args: argparse.Namespace) -> int:
             wiki.upload(
                 candidate.name,
                 candidate.data,
-                f"IdleonWikiBot: {candidate.source} ({resolved.label})",
+                f"IdleonWikiBot, {resolved.label}: {candidate.source}",
                 text=text,
                 new_version=one.action is files.Action.NEW_VERSION,
             )
