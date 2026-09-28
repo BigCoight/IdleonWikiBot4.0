@@ -34,6 +34,10 @@ class SandboxWiki(Wiki):
             subpages = [{"title": t} for t in self.records if t.startswith(ROOT + "/")]
             return {"query": {"allpages": subpages}}
         titles = data["titles"].split("|")
+        if data.get("prop") == "revisions":
+            # The one unnamed author of `items` is an imported revision.
+            revisions = [{"user": "imported>Maintainer"}, {"user": "Maintainer"}]
+            return {"query": {"pages": {"1": {"title": titles[0], "revisions": revisions}}}}
         return {"query": {"pages": {str(i): self.records[t] for i, t in enumerate(titles)}}}
 
 
@@ -58,7 +62,7 @@ def _survey() -> list[sandbox.SandboxPage]:
             f"{ROOT}/Fishing": _record(
                 f"{ROOT}/Fishing", "Maintainer", linkshere=[{"title": "User:Wekhter/sandbox"}]
             ),
-            f"{ROOT}/items": _record(f"{ROOT}/items", "imported>Maintainer"),
+            f"{ROOT}/items": _record(f"{ROOT}/items", "Maintainer", anoncontributors=1),
         },
         cargo={"NormalDropTables": [f"{ROOT}/Fishing"] * 14, "Other": []},
     )

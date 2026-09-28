@@ -78,6 +78,9 @@ def survey(wiki: Wiki) -> list[SandboxPage]:
     records: dict[str, dict[str, Any]] = {}
     for start in range(0, len(titles), BATCH):
         records.update(_records(wiki, titles[start : start + BATCH]))
+    for title, unnamed in records.items():
+        if unnamed.get("anoncontributors"):
+            unnamed["editors"] = wiki.revision_authors(title)
     rows = cargo_rows(wiki, root)
     pages = []
     for title in titles:
@@ -86,6 +89,7 @@ def survey(wiki: Wiki) -> list[SandboxPage]:
             continue
         revision = (record.get("revisions") or [{}])[0]
         editors = {str(one["name"]) for one in record.get("contributors", [])}
+        editors |= set(record.get("editors", []))
         pages.append(
             SandboxPage(
                 title=title,

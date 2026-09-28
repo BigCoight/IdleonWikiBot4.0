@@ -123,7 +123,36 @@ class SandboxCalls:
             or len(named) == len(prefix)
         ):
             raise Refused(f"{title}: not a subpage of {prefix}; the bot deletes nothing else")
+        if page.get("anoncontributors"):
+            page["editors"] = self.revision_authors(named)
         return page
+
+    def revision_authors(self, title: str) -> list[str]:
+        """Everyone credited with a revision of the page, in the page's history.
+
+        ``prop=contributors`` counts an unregistered author -- an IP, or an
+        imported revision's ``imported>Name`` -- without naming it, so where it
+        counts one the history is read to say who.
+        """
+        found: set[str] = set()
+        cont: dict[str, str] = {}
+        while True:
+            body = self._call(
+                {
+                    "action": "query",
+                    "titles": title,
+                    "prop": "revisions",
+                    "rvprop": "user",
+                    "rvlimit": "max",
+                    **cont,
+                }
+            )
+            for page in body["query"]["pages"].values():
+                for revision in page.get("revisions", []):
+                    found.add(str(revision.get("user", "a hidden user")))
+            if "continue" not in body:
+                return sorted(found)
+            cont = body["continue"]
 
 
 def sandbox_refusals(page: dict[str, Any], account: str) -> list[str]:
@@ -131,7 +160,8 @@ def sandbox_refusals(page: dict[str, Any], account: str) -> list[str]:
 
     Args:
         page: One page as ``prop=info|contributors|linkshere|transcludedin``
-            answers it.
+            answers it, with ``editors`` added from its history where it has
+            unregistered authors (:meth:`SandboxCalls.revision_authors`).
         account: The logged-in account. Revisions credited to
             ``imported>`` + this name are the account's own.
 
@@ -143,9 +173,11 @@ def sandbox_refusals(page: dict[str, Any], account: str) -> list[str]:
     root = f"User:{account}/sandbox"
     own = {account, IMPORTED + account}
     reasons = []
-    others = sorted({str(one["name"]) for one in page.get("contributors", [])} - own)
-    if page.get("anoncontributors"):
-        others.append(f"{page['anoncontributors']} IP(s)")
+    editors = {str(one["name"]) for one in page.get("contributors", [])}
+    editors |= set(page.get("editors", []))
+    others = sorted(editors - own)
+    if page.get("anoncontributors") and "editors" not in page:
+        others.append(f"{page['anoncontributors']} unnamed author(s)")
     if others:
         reasons.append(f"edited by {', '.join(others)}")
     for key, verb in (("linkshere", "linked"), ("transcludedin", "transcluded")):

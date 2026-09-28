@@ -26,6 +26,7 @@ class FakeWiki(Wiki):
     pages: dict[str, dict[str, Any]] = field(default_factory=dict)
     files: dict[str, dict[str, Any]] = field(default_factory=dict)
     sent: list[dict[str, str]] = field(default_factory=list)
+    history: dict[str, list[str]] = field(default_factory=dict)
 
     def _call(
         self,
@@ -46,6 +47,9 @@ class FakeWiki(Wiki):
             ]
             return {"query": {"allimages": held}}
         title = data["titles"]
+        if data.get("prop") == "revisions":
+            revisions = [{"user": one} for one in self.history.get(title, [])]
+            return {"query": {"pages": {"1": {"title": title, "revisions": revisions}}}}
         if data.get("prop") == "imageinfo":
             name = title.removeprefix("File:")
             if name in self.files:
@@ -136,11 +140,21 @@ class TestDeletionIsConfinedToTheSandbox:
         assert wiki.sent == []
 
     def test_an_imported_revision_under_the_accounts_name_is_its_own(self) -> None:
+        # The wiki counts `imported>Name` as an unnamed author; the history
+        # names it, and the same name is the same person.
         title = f"{SANDBOX}/items"
-        page = _page(title, contributors=[{"name": f"imported>{ACCOUNT}"}])
-        wiki = _wiki(pages={title: page})
+        page = _page(title, anoncontributors=1)
+        wiki = _wiki(pages={title: page}, history={title: [f"imported>{ACCOUNT}", ACCOUNT]})
         wiki.delete(title, "test")
         assert len(wiki.sent) == 1
+
+    def test_an_ip_edit_is_refused_by_name(self) -> None:
+        title = f"{SANDBOX}/items"
+        page = _page(title, anoncontributors=1)
+        wiki = _wiki(pages={title: page}, history={title: ["203.0.113.9", ACCOUNT]})
+        with pytest.raises(Refused, match="203.0.113.9"):
+            wiki.delete(title, "test")
+        assert wiki.sent == []
 
     def test_a_page_linked_from_outside_the_sandbox_is_refused(self) -> None:
         title = f"{SANDBOX}/Fishing"
