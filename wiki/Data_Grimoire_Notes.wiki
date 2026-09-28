@@ -22,56 +22,12 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|upgrades|Wraith Damage|bone={{Icons|bone0|text=Femur}}|note=Enter Wraith Form using the other Talent. It lets you get bones from killing monsters! Exit Wraith Form by reusing the talent.}}
-{{TableNote|upgrades|Wraith Accuracy|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Wraith Defence|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Wraith Health|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Ribbon Shelf|bonus=Unlocks Ribbons for [[Cooking|Meals]], found at Le Menu in W4|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Ribbon Winning|bone={{Icons|bone0|text=Femur}}|note=You only get ribbons on days you play IdleOn. If your Shelf is full, the new ribbon will try to combine with another.}}
-{{TableNote|upgrades|Wraith Damage II|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Wraith of all Trades|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Wraith Destruction|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Land Rank Database Maxim|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Wraith Crits|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Pure Opals|bonus=+1 Opals to give to your [[Hole|Villagers]] in World 5|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Wraith Accuracy II|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Knockout! (#)|bone={{Icons|bone1|text=Ribcage}}|note=A Knockout, or KO, is when you kill the target monster in a single hit using your bare hands, no spears allowed!}}
-{{TableNote|upgrades|Sacrifice of Harvest|bonus=(+0.05 per lvl)x higher Crop Evo chance|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Wraith Defence II|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Wraith Damage III|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Grey Tome Book|bonus=(+0.1 per level)x higher bonuses from the Tome|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Femur Hoarding|bonus=+2% Wraith DMG per POW 10 {{Icons|bone0|text=Femur}} owned|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Wraith Health II|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Wraith Strikeforce|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Elimination! (#)|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Superior Crop Research|bonus=(+0.01 per lvl)x higher bonuses from the Crop Scientist|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Bones o' Plenty|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Skull of Major Experience|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Wraith Accuracy III|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Supreme Head Chef Status|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Ribcage Hoarding|bonus=+1% Wraith DEF per POW 10 {{Icons|bone1|text=Ribcage}} owned|bone={{Icons|bone0|text=Femur}}}}
-{{TableNote|upgrades|Wraith Destruction II|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Villager Extraciricular|bonus=(+0.01 per lvl)x Villager EXP gain in World 5|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Wraith Defence III|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Annihilation! (#)|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Talents for Me, not for Thee|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Wraith Damage IV|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Wraith Health III|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Skull of Major Damage|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Writhing Grimoire|bonus=(+0.01)x higher bonuses from most Grimoire upgrades|bone={{Icons|bone1|text=Ribcage}}}}
-{{TableNote|upgrades|Wraith Accuracy IV|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Wraith of all Trades II|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Skull of Major Talent|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Wraith Defence IV|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Cranium Hoarding|bonus=+1% Wraith Accuracy per POW 10 {{Icons|bone2|text=Cranium}} owned|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Wraith Health IV|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Wraith Destruction III|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Skull of Major Droprate|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Ok fine, Talents for Thee too|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Wraith Damage V|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Wraith Accuracy V|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Bovinae Hoarding|bone={{Icons|bone2|text=Cranium}}}}
-{{TableNote|upgrades|Wraith Defence V|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Wraith Destruction IV|bone={{Icons|bone3|text=Bovinae}}}}
-{{TableNote|upgrades|Death of the Atom Price|bone={{Icons|bone3|text=Bovinae}}}}
+{{TableNote|upgrades|Wraith Damage|note=Enter Wraith Form using the other Talent. It lets you get bones from killing monsters! Exit Wraith Form by reusing the talent.}}
+{{TableNote|upgrades|Ribbon Shelf|bonus=Unlocks Ribbons for [[Cooking|Meals]], found at Le Menu in W4}}
+{{TableNote|upgrades|Ribbon Winning|note=You only get ribbons on days you play IdleOn. If your Shelf is full, the new ribbon will try to combine with another.}}
+{{TableNote|upgrades|Pure Opals|bonus=+1 Opals to give to your [[Hole|Villagers]] in World 5}}
+{{TableNote|upgrades|Knockout! (#)|note=A Knockout, or KO, is when you kill the target monster in a single hit using your bare hands, no spears allowed!}}
+{{TableNote|upgrades|Femur Hoarding|bonus=+2% Wraith DMG per POW 10 {{Icons|bone0|text=Femur}} owned}}
+{{TableNote|upgrades|Ribcage Hoarding|bonus=+1% Wraith DEF per POW 10 {{Icons|bone1|text=Ribcage}} owned}}
+{{TableNote|upgrades|Cranium Hoarding|bonus=+1% Wraith Accuracy per POW 10 {{Icons|bone2|text=Cranium}} owned}}
 |}

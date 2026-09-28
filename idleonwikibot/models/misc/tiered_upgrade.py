@@ -98,16 +98,17 @@ class ArmoryUpgrade(TieredUpgrade):
 
 
 class GrimoireUpgrade(TieredUpgrade):
-    """`GrimoireUpg`'s rows, whose three spare columns nobody has answered.
+    """`GrimoireUpg`'s rows, whose column 3 is the bone each upgrade costs.
 
-    **The developer's notes do not cover this table.** Its columns 3, 7 and 8
-    hold what `ArcaneUpg`'s do -- four values, then `0` throughout -- and that
-    is a shape, not an answer: the same three columns are a cost type in one
-    table and filler in another, so reading this one off its neighbour is the
-    invented name the whole exercise refuses. They stay on the developer list.
+    **The developer's notes do not cover this table.** Column 3 is answered by
+    the game's code: buying an upgrade takes its cost from the account slot
+    ``330 + GrimoireUpg[t][3]``, the count of one of the four bones (items
+    ``Bone0`` to ``Bone3``). Columns 7 and 8 are `0` throughout and stay on the
+    developer list.
     """
 
-    x1: Numeric = at(3)
+    #: The bone the upgrade costs: item ``Bone<cost_type>``.
+    cost_type: Count = at(3)
     x2: Numeric = at(7)
     x3: Numeric = at(8)
 

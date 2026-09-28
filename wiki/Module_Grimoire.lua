@@ -4,8 +4,7 @@
 -- The data lives at Module:Grimoire/data.json and is written by the bot from the
 -- game's own lists. Do not edit that page: the next run replaces it. This
 -- module is safe to edit -- it is presentation. The wiki's own facts live on
--- Data:Grimoire Notes (see Template:TableNote); the bone each upgrade costs is
--- among them.
+-- Data:Grimoire Notes (see Template:TableNote).
 --
 -- p.upgrades   every upgrade: picture, name, bonus, bone, upgrades needed first,
 --              highest level, notes
@@ -21,8 +20,13 @@ function p.upgrades(frame)
         rows[#rows + 1] = { key = one.name, cells = {
             -- The game marks a name with (#) where its screen shows a count.
             image = '[[File:GrimoireUpg' .. (at - 1) .. '.png|link=]]', name = (one.name:gsub('%s*%(#%)', '')),
-            bonus = T.text(T.withoutTotals(one.text), { ['{'] = T.perLevel(one.perLevel) }),
-            bone = '', requires = T.amount(one.requires),
+            -- } is the bonus as a multiplier; "Target: $" names the player's current target.
+            bonus = T.text(T.withoutTotals(one.text:gsub('%s*Target:%s*%$', '')), {
+                ['{'] = T.perLevel(one.perLevel),
+                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')',
+            }),
+            bone = '{{Icons|' .. one.cost.id:lower() .. '|text=' .. one.cost.name .. '}}',
+            requires = T.amount(one.requires),
             max = one.maxLevel and T.amount(one.maxLevel) or '', note = '',
         } }
     end

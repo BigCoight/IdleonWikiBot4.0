@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 tables = [
     Table("Arcane Cultist", "|+ All Tesseract upgrades", "{{#invoke:Tesseract|upgrades}}", "upgrades", "name",
-          ["image", "name", "bonus", "tachyon", "requires", "max"], ["image", "name", "bonus", "requires", "max"],
+          ["image", "name", "bonus", "tachyon", "requires", "max"], ["image", "name", "bonus", "tachyon", "requires", "max"],
           "upgrades"),
 ]
 keys = {"upgrades": [one["name"] for one in data["upgrades"]]}

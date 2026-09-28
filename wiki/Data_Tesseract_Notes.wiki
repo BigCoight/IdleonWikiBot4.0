@@ -22,73 +22,18 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|upgrades|Arcanist Damage|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Arcanist Accuracy|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Arcanist Defence|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|The Prisma Bubble is Real|bonus=While in Arcanist Form, 1 in X mobs drop Prisma Bubbles<br><sup>each bubble is 1.27x rarer than the last, base chance is 1 in 1000</sup>|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Arcanist Cataclysm|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
 {{TableNote|upgrades|Wand Drops|bonus=Mobs can drop Arcanist Weapons up to {{calculator|id=bonus5|formula=round(lvl5*5*max(1,bonus39))|type=plain|style=color: #358510; font-weight: bold|default=5}}% Quality<br>
 {{calculator|id=lvl5|placeholder=Level|size=5}}<br>
 '''Max Stats based on Quality:'''<br>
 '''Attack Speed: '''{{calculator|formula=5 + round(-2 + 0 * bonus5)|type=plain|style=color: #358510; font-weight: bold}} ~ {{calculator|formula=5 + round(min(6, 2 + floor(bonus5/300)))|type=plain|style=color: #358510; font-weight: bold}}<br>
 '''Weapon Power: '''{{calculator|formula=20 + round(-5 + floor(bonus5/25))|type=plain|style=color: #358510; font-weight: bold}} ~ {{calculator|formula=20 + round(15 + floor(bonus5/25))|type=plain|style=color: #358510; font-weight: bold}}<br>
 '''Arcanist Damage: '''{{calculator|formula=10 + round(-10 + floor(bonus5/20))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{calculator|formula=10 + round(50 + floor(bonus5/20))|type=plain|style=color: #358510; font-weight: bold}}%<br>
-'''Extra Tachyons: '''{{calculator|formula=1 + round(-1 + floor(bonus5/15))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{calculator|formula=1 + round(30 + floor(bonus5/15))|type=plain|style=color: #358510; font-weight: bold}}%|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Arcanist Damage II|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Tenteyecle Nostalgia|bonus=Tenteyecle now works again, but only has a 2% chance<br><sup>Capped by the % on your Talent</sup>|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Arcanist Crits|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Arcanist Accuracy II|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|World Ender|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Arcanist Defence II|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
-{{TableNote|upgrades|Singulon Hoarding|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
-{{TableNote|upgrades|Arcane Charging|bonus=Arcane Crystals take X kills to charge instead of 200<br><sup>-1 kills every upgrade, also counts other sources of less kills</sup>|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
-{{TableNote|upgrades|Arcanist Supercharge|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
-{{TableNote|upgrades|Arcanist Damage III|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Spheres of Gold|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
-{{TableNote|upgrades|Ripple in Spacetime|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
-{{TableNote|upgrades|Parallel Statues|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Arcanist Accuracy III|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Arcane Basics|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Fastcasting|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Arcanist of All Trades|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
+'''Extra Tachyons: '''{{calculator|formula=1 + round(-1 + floor(bonus5/15))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{calculator|formula=1 + round(30 + floor(bonus5/15))|type=plain|style=color: #358510; font-weight: bold}}%}}
 {{TableNote|upgrades|Ring Drops|bonus=Mobs can drop Arcanist Rings up to {{calculator|id=bonus23|formula=round(lvl23*5*max(1,bonus39))|type=plain|style=color: #358510; font-weight: bold|default=5}}% Quality<br>
 {{calculator|id=lvl23|placeholder=Level|size=5}}<br>
 '''Max Stats based on Quality:'''<br>
 '''Arcanist Accuracy: '''{{calculator|formula=5 + round(-5 + floor(bonus23/15))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{calculator|formula=5 + round(40 + floor(bonus23/15))|type=plain|style=color: #358510; font-weight: bold}}%<br>
-'''Extra Tachyons: '''{{calculator|formula=1 + round(-1 + floor(bonus23/10))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{calculator|formula=1 + round(30 + floor(bonus23/10))|type=plain|style=color: #358510; font-weight: bold}}%|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Arcanist Cataclysm II|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
-{{TableNote|upgrades|Ethereal Opals|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Inviting a Plus One|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Doubulon Hoarding|tachyon=[[File:Singulon.png|32px|link=]] Singulon}}
-{{TableNote|upgrades|Jewel of Deadly Wrath|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Arcanist Defence III|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Parallel Golden Food|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Arcanist Cataclysm III|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Villager Indoctrination|bonus=+0.01x Villager EXP gain in World 5|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|My Talents, and Mine Alone|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Verdon Hoarding|tachyon=[[File:Doubulon.png|32px|link=]] Doubulon}}
-{{TableNote|upgrades|Jewel of the North Winds|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Arcanist Damage IV|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Eternal Stream|bonus=+0.01x higher Equinox Bar Fill Rate|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Arcanist Accuracy IV|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Fractal Tesseract|bonus=+{{calculator|id=bonus39|formula=1+(lvl39*0.01)|type=plain|style=color: #358510; font-weight: bold|default=1.00|precision=3}}x higher bonuses from most Tesseract upgrades<br>{{calculator|id=lvl39|placeholder=Level|size=5|max=50|min=0}}|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Astrology Cultism|bonus=Seraph Cosmos's multiplier is now +0.01x instead of 1.10x|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Bludon Hoarding|tachyon=[[File:Verdon.png|32px|link=]] Verdon}}
-{{TableNote|upgrades|Arcanist Cataclysm IV|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Jewel of Eternal Energy|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Arcanist of All Trades II|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Pinnacle of Prisma|bonus=Prisma Bubbles give +0.01x higher bonuses instead of 2.00x|tachyon=[[File:Aurion.png|32px|link=]] Aurion}}
-{{TableNote|upgrades|Arcanist Defence IV|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Gambit Grandmaster|bonus=+0.01x higher total PTS in the Gambit Cavern|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Vicar of the Emperor|bonus=All bonuses from defeating The Emperor are +0.01x higher|tachyon=[[File:Aurion.png|32px|link=]] Aurion}}
-{{TableNote|upgrades|Massivon Hoarding|tachyon=[[File:Bludon.png|32px|link=]] Bludon}}
-{{TableNote|upgrades|Arcanist Damage V|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Drop Rate Crossfire|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Arcanist Accuracy V|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Arcanist Cataclysm V|tachyon=[[File:Aurion.png|32px|link=]] Aurion}}
-{{TableNote|upgrades|Endless Reductions|tachyon=[[File:Aurion.png|32px|link=]] Aurion}}
-{{TableNote|upgrades|Arcanist of All Trades III|tachyon=[[File:Aurion.png|32px|link=]] Aurion}}
-{{TableNote|upgrades|Aurion Hoarding|tachyon=[[File:Massivon.png|32px|link=]] Massivon}}
-{{TableNote|upgrades|Arcanist of All Trades III|image=[[File:ArcaneUpg57.png|link=]]|tachyon=[[File:Aurion.png|32px|link=]] Aurion|max=5}}
-{{TableNote|upgrades|Beyond All Limits|bonus=The max Arcane Crystal bonus is +0.01x higher|tachyon=[[File:Aurion.png|32px|link=]] Aurion}}
+'''Extra Tachyons: '''{{calculator|formula=1 + round(-1 + floor(bonus23/10))|type=plain|style=color: #358510; font-weight: bold}}% ~ {{calculator|formula=1 + round(30 + floor(bonus23/10))|type=plain|style=color: #358510; font-weight: bold}}%}}
+{{TableNote|upgrades|Fractal Tesseract|bonus=+{{calculator|id=bonus39|formula=1+(lvl39*0.01)|type=plain|style=color: #358510; font-weight: bold|default=1.00|precision=3}}x higher bonuses from most Tesseract upgrades<br>{{calculator|id=lvl39|placeholder=Level|size=5|max=50|min=0}}}}
+{{TableNote|upgrades|Arcanist of All Trades III|image=[[File:ArcaneUpg57.png|link=]]|max=5}}
 |}

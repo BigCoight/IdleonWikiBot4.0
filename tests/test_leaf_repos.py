@@ -65,8 +65,8 @@ class TestColumnsAreInherited:
     def test_each_table_names_its_own_three_spare_columns(self) -> None:
         # `ArcaneUpg` column 3 is a cost type and `UpgradeVault` column 3 is
         # filler, on the developer's own word. One field over four tables would
-        # have to be right about both, and `GrimoireUpg` is not covered at all
-        # -- so it keeps a position where the others carry a name.
+        # have to be right about both; `GrimoireUpg`'s is answered by its code,
+        # which spends the bone that column names.
         from idleonwikibot.models.misc.tiered_upgrade import (
             ArmoryUpgrade,
             GrimoireUpgrade,
@@ -76,7 +76,7 @@ class TestColumnsAreInherited:
         assert TesseractUpgrade.columns["cost_type"] == 3
         assert ArmoryUpgrade.columns["cost_type"] == 3
         assert VaultUpgrade.columns["filler_1"] == 3
-        assert GrimoireUpgrade.columns["x1"] == 3
+        assert GrimoireUpgrade.columns["cost_type"] == 3
 
     def test_the_tooltip_marker_is_not_part_of_the_name(
         self, build: BuildVersion
