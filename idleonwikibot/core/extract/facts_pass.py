@@ -21,6 +21,8 @@ from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
 from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
 from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
+from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
+from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
@@ -40,6 +42,10 @@ FACTS: tuple[Fact, ...] = (
     DIALOGUE_LINES,
     CARD_PACKS,
     EVENT_BOXES,
+    EVENT_SCREEN,
+    EVENT_STATUS,
+    EVENT_NAMES,
+    JACKPOT_PITY,
 )
 
 
