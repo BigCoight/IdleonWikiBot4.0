@@ -16,7 +16,13 @@ class IslandInfo(Model):
     from `overrides/tables/sailing_islands.toml` rather than a list in code.
 
     ``artifacts`` is read from the parallel `IslandInfobox` section at the same
-    position, which is the only place the count appears.
+    position, which is the only place the count appears; ``map_x`` and ``map_y``
+    come from the same row, and ``dock_x`` and ``dock_y`` from the island's
+    route in `SailingMapPaths`.
+
+    **``position`` is not where the island is on the map.** It is `0,0` for the
+    first island and the same `764,426` for the last three. The island's centre
+    is ``map_x``, ``map_y``: the point the Sailing screen tests the mouse against.
     """
 
     name: str
@@ -35,6 +41,14 @@ class IslandInfo(Model):
 
     #: How many artifacts the island can turn up, from `IslandInfobox`.
     artifacts: Count = 0
+    #: The island's centre on the Sailing screen, in the screen's coordinates:
+    #: `IslandInfobox` columns 3 and 4. None where the row does not reach them.
+    map_x: Count | None = None
+    map_y: Count | None = None
+    #: The last point of the island's `SailingMapPaths` route, where a boat
+    #: docks and the screen draws its marker. None where the island has no route.
+    dock_x: Count | None = None
+    dock_y: Count | None = None
 
     class Meta:
         width = 9
