@@ -1,0 +1,60 @@
+# Which extracted pictures the bot must not upload, and why.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+#
+# EXTRACTABLE IS NOT PUBLISHABLE. The game's files hold content before players
+# see it, and the wiki's editors agree embargoes with the developer on the
+# pages under `IdleOn:Embargoes/`. Those pages are prose, so the pictures each
+# one covers are written here by hand, as name patterns.
+#
+# EVERY LIVE EMBARGO PAGE NEEDS AN ENTRY. `wiki-files` reads the subpages of
+# `IdleOn:Embargoes` before planning and refuses to run while one has no entry
+# here, so a new embargo stops every upload until somebody has read it and
+# said what it covers -- `lifted = true` included.
+#
+#   page     the embargo page's full title, exactly as the wiki lists it. An
+#            embargo agreed elsewhere has no page and gives `name` instead.
+#   lifted   true where the embargo no longer holds anything back.
+#   assets   patterns (`*` and `?`, case-insensitive), each matched against an
+#            asset's internal file name (`w7B4.png`) and its exported name
+#            (`Caviar.png`). A match on either keeps the file off the wiki.
+#   why      the evidence: what the page says, and what the patterns catch.
+#            An entry without one is refused.
+
+[[embargo]]
+page = "IdleOn:Embargoes/Emperor"
+lifted = false
+assets = ["*Emperor*"]
+why = """The page asks for no non-minor edits about the Emperor until the \
+developer mentions it, and names no date. The pattern holds back every picture \
+named for the Emperor (18 on 1.22: the boss, its cards and its drops)."""
+
+[[embargo]]
+page = "IdleOn:Embargoes/Orion the Great Horned Owl's Feather Enterprise"
+lifted = true
+why = "The page reads {{Rfd|This embargo has been lifted}}."
+
+[[embargo]]
+page = "IdleOn:Embargoes/Poppy the Kangaroo Mouse's Fish Pond"
+lifted = true
+why = """Expired July 4, 2024. Its three points are information (megafish \
+bonuses, the tar pool, fish upgrades), not pictures."""
+
+[[embargo]]
+page = "IdleOn:Embargoes/Wind Walker"
+lifted = false
+assets = ["CompassUpg*"]
+why = """Expired April 29, 2025, but the page says pictures of the W3-W6 \
+abominations are never to be uploaded, and holds back the compass upgrade \
+pictures past the first few. `CompassUpg*` is the 120 upgrade pictures on 1.22; \
+editors have uploaded some as `Compass <name>.png`, which the bot leaves to \
+them. The abominations' own asset names are not yet identified, so no pattern \
+covers them: a file named for an abomination is to be refused by hand."""
+
+[[embargo]]
+name = "Companions"
+lifted = false
+assets = ["w7b*"]
+why = """The companion embargo, agreed outside the embargo pages: 19 of 93 \
+companions are held behind an embargo image. Internal names beginning `w7b` are \
+the World 7 monsters and their drops (15 pictures on 1.22, 13 not on the wiki)."""
