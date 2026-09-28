@@ -65,11 +65,15 @@ function p.withoutTotals(text)
 end
 
 --- A name as a table shows it: the game's own, except one it writes wholly in
---- capitals (TRUE ZEN), which is written with each word capitalised.
+--- capitals (TRUE ZEN), which is written with each word capitalised. A Roman
+--- numeral (III) stays in capitals.
 function p.name(text)
     text = tostring(text or '')
     if text:find('%l') then return text end
-    return (text:lower():gsub("(%w)([%w']*)", function(first, rest) return first:upper() .. rest end))
+    return (text:lower():gsub("(%w)([%w']*)", function(first, rest)
+        if (first .. rest):find('^[ivx]+$') then return (first .. rest):upper() end
+        return first:upper() .. rest
+    end))
 end
 
 --- The fill the game's screens use for a bonus value before the player's own
@@ -180,7 +184,9 @@ function p.draw(frame, spec)
                 out[#out + 1] = before.raw
             end
             local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
-            -- The row's own attributes (a highlight): TableNote ...|row=style='...'.
+            -- The row's own attributes (a highlight): drawn from the data as
+            -- row.line, or the editors' TableNote ...|row=style='...'.
+            if row.line and row.line ~= '' then rowAttr = row.line end
             if note and note.row and note.row ~= '' then rowAttr = note.row end
             local attrs = row.attrs or {}
             for _, column in ipairs(spec.columns) do
