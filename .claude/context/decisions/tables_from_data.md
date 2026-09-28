@@ -280,3 +280,19 @@ repository); the kind-2 tables (Clamworks' play effects, the reef's bonuses).
 asks for no non-minor edits until the developer says otherwise. The Poppy
 (July 2024) and Wind Walker (April 2025) entries have expired; Wind Walker's
 "W3-W6 abominations pictures" line concerns uploads, which W6 makes none of.
+
+**317. A cell where the game's text has an X is carried only when the wiki's
+cell holds a figure or a word the game's text lacks** (revises 314). A wiki
+cell that only drops the mark ("+%" for "+X%", "??x" for "Xx") or cuts a line
+the game fills from a save ("Price resets in X") is replaced by the game's
+text and reported. Words compare in lower case; a lone x is a mark, not a
+word. Rerun on batch 4, this drops 13 cells of that kind across Bubba, Poppy,
+Minehead and Coral Kid, and keeps every cell with added words
+(Happi Boi's "every hour", More Sides' "higher", Numbahs' range).
+
+**318. Farming's land rank bonuses draw the game's mark as X.** The upgrade's
+value is not a step per level (Evolution Boost holds 250), so `{N per level}`
+(296) would misstate it; the Value column shows the number. How the game scales
+the value goes to the Architect with the other formula tables (297). Seed
+evolution chances draw through {{Chancedisplay}}; the Medal Seed's crop count
+is the game's (100 crop items, FarmCrop230 to FarmCrop329; the wiki had 50).

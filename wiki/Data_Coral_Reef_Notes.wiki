@@ -30,8 +30,8 @@ A line that matches no row, or a call missing its closing
 {{TableNote|fish|4|image=[[File:Coral Fishy Grey.gif|100px]]|coral=Paragoria Coral|place=Coralcave Outskirts}}
 {{TableNote|kid|1|effect=Lets you click the volcano, linking the divinity of your choice to ALL players! If player has the [[companions|King Doot Companion]], this upgrade instead unlocks Ballthezar who increases Gold Ball gain by 50%! Also, +10% (per level) Divinity EXP for all!|unlock={{Numdisplay|20000000}} Divinity PTS (10% chance)|cost='''Base: '''{{Numdisplay|10000000}}<br>'''Increment: ''' 1.1x}}
 {{TableNote|kid|2|effect=The Max Level of the "Blessing" upgrade for each Divinity is +2 (per level) levels higher!|cost='''Base: '''{{Numdisplay|60000000}}<br>'''Increment: ''' 1.25x}}
-{{TableNote|kid|3|effect=God Rank now also gives ??x Class EXP to all players!|unlock=Total Divinity level 900|cost='''Base: '''{{Numdisplay|360000000}}<br>'''Increment: ''' 1.1x}}
-{{TableNote|kid|4|effect=Divinity Skill Lv boosts Minor Link Bonuses a bit more!|unlock=Total Divinity level 1250|cost='''Base: '''{{Numdisplay|2160000000}}<br>'''Increment: ''' 1.1x}}
+{{TableNote|kid|3|unlock=Total Divinity level 900|cost='''Base: '''{{Numdisplay|360000000}}<br>'''Increment: ''' 1.1x}}
+{{TableNote|kid|4|unlock=Total Divinity level 1250|cost='''Base: '''{{Numdisplay|2160000000}}<br>'''Increment: ''' 1.1x}}
 {{TableNote|kid|5|effect=Boosts Divinity PTS gain by +2% (per level) per [[Coral Reef]] upgrade!|unlock=Total Divinity level 1700|cost='''Base: '''{{Numdisplay|12960000000}}<br>'''Increment: '''?}}
 {{TableNote|kid|6|effect=You now generate +% more Daily Coral for the [[Coral Reef]] back in town!|unlock=Total Divinity level 2200}}
 {{TableNote|dancing|1|bonus=<nowiki>+100 Max LV for Woodular Shrine</nowiki>

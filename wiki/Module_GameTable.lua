@@ -23,6 +23,15 @@ function p.amount(value)
     return Numbers.formatnumberwithtootip(text)
 end
 
+--- A probability (0 to 1) as {{Chancedisplay}} draws it: "1 in N", the
+--- percentage on hover. 0 or nil is a dash: the template writes 0 as "1 in INF".
+--- Written out in full, since the template refuses exponent notation.
+function p.chance(value)
+    if value == nil or value <= 0 then return '&mdash;' end
+    local text = string.format('%.15f', value):gsub('0+$', ''):gsub('%.$', '')
+    return '{{Chancedisplay|' .. text .. '}}'
+end
+
 --- The game's text as a table draws it. `fill` maps a mark to its text:
 --- `['{'] = '+{10 per level}'`-style strings are the subject's to build. A mark
 --- with no fill that the game fills from a save is X. `@` is a line break,

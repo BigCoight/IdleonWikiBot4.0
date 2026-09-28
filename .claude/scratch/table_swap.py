@@ -221,7 +221,10 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 editors = column not in table.game
                 # The draft could only write X where the game fills a value from a
                 # save or a mark nothing names; a live figure there is the editors'.
-                unfilled = re.search(r"(?<![A-Za-z])X(?![A-WYZa-wyz])", new) is not None
+                # A live cell with no figure or word the draft lacks only drops the
+                # mark or cuts a line, and the game's text stands.
+                unfilled = (re.search(r"(?<![A-Za-z])X(?![A-WYZa-wyz])", new) is not None
+                            and bool(tokens(live) - tokens(new)))
                 if editors or unfilled or (MARKUP.search(live) and not MARKUP.search(new)):
                     if live.strip():
                         args.append(f"{column}={live.strip()}")
@@ -236,6 +239,14 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
     for s, e, call in sorted(edits, reverse=True):
         out = out[:s] + call + out[e:]
     return out, result
+
+
+def tokens(text: str) -> set[str]:
+    """The figures and words of a cell, in lower case; a lone x (a multiplier mark) is not one."""
+    t = re.sub(r"\{\{\s*Numdisplay\s*\|([^}|]*)[^}]*\}\}", r" \1 ", text, flags=re.I)
+    t = re.sub(r"\[\[File:[^\]]*\]\]", " ", t)
+    t = html.unescape(re.sub(r"</?[A-Za-z][^>]*>", " ", t)).lower().replace(",", "")
+    return {w for w in re.findall(r"\d+(?:\.\d+)?|[a-z']+", t) if w != "x"}
 
 
 def with_box(text: str, subject: str) -> str:

@@ -27,9 +27,7 @@ A line that matches no row, or a call missing its closing
 {{TableNote|upgrades|Happi Boi|effect=Unlocks the Happiness Meter, multiplying Meat Slice production! You can pat Bubba x times per hour, giving +{1 per level} Happiness each time. Your next pats come in every hour.}}
 {{TableNote|upgrades|Bargain|effect=All upgrades are {1 per level}% cheaper}}
 {{TableNote|upgrades|Buyer Grin|effect=Bubba gains +{1 per level} Happiness for every upgrade you purchase!}}
-{{TableNote|upgrades|Dice Roll|effect=Unlocks the Frozen Dice, which boost Meat Slice production by the sum of their rolls. Each upgrade here rerolls dice.}}
 {{TableNote|upgrades|Super Chart|effect=All Attributes from Bubba's Charisma Chart give a {1 per level}x higher bonus!}}
-{{TableNote|upgrades|Smoker|effect=Unlock the Smoker, making Smoked Meats that multiply Meat Slice production! Each upgrade makes a Smoked Meat based on how long you wait!}}
 {{TableNote|upgrades|More Sides|effect=Increase the number of sides of each Dice by +{1 per level}, so your highest possible dice roll is now higher!}}
 {{TableNote|upgrades|Uber Gifts|effect=The passive bonus of your gifts is {1 per level}x higher!}}
 {{TableNote|upgrades|Cost Saver|effect=All upgrades are {2 per level}% cheaper}}

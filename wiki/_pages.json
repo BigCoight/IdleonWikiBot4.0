@@ -32,6 +32,10 @@
   "title": "Data:Coral Reef Notes"
  },
  {
+  "file": "Data_Farming_Notes.wiki",
+  "title": "Data:Farming Notes"
+ },
+ {
   "file": "Data_Gem_shop.wiki",
   "title": "Data:Gem shop"
  },
@@ -214,6 +218,10 @@
  {
   "file": "Module_CurrencyIcon.lua",
   "title": "Module:CurrencyIcon"
+ },
+ {
+  "file": "Module_Farming.lua",
+  "title": "Module:Farming"
  },
  {
   "file": "Module_GameTable.lua",

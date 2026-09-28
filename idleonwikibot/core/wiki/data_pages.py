@@ -39,6 +39,7 @@ from idleonwikibot.core.wiki.subjects import (
     clamworks,
     companion,
     coral_reef,
+    farming,
     gemshop,
     item,
     item_extras,
@@ -132,6 +133,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     zenith_market.zenith_market_data,
     clamworks.clamworks_data,
     research.research_data,
+    farming.farming_data,
 )
 
 

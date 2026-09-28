@@ -24,8 +24,5 @@ A line that matches no row, or a call missing its closing
 {| class="wikitable sortable"
 ! Table !! Row !! Note
 {{TableNote|upgrades|Quick Reeling|effect=Bluefin fishing speed is +0.05x Faster}}
-{{TableNote|upgrades|fishy discount|effect=All fish upgrades are % cheaper}}
 {{TableNote|upgrades|Lightning Quickness|effect=Shiny fishing speed is 1x faster}}
-{{TableNote|tarUpgrades|Fishy Reductions|effect=All Bluefin fish upgrades are % cheaper}}
-{{TableNote|tarUpgrades|Super Tarbait|effect=Catch Tartar Fish x faster}}
 |}
