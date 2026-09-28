@@ -554,3 +554,8 @@ below a double's precision, drawn the same). Every sandbox renders with no
 error, <BAD NUMBER> or 1 in INF; the largest include size is the task board's,
 823,941 of 2,097,152. The template-drawn tables render as boxes (96 RNG item
 infoboxes, 36 guild bonus boxes). No article was edited.
+
+**345. User:BigCoight/sandbox is an index (the maintainer's instruction,
+2026-09-29).** Revision 98347 replaces the page's text (the item infobox notes
+of revision 94775, still in its history) with the W6 sandboxes by batch and a
+{{Special:PrefixIndex}} of every sandbox subpage (259 at the time).
