@@ -48,7 +48,10 @@ def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
 
 def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
-    assert [len(_page(bubba.bubba_data, version)[k]) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
+    seal = _page(bubba.bubba_data, version)
+    assert [len(seal[k]) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
+    # The upgrades the screen draws a discount for, from the game's code.
+    assert seal["fills"]["discounts"] == [4, 18, 26]
     pond = _page(poppy.poppy_data, version)
     assert (len(pond["upgrades"]), len(pond["tarUpgrades"])) == (12, 8)
     owl = _page(orion.orion_data, version)

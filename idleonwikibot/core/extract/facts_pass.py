@@ -14,6 +14,7 @@ from pathlib import Path
 from tree_sitter import Tree
 
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.bubba_fills import BUBBA_FILLS
 from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
@@ -82,6 +83,7 @@ FACTS: tuple[Fact, ...] = (
     FARMING_RULES,
     MINEHEAD_RULES,
     ORION_FILLS,
+    BUBBA_FILLS,
 )
 
 

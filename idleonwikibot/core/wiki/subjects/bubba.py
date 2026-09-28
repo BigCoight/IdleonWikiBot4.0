@@ -19,6 +19,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.world7.bubba_bonus_repo import BubbaBonusRepo
+from idleonwikibot.repos.world7.bubba_fills_repo import BubbaFillsRepo
 from idleonwikibot.repos.world7.bubba_gift_repo import BubbaGiftRepo
 from idleonwikibot.repos.world7.bubba_upgrade_repo import BubbaUpgradeRepo
 
@@ -27,6 +28,19 @@ def said(text: object) -> str:
     """The game's text with its underscores made spaces."""
     raw = text.raw if isinstance(text, GameText) else str(text)
     return raw.replace("_", " ")
+
+
+def fills(source: Source) -> dict[str, object] | None:
+    """What the screen fills Happi Boi's, Buyer Grin's and the discounts' ``$`` with, from the game's code."""
+    found = source.repo(BubbaFillsRepo).by_key.get("bubba")
+    if found is None:
+        return None
+    return {
+        "patsCap": found.pats_cap,
+        "happinessMost": found.happiness_most,
+        "happinessHalf": found.happiness_half,
+        "discounts": found.discounts,
+    }
 
 
 def bubba_data(source: Source, version: str) -> DataPage:
@@ -48,6 +62,7 @@ def bubba_data(source: Source, version: str) -> DataPage:
         "upgrades": upgrades,
         "gifts": gifts,
         "bonuses": bonuses,
+        "fills": fills(source),
     }
     return DataPage(
         title="Module:Bubba/data.json",

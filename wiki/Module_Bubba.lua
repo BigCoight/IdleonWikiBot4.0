@@ -20,13 +20,42 @@ local function reader()
     return notes
 end
 
+-- An upgrade's $: a discount for those the screen draws as one, Happi Boi's
+-- pats per hour, or Buyer Grin's Happiness per upgrade (the game's rules).
+local function dollar(one, per)
+    local f = data.fills
+    if not f then return nil end
+    for _, at in ipairs(f.discounts) do
+        if at == one.index then return '100 × (1 − 1 ÷ (1 + ' .. per .. ' ÷ 100))' end
+    end
+    if one.index == 1 then
+        return '{log₂(level) + min(level, ' .. string.format('%.10g', f.patsCap) .. '), rounded up}'
+    elseif one.index == 5 then
+        return '{min(1, ' .. per .. ') + ' .. string.format('%.10g', f.happinessMost) .. ' × ' .. per ..
+            ' ÷ (' .. string.format('%.10g', f.happinessHalf) .. ' + ' .. per .. ')}'
+    end
+    return nil
+end
+
+-- The text without the lines holding a timer from the player's save (~).
+local function withoutTimers(text)
+    local kept = {}
+    for line in mw.text.gsplit(text, '@', true) do
+        if not line:find('~', 1, true) then kept[#kept + 1] = line end
+    end
+    return table.concat(kept, '@')
+end
+
 function p.upgrades(frame)
     local rows = {}
     for _, one in ipairs(data.upgrades) do
+        local per = T.perLevel(one.bonus)
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:BubbaUpgrade' .. (one.index + 1) .. '.png]]',
             name = one.name,
-            effect = T.text(one.text, { ['{'] = T.perLevel(one.bonus) }),
+            -- { is the bonus, } the bonus as a multiplier.
+            effect = T.text(withoutTimers(one.text), { ['{'] = per,
+                ['}'] = '(1 + ' .. T.perLevel(one.bonus / 100) .. ')', ['$'] = dollar(one, per) }),
         } }
     end
     return T.draw(frame, { name = 'upgrades', notes = reader(), caption = frame.args.caption,
