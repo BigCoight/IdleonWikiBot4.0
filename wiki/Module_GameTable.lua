@@ -72,6 +72,17 @@ function p.name(text)
     return (text:lower():gsub("(%w)([%w']*)", function(first, rest) return first:upper() .. rest end))
 end
 
+--- The fill the game's screens use for a bonus value before the player's own
+--- multipliers: { is the value, } the value as a multiplier (1 + value / 100),
+--- # nothing.
+function p.base(value)
+    return {
+        ['{'] = string.format('%.10g', value),
+        ['}'] = string.format('%.10g', 1 + value / 100),
+        ['#'] = '',
+    }
+end
+
 --- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`.
 function p.perLevel(value)
     return '{' .. (string.format('%.10g', value)) .. ' per level}'

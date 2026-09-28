@@ -1,0 +1,46 @@
+"""Account upgrades and minigame shops' data pages (batch 7 of W6), each built on build 1.22."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import bonus_ballot, multi_meritocracy
+from idleonwikibot.repos.version import Version
+
+BUILDERS = [
+    bonus_ballot.bonus_ballot_data,
+    multi_meritocracy.multi_meritocracy_data,
+]
+
+
+@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
+def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
+    assert data_pages.BUILDERS.count(builder) == 1
+
+
+def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
+    payload: dict[str, Any] = json.loads(
+        builder(Source.for_version(version), "1.22").text
+    )
+    return payload
+
+
+def test_bonus_ballot_on_build_122(extracted: Callable[[str], Version]) -> None:
+    bonuses = _page(bonus_ballot.bonus_ballot_data, extracted("1.22"))["bonuses"]
+    # Entry 0 is a copy of entry 1 the ballot never offers.
+    assert [one["index"] for one in bonuses][:2] == [1, 2]
+    assert len(bonuses) == 34
+
+
+def test_multi_meritocracy_on_build_122(extracted: Callable[[str], Version]) -> None:
+    bonuses = _page(multi_meritocracy.multi_meritocracy_data, extracted("1.22"))[
+        "bonuses"
+    ]
+    assert len(bonuses) == 27
+    assert (bonuses[0]["index"], bonuses[0]["value"]) == (1, 700.0)

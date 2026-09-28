@@ -8,6 +8,10 @@
   "title": "Data:Autolink"
  },
  {
+  "file": "Data_Bonus_Ballot_Notes.wiki",
+  "title": "Data:Bonus Ballot Notes"
+ },
+ {
   "file": "Data_Breeding_Notes.wiki",
   "title": "Data:Breeding Notes"
  },
@@ -108,6 +112,10 @@
   "title": "Data:Minehead Notes"
  },
  {
+  "file": "Data_Multi_Meritocracy_Notes.wiki",
+  "title": "Data:Multi Meritocracy Notes"
+ },
+ {
   "file": "Data_NPCDialogue.wiki",
   "title": "Data:NPCDialogue"
  },
@@ -202,6 +210,10 @@
  {
   "file": "Module_Autolink.lua",
   "title": "Module:Autolink"
+ },
+ {
+  "file": "Module_BonusBallot.lua",
+  "title": "Module:BonusBallot"
  },
  {
   "file": "Module_Breeding.lua",
@@ -322,6 +334,10 @@
  {
   "file": "Module_Minehead.lua",
   "title": "Module:Minehead"
+ },
+ {
+  "file": "Module_MultiMeritocracy.lua",
+  "title": "Module:MultiMeritocracy"
  },
  {
   "file": "Module_NPC.lua",

@@ -313,6 +313,10 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                     # A cell showing a picture and a name: the wiki's picture stands.
                     args.append(f"{column}={live.strip()}")
                     continue
+                if MARKUP.search(unnumbered(live)) and not MARKUP.search(new) and live.strip():
+                    # The editors' links and templates stand, even where the words match.
+                    args.append(f"{column}={live.strip()}")
+                    continue
                 if plain(live) == plain(new):
                     continue
                 # The game holds nothing for this cell: the editors' text stands.

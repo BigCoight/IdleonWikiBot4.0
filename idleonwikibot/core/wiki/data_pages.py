@@ -36,6 +36,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     arcade,
     breeding,
+    bonus_ballot,
     bubba,
     clamworks,
     companion,
@@ -51,6 +52,7 @@ from idleonwikibot.core.wiki.subjects import (
     laboratory,
     legend_talents,
     minehead,
+    multi_meritocracy,
     npc,
     npc_dialogue,
     orion,
@@ -144,6 +146,8 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     cooking.cooking_data,
     laboratory.laboratory_data,
     breeding.breeding_data,
+    bonus_ballot.bonus_ballot_data,
+    multi_meritocracy.multi_meritocracy_data,
 )
 
 

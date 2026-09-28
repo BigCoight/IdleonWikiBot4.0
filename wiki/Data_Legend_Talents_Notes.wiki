@@ -22,11 +22,11 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|talents|Super Talent Points|image=[[File:Legend Talent 1.png]]}}
+{{TableNote|talents|Super Talent Points|image=[[File:Legend Talent 1.png]]|description=You get +1 Super Talent Point at Class LV 500, LV 600, LV 700 and so on. Spend these on [[Talents]] to give them +x LV!}}
 {{TableNote|talents|Super Duper Talents|image=[[File:Legend Talent 2.png]]}}
-{{TableNote|talents|Shrine World Order Bill|image=[[File:Legend Talent 3.png]]}}
+{{TableNote|talents|Shrine World Order Bill|image=[[File:Legend Talent 3.png]]|description=Introduces a bill to congress that will make [[Shrines]] gain EXP from AFK gains no matter what world you're in!}}
 {{TableNote|talents|Recycled Particle Upgrades|image=[[File:Legend Talent 4.png]]|description=100% of Unspent '[[Atom Collider|Alternate Particle Upgrades]]' each day are spent equally across the 1st [[bubbles]] of each colour, for free!}}
-{{TableNote|talents|Obsolete No More|image=[[File:Legend Talent 5.png]]}}
+{{TableNote|talents|Obsolete No More|image=[[File:Legend Talent 5.png]]|description=The [[Equinox|Metal Detector]] bonus from Equinox Valley no longer resets when you find a new best [[Gaming#Imports|nugget]]}}
 {{TableNote|talents|Double Aint Enough|image=[[File:Legend Talent 6.png]]|description="2x [[Statues|Statue]] and [[Food#Golden Food|Gold Food]] drops" now drop in bundles of (+1x per level)x instead!|max=3†}}
 {{TableNote|talents|Blue Ribbon Certification|image=[[File:Legend Talent 7.png]]|description=Get +(1 per level) more [[Cooking#Ribbons|Ribbons]] every day for your Ribbon Shelf in Cooking|max=4†}}
 {{TableNote|talents|Extended Database|image=[[File:Legend Talent 8.png]]|description=+(10 per level) Max LV for 5th column of [[Farming#Land Ranks|Farming Land Rank Database]]|max=3†}}

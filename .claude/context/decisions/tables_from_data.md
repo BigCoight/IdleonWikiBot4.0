@@ -427,3 +427,17 @@ title case; the rounds are the editors' column. Left typed: the unlockable
 mobs (four tables, one per world), the egg rarities, breedability, shiny
 levels, the pet arena waves and the Upgrade Tab (its costs are totals of a
 formula).
+
+**331. A cell's links and templates are carried even where its words match
+the game's** (the rule 314 states, which the check applied only to cells whose
+words differed). Rerun, this carries 21 more cells: the Legend Talents', Jade
+Emporium's and Zenith Market's descriptions with links.
+
+**332. Batch 7 (account upgrades and minigame shops) starts with the Bonus
+Ballot and Multi Meritocracy.** Both are drawn from their `NinjaInfo`
+repositories with the fill the game's screens use at base: `{` the value, `}`
+1 + value / 100 (`Module:GameTable`'s `base`; the ballot screen multiplies
+both by the player's voting multiplier, which is 1 at base). The ballot's
+entry 0 repeats entry 1 and is never offered (the server names the
+categories, defaulting to 1 to 4); Meritocracy's entry 0 is its placeholder.
+The ballot's Type column is the editors'.

@@ -55,23 +55,33 @@ A line that matches no row, or a call missing its closing
 {{TableNote|upgrades|True Battering|bonus='''+(2%/Lvl)''' more Door Damage for all Ninjas.}}
 {{TableNote|upgrades|Jadevalanche|bonus='''+(3%/Lvl)''' higher Jade Gain for all Ninjas.}}
 {{TableNote|emporium|MSA Expander I|note=[[Automation Arm|MSA]] now gives +1% [[Farming]] EXP bonus per 10 total Waves.}}
-{{TableNote|emporium|Level Exemption|note=Under-Leveled Bonus Reduction can be found in Stamps, when your character's skill level lower than stamp's and their bonus will be reduced to match it. This upgrade removes it.}}
-{{TableNote|emporium|The Artifact Matrix|note=Adds {{Icons|Artifact Attraction Lab Bonus|text=Artifact Attraction Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|Level Exemption|description=Completely and utterly removes the UNDER-LEVELED bonus reduction of all [[Stamps]] in your collection, now and forever. Amen.|note=Under-Leveled Bonus Reduction can be found in Stamps, when your character's skill level lower than stamp's and their bonus will be reduced to match it. This upgrade removes it.}}
+{{TableNote|emporium|The Artifact Matrix|description=Extends the [[Laboratory]] Event Horizon, adding another bonus to connect to! In particular, a boost to Artifact Find Chance!|note=Adds {{Icons|Artifact Attraction Lab Bonus|text=Artifact Attraction Node}} to Mainframe to be connected to.}}
 {{TableNote|emporium|Crop Depot Scientist|note=Adds new NPC near [[Farming|Farming Shop]], where you can see all found Crops and Bonuses per each of them.}}
+{{TableNote|emporium|Essence Confetti|description=Adds a new bonus of +3% All [[Summoning|Essence]] Gain per 10 items found after 1000 items, as shown at The Slab in World 5.}}
 {{TableNote|emporium|Gold Food Beanstalk|note=Bonuses are passive. Game calculates 10,000x Amount of [[Food#Golden_Food|Golden Food]]'s Bonus with all your upgardes and etc. Once they've been added to Beanstalk you can still equip them and get additional bonus.}}
+{{TableNote|emporium|Shrine Collective Bargaining Agreement|description=[[Construction#Shrines|Shrines]] no longer lose EXP when moved around, so you can finally bring those baddies out of retirement!}}
 {{TableNote|emporium|MSA Expander II|note=[[Automation Arm|MSA]] now gives +1% Jade Coin Gain bonus per 10 total Waves.}}
+{{TableNote|emporium|No Meal Left Behind|description=Every 24 hours, your lowest level [[Cooking#Meals|Meal]] gets +1 Lv. This only works on Meals Lv 2 or higher, and doesn't trigger on days you don't play.}}
 {{TableNote|emporium|Revenge of the Pickle|description=Adds a new boss page to the left of World 1 in [[Death Note]]. Each {{ItemDisplay|BoneJoePickle}} in your inventory counts as +1 Boss Deathnote Kill!|note=Each BoneJoePickle in your inventory ('''not in storage''') multiplies Miniboss HP by 1.10x and adds additional kill to Deathnote. For example, you have 23 {{ItemDisplay|BoneJoePickle}}, that way Miniboss HP gonna be ~9x and 24 Kills to Deathnote for this Miniboss.}}
-{{TableNote|emporium|The Slab Matrix|note=Adds {{Icons|Slab_Sovereignty_Lab_Bonus|text=Slab Sovereignty Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|The Slab Matrix|description=Further extends the [[Laboratory]] Event Horizon, adding another bonus to connect to! In particular, a boost to all bonuses from the Slab!|note=Adds {{Icons|Slab_Sovereignty_Lab_Bonus|text=Slab Sovereignty Node}} to Mainframe to be connected to.}}
 {{TableNote|emporium|MSA Expander III|note=[[Automation Arm|MSA]] now gives +1% All [[Summoning|Essence]] Gain bonus per 10 total Waves.}}
+{{TableNote|emporium|Papa Blob's Quality Guarantee|description=Increases the Max Level of all [[Cooking|cooking meals]] by +10. Better meals, better levels, Papa Blob's.}}
 {{TableNote|emporium|Supersized Gold Beanstacking|note=Must add the 10,000 stack of gold food to the beanstalk before it can be supersized.}}
+{{TableNote|emporium|Charmed, I'm Sure|description=All your Ninja Twins can now equip two of the same [[#Items|charm]] at once!}}
 {{TableNote|emporium|Deal Sweetening|description=Earn +25% more [[File:FarmCropBean.png|20px|link=]] Magic Beans from the mysterious [[Legumulyte]] bean merchant found in the [[Worlds#Troll Broodnest|Troll Broodnest]] map.}}
-{{TableNote|emporium|The Spirit Matrix|note=Adds {{Icons|Spiritual Growth_Lab_Bonus|text=Spiritual Growth Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|The Spirit Matrix|description=Even further extends the [[Laboratory]] Event Horizon, adding another bonus to connect to! In particular, a boost to W6 Skill exp gain!|note=Adds {{Icons|Spiritual Growth_Lab_Bonus|text=Spiritual Growth Node}} to Mainframe to be connected to.}}
 {{TableNote|emporium|The Crop Matrix|note=Adds {{Icons|Depot Studies PhD_Lab_Bonus|text=Depot Studies PhD Node}} to Mainframe to be connected to.}}
-{{TableNote|emporium|Sovereign Artifacts|note=Sovereign Form quadruples Artifacts' Bonuses.}}
+{{TableNote|emporium|Gaming to the MAX|description=All plant types in [[Gaming]] have +1 Max Evolution, but this one is 50,000x rarer than normal and will make you wonder if evolution is even real (it is)}}
+{{TableNote|emporium|Chef Geustloaf's Cutting Edge Philosophy|description=Increases the Max Level of all [[Cooking|cooking meals]] by +10 again! But oh hoho, you sir are no Chef Geustloaf! Good luck cooking to these LVs!}}
+{{TableNote|emporium|Sovereign Artifacts|description=You can now find Sovereign Artifacts from [[sailing]], but only if you've found the [[The Rift|Eldritch]] form first.|note=Sovereign Form quadruples Artifacts' Bonuses.}}
 {{TableNote|emporium|New Critter|note=Unlocks {{ItemDisplay|Tottoise}} and {{ItemDisplay|Tuttle}} to trap; located in [[Worlds#Bamboo Laboredge|Bamboo Laboredge]] map.}}
-{{TableNote|emporium|Brighter Lighthouse Bulb|note=Adds {{Icons|The Onyx Lantern|text=The Onyx Lantern}}, {{Icons|The Shim Lantern|text=The Shim Lantern}} and {{Icons|The Winz Lantern|text=The Winz Lantern}} to last, The Edge, island in [[Sailing]].}}
+{{TableNote|emporium|Brighter Lighthouse Bulb|description=You can now find 3 additional [[Sailing#Artifacts|Artifacts]] from The Edge island.|note=Adds {{Icons|The Onyx Lantern|text=The Onyx Lantern}}, {{Icons|The Shim Lantern|text=The Shim Lantern}} and {{Icons|The Winz Lantern|text=The Winz Lantern}} to last, The Edge, island in [[Sailing]].}}
 {{TableNote|emporium|Laboratory Bling|note=Adds {{Icons|Console Jewel Pure Opal Rhinestone|text=Pure Opal Rhinestone}}, {{Icons|Console Jewel Pure Opal Navette|text=Pure Opal Navette}} and {{Icons|Console Jewel Pure Opal Rhombol|text=Pure Opal Rhombol Jewels}} to [[Laboratory#Jewels|Jewel Spinner]].}}
+{{TableNote|emporium|Ionized Sigils|description=[[Alchemy#Sigils|Sigils]] can now be upgraded a 3rd time. Push past lame ol' yellow, and further increasing those sigil boosts!}}
+{{TableNote|emporium|The Endercaptain|description=Adds the Endercaptain to [[Sailing#Captains|Recruitment pool]]. They're very rare, and have a hidden account-wide +25% Loot Multi and Artifact Find.}}
 {{TableNote|emporium|New Bribes|note=Unlocks new set of [[Stamps#Bribes|Bribes]].}}
+{{TableNote|emporium|True Godly Blessings|description=All [[Divinity]] Gods give 1.05x higher Blessing bonus per God Rank. Whats a Blessing bonus? Select a god, it's the one on the bottom, go look.}}
 {{TableNote|charms|Ninja Log|description=If detected, '''+(8%/60% Max.)''' chance to not be knocked out}}
 {{TableNote|charms|Smoke Bomb|description=All other Ninjas on same floor get '''+(15%/800% Max.)''' Stealth}}
 {{TableNote|charms|Blue Belt|description=Gives '''+(10%/400% Max.)''' Sneaking EXP. If there are no other ninjas on floor, this bonus is tripled}}
