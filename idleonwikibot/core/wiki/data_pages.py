@@ -45,6 +45,7 @@ from idleonwikibot.core.wiki.subjects import (
     equinox,
     farming,
     gemshop,
+    guilds,
     item,
     item_extras,
     item_recipe,
@@ -152,6 +153,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     multi_meritocracy.multi_meritocracy_data,
     equinox.equinox_data,
     weekly_battles.weekly_battles_data,
+    guilds.guilds_data,
 )
 
 

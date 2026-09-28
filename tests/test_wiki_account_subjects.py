@@ -23,6 +23,7 @@ BUILDERS = [
     multi_meritocracy.multi_meritocracy_data,
     equinox.equinox_data,
     weekly_battles.weekly_battles_data,
+    guilds.guilds_data,
 ]
 
 
@@ -68,3 +69,11 @@ def test_weekly_battles_on_build_122(extracted: Callable[[str], Version]) -> Non
     assert len(page["tasks"]) == 25
     kinds = [one["type"] for one in page["actions"]]
     assert [kinds.count(kind) for kind in ("ATTACK", "BUFF", "MISC")] == [9, 8, 5]
+
+
+def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
+    bonuses = _page(guilds.guilds_data, extracted("1.22"))["bonuses"]
+    assert len(bonuses) == 18
+    # Guild Gifts needs nothing; Stat Runes needs Guild Gifts at level 2.
+    assert bonuses[0]["needs"] is None
+    assert (bonuses[1]["needs"], bonuses[1]["needsLevel"]) == ("Guild Gifts", 2)

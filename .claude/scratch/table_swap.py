@@ -73,6 +73,10 @@ class Table:
     #: A row template (SummoningBattle/Row): each row is one call to it, and the
     #: columns are its parameters. The draft is the module's unexpanded calls.
     template: str | None = None
+    #: The rows are template calls standing outside any table (a run of
+    #: {{guildbonus}} boxes): the call replaces the run from the first call to
+    #: the end of the last.
+    region: bool = False
 
 
 @dataclass
@@ -194,10 +198,10 @@ def table_rows(text: str, table: Table) -> list[list[str]]:
     """A table's rows: its cells, or, for a row template, each call's parameters in column order."""
     if table.template is None:
         return rows_of(text)
+    starts = [m.start() for m in template_calls(text, table.template)]
     out = []
-    start = "{{" + table.template
-    at = text.find(start)
-    while at >= 0:
+    for at in starts:
+        start = text[at:at + 2 + len(table.template)]
         depth, end = 0, at
         while end < len(text):
             if text.startswith("{{", end):
@@ -217,8 +221,32 @@ def table_rows(text: str, table: Table) -> list[list[str]]:
             key, _, value = part.partition("=")
             params[key.strip()] = value.strip()
         out.append([params.get(column, "") for column in table.columns])
-        at = text.find(start, end)
     return out
+
+
+def template_calls(text: str, template: str) -> list[re.Match[str]]:
+    """Where each call to `template` opens, its first letter in either case."""
+    first, rest = template[0], template[1:]
+    pattern = r"\{\{\s*[" + re.escape(first.upper()) + re.escape(first.lower()) + "]" + re.escape(rest) + r"\s*[|}\n]"
+    return list(re.finditer(pattern, text))
+
+
+def call_end(text: str, at: int) -> int:
+    """The end of the template call opening at `at`."""
+    depth, end = 0, at
+    while end < len(text):
+        if text.startswith("{{", end):
+            depth += 1
+            end += 2
+            continue
+        if text.startswith("}}", end):
+            depth -= 1
+            end += 2
+            if depth == 0:
+                return end
+            continue
+        end += 1
+    return end
 
 
 def split_rows(rows: list[list[str]], table: Table) -> list[list[str]]:
@@ -250,12 +278,19 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
     out = text
     edits = []
     for table in tables:
-        found = [(s, e) for s, e in spans(text) if table.marker in text[s:e]]
-        inner = [(s, e) for s, e in found if not any(o != (s, e) and s <= o[0] and o[1] <= e for o in found)]
-        if len(inner) != 1:
-            result.refused.append(f"{table.name}: {len(inner)} tables carry {table.marker!r}")
-            continue
-        s, e = inner[0]
+        if table.region and table.template:
+            calls = template_calls(text, table.template)
+            if not calls or table.marker not in text:
+                result.refused.append(f"{table.name}: no {table.template} calls carry {table.marker!r}")
+                continue
+            s, e = calls[0].start(), call_end(text, calls[-1].start())
+        else:
+            found = [(s, e) for s, e in spans(text) if table.marker in text[s:e]]
+            inner = [(s, e) for s, e in found if not any(o != (s, e) and s <= o[0] and o[1] <= e for o in found)]
+            if len(inner) != 1:
+                result.refused.append(f"{table.name}: {len(inner)} tables carry {table.marker!r}")
+                continue
+            s, e = inner[0]
         live_table = text[s:e]
         if STORES.search(live_table):
             result.refused.append(f"{table.name}: the table holds a store call")

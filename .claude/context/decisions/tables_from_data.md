@@ -457,3 +457,14 @@ are drawn per type (ATTACK, BUFF, MISC) in the game's order; a task's
 requirement keeps the game's `{` as X, so the wiki's figures are carried (what
 `WeeklyTask.req_for50` is, and whether the screen fills the requirement with
 it, is not settled). Left typed: the weekly bosses and the shop rewards.
+
+**335. The guild bonuses are drawn from `GuildBonusRepo` as {{guildbonus}}
+boxes.** The page holds the boxes in a run, not a table; `table_swap` replaces
+such a run whole (`region`). The box's `form` names a calculator in
+MediaWiki:Common.js and is the editors' column: Bonus GP for small guilds keeps
+the wiki's `special1` (the game computes it another way than its listed
+`decay`). The box fills `{` with its value, so the game's `}` is passed as `{`.
+The game names Bestone as Skilley Skillet's prerequisite and Anotha One as Wait
+A Minute's; the wiki had them the other way round. Left typed: the guild task
+tables (their rows open through {{Guildtasks/head}}, and the wiki's task
+names carry links) and the giftboxes.
