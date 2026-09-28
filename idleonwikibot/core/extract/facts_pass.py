@@ -19,11 +19,15 @@ from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
 from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
+from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
+from idleonwikibot.core.extract.daily_dig import DAILY_DIG
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
+from idleonwikibot.core.extract.event_box_drop import EVENT_BOX_DROP
 from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
 from idleonwikibot.core.extract.event_minigames import EVENT_SCREEN
 from idleonwikibot.core.extract.event_state import EVENT_NAMES, EVENT_STATUS, JACKPOT_PITY
 from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 
@@ -46,6 +50,10 @@ FACTS: tuple[Fact, ...] = (
     EVENT_STATUS,
     EVENT_NAMES,
     JACKPOT_PITY,
+    EVENT_BOX_DROP,
+    ITEM_USES,
+    CROSSOVER_REWARDS,
+    DAILY_DIG,
 )
 
 

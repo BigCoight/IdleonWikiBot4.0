@@ -15,10 +15,15 @@ its push's position, and three of them are the event's:
 **An index is proved by use**: each is read back, by the same index, in the same
 behaviour. An entry this cannot prove is refused.
 
-**A prize chain** is a chain of tests on the minigame's score, each arm naming
+**A prize chain** is a chain of tests on the minigame's score -- conditionals,
+or an ``if``/``else`` chain, or the one running into the other -- each arm naming
 its row on the prize card (``this._DN4 = n``, absent on the wheel, whose arms
 test the slot it landed on) and paying out: account slots
-raised (``OptionsListAccount[310] += 10``), items given, a cooking ribbon. Each
+raised (``OptionsListAccount[310] += 10``), items given, a cooking ribbon. A
+ribbon is given in one of two forms: the action
+(``_customBlock_ActionBlock("GiveCookRibbon","none",16,0)``), or, in 1.04, the
+ribbon's number set into ``DummyNumber2`` by an arm whose loop places it on the
+``Ribbon`` shelf. Each
 chain is tied to the minigame it pays for by the code: the selector test
 around it (``1 == this._GenINFO[213]``), or, where it is reached by a trigger
 letter (``"l" == this._TRIGGEREDtext``), the selector tests around the code that
@@ -32,9 +37,11 @@ from typing import Any
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
+    account_slot,
     behaviour_prototype,
     literal,
     matches,
+    raised_by,
     text_of,
     unwrapped,
 )
@@ -51,11 +58,10 @@ LINEUP, SELECTOR, ODDS = 38, 213, 242
 #: The row of the prize card an arm highlights.
 ROW = "_DN4"
 
-#: The account list prizes raise, and its slot holding the Event Points the shop
+#: The account slot holding the Event Points the shop
 #: spends (a purchase subtracts the upgrade's `NinjaInfo[39]` price from it).
 #: Every prize arm raises it, so an arm that does is a prize arm even where it
 #: highlights no row (the wheel).
-ACCOUNT = "OptionsListAccount"
 EVENT_POINTS = 310
 
 #: The call that hands an item over, and the action that gives a ribbon.
@@ -188,19 +194,14 @@ def _chains(prototype: Node, source: bytes) -> list[dict[str, Any]]:
             "((assignment_expression left: (subscript_expression index: (number) @at)) @set"
             ' (#eq? @at "' + str(EVENT_POINTS) + '"))',
         )
-        if _account_slot(one["set"].child_by_field_name("left") or one["set"], source) == EVENT_POINTS
+        if account_slot(one["set"].child_by_field_name("left") or one["set"], source) == EVENT_POINTS
     ]
     tops: dict[int, Node] = {}
     for row in [*rows, *points]:
         arm = _arm_of(row["set"])
         if arm is None:
             continue
-        top = arm
-        while top.parent is not None and top.parent.type == "ternary_expression" and (
-            top.parent.child_by_field_name("alternative") == top
-        ):
-            top = top.parent
-        tops[top.start_byte] = top
+        tops[_top(arm).start_byte] = _top(arm)
     triggers = _trigger_selectors(prototype, source)
     found: list[dict[str, Any]] = []
     for top in sorted(tops.values(), key=lambda one: one.start_byte):
@@ -224,16 +225,23 @@ def _chains(prototype: Node, source: bytes) -> list[dict[str, Any]]:
     return found
 
 
+#: What sits between an arm's test and the statements it runs: a sequence the
+#: minifier folded them into, a block, and a loop whose initializer took them.
+WRAPPERS = ("sequence_expression", "parenthesized_expression", "expression_statement", "statement_block")
+
+
 def _arm_of(assignment: Node) -> Node | None:
-    """The ternary whose consequence holds ``assignment``, directly in its sequence."""
+    """The conditional or ``if`` whose arm holds ``assignment``, directly in its statements."""
     node = assignment
-    while node.parent is not None and node.parent.type in (
-        "sequence_expression",
-        "parenthesized_expression",
+    while node.parent is not None and (
+        node.parent.type in WRAPPERS
+        or (node.parent.type == "for_statement" and node.parent.child_by_field_name("initializer") == node)
     ):
         node = node.parent
     parent = node.parent
-    if parent is not None and parent.type == "ternary_expression":
+    if parent is not None and parent.type == "else_clause":
+        return parent.parent if parent.parent is not None and parent.parent.type == "if_statement" else None
+    if parent is not None and parent.type in ("ternary_expression", "if_statement"):
         if parent.child_by_field_name("consequence") == node:
             return parent
         if parent.child_by_field_name("alternative") == node:
@@ -241,17 +249,39 @@ def _arm_of(assignment: Node) -> Node | None:
     return None
 
 
+def _top(arm: Node) -> Node:
+    """The first test of the chain ``arm`` is in: up through each ``else``."""
+    top = arm
+    while top.parent is not None:
+        parent = top.parent
+        if parent.type == "ternary_expression" and parent.child_by_field_name("alternative") == top:
+            top = parent
+            continue
+        holder = parent
+        if holder.type in ("expression_statement", "parenthesized_expression") and holder.parent is not None:
+            holder = holder.parent
+        if holder.type == "else_clause" and holder.parent is not None and holder.parent.type == "if_statement":
+            top = holder.parent
+            continue
+        break
+    return top
+
+
 def _tiers(top: Node, source: bytes) -> list[dict[str, Any]]:
     """Each arm of a chain: its test, row and payout, the last with no test."""
     tiers: list[dict[str, Any]] = []
     node: Node | None = top
-    while node is not None and node.type == "ternary_expression":
+    while node is not None and node.type in ("ternary_expression", "if_statement"):
         condition = node.child_by_field_name("condition")
         consequence = node.child_by_field_name("consequence")
         alternative = node.child_by_field_name("alternative")
         if condition is None or consequence is None:
             break
         tiers.append({"test": text_of(unwrapped(condition), source), **_payout(consequence, source)})
+        if alternative is not None and alternative.type == "else_clause":
+            alternative = alternative.named_children[0] if alternative.named_children else None
+        while alternative is not None and alternative.type == "expression_statement" and alternative.named_children:
+            alternative = alternative.named_children[0]
         node = unwrapped(alternative) if alternative is not None else None
     if node is not None and tiers:
         tiers.append({"test": None, **_payout(node, source)})
@@ -278,6 +308,7 @@ def _payout(arm: Node, source: bytes) -> dict[str, Any]:
             continue
         if node.type == "assignment_expression":
             _assignment(node, source, payout)
+            _shelved(node, arm, source, payout)
         elif node.type == "call_expression":
             _call(node, source, payout)
         stack.extend(reversed(node.named_children))
@@ -303,50 +334,30 @@ def _assignment(node: Node, source: bytes, payout: dict[str, Any]) -> None:
         if payout["row"] is None:
             payout["row"] = literal(right, source)
         return
-    slot = _account_slot(left, source)
+    slot = account_slot(left, source)
     if slot is None:
         return
-    added = _added(right, slot, source)
+    added = raised_by(right, slot, source)
     if added is None:
         payout["computed"].append(text_of(node, source))
     else:
         payout["slots"][str(slot)] = payout["slots"].get(str(slot), 0) + added
 
 
-def _account_slot(node: Node, source: bytes) -> int | None:
-    """``n`` where ``node`` is ``getGameAttribute("OptionsListAccount")[n]``."""
-    node = unwrapped(node)
-    if node.type != "subscript_expression":
-        return None
-    target, index = node.child_by_field_name("object"), node.child_by_field_name("index")
-    if target is None or index is None or unwrapped(index).type != "number":
-        return None
-    if not matches(target, f'((string (string_fragment) @s) (#eq? @s "{ACCOUNT}"))'):
-        return None
-    value = literal(index, source)
-    return value if isinstance(value, int) else None
+#: The attribute the 1.04 form sets a ribbon's number into, and the shelf its
+#: loop places it on.
+SHELVED, SHELF = "DummyNumber2", "Ribbon"
 
 
-def _added(value: Node, slot: int, source: bytes) -> float | None:
-    """``k`` where ``value`` is the slot plus a literal ``k``, rounded or not."""
-    value = unwrapped(value)
-    if value.type == "call_expression":
-        arguments = value.child_by_field_name("arguments")
-        if arguments is not None and len(arguments.named_children) == 1:
-            value = unwrapped(arguments.named_children[0])
-    if value.type != "binary_expression":
-        return None
-    operator = value.child_by_field_name("operator")
-    left, right = value.child_by_field_name("left"), value.child_by_field_name("right")
-    if operator is None or left is None or right is None or text_of(operator, source) != "+":
-        return None
-    reads_slot = bool(
-        matches(left, "((number) @n)")
-        and any(int(literal(one["n"], source)) == slot for one in matches(left, "((number) @n)"))
-    )
-    if not reads_slot or unwrapped(right).type != "number":
-        return None
-    return float(literal(right, source))
+def _shelved(node: Node, arm: Node, source: bytes, payout: dict[str, Any]) -> None:
+    """A ribbon given the 1.04 way: ``DummyNumber2 = n`` in an arm that places it on the shelf."""
+    left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+    field = left.child_by_field_name("property") if left is not None else None
+    if field is None or right is None or text_of(field, source) != SHELVED or unwrapped(right).type != "number":
+        return
+    shelf = matches(arm, f'((string (string_fragment) @s) (#eq? @s "{SHELF}"))')
+    if shelf:
+        payout["ribbons"].append(literal(right, source))
 
 
 def _call(node: Node, source: bytes, payout: dict[str, Any]) -> None:

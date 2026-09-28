@@ -22,7 +22,7 @@ class CoveUpgradeRepo(Repository[CoveUpgrade]):
     reported and left out rather than published with a field missing.
     """
 
-    sections = ()
+    sections = ("RandoListo2",)
     category = "Worlds/5/Hole"
 
     rando: RandoListo2Repo

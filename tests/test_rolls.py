@@ -152,3 +152,16 @@ def test_a_summoning_branch_names_its_monster() -> None:
     )
     assert {one["monster"]: one["chance"] for one in found} == {"crabcakeB": 0.5, "shovelY": 0.5}
     assert all(one["spawns"] for one in found)
+
+
+def test_a_second_roll_between_a_draw_and_its_thresholds_keeps_the_draw() -> None:
+    # The Dungeon Card Pack's boss card: the draw, then `71<c.randomInt(1,100)`
+    # picks which set of thresholds reads it.
+    found = by_item(
+        leaves(
+            f"(r=a.engine,_=c.randomInt(1,100),r.gameAttributes.h.DummyNumber=_,"
+            f'71<c.randomInt(1,100)?45>{DRAW}?{ITEM}="A":{ITEM}="B":25>{DRAW}?{ITEM}="C":{ITEM}="D")'
+        )
+    )
+    assert found["A"]["chance"] == pytest.approx(0.29 * 44 / 100)
+    assert found["D"]["chance"] == pytest.approx(0.71 * 76 / 100)

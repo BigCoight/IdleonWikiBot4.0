@@ -34,6 +34,7 @@ from idleonwikibot.core.extract.code_literals import (
     matches,
     pushed_lists,
     run_drawing,
+    text_of,
 )
 from idleonwikibot.core.extract.facts import Fact, FactNotFound, Record
 
@@ -46,9 +47,8 @@ TEMPLATES, WORDS, LEVELS, REPLACEMENTS = 95, 96, 97, 98
 CONSTRUCT_LEVELS, CONSTRUCT_LINES = 112, 113
 LISTS = (TEMPLATES, WORDS, LEVELS, REPLACEMENTS, CONSTRUCT_LEVELS, CONSTRUCT_LINES)
 
-#: The Rift's selected skill, and the variable the drawing loops lines with.
+#: The Rift's selected skill.
 SELECTED = 92
-LINE = "_"
 
 #: The skill word the game pads its list with.
 FILLER = "FILLER"
@@ -66,6 +66,7 @@ def read_mastery(root: Node, source: bytes) -> Record:
     _check_read(prototype, source, LISTS)
     last_skill = _selection_bound(prototype, source)
     drawing = _drawing(prototype, source)
+    line_variable = _line_variable(drawing, source)
     levels, words = lists[LEVELS], lists[WORDS]
     if len(lists[TEMPLATES]) != len(levels):
         raise FactNotFound(
@@ -78,7 +79,7 @@ def read_mastery(root: Node, source: bytes) -> Record:
         word = words[skill] if skill < len(words) else None
         for line, level in enumerate(levels):
             own["_DummyText"] = ""
-            text = run_drawing(drawing, own, {LINE: line})
+            text = run_drawing(drawing, own, {line_variable: line})
             lines.append(
                 {
                     "skill": skill,
@@ -170,6 +171,25 @@ def _drawing(prototype: Node, source: bytes) -> Node:
         if condition is not None and SELECTED in _scratch_reads(condition, source):
             return outermost
     raise FactNotFound("no drawing of the templates tests the selected skill")
+
+
+def _line_variable(drawing: Node, source: bytes) -> str:
+    """The variable the drawing indexes the templates with, ``this._GenINFO[95][_]``.
+
+    The minifier names it afresh in each build (``_`` in 1.22, ``o`` in 1.07).
+    """
+    names = {
+        text_of(one["line"], source)
+        for one in matches(
+            drawing,
+            "((subscript_expression object: (subscript_expression object: (member_expression"
+            " object: (this) property: (property_identifier) @list) index: (number) @at)"
+            ' index: (identifier) @line) (#eq? @list "_GenINFO") (#eq? @at "95"))',
+        )
+    }
+    if len(names) != 1:
+        raise FactNotFound(f"the drawing indexes the templates by {sorted(names)}, not one variable")
+    return names.pop()
 
 
 def _scratch_reads(node: Node, source: bytes) -> set[int]:

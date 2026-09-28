@@ -1,0 +1,76 @@
+"""The event box monsters drop."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count, Numeric
+
+
+class LevelStep(Model):
+    """One term of the roll's bound: ``times`` more per ``per_levels`` levels."""
+
+    times: Numeric
+    per_levels: Numeric
+
+
+class SlotCap(Model):
+    """A gate ``below > OptionsListAccount[slot]``: the drop stops at ``below``."""
+
+    slot: Count
+    below: Numeric
+
+
+class CapReward(Model):
+    """What the drop that brings ``slot`` to ``at`` adds, by account slot."""
+
+    slot: Count
+    at: Numeric
+    raises: dict[str, Numeric] = {}
+
+
+class EventToken(Model):
+    """An item dropped beside the roll on any kill the gates pass, unless ``unless`` holds."""
+
+    item: str
+    #: The test that withholds it, as the code writes it.
+    unless: str
+    #: The account slots its drop sets, by slot.
+    sets: dict[str, Numeric] = {}
+
+
+class EventBoxDrop(Model):
+    """The event box monsters drop, as one build's kill handler rolls it.
+
+    Read off the code (``core.extract.event_box_drop``). One row per build,
+    keyed ``drop``. The box is :attr:`item`: a literal up to 1.09, and from
+    1.09a the build's ``Event_BoxDrop`` name, which :attr:`item_from` records.
+    The chance per kill is 1 in :attr:`one_in`; where the bound has the shape
+    ``max(at_least, base + Σ times·⌊level/per_levels⌋)`` its numbers are kept.
+    """
+
+    key: str = "drop"
+    item: str | None = None
+    #: The name the box is read from, where the code names it rather than
+    #: writing it.
+    item_from: str | None = None
+    #: ``<behaviour>.<method>`` holding the drop.
+    place: str
+    #: Every gate before the roll, as the code writes it.
+    gates: list[str] = []
+    one_in: str
+    one_in_at_least: Numeric | None = None
+    one_in_base: Numeric | None = None
+    one_in_steps: list[LevelStep] = []
+    #: The character level the drop needs to be above, where a gate says so.
+    level_above: Numeric | None = None
+    caps: list[SlotCap] = []
+    #: The account slots each drop raises, by slot.
+    on_drop: dict[str, Numeric] = {}
+    at_cap: CapReward | None = None
+    tokens: list[EventToken] = []
+
+    class Meta:
+        match_on = "key"
+
+    def render(self) -> str:
+        return f"{self.item or self.item_from}: 1 in {self.one_in}"

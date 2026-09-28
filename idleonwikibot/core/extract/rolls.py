@@ -29,6 +29,14 @@ a compound guard does not turn a whole arm into a state test. A test of the
 branch's own trigger (``"OpenGiftmasGold24"==this._TRIGGERtext``) is settled,
 because inside the branch it is known.
 
+**An item's own use** (``uses=True``) is read the same way, with three
+more outcomes: a loop's count (``for(i=0;10>i;)`` runs its drops ten times, and
+``for(i=0,m=c.randomInt(2,4);i<m;)`` a random number of times), a drop the code
+names (``DropSomething("PremiumGem",1,…)``) where nothing set the item, and an
+account slot raised (``OptionsListAccount[383] += 1``), kept as its slot. A
+box's branch hands those out as extras; an item's use hands them out as its
+outcome.
+
 **What this refuses.** A value it cannot read -- an item that is neither a
 literal nor a family, a draw with computed bounds -- is kept as the code's text
 under ``computed``, never guessed. A leaf is only as good as the reads on its
@@ -42,7 +50,14 @@ from typing import Any
 
 from tree_sitter import Node
 
-from idleonwikibot.core.extract.code_literals import literal, text_of, unwrapped
+from idleonwikibot.core.extract.code_literals import (
+    account_slot,
+    literal,
+    matches,
+    raised_by,
+    text_of,
+    unwrapped,
+)
 from idleonwikibot.core.extract.facts import FactNotFound
 
 #: The engine attributes a roll draws into, and hands its result out through.
@@ -74,6 +89,10 @@ class Path:
     env: dict[str, Node] = field(default_factory=dict)
     monster: Any = None
     spawns: bool = False
+    #: How many times the outcome is handed out, where a loop repeats it.
+    times: Any = None
+    #: The account slot the outcome raises, where it is one.
+    slot: int | None = None
 
     def fork(self, *added: dict[str, Any]) -> Path:
         return Path(
@@ -85,6 +104,8 @@ class Path:
             dict(self.env),
             self.monster,
             self.spawns,
+            self.times,
+            self.slot,
         )
 
 
@@ -97,11 +118,16 @@ class RollReader:
             expression, and the value it holds there. A test of that expression
             against a literal -- ``"OpenGiftmasGold24"==this._TRIGGERtext``,
             ``"CardPack3"==""+h.string(InventoryOrder[slot])`` -- is settled.
+        uses: Read an item's own use: loop counts, named drops and account
+            slots raised are outcomes, and each leaf says ``times`` and ``slot``.
     """
 
-    def __init__(self, source: bytes, known: dict[str, str] | None = None) -> None:
+    def __init__(
+        self, source: bytes, known: dict[str, str] | None = None, uses: bool = False
+    ) -> None:
         self.source = source
         self.known = known or {}
+        self.uses = uses
         self._affecting: dict[tuple[int, int, bool], bool] = {}
 
     def leaves(self, body: Node) -> list[dict[str, Any]]:
@@ -118,7 +144,7 @@ class RollReader:
         leaves = [
             self._leaf(path)
             for path in self._run(steps, Path())
-            if path.item is not None or path.monster is not None
+            if path.item is not None or path.monster is not None or path.slot is not None
         ]
         return _merged(leaves)
 
@@ -139,6 +165,8 @@ class RollReader:
             # looped roll states how many times it runs. The minifier folds the
             # statements before a loop into its initializer.
             parts = [head.child_by_field_name(name) for name in ("initializer", "body")]
+            if self.uses:
+                path.times = self._count(head, path)
             return self._run([*(part for part in parts if part is not None), *rest], path)
         if kind in ("expression_statement", "lexical_declaration", "variable_declaration"):
             return self._run([*head.named_children, *rest], path)
@@ -166,7 +194,11 @@ class RollReader:
         if kind == "assignment_expression":
             return self._assignment(head, rest, path)
         if kind == "call_expression":
-            if self._literal_grant(head):
+            if self._literal_grant(head) and self.uses and path.item is None and path.slot is None:
+                arguments = self._field(head, "arguments").named_children
+                path.item = literal(unwrapped(arguments[0]), self.source)
+                path.quantity = self._value(arguments[1], path) if len(arguments) > 1 else None
+            elif self._literal_grant(head):
                 path.effects.append(text_of(head, self.source))
             callee = head.child_by_field_name("function")
             if callee is not None and text_of(callee, self.source).endswith(SPAWN):
@@ -207,6 +239,8 @@ class RollReader:
                 return True
             if name == MONSTER and value is not None and unwrapped(value).type == "string":
                 return True
+            if self.uses and target is not None and account_slot(target, self.source) is not None:
+                return True
         if node.type == "call_expression" and self._literal_grant(node):
             return True
         if node.type == "call_expression":
@@ -236,6 +270,16 @@ class RollReader:
             return self._assign_name(text_of(target, self.source), value, rest, path)
         field = target.child_by_field_name("property")
         name = text_of(field, self.source) if field is not None else ""
+        slot = account_slot(target, self.source) if self.uses else None
+        if slot is not None and path.item is None:
+            path.slot = slot
+            path.quantity = self._raised(value, slot, path)
+            return self._run(rest, path)
+        if self.uses and name.startswith(DRAW) and name != DRAW:
+            # ``DummyNumber5``: a second attribute an item's use computes an
+            # amount into, read back by name.
+            path.env[name] = value
+            return self._run(rest, path)
         if unwrapped(value).type == "ternary_expression":
             # A value chosen by a test: one path per choice, the assignment
             # made on each.
@@ -260,6 +304,49 @@ class RollReader:
                 # quantity.
                 path.quantity = read
         return self._run(rest, path)
+
+    def _raised(self, value: Node, slot: int, path: Path) -> Any:
+        """What an assignment adds to an account slot: a literal, or the value it reads."""
+        added = raised_by(value, slot, self.source)
+        if added is not None:
+            return added
+        value = _rounded(unwrapped(value))
+        if value.type == "binary_expression" and self._operator(value) == "+":
+            right = unwrapped(self._field(value, "right"))
+            arguments = right.child_by_field_name("arguments") if right.type == "call_expression" else None
+            named = arguments.named_children if arguments is not None else []
+            if len(named) == 1 and named[0].type == "string":
+                name = literal(named[0], self.source)
+                if isinstance(name, str) and name in path.env and self._reads_attribute(right, name):
+                    return self._value(path.env[name], path)
+            return self._value(right, path)
+        return {"computed": text_of(value, self.source)}
+
+    def _count(self, loop: Node, path: Path) -> Any:
+        """How many times ``for(i=0; N>i;)`` or ``for(i=0,m=draw; i<m;)`` runs."""
+        condition = loop.child_by_field_name("condition")
+        initializer = loop.child_by_field_name("initializer")
+        if condition is None:
+            return {"computed": text_of(loop, self.source)[:80]}
+        if condition.type == "expression_statement" and condition.named_children:
+            condition = condition.named_children[0]
+        test = unwrapped(condition)
+        if test.type != "binary_expression":
+            return {"computed": text_of(test, self.source)}
+        operator = self._operator(test)
+        left, right = unwrapped(self._field(test, "left")), unwrapped(self._field(test, "right"))
+        bound = left if operator == ">" else right if operator == "<" else None
+        if bound is None:
+            return {"computed": text_of(test, self.source)}
+        if bound.type == "number":
+            return literal(bound, self.source)
+        if bound.type == "identifier" and initializer is not None:
+            name = text_of(bound, self.source)
+            for one in matches(initializer, "((assignment_expression) @set)"):
+                target = one["set"].child_by_field_name("left")
+                if target is not None and text_of(target, self.source) == name:
+                    return self._value(self._field(one["set"], "right"), path)
+        return self._value(bound, path)
 
     def _assign_name(self, name: str, value: Node, rest: list[Node], path: Path) -> list[Path]:
         path.env[name] = value
@@ -471,17 +558,39 @@ class RollReader:
         return isinstance(value, dict) and value.get("random") in (RANDOM_INT, RANDOM_BETWEEN)
 
     def _next_tests_draw(self, rest: list[Node]) -> bool:
-        """Whether the next step is a test that reads the draw."""
+        """Whether the next step is a test that reads the draw.
+
+        A second roll may come between the draw and its thresholds
+        (``71<c.randomInt(1,100) ? 45>DummyNumber ? … : … : 25>DummyNumber ? …``);
+        the tests on both of its arms are then the next ones.
+        """
         for step in rest:
             step = unwrapped(step)
             while step.type in ("expression_statement", "sequence_expression") and step.named_children:
                 step = unwrapped(step.named_children[0])
             if step.type in ("ternary_expression", "if_statement"):
-                return self._reads_draw_anywhere(self._field(step, "condition"))
+                condition = self._field(step, "condition")
+                if self._reads_draw_anywhere(condition):
+                    return True
+                if not self._draws_anywhere(condition):
+                    return False
+                arms = [step.child_by_field_name(name) for name in ("consequence", "alternative")]
+                return any(
+                    self._next_tests_draw([arm.named_children[0] if arm.type == "else_clause" else arm])
+                    for arm in arms
+                    if arm is not None and (arm.type != "else_clause" or arm.named_children)
+                )
             if step.type == _Pending.type:
                 return self._reads_draw_anywhere(step.test)  # type: ignore[attr-defined]
             return False
         return False
+
+    def _draws_anywhere(self, node: Node) -> bool:
+        """Whether ``node`` makes a random call of its own."""
+        node = unwrapped(node)
+        if self._random_call(node) is not None:
+            return True
+        return any(self._draws_anywhere(child) for child in node.named_children)
 
     def _reads_draw(self, node: Node) -> bool:
         """Whether ``node`` is a read of the draw, ``getGameAttribute("DummyNumber")``."""
@@ -547,6 +656,7 @@ class RollReader:
             "states": states,
             "chance": chance,
             "effects": path.effects,
+            **({"times": path.times, "slot": path.slot} if self.uses else {}),
         }
 
     def _field(self, node: Node, name: str) -> Node:
@@ -728,6 +838,8 @@ def _key(leaf: dict[str, Any], states: list[str], extra: str | None = None) -> s
             leaf["ranges"],
             sorted(leaf["picks"]),
             leaf["effects"],
+            leaf.get("times"),
+            leaf.get("slot"),
             shown,
         )
     )

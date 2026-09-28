@@ -124,11 +124,11 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**112** columns across **37** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
+**109** columns across **36** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
 
-(117 readers, 112 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(114 readers, 109 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
 
-**23 of them hold the same value in every row**, and that is said in brackets below. A position that never varies is a different question from one that varies unreadably -- it is either reserved for something or left over from something -- and either answer is a word rather than an explanation.
+**24 of them hold the same value in every row**, and that is said in brackets below. A position that never varies is a different question from one that varies unreadably -- it is either reserved for something or left over from something -- and either answer is a word rather than an explanation.
 
 - `AccountWideQuests` -- columns 1, 2
 - `BubbaUpg` -- columns 1, 5 (`0` in all 28 rows), 6 (`0` in all 28 rows)
@@ -142,7 +142,7 @@ the number of values in that entry.
 - `GamingUpgrades` -- columns 1 (`1` in all 3 rows), 2 (`1` in all 3 rows), 3 (`1` in all 3 rows), 4 (`1` in all 3 rows)
 - `GrimoireUpg` -- columns 3, 7 (`0` in all 55 rows), 8 (`0` in all 55 rows)
 - `HoleFountUPG` -- column 2
-- `HolesBuildings` -- columns 1, 2, 4
+- `HolesInfo[67]`, `|`-separated -- value 2 (`Filler` in all 40 rows)
 - `IslandInfo` -- column 6
 - `LampWishes` -- columns 1, 2, 3
 - `LegendTalents` -- column 3 (`filler` in all 50 rows)
@@ -153,7 +153,6 @@ the number of values in that entry.
 - `Owlz` -- column 6
 - `PetGenes` -- column 2
 - `ResGridSquares` -- columns 2, 3 (`0` in all 240 rows), 4 (`0` in all 240 rows), 5
-- `Research[2]`, comma-separated -- value 2
 - `RoyalResources` -- columns 0, 1, 2, 3
 - `SigilDesc` -- columns 7, 8, 9, 10, 11, 12
 - `SpelunkUpg` -- columns 5 (`1` in all 68 rows), 9
@@ -345,7 +344,7 @@ A sentence on where that choice is made would settle every map at once:
 
 ## 9. What is in these entries that nothing reads?
 
-**67** entries across **8** ragged sections that no
+**65** entries across **8** ragged sections that no
 formula reads and that hold only numbers, so there is nothing to go on but
 the numbers themselves. They are printed below. A ladder of costs, a run of
 levels, a list of ids into another table -- any of those would be an answer.
@@ -405,11 +404,9 @@ levels, a list of ids into another table -- any of those would be an answer.
 - `[96]` w26: 113, 208, 113, 89, 23, 191, 229, 212, 172, 64, 119, 88, 185, 22, 155, 145, …
 - `[97]` w9: 9999999, 172800, 86400, 57600, 43200, 28800, 14400, 7200, 3600
 
-### `RandoListo2` -- 3 entries
+### `RandoListo2` -- 1 entry
 
 - `[3]` w18: 85, 143, 162, 165, 55, 256, 244, 166, 106, 306, 196, 311, 325, 210, 279, 328, …
-- `[6]` w23: 1, 1, 1, 2, 3, 4, 5, 7, 8, 9, 9, 9, 9, 9, 9, 9, …
-- `[7]` w25: 1, 1, 2, 3, 5, 8, 12, 24, 36, 72, 96, 96, 120, 120, 120, 120, …
 
 ### `Research` -- 3 entries
 
@@ -452,7 +449,7 @@ levels, a list of ids into another table -- any of those would be an answer.
 
 ## 11. Questions added by hand
 
-**20** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
+**28** questions that reading the data cannot raise, because the answer is not in it. The 10 above are found by sweeping the shipped tables and the shipped code; these were written out one at a time, and each says below why nothing could find it.
 
 ### What does each of the Qindicator pictures mean, and Qindicator6 in particular?
 
@@ -613,3 +610,67 @@ Why this one is written out rather than found: the first is a question of text l
 Each floor's detection, door strength, coin and experience gains and loot table are in `NinjaInfo` (entries 3 and 9-23). A boss per floor, such as the first floor's `Safe Room`, matched no list.
 
 Why this one is written out rather than found: no list holds it, so there is nothing to sample.
+
+### What number is slot 344 of OptionsListAccount, the jackpot countdown, meant to start from in each event, and is the number the jackpot text shows the same one?
+
+*About `OptionsListAccount, slot 344`.*
+
+The slot is set to a literal when play starts, in `ActorEvents_266`'s `_customBlock_OnPlayStart4`, and lowered by 1 on each play in `ActorEvents_670`'s `_event_OwlEvent`; the screen writes `Jackpot_Guaranteed_in_` + the slot + `_plays!`. The literal changes with the event: 58 in version 1.00, 38 from 1.00e, 49 from 1.04, 39 from 1.06, 48 from 1.09, 52 from 1.13 and 59 from 1.19. Player-written guides print 50, and 60 for the 4th Anniversary.
+
+Why this one is written out rather than found: the code holds one start value per version and the guides another; which one players meet is not in the bundle.
+
+### What does slot 324 of OptionsListAccount count?
+
+*About `OptionsListAccount, slot 324`.*
+
+Every event minigame's prize tiers add to it beside the Event Points of slot 310, such as 10 and 10 on the wheel's top prize. The Skeleton Key (`Quest120`) adds 1 to it with the line `You_got_a_Cosmic_Ball!_Check_it_in_Arcade_Shop,_use_them_to_double_the_bonus_of_any_LV._100_upgrade!`, so it reads as the Cosmic Ball count.
+
+Why this one is written out rather than found: a slot of a save list is named only by what reads it, and what spends the slot was not traced.
+
+### Is slot 383 of OptionsListAccount the count of Prisma Bubble fragments?
+
+*About `OptionsListAccount, slot 383`.*
+
+The Daily Dig adds its amount to it with the line `The_treasure_was_Prisma_Bubbles_for_Alchemy!`, the Skeleton Key adds 1 with `You_got_a_Prisma_Bubble_fragment!_..._you_need_10_for_a_full_Prisma!`, and the Summer Break 2025 Buried Treasure prizes (versions 1.00 to 1.05a) add 20, 8 and 4 to it.
+
+Why this one is written out rather than found: a slot of a save list is named only by what reads it, and what spends the slot was not traced.
+
+### Do slots 385 and 386 of OptionsListAccount hold the last Daily Dig treasure found and the number found, and is 25 a limit per event or for ever?
+
+*About `OptionsListAccount, slots 385 and 386`.*
+
+Typing `dig` pays out only while slot 385 is below field 0 of the server string `EventFun` and slot 386 is below 25; a find sets slot 385 to field 0 and adds 1 to slot 386. Nothing observed resets slot 386.
+
+Why this one is written out rather than found: whether the count is ever reset is decided outside the code that reads it.
+
+### What does slot 615 of OptionsListAccount record, and is it ever cleared?
+
+*About `OptionsListAccount, slot 615`.*
+
+While an event runs, a monster kill drops the Pet Bonus Token (`Quest119`) unless the token is held and the slot is not 0; the drop sets the slot to 1. The same kill drops `Quest111` and `Quest114` whenever they are not held.
+
+Why this one is written out rather than found: a flag's meaning and its reset are not stated where it is set.
+
+### What does slot 337 of OptionsListAccount unlock when it is 1?
+
+*About `OptionsListAccount, slot 337`.*
+
+It is set to 1 by the top two prize tiers of the Giftmas 2025 ticket (version 1.04, which also give cooking ribbons 15 and 13) and whenever the server's `EventActive` is `ValOn`.
+
+Why this one is written out rather than found: a flag is named only by what reads it, and no reader of the slot was observed.
+
+### Are these the six fields of the server string EventFun: the treasure's id, map, node, x position, kind and amount?
+
+*About `EventFun`.*
+
+The `dig` chat command splits `EventFun` on commas. Field 0 is compared with slot 385 of OptionsListAccount; field 1's world (field 1 / 50) and map must match the player's; field 2 must be the player's node; field 3 must be within 80 of the player's x. Field 4 is the kind: 0 drops 25 gem piles of field 5 / 25, 1 adds field 5 event plays (slot 325), 2 adds field 5 Prisma Bubbles (slot 383), 3 drops the event's box twice, field 5 / 2 each, and 4 drops `Quest89` Event Points twice, field 5 / 2 each.
+
+Why this one is written out rather than found: the day's values live on the server, not in the bundle; only their reading is shipped.
+
+### In versions 1.04 to 1.05a the event status tests two times, 1764600471000 and 1767192471000; is the first the event's start, and why do other versions test only one?
+
+*About `_customBlock_eventStatus`.*
+
+The status block returns `On` while the server's `EventActive` names the event and the clock is before the end time (plus `EventTimerBypass` days). 1764600471000 is 2025-12-01 14:47:51 UTC and 1767192471000 is 2025-12-31 14:47:51 UTC, the Giftmas 2025 window; every other version compares one time, the end.
+
+Why this one is written out rather than found: which time the server treats as the start is a server setting, not in the bundle.

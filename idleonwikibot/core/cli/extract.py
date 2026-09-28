@@ -12,6 +12,11 @@ and this command is upstream of ``export`` and all four diffs.
 
 Resolving the label through the archive is what removes the case rather than
 refusing it: all 49 captures have their bundle, so naming one now gets one.
+
+``--facts-only`` rereads only the facts the game keeps in its code
+(``_customblocks.json``, :mod:`core.extract.facts_pass`) into a build's existing
+sections, leaving every other section as it is: a new code fact reaches an
+archived build in about a minute instead of a full extraction.
 """
 
 from __future__ import annotations
@@ -22,6 +27,8 @@ from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import add_version, bundle_for
+from idleonwikibot.core.extract.facts_pass import facts_pass
+from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.runner import extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, GameNotFound
@@ -50,6 +57,12 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="An explicit default.pak. Holds the table that names the numbered "
         "sprites, backgrounds and sounds; found in the install by default.",
     )
+    extract.add_argument(
+        "--facts-only",
+        action="store_true",
+        help="Reread only the facts held in the game's code (_customblocks.json) "
+        "into the build's existing sections, leaving the others as they are.",
+    )
     add_common(extract)
     add_archive_root(extract)
     extract.set_defaults(handler=run)
@@ -67,6 +80,8 @@ def run(args: argparse.Namespace) -> int:
     source = resolved.source
     assert source is not None
     label = resolved.label or _hash_name(source)
+    if args.facts_only:
+        return _facts_only(source, args.sections_root / label)
 
     # The blob beside the bundle holds Stencyl's resource table, which is what
     # names `sprite-673-54.png`. Its absence costs those names, nothing else.
@@ -94,6 +109,23 @@ def run(args: argparse.Namespace) -> int:
         print(f"  assets            : not named ({pak_error})")
     print(f"  elapsed           : {elapsed:.1f}s")
     return 0
+
+
+def _facts_only(source: BundleSource, destination: Path) -> int:
+    """Rewrite one build's ``_customblocks.json`` from its bundle."""
+    if not destination.is_dir():
+        return fail(
+            f"no sections at {destination}: extract the build in full first; "
+            f"--facts-only rewrites one section of an extraction"
+        )
+    started = time.monotonic()
+    results = facts_pass(parse(source.data), source.data, destination, indent=1)
+    for result in results:
+        said = result.error or f"{result.entries} records"
+        print(f"  {result.name:<34}: {result.status}, {said}")
+    print(f"  -> {destination}")
+    print(f"  elapsed           : {time.monotonic() - started:.1f}s")
+    return 0 if results and results[0].status == "extracted" else 1
 
 
 def _hash_name(source: BundleSource) -> str:

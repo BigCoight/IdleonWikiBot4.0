@@ -30,7 +30,7 @@ from idleonwikibot.core.extract.code_literals import (
     behaviour_prototypes,
     literal,
     matches,
-    text_of,
+    place_of,
 )
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
@@ -65,7 +65,7 @@ def read_dialogue(root: Node, source: bytes) -> Record:
         arguments = call["args"].named_children
         if len(arguments) < 2:
             continue
-        place = _place(prototypes, call["args"], source)
+        place = place_of(prototypes, call["args"], source)
         speaker, text = _constant(arguments[0], source), _constant(arguments[1], source)
         if isinstance(speaker, str) and _reads_last_words(arguments[1], source):
             speakers_of_last_words[place.split(".")[0]] = speaker
@@ -91,7 +91,7 @@ def _last_words(
     )
     lines: list[dict[str, Any]] = []
     for push in pushes:
-        behaviour = _place(prototypes, push["line"], source).split(".")[0]
+        behaviour = place_of(prototypes, push["line"], source).split(".")[0]
         speaker = speakers.get(behaviour)
         if speaker is None:
             raise FactNotFound(f"{behaviour} keeps {LAST_WORDS} and no call of it speaks them")
@@ -117,31 +117,6 @@ def _reads_last_words(node: Node, source: bytes) -> bool:
             ' (#eq? @list "' + LAST_WORDS + '"))',
         )
     )
-
-
-def _place(prototypes: dict[str, Node], node: Node, source: bytes) -> str:
-    """``<behaviour>.<method>`` holding ``node``, or the logic function's name."""
-    method: str | None = None
-    current = node
-    while current.parent is not None:
-        parent = current.parent
-        if parent.type == "pair" and method is None:
-            key = parent.child_by_field_name("key")
-            if key is not None:
-                method = text_of(key, source)
-        if parent.type == "object":
-            for name, methods in prototypes.items():
-                if methods == parent:
-                    return f"{name.removeprefix('scripts.')}.{method}"
-        if parent.type == "assignment_expression":
-            right = parent.child_by_field_name("right")
-            left = parent.child_by_field_name("left")
-            if right is not None and right.type == "function_expression" and left is not None:
-                target = left.child_by_field_name("property")
-                if target is not None:
-                    return text_of(target, source)
-        current = parent
-    return "?"
 
 
 DIALOGUE_LINES = Fact(

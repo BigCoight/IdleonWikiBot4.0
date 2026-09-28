@@ -23,9 +23,9 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract.code_literals import (
     behaviour_prototypes,
-    enclosing_behaviour,
     literal,
     matches,
+    place_of,
     text_of,
     unwrapped,
 )
@@ -175,7 +175,7 @@ def read_jackpot_pity(root: Node, source: bytes) -> Record:
     starts: list[dict[str, Any]] = []
     counts: list[str] = []
     for one in sets:
-        place = _place(prototypes, one["set"], source)
+        place = place_of(prototypes, one["set"], source)
         value = unwrapped(one["value"])
         if value.type == "number":
             starts.append({"value": literal(value, source), "set_in": place})
@@ -202,63 +202,6 @@ def _less_one(value: Node, source: bytes) -> bool:
         and unwrapped(right).type == "number"
         and literal(right, source) == 1
     )
-
-
-def _place(prototypes: dict[str, Node], node: Node, source: bytes) -> str:
-    """``<behaviour>.<method>`` holding ``node``, where a behaviour holds it."""
-    try:
-        name = enclosing_behaviour(prototypes, node).removeprefix("scripts.")
-    except FactNotFound:
-        return _function_name(node, source)
-    method = "?"
-    current: Node | None = node
-    while current is not None:
-        if current.type == "pair" and current.parent is not None and any(
-            current.parent == one for one in prototypes.values()
-        ):
-            key = current.child_by_field_name("key")
-            method = text_of(key, source) if key is not None else "?"
-            break
-        current = current.parent
-    return f"{name}.{method}"
-
-
-def _function_name(node: Node, source: bytes) -> str:
-    """``<behaviour>.<block>`` for a static block: ``w._customBlock_OnPlayStart4=function``.
-
-    A behaviour's static blocks are assigned in the sequence that names it
-    (``w.__name__="scripts.ActorEvents_266",w._customBlock_…=function``); the
-    nearest ``__name__`` assignment to the same variable before the block names
-    the behaviour. Without one the block's name stands alone.
-    """
-    current: Node | None = node
-    while current is not None:
-        if current.type == "assignment_expression":
-            left, right = current.child_by_field_name("left"), current.child_by_field_name("right")
-            field = left.child_by_field_name("property") if left is not None else None
-            owner = left.child_by_field_name("object") if left is not None else None
-            if right is not None and right.type == "function_expression" and field is not None and owner is not None:
-                block = text_of(field, source)
-                behaviour = _named_before(current, text_of(owner, source), source)
-                return f"{behaviour}.{block}" if behaviour else block
-        current = current.parent
-    return "?"
-
-
-def _named_before(assignment: Node, variable: str, source: bytes) -> str | None:
-    """The behaviour ``<variable>.__name__`` is set to earlier in ``assignment``'s sequence."""
-    current: Node | None = assignment
-    while current is not None and current.parent is not None and current.parent.type == "sequence_expression":
-        current = current.parent
-    if current is None or current.type != "sequence_expression":
-        return None
-    named: str | None = None
-    for one in matches(current, '((assignment_expression left: (member_expression object: (identifier) @var property: (property_identifier) @field) right: (string (string_fragment) @name)) @set (#eq? @field "__name__"))'):
-        if one["set"].start_byte > assignment.start_byte:
-            break
-        if text_of(one["var"], source) == variable:
-            named = text_of(one["name"], source).removeprefix("scripts.")
-    return named
 
 
 EVENT_STATUS = Fact(

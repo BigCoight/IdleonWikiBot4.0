@@ -75,6 +75,29 @@ another actor. An index into it names nothing without the function writing it.
 Find the writer that fills the mastery values and prove it by where the value is
 used. The same holds for any family the mapping names by a list index.
 
+## Extension — the event gaps W3 part 1 found
+
+Added 2026-09-28 by the maintainer's ruling ("All of it in Task 6"). W3 part 1
+(`.claude/context/state/events.md`) mapped where every event's data lives and
+found what no repository carries (§7) and what only the developer can answer
+(§8).
+
+- **The 11 gaps of §7**: the minigame odds and selector; the running event and
+  its end; the `Event_*` names; the event box monsters drop, with its gates, roll,
+  daily cap, 50th-box play and tokens; the box items opened outside
+  `OpenEventBox*` (Gem Envelope `Quest71`, Skeleton Key `Quest120`); the jackpot
+  pity; the Idle Skilling Crossover rewards; the Daily Dig's reward kinds; the
+  code-literal pass run on an archived build by label; both forms of ribbon
+  prize. Each is built, or reported with what blocks it.
+- **The editions**: event data from 1.02, 1.04c, 1.07, 1.09a, 1.14a, 1.19b and
+  1.22, by label; 1.00 only for Summer Break 2025's Buried Treasure odds and
+  prizes. Each value is traced per edition, and the event repositories export
+  for every one.
+- **The 8 questions of §8** are filed as written questions
+  (`overrides/tables/written_questions.toml`), each named with its section, and
+  the developer list regenerated.
+- **Every new field** is added to `wiki-reads-repositories.md` for W3 part 2.
+
 ## Already decided
 
 Decision 22 — an admitted gap beats an invented value. Decision 24 — a count or

@@ -63,3 +63,59 @@ expressions in the *Read as* column.
 - The pages' own literals from the game's code -- `AMP_SCORE`, `AMP_MAX`,
   `LAMP_BONUSES`, `RUPIES`, `MAJIKS_MADE`, `COMPOUNDING`, the study bases and
   caps -- are code literals, not raw section reads, and have no repository.
+
+## For W3 part 2: the event repositories
+
+W3 builds each event edition's subpage from these repositories, on the build
+that ran the edition (`events.md` §3). Every repository below reads
+`_customblocks`, which `extract --version <label> --facts-only` writes into a
+build's existing sections from its archived bundle (about 100 s a build); the
+eight builds are extracted and exported: 1.00, 1.02, 1.04c, 1.07, 1.09a, 1.14a,
+1.19b, 1.22. A record a build predates is absent and its repository is empty
+(`event_names` before 1.09a).
+
+| Repository | Key | Fields the page reads | Code site (1.22) |
+| --- | --- | --- | --- |
+| `RunningEventRepo` | `running` | `server_keys`; `epochs[]` (`epoch` ms UTC, `test`); `names` (`Event_Game_Name`, `Event_BoxDrop`, `Event_BoxDropNAME`, `Event_EndedSentence`, `Event_BigPetName`, `Event_SpectacularPetType`, `…Cost`); `pity_starts[]` (`value`, `set_in`); `pity_counts_down_in` | `_customBlock_eventStatus`; `_customBlock_RunCodeOfType` `Event_*`; `OptionsListAccount[344]` |
+| `EventMinigamePrizeRepo` | `method:minigame:tier` | `minigame`, `live`, `tier`, `test`, `row`, `account_slots` (`310` Event Points, `324`, `74`, `75`, `383`), `items[]` (`item`, `quantity`), `ribbons[]`, `computed[]`, `chance_shown`, `chance` (live chain only) | `ActorEvents_670`: `_event_Events`, `_event_7`, `_customEvent_OwlStuffz` |
+| `EventShopLineupRepo` | `position` | `upgrade_index`, `upgrade` (name from `EventShopRepo`) | `ActorEvents_670.init`, `_GenINFO[38]` |
+| `EventShopRepo` | upgrade name | `index`, `name`, `description`, `price` (this build's) | `NinjaInfo[39]` |
+| `EventBoxRepo` | `box:index` | `box`, `trigger`, `opens_with`, `item`/`family`/`monster`, `quantity`/`quantity_low`/`quantity_high`, `chance`, `ranges[]`, `picks[]`, `states[]`, `grants[]` | `ActorEvents_38._customEvent_OpenEventBox`, `2`, `3` |
+| `EventBoxDropRepo` | `drop` | `item` (the name resolved from `RunningEventRepo` from 1.09a), `item_from`, `one_in`, `one_in_at_least`, `one_in_base`, `one_in_steps[]`, `level_above`, `caps[]`, `on_drop`, `at_cap`, `tokens[]` (`item`, `unless`, `sets`), `gates[]`, `place` | `ActorEvents_1._event_KILL` |
+| `ItemUseRepo` | `item:index` | `used`, `item`/`family`, `account_slot`, `quantity`/`quantity_low`/`quantity_high`/`quantity_computed`, `times`/`times_low`/`times_high`, `chance`, `picks[]`, `ranges[]` | `ActorEvents_38` inventory `if` chain: Gem Envelope `Quest71`, Skeleton Key `Quest120` (from 1.19), and the other items whose use rolls |
+| `CrossoverRewardRepo` | `tier` | `drops[]` (`item`, `quantity`, `times`), `raises`, `sets` | `ActorEvents_345._customBlock_ActionBlock`, `"GiveIdleSkillingReward"` |
+| `DailyDigRepo` | `kind` | `kind_field` (4), `drops[]` (`item`/`item_from`, `quantity` with `EventFun[n]`, `times`), `raises` (`325` plays, `383`) | `ActorEvents_91._event_Updating2`, chat `dig` |
+
+`EventMinigamePrizeRepo`'s key carries the method's name, which differs
+between builds (`_event_Kangaroo` in 1.00, `_event_Events` in 1.22);
+a page matches a tier across editions by `minigame` and `tier`.
+
+Read each text field as the others above: `said(field)` for the game's string;
+`number(field)` for a number. `chance` is a fraction (`0.3535`); the page's own
+percentage rounding is the page's.
+
+**Traced per edition** (every value from the build's `_customblocks`, checked
+against `events.md` §3):
+
+| Build | Server key | End (UTC) | Box drop | Roll 1 in | Selector | Odds, best tier | Lineup (first 4) | Pity |
+| --- | --- | --- | --- | --- | ---: | --- | --- | ---: |
+| 1.00 | `SummerFRlessgo` | 2025-06-26 08:01:01 | `Quest49` | max(4, 4 + 3⌊L/25⌋ + 30⌊L/300⌋) | 2 | 1.108% | 21 1 10 19 | 58 |
+| 1.02 | `WeeklyDealz` | 2025-11-24 07:59:57 | `Quest109` | max(3, 3 + 2⌊L/25⌋ + 20⌊L/300⌋) | 0 | 1.70% | 24 5 9 22 | 38 |
+| 1.04c | `SummerSummer` | 2025-12-01 14:47:51 and 2025-12-31 14:47:51 | `Quest113` | as 1.02 | 1 | 2.50% | 3 14 12 7 | 49 |
+| 1.07 | `LovelyDovey` | 2026-03-09 17:00:00 | `Quest40` | as 1.02 | 2 | 1.962% | 0 34 21 10 | 39 |
+| 1.09a | `NowayyyYes` | 2026-03-27 07:00:00 | `Quest117` (named) | as 1.02 | 3 | 1.804% | 2 8 20 41 | 48 |
+| 1.14a | `EventioG` | 2026-05-04 07:00:00 | `Quest85` (named) | as 1.02 | 1 | 2.037% | 9 22 24 45 | 52 |
+| 1.19b | `SummerFunner` | 2026-07-08 19:00:00 | `Quest49` (named) | as 1.02 | 2 | 1.776% | 0 1 6 12 | 59 |
+| 1.22 | `CropFun` | 2026-09-21 07:00:00 | `Quest109` (named) | as 1.02, and level above 12 | 4 | 1.318% | 10 7 53 30 | 59 |
+
+The pity start is set in `ActorEvents_266._customBlock_OnPlayStart4`, a static
+block of the behaviour, not in `_event_Drawing` as `events.md` §2 has it.
+
+**Summer Break 2025's Buried Treasure** is the `"j"` chain of 1.00
+(`EventMinigamePrizeRepo` rows `_customEvent_OwlStuffz:2:*` on 1.00): six tiers
+from `27<=_GenINFO[227]`, Deadbones Nametag, Buried Treasure Chest and Prisma
+Bubbles (`account_slots["383"]` 20, 8, 4). Its odds are 1.00's `_DT1` string,
+the live minigame's (selector 2).
+
+**How the wiki's tables compare**: `code-literal-tables-against-the-wiki.md`,
+*Events*.

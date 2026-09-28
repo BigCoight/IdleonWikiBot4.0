@@ -266,3 +266,81 @@ known = """Each floor's detection, door strength, coin and experience gains and 
 table are in `NinjaInfo` (entries 3 and 9-23). A boss per floor, such as the
 first floor's `Safe Room`, matched no list."""
 underived = "no list holds it, so there is nothing to sample"
+
+[[question]]
+about = "OptionsListAccount, slot 344"
+ask = "What number is slot 344 of OptionsListAccount, the jackpot countdown, meant to start from in each event, and is the number the jackpot text shows the same one?"
+known = """The slot is set to a literal when play starts, in `ActorEvents_266`'s
+`_customBlock_OnPlayStart4`, and lowered by 1 on each play in
+`ActorEvents_670`'s `_event_OwlEvent`; the screen writes
+`Jackpot_Guaranteed_in_` + the slot + `_plays!`. The literal changes with the
+event: 58 in version 1.00, 38 from 1.00e, 49 from 1.04, 39 from 1.06, 48 from
+1.09, 52 from 1.13 and 59 from 1.19. Player-written guides print 50, and 60 for
+the 4th Anniversary."""
+underived = "the code holds one start value per version and the guides another; which one players meet is not in the bundle"
+
+[[question]]
+about = "OptionsListAccount, slot 324"
+ask = "What does slot 324 of OptionsListAccount count?"
+known = """Every event minigame's prize tiers add to it beside the Event Points of
+slot 310, such as 10 and 10 on the wheel's top prize. The Skeleton Key
+(`Quest120`) adds 1 to it with the line `You_got_a_Cosmic_Ball!_Check_it_in_Arcade_Shop,_use_them_to_double_the_bonus_of_any_LV._100_upgrade!`,
+so it reads as the Cosmic Ball count."""
+underived = "a slot of a save list is named only by what reads it, and what spends the slot was not traced"
+
+[[question]]
+about = "OptionsListAccount, slot 383"
+ask = "Is slot 383 of OptionsListAccount the count of Prisma Bubble fragments?"
+known = """The Daily Dig adds its amount to it with the line
+`The_treasure_was_Prisma_Bubbles_for_Alchemy!`, the Skeleton Key adds 1 with
+`You_got_a_Prisma_Bubble_fragment!_..._you_need_10_for_a_full_Prisma!`, and
+the Summer Break 2025 Buried Treasure prizes (versions 1.00 to 1.05a) add 20, 8
+and 4 to it."""
+underived = "a slot of a save list is named only by what reads it, and what spends the slot was not traced"
+
+[[question]]
+about = "OptionsListAccount, slots 385 and 386"
+ask = "Do slots 385 and 386 of OptionsListAccount hold the last Daily Dig treasure found and the number found, and is 25 a limit per event or for ever?"
+known = """Typing `dig` pays out only while slot 385 is below field 0 of the server
+string `EventFun` and slot 386 is below 25; a find sets slot 385 to field 0
+and adds 1 to slot 386. Nothing observed resets slot 386."""
+underived = "whether the count is ever reset is decided outside the code that reads it"
+
+[[question]]
+about = "OptionsListAccount, slot 615"
+ask = "What does slot 615 of OptionsListAccount record, and is it ever cleared?"
+known = """While an event runs, a monster kill drops the Pet Bonus Token
+(`Quest119`) unless the token is held and the slot is not 0; the drop sets the
+slot to 1. The same kill drops `Quest111` and `Quest114` whenever they are not
+held."""
+underived = "a flag's meaning and its reset are not stated where it is set"
+
+[[question]]
+about = "OptionsListAccount, slot 337"
+ask = "What does slot 337 of OptionsListAccount unlock when it is 1?"
+known = """It is set to 1 by the top two prize tiers of the Giftmas 2025 ticket
+(version 1.04, which also give cooking ribbons 15 and 13) and whenever the
+server's `EventActive` is `ValOn`."""
+underived = "a flag is named only by what reads it, and no reader of the slot was observed"
+
+[[question]]
+about = "EventFun"
+ask = "Are these the six fields of the server string EventFun: the treasure's id, map, node, x position, kind and amount?"
+known = """The `dig` chat command splits `EventFun` on commas. Field 0 is compared
+with slot 385 of OptionsListAccount; field 1's world (field 1 / 50) and map must
+match the player's; field 2 must be the player's node; field 3 must be within 80
+of the player's x. Field 4 is the kind: 0 drops 25 gem piles of field 5 / 25,
+1 adds field 5 event plays (slot 325), 2 adds field 5 Prisma Bubbles (slot 383),
+3 drops the event's box twice, field 5 / 2 each, and 4 drops `Quest89` Event
+Points twice, field 5 / 2 each."""
+underived = "the day's values live on the server, not in the bundle; only their reading is shipped"
+
+[[question]]
+about = "_customBlock_eventStatus"
+ask = "In versions 1.04 to 1.05a the event status tests two times, 1764600471000 and 1767192471000; is the first the event's start, and why do other versions test only one?"
+known = """The status block returns `On` while the server's `EventActive` names the
+event and the clock is before the end time (plus `EventTimerBypass` days).
+1764600471000 is 2025-12-01 14:47:51 UTC and 1767192471000 is 2025-12-31
+14:47:51 UTC, the Giftmas 2025 window; every other version compares one time,
+the end."""
+underived = "which time the server treats as the start is a server setting, not in the bundle"

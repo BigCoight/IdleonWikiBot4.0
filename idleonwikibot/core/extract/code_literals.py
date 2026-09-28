@@ -264,6 +264,96 @@ def enclosing_behaviour(prototypes: dict[str, Node], node: Node) -> str:
     raise FactNotFound(f"offset {node.start_byte} is in no behaviour's prototype")
 
 
+def place_of(prototypes: dict[str, Node], node: Node, source: bytes) -> str:
+    """``<behaviour>.<method>`` holding ``node``.
+
+    A method is a pair of a behaviour's prototype, or a static block assigned in
+    the sequence that names the behaviour
+    (``w.__name__="scripts.ActorEvents_266",w._customBlock_OnPlayStart4=function``).
+    A function assigned anywhere else is named alone, ``_customBlock_X``, where
+    nothing encloses it; ``?`` where not even that does.
+    """
+    loose: str | None = None
+    current = node
+    while current.parent is not None:
+        parent = current.parent
+        if parent.type == "object":
+            for name, methods in prototypes.items():
+                key = current.child_by_field_name("key") if current.type == "pair" else None
+                if methods == parent and key is not None:
+                    return f"{name.removeprefix('scripts.')}.{text_of(key, source)}"
+        if parent.type == "assignment_expression":
+            left, right = parent.child_by_field_name("left"), parent.child_by_field_name("right")
+            field = left.child_by_field_name("property") if left is not None else None
+            owner = left.child_by_field_name("object") if left is not None else None
+            if right is not None and right.type == "function_expression" and field is not None:
+                block = text_of(field, source)
+                behaviour = _named_before(parent, text_of(owner, source), source) if owner else None
+                if behaviour is not None:
+                    return f"{behaviour}.{block}"
+                loose = loose or block
+        current = parent
+    return loose or "?"
+
+
+def _named_before(assignment: Node, variable: str, source: bytes) -> str | None:
+    """The behaviour ``<variable>.__name__`` is set to earlier in ``assignment``'s sequence."""
+    current = assignment
+    while current.parent is not None and current.parent.type == "sequence_expression":
+        current = current.parent
+    if current.type != "sequence_expression":
+        return None
+    named: str | None = None
+    for one in matches(
+        current,
+        "((assignment_expression left: (member_expression object: (identifier) @var property:"
+        " (property_identifier) @field) right: (string (string_fragment) @name)) @set"
+        ' (#eq? @field "__name__"))',
+    ):
+        if one["set"].start_byte > assignment.start_byte:
+            break
+        if text_of(one["var"], source) == variable:
+            named = text_of(one["name"], source).removeprefix("scripts.")
+    return named
+
+
+#: The account-wide list event prizes and drops raise.
+ACCOUNT = "OptionsListAccount"
+
+
+def account_slot(node: Node, source: bytes) -> int | None:
+    """``n`` where ``node`` is ``getGameAttribute("OptionsListAccount")[n]``."""
+    node = unwrapped(node)
+    if node.type != "subscript_expression":
+        return None
+    target, index = node.child_by_field_name("object"), node.child_by_field_name("index")
+    if target is None or index is None or unwrapped(index).type != "number":
+        return None
+    if not matches(target, f'((string (string_fragment) @s) (#eq? @s "{ACCOUNT}"))'):
+        return None
+    value = literal(index, source)
+    return value if isinstance(value, int) else None
+
+
+def raised_by(value: Node, slot: int, source: bytes) -> float | None:
+    """``k`` where ``value`` is the slot plus a literal ``k``, rounded or not."""
+    value = unwrapped(value)
+    if value.type == "call_expression":
+        arguments = value.child_by_field_name("arguments")
+        if arguments is not None and len(arguments.named_children) == 1:
+            value = unwrapped(arguments.named_children[0])
+    if value.type != "binary_expression":
+        return None
+    operator = value.child_by_field_name("operator")
+    left, right = value.child_by_field_name("left"), value.child_by_field_name("right")
+    if operator is None or left is None or right is None or text_of(operator, source) != "+":
+        return None
+    numbers = matches(left, "((number) @n)")
+    if not any(literal(one["n"], source) == slot for one in numbers) or unwrapped(right).type != "number":
+        return None
+    return float(literal(right, source))
+
+
 def pushed_lists(prototype: Node, source: bytes, indexes: tuple[int, ...]) -> dict[int, list[Literal]]:
     """``this._GenINFO[n].push(literal)``, per ``n``, in the order pushed.
 

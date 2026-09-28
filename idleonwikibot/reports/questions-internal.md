@@ -140,7 +140,7 @@ Build `1.22`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
 
 ## Unnamed columns still open
 
-**117** placeholder fields across **40** repositories, on **112** distinct columns of **37** sections. Asked per column, because a column two models both read is one question and not two.
+**114** placeholder fields across **39** repositories, on **109** distinct columns of **36** sections. Asked per column, because a column two models both read is one question and not two.
 
 The sampled values live here rather than in the public document. The person that one is written for wrote the tables, so naming a table and pointing at a position is the whole question; the person reading this one is trying to work out what the column is, and needs to see it.
 
@@ -252,14 +252,10 @@ The sampled values live here rather than in the public document. The person that
 - `HoleFountUPG` column 2 -- FountainUpgrade.x1 (FountainUpgradeRepo)
   - `85,169`, `171,145`, `390,86`, `301,161`, `229,171`, `326,223`
 
-### `HolesBuildings`
+### `HolesInfo`
 
-- `HolesBuildings` column 1 -- HoleBuilding.x1 (HoleBuildingRepo)
-  - `0`, `1`, `0`, `1`, `1`, `1`
-- `HolesBuildings` column 2 -- HoleBuilding.x2 (HoleBuildingRepo)
-  - `0`, `0`, `0`, `0`, `1`, `2`
-- `HolesBuildings` column 4 -- HoleBuilding.x3 (HoleBuildingRepo)
-  - `1`, `1`, `1`, `1`, `1`, `f`
+- `HolesInfo[67]`, `|`-separated, value 2 -- JarCollectible.x1 (JarCollectibleRepo)
+  - `Filler`, `Filler`, `Filler`, `Filler`, `Filler`, `Filler`
 
 ### `IslandInfo`
 
@@ -327,11 +323,6 @@ The sampled values live here rather than in the public document. The person that
   - `0`, `0`, `0`, `0`, `0`, `0`
 - `ResGridSquares` column 5 -- ResearchGridBonus.x4 (ResearchGridBonusRepo)
   - `desc`, `desc`, `desc`, `desc`, `desc`, `desc`
-
-### `Research`
-
-- `Research[2]`, comma-separated, value 2 -- PostyNote.x1 (PostyNoteRepo)
-  - `-10`, `13`, `3`, `5`, `-2`, `-5`
 
 ### `RoyalResources`
 

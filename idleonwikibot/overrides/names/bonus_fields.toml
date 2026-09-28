@@ -1740,3 +1740,291 @@ shape = "prose"
 rows = 10
 marked = 10
 reason = "what an epilogue bonus multiplies"
+
+[[field]]
+repository = "BellMethodRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 6
+marked = 6
+reason = "what ringing the bell by this method gives, `{` the amount"
+
+[[field]]
+repository = "BolaiaStudyRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 18
+marked = 18
+reason = "what studying the cavern gives, `{` the amount"
+
+[[field]]
+repository = "CardPackRepo"
+path = "states[]"
+verdict = "Requirement"
+shape = "none"
+rows = 1547
+marked = 156
+reason = "a test in the code that an outcome needs, as the code writes it -- a card's level, the pack's pass"
+
+[[field]]
+repository = "ConstructMasteryRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 7
+marked = 0
+reason = "the Construct Mastery line the Rift shows at its total level"
+
+[[field]]
+repository = "CoveUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 24
+marked = 21
+reason = "what the Cove upgrade gives, `{` the amount"
+
+[[field]]
+repository = "DailyDigRepo"
+path = "drops[].quantity"
+verdict = "Reward"
+shape = "none"
+rows = 5
+marked = 5
+reason = "the code's arithmetic for a dropped quantity, each server field written `EventFun[n]`"
+
+[[field]]
+repository = "DailyDigRepo"
+path = "raises.325"
+verdict = "Reward"
+shape = "none"
+rows = 1
+marked = 1
+reason = "what a find adds to account slot 325, the event plays, as the code computes it"
+
+[[field]]
+repository = "DailyDigRepo"
+path = "raises.383"
+verdict = "Reward"
+shape = "none"
+rows = 1
+marked = 1
+reason = "what a find adds to account slot 383, as the code computes it"
+
+[[field]]
+repository = "DenAmplifierRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 8
+marked = 8
+reason = "what the amplifier does, `{` the amount"
+
+[[field]]
+repository = "DialogueLineRepo"
+path = "text"
+verdict = "Flavour"
+shape = "prose"
+rows = 326
+marked = 7
+reason = "what the speaker says"
+
+[[field]]
+repository = "EventBoxDropRepo"
+path = "gates[]"
+verdict = "Requirement"
+shape = "none"
+rows = 8
+marked = 2
+reason = "a test a kill must pass before the event box can drop, as the code writes it"
+
+[[field]]
+repository = "EventBoxDropRepo"
+path = "oneIn"
+verdict = "Requirement"
+shape = "none"
+rows = 1
+marked = 1
+reason = "the bound of the kill's 1-in roll, as the code writes it"
+
+[[field]]
+repository = "EventBoxDropRepo"
+path = "tokens[].unless"
+verdict = "Requirement"
+shape = "none"
+rows = 3
+marked = 1
+reason = "the test that withholds a token beside the roll, as the code writes it"
+
+[[field]]
+repository = "EventBoxRepo"
+path = "states[]"
+verdict = "Requirement"
+shape = "none"
+rows = 1086
+marked = 911
+reason = "a test in the code that an outcome needs -- the boxes opened, a card's level"
+
+[[field]]
+repository = "EventMinigamePrizeRepo"
+path = "test"
+verdict = "Requirement"
+shape = "none"
+rows = 25
+marked = 15
+reason = "the score test a prize tier needs, as the code writes it"
+
+[[field]]
+repository = "EventShopLineupRepo"
+path = "upgrade"
+verdict = "Label"
+shape = "none"
+rows = 12
+marked = 0
+reason = "the name of the upgrade on sale; its effect is `EventShopRepo.description`"
+
+[[field]]
+repository = "GambitBonusRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 19
+marked = 11
+reason = "what the Gambit bonus gives, `{` the amount"
+
+[[field]]
+repository = "GambitBonusRepo"
+path = "note"
+verdict = "Flavour"
+shape = "prose"
+rows = 12
+marked = 1
+reason = "an instruction printed under a bonus -- how to double an upgrade -- not a bonus"
+
+[[field]]
+repository = "HarpStringRepo"
+path = "levelBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 7
+marked = 5
+reason = "what each level of the string gives, `}` the amount"
+
+[[field]]
+repository = "HarpStringRepo"
+path = "strumEffect"
+verdict = "Effect"
+shape = "prose"
+rows = 7
+marked = 5
+reason = "what strumming the string does, `{` the amount"
+
+[[field]]
+repository = "ItemUseRepo"
+path = "itemComputed"
+verdict = "Reward"
+shape = "none"
+rows = 1
+marked = 1
+reason = "the code that picks the item a use hands out, where it names none"
+
+[[field]]
+repository = "JarCollectibleRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 40
+marked = 35
+reason = "what the collectible gives, `{` the amount and `$` its current value"
+
+[[field]]
+repository = "JarTypeRepo"
+path = "description"
+verdict = "Mixed"
+shape = "prose"
+rows = 10
+marked = 3
+reason = "what a jar holds, and for the few marked with `{` the bonus it gives"
+
+[[field]]
+repository = "JusticeCaseRepo"
+path = "approveEffects"
+verdict = "Mixed"
+shape = "key"
+rows = 90
+marked = 0
+reason = "the game's codes for what approving a case changes -- coins, happiness, population"
+
+[[field]]
+repository = "JusticeCaseRepo"
+path = "rejectEffects"
+verdict = "Mixed"
+shape = "key"
+rows = 90
+marked = 0
+reason = "the game's codes for what rejecting a case changes"
+
+[[field]]
+repository = "JusticeCaseRepo"
+path = "text"
+verdict = "Flavour"
+shape = "prose"
+rows = 90
+marked = 54
+reason = "what the petitioner says"
+
+[[field]]
+repository = "MeasurementRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 17
+marked = 17
+reason = "what the measurement gives, `{` the amount"
+
+[[field]]
+repository = "MonumentRewardRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 58
+marked = 30
+reason = "what the monument's reward gives, `{` the amount"
+
+[[field]]
+repository = "MonumentUnlockRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 46
+marked = 3
+reason = "what the monument unlocks at its hours"
+
+[[field]]
+repository = "RunningEventRepo"
+path = "epochs[].test"
+verdict = "Requirement"
+shape = "none"
+rows = 2
+marked = 2
+reason = "the clock test the event's status makes, as the code writes it"
+
+[[field]]
+repository = "SkillMasteryRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 133
+marked = 0
+reason = "the Skill Mastery line the Rift shows at the skill's total level"
+
+[[field]]
+repository = "SneakMasteryRepo"
+path = "bonus"
+verdict = "Mixed"
+shape = "prose"
+rows = 8
+marked = 5
+reason = "the rank's skill bonus, then after `{` the account bonus"
