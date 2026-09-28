@@ -559,3 +559,27 @@ infoboxes, 36 guild bonus boxes). No article was edited.
 2026-09-29).** Revision 98347 replaces the page's text (the item infobox notes
 of revision 94775, still in its history) with the W6 sandboxes by batch and a
 {{Special:PrefixIndex}} of every sandbox subpage (259 at the time).
+
+**346. A table must hold every game fact with its notes page emptied (the
+maintainer, 2026-09-29).** Notes carry only what the game does not know: the
+editors' commentary, the pictures and names the wiki gives things the game only
+draws, footnotes and calculators. A value the game computes in code is read by
+a code fact, never left to a note. The audit (`.claude/scratch/notes_audit.py`)
+drafts each subject with an empty notes page and classifies every note; its
+first run is `.claude/context/state/W6-notes-audit.md`. Replaces 343: Alchemy's
+bubbles are drawn from data, the wiki's baseCost being stale.
+
+**347. The swap carries a game cell only for what it adds (2026-09-29).** A
+live cell in a game column stands as a note when it holds a footnote or
+calculator, or words or figures the game's text lacks. A cell that only adds
+links is the game's: links come from Data:Autolink
+(`.claude/context/state/W6-autolink-proposal.md`). A drawn row highlight equal
+to the live one is not carried.
+
+**348. Code facts added for the tables (2026-09-29).** mega_rewards,
+orion_poppy_bonuses, orion_fills, upgrade_vault_rules, tesseract_rules,
+coral_rules, posty_notes, sneaking_charm_rule, farming_rules, minehead_rules,
+bubba_fills, summoning_discounts. Each reads one rule anchored on its name and
+refuses any other shape; each has a one-row repository or fills its rows'
+repository. GrimoireUpg column 3 is named cost_type (the code spends the bone
+it names).
