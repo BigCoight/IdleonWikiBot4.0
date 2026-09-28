@@ -195,7 +195,8 @@ local function skill_table(frame, name, caption, collapsed)
             return text
         end) .. '\n' .. kept_label(name)
     end
-    return '<span class="error">SkillMastery has no skill named ' .. mw.text.nowiki(name) .. '</span>'
+    return "''The game's Rift screen lists no Skill Mastery for " .. mw.text.nowiki(name) ..
+        ' (build ' .. data._generated.from .. ").''"
 end
 
 local function construct_table(frame, caption, collapsed)

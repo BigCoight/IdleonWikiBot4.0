@@ -135,7 +135,8 @@ waits.**
 
 ## Skill Mastery (batch 1)
 
-**300. Research's Skill Mastery is editor-kept and labelled as such.**
+**300. Research's Skill Mastery is blank until the developer answers.**
+*(Revised: first drawn from the notes page under an editor-kept label.)*
 - No build can select Research on the Rift's mastery screen: the selected
   skill is clamped with `Math.min(18, ...)` in all 53 archived bundles, and
   entries 19 to 23 of the skill words are `FILLER`. Asked of the developer
@@ -143,8 +144,10 @@ waits.**
 - `Data:Skill Mastery Notes` carries the Research page's seven lines, which
   equal the game's general lines with Research's name (line 200: +10%
   efficiency). The Rift grid's +30% is not carried.
-- Drawn with the line *Kept by the wiki's editors: the game's Rift screen does
-  not list Research (build 1.22).*
+- The seven lines sit inside a comment on `Data:Skill Mastery Notes`, with the
+  reason, so the module reads none of them and an editor can restore them.
+  A skill with no lines draws *The game's Rift screen lists no Skill Mastery
+  for Research (build 1.22).*; The Rift's grid has no Research cell.
 
 **301. The game's `#` in Sneak Mastery rank IV (`1.10# DMG MULTI`) is drawn
 as `x`**, as the live table had it, pending the developer's answer.

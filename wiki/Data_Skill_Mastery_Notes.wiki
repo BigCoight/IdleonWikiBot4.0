@@ -40,7 +40,10 @@ with <code>display=</code>, as Research has below.
 {{SkillMasteryNote|Spelunking|300|note=(P)}}
 <!-- Sneak Mastery: the link in rank V's account bonus. -->
 {{SkillMasteryNote|Sneak|5|display=+10% Daily [[Coral Reef|Coral]]}}
-<!-- Research: not in the game's Rift list on build 1.22. -->
+<!-- Research: blanked. The game's Rift screen lists no Skill Mastery for
+Research (build 1.22), and the developer has been asked whether it should.
+The lines the wiki carried are kept here; remove this comment's markers to
+show them again.
 {{SkillMasteryNote|Research|150|display=+25% Research EXP gain}}
 {{SkillMasteryNote|Research|200|display=+10% Research Efficiency}}
 {{SkillMasteryNote|Research|300|display=+5% Total Damage}}
@@ -48,4 +51,5 @@ with <code>display=</code>, as Research has below.
 {{SkillMasteryNote|Research|500|display=+5% All skill efficiency}}
 {{SkillMasteryNote|Research|750|display=+1% Printer output}}
 {{SkillMasteryNote|Research|1000|display=+25% All skill EXP}}
+-->
 |}
