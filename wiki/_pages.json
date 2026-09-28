@@ -60,6 +60,10 @@
   "title": "Data:Gem shop notes"
  },
  {
+  "file": "Data_Grimoire_Notes.wiki",
+  "title": "Data:Grimoire Notes"
+ },
+ {
   "file": "Data_Guilds_Notes.wiki",
   "title": "Data:Guilds Notes"
  },
@@ -200,6 +204,10 @@
   "title": "Data:Tasks Notes"
  },
  {
+  "file": "Data_Tesseract_Notes.wiki",
+  "title": "Data:Tesseract Notes"
+ },
+ {
   "file": "Data_Tome.wiki",
   "title": "Data:Tome"
  },
@@ -290,6 +298,10 @@
  {
   "file": "Module_Gemshop.lua",
   "title": "Module:Gemshop"
+ },
+ {
+  "file": "Module_Grimoire.lua",
+  "title": "Module:Grimoire"
  },
  {
   "file": "Module_Guilds.lua",
@@ -442,6 +454,10 @@
  {
   "file": "Module_Tasks.lua",
   "title": "Module:Tasks"
+ },
+ {
+  "file": "Module_Tesseract.lua",
+  "title": "Module:Tesseract"
  },
  {
   "file": "Module_Tome.lua",

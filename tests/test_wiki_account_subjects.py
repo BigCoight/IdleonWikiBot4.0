@@ -1,4 +1,4 @@
-"""Account upgrades and minigame shops' data pages (batch 7 of W6), each built on build 1.22."""
+"""Account upgrades, minigame shops and class systems' data pages (batches 7 and 8 of W6), on build 1.22."""
 
 from __future__ import annotations
 
@@ -13,8 +13,10 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     bonus_ballot,
     equinox,
+    grimoire,
     guilds,
     multi_meritocracy,
+    tesseract,
     upgrade_vault,
     weekly_battles,
 )
@@ -27,6 +29,8 @@ BUILDERS = [
     weekly_battles.weekly_battles_data,
     guilds.guilds_data,
     upgrade_vault.upgrade_vault_data,
+    grimoire.grimoire_data,
+    tesseract.tesseract_data,
 ]
 
 
@@ -90,3 +94,12 @@ def test_upgrade_vault_on_build_122(extracted: Callable[[str], Version]) -> None
         500,
         0,
     )
+
+
+def test_class_systems_on_build_122(extracted: Callable[[str], Version]) -> None:
+    version = extracted("1.22")
+    grim = _page(grimoire.grimoire_data, version)["upgrades"]
+    tess = _page(tesseract.tesseract_data, version)["upgrades"]
+    assert (len(grim), len(tess)) == (55, 63)
+    # 999999 is the game's "no highest level".
+    assert grim[0]["maxLevel"] is None and tess[0]["maxLevel"] is None

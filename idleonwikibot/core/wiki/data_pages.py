@@ -45,6 +45,7 @@ from idleonwikibot.core.wiki.subjects import (
     equinox,
     farming,
     gemshop,
+    grimoire,
     guilds,
     item,
     item_extras,
@@ -70,6 +71,7 @@ from idleonwikibot.core.wiki.subjects import (
     talent,
     talent_tab,
     tasks,
+    tesseract,
     tome,
     upgrade_vault,
     weekly_battles,
@@ -156,6 +158,8 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     weekly_battles.weekly_battles_data,
     guilds.guilds_data,
     upgrade_vault.upgrade_vault_data,
+    grimoire.grimoire_data,
+    tesseract.tesseract_data,
 )
 
 

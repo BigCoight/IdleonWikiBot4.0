@@ -484,3 +484,10 @@ Room Upgrades; Glimbo's Swap Meet (materials no repository pairs with the
 vault upgrades); the Arcade's bucket rewards and rare odds; the guild task
 tables and giftboxes; The Tome's bonuses (the page lists 23 rows against
 `TomeBonusRepo`'s 6); Island Expeditions (no repository).
+
+**338. Batch 8 (class systems): the Death Bringer's Grimoire and the Arcane
+Cultist's Tesseract are drawn from their upgrade repositories.** 999999 is the
+game's "no highest level", drawn empty; the bone and tachyon each upgrade
+costs are the editors' columns (no data names them); the game's `(#)` in a
+Grimoire name marks a count its screen shows and is left out. New in the game:
+Ripped Page (Grimoire), Universe Talent and Boundless Energy (Tesseract).
