@@ -13,6 +13,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     bonus_ballot,
     equinox,
+    guilds,
     multi_meritocracy,
     weekly_battles,
 )
