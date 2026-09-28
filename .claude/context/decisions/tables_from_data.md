@@ -195,3 +195,38 @@ decodes the data into a plain Lua table, where `#` counts; on the live page
 captains table with `colspan=0` and no tier headings until the tiers were
 counted with `ipairs`; the sandbox showed it. A module this task writes counts
 proxy data with `ipairs` or `pairs` only.
+
+## Tasks and merit shops (batch 3)
+
+**308. Every Tasks note is carried word for word.** 145 of the 599
+`Tasks/row` calls have a Notes cell: 76 restate the tier's figure ("Kill 2,000
+Monsters"), 69 add to it. All 145 go on `Data:Tasks Notes`.
+
+**309. The task and merit shop fields are named from the game's use of them,
+on the maintainer's instruction.**
+- `TaskShopEntry`: the task shop allows a purchase while the world's merits
+  (`Tasks[4][w+1]`) reach column 6 (`cost`), the purchases so far are under
+  column 5 (`max_purchases`), and column 2 (`requires_task`) is 0 or the task at
+  column 3 (`required_task`) has reached column 4 (`required_tier`) plus the
+  purchases so far; it draws "Complete <task> <tier>" from columns 3 and 4.
+  Column 11 (`bonus_per_purchase`) times the purchases is the bonus
+  (`TaskShopDesc[0][1][11] * Tasks[2][0][1]` in the respawn sum). Column 9
+  stays `x6`: nothing explains it.
+- `TaskDescription`: column 2 (`tier_words`) is split on `|` and indexed by tier
+  (`TaskDescriptions[0][3][2].split("|")[tier]`); column 3
+  (`first_tier_points`) is what claiming tier *k* adds to the unlock points,
+  `floor(first_tier_points + (w+1)*k)`.
+- The export's keys for `TaskShopDescRepo` and `TaskDescriptionRepo` change.
+
+**310. The task rules the tables draw.** Merits for tier *k*:
+`MeritsGiven = 1 + floor(k/5)`. The ninth task slot of a world is its daily
+task, a row from position 8 on, one tier, no merits. A tier's threshold is
+column `5+k`.
+
+**311. Both of Tasks/Unlocks' typed tables are drawn, on the maintainer's
+instruction.** The trophies each unlock needs are `UnlockPtsFORMULA`:
+`9t + 2*max(0,t-5) + 7*max(0,t-12) + 11*max(0,t-20) + 1` (it gives 21 -> 296
+and 22 -> 325, the rows the live table has); the unlocks each tab needs are the
+task board's own list (`_GenINFO[20]` of `ActorEvents_312`). Both are ported
+into the subject module with a test against the game's code, as Sailing's
+formulas are.

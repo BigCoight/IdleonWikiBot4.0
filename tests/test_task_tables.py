@@ -162,8 +162,8 @@ class TestTaskDescriptions:
         short = ["Short", "Desc", "5", "line2"] + [str(n) for n in range(10)]
         version = build(TaskDescriptions=[[full, short]])
         entry = TaskDescriptionRepo.load(version).require("Short")
-        assert entry.x1 == ""
-        assert entry.x2 == 5
+        assert entry.tier_words == ""
+        assert entry.first_tier_points == 5
         assert str(entry.second_line) == "line2"
         assert len(entry.thresholds) == 10
         assert any("14 wide" in problem for problem in version.warnings)

@@ -21,10 +21,16 @@ class TaskDescription(Model):
 
     name: DisplayText = at(0)
     description: DisplayText = at(1)
-    #: `Blank420q` on most rows, and a `|`-separated list of joke nouns on the
-    #: rest. Nothing says what it is for.
-    x1: DisplayText = at(2)
-    x2: Numeric = at(3)
+    #: The word or phrase each tier names, `|`-separated and indexed by tier:
+    #: the game fills the description's `}` with it (``broken_homes`` on
+    #: Faceless Deathmachine's first tier), and matches a kill against it on a
+    #: monster task (``TaskDescriptions[0][3][2].split("|")[tier]``).
+    #: `Blank420q` where the task names nothing per tier.
+    tier_words: DisplayText = at(2)
+    #: The unlock points the first tier gives. Tier *k* (from 0) of a task in
+    #: world *w* gives ``floor(first_tier_points + (w + 1) * k)``: the task
+    #: board adds that to `Tasks[4][0]` when a tier is claimed.
+    first_tier_points: Numeric = at(3)
     #: A second line of text, itself `|`-packed.
     second_line: DisplayText = at(4)
     #: The thresholds the task steps through, in order. A task with fewer steps
