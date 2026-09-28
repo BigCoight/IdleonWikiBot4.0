@@ -1,0 +1,105 @@
+"""The task board as ``Module:Tasks/data.json`` publishes it, and the game rules it ports."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from types import SimpleNamespace
+from typing import Any
+
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import tasks
+from idleonwikibot.repos.misc.task_description_repo import TaskDescriptionRepo
+from idleonwikibot.repos.misc.task_shop_desc_repo import TaskShopDescRepo
+from idleonwikibot.repos.misc.task_unlocks_repo import TaskUnlocksRepo
+from idleonwikibot.repos.version import Version
+
+
+class _Repo:
+    def __init__(self, rows: list[Any]) -> None:
+        self.as_list = rows
+
+    def items(self) -> list[tuple[str, Any]]:
+        return [(str(at), row) for at, row in enumerate(self.as_list)]
+
+    def is_placeholder(self, key: str, value: Any) -> bool:
+        return str(value.description_1) == "IDK YET"
+
+
+class _Source:
+    def __init__(self, by_class: dict[type, list[Any]]) -> None:
+        self.by_class = by_class
+
+    def repo(self, repo_class: type) -> _Repo:
+        return _Repo(self.by_class.get(repo_class, []))
+
+    def item_name(self, internal: str) -> str:
+        return f"Name of {internal}"
+
+
+def _task(name: str, group: int, points: float, thresholds: list[float | None]) -> SimpleNamespace:
+    return SimpleNamespace(name=name, description="Do { things. Thats { }!", tier_words="a|b",
+                           first_tier_points=points, thresholds=thresholds, group=group)
+
+
+def _shop(text: str, cost: str, shop: int = 0) -> SimpleNamespace:
+    return SimpleNamespace(description_1=text, description_2="", requires_task=0, required_task=0,
+                           required_tier=0, max_purchases=10, cost=cost, bonus_per_purchase=2, shop=shop)
+
+
+def test_the_task_rules_are_the_games() -> None:
+    # MeritsGiven: 1 + floor(k/5). Points: floor(base + (w+1)k).
+    assert [tasks.merits(k) for k in (0, 4, 5, 9)] == [1, 1, 2, 2]
+    assert [tasks.points(5, 0, k) for k in (0, 9)] == [5, 14]
+    assert [tasks.points(10, 4, k) for k in (0, 1, 9)] == [10, 15, 55]
+
+
+def test_the_trophies_formula_gives_the_rows_the_wiki_knows() -> None:
+    # The live Tasks/Unlocks table held these two before the rest were drawn.
+    assert tasks.trophies(21) == 296
+    assert tasks.trophies(22) == 325
+    assert tasks.trophies(1) == 10
+
+
+def test_a_world_splits_its_eight_tasks_from_its_daily_tasks() -> None:
+    rows = [_task(f"T{n}", 0, 5, [10, 20, None]) for n in range(8)] + [_task("Daily", 0, 4, [69])]
+    source: Any = _Source({TaskDescriptionRepo: rows})
+    world = tasks.world_tasks(source)[0]
+    assert len(world["tasks"]) == 8
+    assert world["tasks"][0]["tiers"] == [
+        {"tier": 1, "threshold": 10, "word": "a", "points": 5, "merits": 1},
+        {"tier": 2, "threshold": 20, "word": "b", "points": 6, "merits": 1},
+    ]
+    assert world["dailies"] == [{"position": 8, "name": "Daily", "text": "Do { things. Thats { }!",
+                                 "threshold": 69, "points": 4}]
+
+
+def test_the_shop_leaves_out_the_rows_the_game_has_not_written() -> None:
+    source: Any = _Source({TaskShopDescRepo: [_shop("IDK YET", "cost"), _shop("Real {", "2"), _shop("Blank", "cost")]})
+    shop = tasks.merit_shops(source, [])[0]
+    assert [row["position"] for row in shop] == [1]
+    assert shop[0]["cost"] == 2.0
+
+
+def test_a_gem_unlock_carries_its_amount() -> None:
+    unlock = SimpleNamespace(world=0, tiers=[[SimpleNamespace(item="Axe", tab=0, recipe=1),
+                                              SimpleNamespace(item="PremiumGem", tab=30, recipe=0)]])
+    source: Any = _Source({TaskUnlocksRepo: [unlock]})
+    assert tasks.unlocks(source)[0]["tiers"][0]["opens"] == [{"item": "Name of Axe"}, {"gems": 30}]
+
+
+def test_the_page_is_listed_once() -> None:
+    assert data_pages.BUILDERS.count(tasks.tasks_data) == 1
+
+
+def test_build_122_has_the_board_the_wiki_shows(extracted: Callable[[str], Version]) -> None:
+    payload = json.loads(tasks.tasks_data(Source.for_version(extracted("1.22")), "1.22").text)
+    first = payload["worlds"][0]
+    assert [task["name"] for task in first["tasks"]][0] == "Faceless Deathmachine"
+    assert [tier["points"] for tier in first["tasks"][0]["tiers"]] == list(range(5, 15))
+    hunter = first["tasks"][7]
+    assert hunter["name"] == "Achievement Hunter"
+    assert [tier["points"] for tier in hunter["tiers"]] == list(range(2, 11))
+    assert len(first["dailies"]) == 28
+    assert [tab["unlocks"] for tab in payload["tabs"]] == [7, 22, 60, 90, 106, 119]

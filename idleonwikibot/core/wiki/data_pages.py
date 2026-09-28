@@ -51,6 +51,7 @@ from idleonwikibot.core.wiki.subjects import (
     sushi_station,
     talent,
     talent_tab,
+    tasks,
     tome,
 )
 from idleonwikibot.core.wiki.subjects.caverns import page as caverns_page
@@ -112,6 +113,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     sailing.sailing_ships_data,
     caverns_page.caverns_data,
     skill_mastery.skill_mastery_data,
+    tasks.tasks_data,
 )
 
 

@@ -154,18 +154,19 @@ class TestTaskDescriptions:
     def test_the_one_short_row_is_reported_not_shifted(
         self, build: BuildVersion
     ) -> None:
-        # `Achievement_Hunter` is 14 wide where the other 115 rows are 15: it has
-        # no third column. Reading it as if it did would put its threshold count
-        # in a text field and its second line in a number one -- plausible values
-        # in the wrong places, which is worse than an admitted gap.
+        # `Achievement_Hunter` is 14 wide where the other rows are 15: it has no
+        # third column. The task board still reads its points from column 3
+        # (`2|0|Filler_lol`, taken as 2) and tier k's threshold from column 5+k,
+        # so it gives 2, 3 ... points for 10, 15 ... achievements, nine tiers.
         full = ["Name", "Desc", "extra", "5", "line2"] + [str(n) for n in range(10)]
-        short = ["Short", "Desc", "5", "line2"] + [str(n) for n in range(10)]
+        short = ["Short", "Desc", "5", "2|0|Filler_lol", "5", "10", "15", "20", "25",
+                 "30", "40", "50", "60", "70"]
         version = build(TaskDescriptions=[[full, short]])
         entry = TaskDescriptionRepo.load(version).require("Short")
         assert entry.tier_words == ""
-        assert entry.first_tier_points == 5
-        assert str(entry.second_line) == "line2"
-        assert len(entry.thresholds) == 10
+        assert entry.first_tier_points == 2
+        assert entry.second_line.raw == "2|0|Filler_lol"
+        assert entry.thresholds == [10, 15, 20, 25, 30, 40, 50, 60, 70]
         assert any("14 wide" in problem for problem in version.warnings)
 
 

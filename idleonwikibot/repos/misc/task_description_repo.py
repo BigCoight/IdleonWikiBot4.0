@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from idleonwikibot.models.misc.task_description import TaskDescription
@@ -10,8 +11,13 @@ from idleonwikibot.repos.base import Repository
 #: The five columns before the run of thresholds.
 NAME, DESCRIPTION, TIER_WORDS, FIRST_TIER_POINTS, SECOND_LINE = range(5)
 
-#: What every row but one is. The exception is reported, not reshaped.
+#: What every row but one is. The exception is reported, and read as the game
+#: reads it.
 FULL_WIDTH = 15
+
+#: The leading number of a text, as the game's number conversion takes it
+#: (``2|0|Filler_lol`` is 2).
+LEADING_NUMBER = re.compile(r"^-?\d+(?:\.\d+)?")
 
 
 class TaskDescriptionRepo(Repository[TaskDescription]):
@@ -50,22 +56,26 @@ class TaskDescriptionRepo(Repository[TaskDescription]):
                 thresholds=list(row[SECOND_LINE + 1 :]),
             )
         if len(row) == FULL_WIDTH - 1:
-            # `Achievement_Hunter` has no third column. Reading the row as if it
-            # did would put its first-tier points in `tier_words` and its second line in a
-            # number field -- plausible-looking values in the wrong places.
+            # `Achievement_Hunter` has no third column, and the task board reads
+            # it by the same positions as every other row: its points from
+            # column 3 (`2|0|Filler_lol`, which the game's number conversion
+            # takes as 2) and tier k's threshold from column 5+k. So its
+            # thresholds start at column 5, and the tier whose threshold would
+            # be column 14 does not exist.
             self.version.problem(
                 f"TaskDescriptions[{group}] row {position} ({row[NAME]!r}) is "
                 f"{len(row)} wide where every other row is {FULL_WIDTH}; it has "
-                f"no third column, so that field is left empty"
+                f"no third column, and is read by the positions the game reads"
             )
+            leading = LEADING_NUMBER.match(str(row[FIRST_TIER_POINTS]))
             return TaskDescription(
                 group=group,
                 name=row[NAME],
                 description=row[DESCRIPTION],
                 tier_words="",
-                first_tier_points=row[TIER_WORDS],
+                first_tier_points=float(leading.group(0)) if leading else 0,
                 second_line=row[FIRST_TIER_POINTS],
-                thresholds=list(row[SECOND_LINE:]),
+                thresholds=list(row[SECOND_LINE + 1 :]),
             )
         self.version.problem(
             f"TaskDescriptions[{group}] row {position} is {len(row)} wide; "

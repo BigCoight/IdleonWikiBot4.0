@@ -124,6 +124,10 @@
   "title": "Data:Talents"
  },
  {
+  "file": "Data_Tasks_Notes.wiki",
+  "title": "Data:Tasks Notes"
+ },
+ {
   "file": "Data_Tome.wiki",
   "title": "Data:Tome"
  },
@@ -274,6 +278,10 @@
  {
   "file": "Module_TalentTab.lua",
   "title": "Module:TalentTab"
+ },
+ {
+  "file": "Module_Tasks.lua",
+  "title": "Module:Tasks"
  },
  {
   "file": "Module_Tome.lua",
@@ -694,6 +702,10 @@
  {
   "file": "Template_TalentTable_row.wiki",
   "title": "Template:TalentTable/row"
+ },
+ {
+  "file": "Template_TasksNote.wiki",
+  "title": "Template:TasksNote"
  },
  {
   "file": "Template_TomeNote.wiki",

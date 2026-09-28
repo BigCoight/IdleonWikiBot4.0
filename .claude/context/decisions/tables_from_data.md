@@ -198,9 +198,12 @@ proxy data with `ipairs` or `pairs` only.
 
 ## Tasks and merit shops (batch 3)
 
-**308. Every Tasks note is carried word for word.** 145 of the 599
-`Tasks/row` calls have a Notes cell: 76 restate the tier's figure ("Kill 2,000
-Monsters"), 69 add to it. All 145 go on `Data:Tasks Notes`.
+**308. Every Tasks note is carried word for word.** 92 of the 599
+`Tasks/row` calls have a Notes cell (first counted as 145, by a split that took
+the `|` inside a link for a new argument). Some restate the tier's figure
+("Kill 2,000 Monsters"), others add to it. All 92 go on `Data:Tasks Notes`: 91
+as notes, and the one on a daily task the game no longer lists ("I'll Get to
+Fighting Later") inside a comment, word for word.
 
 **309. The task and merit shop fields are named from the game's use of them,
 on the maintainer's instruction.**
