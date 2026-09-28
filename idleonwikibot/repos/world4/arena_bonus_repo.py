@@ -22,13 +22,13 @@ class ArenaBonusRepo(Repository[ArenaBonus]):
     sections = ("LabMainBonusDESC",)
     category = "Worlds/4"
 
-    rando: RandoListRepo
-
     def build(self) -> None:
+        # Loaded only where the build has the list: an older build lacks it,
+        # and its bonuses simply have no rounds.
         rounds: list[int] = []
         if self.version.has_section("RANDOlist"):
             try:
-                rounds = [int(float(one)) for one in self.rando.elements(ROUNDS)]
+                rounds = [int(float(one)) for one in RandoListRepo.load(self.version).elements(ROUNDS)]
             except KeyError:
                 self.version.problem(f"RANDOlist has no entry named {ROUNDS!r}; the Arena bonuses have no rounds")
         for rank, description in enumerate(self.section()):
