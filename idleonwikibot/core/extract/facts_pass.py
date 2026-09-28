@@ -30,6 +30,8 @@ from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
+from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
+from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 
 #: Where the records go, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -54,6 +56,8 @@ FACTS: tuple[Fact, ...] = (
     ITEM_USES,
     CROSSOVER_REWARDS,
     DAILY_DIG,
+    SNEAKING_MASTERY_LOOT,
+    SNEAKING_MASTERY_SCALING,
 )
 
 

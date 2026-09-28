@@ -108,6 +108,8 @@ end
 ---                       (`id="Quick_Ref_Access"`), and a row with `raw` is written
 ---                       as it stands (a group's heading rows)
 ---   head                false leaves out the heading row (the rows' own `raw` heads)
+---   perRow              entries drawn side by side in one row (default 1); the
+---                       columns are one entry's
 ---   notes, name         the notes reader and the table's name in it
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`.
@@ -119,25 +121,39 @@ function p.draw(frame, spec)
         if column.head then heads[#heads + 1] = column.head end
     end
     if spec.head ~= false then out[#out + 1] = '!' .. table.concat(heads, '!!') end
-    for _, row in ipairs(spec.rows) do
+    local perRow = spec.perRow or 1
+    local waiting, count = {}, 0
+    local function flush()
+        if count == 0 then return end
+        for _ = count + 1, perRow do
+            for _ in ipairs(spec.columns) do waiting[#waiting + 1] = '' end
+        end
         out[#out + 1] = '|-'
+        -- A space after each bar: a cell opening with + or - would otherwise
+        -- read as a caption (|+) or a row break (|-).
+        out[#out + 1] = '| ' .. table.concat(waiting, '\n| ')
+        waiting, count = {}, 0
+    end
+    for _, row in ipairs(spec.rows) do
         if row.raw then
+            flush()
+            -- A raw row opening with its own |- line keeps that line's attributes.
+            if row.raw:sub(1, 2) ~= '|-' then out[#out + 1] = '|-' end
             out[#out + 1] = row.raw
         else
             local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
             local attrs = row.attrs or {}
-            local cells = {}
             for _, column in ipairs(spec.columns) do
                 local cell = row.cells[column.id] or ''
                 if note and note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
-                cells[#cells + 1] = (attr and (attr .. ' |') or '') .. cell
+                waiting[#waiting + 1] = (attr and (attr .. ' |') or '') .. cell
             end
-            -- A space after each bar: a cell opening with + or - would otherwise
-            -- read as a caption (|+) or a row break (|-).
-            out[#out + 1] = '| ' .. table.concat(cells, '\n| ')
+            count = count + 1
+            if count == perRow then flush() end
         end
     end
+    flush()
     out[#out + 1] = '|}'
     if spec.notes then
         for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end

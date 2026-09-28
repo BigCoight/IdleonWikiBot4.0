@@ -67,6 +67,9 @@ class Table:
     #: figure each row has uniquely), where the wiki lists rows in another order
     #: and no column names them.
     match_on: str | None = None
+    #: Entries a row holds side by side (the pristine charms, two to a row);
+    #: each is compared as a row of its own.
+    per_row: int = 1
 
 
 @dataclass
@@ -144,7 +147,9 @@ def plain(text: str) -> str:
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     t = t.lower().replace(",", "").replace("×", "x")
     t = re.sub(r"(\d+(?:\.\d+)?)\s*([kmbt])\b", lambda m: f"{float(m.group(1)) * SCALE[m.group(2)]:.0f}", t)
-    t = re.sub(r"(\d+\.\d*?)0+(?!\d)", r"\1", t)
+    # Every figure at six significant digits: 1.2e+23 and 120000000000000000000000
+    # are one number, and 1.80 is 1.8.
+    t = re.sub(r"\d+(?:\.\d+)?(?:e[+-]?\d+)?", lambda m: f"{float(m.group(0)):.6g}", t)
     return re.sub(r"[\s.!'’]+", "", t)
 
 
@@ -162,6 +167,20 @@ def files(text: str) -> list[str]:
 def unnumbered(text: str) -> str:
     """A cell without the number templates a module draws itself."""
     return re.sub(r"\{\{\s*(?:Numdisplay|Chancedisplay)\s*\|[^{}]*\}\}", "", text, flags=re.I)
+
+
+def split_rows(rows: list[list[str]], table: Table) -> list[list[str]]:
+    """Rows holding `table.per_row` entries side by side, one entry a row; an empty entry is left out."""
+    if table.per_row == 1:
+        return rows
+    width = len(table.columns)
+    out = []
+    for cells in rows:
+        for at in range(0, len(cells), width):
+            entry = cells[at:at + width]
+            if any(one.strip() for one in entry):
+                out.append(entry)
+    return out
 
 
 def pair(key: str, drafted: dict[str, list[str]]) -> str | None:
@@ -189,7 +208,7 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
         if STORES.search(live_table):
             result.refused.append(f"{table.name}: the table holds a store call")
             continue
-        drafted_rows = rows_of(drafts[table.draft])
+        drafted_rows = split_rows(rows_of(drafts[table.draft]), table)
         game_keys = keys[table.name]
         if len(drafted_rows) != len(game_keys):
             result.refused.append(f"{table.name}: {len(drafted_rows)} drafted rows for {len(game_keys)} keys")
@@ -198,7 +217,7 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
         key_at = table.columns.index(table.key)
         seen = set()
         order = list(drafted)
-        for at, cells in enumerate(rows_of(live_table)):
+        for at, cells in enumerate(split_rows(rows_of(live_table), table)):
             if len(cells) != len(table.columns):
                 result.refused.append(f"{table.name}: a row has {len(cells)} cells, not {len(table.columns)}: {cells[:2]}")
                 continue
@@ -222,10 +241,10 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
             for column, live, new in zip(table.columns, cells, drafted_cells):
                 if column == "image":
                     # Pictures compare by file name; plain text sets files aside.
-                    if files(live) != files(new) and live.strip():
+                    if sorted(files(live)) != sorted(files(new)) and live.strip():
                         args.append(f"{column}={live.strip()}")
                     continue
-                if files(live) and files(live) != files(new):
+                if files(live) and sorted(files(live)) != sorted(files(new)):
                     # A cell showing a picture and a name: the wiki's picture stands.
                     args.append(f"{column}={live.strip()}")
                     continue

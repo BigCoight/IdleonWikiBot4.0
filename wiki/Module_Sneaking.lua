@@ -5,6 +5,8 @@
 -- module is safe to edit -- it is presentation. The wiki's own facts live on
 -- Data:Sneaking Notes (see Template:TableNote).
 --
+-- p.floors     every floor: boss, loot (with what a Sneak Mastery rank adds),
+--              stealth for 0% detection, door HP, coin and EXP gain
 -- p.untie      the floor each character's Ninja Twin starts on
 -- p.upgrades   the Ninja Knowledge upgrades: picture and name, bonus, cost
 -- p.emporium   the Jade Emporium, in the Emporium's order: name, text, price, notes
@@ -12,6 +14,8 @@
 -- p.helmets    helmets: name, drop chance per floor, floors
 -- p.weapons    nunchaku, kunai and gloves in their groups: name, base, drop, floor
 -- p.charms     charms: name, bonus, drop chance, floor
+-- p.gems       gemstones by the Sneak Mastery rank that adds them: drop chance, floor
+-- p.pristine   pristine charms, two to a row: name, bonus
 
 local data = mw.loadJsonData('Module:Sneaking/data.json')
 local T = require('Module:GameTable')
@@ -28,24 +32,109 @@ local function whole(value)
     return string.format('%.0f', value)
 end
 
--- An item's chance on each floor that drops it, and the floors.
-local function drops(list)
+local ROMAN = { 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X' }
+
+-- The Sneak Mastery ranks the floors table shows figures for. The wiki's span:
+-- the game sets no highest rank.
+local RANKS = 8
+
+-- Every floor's figure `key` at `rank`, as the game computes it: floor i becomes
+-- factor * value * list[base] ^ rank, in floor order and in place (so floors after
+-- the base one are raised to its rescaled value); then the first floor is set to
+-- `first`, where the rule has one.
+local function rescaled(key, rank)
+    local rule = data.scaling[key]
+    local out = {}
+    for at, one in ipairs(data.floors) do out[at] = one[key] end
+    if not rule then return out end
+    local base = rule.base + 1
+    for at = 1, #out do
+        out[at] = rule.factor * out[at] * out[base] ^ rank
+    end
+    if rule.first then out[1] = rule.first end
+    return out
+end
+
+-- A floor's figure: its base value, then its value at each rank where a rank
+-- changes it. `scale` turns the list's value into the figure shown.
+local function figure(key, at, scale)
+    local base = scale(data.floors[at][key])
+    local lines, changed = {}, false
+    for rank = 1, RANKS do
+        local value = scale(rescaled(key, rank)[at])
+        if value ~= base then changed = true end
+        lines[#lines + 1] = "'''" .. ROMAN[rank] .. ":''' " .. T.amount(value)
+    end
+    if not changed then return T.amount(base) end
+    return "'''Base:''' " .. T.amount(base) .. "<br>'''Mastery Rank:'''<br>" .. table.concat(lines, '<br>')
+end
+
+local function same(value) return value end
+-- The game's DetectionDEC is 1 - 1.1 S / (S + D): a stealth S of ten times the
+-- floor's D reaches 0%.
+local function stealth(value) return 10 * value end
+
+-- The Sneak Mastery rank that adds a drop, as the wiki marks it.
+local function mastery(rank)
+    return "{{Tooltip|Sneak Mastery|'''(MR " .. (ROMAN[rank] or whole(rank)) .. ")'''}}"
+end
+
+-- A drop that needs a character of one class on the account.
+local function needs(className)
+    return '<br>Needs a [[' .. className .. ']] on the account'
+end
+
+-- An item's chance on each floor that drops it, and the floors. `ranked` marks
+-- a drop a Sneak Mastery rank adds; a table grouped by rank leaves it out.
+local function drops(list, ranked)
     local count = 0
     for _ in ipairs(list) do count = count + 1 end
     if count == 0 then return '', '' end
+    local function place(one)
+        return (ranked and one.rank and (' ' .. mastery(one.rank)) or '') ..
+            (one.className and needs(one.className) or '')
+    end
     if count == 1 then
-        return T.chance(list[1].chance), 'Floor #' .. whole(list[1].floor)
+        return T.chance(list[1].chance), 'Floor #' .. whole(list[1].floor) .. place(list[1])
     end
     local chances, floors = {}, {}
     for _, one in ipairs(list) do
         chances[#chances + 1] = 'Floor #' .. whole(one.floor) .. ': ' .. T.chance(one.chance)
-        floors[#floors + 1] = '#' .. whole(one.floor)
+        floors[#floors + 1] = '#' .. whole(one.floor) .. place(one)
     end
     return table.concat(chances, '<br>'), 'Floors ' .. table.concat(floors, ', ')
 end
 
+local PREFIX = { charm = 'Charm ', gemstone = 'Gem ', pristineCharm = 'Charm ' }
+
 local function icon(name, prefix)
     return '{{Icons|' .. (prefix or '') .. name .. '|text=' .. name .. '}}'
+end
+
+function p.floors(frame)
+    local rows = { { raw = "|-class='headerRow-0'\n!#!!Boss!!Loot Table!!Stealth for 0% Detection!!Door HP!!Coin Gain!!Exp Gain" } }
+    for at, one in ipairs(data.floors) do
+        local loot = {}
+        for _, item in ipairs(one.loot) do
+            loot[#loot + 1] = '*' .. icon(item.name, PREFIX[item.kind])
+        end
+        for _, item in ipairs(one.mastery) do
+            loot[#loot + 1] = '*' .. icon(item.name, PREFIX[item.kind]) .. ' ' .. mastery(item.rank) ..
+                (item.className and (' (needs a [[' .. item.className .. ']])') or '')
+        end
+        local floor = whole(one.floor)
+        rows[#rows + 1] = { key = floor, cells = {
+            floor = floor,
+            -- The first floor is the Dojo Ghost's, and has no boss.
+            boss = one.floor == 1 and 'Safe Room' or ('[[File:Sneaking_Boss_' .. whole(one.floor - 1) .. '.png|link=]]'),
+            loot = '\n' .. table.concat(loot, '\n'),
+            stealth = figure('detection', at, stealth),
+            door = figure('doorHp', at, same), coins = figure('coins', at, same), exp = figure('exp', at, same),
+        } }
+    end
+    return T.draw(frame, { name = 'floors', notes = reader(), class = 'wikitable stickyHeader mw-collapsible mw-collapsed',
+        head = false, columns = { { id = 'floor' }, { id = 'boss' }, { id = 'loot' }, { id = 'stealth' },
+            { id = 'door' }, { id = 'coins' }, { id = 'exp' } }, rows = rows })
 end
 
 function p.untie(frame)
@@ -147,7 +236,7 @@ end
 function p.charms(frame)
     local rows = {}
     for _, one in ipairs(data.charms) do
-        local chance, source = drops(one.drops)
+        local chance, source = drops(one.drops, true)
         rows[#rows + 1] = { key = one.name, cells = {
             item = icon(one.name, 'Charm '), description = T.text(one.text), drop = chance, source = source,
         } }
@@ -155,6 +244,51 @@ function p.charms(frame)
     return T.draw(frame, { name = 'charms', notes = reader(), class = 'wikitable mw-collapsible',
         columns = { { id = 'item', head = 'Item' }, { id = 'description', head = 'Description' },
             { id = 'drop', head = 'Drop Rate' }, { id = 'source', head = 'Source' } }, rows = rows })
+end
+
+function p.gems(frame)
+    local rows, ranks = {}, {}
+    for _, one in ipairs(data.gems) do
+        local rank = one.drops[1] and one.drops[1].rank or 0
+        ranks[rank] = ranks[rank] or {}
+        table.insert(ranks[rank], one)
+    end
+    local order = {}
+    for rank in pairs(ranks) do order[#order + 1] = rank end
+    table.sort(order)
+    rows[1] = { raw = '!Item!!{{Tooltip|Max values before multipliers are applied|Description}}!!Drop Rate!!Source' }
+    for _, rank in ipairs(order) do
+        rows[#rows + 1] = { raw = "!colspan='100%'|Unlock [[#Sneak Mastery|Sneak Mastery]] from [[The Rift]] and reach Rank " ..
+            (ROMAN[rank] or whole(rank)) .. ' to unlock these gems' }
+        table.sort(ranks[rank], function(a, b) return a.drops[1].floor < b.drops[1].floor end)
+        for _, one in ipairs(ranks[rank]) do
+            local chance, source = drops(one.drops, false)
+            rows[#rows + 1] = { key = one.name, cells = {
+                item = icon(one.name, 'Gem '), description = '', drop = chance, source = source,
+            } }
+        end
+    end
+    return T.draw(frame, { name = 'gems', notes = reader(), class = 'wikitable mw-collapsible', head = false,
+        columns = { { id = 'item' }, { id = 'description' }, { id = 'drop' }, { id = 'source' } }, rows = rows })
+end
+
+-- A pristine charm's bonus as its collection screen writes it: } the value as a
+-- multiplier (1 + value / 100), { the value, # nothing.
+local function pristine(one)
+    return T.text(one.text, {
+        ['}'] = string.format('%.10g', 1 + one.value / 100),
+        ['{'] = string.format('%.10g', one.value),
+        ['#'] = '',
+    })
+end
+
+function p.pristine(frame)
+    local rows = { { raw = '!Pristine Charm!!Bonus!!Pristine Charm!!Bonus' } }
+    for _, one in ipairs(data.pristine) do
+        rows[#rows + 1] = { key = one.name, cells = { charm = icon(one.name, 'Charm '), bonus = pristine(one) } }
+    end
+    return T.draw(frame, { name = 'pristine', notes = reader(), class = 'wikitable mw-collapsible', head = false,
+        perRow = 2, columns = { { id = 'charm' }, { id = 'bonus' } }, rows = rows })
 end
 
 return p

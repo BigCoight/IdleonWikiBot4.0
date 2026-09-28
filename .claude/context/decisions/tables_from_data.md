@@ -319,3 +319,24 @@ differs is carried; a cell the game leaves empty keeps the editors' text.
 batch 4's drafts. Batch 4's notes pages are rebuilt on these rules; they gain
 the Legend Talents' † marks, Posty Note 14's level, two Research shape
 figures and Dancing Coral's coral pictures.
+
+**322. Sneak Mastery is read from the game's code** (319). Two facts in
+`_customBlock_changemonsterDEF`:
+- `sneaking_mastery_loot`: each item a rank splices into a floor's loot list
+  (`NinjaInfo[12 + floor]`), with its chance, and the class a character on the
+  account must have where the game tests one. Emerald and Firefrost need a
+  Wind Walker (`hasClassTypeN` 29, any character of that class); the wiki
+  listed them under Rank I with no condition.
+- `sneaking_mastery_scaling`: each per-floor list's factor and base floor, and
+  the first-floor literals. A rank rescales in place, so floor 12's door is
+  raised to floor 11's rescaled door (7.2e30 at rank I, where the wiki had
+  1.8e22), and floor 1's EXP scales (the game resets only its door and
+  detection).
+Repositories: `SneakingMasteryLootRepo`, `SneakingMasteryScalingRepo`. The
+floors table shows ranks I to VIII, the wiki's span; the game sets no highest
+rank. Gemstone bonus words are in no data and no code string, so the gems'
+Description stays the editors' column. Pristine charms are filled as their
+collection screen fills them: `}` as 1 + value / 100, `{` as the value, `#`
+dropped. Build 1.22's `_customblocks` in main needs
+`extract --facts-only --version 1.22` after the merge; the worktree holds its
+own copy of the sections.

@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE))
 from idleonwikibot.core.wiki.source import Source  # noqa: E402
 from idleonwikibot.repos.version import Version  # noqa: E402
 
-SECTIONS = pathlib.Path(r"C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\generated\sections")
+SECTIONS = ROOT / "generated" / "sections"
 
 
 def main() -> None:

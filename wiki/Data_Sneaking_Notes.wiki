@@ -15,12 +15,15 @@ the game spells it), and each column to show your own text in. See
 # Save. Every table that draws that row shows it.
 
 The tables and their columns:
+* <code>floors</code>: row = the floor's number (1 to 12); columns <code>floor</code>, <code>boss</code>, <code>loot</code>, <code>stealth</code>, <code>door</code>, <code>coins</code>, <code>exp</code>
 * <code>untie</code>: row = the character's number (2 to 12); columns <code>character</code>, <code>floor</code>
 * <code>upgrades</code>: row = the upgrade's name; columns <code>upgrade</code>, <code>bonus</code>, <code>cost</code>
 * <code>emporium</code>: row = the Jade Emporium upgrade's name; columns <code>bonus</code>, <code>description</code>, <code>price</code>, <code>note</code>
 * <code>scientist</code> (on [[Farming]]): row = the Science upgrade's name; columns <code>image</code>, <code>name</code>, <code>bonus</code>
 * <code>helmets</code>: row = the helmet's name; columns <code>name</code>, <code>drop</code>, <code>source</code>
 * <code>weapons</code>: row = the weapon's or glove's name; columns <code>item</code>, <code>base</code>, <code>drop</code>, <code>source</code>
+* <code>gems</code>: row = the gemstone's name; columns <code>item</code>, <code>description</code>, <code>drop</code>, <code>source</code>
+* <code>pristine</code>: row = the pristine charm's name; columns <code>charm</code>, <code>bonus</code>
 * <code>charms</code>: row = the charm's name; columns <code>item</code>, <code>description</code>, <code>drop</code>, <code>source</code>
 
 A line that matches no row, or a call missing its closing
@@ -28,6 +31,14 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
+{{TableNote|gems|Aquamarine|description='''+(40%/10040% max)''' Stealth for all Ninjas}}
+{{TableNote|gems|Malachite|description='''+(15%/5015% max)''' Jade Gain}}
+{{TableNote|gems|Emerald|description='''+(1%/2,501% max)''' Cheaper Upgrades}}
+{{TableNote|gems|Garnet|description='''+(12%/2512% max)''' Damage to Doors}}
+{{TableNote|gems|Starite|description='''+(5%/205% max)''' Gold Charm Bonus}}
+{{TableNote|gems|Firefrost|description='''+(1/31 max)''' Higher Charm LVs}}
+{{TableNote|gems|Topaz|description='''+(10%/1010% max)''' Sneak EXP Gain}}
+{{TableNote|gems|Moissanite|description='''+(3%/303% max)''' Bonuses from Gemstones}}
 {{TableNote|upgrades|Looting Ambition|bonus=Successfully sneaking now has a small chance of finding items. '''+(0.01x/Lvl)''' Item Find Chance.}}
 {{TableNote|upgrades|Thick Skin|bonus=When detected, getting Knocked Out lasts for '''(2%/Lvl)''' less time.}}
 {{TableNote|upgrades|Way of Bargain|bonus=Decreases the cost of all Ninja Knowledge upgrades by '''(1%/Lvl)'''}}
@@ -107,9 +118,9 @@ A line that matches no row, or a call missing its closing
 {{TableNote|charms|Rosaries|description=Gives you '''(1.35x/35x Max.)''' Total Stealth}}
 {{TableNote|charms|Strange Comb|description=Gives all EXP earned to ninja with highest Sneak LV. Also, '''+(5%/100% Max.)''' Sneaking EXP}}
 {{TableNote|charms|Black Belt|description='''+(20%/800% Max.)''' Sneaking EXP and Jade coins. If there are no other ninjas on floor, this bonus is tripled.}}
-{{TableNote|charms|Gold Beads|description=If in Inventory, all ninjas get '''+(25%/1000% Max.)''' Total Stealth. Doesn't stack with other Gold Beads|drop={{Chancedisplay|0.15}}|source=Floor #3}}
-{{TableNote|charms|Gold Q Mark|description=If in Inventory, all ninjas perform actions '''+(3%/60% Max.)''' faster. Doesn't stack with other Gold Q Marks|drop={{Chancedisplay|0.14}}|source=Floor #4}}
-{{TableNote|charms|Gold Star|description=If in Inventory, charms found have a '''+(2/50 Max.)''' higher Max LV. Doesn't stack with other Gold Stars|drop={{Chancedisplay|0.14}}|source=Floor #5}}
-{{TableNote|charms|Gold Sai|description=If in Inventory, all ninjas get '''+(4%/50% Max.)''' Nunchaku Dmg Per 10 Sneak LV. Doesn't stack with other Gold Sais|drop={{Chancedisplay|0.13}}|source=Floor #7}}
-{{TableNote|charms|Gold Envelope|description=If in Inventory, all ninjas find '''+(5%/100% Max.)''' Jade Per 10 Sneak LV. Doesn't stack with other Gold Envelope|drop={{Chancedisplay|0.12}}|source=Floor #10}}
+{{TableNote|charms|Gold Beads|description=If in Inventory, all ninjas get '''+(25%/1000% Max.)''' Total Stealth. Doesn't stack with other Gold Beads}}
+{{TableNote|charms|Gold Q Mark|description=If in Inventory, all ninjas perform actions '''+(3%/60% Max.)''' faster. Doesn't stack with other Gold Q Marks}}
+{{TableNote|charms|Gold Star|description=If in Inventory, charms found have a '''+(2/50 Max.)''' higher Max LV. Doesn't stack with other Gold Stars}}
+{{TableNote|charms|Gold Sai|description=If in Inventory, all ninjas get '''+(4%/50% Max.)''' Nunchaku Dmg Per 10 Sneak LV. Doesn't stack with other Gold Sais}}
+{{TableNote|charms|Gold Envelope|description=If in Inventory, all ninjas find '''+(5%/100% Max.)''' Jade Per 10 Sneak LV. Doesn't stack with other Gold Envelope}}
 |}
