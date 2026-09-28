@@ -12,9 +12,14 @@ class MapInfo(Model):
     Three lists per row. The first is the portal requirements -- one kill count
     per portal leaving the map, so a map with two exits has two numbers -- and
     the first value of the second is how many monsters the map holds at once.
-    The rest of the second list and all of the third are screen coordinates,
-    which nothing on the wiki reads and which are left undeclared rather than
-    exported under invented names.
+    The rest of the second list is not declared.
+
+    The third list is where the map's label sits on the world map: `x`, `y`,
+    then a value the world map's draw list carries beside them, which has no
+    established meaning and is not declared. `9999` in `x`
+    and `y` is the game's mark for a map the world map does not show, and is
+    published as `None`, not as a coordinate. The wiki's own area positions are
+    these moved by hand, roughly (-60, -15); they are correlated, not equal.
 
     The section arrives as the real nested structure, so a single-portal row and
     a multi-portal one read the same way. A parser that flattens them differently
@@ -24,6 +29,10 @@ class MapInfo(Model):
     id: Count
     portal_requirements: list[Count]
     max_on_screen: Count
+    #: Where the world map places the map's label, or `None` for a map it does
+    #: not show.
+    world_map_label_x: Count | None = None
+    world_map_label_y: Count | None = None
 
     class Meta:
         match_on = "id"

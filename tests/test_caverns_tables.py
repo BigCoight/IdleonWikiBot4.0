@@ -1,0 +1,222 @@
+"""The Caverns' repositories: the `HolesInfo` lists the wiki's pages read.
+
+Each repository is checked on the real 1.22 sections for its row count and for
+one row the wiki's own table can be read against, and the rules that decide a
+row's shape are checked on small literal sections.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world5.hole.bell_method_repo import BellMethodRepo
+from idleonwikibot.repos.world5.hole.bolaia_study_repo import BolaiaStudyRepo
+from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
+from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
+from idleonwikibot.repos.world5.hole.cove_upgrade_repo import CoveUpgradeRepo
+from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
+from idleonwikibot.repos.world5.hole.gambit_bonus_repo import GambitBonusRepo
+from idleonwikibot.repos.world5.hole.harp_string_repo import HarpStringRepo
+from idleonwikibot.repos.world5.hole.hole_building_repo import HoleBuildingRepo
+from idleonwikibot.repos.world5.hole.jar_collectible_repo import JarCollectibleRepo
+from idleonwikibot.repos.world5.hole.jar_type_repo import JarTypeRepo
+from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
+from idleonwikibot.repos.world5.hole.measurement_repo import MeasurementRepo
+from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
+from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
+from idleonwikibot.repos.world5.hole.sediment_repo import SedimentRepo
+
+BuildVersion = Callable[..., Version]
+
+
+@pytest.fixture
+def build(tmp_path: Path) -> BuildVersion:
+    def make(**sections: object) -> Version:
+        directory = tmp_path / "1.00"
+        directory.mkdir(parents=True, exist_ok=True)
+        for name, payload in sections.items():
+            directory.joinpath(f"{name}.json").write_text(
+                json.dumps(payload), encoding="utf-8"
+            )
+        return Version("1.00", tmp_path)
+
+    return make
+
+
+@pytest.fixture(scope="module")
+def v122(extracted: Callable[..., Version]) -> Version:
+    return extracted("1.22")
+
+
+def raw(text: Any) -> str:
+    """The game's own spelling of a text field, underscores and all."""
+    assert isinstance(text, GameText)
+    return text.raw
+
+
+def holes(**at: list[Any]) -> list[list[Any]]:
+    """A `HolesInfo` of empty entries, with the given ones filled in."""
+    entries: list[list[Any]] = [[] for _ in range(77)]
+    for index, values in at.items():
+        entries[int(index.removeprefix("e"))] = values
+    return entries
+
+
+class TestOnTheGame:
+    def test_sediments(self, v122: Version) -> None:
+        sediments = SedimentRepo.load(v122).as_list
+        assert len(sediments) == 10
+        # The wiki: Goldust, "Clear 50 Rock Layer".
+        assert sediments[1].rocks_to_clear == 50
+
+    def test_amplifiers(self, v122: Version) -> None:
+        amplifiers = DenAmplifierRepo.load(v122).as_list
+        assert len(amplifiers) == 8
+        assert raw(amplifiers[0].name) == "BIGGER_BITE"
+
+    def test_monument_unlocks_are_eight_per_monument(self, v122: Version) -> None:
+        unlocks = MonumentUnlockRepo.load(v122)
+        justice = unlocks.require("1:0")
+        # The wiki's Justice table: "1 || Start with X coins".
+        assert (justice.monument_name, justice.hours_required) == ("Justice", 1)
+        assert raw(justice.description) == "Start_with_$_coins"
+
+    def test_a_monument_reward_keeps_the_games_line_break(self, v122: Version) -> None:
+        # The wiki's page draws `|` as a line break; the readable form drops it,
+        # so the page reads `.raw`.
+        reward = MonumentRewardRepo.load(v122).require("1:2")
+        assert raw(reward.description) == "}x_Artifact|Find_Chance"
+        assert reward.value == 500
+
+    def test_bravery_has_one_more_line_than_names(self, v122: Version) -> None:
+        enemies = BraveryEnemyRepo.load(v122).as_list
+        assert len(enemies) == 25
+        assert enemies[-1].name is None
+        lines = BraveryLineRepo.load(v122)
+        assert len(lines.as_list) == 30
+        assert raw(lines.require("fled:0").text).startswith("Maybe_when_I_was_younger")
+
+    def test_harp_strings(self, v122: Version) -> None:
+        strings = HarpStringRepo.load(v122).as_list
+        assert len(strings) == 7
+        assert raw(strings[0].strum_effect) == "Creates_{_of_the_note_you're_tuned_to!"
+        assert raw(strings[0].level_bonus) == "+}%_Harp_Note_Gain"
+        assert strings[0].level_bonus_per_level == 10
+
+    def test_measurements(self, v122: Version) -> None:
+        first = MeasurementRepo.load(v122).as_list[0]
+        # The wiki: "+% Villager EXP Gain || Tome Score || Mythril".
+        assert (raw(first.stat), first.cost_resource) == ("TOME_SCORE", 3)
+        assert (first.base_bonus, first.approaches_cap) == (45, True)
+
+    def test_bell_methods(self, v122: Version) -> None:
+        methods = BellMethodRepo.load(v122).as_list
+        # `HolesInfo[42]` holds twelve costs; `BellCosts` reads the first six.
+        assert len(methods) == 6
+        assert raw(methods[1].description) == "+{%_Bell_Clean/hr"
+
+    def test_justice_cases(self, v122: Version) -> None:
+        cases = JusticeCaseRepo.load(v122).as_list
+        assert len(cases) == 90
+        assert raw(cases[0].npc) == "Little_Timmy"
+        assert (cases[0].approve_effects, cases[0].approve_check) == ("c-1.h2", "coincheck")
+
+    def test_jars(self, v122: Version) -> None:
+        jars = JarTypeRepo.load(v122).as_list
+        assert len(jars) == 10
+        assert jars[1].bar_image == 3
+        collectibles = JarCollectibleRepo.load(v122).as_list
+        assert len(collectibles) == 40
+        assert (raw(collectibles[0].name), collectibles[0].bonus_per_level) == (
+            "ABNORMAL_RUPIE",
+            20,
+        )
+
+    def test_bolaia_keeps_the_unmade_caverns_in_order_only(self, v122: Version) -> None:
+        studies = BolaiaStudyRepo.load(v122)
+        assert len(studies.as_list) == 20
+        assert len(studies.by_key) == 18
+        assert studies.as_list[-1].description is None
+
+    def test_gambit_bonuses(self, v122: Version) -> None:
+        bonuses = GambitBonusRepo.load(v122).as_list
+        assert len(bonuses) == 19
+        assert bonuses[2].value == 20
+        assert bonuses[-1].note is None
+
+    def test_cove_upgrades(self, v122: Version) -> None:
+        upgrades = CoveUpgradeRepo.load(v122).as_list
+        assert len(upgrades) == 24
+        assert (raw(upgrades[0].name), upgrades[0].cost_base) == ("Opal_Find", 7.5)
+        assert upgrades[12].page == 1
+
+    def test_a_schematic_is_placed_where_the_order_names_its_row(
+        self, v122: Version
+    ) -> None:
+        # `Cavern_'Porting` is row 2 and `HolesInfo[40]` names row 2 at 4.
+        porting = HoleBuildingRepo.load(v122).require("Cavern 'Porting")
+        assert porting.position == 4
+        assert (porting.flat_cost_applies, porting.flat_cost) == (True, 60)
+
+
+class TestRules:
+    def test_a_foe_past_the_names_has_no_name(self, build: BuildVersion) -> None:
+        # The game computes that foe's name (`;]_BORED_GAMER_` and a number).
+        # Publishing the last name again would give two waves one foe.
+        version = build(HolesInfo=holes(e33=["A"], e34=["a", "b"]))
+        enemies = BraveryEnemyRepo.load(version).as_list
+        assert [raw(one.name) if one.name else None for one in enemies] == ["A", None]
+
+    def test_a_gambit_note_of_no_is_no_note(self, build: BuildVersion) -> None:
+        version = build(HolesInfo=holes(e71=["1|0|no|Text", "2|1|A_note|Text"]))
+        bonuses = GambitBonusRepo.load(version).as_list
+        assert bonuses[0].note is None
+        assert raw(bonuses[1].note) == "A_note"
+        assert bonuses[1].grows_with_points is True
+
+    def test_a_harp_string_without_its_label_is_refused(
+        self, build: BuildVersion
+    ) -> None:
+        # Split anywhere else, part of the strum's effect lands in the level bonus.
+        version = build(HolesInfo=holes(e45=["No_label_here"], e47=["1"]))
+        assert len(HarpStringRepo.load(version)) == 0
+        assert any("LV_bonus" in problem for problem in version.warnings)
+
+    def test_a_justice_case_of_the_wrong_width_is_refused(
+        self, build: BuildVersion
+    ) -> None:
+        # Fields are read by position: a missing one moves every later field.
+        version = build(HolesInfo=holes(e62=["0|text|c1|h1|c"], e63=["Timmy"]))
+        assert len(JusticeCaseRepo.load(version)) == 0
+        assert any("5 fields" in problem for problem in version.warnings)
+
+    def test_a_short_holes_info_is_refused(self, build: BuildVersion) -> None:
+        # Reading whatever sits at the index now would publish another table.
+        version = build(HolesInfo=[[] for _ in range(20)])
+        assert len(SedimentRepo.load(version)) == 0
+        assert any("layout may have changed" in problem for problem in version.warnings)
+
+    def test_monument_blocks_are_eight_and_ten(self, build: BuildVersion) -> None:
+        version = build(
+            HolesInfo=holes(
+                e30=["1", "80"],
+                e31=[f"u{n}" for n in range(10)],
+                e32=[f"r{n}" for n in range(11)],
+                e37=[str(n) for n in range(11)],
+                e41=["Bravery", "Justice"],
+            )
+        )
+        unlocks = MonumentUnlockRepo.load(version)
+        assert raw(unlocks.require("1:1").description) == "u9"
+        assert unlocks.require("1:1").hours_required == 80
+        assert unlocks.require("0:2").hours_required is None
+        rewards = MonumentRewardRepo.load(version)
+        assert raw(rewards.require("1:0").description) == "r10"
+        assert rewards.require("1:0").monument_name == "Justice"

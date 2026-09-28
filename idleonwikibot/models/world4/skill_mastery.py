@@ -1,0 +1,33 @@
+"""One line of a skill's Mastery in the Rift."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count, DisplayText
+
+
+class SkillMastery(Model):
+    """What a skill's Mastery grants at one total level.
+
+    Read off the Rift's own lists and drawing by the extract stage
+    (``core.extract.skill_mastery``): :attr:`bonus` is the text the Rift draws
+    for that skill and line, with the skill's word, its line-1 replacement and
+    its card line already applied as the drawing applies them.
+    """
+
+    #: The skill's position on the Rift's grid, from 0.
+    skill: Count
+    #: The word the game writes for the skill, or `None` where its list has
+    #: only its padding (the Spelunking skill, whose lines are its own).
+    skill_word: DisplayText | None
+    #: The line, from 0.
+    line: Count
+    #: The skill's total level at which the line is granted.
+    level_required: Count
+    bonus: DisplayText
+
+    class Meta:
+        match_on = "line"
+
+    def render(self) -> str:
+        return f"{self.skill_word} {self.level_required}: {self.bonus}"

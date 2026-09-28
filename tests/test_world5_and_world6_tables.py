@@ -1,0 +1,194 @@
+"""Worlds 4-6 repositories read from composite lists, checked against build 1.22.
+
+Each repository is checked for its row count on 1.22 and for one row the wiki
+also shows, read back through the model. The counts are the game's: a
+placeholder row the game ships is counted in the ordered view and left out of
+the keyed one, and the assertions say which view they count.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import pytest
+
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world4.infinite_territory_repo import InfiniteTerritoryRepo
+from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
+from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
+from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
+from idleonwikibot.repos.world5.palette_tip_repo import PaletteTipRepo
+from idleonwikibot.repos.world6.land_rank_upgrade_repo import LandRankUpgradeRepo
+from idleonwikibot.repos.world6.ninja_twin_repo import NinjaTwinRepo
+from idleonwikibot.repos.world6.sneaking_floor_repo import SneakingFloorRepo
+from idleonwikibot.repos.world6.sticker_repo import StickerRepo
+from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
+
+BUILD = "1.22"
+
+
+@pytest.fixture(scope="module")
+def v122(extracted: Callable[..., Version]) -> Version:
+    return extracted(BUILD, strict=True)
+
+
+class TestGamingMutations:
+    def test_nine_mutations(self, v122: Version) -> None:
+        # The wiki's tenth row, Sprout, is the screen's prompt with nothing
+        # selected; the game draws it from code, not from this list.
+        assert len(GamingMutationRepo.load(v122)) == 9
+
+    def test_fungi_is_the_first(self, v122: Version) -> None:
+        fungi = GamingMutationRepo.load(v122).require("0")
+        assert str(fungi.description).startswith(
+            "Gives 3x more ₣ when picked, but gives no gaming exp."
+        )
+        # `RandoListo2[3]` holds x and y in turn, so mutation 0 takes the first
+        # pair.
+        assert (fungi.mark_x, fungi.mark_y) == (85, 143)
+
+
+class TestGamingImports:
+    def test_nine_imports_and_the_games_unfinished_tenth(self, v122: Version) -> None:
+        imports = GamingImportRepo.load(v122)
+        assert len(imports.by_key) == 9
+        assert len(imports.as_list) == 10
+
+    def test_the_little_sprinkler(self, v122: Version) -> None:
+        # Texts from four RandoListo2 entries and the price from GamingBoxes,
+        # all at position 0. The wiki prints the price as 2e5.
+        sprinkler = GamingImportRepo.load(v122).require("Little Sprinkler")
+        assert sprinkler.index == 0
+        assert str(sprinkler.bonus) == "Recharges +{% faster"
+        assert str(sprinkler.effect).startswith("Instantly grows sprouts")
+        assert sprinkler.cost_mantissa == 2
+        assert sprinkler.cost_exponent == 5
+
+
+class TestPaletteTips:
+    def test_eight_messages(self, v122: Version) -> None:
+        assert len(PaletteTipRepo.load(v122)) == 8
+
+    def test_the_first_message(self, v122: Version) -> None:
+        first = PaletteTipRepo.load(v122).require("0")
+        assert str(first.text).startswith("YOU HAVE NO COLOURS ON YOUR PALETTE!!!")
+
+
+class TestLandRankUpgrades:
+    def test_twenty_upgrades(self, v122: Version) -> None:
+        assert len(LandRankUpgradeRepo.load(v122)) == 20
+
+    def test_evolution_boost(self, v122: Version) -> None:
+        boost = LandRankUpgradeRepo.load(v122).require("Evolution Boost")
+        assert boost.rank_required == 1
+        assert boost.value == 250
+        assert str(boost.description) == (
+            "Increases next crop chance by +{% per rank of the land plot"
+        )
+
+
+class TestStickers:
+    def test_seven_stickers_and_the_games_joke_rows(self, v122: Version) -> None:
+        stickers = StickerRepo.load(v122)
+        assert len(stickers.by_key) == 7
+        assert len(stickers.as_list) == 12
+
+    def test_mega_mongo_is_the_basic_seeds(self, v122: Version) -> None:
+        mongo = StickerRepo.load(v122).require("Mega Mongo Sticker")
+        assert str(mongo.seed) == "BASIC"
+        assert mongo.value_per_sticker == 10
+        assert str(mongo.description).startswith("Multiplies Class EXP gain")
+
+    def test_a_sticker_past_the_last_seed_has_none(self, v122: Version) -> None:
+        # Seven seeds and twelve stickers: a joke row names no seed rather than
+        # wrapping round to one.
+        assert StickerRepo.load(v122).as_list[7].seed is None
+
+
+class TestSneakingFloors:
+    def test_twelve_floors(self, v122: Version) -> None:
+        assert len(SneakingFloorRepo.load(v122)) == 12
+
+    def test_the_second_floor(self, v122: Version) -> None:
+        # The wiki's floor 2: stealth 150 for 0% detection is ten times the
+        # shipped 15, door 150, coins 100, experience 40.
+        floor = SneakingFloorRepo.load(v122).require("1")
+        assert floor.detection == 15
+        assert floor.door_hp == 150
+        assert floor.coins == 100
+        assert floor.exp == 40
+
+    def test_the_first_floors_loot(self, v122: Version) -> None:
+        loot = SneakingFloorRepo.load(v122).require("0").loot
+        assert [str(entry.item_name) for entry in loot] == ["Funky Hat", "Straw Hat"]
+        assert [entry.chance for entry in loot] == [0.001, 0.10]
+
+
+class TestNinjaTwins:
+    def test_twelve_slots(self, v122: Version) -> None:
+        assert len(NinjaTwinRepo.load(v122)) == 12
+
+    def test_the_second_character_starts_on_the_third_floor(self, v122: Version) -> None:
+        # The wiki numbers both from 1: character 2, floor 3.
+        twin = NinjaTwinRepo.load(v122).require("1")
+        assert twin.start_floor == 2
+        assert twin.untie_required == 10
+
+    def test_the_first_slot_starts_untied(self, v122: Version) -> None:
+        assert NinjaTwinRepo.load(v122).require("0").untie_required == 0
+
+
+class TestSummoningBattles:
+    def test_every_named_opponent(self, v122: Version) -> None:
+        # 108 stone battles, 5 rift opponents, 6 Gambit challenges and 9
+        # bosses. The five `_` positions are not opponents.
+        assert len(SummoningBattleRepo.load(v122)) == 128
+
+    def test_walter(self, v122: Version) -> None:
+        walter = SummoningBattleRepo.load(v122).require("Walter and his Lil Shrooms")
+        assert walter.index == 12
+        assert walter.enemy_id == "mushR"
+        assert walter.win_bonus == 7
+        assert walter.win_bonus_value == 10
+        assert walter.difficulty == 5
+
+    def test_the_gambit_challenges_are_rows(self, v122: Version) -> None:
+        battles = SummoningBattleRepo.load(v122)
+        gambits = [battle for battle in battles.as_list if 100 <= battle.index <= 105]
+        assert [str(battle.name) for battle in gambits][0] == "King's Gambit"
+        assert len(gambits) == 6
+
+    def test_an_opponent_shipped_without_a_difficulty_has_none(
+        self, v122: Version
+    ) -> None:
+        # The game writes `_` there; reading it as 0 would put Bob first in his
+        # colour's order.
+        bob = SummoningBattleRepo.load(v122).require("Bob and his Boops of Death")
+        assert bob.difficulty is None
+
+
+class TestBogLogGuesses:
+    def test_thirteen_distinct_rounds(self, v122: Version) -> None:
+        # The hours stop changing at round 12, the death cards at round 9.
+        assert len(BogLogGuessRepo.load(v122)) == 13
+
+    def test_the_first_guess(self, v122: Version) -> None:
+        first = BogLogGuessRepo.load(v122).as_list[0]
+        assert (first.guess, first.death_cards, first.hours_won) == (1, 1, 1)
+
+    def test_the_last_guess(self, v122: Version) -> None:
+        last = BogLogGuessRepo.load(v122).as_list[-1]
+        assert (last.guess, last.death_cards, last.hours_won) == (13, 9, 120)
+
+
+class TestInfiniteTerritory:
+    def test_fifty_waves(self, v122: Version) -> None:
+        assert len(InfiniteTerritoryRepo.load(v122)) == 50
+
+    def test_the_second_wave_has_two_enemies(self, v122: Version) -> None:
+        # Its third slot is `Mob3` with a numeric health. The arena draws no
+        # enemy whose id begins `Mob`; reading it would add a phantom third
+        # enemy to the wave.
+        wave = InfiniteTerritoryRepo.load(v122).require("1")
+        assert [str(enemy.id) for enemy in wave.enemies] == ["mushG", "beanG"]
+        assert wave.x1 == 0

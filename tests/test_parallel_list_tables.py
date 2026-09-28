@@ -265,11 +265,31 @@ def test_a_cosmo_upgrade_does_not_carry_its_constant_column(
     # would put a column that identifies nothing into the export, where it reads
     # as data.
     upgrades = CosmoUpgradeRepo.load(
-        build(CosmoUpgrades=[[["25", "0", "Monumental_Vibes", "All_of_your"]]])
+        build(
+            CosmoUpgrades=[[["25", "0", "Monumental_Vibes", "All_of_your"]]],
+            HolesInfo=[[]] * 56,
+        )
     )
 
     assert "x1" not in upgrades.require("0:0").model_dump()
     assert upgrades.require("0:0").bonus_per_level == 25
+
+
+def test_a_cosmo_upgrade_carries_its_groups_enhance_cap(build: BuildVersion) -> None:
+    # `EnhanceMaxLV` reads `HolesInfo[56 + group][index]`: the second group's
+    # caps are entry 57, not entry 56 at the group's offset.
+    upgrades = CosmoUpgradeRepo.load(
+        build(
+            CosmoUpgrades=[
+                [["25", "0", "A", "a"]],
+                [["25", "0", "B", "b"], ["25", "0", "C", "c"]],
+            ],
+            HolesInfo=[[]] * 56 + [["3"], ["4", "2"]],
+        )
+    )
+
+    assert upgrades.require("0:0").enhance_max_level == 3
+    assert upgrades.require("1:1").enhance_max_level == 2
 
 
 def test_an_arcade_amount_that_is_a_phrase_survives(build: BuildVersion) -> None:

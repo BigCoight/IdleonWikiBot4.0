@@ -23,7 +23,8 @@ class VialRepo(Repository[Vial]):
 
     `AlchemyVialQTYreq` is read once rather than per vial: its fourteen numbers
     are the quantity needed at each level and they are the same for every vial,
-    so copying them onto 86 rows would be 86 copies of one fact.
+    so copying them onto 86 rows would be 86 copies of one fact. `VialLevelRepo`
+    holds them as rows.
     """
 
     sections = (

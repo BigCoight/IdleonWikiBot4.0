@@ -2,16 +2,16 @@
 
 | | |
 | --- | --- |
-| **Task** | 6 — Read the code-literal tables the wiki needs |
+| **Task** | 6 — Review Task 5's repositories, build the Caverns repositories, and read the code-literal tables the wiki needs |
 | **Brief** | [`.claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md`](../tasks/06-read-the-code-literal-tables-the-wiki-needs.md) |
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Starts after Task 5 merges**; its mapping is on Task 5's branch. Take a worktree. |
+| **Status** | **Ready now.** Worktree `../wt-06` exists on branch `task-06-code-literals`, which already carries Task 5's merge (`00bf19b`). |
 
-**Why this model.** Reading values out of code is new to this project, and the costly mistake is a plausible value from the wrong place: `_GenINFO` is a scratch list reused across actors, so an index that looks right can belong to another writer. The pass's shape is also a design question that has to be put to the maintainer well.
+**Why this model.** It first reviews 41 repositories nobody has read, where the failure is a column named by its position. Then reading values out of code is new to this project, and the costly mistake is a plausible value from the wrong place: `_GenINFO` is a scratch list reused across actors, so an index that looks right can belong to another writer. The pass's shape is also a design question that has to be put to the maintainer well.
 
-**Why this effort.** `high`: the judgement recurs per family — which function writes the values, and what proves it — rather than sitting in the first turn. **Size L**: a new extraction pass and five families, the largest 655 rows across 44 tables.
+**Why this effort.** `high`: the judgement recurs through the whole task — whether each of Task 5's columns is proved, and which function writes each code-literal family — rather than sitting in the first turn. **Size L, at the top of it**: a review of 41 repositories, 14 new Caverns repositories and the fields the wiki reads raw, then a new extraction pass and six families, the largest 655 rows across 44 tables. If the review turns up more than fixes, the maintainer may split the literal pass into its own task.
 
 Everything above is dispatch metadata and is not part of the prompt. Set the
 effort, then paste the block below verbatim — the Standardised Sub-Agent Prompt
@@ -20,11 +20,13 @@ Template from `MASTER_STATE.md` with its fields filled and no step removed.
 ---
 
 ```
-You are a worker agent on IdleonWikiBot 4.0 at
-C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+You are a worker agent on IdleonWikiBot 4.0. Your working tree is
+C:\Users\AJZul\Desktop\IdleonWork\wt-06 -- cd there before reading anything.
+The main checkout, C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0, holds the
+archive and generated data you verify against; its copy of this brief is older.
 
-TASK: 6 — Read the code-literal tables the wiki needs
-BRIEF: .claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md
+TASK: 6 — Review Task 5's repositories, build the Caverns repositories, and read the code-literal tables the wiki needs
+BRIEF: C:\Users\AJZul\Desktop\IdleonWork\wt-06\.claude\tasks\06-read-the-code-literal-tables-the-wiki-needs.md
 
 1. READ your brief and the files it names. That list is complete.
    - Measure before believing anything, including the brief's own numbers.
@@ -42,15 +44,10 @@ BRIEF: .claude/tasks/06-read-the-code-literal-tables-the-wiki-needs.md
    the reasoning. Another worker live? Report decisions, do not number them.
    What the data cannot settle -> `reports/questions-for-the-developer.md`.
 
-4. TAKE A WORKTREE if your brief allows one:
-         git worktree add -b task-06-code-literals ../wt-06 HEAD
-         cd ../wt-06
+4. YOUR WORKTREE EXISTS: C:\Users\AJZul\Desktop\IdleonWork\wt-06, on branch
+   task-06-code-literals, which already holds Task 5's merge. cd there first.
    **Never link anything into or out of it. Never remove it. Never `--force`.**
    Write only inside it.
-
-   Otherwise wait for the shared tree, then branch:
-         while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
-         git switch -c task-06-code-literals 2>/dev/null || git switch task-06-code-literals
 
 5. EXECUTE to `.claude/standards/coding_style.md`.
    - A behaviour-preserving move stays behaviour-preserving. A test that must

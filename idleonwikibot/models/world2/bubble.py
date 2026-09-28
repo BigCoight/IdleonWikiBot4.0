@@ -53,6 +53,12 @@ class Bubble(Model):
     #: a table of its own, in step with the vial rows of this one.
     chance: Numeric | None = None
 
+    #: What each purchase multiplies the price by, on the Liquid Shop rows only:
+    #: the game's ``CauldronCosts`` rule charges the base quantity times this
+    #: raised to the purchases made so far. Column 4 of those rows. `None` on
+    #: the cauldrons and vials, whose column 4 that rule does not read.
+    cost_growth: Numeric | None = None
+
     class Meta:
         match_on = "name"
         #: Which cauldron brews it. A page listing every bubble under one

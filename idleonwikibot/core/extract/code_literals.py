@@ -1,0 +1,455 @@
+"""The shapes in which the game writes a table as literals in its code.
+
+Some of the game's tables are in no data section: a threshold chain inside a
+dispatch branch, a list an actor builds by ``push`` when it starts, a string
+passed straight to the dialogue box. Each family that needs one is a
+:class:`~core.extract.facts.Fact` of its own; this module holds the readers
+they share, so a shape is read one way wherever it appears.
+
+**Everything here reads the syntax tree.** A branch is found by
+:func:`core.logic.dispatch.scan`, the walker the logic corpus uses, and an
+anchor by a tree-sitter query, which runs over the whole bundle in about two
+seconds where a walk in Python takes twice that. Nothing matches text.
+
+**A reader refuses what it does not recognise.** Every one raises
+:class:`~core.extract.facts.FactNotFound` when the code is not in the shape it
+reads, naming what it found instead: a chain with a step it cannot read would
+publish a table short of that step, and nothing downstream could tell.
+
+**An actor's scratch list names nothing by its index.** ``_GenINFO`` is a list
+every actor builds for itself, 30,601 times in 1.22, and ``_GenINFO[95]`` is a
+monster type in one actor and a skill-mastery template in another. A list is
+read here only inside the prototype of the one behaviour class that both
+writes it and reads it -- see :func:`behaviour_prototype`.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from tree_sitter import Node, Query, QueryCursor
+
+from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
+from idleonwikibot.core.extract.evaluate import Evaluator, parse_number, unescape
+from idleonwikibot.core.extract.facts import FactNotFound
+from idleonwikibot.core.extract.locate import JAVASCRIPT, Definition
+from idleonwikibot.core.logic.dispatch import scan
+
+#: A literal the game writes: a string, or a number.
+Literal = str | int | float
+
+
+def text_of(node: Node, source: bytes) -> str:
+    """The source text a node spans."""
+    return source[node.start_byte : node.end_byte].decode("utf-8", "replace")
+
+
+def unwrapped(node: Node) -> Node:
+    """The node inside any parentheses around it."""
+    while node.type == "parenthesized_expression" and node.named_children:
+        node = node.named_children[-1]
+    return node
+
+
+def literal(node: Node, source: bytes) -> Literal:
+    """A string or number literal's value.
+
+    Raises:
+        FactNotFound: If the node is anything else. A computed value is not a
+            literal, and reading it as one would publish its source text.
+    """
+    node = unwrapped(node)
+    if node.type == "string":
+        return unescape(text_of(node, source)[1:-1])
+    if node.type == "number":
+        return parse_number(text_of(node, source))
+    if node.type == "unary_expression" and text_of(node, source).startswith("-"):
+        value = literal(node.named_children[-1], source)
+        if isinstance(value, str):
+            raise FactNotFound(f"`{text_of(node, source)}` is not a literal")
+        return -value
+    raise FactNotFound(f"`{text_of(node, source)[:80]}` is not a literal")
+
+
+def query(root: Node, pattern: str) -> dict[str, list[Node]]:
+    """Every capture of a tree-sitter query under ``root``, by capture name."""
+    found: dict[str, list[Node]] = QueryCursor(Query(JAVASCRIPT, pattern)).captures(root)
+    return found
+
+
+def matches(root: Node, pattern: str) -> list[dict[str, Node]]:
+    """Every match of a tree-sitter query under ``root``, one capture each.
+
+    Per match rather than per capture name: the capture lists of a pattern
+    whose matches nest are each in document order, and zipping them pairs one
+    match's first capture with another's second.
+    """
+    found = QueryCursor(Query(JAVASCRIPT, pattern)).matches(root)
+    return [
+        {name: nodes[0] for name, nodes in captures.items() if nodes}
+        for _pattern, captures in found
+        if captures
+    ]
+
+
+def strings_equal_to(root: Node, value: str) -> list[Node]:
+    """Every string literal under ``root`` whose text is exactly ``value``."""
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    captures = query(root, f'((string (string_fragment) @s) (#eq? @s "{escaped}"))')
+    return [one.parent for one in captures.get("s", []) if one.parent is not None]
+
+
+# ----------------------------------------------------------------------
+# A dispatch branch
+
+
+def branch_value(body: Node, source: bytes, key: str) -> Node:
+    """The expression a dispatch function returns for ``key``.
+
+    ``body`` is the function's body, as :func:`core.extract.facts.block_body`
+    finds it. The branch is located by :func:`core.logic.dispatch.scan`, so a
+    branch the logic corpus refuses -- one whose key alone does not decide it
+    runs -- is refused here too.
+
+    Raises:
+        FactNotFound: If no branch has that key, or it returns nothing.
+    """
+    function = body.parent
+    parameters = function.child_by_field_name("parameters") if function else None
+    if parameters is None:
+        raise FactNotFound("the block's body is not a function's")
+    definition = Definition(
+        name="",
+        owner="",
+        body=body,
+        parameters=tuple(text_of(one, source) for one in parameters.named_children),
+        offset=body.start_byte,
+    )
+    for branch in scan(definition, source).taken:
+        if branch.key != key:
+            continue
+        node = branch.body
+        while node.type == "statement_block" and len(node.named_children) == 1:
+            node = node.named_children[0]
+        if node.type == "return_statement" and node.named_children:
+            return node.named_children[0]
+        if branch.returns_expression:
+            return node
+        raise FactNotFound(f"branch {key!r} does not return a value")
+    raise FactNotFound(f"no branch {key!r}")
+
+
+# ----------------------------------------------------------------------
+# A threshold chain
+
+
+def threshold_chain(node: Node, source: bytes) -> dict[str, Any]:
+    """``5>P?"A":15>P?"B":"C"`` as the value below each threshold, in order.
+
+    Every step compares the same expression ``P`` against a number; the last
+    value has no threshold. Returns ``{"reads": P, "steps": [{"below": 5,
+    "value": "A"}, ..., {"below": None, "value": "C"}]}``.
+
+    Raises:
+        FactNotFound: If a step compares anything but ``number > P`` (or
+            ``P < number``), compares a different ``P``, or yields anything but
+            a literal.
+    """
+    steps: list[dict[str, Any]] = []
+    reads: str | None = None
+    node = unwrapped(node)
+    while node.type == "ternary_expression":
+        condition = unwrapped(_field(node, "condition"))
+        threshold, subject = _compared(condition, source)
+        if reads is None:
+            reads = subject
+        elif subject != reads:
+            raise FactNotFound(f"a step compares `{subject}`, not `{reads}`")
+        steps.append({"below": threshold, "value": literal(_field(node, "consequence"), source)})
+        node = unwrapped(_field(node, "alternative"))
+    steps.append({"below": None, "value": literal(node, source)})
+    if reads is None:
+        raise FactNotFound(f"`{text_of(node, source)[:80]}` is not a chain")
+    return {"reads": reads, "steps": steps}
+
+
+def _compared(condition: Node, source: bytes) -> tuple[float, str]:
+    """The number and the expression of ``number > expression``."""
+    if condition.type != "binary_expression":
+        raise FactNotFound(f"`{text_of(condition, source)[:80]}` is not a comparison")
+    left, right = _field(condition, "left"), _field(condition, "right")
+    operator = text_of(_field(condition, "operator"), source)
+    if operator == ">" and unwrapped(left).type == "number":
+        return float(parse_number(text_of(unwrapped(left), source))), text_of(right, source)
+    if operator == "<" and unwrapped(right).type == "number":
+        return float(parse_number(text_of(unwrapped(right), source))), text_of(left, source)
+    raise FactNotFound(f"`{text_of(condition, source)[:80]}` is not `number > value`")
+
+
+def _field(node: Node, name: str) -> Node:
+    child = node.child_by_field_name(name)
+    if child is None:
+        raise FactNotFound(f"a {node.type} with no {name}")
+    return child
+
+
+# ----------------------------------------------------------------------
+# A behaviour's own lists
+
+
+def behaviour_prototypes(root: Node, source: bytes) -> dict[str, Node]:
+    """Every behaviour class's methods, by the class's name.
+
+    The bundle declares a behaviour as ``z["scripts.ActorEvents_481"]=ma,
+    ma.__name__="scripts.ActorEvents_481", ma.prototype=E(ta.prototype, {...})``;
+    the object literal, the last argument of that call, holds the methods.
+
+    **A name is paired with the next prototype assigned to the same variable.**
+    The minifier reuses its short names, and most of the bundle is one
+    statement, so neither the variable nor the statement identifies a class on
+    its own; the declaration order does, because each class assigns its name
+    and then its prototype.
+    """
+    named = matches(
+        root,
+        "(assignment_expression left: (member_expression object: (identifier) @owner"
+        " property: (property_identifier) @p) right: (string (string_fragment) @name)"
+        ' (#eq? @p "__name__"))',
+    )
+    built = matches(
+        root,
+        "(assignment_expression left: (member_expression object: (identifier) @owner"
+        " property: (property_identifier) @p) right: (call_expression arguments:"
+        ' (arguments (object) @methods .)) (#eq? @p "prototype"))',
+    )
+    by_owner: dict[str, list[tuple[int, Node]]] = {}
+    for one in built:
+        owner, methods = one["owner"], one["methods"]
+        by_owner.setdefault(text_of(owner, source), []).append((owner.start_byte, methods))
+    prototypes: dict[str, Node] = {}
+    for one in named:
+        owner, name = one["owner"], one["name"]
+        later = [
+            (at, methods)
+            for at, methods in by_owner.get(text_of(owner, source), [])
+            if at > owner.start_byte
+        ]
+        if later:
+            prototypes[text_of(name, source)] = min(later, key=lambda pair: pair[0])[1]
+    return prototypes
+
+
+def behaviour_prototype(root: Node, source: bytes, name: str) -> Node:
+    """The object literal holding one behaviour class's methods.
+
+    Raises:
+        FactNotFound: If no class of that name is declared in that shape.
+    """
+    found = behaviour_prototypes(root, source).get(name)
+    if found is None:
+        raise FactNotFound(f"no prototype declared for {name}")
+    return found
+
+
+def enclosing_behaviour(prototypes: dict[str, Node], node: Node) -> str:
+    """The behaviour class whose prototype holds ``node``.
+
+    Raises:
+        FactNotFound: If ``node`` is in no behaviour's prototype.
+    """
+    for name, methods in prototypes.items():
+        if methods.start_byte <= node.start_byte and node.end_byte <= methods.end_byte:
+            return name
+    raise FactNotFound(f"offset {node.start_byte} is in no behaviour's prototype")
+
+
+def place_of(prototypes: dict[str, Node], node: Node, source: bytes) -> str:
+    """``<behaviour>.<method>`` holding ``node``.
+
+    A method is a pair of a behaviour's prototype, or a static block assigned in
+    the sequence that names the behaviour
+    (``w.__name__="scripts.ActorEvents_266",w._customBlock_OnPlayStart4=function``).
+    A function assigned anywhere else is named alone, ``_customBlock_X``, where
+    nothing encloses it; ``?`` where not even that does.
+    """
+    loose: str | None = None
+    current = node
+    while current.parent is not None:
+        parent = current.parent
+        if parent.type == "object":
+            for name, methods in prototypes.items():
+                key = current.child_by_field_name("key") if current.type == "pair" else None
+                if methods == parent and key is not None:
+                    return f"{name.removeprefix('scripts.')}.{text_of(key, source)}"
+        if parent.type == "assignment_expression":
+            left, right = parent.child_by_field_name("left"), parent.child_by_field_name("right")
+            field = left.child_by_field_name("property") if left is not None else None
+            owner = left.child_by_field_name("object") if left is not None else None
+            if right is not None and right.type == "function_expression" and field is not None:
+                block = text_of(field, source)
+                behaviour = _named_before(parent, text_of(owner, source), source) if owner else None
+                if behaviour is not None:
+                    return f"{behaviour}.{block}"
+                loose = loose or block
+        current = parent
+    return loose or "?"
+
+
+def _named_before(assignment: Node, variable: str, source: bytes) -> str | None:
+    """The behaviour ``<variable>.__name__`` is set to earlier in ``assignment``'s sequence."""
+    current = assignment
+    while current.parent is not None and current.parent.type == "sequence_expression":
+        current = current.parent
+    if current.type != "sequence_expression":
+        return None
+    named: str | None = None
+    for one in matches(
+        current,
+        "((assignment_expression left: (member_expression object: (identifier) @var property:"
+        " (property_identifier) @field) right: (string (string_fragment) @name)) @set"
+        ' (#eq? @field "__name__"))',
+    ):
+        if one["set"].start_byte > assignment.start_byte:
+            break
+        if text_of(one["var"], source) == variable:
+            named = text_of(one["name"], source).removeprefix("scripts.")
+    return named
+
+
+#: The account-wide list event prizes and drops raise.
+ACCOUNT = "OptionsListAccount"
+
+
+def account_slot(node: Node, source: bytes) -> int | None:
+    """``n`` where ``node`` is ``getGameAttribute("OptionsListAccount")[n]``."""
+    node = unwrapped(node)
+    if node.type != "subscript_expression":
+        return None
+    target, index = node.child_by_field_name("object"), node.child_by_field_name("index")
+    if target is None or index is None or unwrapped(index).type != "number":
+        return None
+    if not matches(target, f'((string (string_fragment) @s) (#eq? @s "{ACCOUNT}"))'):
+        return None
+    value = literal(index, source)
+    return value if isinstance(value, int) else None
+
+
+def raised_by(value: Node, slot: int, source: bytes) -> float | None:
+    """``k`` where ``value`` is the slot plus a literal ``k``, rounded or not."""
+    value = unwrapped(value)
+    if value.type == "call_expression":
+        arguments = value.child_by_field_name("arguments")
+        if arguments is not None and len(arguments.named_children) == 1:
+            value = unwrapped(arguments.named_children[0])
+    if value.type != "binary_expression":
+        return None
+    operator = value.child_by_field_name("operator")
+    left, right = value.child_by_field_name("left"), value.child_by_field_name("right")
+    if operator is None or left is None or right is None or text_of(operator, source) != "+":
+        return None
+    numbers = matches(left, "((number) @n)")
+    if not any(literal(one["n"], source) == slot for one in numbers) or unwrapped(right).type != "number":
+        return None
+    return float(literal(right, source))
+
+
+def pushed_lists(prototype: Node, source: bytes, indexes: tuple[int, ...]) -> dict[int, list[Literal]]:
+    """``this._GenINFO[n].push(literal)``, per ``n``, in the order pushed.
+
+    Raises:
+        FactNotFound: If an index has no pushes in this prototype, or a push of
+            it is not a literal: a list half read is a shorter list, which reads
+            as the game's.
+    """
+    pushes = matches(
+        prototype,
+        "((call_expression function: (member_expression"
+        " object: (subscript_expression object: (member_expression object: (this)"
+        " property: (property_identifier) @list) index: (number) @at)"
+        " property: (property_identifier) @method) arguments: (arguments) @args)"
+        ' (#eq? @list "_GenINFO") (#eq? @method "push"))',
+    )
+    found: dict[int, list[tuple[int, Literal]]] = {index: [] for index in indexes}
+    for push in pushes:
+        at, args = push["at"], push["args"]
+        index = int(parse_number(text_of(at, source)))
+        if index not in found:
+            continue
+        pushed = args.named_children
+        if len(pushed) != 1:
+            raise FactNotFound(f"a push to _GenINFO[{index}] with {len(pushed)} arguments")
+        found[index].append((args.start_byte, literal(pushed[0], source)))
+    for index, values in found.items():
+        if not values:
+            raise FactNotFound(f"nothing is pushed to _GenINFO[{index}]")
+    return {index: [value for _at, value in sorted(values)] for index, values in found.items()}
+
+
+# ----------------------------------------------------------------------
+# Running a drawing expression
+
+
+class DrawEvaluator(Evaluator):
+    """Runs one of the game's drawing expressions over lists already read.
+
+    The data evaluator with the three things a drawing expression adds: an
+    actor's own fields through ``this``, the ``+=`` it builds text with, and
+    the engine's string helpers (``h.string``, ``c.asNumber``,
+    ``y.replace``). Anything else is still refused by the evaluator itself.
+    """
+
+    def __init__(self, own: dict[str, Any], scope: dict[str, Any]) -> None:
+        collectors: dict[str, Callable[..., Any]] = {
+            "string": _js_string,
+            "asNumber": _as_number,
+            "replace": _replace_all,
+        }
+        super().__init__(scope=scope, collectors=collectors)
+        self.own = own
+
+    def _eval_this(self, node: Node) -> Any:
+        return self.own
+
+    def _eval_augmented_assignment_expression(self, node: Node) -> Any:
+        target = self._field(node, "left")
+        operator = text_of_bytes(self._field(node, "operator"))
+        if operator != "+=":
+            raise self._unsupported(node)
+        value = self.evaluate(target)
+        addition = self.evaluate(self._field(node, "right"))
+        result = _js_string(value) + _js_string(addition) if isinstance(value, str) or isinstance(addition, str) else value + addition
+        self._assign(target, result)
+        return result
+
+
+def run_drawing(node: Node, own: dict[str, Any], scope: dict[str, Any]) -> Any:
+    """The value a drawing expression produces, or :class:`FactNotFound`.
+
+    Raises:
+        FactNotFound: If the expression uses anything the evaluator refuses.
+    """
+    try:
+        return DrawEvaluator(own, scope).evaluate(node)
+    except (UnsupportedConstruct, UnknownIdentifier, KeyError, IndexError, TypeError) as error:
+        raise FactNotFound(f"the drawing expression does not run: {error}") from error
+
+
+def text_of_bytes(node: Node) -> str:
+    raw = node.text
+    return raw.decode("utf-8", "replace") if raw is not None else ""
+
+
+def _js_string(value: Any) -> str:
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return "null" if value is None else str(value)
+
+
+def _as_number(value: Any) -> float:
+    return float(value)
+
+
+def _replace_all(text: Any, old: Any, new: Any) -> str:
+    """Haxe's ``StringTools.replace``: every occurrence, not the first."""
+    return _js_string(text).replace(_js_string(old), _js_string(new))

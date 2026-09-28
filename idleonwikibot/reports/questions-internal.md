@@ -140,7 +140,7 @@ Build `1.22`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
 
 ## Unnamed columns still open
 
-**108** placeholder fields across **36** repositories, on **103** distinct columns of **33** sections. Asked per column, because a column two models both read is one question and not two.
+**114** placeholder fields across **39** repositories, on **109** distinct columns of **36** sections. Asked per column, because a column two models both read is one question and not two.
 
 The sampled values live here rather than in the public document. The person that one is written for wrote the tables, so naming a table and pointing at a position is the whole question; the person reading this one is trying to work out what the column is, and needs to see it.
 
@@ -200,6 +200,26 @@ The sampled values live here rather than in the public document. The person that
 - `DreamUpg` column 3 -- DreamUpgrade.x2 (DreamUpgradeRepo)
   - `0`, `0`, `0`, `9`, `10`, `1`
 
+### `DungPlatforms`
+
+- `DungPlatforms` column 0 -- DungeonRoom.x1 (DungeonRoomRepo)
+  - `407,566,183,65,400,229,564,907,…`, `514,1039,184,43,512,237,1039,13…`, `527,1053,163,13,223,230,1270,17…`, `60,929,268,623,887,446,31,256,5…`, `5,297,276,485,822,277,1048,1353…`, `19,166,259,175,1581,294,1313,15…`
+- `DungPlatforms` column 1 -- DungeonRoom.x2 (DungeonRoomRepo)
+  - `1;0,3;3;1,2,5;5;3,4;`, `1,2;0,5;0,4;5;2,6;1,3;4;5;6;`, `3;3;3;0,1,2;`, `1,3;0;3;	0,2;`, `3;3,4;4,5;0,1,9;1,2;2,6;5,11;9;…`, `1,3;0,2;1,5;0,4;3,5;2,4;`
+- `DungPlatforms` column 2 -- DungeonRoom.x3 (DungeonRoomRepo)
+  - `0;0,1;0;1,0,1;0;1,0;`, `0,0;0,1;0,1;0;1,0;1,0;0;0;0;`, `1;1;1;1,1,1;`, `1,1;1;0;	1,0;`, `0;0,0;0,1;0,0,1;0,0;1,1;1,1;0;0…`, `0,1;0,1;1,1;1,0;0,0;1,0;`
+- `DungPlatforms` column 3 -- DungeonRoom.x4 (DungeonRoomRepo)
+  - `0;0,127;0;127,0,447;0;447,0;`, `0,0;0,240;0,1345;0;1345,0;240,0…`, `814;144;1424;814,144,1424;`, `733,449;733;0;449,0;`, `0;0,0;0,1211;	0,0,397;0,0;1211,…`, `0,56;0,1548;1548,1338;56,0;0,0;…`
+- `DungPlatforms` column 4 -- DungeonRoom.x5 (DungeonRoomRepo)
+  - `31,1280,800,300,5,9`, `44,1408,736,80,3,11`, `43,1920,544,656,0,11`, `41,960,704,820,3,0`, `42,1376,800,700,8,0`, `76,1600,750,64,0,11`
+- `DungPlatforms` column 7 -- DungeonRoom.x6 (DungeonRoomRepo)
+  - `5,538,1,458,0,5,650`, `2,1164,1,728,6,0,850`, `0,900,1,44,1,0,650`, `1,800,1,870,0,1,640`, `4,900,1,1285,2,0,750`, `2,1390,1,1474,5,2,1480`
+
+### `Dungeon3Jobs`
+
+- `Dungeon3Jobs` column 2 -- DungeonJob.x1 (DungeonJobRepo)
+  - `0`, `0`, `0`, `0`, `0`, `0`
+
 ### `GamingUpg`
 
 - `GamingUpg` column 1 -- GamingSuperbit.x1 (GamingSuperbitsRepo)
@@ -232,14 +252,10 @@ The sampled values live here rather than in the public document. The person that
 - `HoleFountUPG` column 2 -- FountainUpgrade.x1 (FountainUpgradeRepo)
   - `85,169`, `171,145`, `390,86`, `301,161`, `229,171`, `326,223`
 
-### `HolesBuildings`
+### `HolesInfo`
 
-- `HolesBuildings` column 1 -- HoleBuilding.x1 (HoleBuildingRepo)
-  - `0`, `1`, `0`, `1`, `1`, `1`
-- `HolesBuildings` column 2 -- HoleBuilding.x2 (HoleBuildingRepo)
-  - `0`, `0`, `0`, `0`, `1`, `2`
-- `HolesBuildings` column 4 -- HoleBuilding.x3 (HoleBuildingRepo)
-  - `1`, `1`, `1`, `1`, `1`, `f`
+- `HolesInfo[67]`, `|`-separated, value 2 -- JarCollectible.x1 (JarCollectibleRepo)
+  - `Filler`, `Filler`, `Filler`, `Filler`, `Filler`, `Filler`
 
 ### `IslandInfo`
 
@@ -402,6 +418,11 @@ The sampled values live here rather than in the public document. The person that
   - `B|C|E|F|H|BCEFH`, `Blank420q`, `Blank420q`, `Blank420q`, `Blank420q`, `Shoes|Pants|Torso|Helmet|Pendan…`
 - `TaskShopDesc` column 11 -- TaskShopEntry.x7 (TaskShopDescRepo)
   - `0`, `2`, `4`, `5`, `7`, `0`
+
+### `TerritoryINF`
+
+- `TerritoryINF` column 20 -- InfiniteTerritory.x1 (InfiniteTerritoryRepo)
+  - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `Titans`
 

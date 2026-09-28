@@ -92,33 +92,55 @@ class TestColumnsAreInherited:
 
 
 class TestTheGamesBlank:
-    def test_f_reads_as_no_value(self, build: BuildVersion) -> None:
+    def test_f_is_a_price_from_the_curve(self, build: BuildVersion) -> None:
         # `f` is the game's own: the bundle ships
         # "4th_Bucket! 1 2 3000 f Adds_yet_another_bucket_at_the_Well!" as one
-        # string, and 81 of the 107 buildings carry it. Zero would be wrong --
-        # the row has not got a value, it does not have one of nothing.
+        # string, and 81 of the 107 buildings carry it. `BuildCost` charges the
+        # flat price only where the column is "1", so `f` is "not flat" -- a
+        # number read from it would publish the curve's rows as flat prices.
         version = build(
-            HolesBuildings=[["4th_Bucket!", "1", "2", "3000", "f", "Adds one"]],
-            HolesInfo=[[]] * 40 + [["0"]],
+            HolesBuildings=[
+                ["4th_Bucket!", "1", "2", "3000", "f", "Adds one"],
+                ["2nd_Bucket!", "1", "0", "130", "1", "Adds another"],
+            ],
+            HolesInfo=[[]] * 40 + [["0", "1"]],
         )
-        assert HoleBuildingRepo.load(version).require("4th Bucket!").x3 is None
+        buildings = HoleBuildingRepo.load(version)
+        assert buildings.require("4th Bucket!").flat_cost_applies is False
+        assert buildings.require("2nd Bucket!").flat_cost_applies is True
+        assert buildings.require("2nd Bucket!").flat_cost == 130
 
-    def test_a_building_with_no_order_keeps_its_row(
+    def test_a_building_with_no_position_keeps_its_row(
         self, build: BuildVersion
     ) -> None:
         # The section holds one more building than the order does, so zipping
         # the two drops the odd one out without saying so.
         version = build(
             HolesBuildings=[
-                ["First", "1", "2", "3", "4", "d"],
-                ["Second", "1", "2", "3", "4", "d"],
+                ["First", "1", "2", "3", "1", "d"],
+                ["Second", "1", "2", "3", "1", "d"],
             ],
-            HolesInfo=[[]] * 40 + [["7"]],
+            HolesInfo=[[]] * 40 + [["0"]],
         )
         buildings = HoleBuildingRepo.load(version)
         assert len(buildings.by_key) == 2
-        assert buildings.require("Second").display_order == -1
-        assert any("without an order" in problem for problem in version.warnings)
+        assert buildings.require("Second").position is None
+        assert any("no position" in problem for problem in version.warnings)
+
+    def test_the_order_lists_rows_by_position(self, build: BuildVersion) -> None:
+        # `BuildCost(t)` reads `HolesBuildings[HolesInfo[40][t]]`: entry t is
+        # the row shown at t. Reading entry `row` as the row's own position
+        # gives every building another building's place.
+        version = build(
+            HolesBuildings=[
+                ["First", "1", "2", "3", "1", "d"],
+                ["Second", "1", "2", "3", "1", "d"],
+                ["Third", "1", "2", "3", "1", "d"],
+            ],
+            HolesInfo=[[]] * 40 + [["2", "0", "1"]],
+        )
+        buildings = HoleBuildingRepo.load(version)
+        assert [buildings.require(name).position for name in ("First", "Second", "Third")] == [1, 2, 0]
 
 
 class TestFishPools:
