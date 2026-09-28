@@ -38,6 +38,10 @@ as a fixed table.
 **Part 3 — Evaluate what reads them.** `harness/` runs `N.js` offline; it answers
 the bridge from a snapshot, so a rule that calls `getShopData` evaluates.
 
+## The account — settled
+
+**A dedicated email-and-password account, made by the maintainer for the bot** (2026-09-29: "whatever account is easiest to maintain"). It signs in headless and renews itself, and keeps the maintainer's own account out of it. Its email and password sit in a credentials file beside the checkout, as `core/wiki/upload.py`'s do — reuse `credentials_home` and `check_safe`, with a file of its own. The maintainer creates the account; the command reads the file; no worker sees either.
+
 ## The constraints that shape it
 
 - **Sign-in.** The client's sign-in screen offers **Google, email and password,
@@ -45,8 +49,7 @@ the bridge from a snapshot, so a rule that calls `getShopData` evaluates.
   from a running Steam client. No anonymous sign-in. **Email and password is the
   only path that runs headless without a browser or Steam** — Firebase Auth's
   REST sign-in with the client's public API key, then the ID token on each
-  Firestore request, refreshed from the refresh token. Google can work too: one
-  browser sign-in, then the stored Firebase refresh token. **First question:**
+  Firestore request, refreshed from the refresh token. **First question:**
   does `_TOURNAMENT` need a signed-in user at all? Ask the maintainer's go before
   making that one unauthenticated read.
 - **Credentials follow the wiki uploader** (`core/wiki/upload.py`,

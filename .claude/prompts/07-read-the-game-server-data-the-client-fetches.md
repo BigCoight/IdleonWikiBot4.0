@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready once the maintainer has chosen the account the fetch signs in as.** Take a worktree. |
+| **Status** | **Ready.** Take a worktree. A dedicated email-and-password account signs in; the maintainer creates it before the first live run. |
 
 **Why this model.** The work touches a live production backend with a real account, where a wrong call — a per-player read, a write, a purchase handler — has consequences outside this project. Mapping 156 obfuscated handlers correctly, and keeping the fetch strictly to game-wide reads, is judgement throughout.
 
