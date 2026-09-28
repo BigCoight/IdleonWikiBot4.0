@@ -151,3 +151,21 @@ waits.**
 
 **301. The game's `#` in Sneak Mastery rank IV (`1.10# DMG MULTI`) is drawn
 as `x`**, as the live table had it, pending the developer's answer.
+
+## Sailing and The Caverns (batch 2)
+
+**302. The Maw waits for the repository to name it.**
+- `IslandInfo`'s seventeenth island is named `Island 16`, a placeholder. It is
+  The Maw: the Research grid upgrade `The_Maw` reads "Unlocks a new island in
+  Sailing, THE MAW!", the artifact Enigma Fragment reads "The Maw has its
+  secrets to keep...", and the island panel draws THE MAW as a picture, with
+  200,000Mm travel distance and 4 artifacts, as the repository holds.
+- The island and its four artifacts (Fang of the Gods, Nomenclature, Me First
+  Dollar, Enigma Fragment) are not drawn until the repository names the island.
+  Asked of the Architect.
+
+**303. Batch 2 converts five tables.** Sailing's Artifacts, islands and
+captains; The Caverns' Bell actions and Justice cases. Sailing's chest odds and
+ship tiers, and the Justice Monument's two endings, are code literals no
+repository holds: asked of the Architect. Sailing's slot unlock costs are a
+formula table (297). The Gambit challenges are drawn from a notes page (293).
