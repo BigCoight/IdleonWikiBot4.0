@@ -117,40 +117,76 @@ def strip_attrs(cell: str) -> str:
     return cell.strip()
 
 
+def parse_rows(table: str) -> list[dict[str, object]]:
+    """A wikitable's rows, read line by line with nested tables kept inside their cell.
+
+    Each row is ``{"line": <its |- line's attributes>, "cells": [...], "text": <its
+    lines as written>, "header": <whether it has heading cells>}``. A row breaks
+    only at the outer table's |- lines; a line opening with ``||`` is a new cell.
+    """
+    rows: list[dict[str, object]] = []
+    row: dict[str, object] = {"line": "", "cells": [], "lines": [], "header": False}
+    depth = 0
+    for line in table.split("\n")[1:]:
+        cells: list[str] = row["cells"]  # type: ignore[assignment]
+        lines: list[str] = row["lines"]  # type: ignore[assignment]
+        if depth > 0:
+            if cells:
+                cells[-1] += "\n" + line
+            lines.append(line)
+            if line.startswith("{|"):
+                depth += 1
+            elif line.startswith("|}"):
+                depth -= 1
+            continue
+        if line.startswith("|}"):
+            break
+        if line.startswith("|-"):
+            rows.append(row)
+            row = {"line": line[2:].strip(), "cells": [], "lines": [], "header": False}
+            continue
+        if line.startswith("|+"):
+            continue
+        if line.startswith("!"):
+            row["header"] = True
+            lines.append(line)
+            continue
+        if line.startswith("{|"):
+            depth += 1
+            if cells:
+                cells[-1] += "\n" + line
+            lines.append(line)
+            continue
+        if line.startswith("|"):
+            content = line[2:] if line.startswith("||") else line[1:]
+            for part in split_top(content, "||"):
+                cells.append(strip_attrs(part))
+            lines.append(line)
+        elif cells:
+            cells[-1] += "\n" + line
+            lines.append(line)
+    rows.append(row)
+    out = []
+    for one in rows:
+        if one["header"] or not one["cells"]:
+            continue
+        out.append({"line": one["line"], "cells": one["cells"], "text": "\n".join(one["lines"]), "header": False})  # type: ignore[arg-type]
+    return out
+
+
 def rows_of(table: str) -> list[list[str]]:
     """A wikitable's data rows as lists of cells (header rows left out)."""
-    body = table.split("\n", 1)[1] if "\n" in table else ""
-    out: list[list[str]] = []
-    for chunk in re.split(r"\n\|-[^\n]*", "\n" + body):
-        cells: list[str] = []
-        header = False
-        for line in chunk.split("\n"):
-            if line.startswith("|}") or line.startswith("|+"):
-                continue
-            if line.startswith("!"):
-                header = True
-                continue
-            if line.startswith("|"):
-                for part in split_top(line[1:], "||"):
-                    cells.append(strip_attrs(part))
-            elif cells:
-                cells[-1] += "\n" + line
-        if cells and not header:
-            out.append(cells)
-    return out
+    return [list(one["cells"]) for one in parse_rows(table)]  # type: ignore[call-overload]
 
 
 def row_texts(table: str) -> list[str]:
     """A wikitable's data rows as written (without their |- line), in rows_of's order."""
-    body = table.split("\n", 1)[1] if "\n" in table else ""
-    out = []
-    for chunk in re.split(r"\n\|-[^\n]*", "\n" + body):
-        lines = [line for line in chunk.split("\n") if line and not line.startswith(("|}", "|+"))]
-        if not lines or any(line.startswith("!") for line in lines):
-            continue
-        if any(line.startswith("|") for line in lines):
-            out.append("\n".join(lines))
-    return out
+    return [str(one["text"]) for one in parse_rows(table)]
+
+
+def row_lines(table: str) -> list[str]:
+    """The attributes on each data row's |- line (a highlight), in rows_of's order; "" for none."""
+    return [str(one["line"]) for one in parse_rows(table)]
 
 
 def escaped(text: str) -> str:
@@ -306,6 +342,7 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
         order = list(drafted)
         live_rows = split_rows(table_rows(live_table, table), table)
         chunks = row_texts(live_table) if table.template is None and table.per_row == 1 else []
+        highlights = row_lines(live_table) if len(chunks) == len(live_rows) else []
         divider = None
         at = -1
         for row_at, cells in enumerate(live_rows):
@@ -334,10 +371,14 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 continue
             seen.add(match)
             game_key, drafted_cells = drafted[match]
+            row_args = []
+            if highlights and highlights[row_at]:
+                # The row's own attributes (a highlight) are the editors'.
+                row_args.append(f"row={escaped(highlights[row_at])}")
             if divider is not None:
                 result.notes.append(f"{{{{TableNote|{table.name}|before {game_key}|raw={escaped(divider)}}}}}")
                 divider = None
-            args = []
+            args = row_args
             for column, live, new in zip(table.columns, cells, drafted_cells):
                 if column == "image":
                     # Pictures compare by file name; plain text sets files aside.

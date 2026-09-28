@@ -140,7 +140,7 @@ end
 ---                       row `before <row>` with `raw=` draws that wikitext as a
 ---                       row of its own before <row>
 --- A note's argument named after a column replaces that cell; `note` fills a
---- column whose id is `note`.
+--- column whose id is `note`; `row` is written on the row's own |- line.
 function p.draw(frame, spec)
     local out = { '{| class="' .. (spec.class or 'wikitable') .. '"' ..
         (spec.style and (' style="' .. spec.style .. '"') or '') }
@@ -151,13 +151,14 @@ function p.draw(frame, spec)
     end
     if spec.head ~= false then out[#out + 1] = '!' .. table.concat(heads, '!!') end
     local perRow = spec.perRow or 1
-    local waiting, count = {}, 0
+    local waiting, count, rowAttr = {}, 0, nil
     local function flush()
         if count == 0 then return end
         for _ = count + 1, perRow do
             for _ in ipairs(spec.columns) do waiting[#waiting + 1] = '' end
         end
-        out[#out + 1] = '|-'
+        out[#out + 1] = '|-' .. (rowAttr and (rowAttr) or '')
+        rowAttr = nil
         -- A space after each bar: a cell opening with + or - would otherwise
         -- read as a caption (|+) or a row break (|-).
         out[#out + 1] = '| ' .. table.concat(waiting, '\n| ')
@@ -179,6 +180,8 @@ function p.draw(frame, spec)
                 out[#out + 1] = before.raw
             end
             local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
+            -- The row's own attributes (a highlight): TableNote ...|row=style='...'.
+            if note and note.row and note.row ~= '' then rowAttr = note.row end
             local attrs = row.attrs or {}
             for _, column in ipairs(spec.columns) do
                 local cell = row.cells[column.id] or ''

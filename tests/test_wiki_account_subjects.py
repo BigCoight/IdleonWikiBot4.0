@@ -15,6 +15,7 @@ from idleonwikibot.core.wiki.subjects import (
     equinox,
     guilds,
     multi_meritocracy,
+    upgrade_vault,
     weekly_battles,
 )
 from idleonwikibot.repos.version import Version
@@ -25,6 +26,7 @@ BUILDERS = [
     equinox.equinox_data,
     weekly_battles.weekly_battles_data,
     guilds.guilds_data,
+    upgrade_vault.upgrade_vault_data,
 ]
 
 
@@ -78,3 +80,13 @@ def test_guilds_on_build_122(extracted: Callable[[str], Version]) -> None:
     # Guild Gifts needs nothing; Stat Runes needs Guild Gifts at level 2.
     assert bonuses[0]["needs"] is None
     assert (bonuses[1]["needs"], bonuses[1]["needsLevel"]) == ("Guild Gifts", 2)
+
+
+def test_upgrade_vault_on_build_122(extracted: Callable[[str], Version]) -> None:
+    upgrades = _page(upgrade_vault.upgrade_vault_data, extracted("1.22"))["upgrades"]
+    assert len(upgrades) == 90
+    assert (upgrades[0]["name"], upgrades[0]["maxLevel"], upgrades[0]["requires"]) == (
+        "Bigger Damage",
+        500,
+        0,
+    )

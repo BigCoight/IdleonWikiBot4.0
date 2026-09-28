@@ -208,6 +208,10 @@
   "title": "Data:Tome notes"
  },
  {
+  "file": "Data_Upgrade_Vault_Notes.wiki",
+  "title": "Data:Upgrade Vault Notes"
+ },
+ {
   "file": "Data_Weekly_Battles_Notes.wiki",
   "title": "Data:Weekly Battles Notes"
  },
@@ -442,6 +446,10 @@
  {
   "file": "Module_Tome.lua",
   "title": "Module:Tome"
+ },
+ {
+  "file": "Module_UpgradeVault.lua",
+  "title": "Module:UpgradeVault"
  },
  {
   "file": "Module_WeeklyBattles.lua",

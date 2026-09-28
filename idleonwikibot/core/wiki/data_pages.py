@@ -71,6 +71,7 @@ from idleonwikibot.core.wiki.subjects import (
     talent_tab,
     tasks,
     tome,
+    upgrade_vault,
     weekly_battles,
     zenith_market,
 )
@@ -154,6 +155,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     equinox.equinox_data,
     weekly_battles.weekly_battles_data,
     guilds.guilds_data,
+    upgrade_vault.upgrade_vault_data,
 )
 
 

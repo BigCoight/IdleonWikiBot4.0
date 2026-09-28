@@ -468,3 +468,12 @@ The game names Bestone as Skilley Skillet's prerequisite and Anotha One as Wait
 A Minute's; the wiki had them the other way round. Left typed: the guild task
 tables (their rows open through {{Guildtasks/head}}, and the wiki's task
 names carry links) and the giftboxes.
+
+**336. The Upgrade Vault is drawn from `UpgradeVaultRepo`.** The cost cells
+are the editors' (their totals follow no rule the game gives) and so are the
+Notes; each row's highlight (which Vault Mastery boosts it) is carried as the
+note's `row=`, which `Module:GameTable` writes on the row's |- line. The
+game's unlock requirements differ from the wiki's on most rows (Wicked Smart
+42, where the wiki had 36) and are drawn. `table_swap` now reads a table line
+by line with its depth: a table nested in a cell (the vault's Increasing Bonus
+table) stays in that cell, and a line opening with || starts a cell.
