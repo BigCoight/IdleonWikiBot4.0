@@ -1,8 +1,8 @@
 """``Module:LegendTalents/data.json``: the Legend Talents.
 
-`LegendTalentRepo` holds the forty talents in the game's order: name, the most
-levels, the bonus per level its text's `{` stands for, and the game's text,
-marks and all.
+`LegendTalentRepo` holds the forty talents, listed here in the order the Legend
+Talents screen shows them: name, the most levels, the bonus per level its
+text's `{` stands for, and the game's text, marks and all.
 """
 
 from __future__ import annotations
@@ -23,13 +23,19 @@ def said(text: object) -> str:
 
 def legend_talents_data(source: Source, version: str) -> DataPage:
     """The Legend Talents."""
+    talents = source.repo(LegendTalentRepo)
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
-        "talents": [
-            {"name": said(one.name), "maxLevel": one.max_level, "perLevel": one.bonus_value,
-             "text": said(one.description)}
-            for _key, one in source.repo(LegendTalentRepo).items()
-        ],
+        # In the screen's order (Spelunky[26]); index is the talent's place in the game's list.
+        "talents": sorted(
+            (
+                {"index": index, "position": one.position, "name": said(one.name), "maxLevel": one.max_level,
+                 "perLevel": one.bonus_value, "text": said(one.description)}
+                for index, one in enumerate(talents.as_list)
+                if talents.by_key.get(str(one.name)) is one
+            ),
+            key=lambda row: (row["position"] is None, row["position"] or 0),
+        ),
     }
     return DataPage(
         title="Module:LegendTalents/data.json",

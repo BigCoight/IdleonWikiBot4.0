@@ -22,44 +22,13 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|talents|Super Talent Points|image=[[File:Legend Talent 1.png]]|description=You get +1 Super Talent Point at Class LV 500, LV 600, LV 700 and so on. Spend these on [[Talents]] to give them +x LV!}}
-{{TableNote|talents|Super Duper Talents|image=[[File:Legend Talent 2.png]]}}
-{{TableNote|talents|Shrine World Order Bill|image=[[File:Legend Talent 3.png]]|description=Introduces a bill to congress that will make [[Shrines]] gain EXP from AFK gains no matter what world you're in!}}
-{{TableNote|talents|Recycled Particle Upgrades|image=[[File:Legend Talent 4.png]]|description=100% of Unspent '[[Atom Collider|Alternate Particle Upgrades]]' each day are spent equally across the 1st [[bubbles]] of each colour, for free!}}
-{{TableNote|talents|Obsolete No More|image=[[File:Legend Talent 5.png]]|description=The [[Equinox|Metal Detector]] bonus from Equinox Valley no longer resets when you find a new best [[Gaming#Imports|nugget]]}}
-{{TableNote|talents|Double Aint Enough|image=[[File:Legend Talent 6.png]]|description="2x [[Statues|Statue]] and [[Food#Golden Food|Gold Food]] drops" now drop in bundles of (+1x per level)x instead!|max=3†}}
-{{TableNote|talents|Blue Ribbon Certification|image=[[File:Legend Talent 7.png]]|description=Get +(1 per level) more [[Cooking#Ribbons|Ribbons]] every day for your Ribbon Shelf in Cooking|max=4†}}
-{{TableNote|talents|Extended Database|image=[[File:Legend Talent 8.png]]|description=+(10 per level) Max LV for 5th column of [[Farming#Land Ranks|Farming Land Rank Database]]|max=3†}}
-{{TableNote|talents|Cog Lover|image=[[File:Legend Talent 9.png]]|description=You can claim +(2 per level) more [[Construction#Cogs|Jeweled Cogs]] every day, if you have them unlocked...|max=2†}}
-{{TableNote|talents|Kruk be Bubblin'|image=[[File:Legend Talent 10.png]]|description=[[Divinity#The Divines|Kattlekruk]] gives +(10 per level) more Bubble LVs per day for each of his bubbles|max=5†}}
-{{TableNote|talents|Familiar Firesale|image=[[File:Legend Talent 11.png]]|description=Whenever you buy a [[Summoning#Familiars|Summoning Familiar]], there's a (+40 per level)% chance for the cost to not go up at all... almost like it's free!)}}
-{{TableNote|talents|Superb Gallerium|image=[[File:Legend Talent 12.png]]|description=The first (+2 per level) normal showcase slots in your [[Gallery]] are 1 grade higher (i.e. they become Featured, and give 150% bonuses)|max=2†}}
-{{TableNote|talents|Daily Shopping Spree|image=[[File:Legend Talent 13.png]]|description=The first (+8 per level) upgrades you buy each day for [[Classes|Masterclasses]] are 80% cheaper|max=3†}}
-{{TableNote|talents|Inevitable Builder|image=[[File:Legend Talent 14.png]]|description=Gives 1 additional Trimmed Construction Slot, and makes them (+0.75x per level)x faster!!|max=2†}}
-{{TableNote|talents|6 O'Clock Crystals|image=[[File:Legend Talent 15.png]]|description=You know how you're guaranteed to spawn X [[Crystal Mobs]] every day? Well that'll be 21x higher with this talent!}}
-{{TableNote|talents|Greatest Drop Party Ever|image=[[File:Legend Talent 16.png]]|description=+(500 per level)% [[Drop Rate]] for all players! This bonus is additive, not a multiplier.|max=4†}}
-{{TableNote|talents|Thanatos's Teachings|description=+(200 per level)% extra kills, for opening portals and [[Deathnote]]. This bonus is additive, not a multiplier.|max=2†}}
-{{TableNote|talents|Midusian Appetite|image=[[File:Legend Talent 18.png]]}}
-{{TableNote|talents|Wowa Woowa|image=[[File:Legend Talent 19.png]]|description=The bonus from [[Arcane Cultist|Prisma Bubbles]] and [[Stamps|Exalted Stamps]] is +(3 per level)% higher}}
-{{TableNote|talents|Coral Restoration|image=[[File:Legend Talent 20.png]]}}
-{{TableNote|talents|Skillium Fancyson|description=(+0.75x per level)x higher EXP gain for all skills, all of them!|max=4†}}
-{{TableNote|talents|Big Sig Fig|image=[[File:Legend Talent 22.png]]|description=All your [[Sigils]] in Alchemy level up (+1.50x per level)x faster than normal|max=3†}}
-{{TableNote|talents|More Soot More Salt|image=[[File:Legend Talent 23.png]]|description=[[Refinery]] cycles are (+0.75x per level)x faster|max=2†}}
-{{TableNote|talents|Yet Another Printer Multi|image=[[File:Legend Talent 24.png]]|description=+(5 per level)% [[3D Printer|printer]] output every day for 20 days, resets when taking a new sample!}}
-{{TableNote|talents|Reduced Jail Sentence|image=[[File:Legend Talent 25.png]]|description=(+1.50x per level)x higher EXP gain for both [[Laboratory]] and [[Divinity]]}}
-{{TableNote|talents|Purebred Eggs|image=[[File:Legend Talent 26.png]]|description=The [[Breeding#Egg Rarity|chance for eggs in Breeding to rank up]], which remember gives higher pet power, is 10x higher than normal!}}
-{{TableNote|talents|Davey Jones Returns|image=[[File:Legend Talent 27.png]]|description=(+0.15x per level)x bonus to all the same stats that '[[Gem Shop#World 5|Davey Jones Training]]' gives, check it in W5 Gemshop. Also, -(15 per level)% Minimum Travel Time}}
-{{TableNote|talents|Opa Opal Style|image=[[File:Legend Talent 28.png]]|description=[[The Caverns#Camp|Villagers at the Hole]] in World 5 gain (+100 per level)x more EXP}}
-{{TableNote|talents|Best Story Ever Told|image=[[File:Legend Talent 29.png]]|description=(+0.50x per level)x higher Reward Multi for all [[The Caverns#The Caverns|Monument Stories]] in the W5 caverns. Also, reward multi's build up for an extra +(50 per level) hours!|max=3†}}
-{{TableNote|talents|Buy One Get One Free|image=[[File:Legend Talent 30.png]]|description=Get (+1x per level)x more LVs when buying [[Farming|Exotic Market]] upgrades|max=2†}}
-{{TableNote|talents|The Charms got Rizz|image=[[File:Legend Talent 31.png]]|description=All of your [[Sneaking#Charms|Gold Charms]] in Sneaking give (+25 per level)x higher bonuses|max=2†}}
-{{TableNote|talents|Blessed Be Thy Luck|image=[[File:Legend Talent 32.png]]|description=(+1x per level)x better luck when using Blessings in your Sneaking inventory|max=2†}}
-{{TableNote|talents|Lightning Fast Naps|image=[[File:Legend Talent 33.png]]|description=(+0.25x per level)x faster Stamina regeneration for [[Spelunking]]|max=2†}}
-{{TableNote|talents|Furry Friends Forever|image=[[File:Legend Talent 34.png]]|description=The 'rest-of-the-game' bonuses from your friends [[Orion the Great Horned Owl's Feather Enterprise|Orion]] and [[Poppy]] are all (+2x per level)x bigger|max=2†}}
-{{TableNote|talents|Flopping a Full House|image=[[File:Legend Talent 35.png]]|description=Actively equipped [[cards]] give (+0.15x per level)x higher bonuses, and this stacks with [[Laboratory#Nanochips|Lab chips]]!}}
-{{TableNote|talents|Picasso Gaming|image=[[File:Legend Talent 36.png]]|description=All the bonuses from your [[Gaming#Palette|Gaming Palette]] colours are (+0.25x per level)x higher}}
-{{TableNote|talents|+1 Slab|image=[[File:Legend Talent 37.png]]|description=[[The Slab]] in World 5 gives (+0.15x per level)x bigger bonuses}}
-{{TableNote|talents|Whats in your Jar?|image=[[File:Legend Talent 38.png]]|description=(+0.20x per level)x higher bonuses from all of your [[The Caverns/Underground Overgrowth#Underground Overgrowth|Jar Collectibles]] in Cavern 11|max=2†}}
-{{TableNote|talents|Democracy FTW|image=[[File:Legend Talent 39.png]]|description=The [[Bonus Ballot]] gives a +25% higher bonus for the winning bonus of the week}}
-{{TableNote|talents|May the Best Man Win|image=[[File:Legend Talent 40.png]]|description=The [[Multi Meritocracy]] gives a +20% higher multiplier for the winning bonus of the week}}
+{{TableNote|talents|Double Aint Enough|description="2x [[Statues|Statue]] and [[Food#Golden Food|Gold Food]] drops" now drop in bundles of (+1x per level)x instead!}}
+{{TableNote|talents|6 O'Clock Crystals|description=You know how you're guaranteed to spawn X [[Crystal Mobs]] every day? Well that'll be 21x higher with this talent!}}
+{{TableNote|talents|Big Sig Fig|description=All your [[Sigils]] in Alchemy level up (+1.50x per level)x faster than normal}}
+{{TableNote|talents|Reduced Jail Sentence|description=(+1.50x per level)x higher EXP gain for both [[Laboratory]] and [[Divinity]]}}
+{{TableNote|talents|Purebred Eggs|description=The [[Breeding#Egg Rarity|chance for eggs in Breeding to rank up]], which remember gives higher pet power, is 10x higher than normal!}}
+{{TableNote|talents|Opa Opal Style|description=[[The Caverns#Camp|Villagers at the Hole]] in World 5 gain (+100 per level)x more EXP}}
+{{TableNote|talents|Best Story Ever Told|description=(+0.50x per level)x higher Reward Multi for all [[The Caverns#The Caverns|Monument Stories]] in the W5 caverns. Also, reward multi's build up for an extra +(50 per level) hours!}}
+{{TableNote|talents|The Charms got Rizz|description=All of your [[Sneaking#Charms|Gold Charms]] in Sneaking give (+25 per level)x higher bonuses}}
+{{TableNote|talents|Whats in your Jar?|description=(+0.20x per level)x higher bonuses from all of your [[The Caverns/Underground Overgrowth#Underground Overgrowth|Jar Collectibles]] in Cavern 11}}
 |}

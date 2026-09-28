@@ -16,10 +16,16 @@ function p.talents(frame)
     local notes = T.notes('Data:Legend Talents Notes')
     local rows = {}
     for at, one in ipairs(data.talents) do
+        local per = T.perLevel(one.perLevel)
+        -- { is the bonus, } the bonus as a multiplier; Double Aint Enough's $
+        -- is 2 plus the bonus in hundredths.
+        local fill = { ['{'] = per, ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }
+        if one.index == 2 then fill['$'] = '(2 + ' .. T.perLevel(one.perLevel / 100) .. ')' end
         rows[#rows + 1] = { key = one.name, cells = {
-            image = '[[File:Legend Talent ' .. at .. '.png]]',
+            -- Pictures are numbered by the talent's place on the screen.
+            image = '[[File:Legend Talent ' .. ((one.position or (at - 1)) + 1) .. '.png]]',
             name = one.name,
-            description = T.text(one.text, { ['{'] = T.perLevel(one.perLevel) }),
+            description = T.text(one.text, fill),
             max = T.amount(one.maxLevel),
         } }
     end

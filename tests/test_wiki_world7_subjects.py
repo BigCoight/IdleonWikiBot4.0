@@ -64,7 +64,10 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str]
     reef = _page(coral_reef.coral_reef_data, version)
     # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.
     assert reef["fish"][0]["pow"] == 5000
-    assert len(_page(legend_talents.legend_talents_data, version)["talents"]) == 40
+    talents = _page(legend_talents.legend_talents_data, version)["talents"]
+    assert len(talents) == 40
+    # Listed in the screen's order (Spelunky[26]), which the wiki's pictures follow.
+    assert [one["name"] for one in talents[:2]] == ["Super Talent Points", "Super Duper Talents"]
     assert len(_page(zenith_market.zenith_market_data, version)["purchases"]) == 11
     assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
     lab = _page(research.research_data, version)
