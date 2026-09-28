@@ -18,6 +18,7 @@ from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+from idleonwikibot.core.extract.coral_rules import CORAL_RULES
 from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.core.extract.crossover_rewards import CROSSOVER_REWARDS
 from idleonwikibot.core.extract.daily_dig import DAILY_DIG
@@ -70,6 +71,7 @@ FACTS: tuple[Fact, ...] = (
     ORION_POPPY_BONUSES,
     UPGRADE_VAULT_RULES,
     TESSERACT_RULES,
+    CORAL_RULES,
 )
 
 

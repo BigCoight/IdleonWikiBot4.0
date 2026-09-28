@@ -429,12 +429,12 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                     # A cell showing a picture and a name: the wiki's picture stands.
                     args.append(f"{column}={live.strip()}")
                     continue
-                if MARKUP.search(unnumbered(live)) and not MARKUP.search(new) and live.strip():
-                    # The editors' links and templates stand, even where the words match.
-                    args.append(f"{column}={live.strip()}")
-                    continue
                 if plain(live) == plain(new):
                     continue
+                # In the game's column a live cell stands only for what it says beyond
+                # the game's text: a word or figure the draft lacks. Links come from
+                # Data:Autolink, so a cell that only adds them is the game's.
+                beyond = bool(tokens(link_text(live)) - tokens(new))
                 # The game holds nothing for this cell: the editors' text stands.
                 editors = column not in table.game or not new.strip()
                 # The draft could only write X where the game fills a value from a
@@ -443,7 +443,7 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 # mark or cuts a line, and the game's text stands.
                 unfilled = (re.search(r"(?<![A-Za-z])X(?![A-WYZa-wyz])", new) is not None
                             and bool(tokens(live) - tokens(new)))
-                if editors or unfilled or (MARKUP.search(unnumbered(live)) and not MARKUP.search(new)):
+                if editors or unfilled or (beyond and column in table.game and MARKUP.search(unnumbered(live))):
                     if live.strip():
                         args.append(f"{column}={live.strip()}")
                 else:
@@ -471,6 +471,13 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
     for s, e, call in sorted(edits, reverse=True):
         out = out[:s] + call + out[e:]
     return out, result
+
+
+def link_text(text: str) -> str:
+    """A cell with its links and icon templates written as the words they show."""
+    t = re.sub(r"\[\[(?!File:)(?:[^|\]]*\|)?([^\]]*)\]\]", lambda m: m.group(1), text)
+    return re.sub(r"\{\{\s*(?:Icons|ItemDisplay|Skillicon)\s*\|([^|}]*)(?:\|[^}]*?text=([^|}]*))?[^}]*\}\}",
+                  lambda m: m.group(2) or m.group(1), t, flags=re.I)
 
 
 def tokens(text: str) -> set[str]:
