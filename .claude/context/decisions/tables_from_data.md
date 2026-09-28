@@ -186,3 +186,10 @@ island `floor(t/2)`.
 `CaptainPedastalBonusQTYGen`: tiers 0-5 roll
 `floor(0.15 * randInt(min, trunc((0.5+0.8*tier) * max)))`; tier 6 rolls from
 `trunc(5.3 * max * 0.65)` up. The table draws the minimum and each tier's maximum.
+
+**307. A table's shape is proved on a live render, not a draft.** A draft
+decodes the data into a plain Lua table, where `#` counts; on the live page
+`mw.loadJsonData`'s proxy gives `#` as 0. `Module:SailingShips` drew the
+captains table with `colspan=0` and no tier headings until the tiers were
+counted with `ipairs`; the sandbox showed it. A module this task writes counts
+proxy data with `ipairs` or `pairs` only.
