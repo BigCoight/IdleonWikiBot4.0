@@ -44,6 +44,7 @@ def summoning_data(source: Source, version: str) -> DataPage:
             "cost": one.cost,
             "costExponent": one.cost_exponent,
             "maxLevel": None if one.max_level == NO_HIGHEST_LEVEL else one.max_level,
+            "discount": one.discount,
         }
         # The ordered view: two colours each have an upgrade named Another Slot.
         for one in source.repo(SummonUpgradeRepo).as_list

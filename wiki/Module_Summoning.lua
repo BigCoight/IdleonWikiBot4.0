@@ -101,7 +101,9 @@ function p.upgrades(frame)
             rows[#rows + 1] = { key = one.name, cells = {
                 image = '[[File:Summoning_Upgrade_' .. shown.letter .. ' ' .. count .. '.png|link=]]',
                 name = one.name,
-                description = T.text(T.withoutTotals(one.text), { ['{'] = T.perLevel(one.perLevel) }),
+                -- } is the bonus as a discount where the board draws it as one.
+                description = T.text(T.withoutTotals(one.text), { ['{'] = T.perLevel(one.perLevel),
+                    ['}'] = one.discount and ('100 × (1 − 1 ÷ (1 + ' .. T.perLevel(one.perLevel) .. ' ÷ 100))') or nil }),
                 -- An upgrade with one level is bought once: its increment is never used.
                 cost = "'''Base Cost:''' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
                     ("<br>'''Increment:''' " .. string.format('%.10g', one.costExponent) .. 'x')),

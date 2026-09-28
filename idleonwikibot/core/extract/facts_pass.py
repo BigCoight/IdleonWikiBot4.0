@@ -42,6 +42,7 @@ from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
+from idleonwikibot.core.extract.summoning_discounts import SUMMONING_DISCOUNTS
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
 from idleonwikibot.core.extract.tesseract_rules import TESSERACT_RULES
 from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
@@ -84,6 +85,7 @@ FACTS: tuple[Fact, ...] = (
     MINEHEAD_RULES,
     ORION_FILLS,
     BUBBA_FILLS,
+    SUMMONING_DISCOUNTS,
 )
 
 

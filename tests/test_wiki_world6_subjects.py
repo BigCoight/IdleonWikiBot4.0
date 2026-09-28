@@ -79,6 +79,9 @@ def test_the_emporium_order_names_every_place(
 
 def test_summoning_on_build_122(extracted: Callable[[str], Version]) -> None:
     upgrades = _page(summoning.summoning_data, extracted("1.22"))["upgrades"]
+    # The board draws three cost cuts as discounts (the game's code says which).
+    assert sorted(one["name"] for one in upgrades if one["discount"]) == [
+        "Cost Crashing", "Cost Deflation", "Sell Sell Sell"]
     # 82: the keyed view holds 81, the second Another Slot sharing its key.
     assert len(upgrades) == 82
     # Two colours each have an upgrade named Another Slot; both are kept.
