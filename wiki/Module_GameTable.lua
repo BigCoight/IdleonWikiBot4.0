@@ -41,6 +41,14 @@ function p.text(text, fill)
     return (table.concat(lines, '<br>'):gsub('%s+', ' '))
 end
 
+--- A name as a table shows it: the game's own, except one it writes wholly in
+--- capitals (TRUE ZEN), which is written with each word capitalised.
+function p.name(text)
+    text = tostring(text or '')
+    if text:find('%l') then return text end
+    return (text:lower():gsub("(%w)([%w']*)", function(first, rest) return first:upper() .. rest end))
+end
+
 --- `+{% Build Rate` with 10 per level: `+{10 per level}% Build Rate`.
 function p.perLevel(value)
     return '{' .. (string.format('%.10g', value)) .. ' per level}'

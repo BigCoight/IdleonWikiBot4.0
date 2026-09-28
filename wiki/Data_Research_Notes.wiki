@@ -1,0 +1,83 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Research tables need that the game does not state. [[Module:Research]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>observations</code>: row = the observation's name; columns <code>name</code>, <code>level</code>, <code>roll</code>, <code>hint</code>, <code>found</code>
+* <code>postyNotes</code>: row = the note's number (1 to 14); columns <code>image</code>, <code>description</code>, <code>level</code>
+* <code>shapes</code>: row = the shape's name; columns <code>image</code>, <code>name</code>, <code>effect</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|observations|Bored Tree|found=Valley Of The Beans}}
+{{TableNote|observations|Shopping Oyseter|found=Shimmerfin Grove}}
+{{TableNote|observations|Bridge Plank|found=Jar Bridge}}
+{{TableNote|observations|Carrot Patch|found=Vegetable Patch}}
+{{TableNote|observations|Salty Seawebs|found=Refraction Bend}}
+{{TableNote|observations|Dogbone Tombstone|found=Encroaching Forest Villas}}
+{{TableNote|observations|Ominous Signage|found=Winding Willows}}
+{{TableNote|observations|Canyon Pointerino|found=Pincer Plateau}}
+{{TableNote|observations|Corange Coral|found=Balloon Bay}}
+{{TableNote|observations|Oasis Erosion|found=The Oasis}}
+{{TableNote|observations|Barnacle Brothers|found=Barnacle Curb}}
+{{TableNote|observations|Green Shallowrock|found=Seaweed Street}}
+{{TableNote|observations|Broken Spacerocks|found=Outskirts of Fallstar Isle}}
+{{TableNote|observations|Meenie Cactus|found=Mummy Memorial}}
+{{TableNote|observations|Coraltree Branch|found=Balloon Bay}}
+{{TableNote|observations|Useless Anchor|found=Deepwater Docks}}
+{{TableNote|observations|Oboe Coral Trio|found=Puffpuff Overpass}}
+{{TableNote|observations|Spadespire|found=Heaty Hole}}
+{{TableNote|observations|Seaswept Ruins|found=Plastic Basin}}
+{{TableNote|observations|Tetrino Stones|found=Djonnuttown}}
+{{TableNote|observations|Stalagtite|found=Inside the Igloo}}
+{{TableNote|observations|OG Secret Rock|found=Sands of Time}}
+{{TableNote|observations|Happy Piggy|found=Jelly Cube Bridge}}
+{{TableNote|observations|Treeception|found=Hollowed Trunk}}
+{{TableNote|observations|Keymaster|found=Slip Slidy Ledges}}
+{{TableNote|observations|Space Drip|found=Standstill Plains}}
+{{TableNote|observations|Coralcave Coral|found=Coralcave Outskirts}}
+{{TableNote|observations|Unblinking Eye|found=Enclave of Eyes}}
+{{TableNote|observations|Monster Decoy|found=Deep End of the Koipond}}
+{{TableNote|observations|Standard Stump|found=Jungle Perimeter}}
+{{TableNote|observations|Big Ol Reef|found=Pinpoint Summit}}
+{{TableNote|observations|Oasis Palm|found=Dessert Dunes}}
+{{TableNote|observations|Stalagmite|found=Waterlogged Entrance}}
+{{TableNote|observations|Rope Lamp|found=The Ring}}
+{{TableNote|observations|Unremarkable Rock|found=Coralcave Perimeter}}
+{{TableNote|observations|Standard Mine|found=Minefield}}
+{{TableNote|observations|Ancient Chainrope|found=Echoing Egress}}
+{{TableNote|observations|Birchtree Bitty|found=Birch Enclave}}
+{{TableNote|observations|Unreachable Grate|found=Rats Nest}}
+{{TableNote|observations|Genuine Deadwood|found=Forest Outskirts}}
+{{TableNote|observations|Rifty Crystals|found=The Rift}}
+{{TableNote|observations|Pirate Flag|found=Minefield}}
+{{TableNote|observations|Happy Tree|found=Spore Meadows}}
+{{TableNote|postyNotes|1|level=10}}
+{{TableNote|postyNotes|2|level=20}}
+{{TableNote|postyNotes|3|level=30}}
+{{TableNote|postyNotes|4|level=40}}
+{{TableNote|postyNotes|5|level=50}}
+{{TableNote|postyNotes|6|level=60}}
+{{TableNote|postyNotes|7|level=70}}
+{{TableNote|postyNotes|8|level=80}}
+{{TableNote|postyNotes|9|level=90}}
+{{TableNote|postyNotes|10|level=100}}
+{{TableNote|postyNotes|11|level=110}}
+{{TableNote|postyNotes|12|level=120}}
+{{TableNote|postyNotes|13|level=130}}
+|}

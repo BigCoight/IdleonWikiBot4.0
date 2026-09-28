@@ -24,6 +24,7 @@ A line that matches no row, or a call missing its closing
 ! Table !! Row !! Note
 {{TableNote|upgrades|Feather Generation|effect=Generates +1 feather per second, and lowers all costs by 1%}}
 {{TableNote|upgrades|Feather Multiplier|effect=Boosts feather generation by +5%}}
+{{TableNote|upgrades|Feather Restart|effect=Reset almost all upgrades and feathers. Generate 3x feathers}}
 {{TableNote|upgrades|Super Feather Production|effect=Generates +5 feathers per second}}
 {{TableNote|upgrades|Shiny Feathers|effect=Rare chance for a Shiny Feather, each one gives +1% feather generation}}
 {{TableNote|upgrades|Super Feather Cheapener|effect=All feather upgrades are 20% cheaper}}

@@ -47,7 +47,7 @@ from idleonwikibot.core.wiki import upload  # noqa: E402
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki  # noqa: E402
 
 DIFFS = ROOT / ".claude" / "scratch" / "table_swap_diffs"
-MARKUP = re.compile(r"\[\[|\{\{|<table|<ul|<li|\[http", re.I)
+MARKUP = re.compile(r"\[\[|\{\{|<table|<ul|<li|\[http|†|‡", re.I)
 
 
 @dataclass
@@ -148,6 +148,13 @@ def plain(text: str) -> str:
 SCALE = {"k": 1e3, "m": 1e6, "b": 1e9, "t": 1e12}
 
 
+def files(text: str) -> list[str]:
+    """The pictures a cell shows, as file names compared without case or underscores."""
+    names = re.findall(r"\[\[\s*(?:File|Image):([^|\]]+)", text, re.I)
+    names += re.findall(r"\{\{\s*Icons\s*\|([^|}]+)", text, re.I)
+    return [re.sub(r"[\s_]+", " ", name).strip().lower() for name in names]
+
+
 def pair(key: str, drafted: dict[str, list[str]]) -> str | None:
     if key in drafted:
         return key
@@ -204,6 +211,11 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
             game_key, drafted_cells = drafted[match]
             args = []
             for column, live, new in zip(table.columns, cells, drafted_cells):
+                if column == "image":
+                    # Pictures compare by file name; plain text sets files aside.
+                    if files(live) != files(new) and live.strip():
+                        args.append(f"{column}={live.strip()}")
+                    continue
                 if plain(live) == plain(new):
                     continue
                 editors = column not in table.game

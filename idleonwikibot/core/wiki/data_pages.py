@@ -36,6 +36,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     arcade,
     bubba,
+    clamworks,
     companion,
     coral_reef,
     gemshop,
@@ -44,12 +45,14 @@ from idleonwikibot.core.wiki.subjects import (
     item_recipe,
     item_source,
     item_uses,
+    legend_talents,
     minehead,
     npc,
     npc_dialogue,
     orion,
     poppy,
     quest,
+    research,
     royal_armory,
     sailing,
     skill_mastery,
@@ -58,6 +61,7 @@ from idleonwikibot.core.wiki.subjects import (
     talent_tab,
     tasks,
     tome,
+    zenith_market,
 )
 from idleonwikibot.core.wiki.subjects.caverns import page as caverns_page
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, DataPage
@@ -124,6 +128,10 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     orion.orion_data,
     minehead.minehead_data,
     coral_reef.coral_reef_data,
+    legend_talents.legend_talents_data,
+    zenith_market.zenith_market_data,
+    clamworks.clamworks_data,
+    research.research_data,
 )
 
 

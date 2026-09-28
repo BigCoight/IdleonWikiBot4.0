@@ -1,0 +1,63 @@
+"""World 7's data pages (batch 4 of W6): each built from its repositories on build 1.22."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects import (
+    bubba,
+    clamworks,
+    coral_reef,
+    legend_talents,
+    minehead,
+    orion,
+    poppy,
+    research,
+    zenith_market,
+)
+from idleonwikibot.repos.version import Version
+
+BUILDERS = [
+    bubba.bubba_data,
+    poppy.poppy_data,
+    orion.orion_data,
+    minehead.minehead_data,
+    coral_reef.coral_reef_data,
+    legend_talents.legend_talents_data,
+    zenith_market.zenith_market_data,
+    clamworks.clamworks_data,
+    research.research_data,
+]
+
+
+@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
+def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
+    assert data_pages.BUILDERS.count(builder) == 1
+
+
+def _page(builder: Callable[..., Any], version: Version) -> dict[str, Any]:
+    payload: dict[str, Any] = json.loads(builder(Source.for_version(version), "1.22").text)
+    return payload
+
+
+def test_build_122_holds_the_rows_the_wiki_tables_draw(extracted: Callable[[str], Version]) -> None:
+    version = extracted("1.22")
+    assert [len(_page(bubba.bubba_data, version)[k]) for k in ("upgrades", "gifts", "bonuses")] == [28, 6, 7]
+    pond = _page(poppy.poppy_data, version)
+    assert (len(pond["upgrades"]), len(pond["tarUpgrades"])) == (12, 8)
+    assert len(_page(orion.orion_data, version)["upgrades"]) == 9
+    assert len(_page(minehead.minehead_data, version)["upgrades"]) == 30
+    reef = _page(coral_reef.coral_reef_data, version)
+    # The game writes a fish's POW as a mantissa and a power of ten: 5 x 10^3.
+    assert reef["fish"][0]["pow"] == 5000
+    assert len(_page(legend_talents.legend_talents_data, version)["talents"]) == 40
+    assert len(_page(zenith_market.zenith_market_data, version)["purchases"]) == 11
+    assert len(_page(clamworks.clamworks_data, version)["promotions"]) == 9
+    lab = _page(research.research_data, version)
+    assert [len(lab[k]) for k in ("observations", "postyNotes", "shapes")] == [43, 14, 10]

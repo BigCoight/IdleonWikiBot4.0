@@ -16,6 +16,10 @@
   "title": "Data:Caverns Notes"
  },
  {
+  "file": "Data_Clamworks_Notes.wiki",
+  "title": "Data:Clamworks Notes"
+ },
+ {
   "file": "Data_Companion_notes.wiki",
   "title": "Data:Companion notes"
  },
@@ -80,6 +84,10 @@
   "title": "Data:Item 4"
  },
  {
+  "file": "Data_Legend_Talents_Notes.wiki",
+  "title": "Data:Legend Talents Notes"
+ },
+ {
   "file": "Data_Minehead_Notes.wiki",
   "title": "Data:Minehead Notes"
  },
@@ -106,6 +114,10 @@
  {
   "file": "Data_Quests.wiki",
   "title": "Data:Quests"
+ },
+ {
+  "file": "Data_Research_Notes.wiki",
+  "title": "Data:Research Notes"
  },
  {
   "file": "Data_Royal_Armory.wiki",
@@ -156,6 +168,10 @@
   "title": "Data:Tome notes"
  },
  {
+  "file": "Data_Zenith_Market_Notes.wiki",
+  "title": "Data:Zenith Market Notes"
+ },
+ {
   "file": "Module_Arcade.lua",
   "title": "Module:Arcade"
  },
@@ -182,6 +198,10 @@
  {
   "file": "Module_Chancedisplay.lua",
   "title": "Module:Chancedisplay"
+ },
+ {
+  "file": "Module_Clamworks.lua",
+  "title": "Module:Clamworks"
  },
  {
   "file": "Module_Companion.lua",
@@ -256,6 +276,10 @@
   "title": "Module:ItemUses"
  },
  {
+  "file": "Module_LegendTalents.lua",
+  "title": "Module:LegendTalents"
+ },
+ {
   "file": "Module_Minehead.lua",
   "title": "Module:Minehead"
  },
@@ -286,6 +310,10 @@
  {
   "file": "Module_Quest.lua",
   "title": "Module:Quest"
+ },
+ {
+  "file": "Module_Research.lua",
+  "title": "Module:Research"
  },
  {
   "file": "Module_RoyalArmory.lua",
@@ -334,6 +362,10 @@
  {
   "file": "Module_Wikitext.lua",
   "title": "Module:Wikitext"
+ },
+ {
+  "file": "Module_ZenithMarket.lua",
+  "title": "Module:ZenithMarket"
  },
  {
   "file": "Template_ArcadeShop.wiki",

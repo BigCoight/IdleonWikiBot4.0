@@ -243,3 +243,40 @@ nothing written to the wiki. Then one plan covers every batch's new pages and
 sandboxes, for a single go; the maintainer reviews every sandbox; then the
 article swaps go batch by batch, each with its own go. Batch 3 (Tasks) waits
 with the rest.
+
+## World 7 systems (batch 4)
+
+**313. New subjects draw through one shared library and one note template.**
+`Module:GameTable` fills the game's marks, writes amounts as `{{Numdisplay}}`
+does, draws a table from rows and joins notes; `Template:TableNote`
+(`{{TableNote|<table>|<row>|<column>=...}}`) is the note template for every
+subject built on it. Each subject keeps its own data page, module and notes
+page (291, 293). The subjects of batches 1 to 3 keep their own templates.
+
+**314. A live cell is carried word for word, or the game's text drawn, by
+rule** (`.claude/scratch/table_swap.py`):
+- carried: a column no game data fills (the editors' column: a place, an
+  unlock level, a cost the repository does not hold); a cell holding wiki
+  markup the game's text lacks (a link, a template, a list, a footnote mark
+  such as †); a cell where the game's text has a value only a save fills, drawn
+  as X, and the wiki has a figure; a picture that differs by file name;
+- replaced: any other difference, reported per table and reviewed before the
+  batch is final.
+Rows pair by the game's name, by position where the table has no naming column,
+or by a figure each row has uniquely where the wiki lists rows in another order
+(the reef's fish). A live row that pairs with no game row is refused if it
+carries editor text other than a picture.
+
+**315. Tables left typed in batch 4, with why.** The Button (no repository
+holds its bonus per five presses); Bubba's Megaflesh, Poppy's Megafish,
+Orion's Megafeathers (no repository); Poppy's and Orion's bonuses (their
+repositories hold no amount per level); the Clamworks' upgrades (names, 298);
+the Coral Reef's coral upgrades (calculators in the cells); Minehead's
+opponents (HP and charges from a formula with a server value, 297); Research's
+grid (placeholder rows) and lenses (no repository); The Gallery (no
+repository); the kind-2 tables (Clamworks' play effects, the reef's bonuses).
+
+**316. The Emperor article is left out of every batch.** Its embargo entry
+asks for no non-minor edits until the developer says otherwise. The Poppy
+(July 2024) and Wind Walker (April 2025) entries have expired; Wind Walker's
+"W3-W6 abominations pictures" line concerns uploads, which W6 makes none of.

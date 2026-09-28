@@ -24,10 +24,10 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|fish|0|coral=Brain Coral|place=Refraction Bend}}
-{{TableNote|fish|3|coral=Pillar Coral|place=Seaweed Street}}
-{{TableNote|fish|2|coral=Anemone Coral|place=Balloon Bay}}
-{{TableNote|fish|4|coral=Paragoria Coral|place=Coralcave Outskirts}}
+{{TableNote|fish|0|image=[[File:Coral Fishy Yellow.gif|100px]]|coral=Brain Coral|place=Refraction Bend}}
+{{TableNote|fish|3|image=[[File:Coral Fishy Green.gif|100px]]|coral=Pillar Coral|place=Seaweed Street}}
+{{TableNote|fish|2|image=[[File:Coral Fishy Purple.gif|100px]]|coral=Anemone Coral|place=Balloon Bay}}
+{{TableNote|fish|4|image=[[File:Coral Fishy Grey.gif|100px]]|coral=Paragoria Coral|place=Coralcave Outskirts}}
 {{TableNote|kid|1|effect=Lets you click the volcano, linking the divinity of your choice to ALL players! If player has the [[companions|King Doot Companion]], this upgrade instead unlocks Ballthezar who increases Gold Ball gain by 50%! Also, +10% (per level) Divinity EXP for all!|unlock={{Numdisplay|20000000}} Divinity PTS (10% chance)|cost='''Base: '''{{Numdisplay|10000000}}<br>'''Increment: ''' 1.1x}}
 {{TableNote|kid|2|effect=The Max Level of the "Blessing" upgrade for each Divinity is +2 (per level) levels higher!|cost='''Base: '''{{Numdisplay|60000000}}<br>'''Increment: ''' 1.25x}}
 {{TableNote|kid|3|effect=God Rank now also gives ??x Class EXP to all players!|unlock=Total Divinity level 900|cost='''Base: '''{{Numdisplay|360000000}}<br>'''Increment: ''' 1.1x}}
