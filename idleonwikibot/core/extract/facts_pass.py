@@ -32,6 +32,7 @@ from idleonwikibot.core.extract.item_uses import ITEM_USES
 from idleonwikibot.core.extract.jade_emporium_prices import JADE_EMPORIUM_PRICES
 from idleonwikibot.core.extract.mega_rewards import MEGA_REWARDS
 from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
+from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
@@ -72,6 +73,7 @@ FACTS: tuple[Fact, ...] = (
     UPGRADE_VAULT_RULES,
     TESSERACT_RULES,
     CORAL_RULES,
+    POSTY_NOTES,
 )
 
 

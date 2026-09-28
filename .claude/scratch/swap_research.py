@@ -17,9 +17,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 tables = [
     Table("Research", "Research Observation 1.png", "{{#invoke:Research|observations}}", "observations", "name",
-          ["name", "level", "roll", "hint", "found"], ["name", "level", "roll", "hint"], "observations"),
+          ["name", "level", "roll", "hint", "found"], ["name", "level", "roll", "hint", "found"], "observations"),
     Table("Research", "Research Posty Note 1.png", "{{#invoke:Research|postyNotes}}", "postyNotes", "description",
-          ["image", "description", "level"], ["description"], "postyNotes", by_order=True),
+          ["image", "description", "level"], ["description", "level"], "postyNotes", by_order=True),
     Table("Research", "Research Shape Purple Diamond.png", "{{#invoke:Research|shapes}}", "shapes", "name",
           ["image", "name", "effect"], ["name", "effect"], "shapes"),
 ]

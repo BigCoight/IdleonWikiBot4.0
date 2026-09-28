@@ -14,7 +14,8 @@ class PostyNote(Model):
     that string's.
 
     The Research level that unlocks note *i* is not in the data: the game's
-    ``PostyNotesOwned`` rule grants one note per ten Research levels.
+    ``PostyNotesOwned`` rule grants one note per ten Research levels, read from
+    the code into :attr:`research_level` (``core.extract.posty_notes``).
     """
 
     #: The position in ``Research[6]``, from 0. The note's picture is
@@ -30,6 +31,8 @@ class PostyNote(Model):
     #: Where the note's picture moves to.
     x: Numeric = column(3)
     y: Numeric = column(4)
+    #: The Research level the note arrives at; ``None`` where the code was not read.
+    research_level: Numeric | None = None
 
     class Meta:
         width = 5

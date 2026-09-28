@@ -3,8 +3,7 @@
 --
 -- The data lives at Module:Research/data.json and is written by the bot from
 -- the game's own lists. Do not edit that page: the next run replaces it. This
--- module is safe to edit -- it is presentation. The wiki's own facts (where
--- each observation is found, the level each Posty Note unlocks at) live on
+-- module is safe to edit -- it is presentation. The wiki's own facts live on
 -- Data:Research Notes (see Template:TableNote).
 --
 -- p.observations  every observation: name, Research level, roll, hint, place found
@@ -27,7 +26,7 @@ function p.observations(frame)
     for at, one in ipairs(data.observations) do
         rows[#rows + 1] = { key = one.name, cells = {
             name = '[[File:Research Observation ' .. at .. '.png|40px]] ' .. one.name,
-            level = T.amount(one.level), roll = T.amount(one.roll), hint = T.text(one.hint), found = '',
+            level = T.amount(one.level), roll = T.amount(one.roll), hint = T.text(one.hint), found = one.found or '',
         } }
     end
     return T.draw(frame, { name = 'observations', notes = reader(), caption = frame.args.caption,
@@ -41,7 +40,7 @@ function p.postyNotes(frame)
     for _, one in ipairs(data.postyNotes) do
         rows[#rows + 1] = { key = tostring(one.index + 1), cells = {
             image = '[[File:Research Posty Note ' .. (one.index + 1) .. '.png|80px]]',
-            description = T.text(one.text), level = '',
+            description = T.text(one.text), level = one.level and T.amount(one.level) or '',
         } }
     end
     return T.draw(frame, { name = 'postyNotes', notes = reader(), caption = frame.args.caption,
@@ -55,7 +54,8 @@ function p.shapes(frame)
         rows[#rows + 1] = { key = one.name, cells = {
             image = '[[File:Research Shape ' .. one.name .. '.png|40px]]',
             name = one.name,
-            effect = T.text(one.text, { ['}'] = string.format('%.10g', 1 + one.bonus / 100) }),
+            effect = T.text(one.text, { ['{'] = string.format('%.10g', one.bonus),
+                ['}'] = string.format('%.10g', 1 + one.bonus / 100) }),
         } }
     end
     return T.draw(frame, { name = 'shapes', notes = reader(), caption = frame.args.caption,
