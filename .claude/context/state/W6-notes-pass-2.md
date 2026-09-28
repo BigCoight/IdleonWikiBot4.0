@@ -11,17 +11,19 @@ again at pictures, names and anything a game list or rule could supply.
 | Coral Reef | Each fish's picture is the cage's `Fishie<i>` sprite; each coral's the reef's `Reef<Number2Letter[i+26]>1` picture (exported as Coral Reef Fish/Coral N, for upload) | 4 pictures -> 0; the coral names stay (`coralName`) |
 | Tasks | Each merit shop purchase's picture is `TaskShopDesc[w][i][10]`: the item's own (10 exist on the wiki) or the game's picture of the id (37 exported as `Merit Shop <id>.png`, for upload) | 48 image= notes -> 0; two had Frostbite 6 and 7 swapped |
 
+| Breeding | Territory i forages spice i (the game sets `CookingSpice<i>`); each spice is its picture (27 exported as `Cooking Spice N.png`, for upload), named after its territory, whose name the spices table reads from the Territory Fights notes | 52 -> 26 (the territory names) |
+| Alchemy | A crop is its `FarmCrop<id>` picture (already on the wiki), a spice its territory (Breeding's notes), the game's "Not Yet" filler its item id; the item materials by name | 30 -> 5 (the editors' caps) |
+
 ## Can come from the game, not yet done
 
 | Page | Notes | Source in the game |
 |---|---|---|
-| Breeding | 26 spice icons | spice `k` is picture `CookingSpice<k>`; the spice and territory names stay the wiki's |
-| Alchemy | 11 crop and spice icons | crop `id` is `FarmCrop<id>`, spice `k` `CookingSpice<k>` (for `{{Bubble}}`'s icon1) |
+| Alchemy | 5 caps ("Capped at 50%") | the bubble bonus rules in code |
 | Tome | about 90 displays | the entry's own words plus links: Data:Autolink terms |
 | Skill Mastery | 9 displays | links: Data:Autolink |
 | Caverns | 72 link= | links: Data:Autolink (to confirm per note) |
-| Talent | 9 max, 43 source | to read: the talent level caps (a code rule) and where books come from (drop tables, the Library, the Dungeon shop) |
-| Caverns | 28 approve, 5 reject | Justice outcomes the module does not draw: special cases in code (chests, per-day coins, returns), to read case by case |
+| Talent | 9 max, 43 source | star books drop as `TalentBook1` with a coded quantity (first digit n, then n digits of the TalentOrder index, then the max level: 3618100 is TalentOrder[618], max 100) from MonsterDrops, DropTables and quest rewards; DungFlurboShop rows name their talent; the VIP Library is to locate. A new repository and the talent pages' Cargo reading it: offered as its own task |
+| Caverns | 28 approve, 5 reject | the data holds each verdict's immediate effect; the deferred ones (coins per day for 10 days, returns on lost coins) are code branches keyed on the case, from JusticeAccept/JusticeReject (HolesInfo[62]): offered as its own task |
 | Caverns | 6 Gambit description/challenge | to check against HolesInfo |
 
 ## Stay the wiki's
