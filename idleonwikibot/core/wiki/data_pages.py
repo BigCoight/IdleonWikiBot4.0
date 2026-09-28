@@ -35,6 +35,7 @@ from collections.abc import Callable, Sequence
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     arcade,
+    breeding,
     bubba,
     clamworks,
     companion,
@@ -142,6 +143,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     summoning.summoning_data,
     cooking.cooking_data,
     laboratory.laboratory_data,
+    breeding.breeding_data,
 )
 
 

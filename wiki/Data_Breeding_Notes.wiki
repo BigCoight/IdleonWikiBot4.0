@@ -1,0 +1,96 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Breeding tables need that the game does not state. [[Module:Breeding]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>genetics</code>: row = the gene's name; columns <code>genetic</code>, <code>type</code>, <code>cooldown</code>, <code>effects</code>
+* <code>territories</code>: row = the fight's group name; columns <code>territory</code>, <code>group</code>, <code>health</code>, <code>enemies</code>
+* <code>spices</code>: row = the fight's group name; columns <code>territory</code>, <code>forage</code>, <code>spice</code>
+* <code>arena</code>: row = the reward's number (1 to 16); columns <code>rounds</code>, <code>reward</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|territories|The Grass Gang|territory=Grasslands}}
+{{TableNote|territories|The Carrot Crew|territory=Jungle}}
+{{TableNote|territories|Big Boy Plank and the Gs|territory=Encroaching Forest}}
+{{TableNote|territories|Branchial Heirarchy|territory=Tree Interior}}
+{{TableNote|territories|Dr. Def, phD MD|territory=Stinky Sewers}}
+{{TableNote|territories|Confetti Cake Brigade|territory=Desert Oasis}}
+{{TableNote|territories|The Giant Grumblo|territory=Beach Docks}}
+{{TableNote|territories|The Beach Boys|territory=Coarse Mountains}}
+{{TableNote|territories|The Sands of Time|territory=Twilight Desert}}
+{{TableNote|territories|The Dungeoneering Duo|territory=The Crypt}}
+{{TableNote|territories|The Stray Flock|territory=Frosty Peaks}}
+{{TableNote|territories|The Permafrost Brothers|territory=Tundra Outback}}
+{{TableNote|territories|The Coolest Beats|territory=Crystal Caverns}}
+{{TableNote|territories|The Cursed Shepherd Boy|territory=Pristalle Lake}}
+{{TableNote|territories|The Blue Jeans Group|territory=Nebulon Mantle}}
+{{TableNote|territories|The Big Fissure Wurm|territory=Starfield Skies}}
+{{TableNote|territories|Calamity Clammies|territory=Shores of Eternity}}
+{{TableNote|territories|The Suggma Ballers|territory=Molten Bay}}
+{{TableNote|territories|The Juicer Gang|territory=Smokey Lake}}
+{{TableNote|territories|The Ultrawurm et All|territory=Wurm Catacombs}}
+{{TableNote|territories|The Dihydrogen Monoxiders|territory=Spirit Fields}}
+{{TableNote|territories|Mama Mia and the Babbies|territory=Bamboo Forest}}
+{{TableNote|territories|Mr Johnson's Pottery Class|territory=Lullaby Airways}}
+{{TableNote|territories|Green Eggs and BLAM|territory=Dharma Mesa}}
+{{TableNote|territories|The Doodling School|territory=Shallow Shoals}}
+{{TableNote|territories|The Koi Gee Biv Crew|territory=Murky Trenches}}
+{{TableNote|spices|The Grass Gang|territory=Grasslands|spice={{Icons|Grasslands Spice|text=Grasslands Spice}}}}
+{{TableNote|spices|The Carrot Crew|territory=Jungle|spice={{Icons|Jungle Spice|text=Jungle Spice}}}}
+{{TableNote|spices|Big Boy Plank and the Gs|territory=Encroaching Forest|spice={{Icons|Encroaching Forest Spice|text=Encroaching Forest Spice}}}}
+{{TableNote|spices|Branchial Heirarchy|territory=Tree Interior|spice={{Icons|Tree Interior Spice|text=Tree Interior Spice}}}}
+{{TableNote|spices|Dr. Def, phD MD|territory=Stinky Sewers|spice={{Icons|Stinky Sewers Spice|text=Stinky Sewers Spice}}}}
+{{TableNote|spices|Confetti Cake Brigade|territory=Desert Oasis|spice={{Icons|Desert Oasis Spice|text=Desert Oasis Spice}}}}
+{{TableNote|spices|The Giant Grumblo|territory=Beach Docks|spice={{Icons|Beach Docks Spice|text=Beach Docks Spice}}}}
+{{TableNote|spices|The Beach Boys|territory=Coarse Mountains|spice={{Icons|Coarse Mountains Spice|text=Coarse Mountains Spice}}}}
+{{TableNote|spices|The Sands of Time|territory=Twilight Desert|spice={{Icons|Twilight Desert Spice|text=Twilight Desert Spice}}}}
+{{TableNote|spices|The Dungeoneering Duo|territory=The Crypt|spice={{Icons|The Crypt Spice|text=The Crypt Spice}}}}
+{{TableNote|spices|The Stray Flock|territory=Frosty Peaks|spice={{Icons|Frosty Peaks Spice|text=Frosty Peaks Spice}}}}
+{{TableNote|spices|The Permafrost Brothers|territory=Tundra Outback|spice={{Icons|Tundra Outback Spice|text=Tundra Outback Spice}}}}
+{{TableNote|spices|The Coolest Beats|territory=Crystal Caverns|spice={{Icons|Crystal Caverns Spice|text=Crystal Caverns Spice}}}}
+{{TableNote|spices|The Cursed Shepherd Boy|territory=Pristalle Lake|spice={{Icons|Pristalle Lake Spice|text=Pristalle Lake Spice}}}}
+{{TableNote|spices|BRuh|territory=Nebulon Mantle|spice={{Icons|Nebulon Mantle Spice|text=Nebulon Mantle Spice}}}}
+{{TableNote|spices|The Blue Jeans Group|territory=Starfield Skies|spice={{Icons|Starfield Skies Spice|text=Starfield Skies Spice}}}}
+{{TableNote|spices|The Big Fissure Wurm|territory=Shores of Eternity|spice={{Icons|Shores of Eternity Spice|text=Shores of Eternity Spice}}}}
+{{TableNote|spices|Calamity Clammies|territory=Molten Bay|spice={{Icons|Molten Bay Spice|text=Molten Bay Spice}}}}
+{{TableNote|spices|The Suggma Ballers|territory=Smokey Lake|spice={{Icons|Smokey Lake Spice|text=Smokey Lake Spice}}}}
+{{TableNote|spices|The Juicer Gang|territory=Wurm Catacombs|spice={{Icons|Wurm Catacombs Spice|text=Wurm Catacombs Spice}}}}
+{{TableNote|spices|The Ultrawurm et All|territory=Spirit Fields|spice={{Icons|Spirit Fields Spice|text=Spirit Fields Spice}}<br>Reach {{Area|Gooble Goop Creek}} to unlock [[Breeding#Territory Battles|its battle]]}}
+{{TableNote|spices|The Dihydrogen Monoxiders|territory=Bamboo Forest|spice={{Icons|Bamboo Forest Spice|text=Bamboo Forest Spice}}<br>Reach {{Area|Bamboo Laboredge}} to unlock [[Breeding#Territory Battles|its battle]]}}
+{{TableNote|spices|Mama Mia and the Babbies|territory=Lullaby Airways|spice={{Icons|Lullaby Airways Spice|text=Lullaby Airways Spice}}<br>Reach {{Area|Sleepy Skyline}} to unlock [[Breeding#Territory Battles|its battle]]}}
+{{TableNote|spices|Mr Johnson's Pottery Class|territory=Dharma Mesa|spice={{Icons|Dharma Mesa Spice|text=Dharma Mesa Spice}}<br>Reach {{Area|Yolkrock Basin}} to unlock [[Breeding#Territory Battles|its battle]]}}
+{{TableNote|spices|Green Eggs and BLAM|territory=Shallow Shoals|spice={{Icons|Shallow Shoals Spice|text=Shallow Shoals Spice}}<br>Reach {{Area|Doodle Reef}} to unlock [[Breeding#Territory Battles|its battle]]}}
+{{TableNote|spices|The Doodling School|territory=Murky Trenches|spice={{Icons|Murky Trenches Spice|text=Murky Trenches Spice}}<br>Reach {{Area|Murky Trenches}} to unlock [[Breeding#Territory Battles|its battle]]}}
+{{TableNote|arena|1|rounds=2}}
+{{TableNote|arena|2|rounds=5}}
+{{TableNote|arena|3|rounds=8}}
+{{TableNote|arena|4|rounds=12}}
+{{TableNote|arena|5|rounds=15}}
+{{TableNote|arena|6|rounds=20}}
+{{TableNote|arena|7|rounds=25}}
+{{TableNote|arena|8|rounds=35}}
+{{TableNote|arena|9|rounds=50}}
+{{TableNote|arena|10|rounds=65}}
+{{TableNote|arena|11|rounds=80}}
+{{TableNote|arena|12|rounds=100}}
+{{TableNote|arena|13|rounds=125}}
+{{TableNote|arena|14|rounds=150}}
+{{TableNote|arena|15|rounds=175}}
+{{TableNote|arena|16|rounds=200}}
+|}

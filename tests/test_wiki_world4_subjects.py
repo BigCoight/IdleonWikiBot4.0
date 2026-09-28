@@ -10,12 +10,13 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import cooking, laboratory
+from idleonwikibot.core.wiki.subjects import breeding, cooking, laboratory
 from idleonwikibot.repos.version import Version
 
 BUILDERS = [
     cooking.cooking_data,
     laboratory.laboratory_data,
+    breeding.breeding_data,
 ]
 
 
@@ -41,3 +42,12 @@ def test_laboratory_on_build_122(extracted: Callable[[str], Version]) -> None:
     nodes = _page(laboratory.laboratory_data, extracted("1.22"))["nodes"]
     assert len(nodes) == 18
     assert nodes[0]["name"] == "Animal Farm"
+
+
+def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
+    page = _page(breeding.breeding_data, extracted("1.22"))
+    assert [len(page[k]) for k in ("genes", "territories", "arena")] == [34, 27, 16]
+    # Column 2 of a gene is its ability's cooldown: the Fighter's is 5.
+    assert (page["genes"][0]["name"], page["genes"][0]["cooldown"]) == ("Fighter", 5.0)
+    # The Nebulon Mantle's fight group is named BRuh in the game.
+    assert page["territories"][14]["group"] == "BRuh"

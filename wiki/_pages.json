@@ -8,6 +8,10 @@
   "title": "Data:Autolink"
  },
  {
+  "file": "Data_Breeding_Notes.wiki",
+  "title": "Data:Breeding Notes"
+ },
+ {
   "file": "Data_Bubba_Notes.wiki",
   "title": "Data:Bubba Notes"
  },
@@ -198,6 +202,10 @@
  {
   "file": "Module_Autolink.lua",
   "title": "Module:Autolink"
+ },
+ {
+  "file": "Module_Breeding.lua",
+  "title": "Module:Breeding"
  },
  {
   "file": "Module_Bubba.lua",

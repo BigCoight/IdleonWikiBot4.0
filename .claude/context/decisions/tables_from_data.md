@@ -412,3 +412,18 @@ typed: the jewels and nanochips (their rows are {{LabTableRow}} calls that
 store Used-in rows other pages query) and The Rift's challenges (the HP is a
 formula in `_customBlock_RiftStuff`, and how many levels to show is not
 settled: the monster ladder holds 70 rungs, the wiki shows 66).
+
+**330. Breeding's genetics, territory fights, territories' foraging and Arena
+rewards are drawn from data.** `PetGene.x2` is the ability's `cooldown` (a pet
+battle fires the ability when its timer reaches it and restarts the timer at
+0.3 of it; an export key change). Gene types are drawn Red as Fighter, Green
+as Forager, Special as Special, and the fourth (Shiny's) as a dash. The
+territories' names and spice pictures are the editors' columns; the foraging
+table pairs by forage amount, which is each territory's own. The game's
+Special gene is now Shiny, with new text. The Nebulon Mantle's fight group is
+named BRuh in the game; the wiki's fights table has no row for it, and the
+foraging table none for The Koi Gee Biv Crew. The Arena's rewards are drawn in
+title case; the rounds are the editors' column. Left typed: the unlockable
+mobs (four tables, one per world), the egg rarities, breedability, shiny
+levels, the pet arena waves and the Upgrade Tab (its costs are totals of a
+formula).

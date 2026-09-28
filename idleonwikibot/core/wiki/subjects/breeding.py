@@ -1,0 +1,70 @@
+"""``Module:Breeding/data.json``: Breeding's genetics, territories and arena bonuses.
+
+- **Genetics** (`PetGeneRepo`): each gene, its type, ability cooldown, and its
+  fighting and secondary effects.
+- **Territories** (`TerritoryFightRepo`, `MonsterRepo`): each territory's group,
+  the foraging it needs, and its enemies by name with their health.
+- **Arena bonuses** (`ArenaBonusRepo`): each reward, in the game's order.
+"""
+
+from __future__ import annotations
+
+import json
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.world4.arena_bonus_repo import ArenaBonusRepo
+from idleonwikibot.repos.world4.pet_gene_repo import PetGeneRepo
+from idleonwikibot.repos.world4.territory_fight_repo import TerritoryFightRepo
+
+
+def said(text: object) -> str:
+    """The game's text with its underscores made spaces."""
+    raw = text.raw if isinstance(text, GameText) else str(text)
+    return raw.replace("_", " ")
+
+
+def breeding_data(source: Source, version: str) -> DataPage:
+    """Breeding's genetics, territories and arena bonuses."""
+    monsters = source.repo(MonsterRepo)
+
+    def monster(key: str) -> str:
+        one = monsters.get(key)
+        return said(one.name) if one is not None else key
+
+    payload = {
+        "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
+        "genes": [
+            {
+                "name": said(one.name),
+                "type": one.ability_type.name,
+                "cooldown": one.cooldown,
+                "fighting": said(one.description),
+                "secondary": said(one.combat_description),
+            }
+            for _key, one in source.repo(PetGeneRepo).items()
+        ],
+        "territories": [
+            {
+                "group": said(one.battle_name),
+                "forage": one.trek_req,
+                "enemies": [
+                    {"name": monster(enemy.id), "health": enemy.health}
+                    for enemy in one.enemies
+                ],
+            }
+            for _key, one in source.repo(TerritoryFightRepo).items()
+        ],
+        "arena": [
+            {"rank": one.rank, "text": said(one.description)}
+            for one in source.repo(ArenaBonusRepo).as_list
+        ],
+    }
+    return DataPage(
+        title="Module:Breeding/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Breeding-data.json",
+    )
