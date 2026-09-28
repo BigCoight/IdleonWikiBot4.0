@@ -7,7 +7,7 @@
 | **Model** | **Opus** |
 | **Effort** | **`high`** — `/effort high` |
 | **Size** | **L** |
-| **Status** | **Ready.** Part 1's inventory is on `main`. The worker's first stop is the question round: a proposed order in subject families, and the brief's questions, before anything is built. |
+| **Status** | **Waits for W7** (the Sailing map), by the maintainer's order. Then ready: part 1's inventory is on `main`. The worker's first stop is the question round: a proposed order in subject families, and the brief's questions, before anything is built. |
 
 **Why this model.** Opus: the task touches more articles than any other, each owned by editors, and every batch pairs a data finding with a migration that must carry editor-written facts word for word.
 
