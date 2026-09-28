@@ -232,6 +232,10 @@
   "title": "Data:Weekly Battles Notes"
  },
  {
+  "file": "Data_Worship_Notes.wiki",
+  "title": "Data:Worship Notes"
+ },
+ {
   "file": "Data_Zenith_Market_Notes.wiki",
   "title": "Data:Zenith Market Notes"
  },
@@ -490,6 +494,10 @@
  {
   "file": "Module_Wikitext.lua",
   "title": "Module:Wikitext"
+ },
+ {
+  "file": "Module_Worship.lua",
+  "title": "Module:Worship"
  },
  {
   "file": "Module_ZenithMarket.lua",

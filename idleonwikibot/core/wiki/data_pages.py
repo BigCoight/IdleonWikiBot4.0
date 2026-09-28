@@ -77,6 +77,7 @@ from idleonwikibot.core.wiki.subjects import (
     tome,
     upgrade_vault,
     weekly_battles,
+    worship,
     zenith_market,
 )
 from idleonwikibot.core.wiki.subjects.caverns import page as caverns_page
@@ -164,6 +165,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     tesseract.tesseract_data,
     dungeon_items.dungeon_items_data,
     star_signs.star_signs_data,
+    worship.worship_data,
 )
 
 

@@ -526,3 +526,14 @@ the article, after the module call; `table_swap` refuses a table whose store
 calls are not all in carried cells. Left typed: the constellations
 (`ConstellationRepo` holds 64 against the wiki's 49, their areas are map
 names, and the requirements carry progress readouts).
+
+**342. Batch 11 (World 3 skills): Worship's prayers are drawn from
+`PrayerRepo`.** A prayer's value at level L is its level-1 value times
+max(1, 1 + (L - 1) / 10) (read in the code for the curse); the ranges run from
+level 1 to the prayer's highest level, and a bonus or curse with no value has
+none. The soul is named through `ItemRepo`. Ruck Sack and Fibers of Absence now
+reach level 50 (30 - 177; the wiki had 117, level 30's), and Antifun Spirit's
+level 10 gives 700 - 1330 (the wiki had 1130). Left typed in World 3: the
+totems and towers (rows of {{Shrine/row}} and {{Tower/row}} with their own
+calculators), worship enemies, Construction's cogs, flags and refinery, and
+Trapping's tables.
