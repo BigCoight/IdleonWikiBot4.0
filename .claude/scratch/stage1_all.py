@@ -114,9 +114,25 @@ def as_data(text: str) -> object:
     return json.loads(text, parse_int=float)
 
 
+def vials_row(args: list[str]) -> str:
+    """{{Alchemy/vialsrow}}'s row without its {{Usedin/datarow}} store."""
+    name, item, score, liquid, text = (args + [""] * 5)[:5]
+    return "\n".join(["|-", f"|<h6>{name}</h6>", f"|{{{{ItemDisplay|{item}}}}}",
+                      f'| style="text-align:center;" |{score}', f"|{{{{ItemDisplay|{liquid}}}}}", f"| {text}"])
+
+
+#: Row templates that store as they draw: the sandbox's live side writes their rows plainly.
+STORING_ROWS = {"Alchemy/vialsrow": vials_row}
+
+
 def without_stores(text: str) -> str:
     for store in reversed(list(STORES.finditer(text))):
         text = text[:store.start()] + text[call_end(text, store.start()):]
+    for template, row in STORING_ROWS.items():
+        for call in reversed(template_calls(text, template)):
+            end = call_end(text, call.start())
+            args = table_swap.split_top(text[call.start() + 2:end - 2], "|")[1:]
+            text = text[:call.start()] + row(args) + text[end:]
     return text
 
 

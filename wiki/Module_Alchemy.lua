@@ -14,7 +14,7 @@
 --               count=<purchases>; group=1 joins purchases of one price)
 -- p.shopOdds    what a random purchase gives, and the chance of each (item=<name>)
 -- p.vials       the vials: the item that finds each, the roll it needs, its
---               liquid and bonus
+--               liquid and bonus (an item's use in a vial is on the item's page)
 -- p.vialLevels  what each vial level takes
 -- p.sigils      the sigils: charge needed and bonus at each level
 -- p.gift        the Level Up Gift's drops
@@ -206,8 +206,6 @@ end
 
 function p.vials(frame)
     local rows = {}
-    local levels = data.vialLevels
-    local total = levels[#levels] and levels[#levels].totalMaterial or 0
     for _, one in ipairs(data.vials) do
         local name = T.name(one.name)
         local text = T.text(one.text, { ['{'] = growth(one.func, one.x1, one.x2) })
@@ -218,9 +216,7 @@ function p.vials(frame)
             item = one.itemName and ('{{ItemDisplay|' .. one.itemName .. '}}') or '',
             score = one.score and tostring(one.score) or '',
             liquid = one.liquid and ('{{ItemDisplay|' .. LIQUIDS[one.liquid] .. '}}') or '',
-            text = text .. ((note and note ~= '') and ('<br>' .. note) or '') .. (one.itemName and ('{{Usedin/datarow|icon=Vial-level-1|item=' .. one.itemName ..
-                '|source=Alchemy/Vials#' .. name .. '{{!}}' .. name .. '|type=Alchemy Vials{{Tooltip|' .. text ..
-                '}}|amount=' .. string.format('%.0f', total) .. '}}') or ''),
+            text = text .. ((note and note ~= '') and ('<br>' .. note) or ''),
         } }
     end
     return T.draw(frame, { name = 'vials', notes = reader(), caption = frame.args.caption,

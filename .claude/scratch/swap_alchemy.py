@@ -7,7 +7,9 @@
   the module computes from the game, replaced whole. The gift's notes that the
   drawn conditions do not already say are carried by name below.
 - Alchemy/Vials: the vials and the vial levels, replaced whole; the editors' two
-  vial notes and the level colours' names are carried by name below.
+  vial notes and the level colours' names are carried by name below. The old
+  rows' {{Usedin/datarow}} stores go with them: an item's use in a vial is on
+  the item's page, from the bot's item data.
 
     python .claude/scratch/swap_alchemy.py DATA.json DRAFTS.json [--go]
 """
