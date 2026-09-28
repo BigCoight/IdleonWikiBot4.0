@@ -87,6 +87,10 @@ class Table:
     #: only for a footnote or calculator, never for words or figures of its own
     #: (the Vault's costs, where the wiki adds a total worked out on its own terms).
     strict: tuple[str, ...] = ()
+    #: Editors' columns carried under another argument name, which the module
+    #: draws beside the game's own cell rather than in its place (Coral Reef's
+    #: coral names, beside the game's coral picture).
+    rename: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -428,18 +432,21 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 divider = None
             args = row_args
             for column, live, new in zip(table.columns, cells, drafted_cells):
+                if column == "image" and column in table.strict:
+                    # The game's own picture, drawn from its files: it stands.
+                    continue
                 if column == "image":
                     # Pictures compare by file name; plain text sets files aside.
                     if sorted(files(live)) != sorted(files(new)) and live.strip():
-                        args.append(f"{column}={live.strip()}")
+                        args.append(f"{table.rename.get(column, column)}={live.strip()}")
                     continue
                 if files(live) and sorted(files(live)) != sorted(files(new)):
                     # A cell showing a picture and a name: the wiki's picture stands.
-                    args.append(f"{column}={live.strip()}")
+                    args.append(f"{table.rename.get(column, column)}={live.strip()}")
                     continue
                 if ADDS.search(live) and not ADDS.search(new) and live.strip():
                     # A footnote or calculator is the editors' addition to the cell: it stands.
-                    args.append(f"{column}={live.strip()}")
+                    args.append(f"{table.rename.get(column, column)}={live.strip()}")
                     continue
                 if plain(live) == plain(new):
                     continue
@@ -459,7 +466,7 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                     beyond = unfilled = False
                 if editors or unfilled or (beyond and column in table.game and MARKUP.search(unnumbered(live))):
                     if live.strip():
-                        args.append(f"{column}={live.strip()}")
+                        args.append(f"{table.rename.get(column, column)}={live.strip()}")
                 else:
                     result.changed.append(f"{table.name}: {game_key}: {column} {live.strip()[:60]!r} -> the game's")
             if args:

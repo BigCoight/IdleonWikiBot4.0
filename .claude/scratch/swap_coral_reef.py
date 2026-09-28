@@ -19,7 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 tables = [
     Table("Coral Reef", "Coral Fishy Yellow.gif", "{{#invoke:CoralReef|fish}}", "fish", "pow",
-          ["image", "coral", "place", "pow"], ["place", "pow"], "fish", match_on="pow"),
+          ["image", "coral", "place", "pow"], ["place", "pow"], "fish", match_on="pow",
+          strict=("image",), rename={"coral": "coralName"}),
     Table("Coral Kid", "!Upgrade #||Effect", "{{#invoke:CoralReef|kid}}", "kid", "number",
           ["number", "effect", "unlock", "cost"], ["number", "effect", "unlock", "cost"], "kid", by_order=True),
     Table("Dancing Coral", "!Coral Type", "{{#invoke:CoralReef|dancing}}", "dancing", "cost",

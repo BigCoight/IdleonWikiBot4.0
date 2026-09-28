@@ -4,8 +4,8 @@
 -- The data lives at Module:CoralReef/data.json and is written by the bot from
 -- the game's own lists and code. Do not edit that page: the next run replaces
 -- it. This module is safe to edit -- it is presentation. The wiki's own facts
--- (each fish's picture and the coral it unlocks, which the game only draws)
--- live on Data:Coral Reef Notes (see Template:TableNote).
+-- (the corals' names: the game draws corals only as pictures) live on
+-- Data:Coral Reef Notes (see Template:TableNote).
 --
 -- p.fish     the reef's fish: picture, coral unlocked, place, POW required
 -- p.kid      Coral Kid's upgrades: number, effect, unlocked at, cost
@@ -26,11 +26,20 @@ local function figure(value)
     return string.format('%.10g', value)
 end
 
+-- Fish i is drawn by the game as its Fishie<i> sprite, and unlocks coral i,
+-- drawn as the reef's picture of it: both uploaded under the wiki's names
+-- below. The coral's name is the wiki's (the game draws corals only as
+-- pictures): the notes page's coralName.
 function p.fish(frame)
     local rows = {}
     for _, one in ipairs(data.fish) do
-        rows[#rows + 1] = { key = tostring(one.index), cells = {
-            image = '', coral = '', place = one.place or '', pow = T.amount(one.pow),
+        local key = tostring(one.index)
+        local note = reader().get('fish', key) or {}
+        local name = note.coralName and note.coralName ~= '' and (' ' .. note.coralName) or ''
+        rows[#rows + 1] = { key = key, cells = {
+            image = '[[File:Coral Reef Fish ' .. (one.index + 1) .. '.gif|100px|link=]]',
+            coral = '[[File:Coral Reef Coral ' .. (one.index + 1) .. '.png|40px|link=]]' .. name,
+            place = one.place or '', pow = T.amount(one.pow),
         } }
     end
     return T.draw(frame, { name = 'fish', notes = reader(), caption = frame.args.caption,
