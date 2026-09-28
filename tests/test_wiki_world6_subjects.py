@@ -57,6 +57,8 @@ def test_sneaking_on_build_122(extracted: Callable[[str], Version]) -> None:
     ]
     straw = next(one for one in page["hats"] if one["name"] == "Straw Hat")
     assert straw["drops"] == [{"floor": 1, "chance": 0.1}, {"floor": 2, "chance": 0.05}]
+    # A symbol's column 3 multiplies the slot's base chance: 1x, 5x, 20x.
+    assert [one["chance"] for one in page["symbols"]] == [1, 5, 20]
     # hand_kind: 1 the nunchaku, 2 the kunai, 0 the gloves.
     assert sorted(one["hand"] for one in page["hands"]) == [0] * 3 + [1] * 5 + [2] * 4
 

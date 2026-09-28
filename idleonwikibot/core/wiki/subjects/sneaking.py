@@ -10,8 +10,8 @@
   amount per level and cost.
 - **Emporium** (`JadeEmporiumOrderRepo`, `JadeUpgradeRepo`): the Jade Emporium's
   upgrades in the order the Emporium shows them, placeholders left out.
-- **Items** (`NinjaItemRepo`): helmets, weapons and gloves, charms, gemstones and
-  pristine charms, each with the floors that drop it and the chance on each; a
+- **Items** (`NinjaItemRepo`): helmets, weapons and gloves, charms, gemstones,
+  symbols (with the multiplier each puts on a slot's chance) and pristine charms, each with the floors that drop it and the chance on each; a
   drop a mastery rank adds carries the rank, and the class it needs on the
   account where it needs one.
 """
@@ -31,6 +31,7 @@ from idleonwikibot.models.world6.ninja_item import (
     NinjaHat,
     NinjaItem,
     NinjaPristineCharm,
+    NinjaSymbol,
 )
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.repos.world6.jade_upgrade_repo import JadeUpgradeRepo
@@ -201,6 +202,11 @@ def sneaking_data(source: Source, version: str) -> DataPage:
             }
             for key, one in items
             if isinstance(one, NinjaGemstone)
+        ],
+        "symbols": [
+            {"id": key, "name": said(one.name), "chance": one.chance_multiplier}
+            for key, one in items
+            if isinstance(one, NinjaSymbol)
         ],
         "pristine": [
             {

@@ -23,6 +23,7 @@ The tables and their columns:
 * <code>helmets</code>: row = the helmet's name; columns <code>name</code>, <code>drop</code>, <code>source</code>
 * <code>weapons</code>: row = the weapon's or glove's name; columns <code>item</code>, <code>base</code>, <code>drop</code>, <code>source</code>
 * <code>gems</code>: row = the gemstone's name; columns <code>item</code>, <code>description</code>, <code>drop</code>, <code>source</code>
+* <code>symbols</code>: row = the symbol's name; columns <code>item</code>, <code>bonus</code>
 * <code>pristine</code>: row = the pristine charm's name; columns <code>charm</code>, <code>bonus</code>
 * <code>charms</code>: row = the charm's name; columns <code>item</code>, <code>description</code>, <code>drop</code>, <code>source</code>
 

@@ -17,6 +17,7 @@
 -- p.charms     charms: name, bonus, drop chance, floor
 -- p.gems       gemstones by the Sneak Mastery rank that adds them: drop chance, floor
 -- p.pristine   pristine charms, two to a row: name, bonus
+-- p.symbols    symbols: name, the multiplier each puts on a slot's base chance
 
 local data = mw.loadJsonData('Module:Sneaking/data.json')
 local T = require('Module:GameTable')
@@ -290,6 +291,17 @@ function p.pristine(frame)
     end
     return T.draw(frame, { name = 'pristine', notes = reader(), class = 'wikitable mw-collapsible', head = false,
         perRow = 2, columns = { { id = 'charm' }, { id = 'bonus' } }, rows = rows })
+end
+
+function p.symbols(frame)
+    local rows = {}
+    for _, one in ipairs(data.symbols) do
+        rows[#rows + 1] = { key = one.name, cells = {
+            item = icon(one.name), bonus = string.format('%.10g', one.chance) .. 'x Base Chance',
+        } }
+    end
+    return T.draw(frame, { name = 'symbols', notes = reader(),
+        columns = { { id = 'item', head = 'Item' }, { id = 'bonus', head = 'Bonus' } }, rows = rows })
 end
 
 return p

@@ -17,6 +17,8 @@ from table_swap import Table, notes_head, run  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 tables = [
+    Table("Sneaking", "{{Icons|Lesser Symbol|", "{{#invoke:Sneaking|symbols}}", "symbols", "item",
+          ["item", "bonus"], ["item", "bonus"], "symbols"),
     Table("Sneaking", "!#!!Boss!!Loot Table", "{{#invoke:Sneaking|floors}}", "floors", "floor",
           ["floor", "boss", "loot", "stealth", "door", "coins", "exp"],
           ["floor", "boss", "loot", "stealth", "door", "coins", "exp"], "floors"),
@@ -45,6 +47,7 @@ gem_rank = {one["name"]: (one["drops"][0]["rank"] if one["drops"] else 0, one["d
 keys = {"floors": [str(one["floor"]) for one in data["floors"]],
         "gems": sorted(gem_rank, key=lambda name: gem_rank[name]),
         "pristine": [one["name"] for one in data["pristine"]],
+        "symbols": [one["name"] for one in data["symbols"]],
         "untie": [str(one["slot"] + 1) for one in data["twins"] if one["slot"] > 0],
         "upgrades": [one["name"] for one in data["upgrades"]],
         "emporium": [one["name"] for one in data["emporium"]],
@@ -60,6 +63,7 @@ doc = """* <code>floors</code>: row = the floor's number (1 to 12); columns <cod
 * <code>helmets</code>: row = the helmet's name; columns <code>name</code>, <code>drop</code>, <code>source</code>
 * <code>weapons</code>: row = the weapon's or glove's name; columns <code>item</code>, <code>base</code>, <code>drop</code>, <code>source</code>
 * <code>gems</code>: row = the gemstone's name; columns <code>item</code>, <code>description</code>, <code>drop</code>, <code>source</code>
+* <code>symbols</code>: row = the symbol's name; columns <code>item</code>, <code>bonus</code>
 * <code>pristine</code>: row = the pristine charm's name; columns <code>charm</code>, <code>bonus</code>
 * <code>charms</code>: row = the charm's name; columns <code>item</code>, <code>description</code>, <code>drop</code>, <code>source</code>"""
 run("Sneaking", "Data:Sneaking Notes", tables, sys.argv[2], keys, notes_head("Sneaking", doc),

@@ -139,15 +139,19 @@ class NinjaGemstone(NinjaItem):
 class NinjaSymbol(NinjaItem):
     """A symbol, which upgrades the charm slot it sits in.
 
-    **Nothing in the deciphered logic reads its columns**, so both numbers keep
-    their neutral names. The charms' shape would fit them, and fitting is not
-    evidence.
+    Using one succeeds when a random draw is below the slot's base chance
+    (``_customBlock_Thingies("SneakSymbolChanceBase")``) times column 3, so
+    column 3 is the symbol's :attr:`chance_multiplier`. Columns 1 and 5 keep
+    neutral names: column 1 is only drawn as a figure when the symbol is used,
+    and nothing reads column 5.
     """
 
-    #: Read by nothing in the deciphered logic.
+    #: Drawn as a figure when the symbol is used; read by no rule.
     x1: str = column(1)
-    x2: str = column(3)
+    #: What the slot's base chance to level up is multiplied by.
+    chance_multiplier: Numeric = column(3)
     description: DisplayText = column(4)
+    #: Read by nothing in the deciphered logic.
     x3: str = column(5)
 
 
