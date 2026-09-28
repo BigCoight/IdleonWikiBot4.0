@@ -35,6 +35,7 @@ from idleonwikibot.core.extract.orion_poppy_bonuses import ORION_POPPY_BONUSES
 from idleonwikibot.core.extract.posty_notes import POSTY_NOTES
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
+from idleonwikibot.core.extract.sneaking_charm_rule import SNEAKING_CHARM_RULE
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
@@ -74,6 +75,7 @@ FACTS: tuple[Fact, ...] = (
     TESSERACT_RULES,
     CORAL_RULES,
     POSTY_NOTES,
+    SNEAKING_CHARM_RULE,
 )
 
 

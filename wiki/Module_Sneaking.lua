@@ -157,7 +157,9 @@ function p.upgrades(frame)
     for _, one in ipairs(data.upgrades) do
         rows[#rows + 1] = { key = one.name, cells = {
             upgrade = '[[File:' .. one.name .. '.png|link=]]<br>' .. one.name,
-            bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel) }),
+            -- { is the bonus, } the bonus as a multiplier.
+            bonus = T.text(one.text, { ['{'] = T.perLevel(one.perLevel),
+                ['}'] = '(1 + ' .. T.perLevel(one.perLevel / 100) .. ')' }),
             cost = "'''Base Cost:''' " .. T.amount(one.costBase) .. "<br>'''Increment:''' " ..
                 string.format('%.10g', one.costExponent) .. 'x',
         } }
@@ -235,17 +237,36 @@ function p.weapons(frame)
         columns = { { id = 'item' }, { id = 'base' }, { id = 'drop' }, { id = 'source' } }, rows = rows })
 end
 
+-- A charm's bonus from level 0 to its limit (the game's ItemStat).
+local function charmRange(one)
+    if not one.low then return nil end
+    return '{' .. string.format('%.10g', one.low) .. ' to ' .. string.format('%.10g', one.high) .. ' by level}'
+end
+
 function p.charms(frame)
     local rows = {}
     for _, one in ipairs(data.charms) do
         local chance, source = drops(one.drops, true)
+        local range = charmRange(one)
         rows[#rows + 1] = { key = one.name, cells = {
-            item = icon(one.name, 'Charm '), description = T.text(one.text), drop = chance, source = source,
+            item = icon(one.name, 'Charm '),
+            description = T.text(one.text, { ['{'] = range, ['}'] = range and ('(1 + ' .. range .. ' ÷ 100)') }),
+            drop = chance, source = source,
         } }
     end
     return T.draw(frame, { name = 'charms', notes = reader(), class = 'wikitable mw-collapsible',
         columns = { { id = 'item', head = 'Item' }, { id = 'description', head = 'Description' },
             { id = 'drop', head = 'Drop Rate' }, { id = 'source', head = 'Source' } }, rows = rows })
+end
+
+-- A gemstone's label as its collection draws it: { is +, } the bonus from
+-- the first gem to its limit, $ that bonus as a discount.
+local function gem(one)
+    if not one.text then return '' end
+    local low, high = string.format('%.10g', one.base), string.format('%.10g', one.base + one.scale)
+    local range = '{' .. low .. ' to ' .. high .. ' by gems collected}'
+    return T.text(one.text, { ['{'] = '+', ['}'] = range,
+        ['$'] = '100 × (1 − 1 ÷ (1 + ' .. range .. ' ÷ 100))' })
 end
 
 function p.gems(frame)
@@ -266,7 +287,7 @@ function p.gems(frame)
         for _, one in ipairs(ranks[rank]) do
             local chance, source = drops(one.drops, false)
             rows[#rows + 1] = { key = one.name, cells = {
-                item = icon(one.name, 'Gem '), description = '', drop = chance, source = source,
+                item = icon(one.name, 'Gem '), description = gem(one), drop = chance, source = source,
             } }
         end
     end

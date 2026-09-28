@@ -47,6 +47,11 @@ def test_build_122_holds_the_rows_the_wiki_tables_draw(
 def test_sneaking_on_build_122(extracted: Callable[[str], Version]) -> None:
     version = extracted("1.22")
     page = _page(sneaking.sneaking_data, version)
+    # A charm runs from its base to twice its growth (the game's ItemStat); a
+    # gemstone's label is the collection's own.
+    log = next(one for one in page["charms"] if one["name"] == "Ninja Log")
+    assert (log["low"], log["high"]) == (8, 26)
+    assert page["gems"][0]["text"] == "{}% Stealth @ for all Ninjas"
     assert [
         len(page[k]) for k in ("twins", "upgrades", "emporium", "hats", "hands", "charms")
     ] == [12, 28, 47, 15, 12, 25]

@@ -33,6 +33,7 @@ from idleonwikibot.models.world6.ninja_item import (
     NinjaPristineCharm,
     NinjaSymbol,
 )
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 from idleonwikibot.repos.world6.jade_upgrade_repo import JadeUpgradeRepo
 from idleonwikibot.repos.world6.ninja_item_repo import NinjaItemRepo
@@ -43,6 +44,7 @@ from idleonwikibot.repos.world6.sneaking_mastery_loot_repo import SneakingMaster
 from idleonwikibot.repos.world6.sneaking_mastery_scaling_repo import (
     SneakingMasteryScalingRepo,
 )
+from idleonwikibot.repos.world6.sneaking_rules_repo import SneakingRulesRepo
 
 #: The data page's key for each floor figure.
 FIGURE_KEYS = {
@@ -118,6 +120,9 @@ def _floors(source: Source, gear: dict[str, NinjaItem]) -> list[dict[str, Any]]:
     ]
 
 
+#: The `RANDOlist` entry holding the gemstones' labels.
+GEM_LABELS = "ninja_upgrade_bonus_desc"
+
 def sneaking_data(source: Source, version: str) -> DataPage:
     """Sneaking's floors, twins, upgrades, Jade Emporium and items."""
     drops = _drops(source)
@@ -127,6 +132,10 @@ def sneaking_data(source: Source, version: str) -> DataPage:
     }
     items = source.repo(NinjaItemRepo).items()
     gear = dict(items)
+    rules = source.repo(SneakingRulesRepo).by_key.get("sneaking")
+    # The gemstones' labels, in the gemstones' order, as the collection draws them.
+    rando = source.repo(RandoListRepo).by_key.get(GEM_LABELS)
+    labels = list(rando.elements) if rando is not None else []
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "floors": _floors(source, gear),
@@ -187,6 +196,9 @@ def sneaking_data(source: Source, version: str) -> DataPage:
                 "text": said(one.bonus),
                 "base": one.base_value,
                 "growth": one.growth,
+                # From level 0 to its limit, by the game's ItemStat.
+                "low": min(one.base_value, one.growth) if rules else None,
+                "high": 2 * one.growth if rules else None,
                 "drops": drops.get(key, []),
             }
             for key, one in items
@@ -198,10 +210,11 @@ def sneaking_data(source: Source, version: str) -> DataPage:
                 "name": said(one.name),
                 "base": one.base_value,
                 "scale": one.scale,
+                "half": rules.gem_half if rules else None,
+                "text": said(labels[at]) if at < len(labels) else None,
                 "drops": drops.get(key, []),
             }
-            for key, one in items
-            if isinstance(one, NinjaGemstone)
+            for at, (key, one) in enumerate((k, o) for k, o in items if isinstance(o, NinjaGemstone))
         ],
         "symbols": [
             {"id": key, "name": said(one.name), "chance": one.chance_multiplier}

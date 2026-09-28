@@ -32,79 +32,22 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|gems|Aquamarine|description='''+(40%/10040% max)''' Stealth for all Ninjas}}
-{{TableNote|gems|Malachite|description='''+(15%/5015% max)''' Jade Gain}}
-{{TableNote|gems|Emerald|description='''+(1%/2,501% max)''' Cheaper Upgrades}}
-{{TableNote|gems|Garnet|description='''+(12%/2512% max)''' Damage to Doors}}
-{{TableNote|gems|Starite|description='''+(5%/205% max)''' Gold Charm Bonus}}
-{{TableNote|gems|Firefrost|description='''+(1/31 max)''' Higher Charm LVs}}
-{{TableNote|gems|Topaz|description='''+(10%/1010% max)''' Sneak EXP Gain}}
-{{TableNote|gems|Moissanite|description='''+(3%/303% max)''' Bonuses from Gemstones}}
-{{TableNote|upgrades|Looting Ambition|bonus=Successfully sneaking now has a small chance of finding items. '''+(0.01x/Lvl)''' Item Find Chance.}}
-{{TableNote|upgrades|Thick Skin|bonus=When detected, getting Knocked Out lasts for '''(2%/Lvl)''' less time.}}
-{{TableNote|upgrades|Way of Bargain|bonus=Decreases the cost of all Ninja Knowledge upgrades by '''(1%/Lvl)'''}}
-{{TableNote|upgrades|Centurion Lineage|bonus=Each Ninja Knowledge upgrade costs '''(5%/Lvl)''' less every 100th level it has!}}
-{{TableNote|upgrades|Strange Symbols|bonus=Symbols now drop from any floor, and are successful '''+(2%/Lvl)''' more often}}
-{{TableNote|upgrades|Cheaper Stealth|bonus=The cost of '''Way of Stealth''' upgrade goes up  '''(1%/Lvl)''' slower.}}
-{{TableNote|upgrades|Admiring the Art|bonus='''+(5%/Lvl)''' Sneaking EXP gain for all Ninja.}}
-{{TableNote|upgrades|Charming Symbols|bonus=Symbols can now be used on charm slots, and '''+(2%/Lvl)''' chance to find rarer symbols!}}
-{{TableNote|upgrades|Shhhhhhhhhhh|bonus='''+(5%/Lvl)''' Total Stealth for all Ninjas.}}
-{{TableNote|upgrades|Cheaper Mastery|bonus=The cost of '''Mastery Loot''' upgrade is '''+(50%/Lvl)''' cheaper.}}
-{{TableNote|upgrades|Cheaper Haste|bonus=The cost of '''Way of Haste''' upgrade is '''+(15%/Lvl)''' cheaper.}}
-{{TableNote|upgrades|Cheaper Bargain|bonus=The cost of '''Way of Bargain''' upgrade goes up '''+(1%/Lvl)''' slower.}}
-{{TableNote|upgrades|True Battering|bonus='''+(2%/Lvl)''' more Door Damage for all Ninjas.}}
-{{TableNote|upgrades|Jadevalanche|bonus='''+(3%/Lvl)''' higher Jade Gain for all Ninjas.}}
 {{TableNote|emporium|MSA Expander I|note=[[Automation Arm|MSA]] now gives +1% [[Farming]] EXP bonus per 10 total Waves.}}
-{{TableNote|emporium|Level Exemption|description=Completely and utterly removes the UNDER-LEVELED bonus reduction of all [[Stamps]] in your collection, now and forever. Amen.|note=Under-Leveled Bonus Reduction can be found in Stamps, when your character's skill level lower than stamp's and their bonus will be reduced to match it. This upgrade removes it.}}
-{{TableNote|emporium|The Artifact Matrix|description=Extends the [[Laboratory]] Event Horizon, adding another bonus to connect to! In particular, a boost to Artifact Find Chance!|note=Adds {{Icons|Artifact Attraction Lab Bonus|text=Artifact Attraction Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|Level Exemption|note=Under-Leveled Bonus Reduction can be found in Stamps, when your character's skill level lower than stamp's and their bonus will be reduced to match it. This upgrade removes it.}}
+{{TableNote|emporium|The Artifact Matrix|note=Adds {{Icons|Artifact Attraction Lab Bonus|text=Artifact Attraction Node}} to Mainframe to be connected to.}}
 {{TableNote|emporium|Crop Depot Scientist|note=Adds new NPC near [[Farming|Farming Shop]], where you can see all found Crops and Bonuses per each of them.}}
-{{TableNote|emporium|Essence Confetti|description=Adds a new bonus of +3% All [[Summoning|Essence]] Gain per 10 items found after 1000 items, as shown at The Slab in World 5.}}
 {{TableNote|emporium|Gold Food Beanstalk|note=Bonuses are passive. Game calculates 10,000x Amount of [[Food#Golden_Food|Golden Food]]'s Bonus with all your upgardes and etc. Once they've been added to Beanstalk you can still equip them and get additional bonus.}}
-{{TableNote|emporium|Shrine Collective Bargaining Agreement|description=[[Construction#Shrines|Shrines]] no longer lose EXP when moved around, so you can finally bring those baddies out of retirement!}}
 {{TableNote|emporium|MSA Expander II|note=[[Automation Arm|MSA]] now gives +1% Jade Coin Gain bonus per 10 total Waves.}}
-{{TableNote|emporium|No Meal Left Behind|description=Every 24 hours, your lowest level [[Cooking#Meals|Meal]] gets +1 Lv. This only works on Meals Lv 2 or higher, and doesn't trigger on days you don't play.}}
 {{TableNote|emporium|Revenge of the Pickle|description=Adds a new boss page to the left of World 1 in [[Death Note]]. Each {{ItemDisplay|BoneJoePickle}} in your inventory counts as +1 Boss Deathnote Kill!|note=Each BoneJoePickle in your inventory ('''not in storage''') multiplies Miniboss HP by 1.10x and adds additional kill to Deathnote. For example, you have 23 {{ItemDisplay|BoneJoePickle}}, that way Miniboss HP gonna be ~9x and 24 Kills to Deathnote for this Miniboss.}}
-{{TableNote|emporium|The Slab Matrix|description=Further extends the [[Laboratory]] Event Horizon, adding another bonus to connect to! In particular, a boost to all bonuses from the Slab!|note=Adds {{Icons|Slab_Sovereignty_Lab_Bonus|text=Slab Sovereignty Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|The Slab Matrix|note=Adds {{Icons|Slab_Sovereignty_Lab_Bonus|text=Slab Sovereignty Node}} to Mainframe to be connected to.}}
 {{TableNote|emporium|MSA Expander III|note=[[Automation Arm|MSA]] now gives +1% All [[Summoning|Essence]] Gain bonus per 10 total Waves.}}
-{{TableNote|emporium|Papa Blob's Quality Guarantee|description=Increases the Max Level of all [[Cooking|cooking meals]] by +10. Better meals, better levels, Papa Blob's.}}
 {{TableNote|emporium|Supersized Gold Beanstacking|note=Must add the 10,000 stack of gold food to the beanstalk before it can be supersized.}}
-{{TableNote|emporium|Charmed, I'm Sure|description=All your Ninja Twins can now equip two of the same [[#Items|charm]] at once!}}
 {{TableNote|emporium|Deal Sweetening|description=Earn +25% more [[File:FarmCropBean.png|20px|link=]] Magic Beans from the mysterious [[Legumulyte]] bean merchant found in the [[Worlds#Troll Broodnest|Troll Broodnest]] map.}}
-{{TableNote|emporium|The Spirit Matrix|description=Even further extends the [[Laboratory]] Event Horizon, adding another bonus to connect to! In particular, a boost to W6 Skill exp gain!|note=Adds {{Icons|Spiritual Growth_Lab_Bonus|text=Spiritual Growth Node}} to Mainframe to be connected to.}}
+{{TableNote|emporium|The Spirit Matrix|note=Adds {{Icons|Spiritual Growth_Lab_Bonus|text=Spiritual Growth Node}} to Mainframe to be connected to.}}
 {{TableNote|emporium|The Crop Matrix|note=Adds {{Icons|Depot Studies PhD_Lab_Bonus|text=Depot Studies PhD Node}} to Mainframe to be connected to.}}
-{{TableNote|emporium|Gaming to the MAX|description=All plant types in [[Gaming]] have +1 Max Evolution, but this one is 50,000x rarer than normal and will make you wonder if evolution is even real (it is)}}
-{{TableNote|emporium|Chef Geustloaf's Cutting Edge Philosophy|description=Increases the Max Level of all [[Cooking|cooking meals]] by +10 again! But oh hoho, you sir are no Chef Geustloaf! Good luck cooking to these LVs!}}
-{{TableNote|emporium|Sovereign Artifacts|description=You can now find Sovereign Artifacts from [[sailing]], but only if you've found the [[The Rift|Eldritch]] form first.|note=Sovereign Form quadruples Artifacts' Bonuses.}}
+{{TableNote|emporium|Sovereign Artifacts|note=Sovereign Form quadruples Artifacts' Bonuses.}}
 {{TableNote|emporium|New Critter|note=Unlocks {{ItemDisplay|Tottoise}} and {{ItemDisplay|Tuttle}} to trap; located in [[Worlds#Bamboo Laboredge|Bamboo Laboredge]] map.}}
-{{TableNote|emporium|Brighter Lighthouse Bulb|description=You can now find 3 additional [[Sailing#Artifacts|Artifacts]] from The Edge island.|note=Adds {{Icons|The Onyx Lantern|text=The Onyx Lantern}}, {{Icons|The Shim Lantern|text=The Shim Lantern}} and {{Icons|The Winz Lantern|text=The Winz Lantern}} to last, The Edge, island in [[Sailing]].}}
+{{TableNote|emporium|Brighter Lighthouse Bulb|note=Adds {{Icons|The Onyx Lantern|text=The Onyx Lantern}}, {{Icons|The Shim Lantern|text=The Shim Lantern}} and {{Icons|The Winz Lantern|text=The Winz Lantern}} to last, The Edge, island in [[Sailing]].}}
 {{TableNote|emporium|Laboratory Bling|note=Adds {{Icons|Console Jewel Pure Opal Rhinestone|text=Pure Opal Rhinestone}}, {{Icons|Console Jewel Pure Opal Navette|text=Pure Opal Navette}} and {{Icons|Console Jewel Pure Opal Rhombol|text=Pure Opal Rhombol Jewels}} to [[Laboratory#Jewels|Jewel Spinner]].}}
-{{TableNote|emporium|Ionized Sigils|description=[[Alchemy#Sigils|Sigils]] can now be upgraded a 3rd time. Push past lame ol' yellow, and further increasing those sigil boosts!}}
-{{TableNote|emporium|The Endercaptain|description=Adds the Endercaptain to [[Sailing#Captains|Recruitment pool]]. They're very rare, and have a hidden account-wide +25% Loot Multi and Artifact Find.}}
 {{TableNote|emporium|New Bribes|note=Unlocks new set of [[Stamps#Bribes|Bribes]].}}
-{{TableNote|emporium|True Godly Blessings|description=All [[Divinity]] Gods give 1.05x higher Blessing bonus per God Rank. Whats a Blessing bonus? Select a god, it's the one on the bottom, go look.}}
-{{TableNote|charms|Ninja Log|description=If detected, '''+(8%/60% Max.)''' chance to not be knocked out}}
-{{TableNote|charms|Smoke Bomb|description=All other Ninjas on same floor get '''+(15%/800% Max.)''' Stealth}}
-{{TableNote|charms|Blue Belt|description=Gives '''+(10%/400% Max.)''' Sneaking EXP. If there are no other ninjas on floor, this bonus is tripled}}
-{{TableNote|charms|Goodie Bag|description=Find '''+(25%/500% Max.)''' more Jade Coins.}}
-{{TableNote|charms|Meteorite|description=Boosts Item Find Chance by '''+(15%/100% Max.)''', but you gain no Sneaking Exp}}
-{{TableNote|charms|Gold Coin|description=If in Inventory, all ninjas find '''(1.05x/5x Max.)''' Jade Coins. Doesn't stack with other Gold Coins}}
-{{TableNote|charms|Scroll of Power|description='''+(30%/600% Max.)''' Sneaking EXP, Jade Coins, and Total Stealth. Can only be equipped by one ninja at a time}}
-{{TableNote|charms|Gold Eye|description=If in Inventory, all ninjas get '''+(3%/400% Max.)''' Sneaking EXP. Doesn't stack with other Gold Eyes}}
-{{TableNote|charms|Silk Veil|description=Gives you '''(1.20x/23x Max.)''' Total Stealth}}
-{{TableNote|charms|Gold Coupon|description=If in Inventory, all Ninja Knowledge is '''(3%/120% Max.)''' cheaper. Doesn't stack with other Gold Coupons}}
-{{TableNote|charms|Green Belt|description=Find '''+(10%/400 Max.)''' more Jade Coins. If there are no other ninjas on floor, this bonus is tripled.}}
-{{TableNote|charms|Gold Dagger|description=If in Inventory, all ninjas get '''+(5%/400% Max.)''' Nunchaku Damage. Doesn't stack with other Gold Daggers}}
-{{TableNote|charms|Taunting Mark|description=If another ninja on this floor is detected, you are instead (if youre not already KO'd) Also, '''-(10%/80% Max.)''' KO time}}
-{{TableNote|charms|Shiny Smoke|description=Find '''+(20%/400% Max.)''' more Jade coins. If you have 0% Detection Rate, this bonus is doubled}}
-{{TableNote|charms|Yellow Belt|description=Performs actions '''+(5%/60% Max.)''' faster. If there are no other ninjas on floor, this bonus is doubled}}
-{{TableNote|charms|Gold Scroll|description=If in Inventory, most charms give '''(1.03x/7x Max.)''' higher bonus than displayed. Doesn't stack with other Gold Scrolls}}
-{{TableNote|charms|Lotus Flower|description=All other Ninjas on same floor get '''+(25%/1400% Max.)''' Stealth}}
-{{TableNote|charms|Rosaries|description=Gives you '''(1.35x/35x Max.)''' Total Stealth}}
-{{TableNote|charms|Strange Comb|description=Gives all EXP earned to ninja with highest Sneak LV. Also, '''+(5%/100% Max.)''' Sneaking EXP}}
-{{TableNote|charms|Black Belt|description='''+(20%/800% Max.)''' Sneaking EXP and Jade coins. If there are no other ninjas on floor, this bonus is tripled.}}
-{{TableNote|charms|Gold Beads|description=If in Inventory, all ninjas get '''+(25%/1000% Max.)''' Total Stealth. Doesn't stack with other Gold Beads}}
-{{TableNote|charms|Gold Q Mark|description=If in Inventory, all ninjas perform actions '''+(3%/60% Max.)''' faster. Doesn't stack with other Gold Q Marks}}
-{{TableNote|charms|Gold Star|description=If in Inventory, charms found have a '''+(2/50 Max.)''' higher Max LV. Doesn't stack with other Gold Stars}}
-{{TableNote|charms|Gold Sai|description=If in Inventory, all ninjas get '''+(4%/50% Max.)''' Nunchaku Dmg Per 10 Sneak LV. Doesn't stack with other Gold Sais}}
-{{TableNote|charms|Gold Envelope|description=If in Inventory, all ninjas find '''+(5%/100% Max.)''' Jade Per 10 Sneak LV. Doesn't stack with other Gold Envelope}}
 |}

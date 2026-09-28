@@ -476,6 +476,8 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
 def link_text(text: str) -> str:
     """A cell with its links and icon templates written as the words they show."""
     t = re.sub(r"\[\[(?!File:)(?:[^|\]]*\|)?([^\]]*)\]\]", lambda m: m.group(1), text)
+    # {{Tooltip|hover|shown}} shows its second argument.
+    t = re.sub(r"\{\{\s*Tooltip\s*\|[^|}]*\|([^}]*)\}\}", lambda m: m.group(1), t, flags=re.I)
     return re.sub(r"\{\{\s*(?:Icons|ItemDisplay|Skillicon)\s*\|([^|}]*)(?:\|[^}]*?text=([^|}]*))?[^}]*\}\}",
                   lambda m: m.group(2) or m.group(1), t, flags=re.I)
 

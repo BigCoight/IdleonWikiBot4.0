@@ -23,7 +23,7 @@ tables = [
           ["floor", "boss", "loot", "stealth", "door", "coins", "exp"],
           ["floor", "boss", "loot", "stealth", "door", "coins", "exp"], "floors"),
     Table("Sneaking", "Max values before multipliers are applied|Description", "{{#invoke:Sneaking|gems}}", "gems", "item",
-          ["item", "description", "drop", "source"], ["item", "drop", "source"], "gems"),
+          ["item", "description", "drop", "source"], ["item", "description", "drop", "source"], "gems"),
     Table("Sneaking", "!Pristine Charm!!Bonus", "{{#invoke:Sneaking|pristine}}", "pristine", "charm",
           ["charm", "bonus"], ["charm", "bonus"], "pristine", per_row=2),
     Table("Sneaking", "!Character !!Floor", "{{#invoke:Sneaking|untie}}", "untie", "character",
