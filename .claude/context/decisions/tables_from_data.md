@@ -1,0 +1,122 @@
+# Hand-written wiki tables drawn from data
+
+Read for task W6, part 2. Numbers are global across this directory. Measured on
+the live wiki and build 1.22, 2026-09-28, with the inventory in
+`context/state/wiki-tables.md` rerun that day.
+
+---
+
+## Scope, as measured
+
+**290. The 45 part-2 repositories cover 1,018 hand-typed kind-1 rows.**
+- Part 1's inventory predates the repositories (merged at `258791b`) and lists
+  their tables under "needs a repository". Re-mapped by the table's need:
+  40 repositories cover 36 table groups. The largest: skill mastery 171 rows on
+  21 articles (`SkillMasteryRepo`, `ConstructMasteryRepo`,
+  `SneakMasteryRepo`), summoning battles 107, justice cases 89, boss dialogue 88
+  (`DialogueLineRepo`), card packs 52, anvil points 52.
+- Kind-1 rows outside W3: 4,397 with a repository held before part 2, 1,018
+  with a part-2 repository, 322 derived from a game formula, 1,693 with no
+  repository.
+- No table was found for `ItemUseRepo`, `PenPalsBonusRepo` or
+  `WorshipWaveRepo`. `BogLogGuessRepo` and `GamingMutationRepo` are resolved in
+  the World 5 batch.
+- Of the four Caverns tables the brief calls the wiki's own: the justice cases
+  (89 rows) are `JusticeCaseRepo`'s, with an editors' Notes column (21 notes on
+  85 rows); the Justice Monument's two endings are a string literal in the
+  game's code (`_GenINFO[75]`) that no repository holds; the Gambit challenges
+  (6 rows) carry an editors' "Challenge" column; the "Thanks" table is kind 4.
+
+## The maintainer's answers
+
+**291. One data page per wiki subject, not per repository.**
+- A subject is what one article or article family draws: `Module:Clamworks`
+  holds `ClamworksUpgradeRepo`'s and `ClamworksPromotionRepo`'s rows under two
+  keys, drawn by `{{#invoke:Clamworks|upgrades}}` and `|promotions}}`.
+  `Module:Caverns` (14 repositories, one page) is the precedent.
+- A repository drawn on several articles is its own subject:
+  `Module:SkillMastery` serves 21 skill pages through
+  `{{#invoke:SkillMastery|table|skill=Sailing}}`.
+- One Python module under `core/wiki/subjects/` builds each page, as before.
+
+**292. The order of the batches.**
+1. Skill Mastery across the skill pages: 171 rows, 24 tables, 21 articles. One
+   module and one table shape, three part-2 repositories; it sets the pattern
+   for the new-repository data layer on the smallest tables.
+2. Sailing's 9 typed tables and The Caverns' 5, on `Module:SailingShips` and
+   `Module:Caverns`.
+3. Tasks and merit shops, 775 rows, all held.
+4. World 7 systems (838 rows, 130 of them part 2's), World 6 skills (510),
+   Account upgrades and minigame shops (474), World 4 skills (439), Classes
+   (314), Dungeons (278), Alchemy (246), World 3 skills (220), Boss and NPC
+   dialogue (197), Gem Shop (196), Star signs (161), then the rest.
+5. The formula-derived tables last (297).
+- Rows convertible (held plus part 2) order the work. Readers and page size
+  were measured and set aside: readers rank World 1–2 first on 113 rows, and
+  page size is W2's measure.
+
+**293. Editor-kept data lives on a `Data:X Notes` page of `{{XNote}}` calls,
+read by the module without Cargo.**
+- The page's wikitext is the storage. The module reads it with
+  `mw.title.new('Data:X Notes'):getContent()`, a shared helper parses the
+  `{{XNote|key|...}}` calls into arguments by key, and the module joins them to
+  the game's rows and renders them with `frame:preprocess`.
+- `getContent()` records the notes page as a transclusion of every article that
+  reads it, so saving the notes page refreshes them as a template edit does. No
+  Cargo table, no refill, no purge, no Recreate data.
+- The helper keeps `[[...]]` and `{{...}}` inside an argument whole. A malformed
+  call loses that one note and marks its row; a key matching no game row is
+  listed under the table.
+- The key is chosen per subject and stated on the notes page's header: the case
+  number for justice cases, the task name and tier for Tasks.
+- Cargo is added only where another page queries the notes, and its reader is
+  named in the batch's report.
+- Chosen over invoke arguments, which suit a handful of notes but not the 599
+  `Tasks/row` notes across 7 pages; over the Cargo notes pattern (Gem Shop,
+  Spelunking), which needs a table per subject and leaves an article stale
+  until purged; and over hand-edited JSON, which one stray quote breaks.
+- A whole kind-2 table (no game rows) is drawn the same way, from its
+  `Data:X Notes` page.
+
+**294. A run of kind-1 row-template calls becomes one `#invoke` over data.**
+- `Tasks/row`, `Compass/row` and `FarmingCrops/row` are called only by the
+  articles holding their rows; nothing else depends on them.
+- An editor's argument that the game does not hold (`Tasks/row`'s fifth,
+  `Kill 2,000 Monsters`) moves word for word to the subject's notes page (293).
+- A row template that stores a Cargo row (`Sources/datarow`, `DropTable`)
+  stays until its readers move.
+- Feeding the calls from data was declined: the bot would rewrite articles on
+  every run, and each call stays one expansion against the include limit.
+
+**295. Game text in capitals is drawn in sentence case.**
+- The game writes `+25% SAILING EXP GAIN`; the table draws `+25% Sailing EXP
+  gain`, as the live wiki does: the first letter capital, the rest lower, and a
+  list of terms kept in capitals (EXP, DMG, LV, AFK, …) held in the subject
+  module as a rule.
+- The data page keeps the game's text; the case is presentation.
+
+**296. The game's fill-in markers are drawn as `{N per level}` or `X`.**
+- Where the repository holds the value per level: `+{% Build Rate` with 10 per
+  level draws `+{10 per level}% Build Rate`, the live Bubba upgrades table's
+  convention.
+- Where the game fills the value from a save and no repository holds it:
+  `}x Class EXP multi` draws `Xx Class EXP multi`.
+
+**297. Formula-derived tables are W6's last batches; tables needing a
+repository go to the Architect.**
+- 322 rows in 21 tables on 15 articles are computed by the game (Arcade bonus
+  costs, meal levelling costs, Liquid Shop costs, …). Each formula is ported
+  with tests, as `core/wiki/subjects/sailing.py` does.
+- 1,693 rows need a repository nobody has built (area features 481, crops 330,
+  colosseum waves 141, Post Office orders 118, …). They are listed for the
+  Architect; W6 does not build repositories.
+
+**298. A column a repository lacks goes to the Architect; only its table
+waits.**
+- `ClamworksUpgradeRepo` holds the upgrades' descriptions but not the names the
+  wiki shows (Pearl Value, Clam Comrades); the bundle holds them
+  (`"PEARL_VALUE CLAM_COMRADES LUCKY_DAY MULTI-SCALPING …"`).
+- The rest of the family's batch proceeds.
+
+**299. Part-2 repositories with no table stay unpublished.** `ItemUseRepo`,
+`PenPalsBonusRepo` and `WorshipWaveRepo` get a data page when a page wants one.
