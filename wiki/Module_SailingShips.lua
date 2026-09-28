@@ -199,7 +199,9 @@ end
 -- Each captain bonus: the least it rolls and the most at each tier. The game
 -- keeps a roll as floor(0.15 * roll); tier 6 has a higher floor of its own.
 function p.captains(frame)
-    local tiers = #data.captains[1].most
+    -- Counted with ipairs: `#` on mw.loadJsonData's read-only proxy is 0.
+    local tiers = 0
+    for _ in ipairs(data.captains[1].most) do tiers = tiers + 1 end
     local out = { '{| class="wikitable"' }
     local caption = frame.args.caption
     if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
