@@ -233,3 +233,13 @@ and 22 -> 325, the rows the live table has); the unlocks each tab needs are the
 task board's own list (`_GenINFO[20]` of `ActorEvents_312`). Both are ported
 into the subject module with a test against the game's code, as Sailing's
 formulas are.
+
+## The order from batch 3 on
+
+**312. Every remaining batch is built to its sandbox before any is sent.** On
+the maintainer's instruction, 2026-09-28. Each batch is built locally (data
+page, module, notes page, drafts, migration dry run) and committed, with
+nothing written to the wiki. Then one plan covers every batch's new pages and
+sandboxes, for a single go; the maintainer reviews every sandbox; then the
+article swaps go batch by batch, each with its own go. Batch 3 (Tasks) waits
+with the rest.
