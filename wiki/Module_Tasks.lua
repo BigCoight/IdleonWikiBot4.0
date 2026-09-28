@@ -98,8 +98,11 @@ local function open(caption, head)
     return out
 end
 
--- The game's text as drawn: `{` is the amount, `}` the tier's word.
+-- The game's text as drawn: `{` is the amount, `}` the tier's word. Words the
+-- wiki links (Data:Autolink) are linked in the game's sentence before the
+-- amount goes in.
 local function filled(text, value, word)
+    text = Autolink.text({ args = { text } })
     text = text:gsub('{', function() return amount(value) end)
     text = text:gsub('}', function() return word or 'X' end)
     return (text:gsub('%s+', ' '))
