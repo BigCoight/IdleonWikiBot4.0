@@ -469,9 +469,18 @@ def with_box(text: str, subject: str) -> str:
     return "{{TableNotes|" + subject + "}}\n" + text
 
 
+#: Filled instead of running when a stage script imports a subject's swap
+#: config: (subject, notes page, tables).
+COLLECTED: list[tuple[str, str, list[Table]]] = []
+COLLECT = False
+
+
 def run(subject: str, notes_page: str, tables: list[Table], drafts_path: str,
         keys: dict[str, list[str]], notes_head: str, notes_out: str, go: bool) -> None:
     """Dry run (and with `go`, the edits) for one subject's tables."""
+    if COLLECT:
+        COLLECTED.append((subject, notes_page, tables))
+        return
     drafts = {k: v["wikitext"] for k, v in json.loads(pathlib.Path(drafts_path).read_text(encoding="utf-8")).items()}
     w = Wiki(DEFAULT_API)
     DIFFS.mkdir(parents=True, exist_ok=True)
