@@ -36,6 +36,7 @@ from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
 from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
+from idleonwikibot.core.extract.upgrade_vault_rules import UPGRADE_VAULT_RULES
 
 #: Where the records go, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -66,6 +67,7 @@ FACTS: tuple[Fact, ...] = (
     SUMMONING_STONES,
     MEGA_REWARDS,
     ORION_POPPY_BONUSES,
+    UPGRADE_VAULT_RULES,
 )
 
 

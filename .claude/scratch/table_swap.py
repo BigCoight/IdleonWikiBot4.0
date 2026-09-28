@@ -195,6 +195,11 @@ def row_lines(table: str) -> list[str]:
     return [str(one["line"]) for one in parse_rows(table)]
 
 
+def same_line(live: str, drawn: str) -> bool:
+    """Whether two |- lines' attributes are the same, spacing and quotes aside."""
+    return re.sub(r"[\s'\"]", "", live) == re.sub(r"[\s'\"]", "", drawn)
+
+
 def escaped(text: str) -> str:
     """Wikitext with its top-level bars written {{!}}, to sit in a template argument."""
     return "{{!}}".join(split_top(text, "|"))
@@ -365,6 +370,10 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
             result.refused.append(f"{table.name}: {len(drafted_rows)} drafted rows for {len(game_keys)} keys")
             continue
         drafted = {plain(k): (k, cells) for k, cells in zip(game_keys, drafted_rows)}
+        # The highlight the module draws on each row, where it draws one.
+        drafted_lines = row_lines(drafts[table.draft]) if table.template is None and table.per_row == 1 else []
+        drawn_line = ({plain(k): line for k, line in zip(game_keys, drafted_lines)}
+                      if len(drafted_lines) == len(game_keys) else {})
         key_at = table.columns.index(table.key)
         seen = set()
         order = list(drafted)
@@ -403,8 +412,8 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
             seen.add(match)
             game_key, drafted_cells = drafted[match]
             row_args = []
-            if highlights and highlights[row_at]:
-                # The row's own attributes (a highlight) are the editors'.
+            if highlights and highlights[row_at] and not same_line(highlights[row_at], drawn_line.get(match, "")):
+                # The row's own attributes (a highlight) are the editors' where the module draws another.
                 row_args.append(f"row={escaped(highlights[row_at])}")
             if divider is not None:
                 result.notes.append(f"{{{{TableNote|{table.name}|before {game_key}|raw={escaped(divider)}}}}}")

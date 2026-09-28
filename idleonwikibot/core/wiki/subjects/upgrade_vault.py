@@ -1,7 +1,9 @@
 """``Module:UpgradeVault/data.json``: the Upgrade Vault's upgrades.
 
 - **Upgrades** (`UpgradeVaultRepo`): each upgrade in the game's order, with its
-  text, amount per level, highest level, and the upgrades it needs bought first.
+  two lines of text, amount per level, highest level, the upgrades it needs
+  bought first, its base cost, cost growth per level and total cost, and from the
+  game's code the Vault Mastery that boosts it and any extra levels its bonus has.
 """
 
 from __future__ import annotations
@@ -10,6 +12,7 @@ import json
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.models.misc.tiered_upgrade import VaultUpgrade
 from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.misc.upgrades.upgrade_vault_repo import UpgradeVaultRepo
 
@@ -20,6 +23,18 @@ def said(text: object) -> str:
     return raw.replace("_", " ")
 
 
+def total_cost(one: VaultUpgrade) -> float | None:
+    """Every level's cost summed, before discounts: the game's ``VaultUpgCost``.
+
+    Level ``L`` costs ``L + (base + L) * scaling ** L``, times the upgrade's
+    position multiplier; the discounts that follow are the player's own.
+    """
+    if one.cost_multiplier is None:
+        return None
+    levels = range(int(one.max_level))
+    return sum(level + (one.base_cost + level) * one.cost_scaling**level for level in levels) * one.cost_multiplier
+
+
 def upgrade_vault_data(source: Source, version: str) -> DataPage:
     """The Upgrade Vault's upgrades."""
     payload = {
@@ -28,11 +43,19 @@ def upgrade_vault_data(source: Source, version: str) -> DataPage:
             {
                 "name": said(one.name),
                 "text": said(one.description),
+                "text2": said(one.description_2) if one.description_2 is not None else "",
                 "perLevel": one.value,
                 "maxLevel": one.max_level,
                 "requires": one.unlock_requirement,
+                "baseCost": one.base_cost,
+                "costScaling": one.cost_scaling,
+                "totalCost": total_cost(one),
+                "mastery": one.mastery,
+                "extraLevels": one.extra_levels,
+                "everyLevels": one.every_levels,
             }
             for one in source.repo(UpgradeVaultRepo).as_list
+            if isinstance(one, VaultUpgrade)
         ],
     }
     return DataPage(

@@ -129,6 +129,18 @@ class VaultUpgrade(TieredUpgrade):
     filler_3: Numeric = at(8)
     #: `_` where the game has nothing to say, which becomes empty.
     description_2: DisplayText = at(10)
+    #: The Vault Mastery upgrade (its position) whose bonus multiplies this
+    #: one's; ``None`` for an upgrade no Mastery boosts. From the game's code
+    #: (``core.extract.upgrade_vault_rules``), as are the fields below.
+    mastery: Count | None = None
+    #: ``[per level, past level]`` pairs: the bonus gains ``per level`` more for
+    #: each level past ``past level``.
+    extra_levels: list[list[float]] | None = None
+    #: ``[levels, divisor]``: the bonus is also multiplied by
+    #: ``1 + floor(level / levels) / divisor``.
+    every_levels: list[float] | None = None
+    #: What the game multiplies this upgrade's cost by for its position.
+    cost_multiplier: Numeric | None = None
 
     class Meta:
         width = 11
