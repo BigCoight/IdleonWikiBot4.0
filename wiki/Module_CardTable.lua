@@ -122,7 +122,7 @@ function p.render(frame)
         local bonus = tonumber(row.Bonus)
         out[#out + 1] = '|-'
         out[#out + 1] = '| align="center"|[[' .. name .. ']]'
-        out[#out + 1] = '| align="center"|[[File:' .. name .. '.png|center|50px]]'
+        out[#out + 1] = '| align="center"|[[File:' .. name .. '.png|center|50px|link=]]'
         out[#out + 1] = '| align="center"|' .. unmarked(row.Effect)
         -- Base, then what the card is worth at each star: the bonus once more
         -- for every star it carries.

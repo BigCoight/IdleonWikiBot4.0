@@ -625,7 +625,7 @@ function p.harpStrings(frame)
     for _, one in ipairs(data.harp.strings) do
         local names = STRINGS[one.string] or { '?', '?' }
         rows[#rows + 1] = {
-            picture(names[1] .. ' String Letter'), '[[File:' .. names[2] .. '.png]]',
+            picture(names[1] .. ' String Letter'), '[[File:' .. names[2] .. '.png|link=]]',
             one.made and said(one.strum) or 'N/A', one.made and said(one.bonus, nil, true) or 'N/A',
             noteAt = 3,
         }
@@ -870,7 +870,7 @@ function p.justiceCases(frame)
     local out = { '{| class="' .. classOf(frame, 'wikitable wikitable-sortable mw-collapsible') .. '"' }
     local caption = frame.args.caption
     if caption and caption ~= '' then out[#out + 1] = '|+ ' .. caption end
-    out[#out + 1] = '!Image!!Name!!Possible Text!![[File:justice_Act0.png]]!![[File:justice_Act1.png]]!!Notes'
+    out[#out + 1] = '!Image!!Name!!Possible Text!![[File:justice_Act0.png|link=]]!![[File:justice_Act1.png|link=]]!!Notes'
     local case_keys, npc_keys = {}, {}
     for _, npc in ipairs(order) do
         local cases = groups[npc]

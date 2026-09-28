@@ -174,7 +174,7 @@ function p.artifacts(frame)
     for _, island in ipairs(data.islands) do
         out[#out + 1] = '|-'
         out[#out + 1] = '!colspan="6" style="text-align:center"|[[File:Sailing Treasure ' ..
-            island.treasures[1] .. '.png|30px]] ' .. island.name .. ' (#' .. (island.index + 1) .. ')'
+            island.treasures[1] .. '.png|30px|link=]] ' .. island.name .. ' (#' .. (island.index + 1) .. ')'
         for _, name in ipairs(island.artifacts) do
             local artifact = by_name[name]
             keys[name] = true
