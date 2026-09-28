@@ -154,18 +154,35 @@ as `x`**, as the live table had it, pending the developer's answer.
 
 ## Sailing and The Caverns (batch 2)
 
-**302. The Maw waits for the repository to name it.**
+**302. The Maw is named by the island names override.**
+*(Revised: first held back until the repository named it.)*
 - `IslandInfo`'s seventeenth island is named `Island 16`, a placeholder. It is
   The Maw: the Research grid upgrade `The_Maw` reads "Unlocks a new island in
   Sailing, THE MAW!", the artifact Enigma Fragment reads "The Maw has its
   secrets to keep...", and the island panel draws THE MAW as a picture, with
   200,000Mm travel distance and 4 artifacts, as the repository holds.
-- The island and its four artifacts (Fang of the Gods, Nomenclature, Me First
-  Dollar, Enigma Fragment) are not drawn until the repository names the island.
-  Asked of the Architect.
+- `overrides/tables/sailing_islands.toml` names the seventeenth row The Maw, on
+  the maintainer's instruction; the island and its four artifacts (Fang of the
+  Gods, Nomenclature, Me First Dollar, Enigma Fragment) are drawn.
 
 **303. Batch 2 converts five tables.** Sailing's Artifacts, islands and
 captains; The Caverns' Bell actions and Justice cases. Sailing's chest odds and
 ship tiers, and the Justice Monument's two endings, are code literals no
 repository holds: asked of the Architect. Sailing's slot unlock costs are a
 formula table (297). The Gambit challenges are drawn from a notes page (293).
+
+**304. Artifacts belong to islands by the game's running count.** Every Sailing
+screen finds island *i*'s artifacts at the sum of `IslandInfobox[0..i-1][2]`.
+The Jade Emporium's bonus 34 (Brighter Lighthouse Bulb) sets
+`IslandInfobox[14][2]` to 4, so The Edge holds four; with it the counts total
+41, `ArtifactRepo`'s count. The tables show every island's artifacts with that
+upgrade owned.
+
+**305. An island's treasures are `2i+1` (normal) and `2i+2` (rare).** The chest
+draws `SailT(1+2*island)`, and `TreasureGoldBarConvert` pairs treasure *t* with
+island `floor(t/2)`.
+
+**306. A captain's bonus range per tier is the game's roll.**
+`CaptainPedastalBonusQTYGen`: tiers 0-5 roll
+`floor(0.15 * randInt(min, trunc((0.5+0.8*tier) * max)))`; tier 6 rolls from
+`trunc(5.3 * max * 0.65)` up. The table draws the minimum and each tier's maximum.

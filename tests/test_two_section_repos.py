@@ -81,10 +81,11 @@ class TestIslands:
         # All 17 rows carry the same literal `Sahara`, so the column identifies
         # nothing; repeating it on every row would look like data. A row past the
         # end of the name list is numbered rather than taking that label.
-        version = build(IslandInfo=[island()] * 17, IslandInfobox=[[0, 0, 0]] * 17)
+        version = build(IslandInfo=[island()] * 18, IslandInfobox=[[0, 0, 0]] * 18)
         islands = IslandInfoRepo.load(version)
         assert "Sahara" not in islands.by_key
-        assert "Island 16" in islands.by_key
+        assert "The Maw" in islands.by_key
+        assert "Island 17" in islands.by_key
 
     def test_the_column_that_is_not_a_number_keeps_its_text(
         self, build: BuildVersion

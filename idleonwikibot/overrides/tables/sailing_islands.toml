@@ -9,7 +9,9 @@
 # `IslandInfoRepo` reports a count that no longer matches the section rather than
 # leaving the tail unnamed.
 #
-# The section holds 17 rows and this list 16; the last row is the game's spare.
+# The section holds 17 rows. The seventeenth is The Maw: the island panel draws
+# its name as a picture, and the game's text names it only in the Research grid
+# upgrade `The_Maw` ("Unlocks a new island in Sailing, THE MAW!").
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file; a
 # regeneration cannot touch what you type here.
@@ -31,4 +33,5 @@ names = [
   "Isle of Note",
   "The Edge",
   "World's End",
+  "The Maw",
 ]
