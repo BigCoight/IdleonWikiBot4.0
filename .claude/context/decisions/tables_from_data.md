@@ -543,3 +543,14 @@ cards are calculators; their `baseCost` differs from `BubbleRepo`'s
 requirement quantities (Roid Ragin's copper 5 on the wiki, 1 in the data), and
 a wrong figure would break the card's own calculation. The rule between the
 two is to be read before the cards are drawn from data.
+
+**344. Stage 1 for batches 3 to 11 is live (the maintainer's go, 2026-09-29).**
+111 pages created (revisions up to 98346): Module:GameTable, Template:TableNote,
+the task board's five pages, and each of 26 subjects' data page, module, notes
+page and sandbox (User:BigCoight/sandbox/W6 <Subject>). Each read back as sent,
+except one figure in Module:Sneaking/data.json, which the wiki's JSON writer
+saved as the integer 52591824768894380 (sent 5.259182476889438e+16; 4 apart,
+below a double's precision, drawn the same). Every sandbox renders with no
+error, <BAD NUMBER> or 1 in INF; the largest include size is the task board's,
+823,941 of 2,097,152. The template-drawn tables render as boxes (96 RNG item
+infoboxes, 36 guild bonus boxes). No article was edited.
