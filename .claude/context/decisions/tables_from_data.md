@@ -537,3 +537,9 @@ level 10 gives 700 - 1330 (the wiki had 1130). Left typed in World 3: the
 totems and towers (rows of {{Shrine/row}} and {{Tower/row}} with their own
 calculators), worship enemies, Construction's cogs, flags and refinery, and
 Trapping's tables.
+
+**343. Alchemy's bubbles are left typed.** The cauldron pages' {{Bubble}}
+cards are calculators; their `baseCost` differs from `BubbleRepo`'s
+requirement quantities (Roid Ragin's copper 5 on the wiki, 1 in the data), and
+a wrong figure would break the card's own calculation. The rule between the
+two is to be read before the cards are drawn from data.
