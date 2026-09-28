@@ -202,11 +202,19 @@ def main() -> None:
         pages.append((config.MODULE, local_file(config.MODULE).read_text(encoding="utf-8"), ""))
         if not any(t == notes_page for t, _, _ in pages):
             pages.append((notes_page, local_file(notes_page).read_text(encoding="utf-8"), ""))
-        box = f"User:{account}/sandbox/W6 {name}"
-        text = sandbox(w, name, notes_page, tables, config.MODULE)
-        (out_dir / (re.sub(r"[^\w]+", "_", box) + ".wiki")).write_text(text, encoding="utf-8")
-        sandboxes.append(box)
-        pages.append((box, text, ""))
+        # A config's SANDBOXES splits its tables over more than one sandbox, by
+        # page, where one would pass the wiki's include size: {suffix: pages}.
+        split = getattr(config, "SANDBOXES", {})
+        placed = {page for pages_ in split.values() for page in pages_}
+        groups = [(f"W6 {name}", [one for one in tables if one.page not in placed])]
+        groups += [(f"W6 {name} {suffix}", [one for one in tables if one.page in pages_])
+                   for suffix, pages_ in split.items()]
+        for title, group in groups:
+            box = f"User:{account}/sandbox/{title}"
+            text = sandbox(w, name, notes_page, group, config.MODULE)
+            (out_dir / (re.sub(r"[^\w]+", "_", box) + ".wiki")).write_text(text, encoding="utf-8")
+            sandboxes.append(box)
+            pages.append((box, text, ""))
     got: dict[str, dict] = {}
     titles = [t for t, _, _ in pages]
     for at in range(0, len(titles), 50):

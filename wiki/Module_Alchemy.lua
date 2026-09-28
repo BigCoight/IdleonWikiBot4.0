@@ -115,7 +115,7 @@ function p.shop(frame)
             } }
         end
     end
-    return T.draw(frame, { name = 'shop', notes = reader(),
+    return T.draw(frame, { name = 'shop' .. which, notes = reader(),
         class = 'wikitable sortable mw-collapsible', caption = frame.args.caption,
         columns = { { id = 'image', head = ' ' }, { id = 'name', head = 'Name' }, { id = 'text', head = 'Description' },
             { id = 'cost', head = 'Base Cost' }, { id = 'note', head = 'Notes' } }, rows = rows })

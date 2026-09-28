@@ -13,3 +13,5 @@ CALLS = [f"bubbles|cauldron={c}|raw=1" for c in ("Power Cauldron", "Quicc Cauldr
     "shopOdds|item=Grand Obols|caption=Grand Obols", "shopOdds|item=Weak UPG Stone|caption=Weak UPG Stones",
     "sigils", "gift|caption=Level up Gift drops", "vials|caption=Vials", "vialLevels|caption=Vials by Level",
 ]
+#: The cauldron pages' comparison alone fills most of the wiki's include size.
+SANDBOXES = {"Pages": ["Alchemy", "Alchemy/Vials"]}

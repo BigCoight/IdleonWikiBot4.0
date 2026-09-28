@@ -60,7 +60,7 @@ tables = [
 SHOP = ["image", "name", "text", "cost", "note"]
 for shop in (1, 2):
     tables.append(Table("Alchemy", f"Liquidshophead|Liquid Shop {shop}}}}}",
-                        f"{{{{#invoke:Alchemy|shop|shop={shop}|caption=Liquid Shop {shop}}}}}", "shop", "name", SHOP,
+                        f"{{{{#invoke:Alchemy|shop|shop={shop}|caption=Liquid Shop {shop}}}}}", f"shop{shop}", "name", SHOP,
                         ["image", "name", "text", "cost"], f"shop|shop={shop}|caption=Liquid Shop {shop}",
                         opener="Alchemy/Liquidshophead", by_order=True, strict=("image", "name", "text", "cost")))
 tables.append(Table("Alchemy", "!Sigil Name", "{{#invoke:Alchemy|sigils}}", "sigils", "name",
@@ -104,8 +104,9 @@ doc = "\n".join(
      "card's own: <code>name</code>, <code>bonus</code>, <code>material1</code>, <code>icon1</code>, "
      "<code>spice1</code>, <code>material2</code>, <code>matType</code>, <code>baseCost</code>, <code>x1</code>, "
      "<code>x2</code>, <code>func</code>, <code>notes</code>" for cauldron in CAULDRONS]
-    + ["* <code>shop</code>: row = the purchase's number, 1 to 18 in the game's order (Liquid Shop 2 starts at 10); "
-       "columns <code>image</code>, <code>name</code>, <code>text</code>, <code>cost</code>, <code>note</code>",
+    + ["* <code>shop1</code>, <code>shop2</code>: Liquid Shop 1 and 2; row = the purchase's number, 1 to 18 in the "
+       "game's order (Liquid Shop 2 starts at 10); columns <code>image</code>, <code>name</code>, <code>text</code>, "
+       "<code>cost</code>, <code>note</code>",
        "* <code>sigils</code>: row = the sigil's name (Big Muscle); columns <code>name</code>, <code>costs</code>, "
        "<code>effect</code>",
        "* <code>gift</code>: row = the item id of the band's first item (StampA23); columns <code>type</code>, "
