@@ -77,20 +77,4 @@ A line that matches no row, or a call missing its closing
 {{TableNote|spices|Mr Johnson's Pottery Class|territory=Dharma Mesa|spice={{Icons|Dharma Mesa Spice|text=Dharma Mesa Spice}}<br>Reach {{Area|Yolkrock Basin}} to unlock [[Breeding#Territory Battles|its battle]]}}
 {{TableNote|spices|Green Eggs and BLAM|territory=Shallow Shoals|spice={{Icons|Shallow Shoals Spice|text=Shallow Shoals Spice}}<br>Reach {{Area|Doodle Reef}} to unlock [[Breeding#Territory Battles|its battle]]}}
 {{TableNote|spices|The Doodling School|territory=Murky Trenches|spice={{Icons|Murky Trenches Spice|text=Murky Trenches Spice}}<br>Reach {{Area|Murky Trenches}} to unlock [[Breeding#Territory Battles|its battle]]}}
-{{TableNote|arena|1|rounds=2}}
-{{TableNote|arena|2|rounds=5}}
-{{TableNote|arena|3|rounds=8}}
-{{TableNote|arena|4|rounds=12}}
-{{TableNote|arena|5|rounds=15}}
-{{TableNote|arena|6|rounds=20}}
-{{TableNote|arena|7|rounds=25}}
-{{TableNote|arena|8|rounds=35}}
-{{TableNote|arena|9|rounds=50}}
-{{TableNote|arena|10|rounds=65}}
-{{TableNote|arena|11|rounds=80}}
-{{TableNote|arena|12|rounds=100}}
-{{TableNote|arena|13|rounds=125}}
-{{TableNote|arena|14|rounds=150}}
-{{TableNote|arena|15|rounds=175}}
-{{TableNote|arena|16|rounds=200}}
 |}

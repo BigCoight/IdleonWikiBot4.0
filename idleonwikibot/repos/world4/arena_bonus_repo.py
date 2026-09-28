@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from idleonwikibot.models.world4.arena_bonus import ArenaBonus
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+
+#: The `RANDOlist` entry holding the round each bonus unlocks at, by rank.
+ROUNDS = "round_for_pet_unlock_bonus"
 
 
 class ArenaBonusRepo(Repository[ArenaBonus]):
@@ -18,6 +22,18 @@ class ArenaBonusRepo(Repository[ArenaBonus]):
     sections = ("LabMainBonusDESC",)
     category = "Worlds/4"
 
+    rando: RandoListRepo
+
     def build(self) -> None:
+        rounds: list[int] = []
+        if self.version.has_section("RANDOlist"):
+            try:
+                rounds = [int(float(one)) for one in self.rando.elements(ROUNDS)]
+            except KeyError:
+                self.version.problem(f"RANDOlist has no entry named {ROUNDS!r}; the Arena bonuses have no rounds")
         for rank, description in enumerate(self.section()):
-            self.add(str(rank), ArenaBonus(rank=rank, description=str(description)))
+            self.add(
+                str(rank),
+                ArenaBonus(rank=rank, description=str(description),
+                           round=rounds[rank] if rank < len(rounds) else None),
+            )

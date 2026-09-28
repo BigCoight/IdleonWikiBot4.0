@@ -74,7 +74,7 @@ function p.arena(frame)
     local rows = {}
     for _, one in ipairs(data.arena) do
         rows[#rows + 1] = { key = string.format('%.0f', one.rank + 1), cells = {
-            rounds = '',
+            rounds = one.round and T.amount(one.round) or '',
             -- The game writes these in capitals, a bar for a line break.
             reward = T.name((one.text:gsub('|', ' '))),
         } }

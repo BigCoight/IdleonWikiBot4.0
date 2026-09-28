@@ -24,7 +24,7 @@ tables = [
     Table("Breeding", "|+ Territory & Spices", "{{#invoke:Breeding|spices}}", "spices", "forage",
           ["territory", "forage", "spice"], ["forage"], "spices", match_on="forage"),
     Table("Breeding", "!Rounds Defeated!!Reward Unlocked", "{{#invoke:Breeding|arena}}", "arena", "reward",
-          ["rounds", "reward"], ["reward"], "arena", by_order=True),
+          ["rounds", "reward"], ["rounds", "reward"], "arena", by_order=True),
 ]
 keys = {"genetics": [one["name"] for one in data["genes"]],
         "territories": [one["group"] for one in data["territories"]],

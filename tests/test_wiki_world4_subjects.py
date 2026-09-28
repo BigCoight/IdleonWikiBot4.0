@@ -47,6 +47,8 @@ def test_laboratory_on_build_122(extracted: Callable[[str], Version]) -> None:
 def test_breeding_on_build_122(extracted: Callable[[str], Version]) -> None:
     page = _page(breeding.breeding_data, extracted("1.22"))
     assert [len(page[k]) for k in ("genes", "territories", "arena")] == [34, 27, 16]
+    # The round each Arena bonus unlocks at is the game's RANDOlist entry.
+    assert [one["round"] for one in page["arena"]][:4] == [2, 5, 8, 12]
     # Column 2 of a gene is its ability's cooldown: the Fighter's is 5.
     assert (page["genes"][0]["name"], page["genes"][0]["cooldown"]) == ("Fighter", 5.0)
     # The Nebulon Mantle's fight group is named BRuh in the game.

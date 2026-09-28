@@ -4,7 +4,7 @@
   fighting and secondary effects.
 - **Territories** (`TerritoryFightRepo`, `MonsterRepo`): each territory's group,
   the foraging it needs, and its enemies by name with their health.
-- **Arena bonuses** (`ArenaBonusRepo`): each reward, in the game's order.
+- **Arena bonuses** (`ArenaBonusRepo`): each reward, in the game's order, and the round it unlocks at.
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ def breeding_data(source: Source, version: str) -> DataPage:
             for _key, one in source.repo(TerritoryFightRepo).items()
         ],
         "arena": [
-            {"rank": one.rank, "text": said(one.description)}
+            {"rank": one.rank, "text": said(one.description), "round": one.round}
             for one in source.repo(ArenaBonusRepo).as_list
         ],
     }
