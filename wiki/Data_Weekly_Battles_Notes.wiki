@@ -23,29 +23,9 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|tasks|1|description=Requires Mining Lv. 60}}
-{{TableNote|tasks|2|description=Requires Fishing Lv. 50}}
-{{TableNote|tasks|3|description=Requires Choppin Lv. 60}}
-{{TableNote|tasks|4|description=Requires Worship Lv. 50}}
-{{TableNote|tasks|5|description=Requires Alchemy Lv. 50}}
-{{TableNote|tasks|6|description=Requires Catching Lv. 50}}
-{{TableNote|tasks|7|description=Requires Trapping Lv. 40}}
-{{TableNote|tasks|8|description=Requires Cooking Lv. 35}}
-{{TableNote|tasks|9|description=Requires Laboratory Lv. 60}}
-{{TableNote|tasks|10|description=Requires Divinity Lv. 50}}
-{{TableNote|tasks|11|description=Requires {{Numdisplay|50000}} HP}}
-{{TableNote|tasks|12|description=Requires {{Numdisplay|50000}} MP}}
-{{TableNote|tasks|13|description=Requires {{Numdisplay|200000}} Accuracy}}
-{{TableNote|tasks|14|description=Requires {{Numdisplay|100000}} Defence}}
-{{TableNote|tasks|15|description=Requires 220 Movement Speed}}
-{{TableNote|tasks|16|description=Requires {{Numdisplay|10000}} Material Carry Capacity}}
-{{TableNote|tasks|17|description=Requires 100 Completed Quests}}
 {{TableNote|tasks|18|description=Requires {{Numdisplay|100000}} [[Crabcake|Crabcakes]] Kills}}
-{{TableNote|tasks|19|description=Requires Class Lv. 175}}
 {{TableNote|tasks|20|description=Requires {{Numdisplay|100000}} [[Green Mushroom|Green Mushrooms]] Kills}}
 {{TableNote|tasks|21|description=Requires {{Numdisplay|100000}} [[Dedotated Ram|Rams]] Kills}}
 {{TableNote|tasks|22|description=Requires {{Numdisplay|100000}} [[Stiltmole|Stiltmoles]] Kills}}
-{{TableNote|tasks|23|description=Requires {{Numdisplay|10000000}} Max. Damage}}
 {{TableNote|tasks|24|description=Requires {{Numdisplay|100000}} [[Choccie|Choccies]] Kills}}
-{{TableNote|tasks|25|description=Requires Construction Lv. 50}}
 |}

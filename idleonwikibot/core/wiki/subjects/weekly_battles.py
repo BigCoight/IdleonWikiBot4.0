@@ -28,11 +28,12 @@ def weekly_battles_data(source: Source, version: str) -> DataPage:
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "tasks": [
-            {"text": said(one.desc), "requirement": said(one.requirement)}
+            {"text": said(one.desc), "requirement": said(one.requirement), "level": one.req_for50}
             for one in source.repo(WeeklyTaskRepo).as_list
         ],
         "actions": [
-            {"type": one.action_type.value, "text": said(one.description)}
+            {"type": one.action_type.value, "text": said(one.description), "base": one.max,
+             "power": one.scaling}
             for one in source.repo(WeeklyActionRepo).as_list
         ],
     }
