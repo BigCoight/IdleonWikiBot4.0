@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from idleonwikibot.models.world2.vial import Vial
-from idleonwikibot.models.world2.vial_level import VialLevel
 from idleonwikibot.repos.base import Repository
 
 #: The group of `AlchemyDescription` holding the vials' names and text. The
@@ -24,8 +23,8 @@ class VialRepo(Repository[Vial]):
 
     `AlchemyVialQTYreq` is read once rather than per vial: its fourteen numbers
     are the quantity needed at each level and they are the same for every vial,
-    so copying them onto 86 rows would be 86 copies of one fact. `levels` gives
-    them as rows.
+    so copying them onto 86 rows would be 86 copies of one fact. `VialLevelRepo`
+    holds them as rows.
     """
 
     sections = (
@@ -68,15 +67,3 @@ class VialRepo(Repository[Vial]):
     def thresholds(self) -> list[int]:
         """How many of a vial's item each level costs. Shared by every vial."""
         return [int(value) for value in self.section("AlchemyVialQTYreq")]
-
-    @property
-    def levels(self) -> list[VialLevel]:
-        """`AlchemyVialQTYreq` as one row per level, shared by every vial.
-
-        Raises:
-            ValueError: If a value is not a whole number.
-        """
-        return [
-            VialLevel(level=level, material_required=value)
-            for level, value in enumerate(self.section("AlchemyVialQTYreq"))
-        ]

@@ -22,7 +22,7 @@ class Vial(Model):
     of the vial's own item the upgrade from level *n* to *n + 1* takes. One list
     on every row would be 86 copies of the same fourteen numbers, so it is not
     carried here -- `VialRepo.thresholds` holds the one copy, and
-    `VialRepo.levels` the same as rows.
+    `VialLevelRepo` the same as rows.
     """
 
     index: Count

@@ -1,0 +1,33 @@
+"""The jars of the Underground Overgrowth."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world5.hole.jar_type import JarType
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world5.hole.holes_info import SECTION, entries
+
+#: What each jar holds, and its production bar's picture number.
+DESCRIPTIONS, BAR_IMAGES = 65, 66
+
+
+class JarTypeRepo(Repository[JarType]):
+    """`HolesInfo[65]` and `[66]`, keyed by the jar's position.
+
+    A jar the picture list does not reach is reported and left out.
+    """
+
+    sections = (SECTION,)
+    category = "Worlds/5/Hole"
+
+    def build(self) -> None:
+        found = entries(self, DESCRIPTIONS, BAR_IMAGES)
+        if found is None:
+            return
+        descriptions, bars = found
+        for index, text in enumerate(descriptions):
+            try:
+                jar = JarType(index=index, description=text, bar_image=bars[index])
+            except (ValueError, IndexError) as error:
+                self.version.problem(f"HolesInfo[{DESCRIPTIONS}][{index}]: {error}")
+                continue
+            self.add(str(index), jar)

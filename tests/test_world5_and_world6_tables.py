@@ -12,9 +12,9 @@ from collections.abc import Callable
 
 import pytest
 
-from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world4.infinite_territory_repo import InfiniteTerritoryRepo
+from idleonwikibot.repos.world5.bog_log_guess_repo import BogLogGuessRepo
 from idleonwikibot.repos.world5.gaming_import_repo import GamingImportRepo
 from idleonwikibot.repos.world5.gaming_mutation_repo import GamingMutationRepo
 from idleonwikibot.repos.world5.palette_tip_repo import PaletteTipRepo
@@ -170,14 +170,14 @@ class TestSummoningBattles:
 class TestBogLogGuesses:
     def test_thirteen_distinct_rounds(self, v122: Version) -> None:
         # The hours stop changing at round 12, the death cards at round 9.
-        assert len(RandoListo2Repo.load(v122).bog_log_guesses()) == 13
+        assert len(BogLogGuessRepo.load(v122)) == 13
 
     def test_the_first_guess(self, v122: Version) -> None:
-        first = RandoListo2Repo.load(v122).bog_log_guesses()[0]
+        first = BogLogGuessRepo.load(v122).as_list[0]
         assert (first.guess, first.death_cards, first.hours_won) == (1, 1, 1)
 
     def test_the_last_guess(self, v122: Version) -> None:
-        last = RandoListo2Repo.load(v122).bog_log_guesses()[-1]
+        last = BogLogGuessRepo.load(v122).as_list[-1]
         assert (last.guess, last.death_cards, last.hours_won) == (13, 9, 120)
 
 

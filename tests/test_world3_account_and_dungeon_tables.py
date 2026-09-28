@@ -16,18 +16,21 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
 from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
+from idleonwikibot.repos.misc.boss_line_repo import BossLineRepo
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
 from idleonwikibot.repos.misc.event_shop_repo import EventShopRepo
+from idleonwikibot.repos.misc.forge_upgrade_repo import ForgeUpgradeRepo
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
 from idleonwikibot.repos.misc.map_portals_repo import MapPortalsRepo
 from idleonwikibot.repos.misc.meritocracy_bonus_repo import MeritocracyBonusRepo
 from idleonwikibot.repos.misc.obol_slot_repo import ObolSlotRepo
-from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.misc.pen_pals_bonus_repo import PenPalsBonusRepo
 from idleonwikibot.repos.misc.random_event_reward_repo import RandomEventRewardRepo
+from idleonwikibot.repos.misc.sneak_mastery_repo import SneakMasteryRepo
 from idleonwikibot.repos.misc.tome_bonus_repo import TomeBonusRepo
 from idleonwikibot.repos.misc.vip_book_repo import VipBookRepo
 from idleonwikibot.repos.version import Version
-from idleonwikibot.repos.world2.vial_repo import VialRepo
+from idleonwikibot.repos.world2.vial_level_repo import VialLevelRepo
 from idleonwikibot.repos.world3.cog_boost_area_repo import CogBoostAreaRepo
 from idleonwikibot.repos.world3.flag_requirement_repo import FlagRequirementRepo
 from idleonwikibot.repos.world3.worship_wave_repo import WorshipWaveRepo
@@ -182,28 +185,33 @@ def test_a_dungeon_job_is_its_task_and_amount(build: Version) -> None:
 
 
 def test_vial_levels_are_indexed_by_the_current_level(build: Version) -> None:
-    levels = VialRepo.load(build).levels
+    levels = VialLevelRepo.load(build).as_list
     assert len(levels) == 14
     # The wiki's "Level 3 | 1,000": the upgrade from level 2 reaches level 3.
     assert (levels[2].level, levels[2].material_required) == (2, 1000)
 
 
-def test_randolist_entries_read_as_rows(build: Version) -> None:
-    rando = RandoListRepo.load(build)
-
-    forge = rando.forge_upgrades()
+def test_forge_upgrades_are_their_maximum_levels(build: Version) -> None:
+    forge = ForgeUpgradeRepo.load(build).as_list
     assert [one.max_level for one in forge] == [16, 50, 90, 85, 75, 60]
 
-    pals = rando.pen_pals_bonuses()
+
+def test_a_pen_pals_reward_is_earned_every_25_points(build: Version) -> None:
+    pals = PenPalsBonusRepo.load(build).as_list
     assert len(pals) == 9
     assert (pals[0].score, pals[0].amount) == (25, 5)
 
-    mastery = rando.sneak_masteries()
+
+def test_sneak_mastery_is_every_line_the_list_holds(build: Version) -> None:
+    mastery = SneakMasteryRepo.load(build).as_list
+    # The screen draws seven; the list holds eight, and the eighth is the game's.
     assert len(mastery) == 8
     assert mastery[0].rank == 1
     assert raw(mastery[0].bonus) == "Gemstone_Ninja_Knowledge_{_+30%_DROP_RATE"
 
-    lines = rando.troll_lines()
+
+def test_the_troll_lines_skip_the_empty_ones(build: Version) -> None:
+    lines = BossLineRepo.load(build).as_list
     # 10 openers, 11 minigames (the list's 4 empty strings are no line), 9 dying.
     assert len(lines) == 10 + 11 + 9
     assert raw(lines[0].text) == "Oh_hi_again_cutie..._how_you_doing?"

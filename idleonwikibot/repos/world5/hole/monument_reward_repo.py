@@ -1,0 +1,49 @@
+"""The rewards a monument run can give."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world5.hole.monument_reward import MonumentReward
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world5.hole.holes_info import (
+    MONUMENT_NAMES,
+    SECTION,
+    at,
+    entries,
+)
+
+#: The rewards, ten per monument, and the number each one's bonus uses.
+REWARDS, VALUES = 32, 37
+EACH = 10
+
+
+class MonumentRewardRepo(Repository[MonumentReward]):
+    """`HolesInfo[32]` with `[37]` at the same position, keyed ``monument:position``.
+
+    The rewards fix the rows. Values past the last reward belong to no reward
+    and are not rows -- the value list runs on through the placeholder
+    monuments' blocks further than the texts do. A reward with no value is
+    reported and left out rather than published with none.
+    """
+
+    sections = (SECTION,)
+    category = "Worlds/5/Hole"
+
+    def build(self) -> None:
+        found = entries(self, REWARDS, VALUES, MONUMENT_NAMES)
+        if found is None:
+            return
+        rewards, values, names = found
+        for spot, text in enumerate(rewards):
+            monument, position = divmod(spot, EACH)
+            try:
+                reward = MonumentReward(
+                    monument=monument,
+                    monument_name=at(names, monument),
+                    position=position,
+                    description=text,
+                    value=values[spot],
+                )
+            except (ValueError, IndexError) as error:
+                self.version.problem(f"HolesInfo[{REWARDS}][{spot}]: {error}")
+                continue
+            self.add(f"{monument}:{position}", reward)

@@ -24,7 +24,9 @@ class PostyNote(Model):
     #: Where the note's picture is attached before it moves.
     start_x: Numeric = column(0)
     start_y: Numeric = column(1)
-    x1: Numeric = column(2)
+    #: The angle the note's picture comes to rest at: it is set to -14 times
+    #: this and spun to it.
+    angle: Numeric = column(2)
     #: Where the note's picture moves to.
     x: Numeric = column(3)
     y: Numeric = column(4)

@@ -1,0 +1,46 @@
+"""The caverns Bolaia can study."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world5.hole.bolaia_study import BolaiaStudy
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
+
+#: The caverns' names, the study bonus texts, and the value per study level.
+CAVERNS, TEXTS, VALUES = 68, 69, 70
+
+#: The name the game gives a cavern it has not made.
+UNMADE = "BRUH"
+
+
+class BolaiaStudyRepo(Repository[BolaiaStudy]):
+    """`HolesInfo[68..70]`, keyed by the cavern's position.
+
+    The cavern names fix the rows. A cavern named ``BRUH`` is kept in the
+    ordered view, where its position still counts, and out of the keyed one.
+    """
+
+    sections = (SECTION,)
+    category = "Worlds/5/Hole"
+
+    def build(self) -> None:
+        found = entries(self, CAVERNS, TEXTS, VALUES)
+        if found is None:
+            return
+        caverns, texts, values = found
+        for index, cavern in enumerate(caverns):
+            try:
+                study = BolaiaStudy(
+                    index=index,
+                    cavern=cavern,
+                    description=at(texts, index),
+                    bonus_per_level=at(values, index),
+                )
+            except ValueError as error:
+                self.version.problem(f"HolesInfo[{CAVERNS}][{index}]: {error}")
+                continue
+            self.add(str(index), study)
+
+    def is_placeholder(self, key: str, value: BolaiaStudy) -> bool:
+        """Recognised from the cavern's name: the key is a position."""
+        return str(value.cavern) == UNMADE

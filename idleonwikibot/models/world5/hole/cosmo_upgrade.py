@@ -28,6 +28,11 @@ class CosmoUpgrade(Model):
     name: DisplayText = column(2)
     description: DisplayText = column(3)
 
+    #: How many times the upgrade can be enhanced past its one conjured level
+    #: (``EnhanceMaxLV``: `HolesInfo[56 + group][index]`), or `None` where that
+    #: list does not reach.
+    enhance_max_level: Count | None = None
+
     class Meta:
         width = 4
         match_on = "name"

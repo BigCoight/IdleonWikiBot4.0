@@ -21,11 +21,7 @@ from __future__ import annotations
 import typing
 from typing import Any
 
-from idleonwikibot.models.misc.boss_line import BossLine
-from idleonwikibot.models.misc.forge_upgrade import ForgeUpgrade
-from idleonwikibot.models.misc.pen_pals_bonus import PenPalsBonus
 from idleonwikibot.models.misc.rando_list import RandoList
-from idleonwikibot.models.misc.sneak_mastery import SneakMastery
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load
 
@@ -33,18 +29,6 @@ from idleonwikibot.repos.overrides import load
 #: to be considered correct. Two of three elements surviving is a normal patch;
 #: none surviving means the entry moved.
 MATCH_THRESHOLD = 0.5
-
-#: The entries read as rows below, by their names in `overrides/tables/randolist.toml`.
-FORGE_MAX_LEVELS = "max_lv_forge_upgrades"
-PEN_PALS = "qty_of_trapping_minigame_bonus"
-SNEAK_MASTERY = "ninja_knowledge_desc"
-#: The Massive Troll's three line lists, in the order the fight uses them.
-TROLL_LINES = ("troll_boss_openers", "troll_minigames", "troll_dying")
-#: The speaker the game passes to its dialogue box for those lines.
-TROLL = "Massive_Troll"
-
-#: A Pen Pals bonus is earned at `PEN_PALS_STEP * (index + 1)` points.
-PEN_PALS_STEP = 25
 
 
 class RandoListRepo(Repository[RandoList]):
@@ -131,51 +115,6 @@ class RandoListRepo(Repository[RandoList]):
     def unnamed(self) -> list[RandoList]:
         """Entries nobody has identified yet, for whoever wants to name them."""
         return [entry for entry in self.as_list if not entry.is_named]
-
-    # ------------------------------------------------------------------
-    # Entries read as rows
-    #
-    # Each reads a named entry, so an entry that moved fails on its name in
-    # `_verify` rather than handing back its neighbour's values. They raise
-    # `KeyError` on a section that does not carry the name -- `RandoListo2`
-    # carries none of them.
-    # ------------------------------------------------------------------
-
-    def forge_upgrades(self) -> list[ForgeUpgrade]:
-        """`RANDOlist[42]`: each forge upgrade's maximum level."""
-        return [
-            ForgeUpgrade(index=index, max_level=int(value))
-            for index, value in enumerate(self.elements(FORGE_MAX_LEVELS))
-        ]
-
-    def pen_pals_bonuses(self) -> list[PenPalsBonus]:
-        """`RANDOlist[59]`: each Pen Pals bonus and the score that earns it."""
-        return [
-            PenPalsBonus(
-                index=index, score=PEN_PALS_STEP * (index + 1), amount=float(value)
-            )
-            for index, value in enumerate(self.elements(PEN_PALS))
-        ]
-
-    def sneak_masteries(self) -> list[SneakMastery]:
-        """`RANDOlist[101]`: the line each Sneak Mastery rank shows."""
-        return [
-            SneakMastery(rank=index + 1, bonus=text)
-            for index, text in enumerate(self.elements(SNEAK_MASTERY))
-        ]
-
-    def troll_lines(self) -> list[BossLine]:
-        """`RANDOlist[73..75]`: the Massive Troll's lines, list by list.
-
-        An empty string is no line and is left out; the lines around it keep
-        their positions.
-        """
-        return [
-            BossLine(boss=TROLL, group=group, index=index, text=text)
-            for group in TROLL_LINES
-            for index, text in enumerate(self.elements(group))
-            if text
-        ]
 
 
 def _overlap(sample: list[str], elements: list[str]) -> float:

@@ -1,0 +1,36 @@
+"""The Bravery monument's foes."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world5.hole.bravery_enemy import BraveryEnemy
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world5.hole.holes_info import SECTION, at, entries
+
+#: The foes' names and their lines, by wave.
+NAMES, LINES = 33, 34
+
+
+class BraveryEnemyRepo(Repository[BraveryEnemy]):
+    """`HolesInfo[33]` and `[34]` by wave, keyed by the wave.
+
+    A row per position either list reaches. Where the names run out the game
+    computes the name, and the row carries none rather than a made-up one.
+    """
+
+    sections = (SECTION,)
+    category = "Worlds/5/Hole"
+
+    def build(self) -> None:
+        found = entries(self, NAMES, LINES)
+        if found is None:
+            return
+        names, lines = found
+        for wave in range(max(len(names), len(lines))):
+            try:
+                enemy = BraveryEnemy(
+                    wave=wave, name=at(names, wave), line=at(lines, wave)
+                )
+            except ValueError as error:
+                self.version.problem(f"HolesInfo[{NAMES}] wave {wave}: {error}")
+                continue
+            self.add(str(wave), enemy)

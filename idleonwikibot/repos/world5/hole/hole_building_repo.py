@@ -13,11 +13,16 @@ BUILDING_ORDER = 40
 class HoleBuildingRepo(Repository[HoleBuilding]):
     """`HolesBuildings` and `HolesInfo[40]`, keyed by the building's name.
 
-    The two are joined by position. They do not have the same length -- the
-    section holds one more building than the order does -- so zipping them drops
-    the building with no order, silently. Here the extra keeps its row and is
-    reported, because a building the interface has not been told where
-    to draw is a fact about the game rather than a row to lose.
+    **`HolesInfo[40]` lists rows by position, not positions by row**:
+    ``BuildCost(t)`` reads ``HolesBuildings[HolesInfo[40][t]]``, so a building's
+    position is the ``t`` at which its row number appears. Reading
+    ``HolesInfo[40][row]`` as the row's position pairs each building with
+    another building's place.
+
+    The section holds one more building than the order places. That building
+    keeps its row with no position, and is reported, because a building the
+    interface has not been told where to draw is a fact about the game rather
+    than a row to lose.
     """
 
     sections = ("HolesBuildings", "HolesInfo")
@@ -27,18 +32,32 @@ class HoleBuildingRepo(Repository[HoleBuilding]):
     def build(self) -> None:
         rows = self.section("HolesBuildings")
         order = self.section("HolesInfo")[BUILDING_ORDER]
-        if len(order) != len(rows):
+        positions: dict[int, int] = {}
+        for position, raw in enumerate(order):
+            row = int(float(raw))
+            if not 0 <= row < len(rows):
+                self.version.problem(
+                    f"HolesInfo[{BUILDING_ORDER}][{position}] names row {row}, "
+                    f"which HolesBuildings has not got"
+                )
+                continue
+            if row in positions:
+                self.version.problem(
+                    f"HolesInfo[{BUILDING_ORDER}] places HolesBuildings row {row} "
+                    f"at {positions[row]} and again at {position}; the first is kept"
+                )
+                continue
+            positions[row] = position
+        unplaced = [index for index in range(len(rows)) if index not in positions]
+        if unplaced:
             self.version.problem(
                 f"HolesBuildings holds {len(rows)} building(s) and "
-                f"HolesInfo[{BUILDING_ORDER}] orders {len(order)}; the "
-                f"{abs(len(rows) - len(order))} without an order keep their rows"
+                f"HolesInfo[{BUILDING_ORDER}] places {len(order)}; row(s) "
+                f"{unplaced} keep their rows with no position"
             )
         for index, row in enumerate(rows):
             try:
-                building = HoleBuilding.from_row(
-                    row,
-                    display_order=order[index] if index < len(order) else -1,
-                )
+                building = HoleBuilding.from_row(row, position=positions.get(index))
             except ValueError as error:
                 self.version.problem(f"HolesBuildings row {index}: {error}")
                 continue

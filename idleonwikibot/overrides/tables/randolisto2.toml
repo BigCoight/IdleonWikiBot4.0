@@ -52,6 +52,19 @@ name = "gaming_import_bonus_desc"
 sample = ["Recharges_+{%_faster", "+{%_big_nugget_luck", "+{%_acorns_found"]
 
 [[entry]]
+index = 6
+name = "bog_log_death_cards"
+# Read by the Bog Log minigame as `RandoListo2[6][min(round, 9)]`: how many of
+# the ten cards end the game on that round.
+sample = ["1", "1", "1", "2", "3", "4", "5", "7", "8", "9"]
+
+[[entry]]
+index = 7
+name = "bog_log_hours_won"
+# Read as `3600 * RandoListo2[7][min(round, 12)]`: the seconds a safe pick wins.
+sample = ["1", "1", "2", "3", "5", "8", "12", "24", "36", "72", "96", "96", "120"]
+
+[[entry]]
 index = 9
 name = "flavour_names"
 sample = ["SALTY", "SPICY", "SWEET"]
@@ -68,10 +81,12 @@ sample = ["Get_+1_opal_to_invest_into_Villagers!", "Boost_Drop_Rate_here_in_The_
 
 [[entry]]
 index = 13
-name = "cove_upgrade_x1"
+name = "cove_upgrade_bonus"
+# `Cglunko_upgBon` multiplies it by the upgrade's level.
 sample = ["1", "15", "2", "8"]
 
 [[entry]]
 index = 14
-name = "cove_upgrade_x2"
+name = "cove_upgrade_cost_base"
+# `Cglunko_upgCost` raises it to the upgrade's level.
 sample = ["7.5", "1.35", "2.50"]

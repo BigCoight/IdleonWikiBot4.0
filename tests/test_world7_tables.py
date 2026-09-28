@@ -127,7 +127,7 @@ class TestPostyNotes:
     def test_the_second_note_and_where_it_is_drawn(self, v122: Version) -> None:
         note = PostyNoteRepo.load(v122).require("1")
         assert str(note.description).startswith("Adds a new shape to your Research Grid")
-        assert (note.start_x, note.start_y, note.x1, note.x, note.y) == (
+        assert (note.start_x, note.start_y, note.angle, note.x, note.y) == (
             60,
             -129,
             13,
