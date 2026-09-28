@@ -67,6 +67,7 @@ from idleonwikibot.core.wiki.subjects import (
     sailing,
     skill_mastery,
     sneaking,
+    star_signs,
     summoning,
     sushi_station,
     talent,
@@ -162,6 +163,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     grimoire.grimoire_data,
     tesseract.tesseract_data,
     dungeon_items.dungeon_items_data,
+    star_signs.star_signs_data,
 )
 
 

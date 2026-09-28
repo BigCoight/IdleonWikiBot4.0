@@ -184,6 +184,10 @@
   "title": "Data:Spelunking Notes"
  },
  {
+  "file": "Data_Star_Signs_Notes.wiki",
+  "title": "Data:Star Signs Notes"
+ },
+ {
   "file": "Data_Summoning_Notes.wiki",
   "title": "Data:Summoning Notes"
  },
@@ -438,6 +442,10 @@
  {
   "file": "Module_Spelunking.lua",
   "title": "Module:Spelunking"
+ },
+ {
+  "file": "Module_StarSigns.lua",
+  "title": "Module:StarSigns"
  },
  {
   "file": "Module_Summoning.lua",

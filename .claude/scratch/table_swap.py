@@ -77,6 +77,9 @@ class Table:
     #: {{guildbonus}} boxes): the call replaces the run from the first call to
     #: the end of the last.
     region: bool = False
+    #: Live rows the wiki keeps as placeholders for rows the game has not
+    #: filled (Star Signs' "Unknown"), by their key's text: dropped, and reported.
+    drops: tuple[str, ...] = ()
 
 
 @dataclass
@@ -253,9 +256,15 @@ def table_rows(text: str, table: Table) -> list[list[str]]:
             end += 1
         inner = text[at + len(start):end - 2]
         params = {}
+        position = 0
         for part in split_top(inner, "|")[1:]:
-            key, _, value = part.partition("=")
-            params[key.strip()] = value.strip()
+            named = re.match(r"\s*([\w-]+)\s*=", part)
+            if named:
+                params[named.group(1)] = part[named.end():].strip()
+            else:
+                # A positional argument: 1, 2, 3 ...
+                position += 1
+                params[str(position)] = part.strip()
         out.append([params.get(column, "") for column in table.columns])
     return out
 
@@ -315,9 +324,14 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
     edits = []
     for table in tables:
         if table.region and table.template:
-            calls = template_calls(text, table.template)
-            if not calls or table.marker not in text:
-                result.refused.append(f"{table.name}: no {table.template} calls carry {table.marker!r}")
+            # The run of calls after the marker, up to the table's close (|}) or the
+            # page's end: a page with several runs (one a tab) marks each.
+            at = text.find(table.marker)
+            close = text.find("\n|}", at) if at >= 0 else -1
+            calls = [one for one in template_calls(text, table.template)
+                     if call_end(text, one.start()) > at and (close < 0 or one.start() < close)] if at >= 0 else []
+            if not calls:
+                result.refused.append(f"{table.name}: no {table.template} calls follow {table.marker!r}")
                 continue
             s, e = calls[0].start(), call_end(text, calls[-1].start())
         else:
@@ -328,9 +342,8 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 continue
             s, e = inner[0]
         live_table = text[s:e]
-        if STORES.search(live_table):
-            result.refused.append(f"{table.name}: the table holds a store call")
-            continue
+        stores_in_table = len(STORES.findall(live_table))
+        kept_stores: list[str] = []
         drafted_rows = split_rows(table_rows(drafts[table.draft], table), table)
         # Keys by the draft call where tables share a notes name (one rarity a page).
         game_keys = keys.get(table.draft) or keys[table.name]
@@ -364,6 +377,9 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 match = order[at] if at < len(order) else None
             else:
                 match = pair(plain(cells[key_at]), {k: v for k, v in drafted.items()})
+            if match is None and plain(cells[key_at]) in {plain(one) for one in table.drops}:
+                result.changed.append(f"{table.name}: row {cells[key_at][:50]!r}, the wiki's placeholder, is dropped")
+                continue
             if match is None:
                 result.changed.append(f"{table.name}: row {cells[key_at][:50]!r} is not in the game")
                 if any(c.strip() for i, c in enumerate(cells)
@@ -410,11 +426,25 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 else:
                     result.changed.append(f"{table.name}: {game_key}: {column} {live.strip()[:60]!r} -> the game's")
             if args:
+                # A store call in a carried cell stays on the article, after the
+                # module call, so its rows keep the article as their page.
+                kept = []
+                for at_arg, arg in enumerate(args):
+                    for store in reversed(list(STORES.finditer(arg))):
+                        end = call_end(arg, store.start())
+                        kept.insert(0, arg[store.start():end])
+                        arg = arg[:store.start()] + arg[end:]
+                    args[at_arg] = arg
+                kept_stores.extend(kept)
                 result.notes.append(f"{{{{TableNote|{table.name}|{game_key}|" + "|".join(args) + "}}")
         for k, (game_key, _cells) in drafted.items():
             if k not in seen:
                 result.changed.append(f"{table.name}: {game_key} is added (in the game, not on the wiki)")
-        edits.append((s, e, table.call))
+        if len(kept_stores) != stores_in_table:
+            result.refused.append(f"{table.name}: {stores_in_table} store calls in the table, "
+                                  f"{len(kept_stores)} in cells carried")
+            continue
+        edits.append((s, e, table.call + "".join("\n" + one for one in kept_stores)))
     for s, e, call in sorted(edits, reverse=True):
         out = out[:s] + call + out[e:]
     return out, result

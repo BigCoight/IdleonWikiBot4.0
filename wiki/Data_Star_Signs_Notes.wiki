@@ -1,0 +1,106 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Star Signs tables need that the game does not state. [[Module:StarSigns]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>signs</code>: row = the sign's name; arguments are the row's own, by position: <code>1</code> (the # on its chart), <code>2</code> (name), <code>3</code> (bonus), <code>4</code> (cost), <code>5</code> (notes)
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|signs|The Book Worm|1=1|5=Intially unlocked.}}
+{{TableNote|signs|The Buff Guy|1=1a|5=Intially unlocked.}}
+{{TableNote|signs|The Fuzzy Dice|1=1b|5=Intially unlocked.}}
+{{TableNote|signs|Flexo Bendo|1=2|5=Intially unlocked.}}
+{{TableNote|signs|Dwarfo Beardus|1=3}}
+{{TableNote|signs|Hipster Logger|1=4}}
+{{TableNote|signs|Pie Seas|1=4a}}
+{{TableNote|signs|Miniature Game|1=4b}}
+{{TableNote|signs|Shoe Fly|1=4c}}
+{{TableNote|signs|Pack Mule|1=5}}
+{{TableNote|signs|Pirate Booty|1=6}}
+{{TableNote|signs|All Rounder|1=7}}
+{{TableNote|signs|Muscle Man|1=7a|5=Skip unlocking this to save points.}}
+{{TableNote|signs|Fast Frog|1=7b|5=Skip unlocking this to save points.}}
+{{TableNote|signs|Smart Stooge|1=7c|5=Skip unlocking this to save points.}}
+{{TableNote|signs|Lucky Larry|1=7d|5=Skip unlocking this to save points.}}
+{{TableNote|signs|Fatty Doodoo|1=8}}
+{{TableNote|signs|Robinhood|1=9|5=GME is GameStop stock. In other words, this is a joke.}}
+{{TableNote|signs|Blue Hedgehog|1=9a|5=Has a 1/1M chance to drop {{ItemDisplay|Sanic Ring}} on active kills. The ring cannot drop from AFK kills.}}
+{{TableNote|signs|Ned Kelly|1=10}}
+{{TableNote|signs|The Fallen Titan|1=10a}}
+{{TableNote|signs|Chronus Cosmos|1=CR}}
+{{TableNote|signs|Activelius|1=11}}
+{{TableNote|signs|Gum Drop|1=11a|5=97% {{ItemDisplay|1 HR Time Candy}}<br/>2.5% {{ItemDisplay|2 HR Time Candy}}<br/>0.45% {{ItemDisplay|4 HR Time Candy}}<br/>0.05% {{ItemDisplay|12 HR Time Candy}}}}
+{{TableNote|signs|Mount Eaterest|1=12}}
+{{TableNote|signs|Bob Build Guy|1=13}}
+{{TableNote|signs|The Big Comatose|1=14}}
+{{TableNote|signs|Sir Savvy|1=14a}}
+{{TableNote|signs|Silly Snoozer|1=15}}
+{{TableNote|signs|The Big Brain|1=15a}}
+{{TableNote|signs|Grim Reaper|1=16}}
+{{TableNote|signs|The Forsaken|1=16a}}
+{{TableNote|signs|The OG Skiller|1=17}}
+{{TableNote|signs|Mr No Sleep|1=18}}
+{{TableNote|signs|All Rounderi|1=1|5=i.e. STR/AGI/WIS/LUK}}
+{{TableNote|signs|Centaurii|1=2}}
+{{TableNote|signs|Murmollio|1=3}}
+{{TableNote|signs|Strandissi|1=4}}
+{{TableNote|signs|Agitagi|1=4B}}
+{{TableNote|signs|Wispommo|1=5}}
+{{TableNote|signs|Lukiris|1=5B}}
+{{TableNote|signs|Pokaminni|1=6|5=(Outside of Dungeons)}}
+{{TableNote|signs|Gor Bowzor|1=7}}
+{{TableNote|signs|Hydron Cosmos|1=8}}
+{{TableNote|signs|Trapezoidburg|1=8B}}
+{{TableNote|signs|Sawsaw Salala|1=9}}
+{{TableNote|signs|Preys Bea|1=9B}}
+{{TableNote|signs|Cullingo|1=10}}
+{{TableNote|signs|Gum Drop Major|1=10B}}
+{{TableNote|signs|Grim Reaper Major|1=11|5=(If Lv>60)}}
+{{TableNote|signs|Sir Savvy Major|1=12|5=(If Lv>70)}}
+{{TableNote|signs|The Bulwark|1=13}}
+{{TableNote|signs|Big Brain Major|1=14|5=(If Lv>80)}}
+{{TableNote|signs|The Fiesty|1=15}}
+{{TableNote|signs|The Overachiever|1=15B}}
+{{TableNote|signs|Comatose Major|1=16|5=(If Lv>90)}}
+{{TableNote|signs|S. Snoozer Major|1=17|5=(If Lv>100)}}
+{{TableNote|signs|Breedabilli|1=18}}
+{{TableNote|signs|Gordonius Major|1=19}}
+{{TableNote|signs|Power Bowower|1=19b}}
+{{TableNote|signs|Scienscion|1=20}}
+{{TableNote|signs|Artifosho|1=21}}
+{{TableNote|signs|Divividov|1=22}}
+{{TableNote|signs|C. Shanti Minor|1=23}}
+{{TableNote|signs|Muscle Magnus|1=S}}
+{{TableNote|signs|Cropiovo Minor|1=A1}}
+{{TableNote|signs|Fabarmi|1=A2}}
+{{TableNote|signs|O.G. Signalais|1=A3}}
+{{TableNote|signs|Lightspeed Frog|1=A4}}
+{{TableNote|signs|Beanbie Major|1=A5}}
+{{TableNote|signs|Intellostooge|1=A6}}
+{{TableNote|signs|Damarian Major|1=A7}}
+{{TableNote|signs|Lotto Larrinald|1=A8}}
+{{TableNote|signs|S. Tealio|1=B1}}
+{{TableNote|signs|Sneekee E. X.|1=B2}}
+{{TableNote|signs|Jadaciussi|1=B3}}
+{{TableNote|signs|Druipi Major|1=B4}}
+{{TableNote|signs|Sumo Magno|1=B5}}
+{{TableNote|signs|Killian Maximus|1=B6}}
+{{TableNote|signs|Seraph Cosmos|1=SC}}
+{{TableNote|signs|Glimmer of Beyond|1=C1}}
+|}

@@ -513,3 +513,16 @@ Dungeons page's traits, passive stats and equipment enhancers (rowspan layouts,
 and the traits' wording and order differ from the game's), the Keychains page
 (bonuses by tier; the repository is per keychain), the Flurbo shop, and the
 dungeon room and enemy tables.
+
+**341. Batch 10: the star signs are drawn from `StarSignRepo`, one chart a
+tab.** The charts are the game's positions 0 to 33 (Chronus), 34 to 63
+(Hydron) and 64 to 93 (Seraph); the game's Fillerz placeholders are left out,
+and the wiki's 13 "Unknown" rows standing for them are dropped (a table may
+name such placeholder rows, `drops`, and each drop is reported). The rows are
+{{Starsigns/row}} calls with positional arguments, which `table_swap` now
+reads; a sign's # on its chart and the notes are the editors'. A store call in
+a carried cell (Chronus 9a's {{Sources/datarow}} for the Sanic Ring) stays on
+the article, after the module call; `table_swap` refuses a table whose store
+calls are not all in carried cells. Left typed: the constellations
+(`ConstellationRepo` holds 64 against the wiki's 49, their areas are map
+names, and the requirements carry progress readouts).
