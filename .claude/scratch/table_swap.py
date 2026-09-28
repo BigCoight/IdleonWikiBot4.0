@@ -487,6 +487,8 @@ def with_box(text: str, subject: str) -> str:
 #: config: (subject, notes page, tables).
 COLLECTED: list[tuple[str, str, list[Table]]] = []
 COLLECT = False
+#: Each collected subject's row keys, by table, in COLLECTED's order.
+COLLECTED_KEYS: list[dict[str, list[str]]] = []
 
 
 def run(subject: str, notes_page: str, tables: list[Table], drafts_path: str,
@@ -494,6 +496,7 @@ def run(subject: str, notes_page: str, tables: list[Table], drafts_path: str,
     """Dry run (and with `go`, the edits) for one subject's tables."""
     if COLLECT:
         COLLECTED.append((subject, notes_page, tables))
+        COLLECTED_KEYS.append(keys)
         return
     drafts = {k: v["wikitext"] for k, v in json.loads(pathlib.Path(drafts_path).read_text(encoding="utf-8")).items()}
     w = Wiki(DEFAULT_API)
