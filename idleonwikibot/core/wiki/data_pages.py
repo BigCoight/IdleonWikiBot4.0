@@ -70,6 +70,7 @@ from idleonwikibot.core.wiki.subjects import (
     talent_tab,
     tasks,
     tome,
+    weekly_battles,
     zenith_market,
 )
 from idleonwikibot.core.wiki.subjects.caverns import page as caverns_page
@@ -150,6 +151,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     bonus_ballot.bonus_ballot_data,
     multi_meritocracy.multi_meritocracy_data,
     equinox.equinox_data,
+    weekly_battles.weekly_battles_data,
 )
 
 

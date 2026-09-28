@@ -204,6 +204,10 @@
   "title": "Data:Tome notes"
  },
  {
+  "file": "Data_Weekly_Battles_Notes.wiki",
+  "title": "Data:Weekly Battles Notes"
+ },
+ {
   "file": "Data_Zenith_Market_Notes.wiki",
   "title": "Data:Zenith Market Notes"
  },
@@ -430,6 +434,10 @@
  {
   "file": "Module_Tome.lua",
   "title": "Module:Tome"
+ },
+ {
+  "file": "Module_WeeklyBattles.lua",
+  "title": "Module:WeeklyBattles"
  },
  {
   "file": "Module_Wikitext.lua",

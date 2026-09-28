@@ -451,3 +451,9 @@ nightmares in one list and draws those from position 36 (0-based) in its
 nightmare font; the module splits there. The upgrades' Unlocks column is the
 editors'. The wiki's 14th upgrade was a placeholder ("Hmm..."); the game names
 it Nonstop Studies. `Module:GameTable` gains a `style` field.
+
+**334. Weekly Battles' tasks and actions are drawn from data.** The actions
+are drawn per type (ATTACK, BUFF, MISC) in the game's order; a task's
+requirement keeps the game's `{` as X, so the wiki's figures are carried (what
+`WeeklyTask.req_for50` is, and whether the screen fills the requirement with
+it, is not settled). Left typed: the weekly bosses and the shop rewards.

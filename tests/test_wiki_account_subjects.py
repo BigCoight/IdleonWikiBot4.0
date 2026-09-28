@@ -10,13 +10,19 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import bonus_ballot, equinox, multi_meritocracy
+from idleonwikibot.core.wiki.subjects import (
+    bonus_ballot,
+    equinox,
+    multi_meritocracy,
+    weekly_battles,
+)
 from idleonwikibot.repos.version import Version
 
 BUILDERS = [
     bonus_ballot.bonus_ballot_data,
     multi_meritocracy.multi_meritocracy_data,
     equinox.equinox_data,
+    weekly_battles.weekly_battles_data,
 ]
 
 
@@ -55,3 +61,10 @@ def test_equinox_on_build_122(extracted: Callable[[str], Version]) -> None:
         "Equinox Dreams",
         5,
     )
+
+
+def test_weekly_battles_on_build_122(extracted: Callable[[str], Version]) -> None:
+    page = _page(weekly_battles.weekly_battles_data, extracted("1.22"))
+    assert len(page["tasks"]) == 25
+    kinds = [one["type"] for one in page["actions"]]
+    assert [kinds.count(kind) for kind in ("ATTACK", "BUFF", "MISC")] == [9, 8, 5]
