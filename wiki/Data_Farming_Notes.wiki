@@ -24,12 +24,5 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|seeds|Basic Seed|note=Initially unlocked}}
-{{TableNote|seeds|Earthy Seed|note=Requires Farming Lv. 10}}
-{{TableNote|seeds|Bulbo Seed|note=Requires Farming Lv. 25}}
-{{TableNote|seeds|Sushi Seed|note=Requires Farming Lv. 50}}
-{{TableNote|seeds|Mushie Seed|note=Requires Farming Lv. 80}}
-{{TableNote|seeds|Glassy Seed|note=Requires Farming Lv. 120}}
 {{TableNote|seeds|Medal Seed|note=Requires Farming Lv. 120 and defeating [[Spelunking#Lore Bosses|Greg Lore Boss in Spelunking]].}}
-{{TableNote|landRanks|Seed of Loot|bonus=Increases the Drop Rarity of all characters by +%}}
 |}

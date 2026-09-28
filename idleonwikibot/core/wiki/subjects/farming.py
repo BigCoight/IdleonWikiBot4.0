@@ -47,6 +47,8 @@ def farming_data(source: Source, version: str) -> DataPage:
                 "rank": one.rank_required,
                 "value": one.value,
                 "text": said(one.description),
+                "curveMost": one.curve_most,
+                "curveHalf": one.curve_half,
             }
             for _key, one in source.repo(LandRankUpgradeRepo).items()
         ],
