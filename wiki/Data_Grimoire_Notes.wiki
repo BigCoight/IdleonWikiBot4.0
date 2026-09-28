@@ -23,9 +23,7 @@ A line that matches no row, or a call missing its closing
 {| class="wikitable sortable"
 ! Table !! Row !! Note
 {{TableNote|upgrades|Wraith Damage|note=Enter Wraith Form using the other Talent. It lets you get bones from killing monsters! Exit Wraith Form by reusing the talent.}}
-{{TableNote|upgrades|Ribbon Shelf|bonus=Unlocks Ribbons for [[Cooking|Meals]], found at Le Menu in W4}}
 {{TableNote|upgrades|Ribbon Winning|note=You only get ribbons on days you play IdleOn. If your Shelf is full, the new ribbon will try to combine with another.}}
-{{TableNote|upgrades|Pure Opals|bonus=+1 Opals to give to your [[Hole|Villagers]] in World 5}}
 {{TableNote|upgrades|Knockout! (#)|note=A Knockout, or KO, is when you kill the target monster in a single hit using your bare hands, no spears allowed!}}
 {{TableNote|upgrades|Femur Hoarding|bonus=+2% Wraith DMG per POW 10 {{Icons|bone0|text=Femur}} owned}}
 {{TableNote|upgrades|Ribcage Hoarding|bonus=+1% Wraith DEF per POW 10 {{Icons|bone1|text=Ribcage}} owned}}

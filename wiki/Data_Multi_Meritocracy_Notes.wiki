@@ -22,26 +22,7 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|bonuses|1|buff=Multiplies all [[Gaming]] Bits gained by 8x}}
-{{TableNote|bonuses|2|buff=Multiplies your chance to get Double [[Gaming#Imports|Snail Mail]] each day by 2.5x}}
-{{TableNote|bonuses|3|buff=[[Divinity#The Divines|Kattlekruk]] gives 3x more [[Alchemy|Bubble]] LVs than normal each day}}
-{{TableNote|bonuses|4|buff=Multiplies how many [[Trapping#Shiny Critters|Shiny Critters]] you get from [[Trapping]] by 5x}}
-{{TableNote|bonuses|5|buff=Multiplies your Total Damage dealt to [[Bestiary|monsters]] by 3x}}
-{{TableNote|bonuses|6|buff=Multiplies all the [[Sneaking|Jade]] your ninja twins find by 10x}}
-{{TableNote|bonuses|7|buff=Multiplies your [[Monument]] Reward Multi by 3x}}
-{{TableNote|bonuses|8|buff=Multiplies your total [[Gaming#Palette|Palette Luck]] in Gaming by 3x}}
-{{TableNote|bonuses|9|buff=The [[Bonus Ballot|Bonus Ballo... ugh, THAT guy]]... the Bonus Ballot's stuff is like 2x more or whatever...}}
-{{TableNote|bonuses|11|buff=You get 2x more [[Cooking#Ribbons|Ribbons]] added to your Ribbon Shelf every day}}
-{{TableNote|bonuses|12|buff=Multiplies Feather and Fish production Rate by 100x for your friends [[Orion the Great Horned Owl's Feather Enterprise|Orion]] and [[Poppy the Kangaroo Mouse's Fish Pond|Poppy]]}}
 {{TableNote|bonuses|14|buff=All material costs for upgrading [[Stamps]] Max LV are 2x lower}}
 {{TableNote|bonuses|15|buff=You're guaranteed 10x more [[Crystal Monster|Crystal Mobs]] than normal to start each day}}
-{{TableNote|bonuses|16|buff=Get 2x more [[Worship#Towers|Worship PTS]] while playing [[Tower Defence]]}}
-{{TableNote|bonuses|17|buff=Stamina Regeneration Rate in [[Spelunking]] is 3x faster}}
-{{TableNote|bonuses|18|buff=Multiplies the chance for [[Killroy's Slaughterhouse|Killroy]] Skulls to drop by 3x}}
-{{TableNote|bonuses|20|buff=All of your [[Vials]] give 1.5x higher bonuses than normal}}
-{{TableNote|bonuses|21|buff=All of your [[Sigils]] give 1.4x higher bonuses than normal}}
-{{TableNote|bonuses|22|buff=All of your [[Star Signs|Starsigns]] give 1.6x higher bonuses than normal}}
-{{TableNote|bonuses|23|buff=All of your [[The Slab|Slab]] give 1.3x higher bonuses than normal}}
-{{TableNote|bonuses|25|buff=All masterclasses find 3x more [[Death Bringer|Bones]], [[Wind Walker|Dust]], and [[Arcane Cultist|Tachyons]]}}
 {{TableNote|bonuses|26|buff=All of your [[Statues|Statue]] give 1.5x higher bonuses than normal}}
 |}

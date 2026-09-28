@@ -83,6 +83,10 @@ class Table:
     #: A template that opens the table ({{Alchemy/Liquidshophead}}): the table
     #: runs from its call to the next |}.
     opener: str | None = None
+    #: Game columns whose drawn value always stands: a live cell there is carried
+    #: only for a footnote or calculator, never for words or figures of its own
+    #: (the Vault's costs, where the wiki adds a total worked out on its own terms).
+    strict: tuple[str, ...] = ()
 
 
 @dataclass
@@ -451,6 +455,8 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 # mark or cuts a line, and the game's text stands.
                 unfilled = (re.search(r"(?<![A-Za-z])X(?![A-WYZa-wyz])", new) is not None
                             and bool(tokens(live) - tokens(new)))
+                if column in table.strict:
+                    beyond = unfilled = False
                 if editors or unfilled or (beyond and column in table.game and MARKUP.search(unnumbered(live))):
                     if live.strip():
                         args.append(f"{column}={live.strip()}")

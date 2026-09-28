@@ -22,10 +22,5 @@ A line that matches no row, or a call missing its closing
 
 {| class="wikitable sortable"
 ! Table !! Row !! Note
-{{TableNote|purchases|True Zen|bonus=1.02x higher bonuses from Zenith [[Statues]]}}
-{{TableNote|purchases|Kruk Bubbles|bonus=Adds a new bubble for [[Divinity#Kattlekruk_Bonus_Bubble_Info|Kattlekruk]] to boost!}}
-{{TableNote|purchases|Lamp Boost|bonus=1.01x higher bonuses from The Lamp in [[The Caverns|Caverns]]}}
-{{TableNote|purchases|Super Dupers|bonus=[[Legend Talents|Super Talents]] get +1 more LVs}}
-{{TableNote|purchases|Most Grandiose|bonus=1.04x Grand Discovery Chance in {{Skillicon|Spelunking|y}}}}
-{{TableNote|purchases|Giga Symbols|bonus=1.01x [[Sneaking#Symbols|Sneaking Symbol]] success chance}}
+
 |}

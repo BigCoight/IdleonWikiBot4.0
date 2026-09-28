@@ -18,7 +18,7 @@ data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 tables = [
     Table("Upgrade Vault", "!Upgrade!!Bonus!!Cost!!Upgrades Required!!Notes", "{{#invoke:UpgradeVault|upgrades}}",
           "upgrades", "upgrade", ["upgrade", "bonus", "cost", "requires", "note"], ["upgrade", "bonus", "cost", "requires"],
-          "upgrades"),
+          "upgrades", strict=("cost",)),
 ]
 keys = {"upgrades": [one["name"] for one in data["upgrades"]]}
 doc = ("* <code>upgrades</code>: row = the upgrade's name; columns <code>upgrade</code>, <code>bonus</code>, "
