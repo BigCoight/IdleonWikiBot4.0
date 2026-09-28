@@ -350,3 +350,16 @@ The price belongs to the place, not the upgrade. It matches the wiki's Price
 column at 44 places; Quick Ref Access costs 300 (the wiki had 1080, a figure
 the Emporium screen uses for an animation) and Science Chalk 5.15e43 (the
 wiki had 5.15e42). The Price column is now the game's.
+
+**324. Summoning's upgrades are drawn from `SummonUpgradeRepo`, one table per
+essence colour.** Colours 0 to 7 are White, Green, Yellow, Blue, Purple, Red,
+Cyan, Teal; each colour's table is its own notes table (two colours each have
+an upgrade named Another Slot, so the subject reads the ordered view). A
+highest level of 9999 is the game's "none" and is drawn as a dash; a one-level
+upgrade's increment is left out. Lines reporting the player's running total
+("Total bonus: +}%", "Cost resets in") are left out of the text. The wiki's
+Timely Essence, Health and Damage are the game's Infinite Essence, Health and
+Damage. Left typed for now: the stone battles (their attack, HP and speed are
+formulas in Template:SummoningBattle/Row, and the stone a battle belongs to is
+not in `SummoningBattleRepo`), the boss stones and the familiars (no
+repository holds their names or HP).

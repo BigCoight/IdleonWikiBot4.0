@@ -58,6 +58,7 @@ from idleonwikibot.core.wiki.subjects import (
     sailing,
     skill_mastery,
     sneaking,
+    summoning,
     sushi_station,
     talent,
     talent_tab,
@@ -136,6 +137,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     research.research_data,
     farming.farming_data,
     sneaking.sneaking_data,
+    summoning.summoning_data,
 )
 
 

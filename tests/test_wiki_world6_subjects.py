@@ -10,13 +10,14 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import farming, sneaking
+from idleonwikibot.core.wiki.subjects import farming, sneaking, summoning
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world6.jade_emporium_order_repo import JadeEmporiumOrderRepo
 
 BUILDERS = [
     farming.farming_data,
     sneaking.sneaking_data,
+    summoning.summoning_data,
 ]
 
 
@@ -67,3 +68,17 @@ def test_the_emporium_order_names_every_place(
     assert len(slots) == 50
     # The three UNDER_CONSTRUCTION rows keep their places, unnamed.
     assert [slot.upgrade_index for slot in slots if slot.upgrade is None] == [47, 48, 49]
+
+
+def test_summoning_on_build_122(extracted: Callable[[str], Version]) -> None:
+    upgrades = _page(summoning.summoning_data, extracted("1.22"))["upgrades"]
+    # 82: the keyed view holds 81, the second Another Slot sharing its key.
+    assert len(upgrades) == 82
+    # Two colours each have an upgrade named Another Slot; both are kept.
+    assert sorted(one["colour"] for one in upgrades if one["name"] == "Another Slot") == [
+        2,
+        3,
+    ]
+    # 9999 is the game's "no highest level".
+    champ = next(one for one in upgrades if one["name"] == "White Essence Champ")
+    assert champ["maxLevel"] is None

@@ -148,6 +148,10 @@
   "title": "Data:Spelunking Notes"
  },
  {
+  "file": "Data_Summoning_Notes.wiki",
+  "title": "Data:Summoning Notes"
+ },
+ {
   "file": "Data_Sushi_Station.wiki",
   "title": "Data:Sushi Station"
  },
@@ -350,6 +354,10 @@
  {
   "file": "Module_Spelunking.lua",
   "title": "Module:Spelunking"
+ },
+ {
+  "file": "Module_Summoning.lua",
+  "title": "Module:Summoning"
  },
  {
   "file": "Module_SushiStation.lua",

@@ -1,0 +1,36 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Summoning tables need that the game does not state. [[Module:Summoning]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>white</code>: the White Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+* <code>green</code>: the Green Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+* <code>yellow</code>: the Yellow Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+* <code>blue</code>: the Blue Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+* <code>purple</code>: the Purple Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+* <code>red</code>: the Red Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+* <code>cyan</code>: the Cyan Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+* <code>teal</code>: the Teal Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|red|Sparkie|description=5% chance to draw a Sparkie during competition. They have 3.0X DMG and explode on death. Your upgrades here boost it's DMG by a further '''+(5%/Lvl)'''.}}
+{{TableNote|red|Cost Crashing|description=All Summoning upgrades cost '''(1%/Lvl)''' less Essence.}}
+{{TableNote|cyan|Cost Deflation|description=All Summoning upgrades cost '''(2%/Lvl)''' less Essence.}}
+{{TableNote|teal|Sell Sell Sell|description=All Summoning upgrades cost '''(3%/Lvl)''' less Essence.}}
+|}
