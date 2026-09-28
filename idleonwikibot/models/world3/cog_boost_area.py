@@ -10,15 +10,19 @@ class CogBoostArea(Model):
     """One entry of `CogMatrices`: the board cells a boost cog affects.
 
     Each offset is `[dx, dy]`, added to the cog's own cell when the board is
-    drawn. **Which entry belongs to which boost cog is not in the data**: the
-    drawing code takes the index from a counter, not from the cog's id, so the
-    index is published and the cog it belongs to is not claimed. Entries 6 and 7
-    are the single offset `[0, 0]`.
+    drawn. **The board picks the entry by the cog's area word**
+    (``"adjacent" == _GenINFO[15]`` sets entry 0, and so on), so the word is
+    read from that drawing by the extract stage (``core.extract.cog_areas``).
+    Entries 6, 7 and 9 are picked by no word on 1.22; ``row`` and ``column``
+    are drawn in code and pick no entry.
     """
 
     index: Count
     #: `[dx, dy]` pairs, in the game's order.
     offsets: list[list[Count]]
+    #: The area word that picks this entry, or `None` where no word does -- or
+    #: where the build's code was not read for it.
+    area_word: str | None = None
 
     class Meta:
         match_on = "index"

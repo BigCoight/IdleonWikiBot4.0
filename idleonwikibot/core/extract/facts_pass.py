@@ -13,16 +13,30 @@ from pathlib import Path
 
 from tree_sitter import Tree
 
+from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
+from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.report import SectionResult
+from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 
 #: Where the records go, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
 
-#: Every fact read out of a `_customBlock_`. One entry per named record.
-FACTS: tuple[Fact, ...] = (COMPANION_ODDS, COMPANION_LEGACY_ODDS)
+#: Every fact the game keeps in its code rather than in a table. One entry per
+#: named record.
+FACTS: tuple[Fact, ...] = (
+    COMPANION_ODDS,
+    COMPANION_LEGACY_ODDS,
+    ANVIL_POINT_COSTS,
+    COG_BOOST_AREAS,
+    CORAL_UNLOCKS,
+    SKILL_MASTERY,
+    DIALOGUE_LINES,
+)
 
 
 def facts_pass(

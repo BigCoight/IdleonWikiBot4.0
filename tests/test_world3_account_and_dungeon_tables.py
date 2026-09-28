@@ -16,8 +16,8 @@ from idleonwikibot.models.types import GameText
 from idleonwikibot.repos.dungeons.dungeon_job_repo import DungeonJobRepo
 from idleonwikibot.repos.dungeons.dungeon_room_repo import DungeonRoomRepo
 from idleonwikibot.repos.misc.ballot_bonus_repo import BallotBonusRepo
-from idleonwikibot.repos.misc.boss_line_repo import BossLineRepo
 from idleonwikibot.repos.misc.character_slot_repo import CharacterSlotRepo
+from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
 from idleonwikibot.repos.misc.event_shop_repo import EventShopRepo
 from idleonwikibot.repos.misc.forge_upgrade_repo import ForgeUpgradeRepo
 from idleonwikibot.repos.misc.game_class_repo import GameClassRepo
@@ -211,11 +211,15 @@ def test_sneak_mastery_is_every_line_the_list_holds(build: Version) -> None:
 
 
 def test_the_troll_lines_skip_the_empty_ones(build: Version) -> None:
-    lines = BossLineRepo.load(build).as_list
+    lines = [
+        one
+        for one in DialogueLineRepo.load(build).as_list
+        if one.group.startswith("troll_")
+    ]
     # 10 openers, 11 minigames (the list's 4 empty strings are no line), 9 dying.
     assert len(lines) == 10 + 11 + 9
     assert raw(lines[0].text) == "Oh_hi_again_cutie..._how_you_doing?"
-    assert lines[0].boss == "Massive_Troll"
+    assert lines[0].speaker == "Massive_Troll"
 
 
 def test_a_map_carries_its_world_map_label_position(build: Version) -> None:

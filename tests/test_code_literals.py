@@ -1,0 +1,175 @@
+"""The readers that take a table from literals in the game's code.
+
+Each is checked on a small snippet written the way the minified bundle writes
+it, so the shape a reader accepts, and the shape it refuses, is pinned here
+rather than by the 25 MB bundle.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from idleonwikibot.core.extract.anvil_points import read_anvil_costs
+from idleonwikibot.core.extract.code_literals import (
+    behaviour_prototypes,
+    pushed_lists,
+    threshold_chain,
+)
+from idleonwikibot.core.extract.cog_areas import read_cog_areas
+from idleonwikibot.core.extract.coral_unlocks import read_coral_unlocks
+from idleonwikibot.core.extract.dialogue import read_dialogue
+from idleonwikibot.core.extract.facts import FactNotFound, block_body
+from idleonwikibot.core.extract.locate import parse
+
+
+def behaviour(name: str, variable: str, methods: str) -> str:
+    """A behaviour class declared the way the bundle declares one."""
+    return (
+        f'z["scripts.{name}"]={variable},{variable}.__name__="scripts.{name}",'
+        f"{variable}.prototype=E(ta.prototype,{{{methods}}});"
+    )
+
+
+def test_a_threshold_chain_is_the_value_below_each_threshold() -> None:
+    source = b'x=5>c.asNumber(A[2])?"G1":15>c.asNumber(A[2])?"G2":"G3";'
+    tree = parse(source)
+    chain = tree.root_node.named_children[0].named_children[0].child_by_field_name("right")
+    assert chain is not None
+    assert threshold_chain(chain, source)["steps"] == [
+        {"below": 5.0, "value": "G1"},
+        {"below": 15.0, "value": "G2"},
+        {"below": None, "value": "G3"},
+    ]
+
+
+def test_a_chain_comparing_two_things_is_refused() -> None:
+    # A step reading another value is another rule; reading it into the same
+    # table would give points bought the thresholds of something else.
+    source = b'x=5>A[2]?"G1":15>B[2]?"G2":"G3";'
+    tree = parse(source)
+    chain = tree.root_node.named_children[0].named_children[0].child_by_field_name("right")
+    assert chain is not None
+    with pytest.raises(FactNotFound, match="compares"):
+        threshold_chain(chain, source)
+
+
+def test_the_anvil_chain_is_read_from_its_dispatch_branch() -> None:
+    source = (
+        b'q._customBlock_RunCodeOfType=function(e,t){if("Other"==e)return 1;'
+        b'if("Costs2TypeAnvilPA"==e)return 5>P?"Grasslands1":"Jungle1"};'
+    )
+    tree = parse(source)
+    body = block_body(tree, source, "RunCodeOfType")
+    assert body is not None
+    assert [step["value"] for step in read_anvil_costs(body, source)["steps"]] == [
+        "Grasslands1",
+        "Jungle1",
+    ]
+
+
+def test_a_name_is_paired_with_the_next_prototype_of_its_variable() -> None:
+    # The minifier reuses `ma` for many classes. Pairing by variable alone gives
+    # a class another class's methods.
+    source = (
+        behaviour("ActorEvents_1", "ma", "a:function(){}")
+        + behaviour("ActorEvents_2", "ma", "b:function(){}")
+    ).encode()
+    tree = parse(source)
+    prototypes = behaviour_prototypes(tree.root_node, source)
+    assert b"a:function" in source[
+        prototypes["scripts.ActorEvents_1"].start_byte : prototypes["scripts.ActorEvents_1"].end_byte
+    ]
+    assert b"b:function" in source[
+        prototypes["scripts.ActorEvents_2"].start_byte : prototypes["scripts.ActorEvents_2"].end_byte
+    ]
+
+
+def test_a_scratch_list_is_read_only_in_its_own_behaviour() -> None:
+    # `_GenINFO[95]` is a monster type in one actor and a template in another.
+    source = (
+        behaviour("ActorEvents_1", "ma", 'i:function(){this._GenINFO[95].push("flake")}')
+        + behaviour(
+            "ActorEvents_2",
+            "na",
+            'i:function(){this._GenINFO[95].push("a"),this._GenINFO[95].push("b")}',
+        )
+    ).encode()
+    tree = parse(source)
+    prototype = behaviour_prototypes(tree.root_node, source)["scripts.ActorEvents_2"]
+    assert pushed_lists(prototype, source, (95,)) == {95: ["a", "b"]}
+
+
+def test_a_computed_push_is_refused() -> None:
+    # A list read short of its computed entries reads as the game's list.
+    source = behaviour(
+        "ActorEvents_2", "na", 'i:function(){this._GenINFO[95].push("a"),this._GenINFO[95].push(x)}'
+    ).encode()
+    tree = parse(source)
+    prototype = behaviour_prototypes(tree.root_node, source)["scripts.ActorEvents_2"]
+    with pytest.raises(FactNotFound, match="not a literal"):
+        pushed_lists(prototype, source, (95,))
+
+
+def test_a_cog_area_word_is_read_through_a_folded_condition() -> None:
+    # The minifier folds the statements before an `if` into its condition, so
+    # the first word's test is the last element of a comma sequence.
+    source = behaviour(
+        "ActorEvents_481",
+        "ma",
+        'd:function(){if(e.setFont(1),this._dummynumber3=-1,"adjacent"==this._GenINFO[15])'
+        'this._dummynumber3=0;else if("diagonal"==this._GenINFO[15])this._dummynumber3=1;'
+        'else if("row"==this._GenINFO[15])f()}',
+    ).encode()
+    tree = parse(source)
+    assert read_cog_areas(tree.root_node, source)["areas"] == [
+        {"word": "adjacent", "entry": 0},
+        {"word": "diagonal", "entry": 1},
+        {"word": "row", "entry": None},
+    ]
+
+
+def test_the_coral_gate_is_read_from_the_screens_test() -> None:
+    source = behaviour(
+        "ActorEvents_623",
+        "ma",
+        'd:function(){16<r?c.asNumber(a.engine.getGameAttribute("Spelunk")[13][3])'
+        ">Math.round(r-17)&&f():g()}",
+    ).encode()
+    tree = parse(source)
+    assert read_coral_unlocks(tree.root_node, source) == {"coral": 3, "first_row": 17}
+
+
+def test_last_words_are_spoken_by_the_call_that_reads_them() -> None:
+    # Attributing a list by the nearest dialogue call names the wrong speaker
+    # wherever two bosses share a scene script.
+    source = behaviour(
+        "SceneEvents_136",
+        "ma",
+        'init:function(){this._DeadDialogue.push("You_win..."),this._DeadDialogue.push("Next_time")},'
+        'hit:function(){k._customBlock_DialogueETC("Emperor","Gotcha!",1,2),'
+        'k._customBlock_DialogueETC("Emperor","Ha_"+n,1,2)},'
+        'ded:function(){k._customBlock_DialogueETC("Emperor",""+h.string('
+        "this._DeadDialogue[c.randomInt(0,1)]),1,2)}",
+    ).encode()
+    tree = parse(source)
+    found = read_dialogue(tree.root_node, source)
+    assert {"speaker": "Emperor", "group": "SceneEvents_136.hit", "text": "Gotcha!"} in found["lines"]
+    assert {
+        "speaker": "Emperor",
+        "group": "SceneEvents_136._DeadDialogue",
+        "text": "Next_time",
+    } in found["lines"]
+    # The line with a number in it has no text to publish, and is counted.
+    assert found["computed"] == [{"speaker": "Emperor", "group": "SceneEvents_136.hit"}]
+
+
+def test_last_words_nobody_speaks_are_refused() -> None:
+    source = behaviour(
+        "SceneEvents_1",
+        "ma",
+        'init:function(){this._DeadDialogue.push("x")},'
+        'hit:function(){k._customBlock_DialogueETC("Emperor","Gotcha!",1,2)}',
+    ).encode()
+    tree = parse(source)
+    with pytest.raises(FactNotFound, match="speaks"):
+        read_dialogue(tree.root_node, source)

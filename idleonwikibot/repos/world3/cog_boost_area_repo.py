@@ -6,6 +6,10 @@ from typing import Any
 
 from idleonwikibot.models.world3.cog_boost_area import CogBoostArea
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.code_facts import code_fact
+
+#: The record the facts pass writes the board's area words under.
+FACT = "cog_boost_areas"
 
 #: An offset is `[dx, dy]`.
 PAIR = 2
@@ -16,13 +20,22 @@ class CogBoostAreaRepo(Repository[CogBoostArea]):
 
     An offset that is not a pair is refused rather than padded or cut: the
     drawing code adds exactly two numbers to a cell.
+
+    Each entry's area word comes from `_customblocks.cog_boost_areas`, the
+    board's own choice of entry by word.
     """
 
     sections = ("CogMatrices",)
     category = "Worlds/3"
 
     def build(self) -> None:
-        for index, offsets in enumerate(self.section()):
+        found = code_fact(self, FACT)
+        words = {
+            area["entry"]: area["word"]
+            for area in (found["areas"] if found is not None else [])
+            if area["entry"] is not None
+        }
+        for index, offsets in enumerate(self.section("CogMatrices")):
             if not _pairs(offsets):
                 self.version.problem(
                     f"CogMatrices[{index}] is {offsets!r}; expected a list of "
@@ -30,7 +43,9 @@ class CogBoostAreaRepo(Repository[CogBoostArea]):
                 )
                 continue
             try:
-                entry = CogBoostArea(index=index, offsets=offsets)
+                entry = CogBoostArea(
+                    index=index, offsets=offsets, area_word=words.get(index)
+                )
             except ValueError as error:
                 self.version.problem(f"CogMatrices[{index}]: {error}")
                 continue

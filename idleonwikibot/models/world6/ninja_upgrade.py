@@ -28,6 +28,12 @@ class NinjaUpgrade(Model):
     icon_x: Count = column(10)
     icon_y: Count = column(11)
 
+    #: The Coral Reef coral level at which the screen shows the row, or `None`
+    #: for a row it always shows -- or where the build's code was not read for
+    #: it. The screen shows row ``r`` from a fixed first row onwards only while
+    #: the coral's level is above ``r - first_row``.
+    coral_level_required: Count | None = None
+
     class Meta:
         width = 12
         match_on = "name"
