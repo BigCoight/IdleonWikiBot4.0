@@ -76,6 +76,11 @@ GUIDE: C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0\.claude\standards\wiki
      one `#invoke`. **Cargo only where another page queries the rows**;
      name that reader in the batch's report. A JSON page is capped at
      2,097,152 bytes, and `#` on `mw.loadJsonData`'s proxy is 0.
+   - **The 45 new repositories from Tasks 5 and 6 are part 2's** (the brief's
+     section on them): the data layer for each (its data page, module and
+     table template, shown on the sandbox row for row against the live
+     table) before its article is swapped. The 8 event repositories are
+     W3 part 2's.
    - **The inventory is a stop.** Write it to
      `.claude/context/state/wiki-tables.md` on your branch: every table's
      kind, subject, repository, rows present and missing, last editor,

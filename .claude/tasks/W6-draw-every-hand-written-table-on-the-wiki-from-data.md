@@ -100,6 +100,33 @@ article is missing. Start from it and re-measure it.
 3. **Out of scope:** the event pages (W3), the Royal Armory, Sushi Station and
    Pets (W1, done), and `Changelog/0.1.20/Items` (excluded by the maintainer).
 
+## The new repositories are part 2's
+
+Tasks 5 and 6 added **67 repositories** (merged at `258791b`), read from the lists
+and the code the wiki's hand-written tables are typed from. The wiki uses **14**
+(the Caverns, through W9). Of the other 53, the **8 event repositories** are W3
+part 2's (`EventBoxRepo`, `EventBoxDropRepo`, `EventMinigamePrizeRepo`,
+`EventShopRepo`, `EventShopLineupRepo`, `RunningEventRepo`, `DailyDigRepo`,
+`CrossoverRewardRepo`). **The remaining 45 are part 2's**, measured on `main`
+(`6a97431`):
+
+| Area | Repositories |
+| --- | --- |
+| Account and misc | `BallotBonusRepo`, `CardPackRepo`, `CharacterSlotRepo`, `DialogueLineRepo`, `ForgeUpgradeRepo`, `ItemUseRepo`, `MeritocracyBonusRepo`, `ObolSlotRepo`, `PenPalsBonusRepo`, `RandomEventRewardRepo`, `SneakMasteryRepo`, `TomeBonusRepo`, `VipBookRepo` |
+| Dungeons | `DungeonJobRepo`, `DungeonRoomRepo` |
+| World 1–3 | `AnvilPointCostRepo`, `VialLevelRepo`, `CogBoostAreaRepo`, `FlagRequirementRepo`, `WorshipWaveRepo` |
+| World 4–5 | `ConstructMasteryRepo`, `SkillMasteryRepo`, `BogLogGuessRepo`, `GamingImportRepo`, `GamingMutationRepo`, `PaletteTipRepo`, `JusticeCaseRepo` |
+| World 6 | `LandRankUpgradeRepo`, `NinjaTwinRepo`, `SneakingFloorRepo`, `StickerRepo`, `SummoningBattleRepo` |
+| World 7 | `BubbaBonusRepo`, `BubbaGiftRepo`, `ClamworksPromotionRepo`, `ClamworksUpgradeRepo`, `CoralKidUpgradeRepo`, `CoralReefFishRepo`, `DancingCoralRepo`, `MineheadOpponentRepo`, `OrionBonusRepo`, `PoppyBonusRepo`, `PostyNoteRepo`, `ResearchShapeRepo`, `TomeEpilogueBonusRepo` |
+
+Each gets the data layer before its article is touched: a `Module:X/data.json`
+from its own subject module, a `Module:X` drawing it, and a table template,
+matched to the article tables the inventory maps it to so the swap is a drop-in.
+Each is shown on `User:<account>/sandbox/<Subject>` beside the live table, row
+for row, before any article changes. A repository with no hand-written table is
+listed for the maintainer: published ready for an editor, or left until a page
+wants it.
+
 ## Sailing and The Caverns are in part 2
 
 W2 took Sailing under the include limit and split The Caverns; the tables it
@@ -116,6 +143,10 @@ W2". On 2026-09-28:
   through `Module:Caverns`. The other four are the wiki's own (kind 2).
 
 ## Open questions
+
+0. **Grouping**: one data page per repository, or one per wiki subject (Clamworks
+   upgrades and promotions as one `Module:Clamworks`)? A page may hold several
+   repositories' rows; one Python file builds it.
 
 1. **Order.** By rows missing against the game (the note puts Spelunking first,
    then SlabOrder), by page size, or by readers?
