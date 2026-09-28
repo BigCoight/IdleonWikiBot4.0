@@ -1,6 +1,6 @@
 """The tome's unlock levels are a formula copied out of the game.
 
-`data_pages.tome_level` is `Summoning.TomeLvReq` written in Python. A build that
+`subjects.tome.tome_level` is `Summoning.TomeLvReq` written in Python. A build that
 moves one of its breakpoints would leave the copy quietly wrong -- every level
 after the moved point, on a table of 121 -- so the copy is checked against the
 formula the extractor reads out of the bundle rather than trusted.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.wiki.data_pages import tome_level
+from idleonwikibot.core.wiki.subjects.tome import tome_level
 
 #: Where `logic --markdown` leaves the rewritten rules.
 RULES = Path("generated/exported")
@@ -51,7 +51,7 @@ def test_the_unlock_level_matches_the_formula_the_game_ships() -> None:
         )
         assert theirs == tome_level(position), (
             f"position {position}: the bundle says {theirs}, "
-            f"data_pages.tome_level says {tome_level(position)}"
+            f"tome.tome_level says {tome_level(position)}"
         )
 
 
@@ -60,6 +60,6 @@ def test_the_formula_still_has_the_breakpoints_the_copy_assumes() -> None:
     formula = _formula()
     breaks = [int(one) for one in re.findall(r"max\(0,\s*t\s*-\s*(\d+)\)", formula)]
     assert breaks == [35, 60, 80, 100], (
-        f"TomeLvReq now breaks at {breaks}; data_pages.tome_level assumes "
+        f"TomeLvReq now breaks at {breaks}; tome.tome_level assumes "
         f"[35, 60, 80, 100] and has to be updated with it"
     )

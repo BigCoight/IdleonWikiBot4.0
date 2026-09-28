@@ -1,0 +1,216 @@
+"""The page type, its notice, and the helpers more than one subject calls.
+
+This module builds no page. A helper one subject calls lives in that
+subject's module.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass
+from fractions import Fraction
+from typing import Any
+
+from idleonwikibot.core.bonuses import marks
+
+#: The content model a data page is created under.
+JSON_MODEL = "json"
+
+
+#: The warning every one of these pages carries. On the page, because a page
+#: that says it elsewhere says it to nobody.
+NOTICE = (
+    "This page is written by IdleonWikiBot from the game's own files. "
+    "**Do not edit it**: the next run replaces it and your change is lost. "
+    "Anything wrong here is wrong in the bot, and is fixed there."
+)
+
+
+@dataclass(frozen=True, slots=True)
+class DataPage:
+    """One page this project owns, and where it goes."""
+
+    #: The page's full title, namespace included.
+    title: str
+    text: str
+    #: The content model to create it under; empty means the wiki decides.
+    content_model: str = ""
+    #: A filename safe on any platform, for writing it out beside the export.
+    filename: str = ""
+
+    def as_manifest(self) -> dict[str, str]:
+        return {
+            "title": self.title,
+            "file": self.filename,
+            "contentModel": self.content_model,
+        }
+
+
+def scaling(one: object) -> dict[str, Any]:
+    """One scaling as three fields, or three blanks where there is none."""
+    func = getattr(one, "func", "") if one is not None else ""
+    return {
+        "form": str(func),
+        "x1": getattr(one, "x1", None) if one is not None else None,
+        "x2": getattr(one, "x2", None) if one is not None else None,
+    }
+
+
+def name_key(name: str) -> str:
+    """A talent's name in a form a Cargo query can carry.
+
+    Used for companions as well as talents. **No companion name carries an
+    apostrophe today** -- 93 of 93 are clean -- but 18 talent names do, and the
+    two lists are written by the same person about the same game; waiting for
+    the first one to arrive would mean discovering it as a broken page.
+
+    **Apostrophes are removed, not escaped.** Cargo strips backslashes before
+    building SQL, so an apostrophe cannot be escaped into a query -- it ends
+    the string and the query fails. Two apostrophes are also italic markup,
+    which eats the opening quote as well. Removing them sidesteps both, and
+    across the game's 390 distinct talent names it produces **no collisions**.
+
+    Computed here rather than in wikitext so that a page never has to do it: 18
+    names carry an apostrophe and the value a query template receives may be
+    HTML-escaped, so the same strip written on the wiki has two spellings to
+    catch and one chance to be wrong.
+    """
+    return name.replace("'", "")
+
+
+def whole(number: object) -> object:
+    """A price as a number rather than as a float.
+
+    Every cost, increment and index the shop holds is a whole number, and the
+    game stores them as floats. Lua writes a float back out with its point on,
+    so a price left alone reaches the page as ``160.0``.
+    """
+    if number is None:
+        return None
+    value = float(number)  # type: ignore[arg-type]
+    return int(value) if value.is_integer() else value
+
+
+#: A parenthesised aside -- ``(You have ^ Discoveries)``. Whether it is a readout
+#: is decided by :func:`_only_readout` on what is inside it, not by the brackets.
+READOUT = re.compile(r"\([^()]*\)")
+
+
+#: The marks no page can ever carry, from the one place that says so.
+_NEVER = frozenset(
+    sign for sign, mark in marks.VOCABULARY.items() if not mark.sayable
+)
+
+
+def _only_readout(text: str) -> bool:
+    """Whether every mark in this text is one no page can ever carry.
+
+    The test that separates a clause about the upgrade from a clause about the
+    reader. *"You've found # of these so far"* has only ``#``, which is always a
+    tally of the reader's own; *"the $ that does #x Damage"* has ``$`` beside it,
+    and ``$`` is a number a page sometimes has -- so that clause is about the
+    upgrade and stays whole.
+
+    False for text with no mark in it at all, which is most text: a sentence
+    with nothing to substitute is not a readout of anything.
+    """
+    found = {character for character in text if character in marks.VOCABULARY}
+    return bool(found) and found <= _NEVER
+
+
+def says(description: str) -> tuple[str, str]:
+    """One description split into what it does and what the game reads out.
+
+    A shop description is `@`-separated lines, and some of what the game writes
+    is a **readout of your own save** rather than anything about the upgrade:
+    `Total Bonus:+$ POW`, `(You have ^ Discoveries)`, `You've found # of these so
+    far`. Those say nothing on a page -- there is no save behind it -- and the
+    wiki has never printed one.
+
+    They are **split off rather than dropped**, so every word the game wrote is
+    still published and a page chooses which part to show. What is left is the
+    sentence that describes the upgrade, marks and all.
+
+    Three shapes are split, and one principle picks all three: a clause whose
+    only marks are ones no page can ever carry. It is applied to a whole
+    `@`-separated part, to a parenthesised aside inside one, and to a trailing
+    clause after the last comma.
+
+    **A description is never emptied.** Where every part of it reads as a
+    readout the whole thing is kept, because a row whose only sentence is about
+    the reader still has to say something. `Min-Maxed Nova Blasts` is that row:
+    its one sentence is *"the best tool you've unlocked, which is the $ that
+    does #x Damage"*, and it stays whole.
+    """
+    parts = [one.strip() for one in description.split("@")]
+    spare = any(
+        part and not part.startswith("Total Bonus") and not _only_readout(part)
+        for part in parts
+    )
+    readouts: list[str] = []
+    kept: list[str] = []
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("Total Bonus") or (spare and _only_readout(part)):
+            readouts.append(part)
+            continue
+        for aside in READOUT.findall(part):
+            if _only_readout(aside):
+                readouts.append(aside.strip())
+                part = part.replace(aside, "", 1).strip()
+        head, comma, tail = part.rpartition(",")
+        if comma and _only_readout(tail):
+            readouts.append(tail.strip())
+            part = head.strip()
+        if part:
+            kept.append(part)
+    return " @ ".join(kept), " ".join(readouts)
+
+
+def price(value: Fraction) -> str:
+    """A price as a string a page formats exactly.
+
+    Whole above a hundred, two decimals below it. Kept as a string, as the
+    spelunking shop's are: the largest is past 1e60, which no float holds to
+    the unit.
+    """
+    if value >= 100:
+        return str(math.floor(value + Fraction(1, 2)))
+    cents = math.floor(value * 100 + Fraction(1, 2))
+    whole, part = divmod(cents, 100)
+    return str(whole) if part == 0 else f"{whole}.{part:02d}"
+
+
+def geometric(first: Fraction, ratio: Fraction, count: int) -> Fraction:
+    """``first * ratio**level`` summed over levels 0 to ``count - 1``."""
+    if count <= 0:
+        return Fraction(0)
+    if ratio == 1:
+        return first * count
+    return first * (ratio**count - 1) / (ratio - 1)
+
+
+def item_field(field: str, value: Any) -> dict[str, Any]:
+    """One field of an item's row, or nothing where it holds nothing.
+
+    A nested block is skipped here rather than flattened: those are tables of
+    their own. Everything else is written as the kind Cargo declares -- a whole
+    number as a number, and anything else as the text it renders to, because an
+    enum written straight out reaches the page as ``TypeGen.dQuest``.
+    """
+    if value is None or value == "" or isinstance(value, (dict, list)):
+        return {}
+    if isinstance(value, bool):
+        # A false flag is left off, where a zero is kept. They are not the same
+        # fact: a helmet with 0 weapon power *has* weapon power and it is zero,
+        # while a source that is not worked out at runtime simply has nothing to
+        # say about it. 110 of 6,284 source rows are true, so writing the other
+        # 6,174 out costs 80 KB of a 2 MB page to say nothing.
+        return {field: 1} if value else {}
+    if isinstance(value, int):
+        return {field: value}
+    if isinstance(value, float):
+        return {field: whole(value)}
+    return {field: str(value)}

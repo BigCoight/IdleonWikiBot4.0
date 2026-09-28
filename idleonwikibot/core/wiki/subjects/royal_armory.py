@@ -1,0 +1,133 @@
+"""``Module:RoyalArmory/data.json``: the Royal Armory's upgrades and their prices."""
+
+from __future__ import annotations
+
+import json
+from fractions import Fraction
+from typing import Any
+
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.subjects.shared import (
+    JSON_MODEL,
+    NOTICE,
+    DataPage,
+    geometric,
+    name_key,
+    price,
+    whole,
+)
+from idleonwikibot.models.misc.tiered_upgrade import ArmoryUpgrade
+from idleonwikibot.repos.misc.upgrades.armory_upgrade_repo import ArmoryUpgradeRepo
+
+#: The smallest max level the levelled-upgrade tables write for "no limit". The
+#: developer's notes: `Max LV (99999 = infinite)`; the Armory writes 999999.
+ARMORY_NO_LIMIT = 99999
+
+
+#: `ArmoryUpgCost`'s factor for the shelf an upgrade is on: 25 * 1.24**k * (3 + 5k).
+_ARMORY_SHELF_STEP = Fraction(124, 100)
+
+
+#: The two upgrades `ArmoryUpgCost` prices flat for their first levels, by row:
+#: (levels priced flat, the flat price).
+_ARMORY_FLAT = {46: (3, 2), 58: (1, 3)}
+
+
+def _armory_costs(
+    one: ArmoryUpgrade, row: int, most: int | None
+) -> tuple[str | None, str | None]:
+    """What the first level and every level cost, before discounts read from a save.
+
+    From the game's ``ArmoryUpgCost``: the shelf's factor times the base cost
+    times the scaling to the power of the level, with two upgrades priced flat
+    for their first levels. Left out: the masterclass cost reduction and the
+    Jelly bonuses on the first five and ten shelves, which read a save.
+
+    None for an upgrade on no shelf, which the game never prices; the second is
+    None where the upgrade has no limit.
+    """
+    if one.shelf is None:
+        return None, None
+    shelf = int(one.shelf)
+    step = (
+        25 * _ARMORY_SHELF_STEP**shelf * (3 + 5 * shelf)
+        * Fraction(str(float(one.base_cost)))
+    )
+    scaling = Fraction(str(float(one.cost_scaling)))
+    flat_levels, flat_price = _ARMORY_FLAT.get(row, (0, 0))
+    first = Fraction(flat_price) if flat_levels else step
+    if most is None:
+        return price(first), None
+    flat = min(flat_levels, most)
+    total = flat * flat_price + geometric(
+        step * scaling**flat, scaling, most - flat
+    )
+    return price(first), price(total)
+
+
+def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
+    """Every upgrade the Armory holds: the 69 on shelves in shelf order, then the rest.
+
+    ``shelf`` counts from 1, as the game's own *"Shelf #N"* does, and is None
+    for an upgrade on no shelf. ``resource`` and ``requires`` are that shelf's:
+    what it is paid in and the total upgrades at which it opens. A shelf past
+    the last upgrade carries a requirement of 8800, and none is published.
+
+    ``baseCost`` and ``costScaling`` are the table's own columns. ``firstCost``
+    and ``costToMax`` are the game's prices from them, before discounts read
+    from a save (see :func:`_armory_costs`).
+
+    ``maxLevel`` is the game's own number, 999999 included; such a row has no
+    ``costToMax``.
+    """
+    upgrades = source.repo(ArmoryUpgradeRepo).as_list
+    rows: list[dict[str, Any]] = []
+    for at, one in enumerate(upgrades):
+        assert isinstance(one, ArmoryUpgrade)
+        name = str(one.name)
+        most = int(one.max_level)
+        first, total = _armory_costs(
+            one, at, None if most >= ARMORY_NO_LIMIT else most
+        )
+        rows.append(
+            {
+                "shelf": one.shelf + 1 if one.shelf is not None else None,
+                "row": at,
+                "name": name,
+                "nameKey": name_key(name),
+                "description": str(one.description),
+                "resource": one.shelf_cost_type,
+                "requires": one.shelf_requires,
+                "baseCost": whole(one.base_cost),
+                "costScaling": whole(one.cost_scaling),
+                "bonusPerLevel": whole(one.value),
+                "maxLevel": most,
+                "firstCost": first,
+                "costToMax": total,
+            }
+        )
+    rows.sort(
+        key=lambda row: (row["shelf"] is None, row["shelf"] or 0, row["row"])
+    )
+    return rows
+
+
+def royal_armory_data(source: Source, version: str) -> DataPage:
+    """The Royal Armory's upgrades and the shelves they sit on."""
+    rows = royal_armory_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "upgrades": len(rows),
+            "shelves": sum(1 for row in rows if row["shelf"] is not None),
+        },
+        "upgrades": rows,
+    }
+    return DataPage(
+        title="Module:RoyalArmory/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="RoyalArmory-data.json",
+    )

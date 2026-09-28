@@ -19,7 +19,7 @@ import pytest
 
 from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.bonuses.text import MARKERS
-from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.subjects.shared import says
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.misc.readout_repo import ReadoutRepo
 from idleonwikibot.repos.version import Version
@@ -357,13 +357,13 @@ def test_a_clause_only_about_the_reader_is_split_off() -> None:
     # "You've found # of these so far" is a readout of the reader's own save and
     # says nothing on a page. It is split off rather than dropped, so every word
     # the game wrote is still published.
-    said, readout = data_pages._says("Objects drop a thing. @ You've found # so far")
+    said, readout = says("Objects drop a thing. @ You've found # so far")
     assert said == "Objects drop a thing."
     assert readout == "You've found # so far"
 
 
 def test_a_trailing_clause_only_about_the_reader_goes_too() -> None:
-    said, readout = data_pages._says(
+    said, readout = says(
         "+{% POW. Increased for every Manic Depth, which is currently ^!"
     )
     assert said == "+{% POW. Increased for every Manic Depth"
@@ -375,11 +375,11 @@ def test_a_clause_that_also_holds_a_sayable_mark_stays_whole() -> None:
     # and not about the reader. Splitting on the `#` beside it would take a real
     # sentence off the page.
     whole = "the best tool you've unlocked, which is the $ that does #x Damage!"
-    assert data_pages._says(whole)[0] == whole
+    assert says(whole)[0] == whole
 
 
 def test_a_description_that_is_all_readout_is_kept() -> None:
     # A row whose only sentence is about the reader still has to say something.
     # Splitting every part of it off would leave the page an empty cell.
     only = "You've found # of these so far."
-    assert data_pages._says(only)[0] == only
+    assert says(only)[0] == only
