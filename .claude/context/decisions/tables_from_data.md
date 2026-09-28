@@ -399,3 +399,16 @@ names the units).
 `MealRepo`. The wiki lists them in the game's order under some older names
 (Head Chef Bread for Chef Geustloaf, Burned Marshmallow for Burned Mello), so
 the rows pair by position and the wiki's names and pictures are carried.
+
+**329. A row spanning a table is the editors' and is carried whole.** A live
+row of one cell in a table of several (a heading inside the table, such as the
+Laboratory's "The following are added by Jade Emporium purchases") becomes
+`{{TableNote|<table>|before <row>|raw=<its wikitext, bars as {{!}}>}}`, and
+`Module:GameTable` draws it as its own row before that row.
+`Module:GameTable` also gains `withoutTotals`, which leaves out the game's
+lines reporting the player's running total; Summoning uses it. The
+Laboratory's nodes are drawn from `LabBonusRepo`, with their anchors. Left
+typed: the jewels and nanochips (their rows are {{LabTableRow}} calls that
+store Used-in rows other pages query) and The Rift's challenges (the HP is a
+formula in `_customBlock_RiftStuff`, and how many levels to show is not
+settled: the monster ladder holds 70 rungs, the wiki shows 66).

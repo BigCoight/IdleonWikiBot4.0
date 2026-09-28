@@ -1,0 +1,28 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Laboratory tables need that the game does not state. [[Module:Laboratory]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>nodes</code>: row = the node's name; columns <code>image</code>, <code>name</code>, <code>effect</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|nodes|Sigils of Olden Alchemy|effect=Allows you to level up [[Alchemy#Sigils|Alchemy Sigils]] by assigning players in alchemy, at a base rate of 1 sigil xp per hour. Sigils can be leveled up twice: Once to unlock their bonus and once more to boost their bonus. Their bonuses are passive, and apply to all characters always.<br>'''Sigils''' can be upgraded a third time after purchasing the [[Sneaking#Ionized_Sigils|Ionized Sigils]] upgrade from the [[Sneaking#Jade_Emporium|Jade emporium]].}}
+{{TableNote|nodes|Unadulterated Banking Fury|effect=+2% Total Damage for each 'greened' stack of resources in your bank. A 'greened' stack is one with 10 million or more items.<br>Amount of greenstacks shown at the bottom of chest with icon - [[File:Greenstack.png]]}}
+{{TableNote|nodes|before Artifact Attraction|raw={{!}} colspan="3" style="text-align:center;" {{!}}'''The following are added by [[Sneaking#Jade_Emporium|Jade Emporium]] purchases in World 6.'''<br/>In order: [[Sneaking#The_Artifact_Matrix|The Artifact Matrix]], [[Sneaking#The_Slab_Matrix|The Slab Matrix]], [[Sneaking#The_Spirit_Matrix|The Spirit Matrix]], and [[Sneaking#The_Crop_Matrix|The Crop Matrix]]}}
+|}

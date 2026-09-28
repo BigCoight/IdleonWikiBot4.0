@@ -136,6 +136,24 @@ def rows_of(table: str) -> list[list[str]]:
     return out
 
 
+def row_texts(table: str) -> list[str]:
+    """A wikitable's data rows as written (without their |- line), in rows_of's order."""
+    body = table.split("\n", 1)[1] if "\n" in table else ""
+    out = []
+    for chunk in re.split(r"\n\|-[^\n]*", "\n" + body):
+        lines = [line for line in chunk.split("\n") if line and not line.startswith(("|}", "|+"))]
+        if not lines or any(line.startswith("!") for line in lines):
+            continue
+        if any(line.startswith("|") for line in lines):
+            out.append("\n".join(lines))
+    return out
+
+
+def escaped(text: str) -> str:
+    """Wikitext with its top-level bars written {{!}}, to sit in a template argument."""
+    return "{{!}}".join(split_top(text, "|"))
+
+
 def plain(text: str) -> str:
     """A cell reduced to comparable text."""
     t = re.sub(r'<span[^>]*data-simple-tooltip="([^"]*)"[^>]*>[^<]*</span>', r"\1", text)
@@ -251,10 +269,20 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
         key_at = table.columns.index(table.key)
         seen = set()
         order = list(drafted)
-        for at, cells in enumerate(split_rows(table_rows(live_table, table), table)):
+        live_rows = split_rows(table_rows(live_table, table), table)
+        chunks = row_texts(live_table) if table.template is None and table.per_row == 1 else []
+        divider = None
+        at = -1
+        for row_at, cells in enumerate(live_rows):
+            if len(cells) == 1 and len(table.columns) > 1 and len(chunks) == len(live_rows):
+                # A row spanning the table (a heading inside it) is the editors':
+                # carried whole, drawn before the row that follows it.
+                divider = chunks[row_at]
+                continue
             if len(cells) != len(table.columns):
                 result.refused.append(f"{table.name}: a row has {len(cells)} cells, not {len(table.columns)}: {cells[:2]}")
                 continue
+            at += 1
             if table.match_on:
                 col = table.columns.index(table.match_on)
                 by_cell = {plain(cells_[col]): k for k, (_g, cells_) in drafted.items()}
@@ -271,6 +299,9 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
                 continue
             seen.add(match)
             game_key, drafted_cells = drafted[match]
+            if divider is not None:
+                result.notes.append(f"{{{{TableNote|{table.name}|before {game_key}|raw={escaped(divider)}}}}}")
+                divider = None
             args = []
             for column, live, new in zip(table.columns, cells, drafted_cells):
                 if column == "image":

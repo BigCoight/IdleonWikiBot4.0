@@ -92,6 +92,10 @@
   "title": "Data:Item 4"
  },
  {
+  "file": "Data_Laboratory_Notes.wiki",
+  "title": "Data:Laboratory Notes"
+ },
+ {
   "file": "Data_Legend_Talents_Notes.wiki",
   "title": "Data:Legend Talents Notes"
  },
@@ -298,6 +302,10 @@
  {
   "file": "Module_ItemUses.lua",
   "title": "Module:ItemUses"
+ },
+ {
+  "file": "Module_Laboratory.lua",
+  "title": "Module:Laboratory"
  },
  {
   "file": "Module_LegendTalents.lua",

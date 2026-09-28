@@ -30,19 +30,6 @@ local COLOURS = {
     { name = 'Cyan', letter = 'C' }, { name = 'Teal', letter = 'T' },
 }
 
--- The game's text without the lines that report the player's running total
--- ("Total bonus: +}%", "Cost resets in"): the wiki has no save to fill them from.
-local function unsaved(text)
-    local kept = {}
-    for line in mw.text.gsplit(text, '@', true) do
-        local trimmed = mw.text.trim(line)
-        if not (trimmed:find('^Total [Bb]onus') or trimmed:find('^Cost resets in')) then
-            kept[#kept + 1] = line
-        end
-    end
-    return table.concat(kept, '@')
-end
-
 -- The colour a call names, from 0, or nil.
 local function colourOf(frame)
     for at, one in ipairs(COLOURS) do
@@ -114,7 +101,7 @@ function p.upgrades(frame)
             rows[#rows + 1] = { key = one.name, cells = {
                 image = '[[File:Summoning_Upgrade_' .. shown.letter .. ' ' .. count .. '.png|link=]]',
                 name = one.name,
-                description = T.text(unsaved(one.text), { ['{'] = T.perLevel(one.perLevel) }),
+                description = T.text(T.withoutTotals(one.text), { ['{'] = T.perLevel(one.perLevel) }),
                 -- An upgrade with one level is bought once: its increment is never used.
                 cost = "'''Base Cost:''' " .. T.amount(one.cost) .. (one.maxLevel == 1 and '' or
                     ("<br>'''Increment:''' " .. string.format('%.10g', one.costExponent) .. 'x')),

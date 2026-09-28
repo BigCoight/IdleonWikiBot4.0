@@ -10,11 +10,12 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import cooking
+from idleonwikibot.core.wiki.subjects import cooking, laboratory
 from idleonwikibot.repos.version import Version
 
 BUILDERS = [
     cooking.cooking_data,
+    laboratory.laboratory_data,
 ]
 
 
@@ -34,3 +35,9 @@ def test_cooking_on_build_122(extracted: Callable[[str], Version]) -> None:
     meals = _page(cooking.cooking_data, extracted("1.22"))["meals"]
     assert len(meals) == 74
     assert (meals[0]["name"], meals[0]["perLevel"]) == ("Turkey of Thank", 2.0)
+
+
+def test_laboratory_on_build_122(extracted: Callable[[str], Version]) -> None:
+    nodes = _page(laboratory.laboratory_data, extracted("1.22"))["nodes"]
+    assert len(nodes) == 18
+    assert nodes[0]["name"] == "Animal Farm"

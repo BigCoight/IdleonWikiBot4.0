@@ -50,6 +50,20 @@ function p.text(text, fill)
     return (table.concat(lines, '<br>'):gsub('%s+', ' '))
 end
 
+--- The game's text without the lines that report the player's running total
+--- ("Total bonus: +}%", "Cost resets in ..."): the wiki has no save to fill them
+--- from. Lines are the game's @-separated ones.
+function p.withoutTotals(text)
+    local kept = {}
+    for line in mw.text.gsplit(tostring(text or ''), '@', true) do
+        local trimmed = mw.ustring.lower(mw.text.trim(line))
+        if not (trimmed:find('^total bonus') or trimmed:find('^cost resets in')) then
+            kept[#kept + 1] = line
+        end
+    end
+    return table.concat(kept, '@')
+end
+
 --- A name as a table shows it: the game's own, except one it writes wholly in
 --- capitals (TRUE ZEN), which is written with each word capitalised.
 function p.name(text)
@@ -110,7 +124,9 @@ end
 ---   head                false leaves out the heading row (the rows' own `raw` heads)
 ---   perRow              entries drawn side by side in one row (default 1); the
 ---                       columns are one entry's
----   notes, name         the notes reader and the table's name in it
+---   notes, name         the notes reader and the table's name in it; a note on
+---                       row `before <row>` with `raw=` draws that wikitext as a
+---                       row of its own before <row>
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`.
 function p.draw(frame, spec)
@@ -141,6 +157,14 @@ function p.draw(frame, spec)
             if row.raw:sub(1, 2) ~= '|-' then out[#out + 1] = '|-' end
             out[#out + 1] = row.raw
         else
+            -- A row the editors placed before this one (a heading inside the
+            -- table): TableNote|<table>|before <row>|raw=<the row's wikitext>.
+            local before = spec.notes and spec.notes.get(spec.name, 'before ' .. tostring(row.key)) or nil
+            if before and before.raw and before.raw ~= '' then
+                flush()
+                out[#out + 1] = '|-'
+                out[#out + 1] = before.raw
+            end
             local note = spec.notes and spec.notes.get(spec.name, row.key) or nil
             local attrs = row.attrs or {}
             for _, column in ipairs(spec.columns) do

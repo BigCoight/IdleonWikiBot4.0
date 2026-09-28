@@ -47,6 +47,7 @@ from idleonwikibot.core.wiki.subjects import (
     item_recipe,
     item_source,
     item_uses,
+    laboratory,
     legend_talents,
     minehead,
     npc,
@@ -140,6 +141,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     sneaking.sneaking_data,
     summoning.summoning_data,
     cooking.cooking_data,
+    laboratory.laboratory_data,
 )
 
 
