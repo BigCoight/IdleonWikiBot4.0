@@ -1,0 +1,33 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Alchemy tables need that the game does not state. [[Module:Alchemy]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>Power Cauldron</code>: row = the bubble's name as the game writes it (ROID RAGIN); arguments are the card's own: <code>name</code>, <code>bonus</code>, <code>material1</code>, <code>icon1</code>, <code>spice1</code>, <code>material2</code>, <code>matType</code>, <code>baseCost</code>, <code>x1</code>, <code>x2</code>, <code>func</code>, <code>notes</code>
+* <code>Quicc Cauldron</code>: row = the bubble's name as the game writes it (ROID RAGIN); arguments are the card's own: <code>name</code>, <code>bonus</code>, <code>material1</code>, <code>icon1</code>, <code>spice1</code>, <code>material2</code>, <code>matType</code>, <code>baseCost</code>, <code>x1</code>, <code>x2</code>, <code>func</code>, <code>notes</code>
+* <code>High-IQ Cauldron</code>: row = the bubble's name as the game writes it (ROID RAGIN); arguments are the card's own: <code>name</code>, <code>bonus</code>, <code>material1</code>, <code>icon1</code>, <code>spice1</code>, <code>material2</code>, <code>matType</code>, <code>baseCost</code>, <code>x1</code>, <code>x2</code>, <code>func</code>, <code>notes</code>
+* <code>Kazam Cauldron</code>: row = the bubble's name as the game writes it (ROID RAGIN); arguments are the card's own: <code>name</code>, <code>bonus</code>, <code>material1</code>, <code>icon1</code>, <code>spice1</code>, <code>material2</code>, <code>matType</code>, <code>baseCost</code>, <code>x1</code>, <code>x2</code>, <code>func</code>, <code>notes</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|Kazam Cauldron|STARTUE EXP|notes=Capped at 50%}}
+{{TableNote|Kazam Cauldron|PROWESESSARY|notes=Prowess effects are capped at 2x, except from Post Office}}
+{{TableNote|Kazam Cauldron|UNDEVELOPED COSTS|notes=Capped at 95%}}
+{{TableNote|Kazam Cauldron|GIFTS ABOUND|notes=Capped at 35%}}
+{{TableNote|Kazam Cauldron|CODFREY RULZ OK|notes=Capped at 20%}}
+|}

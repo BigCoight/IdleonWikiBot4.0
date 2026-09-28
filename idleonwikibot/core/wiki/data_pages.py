@@ -34,6 +34,7 @@ from collections.abc import Callable, Sequence
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
+    alchemy,
     arcade,
     bonus_ballot,
     breeding,
@@ -166,6 +167,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     dungeon_items.dungeon_items_data,
     star_signs.star_signs_data,
     worship.worship_data,
+    alchemy.alchemy_data,
 )
 
 
