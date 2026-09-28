@@ -125,6 +125,7 @@ end
 
 --- One table. `spec` holds:
 ---   caption, class      the table's caption and class
+---   style               the table's style (text-align:center)
 ---   columns             a list of { id = 'effect', head = 'Effect', align = 'center' }; a
 ---                       column with no head sits under the one before it (a
 ---                       head written `colspan="2" | Upgrade`)
@@ -141,7 +142,8 @@ end
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`.
 function p.draw(frame, spec)
-    local out = { '{| class="' .. (spec.class or 'wikitable') .. '"' }
+    local out = { '{| class="' .. (spec.class or 'wikitable') .. '"' ..
+        (spec.style and (' style="' .. spec.style .. '"') or '') }
     if spec.caption and spec.caption ~= '' then out[#out + 1] = '|+ ' .. spec.caption end
     local heads = {}
     for _, column in ipairs(spec.columns) do

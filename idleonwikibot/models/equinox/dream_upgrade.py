@@ -7,12 +7,19 @@ from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
 
 
 class DreamUpgrade(Model):
-    """One DreamUpgrade row."""
+    """One Equinox dream upgrade.
+
+    The Equinox screen's ``UpgMaxLV`` starts from column 2 and adds what dream
+    clouds give, and it writes the upgrade's text with ``}`` as the upgrade's
+    level times column 3.
+    """
 
     name: DisplayText = column(0)
     upgrade: DisplayText = column(1)
-    x1: Count = column(2)
-    x2: MaybeNumeric = column(3)
+    #: The highest level before dream clouds raise it.
+    base_max_level: Count = column(2)
+    #: What each level adds (the text's ``}`` is the level times this).
+    bonus_per_level: MaybeNumeric = column(3)
 
     class Meta:
         width = 4

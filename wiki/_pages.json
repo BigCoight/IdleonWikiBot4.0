@@ -44,6 +44,10 @@
   "title": "Data:Coral Reef Notes"
  },
  {
+  "file": "Data_Equinox_Notes.wiki",
+  "title": "Data:Equinox Notes"
+ },
+ {
   "file": "Data_Farming_Notes.wiki",
   "title": "Data:Farming Notes"
  },
@@ -258,6 +262,10 @@
  {
   "file": "Module_CurrencyIcon.lua",
   "title": "Module:CurrencyIcon"
+ },
+ {
+  "file": "Module_Equinox.lua",
+  "title": "Module:Equinox"
  },
  {
   "file": "Module_Farming.lua",

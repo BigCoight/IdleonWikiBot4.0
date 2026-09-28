@@ -1,0 +1,91 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything the Equinox tables need that the game does not state. [[Module:Equinox]] reads this page's text: saving it updates every table that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row (the name as
+the game spells it), and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+== How to add a note ==
+# Edit this page.
+# Add one line inside the table below, before <code><nowiki>|}</nowiki></code>: <code><nowiki>{{TableNote|table|row|column=text}}</nowiki></code>.
+# Save. Every table that draws that row shows it.
+
+The tables and their columns:
+* <code>upgrades</code>: row = the upgrade's name; columns <code>upgrade</code>, <code>description</code>, <code>unlocks</code>
+* <code>dreams</code>: row = the challenge's number (1 to 36); columns <code>number</code>, <code>dream</code>, <code>reward</code>
+* <code>nightmares</code>: row = the challenge's number (37 on); columns <code>nightmare</code>, <code>reward</code>
+
+A line that matches no row, or a call missing its closing
+<code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|upgrades|Equinox Dreams|unlocks='''Total Levels: 5'''<br>Unlocks Clouds #1, #2, #3, #4 and #5. Unlocking more clouds allows completing multiple tasks at once.}}
+{{TableNote|upgrades|Equinox Resources|unlocks='''Total Levels: 4'''<br>Unlocks gathering {{ItemDisplay|Marble Ore}}, {{ItemDisplay|Willow Logs}}, {{ItemDisplay|Equinox Fish}} and {{ItemDisplay|Dream Particulate}}<br>Vials: [[Alchemy/Vials#MARBLE_MOCHA|Marble Mocha]], [[Alchemy/Vials#WILLOW_SIPPY|Willow Sippy]], [[Alchemy/Vials#SHINYFIN_STEW|Shinyfin Stew]] and [[Alchemy/Vials#DREAMY_DRINK|Dreamy Drink]]}}
+{{TableNote|upgrades|Shades of K|unlocks='''Total Levels: 3'''<br>Adds ''Faster Respawn'', ''Dungeon Drops'' and ''Pearl Drops'' choices after completing [[Killroy's Slaughterhouse]]}}
+{{TableNote|upgrades|Liquidvestment|unlocks='''Total Levels: 4/7/11/11 (With Dream Clouds #7, #16)'''<br>When Liquid at its cap, excess ''(up to 99%)'' would be invested into Cauldron's Capacity and Liquid Regen Rate}}
+{{TableNote|upgrades|Matching Scims|unlocks='''Total Levels: 8/13/23/33/33+x (With Dream Clouds #13, #19, #35, with Endless Summoning)'''<br>Gives multiplicative damage, up to 330%. Multiplicative means 50% would be 1.5x damage, so 330% means 4.3x damage.}}
+{{TableNote|upgrades|Slow Roast Wiz|unlocks='''Total Levels: 5/11/11+x (With Dream Cloud #33,with Endless Summoning)'''<br>Gives damage every second to Towers in [[Worship]]'s Tower Defense, up to 11%}}
+{{TableNote|upgrades|Laboratory Fuse|unlocks='''Total Levels: 10'''<br>Gives longer connection range for [[Laboratory]]'s Bonuses and Jewels, up to 10px}}
+{{TableNote|upgrades|Metal Detector|unlocks='''Total Levels: 6/6+x (with Endless Summoning)'''<br>Increases [[Gaming|golden nuggets]] amount for each failed new best nugget size, up to 6% per fail and resets after success}}
+{{TableNote|upgrades|Faux Jewels|unlocks='''Total Levels: 6/21/21+x (With Dream Clouds #22, #27, with Endless Summoning)'''<br>Gives Drop Rate, up to 105%}}
+{{TableNote|upgrades|Food Lust|unlocks='''Total Levels: 10/14/14+x (With Dream Cloud #26,with Endless Summoning)'''<br>Defeating [[Random Events]]' Boss reduces [[Cooking|Meal]] upgrade cost by 20%, stacks up to 14x times and resets after meal's upgrade}}
+{{TableNote|upgrades|Equinox Symbols|unlocks='''Total Levels: 5/9/9+x (With Dream Cloud #31,with Endless Summoning)'''<br>Gives additional levels to talents, up to 9. Works as Symbols of Beyond or similar additional Talent Levels bonuses.}}
+{{TableNote|upgrades|Voter Rights|unlocks='''Total Levels: 15/30/30+x (With Dream Cloud #36,with Endless Summoning)'''<br> Gives a higher bonus from the [[Bonus Ballot]], up to 30%}}
+{{TableNote|upgrades|Nonstop Studies|unlocks=Nothing yet.}}
+{{TableNote|upgrades|Hmm...|unlocks=Nothing yet.}}
+{{TableNote|dreams|5|reward=Unlocks [[File:Dreamer Damage.png|link=Special Talents#Dreamer Damage|36px]] Dreamer Damage Special Talent Book}}
+{{TableNote|dreams|7|dream=Defeat all 5 difficulties of a [[Weekly Battles|Weekly BATTLE]] boss. RIP!}}
+{{TableNote|dreams|9|dream=Defeat the [[Dungeons/Grandfrog's_Gazebo|Vengeful Grandfrogger]], 4th difficulty, in a party with others or alone.}}
+{{TableNote|dreams|10|dream=Reach Lv 300 [[Construction]] on any character}}
+{{TableNote|dreams|13|dream=Get 100,000 sec of instant progress from a single use of {{Icons|Cranium Cooking|text=[[Cranium Cooking]]}} talent}}
+{{TableNote|dreams|14|dream=Reach a total [[Construction#Shrines|shrine]] lv of 140 across all shrines}}
+{{TableNote|dreams|15|dream=Defeat the [[Dungeons/Crypt_of_Snakenhotep|Inevitable Snakenhotep]] in a party with others or alone. That's the 3rd and final W2 Dungeon boss}}
+{{TableNote|dreams|16|dream=Fill half of your cog board, at least 48 slots, with {{Icons|Double Ultimate|text=Double Ultimate Cogs}}.}}
+{{TableNote|dreams|17|dream=Get a {{ItemDisplay|Lucky Lad}} trophy drop on a beginner type character<br>''Not equipping. Getting it from dropped by mob or skilling.''|reward=New Recipe in [[Smithing/Anvil_Tab_3|Anvil III]] for the {{ItemDisplay|Luckier Lad}} trophy}}
+{{TableNote|dreams|18|dream=Reach a total [[Construction#Powering_up|Refinery Rank]] of 60 across all cycles}}
+{{TableNote|dreams|19|dream=Use a stack of 100,000 {{ItemDisplay|Cooking Ladle}}s in a single usage}}
+{{TableNote|dreams|20|dream=Defeat the [[Dungeons/Glacial_Basement|Caustic Glaciaxus]] in a party with others or alone. That's the 3rd and final W3 Dungeon boss}}
+{{TableNote|dreams|21|dream=Reach round 115 in the [[Breeding#Pet_Arena|Pet Arena]], but only using a team of 4 Pets or less}}
+{{TableNote|dreams|22|dream=Upgrade the {{Icons|BobJoePickle}} [[Alchemy/Vials#Pickle Jar|Bobjoepickle]] vial to Lv 2. It will still do nothing, but one can dream!}}
+{{TableNote|dreams|24|dream=Have 15 chemical plants just chillin' in your [[Gaming|Gaming Garden]] all at once}}
+{{TableNote|dreams|25|dream=Get 2000 kills in a single [[Killroy's Slaughterhouse]] run. Seems like a lot, but compared to your deathnote, it really isn't huh...}}
+{{TableNote|dreams|26|dream=Get a total of 100 BILLION Green Mushroom [[Construction#Death_Note-0|deathnote]] kills.}}
+{{TableNote|dreams|27|dream=Get a single [[Construction#3D_Printer-0|sample]] of 1 billion or more of any item. 10 digit sample club, you in?}}
+{{TableNote|dreams|30|dream=Successfully take a {{ItemDisplay|Red Frisbee}} sample at [[Wood Mushroom]]s. Yeah, it's possible}}
+{{TableNote|dreams|32|dream=Acquire all 10 Megafeathers from [[Orion the Great Horned Owl's Feather Enterprise|Orion the Great Owl]], and all 12 Megafish from [[Poppy the Kangaroo Mouse's Fish Pond|Poppy the Kangaroo Mouse]]}}
+{{TableNote|dreams|33|dream=Unlock 75 or more Portals on a single [[Voidwalker]] Speedrun}}
+{{TableNote|dreams|34|dream=Reach a total [[Cooking|Cooking Meal]] Upgrade Lv of 4242 across all meals}}
+{{TableNote|dreams|35|dream=Find every type of hat in [[Sneaking]], including the Funky Hat, which is a SUPER rare drop from the lobby floor...}}
+{{TableNote|dreams|36|dream=Get at least 100 [[Killroy%27s_Slaughterhouse|Killroy]] kills on half of all monsters in World 1, 2, 3, 4, 5, and 6, as shown in Killroy Prime in Rift}}
+{{TableNote|nightmares|37|nightmare=Hit a bomb instantly while playing [[Minehead|Mr. Minehead's Depth Charge]] 5 times}}
+{{TableNote|nightmares|38|nightmare=Create a Tier 25 Sushi at the [[Sushi Station]]}}
+{{TableNote|nightmares|39|nightmare=Reach Worker Class Lv.3 or higher at [[The Clamworks]] in World 7}}
+{{TableNote|nightmares|40|nightmare=Reach Showdown 100 at the [[Emperor]]'s Castle in World 6}}
+{{TableNote|nightmares|41|nightmare=Fill half of your cog board, at least 48 slots, with Jewel Cogs. They're unlocked from [[Gaming#Superbits|Duperbits in Gaming]].}}
+{{TableNote|nightmares|43|nightmare=Reach LV. 30 for any Palette Colour in [[Gaming]]}}
+{{TableNote|nightmares|45|nightmare=Complete 300 different [[Quests]]. This is the same value used by those [[Special Talents#Quest KAPOW!|Star Talents of yours on the 1st page]]!}}
+{{TableNote|nightmares|46|nightmare=Help [[The Caverns/Bolaia#Bolaia, Student of Cavern Lore|Bolaia]], Student of Cavern Lore, reach Lv 200 or higher}}
+{{TableNote|nightmares|47|nightmare=Level up your C String at [[The Caverns/Glowshroom Tunnels#Glowshroom Tunnels|The Harp]] in the Caverns to Lv 150 or higher}}
+{{TableNote|nightmares|48|nightmare=Defeat 300 opponents in [[Summoning/Endless Battles|Endless Summoning]]}}
+{{TableNote|nightmares|49|nightmare=Reach 10,000,000+ Total Points in the [[The Caverns/Underground Overgrowth#Underground Overgrowth|Gambit Cavern]]}}
+{{TableNote|nightmares|51|nightmare=Reach Sanctum 25 in the [[The Caverns/Underground Overgrowth#Underground Overgrowth|Temple Cavern]]}}
+{{TableNote|nightmares|52|nightmare=Get a score of 100,000,000 or more in [[The Caverns/Shallow Caverns#Shallow Caverns|The Dawg Den Cavern]]}}
+{{TableNote|nightmares|53|nightmare=Collect 60 Stickers from Harvesting [[Farming#Sticker Depot|Megacrops in Farming]]}}
+{{TableNote|nightmares|54|nightmare=Get a LV. 7 slot in [[Sneaking]], using Symbols. This is the Green slot that comes after the Lv.6 White slot.}}
+{{TableNote|nightmares|55|nightmare=Have 16 or more Millionmega [[Golden Foods|Gold Foods]] on the Beanstalk. You must complete Sad Urie's questline first...}}
+{{TableNote|nightmares|56|nightmare=Acquire at least 8 Megaflesh from [[Bubba the Chonky Seal's Arctic Market of Meats|Bubba the Seal]]}}
+{{TableNote|nightmares|57|nightmare=Find at least 1850 [[items]], according to [[The Slab]]}}
+{{TableNote|nightmares|59|nightmare=Reach a 200,000x or higher multiplier for Extra [[Death Bringer|Bones]], or Extra [[Arcane Cultist|Tachyons]]. Your choice.}}
+{{TableNote|nightmares|63|nightmare=Add either the [[Nine Dart Finish]] Trophy or the [[Baller]] Trophy to your [[The Gallery|Gallery]]}}
+{{TableNote|nightmares|64|nightmare=Press [[The Button|THE BUTTON]] at least 200 times... actually, better make that 210 times!}}
+{{TableNote|nightmares|73|nightmare=Deliver the [[Unstable Reliquarium]] 7 times}}
+{{TableNote|nightmares|74|nightmare=Get a Rank 20 [[Cooking#Ribbons|Ribbon]].}}
+{{TableNote|nightmares|75|nightmare=Discover [[Spelunking#Inside a Tunnel & Objects|every object across all Spelunking tunnels]]. Better do this now before the next tunnel comes out!}}
+{{TableNote|nightmares|76|nightmare=Reach [[The Rift#Rift Bonuses|Sneaking Mastery]] VII}}
+{{TableNote|nightmares|77|nightmare=Get at least 100 [[Killroy's Slaughterhouse|Killroy]] kills on ALL monsters in World 1 through 6, as shown in Killroy Prime in Rift}}
+|}

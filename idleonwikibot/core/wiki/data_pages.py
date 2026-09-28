@@ -42,6 +42,7 @@ from idleonwikibot.core.wiki.subjects import (
     companion,
     cooking,
     coral_reef,
+    equinox,
     farming,
     gemshop,
     item,
@@ -148,6 +149,7 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     breeding.breeding_data,
     bonus_ballot.bonus_ballot_data,
     multi_meritocracy.multi_meritocracy_data,
+    equinox.equinox_data,
 )
 
 

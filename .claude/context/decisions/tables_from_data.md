@@ -441,3 +441,13 @@ both by the player's voting multiplier, which is 1 at base). The ballot's
 entry 0 repeats entry 1 and is never offered (the server names the
 categories, defaulting to 1 to 4); Meritocracy's entry 0 is its placeholder.
 The ballot's Type column is the editors'.
+
+**333. The Equinox's dream upgrades, dreams and nightmares are drawn from
+data.** `DreamUpgrade.x1` is `base_max_level` (the screen's `UpgMaxLV` starts
+from it) and `x2` is `bonus_per_level` (the text's `}` is the level times it);
+export key changes. The Equinox font draws `{` as a plus sign, so the module
+does too; the running-total lines are left out. The game keeps dreams and
+nightmares in one list and draws those from position 36 (0-based) in its
+nightmare font; the module splits there. The upgrades' Unlocks column is the
+editors'. The wiki's 14th upgrade was a placeholder ("Hmm..."); the game names
+it Nonstop Studies. `Module:GameTable` gains a `style` field.

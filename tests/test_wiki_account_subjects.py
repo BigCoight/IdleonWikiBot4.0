@@ -10,12 +10,13 @@ import pytest
 
 from idleonwikibot.core.wiki import data_pages
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subjects import bonus_ballot, multi_meritocracy
+from idleonwikibot.core.wiki.subjects import bonus_ballot, equinox, multi_meritocracy
 from idleonwikibot.repos.version import Version
 
 BUILDERS = [
     bonus_ballot.bonus_ballot_data,
     multi_meritocracy.multi_meritocracy_data,
+    equinox.equinox_data,
 ]
 
 
@@ -44,3 +45,13 @@ def test_multi_meritocracy_on_build_122(extracted: Callable[[str], Version]) -> 
     ]
     assert len(bonuses) == 27
     assert (bonuses[0]["index"], bonuses[0]["value"]) == (1, 700.0)
+
+
+def test_equinox_on_build_122(extracted: Callable[[str], Version]) -> None:
+    page = _page(equinox.equinox_data, extracted("1.22"))
+    assert (len(page["upgrades"]), len(page["challenges"])) == (14, 77)
+    # Column 2 is the highest level before clouds raise it: Equinox Dreams has 5.
+    assert (page["upgrades"][0]["name"], page["upgrades"][0]["maxLevel"]) == (
+        "Equinox Dreams",
+        5,
+    )
