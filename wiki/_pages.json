@@ -8,6 +8,10 @@
   "title": "Data:Autolink"
  },
  {
+  "file": "Data_Caverns_Notes.wiki",
+  "title": "Data:Caverns Notes"
+ },
+ {
   "file": "Data_Companion_notes.wiki",
   "title": "Data:Companion notes"
  },
@@ -302,6 +306,10 @@
  {
   "file": "Template_CardTable.wiki",
   "title": "Template:CardTable"
+ },
+ {
+  "file": "Template_CavernsNote.wiki",
+  "title": "Template:CavernsNote"
  },
  {
   "file": "Template_CompanionNote.wiki",

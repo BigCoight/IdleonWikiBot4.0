@@ -19,6 +19,7 @@ from idleonwikibot.core.wiki.subjects.caverns.values import game, number, said
 from idleonwikibot.repos.world5.hole.bravery_enemy_repo import BraveryEnemyRepo
 from idleonwikibot.repos.world5.hole.bravery_line_repo import BraveryLineRepo
 from idleonwikibot.repos.world5.hole.den_amplifier_repo import DenAmplifierRepo
+from idleonwikibot.repos.world5.hole.justice_case_repo import JusticeCaseRepo
 from idleonwikibot.repos.world5.hole.monument_reward_repo import MonumentRewardRepo
 from idleonwikibot.repos.world5.hole.monument_unlock_repo import MonumentUnlockRepo
 
@@ -80,6 +81,46 @@ def bravery_lines(source: Source) -> dict[str, Any]:
         "defeat": [said(game(one.text)) for one in endings if one.kind == "defeat"],
         "fled": [said(game(one.text)) for one in endings if one.kind == "fled"],
     }
+
+
+def effects(field: str, scaled: str) -> list[dict[str, Any]]:
+    """A verdict's effects as the game writes them (``c-1.h2``), one per letter.
+
+    ``_`` is no effect. A letter in ``scaled`` has its amount multiplied by
+    ``ceil((case_number + 1) / 5)`` when the case is heard.
+    """
+    out: list[dict[str, Any]] = []
+    for part in field.split("."):
+        if part in ("", "_"):
+            continue
+        letter, amount = part[0], part[1:]
+        out.append({"currency": letter, "amount": number(amount), "scaled": letter in scaled})
+    return out
+
+
+def justice_case_rows(source: Source) -> list[dict[str, Any]]:
+    """Every case the Justice monument can bring, in the game's order.
+
+    Who brings it (`npc`, by `npcIndex`), what they say (``{`` and ``}`` are
+    amounts the game fills when the case is heard), what approving and
+    rejecting do, and which currency the game checks before allowing approval
+    (`approveCheck`: ``coincheck``, ``popcheck``, ``chestcheck``,
+    ``dismisscheck`` or ``no``).
+    """
+    rows: list[dict[str, Any]] = []
+    for _key, one in sorted(source.repo(JusticeCaseRepo).items(), key=lambda item: item[1].index):
+        rows.append(
+            {
+                "case": one.index,
+                "npcIndex": one.npc_index,
+                "npc": said(one.npc) if one.npc is not None else None,
+                "text": said(game(one.text)),
+                "approve": effects(one.approve_effects, one.scaled_currencies),
+                "reject": effects(one.reject_effects, one.scaled_currencies),
+                "approveCheck": one.approve_check,
+            }
+        )
+    return rows
 
 
 def amplifier_rows(source: Source) -> list[dict[str, Any]]:

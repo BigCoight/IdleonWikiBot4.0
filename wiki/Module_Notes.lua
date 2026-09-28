@@ -18,7 +18,8 @@
 --   link or a template does not end the argument.
 -- * Named arguments and positional ones are trimmed, as MediaWiki trims named
 --   arguments.
--- * Text inside <!-- --> is ignored, so a commented-out line is not read.
+-- * Text inside <!-- -->, <pre> or <nowiki> is ignored, so a commented-out
+--   line or an example the page shows is not read.
 -- * A call that does not close before the next call to the same template is
 --   not read, and is reported in `problems` with the line it starts on. The
 --   rest of the page is still read.
@@ -98,8 +99,12 @@ function p.read(title, template)
     local text = page and page:getContent()
     if not text then return result end
     result.exists = true
-    -- Comments are blanked rather than removed, so line numbers still match.
-    text = text:gsub('<!%-%-.-%-%->', function(c) return (c:gsub('[^\n]', ' ')) end)
+    -- Comments, and the examples a notes page shows in <pre> or <nowiki>, are
+    -- blanked rather than removed, so line numbers still match.
+    local function blank(c) return (c:gsub('[^\n]', ' ')) end
+    text = text:gsub('<!%-%-.-%-%->', blank)
+    text = text:gsub('<[Pp][Rr][Ee][^>]*>.-</[Pp][Rr][Ee]>', blank)
+    text = text:gsub('<[Nn][Oo][Ww][Ii][Kk][Ii]>.-</[Nn][Oo][Ww][Ii][Kk][Ii]>', blank)
 
     local pattern = name_pattern(template)
     local at = 1
