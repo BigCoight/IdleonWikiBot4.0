@@ -243,11 +243,13 @@ class TestTheDeclarationIsLeftAlone:
             for one in npcs
             if one.derived_maps and not (one.head.location if one.head else "")
         ]
-        # 26 and not 27: one row of `npc_heads.toml` was keyed by the wiki's
-        # page title rather than the NPC's name, so its declared location never
-        # reached the NPC and was re-rolled every run. Repairing the key gave
-        # Dog Bone the location somebody wrote down for it.
-        assert len(placed_but_undeclared) == 26
+        # `npc_heads.toml` is keyed by the NPC's name, not its page's title, and
+        # records a location wherever the wiki's page states one; the wiki's
+        # placeholder `Unknown` is not recorded. On 1.20d that leaves 21 placed
+        # NPCs with none. The locations recorded for Coral Kid, D. Coral,
+        # Glimbo, Masterius and Zenelith each agree with the map the game
+        # places them on.
+        assert len(placed_but_undeclared) == 21
         assert all(one.derived_maps for one in placed_but_undeclared)
 
 

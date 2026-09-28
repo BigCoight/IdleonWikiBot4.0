@@ -10,13 +10,15 @@
 #
 #   location    the map the NPC stands on. From the wiki.
 #   type        `Secret`, `Event`, `PC` -- what kind of NPC it is. Absent means
-#               an ordinary one. The wiki's placeholder `Unknown` is not a type
-#               and is not recorded.
+#               an ordinary one.
 #
 #   birth_weight, star_sign, mothers_maiden_name
 #               the wiki's running joke, as its NPC pages carry it. Not the
 #               game's: nothing in the bundle holds one. The weight is in kg.
 #   note        why a value differs from the wiki's page.
+#
+# The wiki's placeholder `Unknown` is not a location or a type and is not
+# recorded: an NPC whose page says `Unknown` has the field absent.
 #
 # ## Where a value comes from
 #
@@ -245,21 +247,18 @@ mothers_maiden_name = "Resnick"
 
 [[npc]]
 name = "Bloo Radley"
-location = "Unknown"
 birth_weight = 9.02
 star_sign = "Leo"
 mothers_maiden_name = "Knutson"
 
 [[npc]]
 name = "Bort"
-location = "Unknown"
 birth_weight = 8.44
 star_sign = "Sagittarius"
 mothers_maiden_name = "Soulis"
 
 [[npc]]
 name = "Brezy Soul"
-location = "Unknown"
 birth_weight = 3.05
 star_sign = "Libra"
 mothers_maiden_name = "Dugan"
@@ -356,7 +355,6 @@ mothers_maiden_name = "Momma Coral"
 
 [[npc]]
 name = "Coralcave Prince"
-location = "Unknown"
 birth_weight = 7.91
 star_sign = "Pisces"
 mothers_maiden_name = "Lulloff"
@@ -390,7 +388,6 @@ mothers_maiden_name = "Constantinople"
 
 [[npc]]
 name = "Deeps Soul"
-location = "Unknown"
 birth_weight = 4.82
 star_sign = "Aquarius"
 mothers_maiden_name = "Hylan"
@@ -539,7 +536,6 @@ mothers_maiden_name = "Ashwoon"
 
 [[npc]]
 name = "Humble Hugh"
-location = "Unknown"
 birth_weight = 1.49
 star_sign = "Scorpio"
 mothers_maiden_name = "Schlicht"
@@ -553,7 +549,6 @@ mothers_maiden_name = "Cast"
 
 [[npc]]
 name = "Keymaster"
-location = "Unknown"
 birth_weight = 2.4
 star_sign = "Scorpio"
 mothers_maiden_name = "Kassing"
@@ -621,7 +616,6 @@ note = "3.0 truncated the maiden name"
 
 [[npc]]
 name = "Luckulyte"
-location = "Unknown"
 birth_weight = 1.87
 star_sign = "Gemini"
 mothers_maiden_name = "Ziegler"
@@ -643,7 +637,6 @@ mothers_maiden_name = "Rodriguez"
 
 [[npc]]
 name = "Minehead"
-location = "Unknown"
 birth_weight = 7.59
 star_sign = "Capricorn"
 mothers_maiden_name = "Yang"
@@ -671,7 +664,6 @@ mothers_maiden_name = "Hancock"
 
 [[npc]]
 name = "Musselini"
-location = "Unknown"
 birth_weight = 8.56
 star_sign = "Cancer"
 mothers_maiden_name = "Mills"
@@ -730,7 +722,6 @@ note = "3.0 truncated the maiden name, ambiguous -- rolled instead"
 
 [[npc]]
 name = "Pet Dog"
-location = "Unknown"
 birth_weight = 2.31
 star_sign = "Gemini"
 mothers_maiden_name = "Nugent"
@@ -799,7 +790,6 @@ mothers_maiden_name = "Ramirez"
 
 [[npc]]
 name = "Root Soul"
-location = "Unknown"
 birth_weight = 9.81
 star_sign = "Sagittarius"
 mothers_maiden_name = "Kalleg"
@@ -814,7 +804,6 @@ note = "3.0 truncated the location"
 
 [[npc]]
 name = "Sad Urie"
-location = "Unknown"
 birth_weight = 5.15
 star_sign = "Taurus"
 mothers_maiden_name = "Pak"
@@ -866,7 +855,6 @@ mothers_maiden_name = "Jones"
 
 [[npc]]
 name = "Snootie"
-location = "Unknown"
 birth_weight = 7.59
 star_sign = "Leo"
 mothers_maiden_name = "Vanderpoel"
@@ -903,7 +891,6 @@ mothers_maiden_name = "Gonzalez"
 
 [[npc]]
 name = "Squish Soul"
-location = "Unknown"
 birth_weight = 7.31
 star_sign = "Virgo"
 mothers_maiden_name = "Dinkins"
@@ -962,7 +949,6 @@ mothers_maiden_name = "Soukup"
 
 [[npc]]
 name = "Toobus Goobus"
-location = "Unknown"
 birth_weight = 4.27
 star_sign = "Pisces"
 mothers_maiden_name = "Wagle"
