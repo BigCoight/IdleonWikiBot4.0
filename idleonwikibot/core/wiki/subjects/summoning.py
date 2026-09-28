@@ -1,8 +1,13 @@
-"""``Module:Summoning/data.json``: Summoning's upgrades.
+"""``Module:Summoning/data.json``: Summoning's upgrades, stones and battles.
 
 - **Upgrades** (`SummonUpgradeRepo`): each upgrade in its essence colour, in the
   game's order within the colour, with its text, amount per level, cost and
   highest level (``None`` where the game's 9999 stands for no highest level).
+- **Stones** (`SummoningStoneRepo`): each stone's opponents and its boss, as
+  battles' ``at``, and the boss's base damage and base HP.
+- **Battles** (`SummoningBattleRepo`, `MonsterRepo`): every opponent a stone
+  fields, by its position in the game's lists (``at``): its name, the monster it fields (by name), the winner bonus a win
+  raises and by how much, and its difficulty.
 """
 
 from __future__ import annotations
@@ -13,7 +18,10 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects.shared import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.world6.summon_upgrade_repo import SummonUpgradeRepo
+from idleonwikibot.repos.world6.summoning_battle_repo import SummoningBattleRepo
+from idleonwikibot.repos.world6.summoning_stone_repo import SummoningStoneRepo
 
 #: The game's highest level for an upgrade that has none.
 NO_HIGHEST_LEVEL = 9999
@@ -26,7 +34,7 @@ def said(text: object) -> str:
 
 
 def summoning_data(source: Source, version: str) -> DataPage:
-    """Summoning's upgrades."""
+    """Summoning's upgrades, stones and battles."""
     upgrades: list[dict[str, Any]] = [
         {
             "colour": one.colour,
@@ -40,9 +48,40 @@ def summoning_data(source: Source, version: str) -> DataPage:
         # The ordered view: two colours each have an upgrade named Another Slot.
         for one in source.repo(SummonUpgradeRepo).as_list
     ]
+    stones = source.repo(SummoningStoneRepo).as_list
+    fielded = {at for one in stones for at in one.opponents} | {
+        one.boss for one in stones if one.boss is not None
+    }
+    monsters = source.repo(MonsterRepo)
+    battles: list[dict[str, Any]] = []
+    for one in source.repo(SummoningBattleRepo).as_list:
+        if one.index not in fielded:
+            continue
+        monster = monsters.get(one.enemy_id)
+        battles.append(
+            {
+                "at": one.index,
+                "name": said(one.name),
+                "enemy": said(monster.name) if monster is not None else one.enemy_id,
+                "bonus": one.win_bonus,
+                "bonusQty": one.win_bonus_value,
+                "difficulty": one.difficulty,
+            }
+        )
     payload = {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
         "upgrades": upgrades,
+        "stones": [
+            {
+                "stone": one.stone,
+                "opponents": one.opponents,
+                "boss": one.boss,
+                "bossDamage": one.boss_damage,
+                "bossHp": one.boss_hp,
+            }
+            for one in stones
+        ],
+        "battles": battles,
     }
     return DataPage(
         title="Module:Summoning/data.json",

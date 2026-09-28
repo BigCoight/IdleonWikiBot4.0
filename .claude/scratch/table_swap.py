@@ -70,6 +70,9 @@ class Table:
     #: Entries a row holds side by side (the pristine charms, two to a row);
     #: each is compared as a row of its own.
     per_row: int = 1
+    #: A row template (SummoningBattle/Row): each row is one call to it, and the
+    #: columns are its parameters. The draft is the module's unexpanded calls.
+    template: str | None = None
 
 
 @dataclass
@@ -169,6 +172,37 @@ def unnumbered(text: str) -> str:
     return re.sub(r"\{\{\s*(?:Numdisplay|Chancedisplay)\s*\|[^{}]*\}\}", "", text, flags=re.I)
 
 
+def table_rows(text: str, table: Table) -> list[list[str]]:
+    """A table's rows: its cells, or, for a row template, each call's parameters in column order."""
+    if table.template is None:
+        return rows_of(text)
+    out = []
+    start = "{{" + table.template
+    at = text.find(start)
+    while at >= 0:
+        depth, end = 0, at
+        while end < len(text):
+            if text.startswith("{{", end):
+                depth += 1
+                end += 2
+                continue
+            if text.startswith("}}", end):
+                depth -= 1
+                end += 2
+                if depth == 0:
+                    break
+                continue
+            end += 1
+        inner = text[at + len(start):end - 2]
+        params = {}
+        for part in split_top(inner, "|")[1:]:
+            key, _, value = part.partition("=")
+            params[key.strip()] = value.strip()
+        out.append([params.get(column, "") for column in table.columns])
+        at = text.find(start, end)
+    return out
+
+
 def split_rows(rows: list[list[str]], table: Table) -> list[list[str]]:
     """Rows holding `table.per_row` entries side by side, one entry a row; an empty entry is left out."""
     if table.per_row == 1:
@@ -208,7 +242,7 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
         if STORES.search(live_table):
             result.refused.append(f"{table.name}: the table holds a store call")
             continue
-        drafted_rows = split_rows(rows_of(drafts[table.draft]), table)
+        drafted_rows = split_rows(table_rows(drafts[table.draft], table), table)
         game_keys = keys[table.name]
         if len(drafted_rows) != len(game_keys):
             result.refused.append(f"{table.name}: {len(drafted_rows)} drafted rows for {len(game_keys)} keys")
@@ -217,7 +251,7 @@ def swap(text: str, tables: list[Table], drafts: dict[str, str], keys: dict[str,
         key_at = table.columns.index(table.key)
         seen = set()
         order = list(drafted)
-        for at, cells in enumerate(split_rows(rows_of(live_table), table)):
+        for at, cells in enumerate(split_rows(table_rows(live_table, table), table)):
             if len(cells) != len(table.columns):
                 result.refused.append(f"{table.name}: a row has {len(cells)} cells, not {len(table.columns)}: {cells[:2]}")
                 continue

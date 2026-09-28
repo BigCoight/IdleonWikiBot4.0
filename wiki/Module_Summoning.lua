@@ -7,6 +7,9 @@
 --
 -- p.upgrades   one essence colour's upgrades (colour=White ... Teal): picture,
 --              name, bonus, cost, highest level
+-- p.battles    one stone's battles (colour=White ... Teal), each a
+--              {{SummoningBattle/Row}}, which draws the opponent's attack, HP and
+--              speed; raw=1 returns the calls unexpanded
 
 local data = mw.loadJsonData('Module:Summoning/data.json')
 local T = require('Module:GameTable')
@@ -40,16 +43,68 @@ local function unsaved(text)
     return table.concat(kept, '@')
 end
 
-function p.upgrades(frame)
-    local wanted = frame.args.colour
-    local colour
+-- The colour a call names, from 0, or nil.
+local function colourOf(frame)
     for at, one in ipairs(COLOURS) do
-        if one.name == wanted then colour = at - 1 end
+        if one.name == frame.args.colour then return at - 1 end
     end
-    if colour == nil then
-        return '<span class="error">Module:Summoning: colour=' .. mw.text.nowiki(tostring(wanted)) ..
-            ' is not an essence colour</span>'
+end
+
+local function notColour(frame)
+    return '<span class="error">Module:Summoning: colour=' .. mw.text.nowiki(tostring(frame.args.colour)) ..
+        ' is not an essence colour</span>'
+end
+
+-- A battle row's template parameters, in the order the call writes them. A
+-- TableNote argument named after one replaces it.
+local BATTLE = { 'Name', 'Enemy', 'BonusID', 'BonusQty', 'Essence', 'Difficulty' }
+
+-- Each battle by its position in the game's lists.
+local battleAt
+local function battle(at)
+    if not battleAt then
+        battleAt = {}
+        for _, one in ipairs(data.battles) do battleAt[one.at] = one end
     end
+    return battleAt[at]
+end
+
+function p.battles(frame)
+    local colour = colourOf(frame)
+    if colour == nil then return notColour(frame) end
+    local stone
+    for _, one in ipairs(data.stones) do
+        if one.stone == colour then stone = one end
+    end
+    local shown = COLOURS[colour + 1]
+    local reads = reader()
+    local name = mw.ustring.lower(shown.name) .. 'Battles'
+    local out = { "{|class='wikitable'", '!Name!!Enemy!!Bonus!!Attack!!HP!!Speed' }
+    for _, at in ipairs(stone and stone.opponents or {}) do
+        local one = battle(at)
+        local values = {
+            Name = one.name, Enemy = one.enemy, BonusID = string.format('%.0f', one.bonus),
+            BonusQty = string.format('%.10g', one.bonusQty), Essence = shown.name,
+            Difficulty = one.difficulty and string.format('%.10g', one.difficulty) or '',
+        }
+        local note = reads.get(name, one.name) or {}
+        local call = { '{{SummoningBattle/Row' }
+        for _, param in ipairs(BATTLE) do
+            local value = (note[param] and note[param] ~= '') and note[param] or values[param]
+            call[#call + 1] = param .. '=' .. value
+        end
+        out[#out + 1] = table.concat(call, '|') .. '}}'
+    end
+    out[#out + 1] = '|}'
+    for _, line in ipairs(reads.problems(name)) do out[#out + 1] = line end
+    local text = table.concat(out, '\n')
+    if frame.args.raw == '1' then return text end
+    return frame:preprocess(text)
+end
+
+function p.upgrades(frame)
+    local colour = colourOf(frame)
+    if colour == nil then return notColour(frame) end
     local shown = COLOURS[colour + 1]
     local essence = '[[File:Summoning_Essence_' .. shown.name .. '.png|link=]]'
     local rows, count = {}, 0

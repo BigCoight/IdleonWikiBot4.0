@@ -82,3 +82,16 @@ def test_summoning_on_build_122(extracted: Callable[[str], Version]) -> None:
     # 9999 is the game's "no highest level".
     champ = next(one for one in upgrades if one["name"] == "White Essence Champ")
     assert champ["maxLevel"] is None
+
+
+def test_summoning_battles_on_build_122(extracted: Callable[[str], Version]) -> None:
+    page = _page(summoning.summoning_data, extracted("1.22"))
+    at = {one["at"]: one for one in page["battles"]}
+    white = next(one for one in page["stones"] if one["stone"] == 0)
+    first = at[white["opponents"][0]]
+    assert (first["name"], first["enemy"], first["bonus"], first["bonusQty"]) == (
+        "Pablo and his Plump Piggies",
+        "Mr Pig",
+        1,
+        8.0,
+    )

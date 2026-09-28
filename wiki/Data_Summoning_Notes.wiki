@@ -23,6 +23,14 @@ The tables and their columns:
 * <code>red</code>: the Red Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
 * <code>cyan</code>: the Cyan Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
 * <code>teal</code>: the Teal Essence upgrades; row = the upgrade's name; columns <code>image</code>, <code>name</code>, <code>description</code>, <code>cost</code>, <code>max</code>
+* <code>whiteBattles</code>: the White stone's battles; row = the opponent's name; columns <code>Name</code>, <code>Enemy</code> (the monster's picture name), <code>BonusID</code>, <code>BonusQty</code>, <code>Essence</code>, <code>Difficulty</code>
+* <code>greenBattles</code>: the Green stone's battles; row = the opponent's name; columns <code>Name</code>, <code>Enemy</code> (the monster's picture name), <code>BonusID</code>, <code>BonusQty</code>, <code>Essence</code>, <code>Difficulty</code>
+* <code>yellowBattles</code>: the Yellow stone's battles; row = the opponent's name; columns <code>Name</code>, <code>Enemy</code> (the monster's picture name), <code>BonusID</code>, <code>BonusQty</code>, <code>Essence</code>, <code>Difficulty</code>
+* <code>blueBattles</code>: the Blue stone's battles; row = the opponent's name; columns <code>Name</code>, <code>Enemy</code> (the monster's picture name), <code>BonusID</code>, <code>BonusQty</code>, <code>Essence</code>, <code>Difficulty</code>
+* <code>purpleBattles</code>: the Purple stone's battles; row = the opponent's name; columns <code>Name</code>, <code>Enemy</code> (the monster's picture name), <code>BonusID</code>, <code>BonusQty</code>, <code>Essence</code>, <code>Difficulty</code>
+* <code>redBattles</code>: the Red stone's battles; row = the opponent's name; columns <code>Name</code>, <code>Enemy</code> (the monster's picture name), <code>BonusID</code>, <code>BonusQty</code>, <code>Essence</code>, <code>Difficulty</code>
+* <code>cyanBattles</code>: the Cyan stone's battles; row = the opponent's name; columns <code>Name</code>, <code>Enemy</code> (the monster's picture name), <code>BonusID</code>, <code>BonusQty</code>, <code>Essence</code>, <code>Difficulty</code>
+* <code>tealBattles</code>: the Teal stone's battles; row = the opponent's name; columns <code>Name</code>, <code>Enemy</code> (the monster's picture name), <code>BonusID</code>, <code>BonusQty</code>, <code>Essence</code>, <code>Difficulty</code>
 
 A line that matches no row, or a call missing its closing
 <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
@@ -33,4 +41,6 @@ A line that matches no row, or a call missing its closing
 {{TableNote|red|Cost Crashing|description=All Summoning upgrades cost '''(1%/Lvl)''' less Essence.}}
 {{TableNote|cyan|Cost Deflation|description=All Summoning upgrades cost '''(2%/Lvl)''' less Essence.}}
 {{TableNote|teal|Sell Sell Sell|description=All Summoning upgrades cost '''(3%/Lvl)''' less Essence.}}
+{{TableNote|whiteBattles|Pablo and his Plump Piggies|Enemy=Piggo}}
+{{TableNote|tealBattles|Penny and her Lane of Puffers|Enemy=Pufferfish}}
 |}

@@ -33,6 +33,7 @@ from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
 from idleonwikibot.core.extract.sneaking_mastery_loot import SNEAKING_MASTERY_LOOT
 from idleonwikibot.core.extract.sneaking_mastery_scaling import SNEAKING_MASTERY_SCALING
+from idleonwikibot.core.extract.summoning_stones import SUMMONING_STONES
 
 #: Where the records go, beside the game's own sections.
 FACTS_SECTION = "_customblocks"
@@ -60,6 +61,7 @@ FACTS: tuple[Fact, ...] = (
     SNEAKING_MASTERY_LOOT,
     SNEAKING_MASTERY_SCALING,
     JADE_EMPORIUM_PRICES,
+    SUMMONING_STONES,
 )
 
 

@@ -359,7 +359,21 @@ highest level of 9999 is the game's "none" and is drawn as a dash; a one-level
 upgrade's increment is left out. Lines reporting the player's running total
 ("Total bonus: +}%", "Cost resets in") are left out of the text. The wiki's
 Timely Essence, Health and Damage are the game's Infinite Essence, Health and
-Damage. Left typed for now: the stone battles (their attack, HP and speed are
-formulas in Template:SummoningBattle/Row, and the stone a battle belongs to is
-not in `SummoningBattleRepo`), the boss stones and the familiars (no
-repository holds their names or HP).
+Damage.
+
+**325. Summoning's stone battles are drawn from data as
+{{SummoningBattle/Row}} calls.** The `summoning_stones` fact reads the
+summoning screen's choice of opponent: stone 0 (White) starts at `Pet1` and
+walks on through the ids of that stem; stone k fields `DeathNoteMobs[k - 1]`
+in order; the boss mode's opponents start at `babaMummy`, one per stone.
+`SummoningStoneRepo` holds each stone's opponents (positions `SummonEnemies`
+names `_` hold none) and its boss, with `SummonEnemies[13]` and `[14]` as the
+boss's base damage and HP (the game's 0.8 and 2 times them, by 4000 to the
+round). The rows keep calling the template, so the opponent's attack, HP and
+speed stay the editors' formulas; Name, BonusID, BonusQty, Essence and
+Difficulty are the game's, and Enemy (the monster's picture name on the wiki,
+Piggo for Mr Pig) is the editors' column. Every stone's count matches the
+wiki's tables (Teal 18: six of World 7's Deathnote monsters field no
+opponent). Left typed: the boss stones (the bosses of stones 7 and 8 carry the
+game's placeholder names "W7 boss" and "W8 boss") and the familiars (no
+repository holds the units' names).
