@@ -35,8 +35,8 @@ from collections.abc import Callable, Sequence
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subjects import (
     arcade,
-    breeding,
     bonus_ballot,
+    breeding,
     bubba,
     clamworks,
     companion,
