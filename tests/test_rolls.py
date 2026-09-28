@@ -1,0 +1,154 @@
+"""The roll reader, on snippets written the way the minified bundle writes a roll.
+
+Each test pins one shape the reader accepts and what it makes of it; the
+comments say what a wrong reading would publish.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.rolls import RollReader
+from idleonwikibot.core.extract.rolls import tested_statements as statements_selecting
+
+#: The engine attributes a roll writes, spelt as the bundle spells them.
+ITEM = "a.engine.gameAttributes.h.DummyText2"
+SET_DRAW = "a.engine.gameAttributes.h.DummyNumber"
+DRAW = 'a.engine.getGameAttribute("DummyNumber")'
+HELD = 'a.engine.getGameAttribute("DummyText2")'
+
+
+def leaves(body: str, known: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    """The leaves of a function body written in the bundle's shape."""
+    source = f"x.f=function(){{{body}}};".encode()
+    tree = parse(source)
+    function = tree.root_node.named_children[0].named_children[0].child_by_field_name("right")
+    assert function is not None
+    block = function.child_by_field_name("body")
+    assert block is not None
+    return RollReader(source, known).leaves(block)
+
+
+def by_item(found: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    return {str(one["item"]): one for one in found}
+
+
+def test_a_float_draw_divides_its_span() -> None:
+    # randomFloatBetween(1,100) spans 99, so `20>` is 19/99, not 20/100: the
+    # wiki's /100 figures are off by exactly this.
+    found = by_item(
+        leaves(
+            f"var e=a.engine,t=c.randomFloatBetween(1,100);e.gameAttributes.h.DummyNumber=t,"
+            f'20>{DRAW}?({ITEM}="A",{SET_DRAW}=2):({ITEM}="B",{SET_DRAW}=1)'
+        )
+    )
+    assert found["A"]["chance"] == pytest.approx(19 / 99)
+    assert found["A"]["quantity"] == 2
+    assert found["B"]["chance"] == pytest.approx(80 / 99)
+
+
+def test_a_whole_draw_counts_its_values() -> None:
+    found = by_item(
+        leaves(
+            f"var r=a.engine,_=c.randomInt(1,100);r.gameAttributes.h.DummyNumber=_,"
+            f'60>{DRAW}?{ITEM}="A":{ITEM}="B"'
+        )
+    )
+    assert found["A"]["chance"] == pytest.approx(59 / 100)
+
+
+def test_the_dialogue_boxs_timer_is_not_a_quantity() -> None:
+    # The dialogue box reuses DummyNumber for its display time before the roll.
+    found = leaves(
+        f"{SET_DRAW}=25,"
+        f"e=a.engine,t=c.randomFloatBetween(1,100),e.gameAttributes.h.DummyNumber=t,"
+        f'50>{DRAW}?{ITEM}="A":{ITEM}="B"'
+    )
+    assert {one["quantity"] for one in found} == {None}
+
+
+def test_a_family_member_test_is_a_pick_within_the_family() -> None:
+    # Giving the substitution the whole family's chance would make one card
+    # sixteen times as likely as the others.
+    found = leaves(
+        f"var r=a.engine,_=c.randomInt(1,100);r.gameAttributes.h.DummyNumber=_,"
+        f'60>{DRAW}?(r=a.engine,_="CardsA"+Math.round(c.randomInt(0,15)),'
+        f"r.gameAttributes.h.DummyText2=_):{ITEM}=\"CardsC16\","
+        f'"CardsA15"=={HELD}&&({ITEM}="CardsA16")'
+    )
+    items = by_item(found)
+    assert items["CardsA16"]["chance"] == pytest.approx(0.59 / 16)
+    family = next(one for one in found if isinstance(one["item"], dict))
+    assert family["item"]["except"] == ["CardsA15"]
+    # A literal item cannot be CardsA15, so its path does not split.
+    assert items["CardsC16"]["chance"] == pytest.approx(0.41)
+
+
+def test_a_compound_guard_splits_into_its_cases() -> None:
+    # `10>DN || cardsOwned` must not turn the whole arm into a state test: the
+    # first case has a chance of its own.
+    found = leaves(
+        f"var r=a.engine,_=c.randomInt(1,100);r.gameAttributes.h.DummyNumber=_,"
+        f'10>{DRAW}||4>lv()?{ITEM}="Z14":{ITEM}="Z0"'
+    )
+    unguarded = [one for one in found if one["item"] == "Z14" and not one["states"]]
+    assert unguarded[0]["chance"] == pytest.approx(9 / 100)
+    guarded = [one for one in found if one["item"] == "Z14" and one["states"]]
+    assert guarded[0]["states"] == ["4>lv()"]
+
+
+def test_a_draw_folded_into_a_condition_is_the_draw() -> None:
+    # The minifier folds the draw into the `if`; reading the test without it
+    # leaves the chain on no draw.
+    found = by_item(
+        leaves(
+            f"if(e=a.engine,t=c.randomFloatBetween(1,100),e.gameAttributes.h.DummyNumber=t,"
+            f'65>{DRAW})for(18>{DRAW}?{SET_DRAW}=2:{SET_DRAW}=1,{ITEM}="EP",o=0;o<1;)g=o++;'
+            f'else {ITEM}="X"'
+        )
+    )
+    assert found["X"]["chance"] == pytest.approx(35 / 99)
+    assert sorted(one["quantity"] for one in leaves(
+        f"if(e=a.engine,t=c.randomFloatBetween(1,100),e.gameAttributes.h.DummyNumber=t,"
+        f'65>{DRAW})for(18>{DRAW}?{SET_DRAW}=2:{SET_DRAW}=1,{ITEM}="EP",o=0;o<1;)g=o++;'
+    )) == [1, 2]
+
+
+def test_a_state_override_keeps_its_test() -> None:
+    found = leaves(
+        f"var e=a.engine,t=c.randomFloatBetween(1,100);e.gameAttributes.h.DummyNumber=t,"
+        f'50>{DRAW}?{ITEM}="A":{ITEM}="B",'
+        f'500<=c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[25])&&({ITEM}="N")'
+    )
+    override = [one for one in found if one["item"] == "N"]
+    assert override and all(one["states"] for one in override)
+
+
+def test_the_branchs_own_trigger_settles() -> None:
+    body = (
+        f'"A"==this._TRIGGERtext?{ITEM}="a":"B"==this._TRIGGERtext&&({ITEM}="b"),'
+        f'"B"==this._TRIGGERtext&&({ITEM}="b2")'
+    )
+    source = f"x.f=function(){{{body}}};".encode()
+    tree = parse(source)
+    function = tree.root_node.named_children[0].named_children[0].child_by_field_name("right")
+    assert function is not None
+    block = function.child_by_field_name("body")
+    assert block is not None
+    subject = "this._TRIGGERtext"
+    statements = statements_selecting(block, source, subject, "B")
+    found = RollReader(source, {subject: "B"}).leaves_of(statements)
+    # The later override runs after the branch it overrides.
+    assert [one["item"] for one in found] == ["b2"]
+
+
+def test_a_summoning_branch_names_its_monster() -> None:
+    found = leaves(
+        '2==c.randomInt(1,2)?a.engine.gameAttributes.h.DummyText="crabcakeB":'
+        'a.engine.gameAttributes.h.DummyText="shovelY",k._customBlock_CreateMonster(x)'
+    )
+    assert {one["monster"]: one["chance"] for one in found} == {"crabcakeB": 0.5, "shovelY": 0.5}
+    assert all(one["spawns"] for one in found)

@@ -14,11 +14,13 @@ from pathlib import Path
 from tree_sitter import Tree
 
 from idleonwikibot.core.extract.anvil_points import ANVIL_POINT_COSTS
+from idleonwikibot.core.extract.card_packs import CARD_PACKS
 from idleonwikibot.core.extract.cog_areas import COG_BOOST_AREAS
 from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
 from idleonwikibot.core.extract.coral_unlocks import CORAL_UNLOCKS
 from idleonwikibot.core.extract.dialogue import DIALOGUE_LINES
+from idleonwikibot.core.extract.event_boxes import EVENT_BOXES
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.skill_mastery import SKILL_MASTERY
@@ -36,6 +38,8 @@ FACTS: tuple[Fact, ...] = (
     CORAL_UNLOCKS,
     SKILL_MASTERY,
     DIALOGUE_LINES,
+    CARD_PACKS,
+    EVENT_BOXES,
 )
 
 

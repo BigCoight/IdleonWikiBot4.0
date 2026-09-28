@@ -13,7 +13,9 @@ from typing import Any
 import pytest
 
 from idleonwikibot.models.types import GameText
+from idleonwikibot.repos.misc.card_pack_repo import CardPackRepo
 from idleonwikibot.repos.misc.dialogue_line_repo import DialogueLineRepo
+from idleonwikibot.repos.misc.event_box_repo import EventBoxRepo
 from idleonwikibot.repos.version import Version
 from idleonwikibot.repos.world1.anvil_point_cost_repo import AnvilPointCostRepo
 from idleonwikibot.repos.world3.cog_boost_area_repo import CogBoostAreaRepo
@@ -84,3 +86,32 @@ def test_the_emperors_lines_by_where_he_says_them(v122: Version) -> None:
     assert "SceneEvents_136._DeadDialogue" in groups
     assert sum(one.group == "SceneEvents_136._DeadDialogue" for one in emperor) == 19
     assert sum(one.group == "SceneEvents_136._customEvent_AttackBoss" for one in emperor) == 5
+
+
+def test_an_event_box_is_its_rolled_outcomes(v122: Version) -> None:
+    boxes = EventBoxRepo.load(v122).as_list
+    egg = [one for one in boxes if one.box == "Quest42"]
+    # The Egg Capsule: eleven outcomes, no state test, summing to one.
+    assert len(egg) == 11
+    assert sum(one.chance or 0 for one in egg) == pytest.approx(1)
+    giftmas = [one for one in boxes if one.box == "Quest113" and one.item == "GfoodcouponS"]
+    # The wiki's 0.3535: a float draw from 1 to 100 spans 99.
+    assert giftmas[0].chance == pytest.approx(35 / 99)
+    assert (giftmas[0].quantity_low, giftmas[0].quantity_high) == (5, 50)
+
+
+def test_a_summoning_box_names_its_monsters(v122: Version) -> None:
+    gold_egg = {one.item: one.chance for one in EventBoxRepo.load(v122).as_list if one.box == "Quest44"}
+    assert gold_egg["mushG"] == pytest.approx(0.37)
+    oyster = [one for one in EventBoxRepo.load(v122).as_list if one.box == "Quest50"]
+    assert {one.monster for one in oyster} == {"crabcakeB", "shovelY"}
+
+
+def test_a_card_pack_splits_a_family_member_out(v122: Version) -> None:
+    pack = [one for one in CardPackRepo.load(v122).as_list if one.pack == "CardPack1"]
+    assert pack[0].passes == 3
+    swapped = [one for one in pack if one.item == "CardsA16"]
+    # 95% a normal card, 59% of those the A set, one in sixteen of it swapped,
+    # and half of those with no border.
+    no_border = [one for one in swapped if one.quantity == 1]
+    assert no_border[0].chance == pytest.approx(0.95 * 0.59 / 16 * 0.5)
