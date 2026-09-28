@@ -10,7 +10,6 @@ again at pictures, names and anything a game list or rule could supply.
 |---|---|---|
 | Coral Reef | Each fish's picture is the cage's `Fishie<i>` sprite; each coral's the reef's `Reef<Number2Letter[i+26]>1` picture (exported as Coral Reef Fish/Coral N, for upload) | 4 pictures -> 0; the coral names stay (`coralName`) |
 | Tasks | Each merit shop purchase's picture is `TaskShopDesc[w][i][10]`: the item's own (10 exist on the wiki) or the game's picture of the id (37 exported as `Merit Shop <id>.png`, for upload) | 48 image= notes -> 0; two had Frostbite 6 and 7 swapped |
-
 | Breeding | Territory i forages spice i (the game sets `CookingSpice<i>`); each spice is its picture (27 exported as `Cooking Spice N.png`, for upload), named after its territory, whose name the spices table reads from the Territory Fights notes | 52 -> 26 (the territory names) |
 | Alchemy | A crop is its `FarmCrop<id>` picture (already on the wiki), a spice its territory (Breeding's notes), the game's "Not Yet" filler its item id; the item materials by name | 30 -> 5 (the editors' caps) |
 
